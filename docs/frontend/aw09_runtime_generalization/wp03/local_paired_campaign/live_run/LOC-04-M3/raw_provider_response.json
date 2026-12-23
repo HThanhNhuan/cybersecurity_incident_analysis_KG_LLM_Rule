@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 283.58,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-04-M3\\raw_ollama_http_response.json",
+  "raw_content": "{\n  \"title\": \"Failed Logins Followed by Successful Authentication\",\n  \"detection_objective\": \"Detect brute\u2011force or credential\u2011guessing attempts that result in a successful login from an external source\",\n  \"log_source\": {\n    \"category\": \"authentication\",\n    \"product\": null,\n    \"service\": null,\n    \"dataset\": null,\n    \"source_evidence_ids\": [\n      \"5c68f3d0-2166-5b10-9f6e-b8c5293e57e9\",\n      \"004f238f-ea26-5e1d-a0b6-b356d38c8216\"\n    ]\n  },\n  \"rationale\": \"The rule correlates multiple failed authentication events with a subsequent successful login from an unknown external IP, a pattern that aligns with known credential\u2011guessing or brute\u2011force techniques.\",\n  \"required_fields\": [\n    \"status\",\n    \"client_ip\"\n  ],\n  \"selection_conditions\": [\n    {\n      \"selection_id\": \"sel_fail\",\n      \"field\": \"status\",\n      \"value\": \"failure\",\n      \"evidence_ids\": [\n        \"5c68f3d0-2166-5b10-9f6e-b8c5293e57e9\"\n      ],\n      \"operator\": \"equals\",\n      \"rationale\": \"Capture all failed login attempts.\"\n    },\n    {\n      \"selection_id\": \"sel_success\",\n      \"field\": \"status\",\n      \"value\": \"success\",\n      \"evidence_ids\": [\n        \"004f238f-ea26-5e1d-a0b6-b356d38c8216\"\n      ],\n      \"operator\": \"equals\",\n      \"rationale\": \"Capture the successful login that follows the failures.\"\n    }\n  ],\n  \"filters\": [],\n  \"condition\": \"sel_fail and sel_success\",\n  \"model_confidence\": 0.92,\n  \"limitations\": [\n    \"The rule does not enforce a time window or IP correlation, which could lead to false positives in high\u2011volume environments.\"\n  ]}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 3932,
+  "eval_count": 2541,
+  "load_duration_ns": 3430900,
+  "prompt_eval_duration_ns": 295709000,
+  "eval_duration_ns": 283213280000,
+  "total_duration_ns": 283562523100,
+  "generation_tokens_per_second": 8.972
+}

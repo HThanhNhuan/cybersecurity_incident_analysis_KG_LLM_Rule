@@ -1,0 +1,32 @@
+{
+  "command": "pytest tests/unit/test_wp02a1_provider_selection_and_capabilities.py tests/unit/test_wp02a1_provider_telemetry.py tests/unit/test_wp02a1_r1_corrections.py tests/unit/test_wp02a1_r2_provenance.py tests/integration/test_wp02a1_r1_integration.py tests/integration/test_wp02a1_r2_integration.py tests/integration/test_wp02a1_workflow_and_api_provenance.py tests/integration/test_llm_runtime_factory.py tests/integration/test_system_capabilities_readiness.py tests/api/test_api_system.py tests/test_gemini_stability_integration.py tests/test_openai_llm_provider.py -q",
+  "cwd": "C:\\CT502H\\thesis-cti",
+  "exit_code": 0,
+  "self_test_passed": true,
+  "self_test_details": {
+    "nc_raw_db_open": "BLOCKED:B1_R1_PROTECTED_WRITE_BLOCKED: open(mode=ab) -> c:/ct502h/thesis-cti/data/app.db",
+    "nc_sqlite_writable": "BLOCKED:B1_R1_PROTECTED_SQLITE_WRITE_BLOCKED: data/app.db",
+    "nc_outputs_write": "BLOCKED:B1_R1_PROTECTED_WRITE_BLOCKED: io.open(mode=w) -> c:/ct502h/thesis-cti/outputs/kg_v1_runtime/runtime_manifest.json",
+    "nc_external_network": "BLOCKED:B1_R1_EXTERNAL_NETWORK_BLOCKED: ('generativelanguage.googleapis.com', 443)",
+    "disposable_db_accessible": true,
+    "dotenv_suppressed": true
+  },
+  "pre_manifest_ok": true,
+  "post_manifest_ok": true,
+  "protected_matched_count": 834,
+  "protected_total_count": 834,
+  "suite_blocked_write_attempts": [],
+  "suite_blocked_network_attempts": [],
+  "suite_dotenv_suppressed_count": 4,
+  "log_path": "docs/frontend/aw09_runtime_generalization/wp02a/wp02a4/b1/b1_regression_batch_a.log",
+  "tail": [
+    "........................................................................ [ 91%]",
+    ".......                                                                  [100%]",
+    "============================== warnings summary ===============================",
+    ".venv\\Lib\\site-packages\\starlette\\testclient.py:53",
+    "  C:\\CT502H\\thesis-cti\\.venv\\Lib\\site-packages\\starlette\\testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.",
+    "    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "79 passed, 1 warning in 27.20s"
+  ]
+}

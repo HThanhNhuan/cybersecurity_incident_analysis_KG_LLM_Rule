@@ -1,0 +1,1210 @@
+{
+  "work_package": "AW09-WP02A.4-B2",
+  "configuration_namespace": "groq_condition_aligned_pilot_v1",
+  "staging_db_path": "C:\\Users\\Legion\\AppData\\Local\\Temp\\wp02a4_b2_mc_pilot_5e74229d_4w6mhzs8\\pilot_staging.db",
+  "allow_live_groq_network": true,
+  "scientific_cohort_eligible": false,
+  "evidence_scope": "MULTI_CATEGORY_INTEGRATION_DIAGNOSTIC_ONLY",
+  "aborted": false,
+  "fatal_abort_classification": null,
+  "abort_reason": null,
+  "interrupted": false,
+  "global_budget": {
+    "max_dispatches": 6,
+    "reservations": 6,
+    "actual_transport_dispatches": 6,
+    "actual_dispatches": 6,
+    "breakdown": {
+      "total": 6,
+      "primary": 6,
+      "repair": 0,
+      "retry": 0
+    }
+  },
+  "summary_counts": {
+    "completed": 1,
+    "rejected": 0,
+    "failed": 5,
+    "skipped": 0,
+    "not_executed": 1
+  },
+  "cases": [
+    {
+      "slot": "P01",
+      "source_ticket_id": "TICKET-LIVE-E2E-005",
+      "ticket_uuid": "tk-p01-ticket-live-e2e-005",
+      "raw_input_hash": "990a16bb73a505606a030ca08edfaa95c6d162bc41ad8cc379aed8a454bee23c",
+      "expected_category": "process_creation",
+      "staging_db_path": "C:\\Users\\Legion\\AppData\\Local\\Temp\\wp02a4_b2_mc_pilot_5e74229d_4w6mhzs8\\pilot_staging.db",
+      "generation_run_id": "07968210-10dd-4528-ad11-f439c7a67935",
+      "specification_id": "9e711e9c-a081-427d-9db4-8bb1b687f4f0",
+      "invocation_id": "23ea5ded-53e6-466d-9924-2252d7e9c1b0",
+      "provider_attempt_ids": [
+        "23ea5ded-53e6-466d-9924-2252d7e9c1b0"
+      ],
+      "deterministic_revision_attempt_ids": [],
+      "provider_request_id": "req_01m904g0e3eadtnv65mcn0z6n0",
+      "actual_endpoint": "https://api.groq.com/openai/v1",
+      "transport_provenance": "VENDOR_RESPONSE_CORROBORATED",
+      "actual_external_execution_verified": true,
+      "requested_model": "openai/gpt-oss-20b",
+      "runtime_model": "openai/gpt-oss-20b",
+      "model_mismatch": false,
+      "expected_request_fingerprint_sha256": "1a401f6936e128285a917993c92bc27b56d697b5120179d9f83acc0dd077760f",
+      "observed_request_fingerprint_sha256": "1a401f6936e128285a917993c92bc27b56d697b5120179d9f83acc0dd077760f",
+      "persisted_request_fingerprint_sha256": "1a401f6936e128285a917993c92bc27b56d697b5120179d9f83acc0dd077760f",
+      "http_status": 200,
+      "sanitized_error_classification": "NONE",
+      "json_parse_status": "PASSED",
+      "pydantic_validation_status": "PASSED",
+      "constraints_c1_to_c10": [
+        {
+          "constraint_id": "C1_ANTI_LEAKAGE",
+          "name": "Anti-Leakage & Forbidden Metadata Gate",
+          "status": "PASS",
+          "reason": "No forbidden evaluation metadata detected.",
+          "evaluated_component_ids": [
+            "spec.metadata"
+          ],
+          "evaluated_evidence_ids": []
+        },
+        {
+          "constraint_id": "C2_IDENTITY_BINDING",
+          "name": "Ticket & Evidence Bundle Identity Binding",
+          "status": "PASS",
+          "reason": "Ticket and evidence bundle identities bind strictly to context.",
+          "evaluated_component_ids": [
+            "spec.ticket_id",
+            "spec.evidence_bundle_id"
+          ],
+          "evaluated_evidence_ids": []
+        },
+        {
+          "constraint_id": "C3_EVIDENCE_ID_REFERENTIAL",
+          "name": "Evidence ID Referential Integrity",
+          "status": "PASS",
+          "reason": "All cited evidence IDs resolve in authoritative bundle.",
+          "evaluated_component_ids": [
+            "sel_image",
+            "sel_nop",
+            "sel_hidden"
+          ],
+          "evaluated_evidence_ids": [
+            "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+            "112171c3-76e6-523c-a544-986c28b45f0d",
+            "17b40ce1-c289-57b8-aeff-e7caf1090b2e"
+          ]
+        },
+        {
+          "constraint_id": "C4_EVIDENCE_SET_UNION_INVARIANT",
+          "name": "Top-Level vs Component Evidence Set-Union Invariant",
+          "status": "PASS",
+          "reason": "Top-level evidence IDs exactly match component citation union.",
+          "evaluated_component_ids": [
+            "spec.evidence_ids",
+            "sel_image",
+            "sel_nop",
+            "sel_hidden"
+          ],
+          "evaluated_evidence_ids": [
+            "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+            "112171c3-76e6-523c-a544-986c28b45f0d",
+            "17b40ce1-c289-57b8-aeff-e7caf1090b2e"
+          ]
+        },
+        {
+          "constraint_id": "C5_TELEMETRY_FIELD_WHITELIST",
+          "name": "Authoritative Telemetry Field Whitelist",
+          "status": "PASS",
+          "reason": "All condition fields exist in authoritative schema whitelist.",
+          "evaluated_component_ids": [
+            "Image",
+            "CommandLine",
+            "Image",
+            "CommandLine",
+            "CommandLine"
+          ],
+          "evaluated_evidence_ids": []
+        },
+        {
+          "constraint_id": "C6_CONDITION_SYNTAX_AND_NON_CONTRADICTION",
+          "name": "Condition Expression Syntax & Non-Contradiction Gate",
+          "status": "PASS",
+          "reason": "Condition boolean syntax is valid and non-contradictory.",
+          "evaluated_component_ids": [
+            "spec.condition",
+            "sel_image",
+            "sel_nop",
+            "sel_hidden"
+          ],
+          "evaluated_evidence_ids": []
+        },
+        {
+          "constraint_id": "C7_ATTACK_STIX_AUTHORITY",
+          "name": "MITRE ATT&CK STIX 2.1 Grounding & Authority",
+          "status": "PASS",
+          "reason": "ATT&CK techniques grounded in authoritative threat context.",
+          "evaluated_component_ids": [],
+          "evaluated_evidence_ids": [],
+          "failure_type": null
+        },
+        {
+          "constraint_id": "C8_LOGSOURCE_GROUNDING",
+          "name": "LogSource Category/Product/Service Grounding",
+          "status": "PASS",
+          "reason": "Log source is grounded in authoritative context.",
+          "evaluated_component_ids": [
+            "spec.log_source"
+          ],
+          "evaluated_evidence_ids": [
+            "112171c3-76e6-523c-a544-986c28b45f0d"
+          ]
+        },
+        {
+          "constraint_id": "C9_OPERATOR_VALUE_SEMANTICS",
+          "name": "Operator & Value Type/Wildcard Semantics",
+          "status": "PASS",
+          "reason": "Operator and value types conform to semantic rules.",
+          "evaluated_component_ids": [
+            "sel_image",
+            "sel_nop",
+            "sel_hidden"
+          ],
+          "evaluated_evidence_ids": []
+        },
+        {
+          "constraint_id": "C10_EVIDENCE_CONTENT_CLAIM_SUPPORT",
+          "name": "Field-Level Evidence Content & Indicator Claim Support",
+          "status": "PASS",
+          "reason": "Evidence claims and indicators directly support condition values.",
+          "evaluated_component_ids": [
+            "sel_image",
+            "sel_nop",
+            "sel_hidden"
+          ],
+          "evaluated_evidence_ids": [
+            "112171c3-76e6-523c-a544-986c28b45f0d",
+            "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+            "17b40ce1-c289-57b8-aeff-e7caf1090b2e"
+          ]
+        }
+      ],
+      "revision_status": "NONE",
+      "revision_transformations": [],
+      "revision_original_draft_sha256": [],
+      "final_spec_status": "VERIFIED",
+      "sigma_compilation_status": "COMPILED",
+      "sigma_conformance_status": "CONFORMANCE_VERIFIED",
+      "final_workflow_status": "COMPLETED",
+      "final_workflow_stage": "RULE_READY",
+      "error_code": null,
+      "rule_id": "2155fea5-2568-47d7-bc4f-b60901b10325",
+      "kg_lineage": {
+        "evidence_lineage_status": "RECORDED",
+        "assigned_architecture": "KG_ASSISTED",
+        "prospective_quarantine_status": "RUNTIME_PROJECTED_ISOLATED_GRAPH",
+        "prospective_evaluation_eligible": true,
+        "stage_statuses": {
+          "DISCOVERED": "EXECUTED",
+          "SELECTED": "EXECUTED",
+          "INCLUDED": "EXECUTED",
+          "SERIALIZED": "VERIFIED",
+          "CITED": "RECORDED",
+          "VERIFIED": "VERIFIED"
+        },
+        "DISCOVERED": {
+          "flat_count": 50,
+          "kg_count": 1,
+          "by_origin": {
+            "FLAT_ONLY": [
+              "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+              "112171c3-76e6-523c-a544-986c28b45f0d",
+              "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+              "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+              "2607ebff-8e04-5b13-833d-5c08b61f35e9",
+              "d0bf1ca8-cad8-5dfe-8171-1cc7fd724037",
+              "495d5f4d-30eb-5edc-a5f5-9c15b7e3fe14",
+              "bb1b1c64-c31b-5318-ae6e-b516c5552168",
+              "cdddf1bc-fccd-59d5-867d-b247ad909a60",
+              "cc97bcaf-9594-5123-8d3e-20fac85fe021",
+              "87a5582b-4c6e-5fd7-a47b-f281b538c892",
+              "0a5c4772-00a4-5d95-9dbf-27e2c002b67a",
+              "1a767d05-986c-58bb-ad43-d437b46f5587",
+              "b63d6735-d1f0-55de-b1c5-114b4be46366",
+              "e799d6a0-51f4-5035-b308-32afa80cb86c",
+              "c52992d8-b126-5678-9db8-52be84c7515b",
+              "cdc2c3c2-a305-5b5d-ac89-2c45670c3060",
+              "7ae2b5f6-3e1c-5d3d-8912-2f176d7d4412",
+              "b8afe615-908d-5067-b054-511d8a9daece",
+              "ec401570-6515-5892-892e-4d85bc37dbbe",
+              "91448f00-5dd2-5e13-984e-af8ffed6f781",
+              "7aaff89e-34e7-5d4f-9cfa-463a074b3daf",
+              "d2d5ea38-4b88-5dec-a94d-baac60f7527e",
+              "0dfd5d67-d1c2-55fc-bca5-eef2847529d3",
+              "afda0ce2-5795-51fd-908c-e3d948d9eeb9",
+              "34824907-6b0f-53e8-a54a-93a80b822538",
+              "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8",
+              "1a794838-893a-5f02-8a1b-c62653cd54f5",
+              "d488423e-4731-5708-9980-b8b4be02433a",
+              "71634669-f623-52f4-aa67-5d74080eea59",
+              "746f5549-a4ad-573b-8909-c6adcd9fe0e8",
+              "6388ee5b-1084-53e4-a173-6bf0c7bfcb6a",
+              "b2e0c4e8-5b02-57bc-8834-4d30bb50d200",
+              "62db3c95-df36-5604-b09d-f1364facc9a1",
+              "1460eac8-b506-52eb-a2c9-a49fe5ff8f3e",
+              "8cb80e28-3483-56f6-814a-431f405edc83",
+              "32b7e03b-71aa-5682-9fd7-0466afb50e7b",
+              "7678f92b-e9d6-5772-8f09-e0d6c0da5e2e",
+              "6e51e66b-9290-55fa-a1d2-d76a433b3131",
+              "d95f3f87-05f4-5152-a089-bcb0bde3aec9",
+              "f45a7c8b-e668-53c7-addc-a36296ba94c5",
+              "f0d1072b-ae74-5381-8c7f-1c42b3a4023f",
+              "5ae25004-bf6e-5035-a005-80a579006f6d",
+              "adb801f1-7bbf-5865-bf47-b3c4a45fc4a2",
+              "8b79e9d2-5a4f-5f3c-8a45-22d222a659ab",
+              "a0e4dc26-e6e3-5c14-9f6a-369f39c84aa6",
+              "eb06a205-c80f-59ff-a1e4-098d94d89b30",
+              "3ee8ac30-cfa6-5872-96f9-6cf241020281",
+              "f4e026af-fb00-5b3f-9406-0db3941dbbf9",
+              "09195c0c-16c5-5143-9182-fdd845a18b1d"
+            ],
+            "KG_ONLY": [
+              "0acadc98-adb2-5cfb-a2f1-358a9b2b4b58"
+            ],
+            "DUAL_ORIGIN": []
+          }
+        },
+        "SELECTED": {
+          "count": 10,
+          "evidence_ids": [
+            "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+            "112171c3-76e6-523c-a544-986c28b45f0d",
+            "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+            "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+            "2607ebff-8e04-5b13-833d-5c08b61f35e9",
+            "bb1b1c64-c31b-5318-ae6e-b516c5552168",
+            "0a5c4772-00a4-5d95-9dbf-27e2c002b67a",
+            "7ae2b5f6-3e1c-5d3d-8912-2f176d7d4412",
+            "d0bf1ca8-cad8-5dfe-8171-1cc7fd724037",
+            "91448f00-5dd2-5e13-984e-af8ffed6f781"
+          ],
+          "by_origin": {
+            "FLAT_ONLY": [
+              "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+              "112171c3-76e6-523c-a544-986c28b45f0d",
+              "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+              "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+              "2607ebff-8e04-5b13-833d-5c08b61f35e9",
+              "bb1b1c64-c31b-5318-ae6e-b516c5552168",
+              "0a5c4772-00a4-5d95-9dbf-27e2c002b67a",
+              "7ae2b5f6-3e1c-5d3d-8912-2f176d7d4412",
+              "d0bf1ca8-cad8-5dfe-8171-1cc7fd724037",
+              "91448f00-5dd2-5e13-984e-af8ffed6f781"
+            ],
+            "KG_ONLY": [],
+            "DUAL_ORIGIN": []
+          },
+          "exact_match_anchors_protected_ids": [],
+          "excluded_candidates": [
+            {
+              "evidence_id": "495d5f4d-30eb-5edc-a5f5-9c15b7e3fe14",
+              "origin": "FLAT",
+              "final_fusion_score": 0.366,
+              "retrieval_rank": 7,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "cdddf1bc-fccd-59d5-867d-b247ad909a60",
+              "origin": "FLAT",
+              "final_fusion_score": 0.3462,
+              "retrieval_rank": 9,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "cc97bcaf-9594-5123-8d3e-20fac85fe021",
+              "origin": "FLAT",
+              "final_fusion_score": 0.3345,
+              "retrieval_rank": 10,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "1a767d05-986c-58bb-ad43-d437b46f5587",
+              "origin": "FLAT",
+              "final_fusion_score": 0.3058,
+              "retrieval_rank": 13,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "87a5582b-4c6e-5fd7-a47b-f281b538c892",
+              "origin": "FLAT",
+              "final_fusion_score": 0.3,
+              "retrieval_rank": 11,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "0acadc98-adb2-5cfb-a2f1-358a9b2b4b58",
+              "origin": "GRAPH_DISCOVERED",
+              "final_fusion_score": 0.295,
+              "retrieval_rank": null,
+              "graph_hops": 2,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "e799d6a0-51f4-5035-b308-32afa80cb86c",
+              "origin": "FLAT",
+              "final_fusion_score": 0.2747,
+              "retrieval_rank": 15,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "b63d6735-d1f0-55de-b1c5-114b4be46366",
+              "origin": "FLAT",
+              "final_fusion_score": 0.2739,
+              "retrieval_rank": 14,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "cdc2c3c2-a305-5b5d-ac89-2c45670c3060",
+              "origin": "FLAT",
+              "final_fusion_score": 0.2698,
+              "retrieval_rank": 17,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+              "origin": "FLAT",
+              "final_fusion_score": 0.26,
+              "retrieval_rank": 16,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "b8afe615-908d-5067-b054-511d8a9daece",
+              "origin": "FLAT",
+              "final_fusion_score": 0.2589,
+              "retrieval_rank": 19,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "ec401570-6515-5892-892e-4d85bc37dbbe",
+              "origin": "FLAT",
+              "final_fusion_score": 0.2379,
+              "retrieval_rank": 20,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "7aaff89e-34e7-5d4f-9cfa-463a074b3daf",
+              "origin": "FLAT",
+              "final_fusion_score": 0.237,
+              "retrieval_rank": 22,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "34824907-6b0f-53e8-a54a-93a80b822538",
+              "origin": "FLAT",
+              "final_fusion_score": 0.2303,
+              "retrieval_rank": 26,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "0dfd5d67-d1c2-55fc-bca5-eef2847529d3",
+              "origin": "FLAT",
+              "final_fusion_score": 0.2292,
+              "retrieval_rank": 24,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "afda0ce2-5795-51fd-908c-e3d948d9eeb9",
+              "origin": "FLAT",
+              "final_fusion_score": 0.2256,
+              "retrieval_rank": 25,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "d2d5ea38-4b88-5dec-a94d-baac60f7527e",
+              "origin": "FLAT",
+              "final_fusion_score": 0.225,
+              "retrieval_rank": 23,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8",
+              "origin": "FLAT",
+              "final_fusion_score": 0.2191,
+              "retrieval_rank": 27,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "1a794838-893a-5f02-8a1b-c62653cd54f5",
+              "origin": "FLAT",
+              "final_fusion_score": 0.2161,
+              "retrieval_rank": 28,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "71634669-f623-52f4-aa67-5d74080eea59",
+              "origin": "FLAT",
+              "final_fusion_score": 0.2106,
+              "retrieval_rank": 30,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "1460eac8-b506-52eb-a2c9-a49fe5ff8f3e",
+              "origin": "FLAT",
+              "final_fusion_score": 0.2069,
+              "retrieval_rank": 35,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "6388ee5b-1084-53e4-a173-6bf0c7bfcb6a",
+              "origin": "FLAT",
+              "final_fusion_score": 0.2056,
+              "retrieval_rank": 32,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "d488423e-4731-5708-9980-b8b4be02433a",
+              "origin": "FLAT",
+              "final_fusion_score": 0.2053,
+              "retrieval_rank": 29,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "b2e0c4e8-5b02-57bc-8834-4d30bb50d200",
+              "origin": "FLAT",
+              "final_fusion_score": 0.2032,
+              "retrieval_rank": 33,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "62db3c95-df36-5604-b09d-f1364facc9a1",
+              "origin": "FLAT",
+              "final_fusion_score": 0.201,
+              "retrieval_rank": 34,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "746f5549-a4ad-573b-8909-c6adcd9fe0e8",
+              "origin": "FLAT",
+              "final_fusion_score": 0.2,
+              "retrieval_rank": 31,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "8cb80e28-3483-56f6-814a-431f405edc83",
+              "origin": "FLAT",
+              "final_fusion_score": 0.1969,
+              "retrieval_rank": 36,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "7678f92b-e9d6-5772-8f09-e0d6c0da5e2e",
+              "origin": "FLAT",
+              "final_fusion_score": 0.1931,
+              "retrieval_rank": 38,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "6e51e66b-9290-55fa-a1d2-d76a433b3131",
+              "origin": "FLAT",
+              "final_fusion_score": 0.1913,
+              "retrieval_rank": 39,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "d95f3f87-05f4-5152-a089-bcb0bde3aec9",
+              "origin": "FLAT",
+              "final_fusion_score": 0.1896,
+              "retrieval_rank": 40,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "a0e4dc26-e6e3-5c14-9f6a-369f39c84aa6",
+              "origin": "FLAT",
+              "final_fusion_score": 0.1887,
+              "retrieval_rank": 46,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "f45a7c8b-e668-53c7-addc-a36296ba94c5",
+              "origin": "FLAT",
+              "final_fusion_score": 0.188,
+              "retrieval_rank": 41,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "32b7e03b-71aa-5682-9fd7-0466afb50e7b",
+              "origin": "FLAT",
+              "final_fusion_score": 0.187,
+              "retrieval_rank": 37,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "f0d1072b-ae74-5381-8c7f-1c42b3a4023f",
+              "origin": "FLAT",
+              "final_fusion_score": 0.1864,
+              "retrieval_rank": 42,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "5ae25004-bf6e-5035-a005-80a579006f6d",
+              "origin": "FLAT",
+              "final_fusion_score": 0.1849,
+              "retrieval_rank": 43,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "09195c0c-16c5-5143-9182-fdd845a18b1d",
+              "origin": "FLAT",
+              "final_fusion_score": 0.1838,
+              "retrieval_rank": 50,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "adb801f1-7bbf-5865-bf47-b3c4a45fc4a2",
+              "origin": "FLAT",
+              "final_fusion_score": 0.1835,
+              "retrieval_rank": 44,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "8b79e9d2-5a4f-5f3c-8a45-22d222a659ab",
+              "origin": "FLAT",
+              "final_fusion_score": 0.1821,
+              "retrieval_rank": 45,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "eb06a205-c80f-59ff-a1e4-098d94d89b30",
+              "origin": "FLAT",
+              "final_fusion_score": 0.1794,
+              "retrieval_rank": 47,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "3ee8ac30-cfa6-5872-96f9-6cf241020281",
+              "origin": "FLAT",
+              "final_fusion_score": 0.1782,
+              "retrieval_rank": 48,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            },
+            {
+              "evidence_id": "f4e026af-fb00-5b3f-9406-0db3941dbbf9",
+              "origin": "FLAT",
+              "final_fusion_score": 0.169,
+              "retrieval_rank": 49,
+              "graph_hops": null,
+              "reason_code": "BELOW_FUSION_BUDGET_CUTOFF"
+            }
+          ]
+        },
+        "INCLUDED": {
+          "count": 10,
+          "evidence_ids": [
+            "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+            "112171c3-76e6-523c-a544-986c28b45f0d",
+            "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+            "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+            "2607ebff-8e04-5b13-833d-5c08b61f35e9",
+            "bb1b1c64-c31b-5318-ae6e-b516c5552168",
+            "0a5c4772-00a4-5d95-9dbf-27e2c002b67a",
+            "7ae2b5f6-3e1c-5d3d-8912-2f176d7d4412",
+            "d0bf1ca8-cad8-5dfe-8171-1cc7fd724037",
+            "91448f00-5dd2-5e13-984e-af8ffed6f781"
+          ],
+          "by_origin": {
+            "FLAT_ONLY": [
+              "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+              "112171c3-76e6-523c-a544-986c28b45f0d",
+              "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+              "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+              "2607ebff-8e04-5b13-833d-5c08b61f35e9",
+              "bb1b1c64-c31b-5318-ae6e-b516c5552168",
+              "0a5c4772-00a4-5d95-9dbf-27e2c002b67a",
+              "7ae2b5f6-3e1c-5d3d-8912-2f176d7d4412",
+              "d0bf1ca8-cad8-5dfe-8171-1cc7fd724037",
+              "91448f00-5dd2-5e13-984e-af8ffed6f781"
+            ],
+            "KG_ONLY": [],
+            "DUAL_ORIGIN": [],
+            "UNKNOWN_ORIGIN": []
+          },
+          "excluded_evidence_items": []
+        },
+        "SERIALIZED": {
+          "verification_status": "VERIFIED",
+          "prompt_verification_method": "STRUCTURED_UNTRUSTED_BLOCK_JSON_PARSE",
+          "count": 10,
+          "evidence_ids": [
+            "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+            "112171c3-76e6-523c-a544-986c28b45f0d",
+            "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+            "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+            "2607ebff-8e04-5b13-833d-5c08b61f35e9",
+            "bb1b1c64-c31b-5318-ae6e-b516c5552168",
+            "0a5c4772-00a4-5d95-9dbf-27e2c002b67a",
+            "7ae2b5f6-3e1c-5d3d-8912-2f176d7d4412",
+            "d0bf1ca8-cad8-5dfe-8171-1cc7fd724037",
+            "91448f00-5dd2-5e13-984e-af8ffed6f781"
+          ],
+          "body_verified_evidence_ids": [
+            "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+            "112171c3-76e6-523c-a544-986c28b45f0d",
+            "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+            "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+            "2607ebff-8e04-5b13-833d-5c08b61f35e9",
+            "bb1b1c64-c31b-5318-ae6e-b516c5552168",
+            "0a5c4772-00a4-5d95-9dbf-27e2c002b67a",
+            "7ae2b5f6-3e1c-5d3d-8912-2f176d7d4412",
+            "d0bf1ca8-cad8-5dfe-8171-1cc7fd724037",
+            "91448f00-5dd2-5e13-984e-af8ffed6f781"
+          ],
+          "empty_body_ids": [],
+          "mismatched_body_ids": [],
+          "by_origin": {
+            "FLAT_ONLY": [
+              "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+              "112171c3-76e6-523c-a544-986c28b45f0d",
+              "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+              "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+              "2607ebff-8e04-5b13-833d-5c08b61f35e9",
+              "bb1b1c64-c31b-5318-ae6e-b516c5552168",
+              "0a5c4772-00a4-5d95-9dbf-27e2c002b67a",
+              "7ae2b5f6-3e1c-5d3d-8912-2f176d7d4412",
+              "d0bf1ca8-cad8-5dfe-8171-1cc7fd724037",
+              "91448f00-5dd2-5e13-984e-af8ffed6f781"
+            ],
+            "KG_ONLY": [],
+            "DUAL_ORIGIN": [],
+            "UNKNOWN_ORIGIN": []
+          },
+          "primary_invocation_id": "23ea5ded-53e6-466d-9924-2252d7e9c1b0",
+          "active_invocation_id": "23ea5ded-53e6-466d-9924-2252d7e9c1b0",
+          "active_invocation_source": "PRIMARY_DRAFT",
+          "stage8_outcome": "SUCCESS"
+        },
+        "CITED": {
+          "citation_status": "RECORDED",
+          "valid_cited_evidence_ids": [
+            "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+            "112171c3-76e6-523c-a544-986c28b45f0d",
+            "17b40ce1-c289-57b8-aeff-e7caf1090b2e"
+          ],
+          "by_origin": {
+            "FLAT_ONLY": [
+              "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+              "112171c3-76e6-523c-a544-986c28b45f0d",
+              "17b40ce1-c289-57b8-aeff-e7caf1090b2e"
+            ],
+            "KG_ONLY": [],
+            "DUAL_ORIGIN": [],
+            "UNKNOWN_ORIGIN": []
+          },
+          "unknown_or_invalid_citations": []
+        },
+        "VERIFIED": {
+          "spec_validation_status": "VERIFIED",
+          "verified_evidence_ids": [
+            "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+            "112171c3-76e6-523c-a544-986c28b45f0d",
+            "17b40ce1-c289-57b8-aeff-e7caf1090b2e"
+          ],
+          "by_origin": {
+            "FLAT_ONLY": [
+              "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+              "112171c3-76e6-523c-a544-986c28b45f0d",
+              "17b40ce1-c289-57b8-aeff-e7caf1090b2e"
+            ],
+            "KG_ONLY": [],
+            "DUAL_ORIGIN": [],
+            "UNKNOWN_ORIGIN": []
+          },
+          "unpromoted_evidence_statuses": {},
+          "accepted_claims_count": 4,
+          "rejected_claims_count": 0,
+          "accepted_claims_citing_origin_counts": {
+            "FLAT_ONLY": 4,
+            "KG_ONLY": 0,
+            "DUAL_ORIGIN": 0,
+            "UNKNOWN_ORIGIN": 0
+          },
+          "rejected_claims_citing_origin_counts": {
+            "FLAT_ONLY": 0,
+            "KG_ONLY": 0,
+            "DUAL_ORIGIN": 0,
+            "UNKNOWN_ORIGIN": 0
+          },
+          "claim_attributions": [
+            {
+              "component_type": "selection_condition",
+              "component_id": "sel_image",
+              "decision": "ACCEPTED",
+              "grounding_status": "SUPPORTED",
+              "cited_evidence_ids": [
+                "112171c3-76e6-523c-a544-986c28b45f0d"
+              ],
+              "evidence_details": [
+                {
+                  "evidence_id": "112171c3-76e6-523c-a544-986c28b45f0d",
+                  "origin": "FLAT_ONLY",
+                  "support_status": "SUPPORTS_CLAIM",
+                  "promoted_to_verified": true,
+                  "reason": "Evidence '112171c3-76e6-523c-a544-986c28b45f0d' content supports predicate 'Image contains powershell.exe'."
+                }
+              ],
+              "reason": "Field 'Image' validated against schema and supported by evidence ['112171c3-76e6-523c-a544-986c28b45f0d']"
+            },
+            {
+              "component_type": "selection_condition",
+              "component_id": "sel_nop",
+              "decision": "ACCEPTED",
+              "grounding_status": "SUPPORTED",
+              "cited_evidence_ids": [
+                "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a"
+              ],
+              "evidence_details": [
+                {
+                  "evidence_id": "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+                  "origin": "FLAT_ONLY",
+                  "support_status": "SUPPORTS_CLAIM",
+                  "promoted_to_verified": true,
+                  "reason": "Evidence '0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a' content supports predicate 'CommandLine contains -nop'."
+                }
+              ],
+              "reason": "Field 'CommandLine' validated against schema and supported by evidence ['0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a']"
+            },
+            {
+              "component_type": "selection_condition",
+              "component_id": "sel_hidden",
+              "decision": "ACCEPTED",
+              "grounding_status": "SUPPORTED",
+              "cited_evidence_ids": [
+                "17b40ce1-c289-57b8-aeff-e7caf1090b2e"
+              ],
+              "evidence_details": [
+                {
+                  "evidence_id": "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+                  "origin": "FLAT_ONLY",
+                  "support_status": "SUPPORTS_CLAIM",
+                  "promoted_to_verified": true,
+                  "reason": "Evidence '17b40ce1-c289-57b8-aeff-e7caf1090b2e' content supports predicate 'CommandLine contains hidden'."
+                }
+              ],
+              "reason": "Field 'CommandLine' validated against schema and supported by evidence ['17b40ce1-c289-57b8-aeff-e7caf1090b2e']"
+            },
+            {
+              "component_type": "log_source",
+              "component_id": "log_source",
+              "decision": "ACCEPTED",
+              "grounding_status": "SUPPORTED",
+              "cited_evidence_ids": [
+                "112171c3-76e6-523c-a544-986c28b45f0d"
+              ],
+              "evidence_details": [
+                {
+                  "evidence_id": "112171c3-76e6-523c-a544-986c28b45f0d",
+                  "origin": "FLAT_ONLY",
+                  "support_status": "NOT_VERIFIABLE",
+                  "promoted_to_verified": false,
+                  "reason": "Existing C8 log_source check validates context log sources globally rather than individual source_evidence_ids."
+                }
+              ],
+              "reason": "Log source is grounded in authoritative context."
+            }
+          ]
+        },
+        "invocations": {
+          "active_invocation_source": "PRIMARY_DRAFT",
+          "primary": {
+            "invocation_id": "23ea5ded-53e6-466d-9924-2252d7e9c1b0",
+            "invocation_purpose": "SPEC_DRAFT",
+            "serialized_status": "VERIFIED",
+            "serialized_evidence_ids": [
+              "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+              "112171c3-76e6-523c-a544-986c28b45f0d",
+              "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+              "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+              "2607ebff-8e04-5b13-833d-5c08b61f35e9",
+              "bb1b1c64-c31b-5318-ae6e-b516c5552168",
+              "0a5c4772-00a4-5d95-9dbf-27e2c002b67a",
+              "7ae2b5f6-3e1c-5d3d-8912-2f176d7d4412",
+              "d0bf1ca8-cad8-5dfe-8171-1cc7fd724037",
+              "91448f00-5dd2-5e13-984e-af8ffed6f781"
+            ],
+            "citation_status": "RECORDED"
+          },
+          "repair": {
+            "executed": false,
+            "status": "NOT_APPLICABLE_DISABLED_BY_POLICY"
+          }
+        }
+      },
+      "per_case_reservations": 1,
+      "per_case_actual_transport_dispatches": 1,
+      "responses_received": 1,
+      "actual_external_dispatch_count": 1,
+      "mock_dispatch_count": 0,
+      "token_usage": "NOT_RECORDED",
+      "outcome_classification": "COMPLETED_RULE_READY",
+      "fatal_abort_classification": null,
+      "scientific_cohort_eligible": false,
+      "evidence_scope": "MULTI_CATEGORY_INTEGRATION_DIAGNOSTIC_ONLY"
+    },
+    {
+      "slot": "P02",
+      "source_ticket_id": "TICKET-DS-003",
+      "ticket_uuid": "2bfa1c82-f50c-5f65-802f-c4e2a6e07788",
+      "raw_input_hash": "db058e39a535cca3d4a839cd2d938ebdb8800baeb570aad7cb4c20dc21c57e0a",
+      "expected_category": "network_connection",
+      "staging_db_path": "C:\\Users\\Legion\\AppData\\Local\\Temp\\wp02a4_b2_mc_pilot_5e74229d_4w6mhzs8\\pilot_staging.db",
+      "generation_run_id": "9fac5059-9604-44a4-83f3-c1a98649531d",
+      "specification_id": null,
+      "invocation_id": "6a321ab1-5814-478c-a6f3-ba08b163ea7e",
+      "provider_attempt_ids": [
+        "6a321ab1-5814-478c-a6f3-ba08b163ea7e"
+      ],
+      "deterministic_revision_attempt_ids": [],
+      "provider_request_id": "req_01m904g6g2ezzv0zhar69qggrh",
+      "actual_endpoint": "https://api.groq.com/openai/v1",
+      "transport_provenance": "OFFICIAL_VENDOR_TRANSPORT_PENDING_OR_UNCORROBORATED",
+      "actual_external_execution_verified": false,
+      "requested_model": "openai/gpt-oss-20b",
+      "runtime_model": "NOT_RECORDED",
+      "model_mismatch": null,
+      "expected_request_fingerprint_sha256": "7707e9371118e280b50ab7d8f3ba56b2733a67ee5c7f9387d5aff564c017e9d8",
+      "observed_request_fingerprint_sha256": "7707e9371118e280b50ab7d8f3ba56b2733a67ee5c7f9387d5aff564c017e9d8",
+      "persisted_request_fingerprint_sha256": "7707e9371118e280b50ab7d8f3ba56b2733a67ee5c7f9387d5aff564c017e9d8",
+      "http_status": 429,
+      "sanitized_error_classification": "QUOTA_EXHAUSTED",
+      "json_parse_status": "NOT_EXECUTED_HTTP_REJECTED",
+      "pydantic_validation_status": "NOT_EXECUTED_HTTP_REJECTED",
+      "constraints_c1_to_c10": "NOT_RECORDED",
+      "revision_status": "NONE",
+      "revision_transformations": [],
+      "revision_original_draft_sha256": [],
+      "final_spec_status": "NOT_RECORDED",
+      "sigma_compilation_status": "NOT_RECORDED",
+      "sigma_conformance_status": "NOT_RECORDED",
+      "final_workflow_status": "FAILED",
+      "final_workflow_stage": "DRAFT_GENERATED",
+      "error_code": "LLM_DRAFT_FAILED",
+      "rule_id": null,
+      "kg_lineage": "NOT_RECORDED",
+      "per_case_reservations": 1,
+      "per_case_actual_transport_dispatches": 1,
+      "responses_received": 1,
+      "actual_external_dispatch_count": 1,
+      "mock_dispatch_count": 0,
+      "token_usage": "NOT_RECORDED",
+      "outcome_classification": "FAILED_PROVIDER_OR_SCHEMA",
+      "fatal_abort_classification": null,
+      "scientific_cohort_eligible": false,
+      "evidence_scope": "MULTI_CATEGORY_INTEGRATION_DIAGNOSTIC_ONLY"
+    },
+    {
+      "slot": "P03",
+      "source_ticket_id": "PILOT-B2-P02-FILE",
+      "ticket_uuid": "tk-p03-pilot-b2-p02-file",
+      "raw_input_hash": "8001033a0225c054a2d71bbf319c6126b3fad64b9476f103e63ccc2029ed74b0",
+      "expected_category": "file_event",
+      "staging_db_path": "C:\\Users\\Legion\\AppData\\Local\\Temp\\wp02a4_b2_mc_pilot_5e74229d_4w6mhzs8\\pilot_staging.db",
+      "generation_run_id": "67ed219b-1011-493b-9e64-70827f232d58",
+      "specification_id": null,
+      "invocation_id": "f306c9b3-6f5a-49e1-8295-c15e3ef803e9",
+      "provider_attempt_ids": [
+        "f306c9b3-6f5a-49e1-8295-c15e3ef803e9"
+      ],
+      "deterministic_revision_attempt_ids": [],
+      "provider_request_id": "req_01m904g7x7ec1t0gyp3hspe4s5",
+      "actual_endpoint": "https://api.groq.com/openai/v1",
+      "transport_provenance": "OFFICIAL_VENDOR_TRANSPORT_PENDING_OR_UNCORROBORATED",
+      "actual_external_execution_verified": false,
+      "requested_model": "openai/gpt-oss-20b",
+      "runtime_model": "NOT_RECORDED",
+      "model_mismatch": null,
+      "expected_request_fingerprint_sha256": "7a1bf530df569805b44f11e8f61e9bba4d6f5039196365d909879478c308aa2c",
+      "observed_request_fingerprint_sha256": "7a1bf530df569805b44f11e8f61e9bba4d6f5039196365d909879478c308aa2c",
+      "persisted_request_fingerprint_sha256": "7a1bf530df569805b44f11e8f61e9bba4d6f5039196365d909879478c308aa2c",
+      "http_status": 429,
+      "sanitized_error_classification": "QUOTA_EXHAUSTED",
+      "json_parse_status": "NOT_EXECUTED_HTTP_REJECTED",
+      "pydantic_validation_status": "NOT_EXECUTED_HTTP_REJECTED",
+      "constraints_c1_to_c10": "NOT_RECORDED",
+      "revision_status": "NONE",
+      "revision_transformations": [],
+      "revision_original_draft_sha256": [],
+      "final_spec_status": "NOT_RECORDED",
+      "sigma_compilation_status": "NOT_RECORDED",
+      "sigma_conformance_status": "NOT_RECORDED",
+      "final_workflow_status": "FAILED",
+      "final_workflow_stage": "DRAFT_GENERATED",
+      "error_code": "LLM_DRAFT_FAILED",
+      "rule_id": null,
+      "kg_lineage": "NOT_RECORDED",
+      "per_case_reservations": 1,
+      "per_case_actual_transport_dispatches": 1,
+      "responses_received": 1,
+      "actual_external_dispatch_count": 1,
+      "mock_dispatch_count": 0,
+      "token_usage": "NOT_RECORDED",
+      "outcome_classification": "FAILED_PROVIDER_OR_SCHEMA",
+      "fatal_abort_classification": null,
+      "scientific_cohort_eligible": false,
+      "evidence_scope": "MULTI_CATEGORY_INTEGRATION_DIAGNOSTIC_ONLY"
+    },
+    {
+      "slot": "P04",
+      "source_ticket_id": "PILOT-B2-P03-REG",
+      "ticket_uuid": "tk-p04-pilot-b2-p03-reg",
+      "raw_input_hash": "296caf4c77f58f96265ca507875625ce428cb5b1e342cac84a9ccdbf0b6fdd9e",
+      "expected_category": "registry_event",
+      "staging_db_path": "C:\\Users\\Legion\\AppData\\Local\\Temp\\wp02a4_b2_mc_pilot_5e74229d_4w6mhzs8\\pilot_staging.db",
+      "generation_run_id": "cf48655c-cf30-414c-b90b-64bb15153ddb",
+      "specification_id": null,
+      "invocation_id": "61f0314b-b454-440a-8089-486d517d6079",
+      "provider_attempt_ids": [
+        "61f0314b-b454-440a-8089-486d517d6079"
+      ],
+      "deterministic_revision_attempt_ids": [],
+      "provider_request_id": "req_01m904g9edeerar9kh1hrm6fbb",
+      "actual_endpoint": "https://api.groq.com/openai/v1",
+      "transport_provenance": "OFFICIAL_VENDOR_TRANSPORT_PENDING_OR_UNCORROBORATED",
+      "actual_external_execution_verified": false,
+      "requested_model": "openai/gpt-oss-20b",
+      "runtime_model": "NOT_RECORDED",
+      "model_mismatch": null,
+      "expected_request_fingerprint_sha256": "a4fdfa15ba748df57e15eaa3f1bab2e60b18a8b5f76dd9b177fde9c22e6a1d6c",
+      "observed_request_fingerprint_sha256": "a4fdfa15ba748df57e15eaa3f1bab2e60b18a8b5f76dd9b177fde9c22e6a1d6c",
+      "persisted_request_fingerprint_sha256": "a4fdfa15ba748df57e15eaa3f1bab2e60b18a8b5f76dd9b177fde9c22e6a1d6c",
+      "http_status": 429,
+      "sanitized_error_classification": "QUOTA_EXHAUSTED",
+      "json_parse_status": "NOT_EXECUTED_HTTP_REJECTED",
+      "pydantic_validation_status": "NOT_EXECUTED_HTTP_REJECTED",
+      "constraints_c1_to_c10": "NOT_RECORDED",
+      "revision_status": "NONE",
+      "revision_transformations": [],
+      "revision_original_draft_sha256": [],
+      "final_spec_status": "NOT_RECORDED",
+      "sigma_compilation_status": "NOT_RECORDED",
+      "sigma_conformance_status": "NOT_RECORDED",
+      "final_workflow_status": "FAILED",
+      "final_workflow_stage": "DRAFT_GENERATED",
+      "error_code": "LLM_DRAFT_FAILED",
+      "rule_id": null,
+      "kg_lineage": "NOT_RECORDED",
+      "per_case_reservations": 1,
+      "per_case_actual_transport_dispatches": 1,
+      "responses_received": 1,
+      "actual_external_dispatch_count": 1,
+      "mock_dispatch_count": 0,
+      "token_usage": "NOT_RECORDED",
+      "outcome_classification": "FAILED_PROVIDER_OR_SCHEMA",
+      "fatal_abort_classification": null,
+      "scientific_cohort_eligible": false,
+      "evidence_scope": "MULTI_CATEGORY_INTEGRATION_DIAGNOSTIC_ONLY"
+    },
+    {
+      "slot": "P05",
+      "source_ticket_id": "PILOT-B2-P04-DNS",
+      "ticket_uuid": "tk-p05-pilot-b2-p04-dns",
+      "raw_input_hash": "6ff8ce2d23624e9fd4f0f585c0cd1ca41e0d64d9ecc7f924fdcaa1543dd95ea2",
+      "expected_category": "dns_query",
+      "staging_db_path": "C:\\Users\\Legion\\AppData\\Local\\Temp\\wp02a4_b2_mc_pilot_5e74229d_4w6mhzs8\\pilot_staging.db",
+      "generation_run_id": "f68280b4-d589-4969-9bfe-dc3b29d5bcb5",
+      "specification_id": null,
+      "invocation_id": "9fbc3ef5-a5ab-44a7-bb0a-9ff3b80978a4",
+      "provider_attempt_ids": [
+        "9fbc3ef5-a5ab-44a7-bb0a-9ff3b80978a4"
+      ],
+      "deterministic_revision_attempt_ids": [],
+      "provider_request_id": "req_01m904gagges19w5c457j0ed3g",
+      "actual_endpoint": "https://api.groq.com/openai/v1",
+      "transport_provenance": "OFFICIAL_VENDOR_TRANSPORT_PENDING_OR_UNCORROBORATED",
+      "actual_external_execution_verified": false,
+      "requested_model": "openai/gpt-oss-20b",
+      "runtime_model": "NOT_RECORDED",
+      "model_mismatch": null,
+      "expected_request_fingerprint_sha256": "40f36b2fdc0a0b4b417e4edb296a38e5c444ef868b0deefaeab236114735e59d",
+      "observed_request_fingerprint_sha256": "40f36b2fdc0a0b4b417e4edb296a38e5c444ef868b0deefaeab236114735e59d",
+      "persisted_request_fingerprint_sha256": "40f36b2fdc0a0b4b417e4edb296a38e5c444ef868b0deefaeab236114735e59d",
+      "http_status": 429,
+      "sanitized_error_classification": "QUOTA_EXHAUSTED",
+      "json_parse_status": "NOT_EXECUTED_HTTP_REJECTED",
+      "pydantic_validation_status": "NOT_EXECUTED_HTTP_REJECTED",
+      "constraints_c1_to_c10": "NOT_RECORDED",
+      "revision_status": "NONE",
+      "revision_transformations": [],
+      "revision_original_draft_sha256": [],
+      "final_spec_status": "NOT_RECORDED",
+      "sigma_compilation_status": "NOT_RECORDED",
+      "sigma_conformance_status": "NOT_RECORDED",
+      "final_workflow_status": "FAILED",
+      "final_workflow_stage": "DRAFT_GENERATED",
+      "error_code": "LLM_DRAFT_FAILED",
+      "rule_id": null,
+      "kg_lineage": "NOT_RECORDED",
+      "per_case_reservations": 1,
+      "per_case_actual_transport_dispatches": 1,
+      "responses_received": 1,
+      "actual_external_dispatch_count": 1,
+      "mock_dispatch_count": 0,
+      "token_usage": "NOT_RECORDED",
+      "outcome_classification": "FAILED_PROVIDER_OR_SCHEMA",
+      "fatal_abort_classification": null,
+      "scientific_cohort_eligible": false,
+      "evidence_scope": "MULTI_CATEGORY_INTEGRATION_DIAGNOSTIC_ONLY"
+    },
+    {
+      "slot": "P06",
+      "source_ticket_id": "PILOT-MC-P06-ACCESS",
+      "ticket_uuid": "tk-p06-pilot-mc-p06-access",
+      "raw_input_hash": "68fd015521695c7535308f70442fa9a676c8466865377ea5b6ddea2fe3f084d4",
+      "expected_category": "process_access",
+      "staging_db_path": "C:\\Users\\Legion\\AppData\\Local\\Temp\\wp02a4_b2_mc_pilot_5e74229d_4w6mhzs8\\pilot_staging.db",
+      "generation_run_id": "b1714d07-75d7-4f89-a256-c712a94e4a13",
+      "specification_id": null,
+      "invocation_id": "357192ea-e91e-4b42-97e7-3ef446efa531",
+      "provider_attempt_ids": [
+        "357192ea-e91e-4b42-97e7-3ef446efa531"
+      ],
+      "deterministic_revision_attempt_ids": [],
+      "provider_request_id": "req_01m904gbyhekmspm4h1wsr84yp",
+      "actual_endpoint": "https://api.groq.com/openai/v1",
+      "transport_provenance": "OFFICIAL_VENDOR_TRANSPORT_PENDING_OR_UNCORROBORATED",
+      "actual_external_execution_verified": false,
+      "requested_model": "openai/gpt-oss-20b",
+      "runtime_model": "NOT_RECORDED",
+      "model_mismatch": null,
+      "expected_request_fingerprint_sha256": "abc9c2713579cbbd0c8bb8aa1cc6fd917aa3d975f50725eadd2b62844dedeea9",
+      "observed_request_fingerprint_sha256": "abc9c2713579cbbd0c8bb8aa1cc6fd917aa3d975f50725eadd2b62844dedeea9",
+      "persisted_request_fingerprint_sha256": "abc9c2713579cbbd0c8bb8aa1cc6fd917aa3d975f50725eadd2b62844dedeea9",
+      "http_status": 429,
+      "sanitized_error_classification": "QUOTA_EXHAUSTED",
+      "json_parse_status": "NOT_EXECUTED_HTTP_REJECTED",
+      "pydantic_validation_status": "NOT_EXECUTED_HTTP_REJECTED",
+      "constraints_c1_to_c10": "NOT_RECORDED",
+      "revision_status": "NONE",
+      "revision_transformations": [],
+      "revision_original_draft_sha256": [],
+      "final_spec_status": "NOT_RECORDED",
+      "sigma_compilation_status": "NOT_RECORDED",
+      "sigma_conformance_status": "NOT_RECORDED",
+      "final_workflow_status": "FAILED",
+      "final_workflow_stage": "DRAFT_GENERATED",
+      "error_code": "LLM_DRAFT_FAILED",
+      "rule_id": null,
+      "kg_lineage": "NOT_RECORDED",
+      "per_case_reservations": 1,
+      "per_case_actual_transport_dispatches": 1,
+      "responses_received": 1,
+      "actual_external_dispatch_count": 1,
+      "mock_dispatch_count": 0,
+      "token_usage": "NOT_RECORDED",
+      "outcome_classification": "FAILED_PROVIDER_OR_SCHEMA",
+      "fatal_abort_classification": null,
+      "scientific_cohort_eligible": false,
+      "evidence_scope": "MULTI_CATEGORY_INTEGRATION_DIAGNOSTIC_ONLY"
+    },
+    {
+      "slot": "N01",
+      "source_ticket_id": "PILOT-B2-N01-NEG",
+      "ticket_uuid": "tk-n01-pilot-b2-n01-neg",
+      "raw_input_hash": "bc46fdbc43cb5a973275336c8bec76f2efdf44ce95191a039e364cd8622b4f3a",
+      "expected_category": "none",
+      "staging_db_path": "C:\\Users\\Legion\\AppData\\Local\\Temp\\wp02a4_b2_mc_pilot_5e74229d_4w6mhzs8\\pilot_staging.db",
+      "generation_run_id": "ca92e487-fbf8-4ee1-a0cf-f08ea1a8e6b5",
+      "specification_id": null,
+      "invocation_id": "NOT_RECORDED",
+      "provider_attempt_ids": [],
+      "deterministic_revision_attempt_ids": [],
+      "provider_request_id": "NOT_RECORDED",
+      "actual_endpoint": "NOT_RECORDED",
+      "transport_provenance": "NOT_RECORDED",
+      "actual_external_execution_verified": false,
+      "requested_model": "NOT_RECORDED",
+      "runtime_model": "NOT_RECORDED",
+      "model_mismatch": null,
+      "expected_request_fingerprint_sha256": null,
+      "observed_request_fingerprint_sha256": null,
+      "persisted_request_fingerprint_sha256": "NOT_RECORDED",
+      "http_status": null,
+      "sanitized_error_classification": "APPLICATION_INTEGRATION_BLOCKER",
+      "json_parse_status": "NOT_EXECUTED_NO_RESPONSE",
+      "pydantic_validation_status": "NOT_EXECUTED_NO_RESPONSE",
+      "constraints_c1_to_c10": "NOT_RECORDED",
+      "revision_status": "NONE",
+      "revision_transformations": [],
+      "revision_original_draft_sha256": [],
+      "final_spec_status": "NOT_RECORDED",
+      "sigma_compilation_status": "NOT_RECORDED",
+      "sigma_conformance_status": "NOT_RECORDED",
+      "final_workflow_status": "FAILED",
+      "final_workflow_stage": "CONTEXT_BUILT",
+      "error_code": "APPLICATION_INTEGRATION_BLOCKER",
+      "rule_id": null,
+      "kg_lineage": "NOT_RECORDED",
+      "per_case_reservations": 0,
+      "per_case_actual_transport_dispatches": 0,
+      "responses_received": 0,
+      "actual_external_dispatch_count": 0,
+      "mock_dispatch_count": 0,
+      "token_usage": "NOT_RECORDED",
+      "outcome_classification": "BLOCKED_NEGATIVE_CONTROL",
+      "fatal_abort_classification": null,
+      "scientific_cohort_eligible": false,
+      "evidence_scope": "MULTI_CATEGORY_INTEGRATION_DIAGNOSTIC_ONLY"
+    }
+  ],
+  "timestamp_utc": "2026-12-04T09:00:03.540180+00:00",
+  "protected_artifacts": {
+    "total": 911,
+    "matched": 911,
+    "modified": [],
+    "missing": [],
+    "ok": true
+  },
+  "historical_evidence": {
+    "ok": true,
+    "matched": 10,
+    "total": 10,
+    "mismatches": []
+  }
+}

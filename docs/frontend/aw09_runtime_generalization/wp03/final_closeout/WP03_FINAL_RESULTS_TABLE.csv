@@ -1,0 +1,9 @@
+stage,mode,requests,http_200,verified_compiled,rejected_or_failed,abstentions,replay_tp_fp_tn_fn,notes
+1_groq_original,LIVE_REMOTE,3,1,0,3,0,N/A,"1 TRANSPORT_ERROR, 1 HTTP 400, 1 length truncation"
+2_local_baseline_v1,LIVE_LOCAL,32,32,0,31,1,N/A,16 M2/M3 pairs; Level 1 human adjudication pending
+3_recovery_v21_live_orig,LIVE_LOCAL,2,1,0,2,0,N/A,M2 HTTP 500 CPU_REPACK; M3 recovered offline as VERIFICATION_REJECTED
+3b_recovery_v21_m2_rep01,LIVE_LOCAL,1,1,0,1,0,N/A,DetectionSpecValidator VERIFIED; C0 2x NO_ATOMIC_PREDICATE_SUPPORT
+4_recovery_v21_reprocess,OFFLINE_REPROCESS,32,32,0,31,1,N/A,62 unsafe repairs rolled back; fail-closed preserved
+5_gsel_v1_live,LIVE_LOCAL,2,2,0,2,0,N/A,Both selected valid IDs; MATERIALIZATION_REJECTED (MISSING_LOG_SOURCE_CATEGORY)
+6_gsel_v1_offline_recovery,OFFLINE_RECOVERY,2,2,2,0,0,N/A,deterministic_v1 logsource resolution -> C0+Validator+Compiler+pySigma PASS
+7_gsel_v1_controlled_replay,BACKEND_REPLAY,2,2,2,0,0,2/0/3/0,"14 events (SGD212_001 excluded); 5 determinate, 5 INDETERMINATE, 2 BOUNDARY NO_MATCH, 2 SKIPPED"

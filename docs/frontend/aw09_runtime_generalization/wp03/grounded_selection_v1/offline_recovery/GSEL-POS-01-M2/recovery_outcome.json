@@ -1,0 +1,237 @@
+{
+  "recovered_request_id": "GSEL-POS-01-M2",
+  "recovery_mode": "OFFLINE_DETERMINISTIC_LOGSOURCE_RESOLUTION_V1_ZERO_INFERENCE",
+  "original_raw_capture_sha256": "a8a56281efb3852d534e4c6e05e5955889a147cd18e98ed466c001f4c8a81648",
+  "original_outcome_status": "MATERIALIZATION_REJECTED",
+  "original_parsed_selection": {
+    "title": "Predicate selection for Sysmon powershell event",
+    "detection_objective": "Detect process creation of powershell.exe with -enc parameter",
+    "log_source_category": null,
+    "log_source_product": null,
+    "selected_predicate_ids": [
+      "pred_ba1f5799153c",
+      "pred_a3645bb7430c"
+    ],
+    "condition": "(pred_ba1f5799153c and pred_a3645bb7430c)",
+    "attack_techniques": [],
+    "rationale": "Both Image and CommandLine fields are required and supported by the registry.",
+    "model_confidence": 0.5,
+    "limitations": [],
+    "abstain": false
+  },
+  "logsource_resolutions": [
+    {
+      "field": "log_source.category",
+      "before": null,
+      "after": "process_creation",
+      "evidence_source": [
+        "tel-v21-sgd212_001"
+      ],
+      "resolution_policy": "deterministic_v1"
+    },
+    {
+      "field": "log_source.product",
+      "before": null,
+      "after": "windows",
+      "evidence_source": "ticket.platform/detection_context.platforms",
+      "resolution_policy": "deterministic_v1"
+    }
+  ],
+  "recovery_outcome": {
+    "status": "VERIFIED_AND_COMPILED",
+    "materialization_errors": [],
+    "logsource_resolutions": [
+      {
+        "field": "log_source.category",
+        "before": null,
+        "after": "process_creation",
+        "evidence_source": [
+          "tel-v21-sgd212_001"
+        ],
+        "resolution_policy": "deterministic_v1"
+      },
+      {
+        "field": "log_source.product",
+        "before": null,
+        "after": "windows",
+        "evidence_source": "ticket.platform/detection_context.platforms",
+        "resolution_policy": "deterministic_v1"
+      }
+    ],
+    "materialized_spec": {
+      "spec_version": "1.0",
+      "ticket_id": "CONTROLLED_SYNTHETIC_CASE_01_POWERSHELL",
+      "evidence_bundle_id": "bundle-synth-case01-m2",
+      "title": "Predicate selection for Sysmon powershell event",
+      "detection_objective": "Detect process creation of powershell.exe with -enc parameter",
+      "attack_techniques": [],
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows",
+        "service": null,
+        "dataset": null,
+        "source_evidence_ids": [
+          "tel-v21-sgd212_001"
+        ]
+      },
+      "required_fields": [
+        "Image",
+        "CommandLine"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "pred_ba1f5799153c",
+          "field": "Image",
+          "operator": "equals",
+          "value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "evidence_ids": [
+            "tel-v21-sgd212_001"
+          ],
+          "rationale": "Materialized from grounded registry pred_ba1f5799153c"
+        },
+        {
+          "selection_id": "pred_a3645bb7430c",
+          "field": "CommandLine",
+          "operator": "equals",
+          "value": "powershell.exe -enc TESTDATA",
+          "evidence_ids": [
+            "tel-v21-sgd212_001"
+          ],
+          "rationale": "Materialized from grounded registry pred_a3645bb7430c"
+        }
+      ],
+      "filters": [],
+      "condition": "(pred_ba1f5799153c and pred_a3645bb7430c)",
+      "rationale": "Both Image and CommandLine fields are required and supported by the registry.",
+      "evidence_ids": [
+        "tel-v21-sgd212_001"
+      ],
+      "confidence": 0.0,
+      "model_confidence": 0.5,
+      "validated_confidence": null,
+      "limitations": [],
+      "validation_status": "VERIFIED",
+      "validation_messages": [],
+      "generated_at": null
+    },
+    "verification_result": {
+      "c0_accepted": true,
+      "c0_status": "SUPPORTED",
+      "c0_violations": [],
+      "incident_applicable": true,
+      "spec_validator_status": "VERIFIED",
+      "spec_validator_messages": [],
+      "pysigma_validation": {
+        "passed": true,
+        "pysigma_parse_status": "PASS",
+        "condition_validation_status": "PASS",
+        "core_validator_status": "PASS",
+        "errors": [],
+        "warnings": []
+      }
+    },
+    "compiler_invoked": true,
+    "sigma_compilation": {
+      "status": "COMPILED",
+      "rule": {
+        "title": "Predicate selection for Sysmon powershell event",
+        "id": "d5352e86-3239-56ed-a188-08cb5967e9f8",
+        "status": "experimental",
+        "description": "Detect process creation of powershell.exe with -enc parameter",
+        "references": [],
+        "author": "CTI-Detection-Engineering-Pipeline",
+        "date": null,
+        "tags": [],
+        "logsource": {
+          "category": "process_creation",
+          "product": "windows",
+          "service": null,
+          "definition": null
+        },
+        "detection": {
+          "selections": {
+            "pred_ba1f5799153c": {
+              "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+            },
+            "pred_a3645bb7430c": {
+              "CommandLine": "powershell.exe -enc TESTDATA"
+            }
+          },
+          "condition": "(pred_ba1f5799153c and pred_a3645bb7430c)"
+        },
+        "falsepositives": null,
+        "level": "informational"
+      },
+      "yaml_rule": "title: Predicate selection for Sysmon powershell event\nid: d5352e86-3239-56ed-a188-08cb5967e9f8\nstatus: experimental\ndescription: Detect process creation of powershell.exe with -enc parameter\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  pred_a3645bb7430c:\n    CommandLine: powershell.exe -enc TESTDATA\n  pred_ba1f5799153c:\n    Image: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n  condition: (pred_ba1f5799153c and pred_a3645bb7430c)\nlevel: informational\n",
+      "manifest": {
+        "rule_id": "d5352e86-3239-56ed-a188-08cb5967e9f8",
+        "ticket_id": "CONTROLLED_SYNTHETIC_CASE_01_POWERSHELL",
+        "evidence_bundle_id": "bundle-synth-case01-m2",
+        "spec_hash": "dcb147020c842ae9abed3f123612d687ced96c5b6bf654f04fa7cc367f7c4570",
+        "predicate_mappings": [
+          {
+            "sigma_selection_id": "pred_ba1f5799153c",
+            "field": "Image",
+            "modifier": null,
+            "value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "specification_path": "selection_conditions[0]",
+            "evidence_ids": [
+              "tel-v21-sgd212_001"
+            ],
+            "rationale": "Materialized from grounded registry pred_ba1f5799153c",
+            "spec_field": "Image",
+            "sigma_field": "Image",
+            "spec_operator": "equals",
+            "sigma_modifier": null,
+            "spec_value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "sigma_value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+          },
+          {
+            "sigma_selection_id": "pred_a3645bb7430c",
+            "field": "CommandLine",
+            "modifier": null,
+            "value": "powershell.exe -enc TESTDATA",
+            "specification_path": "selection_conditions[1]",
+            "evidence_ids": [
+              "tel-v21-sgd212_001"
+            ],
+            "rationale": "Materialized from grounded registry pred_a3645bb7430c",
+            "spec_field": "CommandLine",
+            "sigma_field": "CommandLine",
+            "spec_operator": "equals",
+            "sigma_modifier": null,
+            "spec_value": "powershell.exe -enc TESTDATA",
+            "sigma_value": "powershell.exe -enc TESTDATA"
+          }
+        ],
+        "attack_tag_mappings": {},
+        "logsource_mapping": {
+          "category": "process_creation",
+          "product": "windows"
+        },
+        "limitations": [],
+        "diagnostic_preview": false,
+        "compiled_at": null,
+        "yaml_hash": "06427a5d08ec08e70866fb02a43a7a671212b7a14cb5a91f76dc59a20b744a9f",
+        "spec_sha256": "dcb147020c842ae9abed3f123612d687ced96c5b6bf654f04fa7cc367f7c4570",
+        "yaml_sha256": "06427a5d08ec08e70866fb02a43a7a671212b7a14cb5a91f76dc59a20b744a9f",
+        "condition_mapping": {
+          "spec_condition": "(pred_ba1f5799153c and pred_a3645bb7430c)",
+          "sigma_condition": "(pred_ba1f5799153c and pred_a3645bb7430c)"
+        },
+        "compiler_version": "v1.0.0-deterministic"
+      },
+      "issues": [],
+      "spec_hash": "dcb147020c842ae9abed3f123612d687ced96c5b6bf654f04fa7cc367f7c4570",
+      "rule_hash": "06427a5d08ec08e70866fb02a43a7a671212b7a14cb5a91f76dc59a20b744a9f"
+    },
+    "pysigma_validation": {
+      "passed": true,
+      "pysigma_parse_status": "PASS",
+      "condition_validation_status": "PASS",
+      "core_validator_status": "PASS",
+      "errors": [],
+      "warnings": []
+    }
+  }
+}

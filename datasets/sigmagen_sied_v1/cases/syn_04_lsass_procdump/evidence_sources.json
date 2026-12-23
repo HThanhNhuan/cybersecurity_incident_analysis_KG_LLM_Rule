@@ -1,0 +1,172 @@
+{
+  "case_id": "syn_04_lsass_procdump",
+  "source_metadata": {
+    "source_name": "sigmagen_sied_v1_synthetic",
+    "protocol": "SIED_V1_FROZEN_SYNTHETIC_PROTOCOL",
+    "inert": true
+  },
+  "generation_observations": [
+    {
+      "event_uid": "SYN04_GEN_01",
+      "original_record": {
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Tools\\procdump.exe",
+        "CommandLine": "procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp"
+      },
+      "normalized_record": {
+        "event_uid": "SYN04_GEN_01",
+        "logsource_category": "process_creation",
+        "platform": "windows",
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Tools\\procdump.exe",
+        "CommandLine": "procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp"
+      },
+      "sigmagen_observation_record": {
+        "evidence_id": "tel-sied-syn04_gen_01",
+        "source": "sigmagen_sied_v1_synthetic",
+        "source_record_id": "SYN04_GEN_01",
+        "evidence_role": "observation",
+        "evidence_type": "indicator",
+        "origin": "FLAT_ONLY",
+        "canonical_text": "Sysmon process_creation observed Image = \"C:\\Tools\\procdump.exe\" and CommandLine = \"procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp\"",
+        "raw_value": "Sysmon process_creation observed Image = \"C:\\Tools\\procdump.exe\" and CommandLine = \"procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp\"",
+        "provenance": {
+          "case_id": "syn_04_lsass_procdump",
+          "event_uid": "SYN04_GEN_01",
+          "source_name": "sigmagen_sied_v1_synthetic",
+          "protocol": "SIED_V1_FROZEN_SYNTHETIC_PROTOCOL",
+          "inert": true
+        }
+      }
+    },
+    {
+      "event_uid": "SYN04_GEN_02",
+      "original_record": {
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Users\\Public\\procdump64.exe",
+        "CommandLine": "procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp"
+      },
+      "normalized_record": {
+        "event_uid": "SYN04_GEN_02",
+        "logsource_category": "process_creation",
+        "platform": "windows",
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Users\\Public\\procdump64.exe",
+        "CommandLine": "procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp"
+      },
+      "sigmagen_observation_record": {
+        "evidence_id": "tel-sied-syn04_gen_02",
+        "source": "sigmagen_sied_v1_synthetic",
+        "source_record_id": "SYN04_GEN_02",
+        "evidence_role": "observation",
+        "evidence_type": "indicator",
+        "origin": "FLAT_ONLY",
+        "canonical_text": "Sysmon process_creation observed Image = \"C:\\Users\\Public\\procdump64.exe\" and CommandLine = \"procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp\"",
+        "raw_value": "Sysmon process_creation observed Image = \"C:\\Users\\Public\\procdump64.exe\" and CommandLine = \"procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp\"",
+        "provenance": {
+          "case_id": "syn_04_lsass_procdump",
+          "event_uid": "SYN04_GEN_02",
+          "source_name": "sigmagen_sied_v1_synthetic",
+          "protocol": "SIED_V1_FROZEN_SYNTHETIC_PROTOCOL",
+          "inert": true
+        }
+      }
+    }
+  ],
+  "evaluation_records_provenance": [
+    {
+      "event_uid": "SYN04_EVAL_01",
+      "original_record": {
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Tools\\procdump.exe",
+        "CommandLine": "procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp"
+      },
+      "normalized_record": {
+        "event_uid": "SYN04_EVAL_01",
+        "logsource_category": "process_creation",
+        "platform": "windows",
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Tools\\procdump.exe",
+        "CommandLine": "procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp"
+      }
+    },
+    {
+      "event_uid": "SYN04_EVAL_02",
+      "original_record": {
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Temp\\pd.exe",
+        "CommandLine": "pd.exe -accepteula -ma lsass C:\\Temp\\out.dmp"
+      },
+      "normalized_record": {
+        "event_uid": "SYN04_EVAL_02",
+        "logsource_category": "process_creation",
+        "platform": "windows",
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Temp\\pd.exe",
+        "CommandLine": "pd.exe -accepteula -ma lsass C:\\Temp\\out.dmp"
+      }
+    },
+    {
+      "event_uid": "SYN04_EVAL_03",
+      "original_record": {
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Tools\\procdump.exe",
+        "CommandLine": "procdump.exe -accepteula -ma w3wp.exe C:\\Temp\\iis.dmp"
+      },
+      "normalized_record": {
+        "event_uid": "SYN04_EVAL_03",
+        "logsource_category": "process_creation",
+        "platform": "windows",
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Tools\\procdump.exe",
+        "CommandLine": "procdump.exe -accepteula -ma w3wp.exe C:\\Temp\\iis.dmp"
+      }
+    },
+    {
+      "event_uid": "SYN04_EVAL_04",
+      "original_record": {
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Windows\\System32\\tasklist.exe",
+        "CommandLine": "tasklist.exe /svc"
+      },
+      "normalized_record": {
+        "event_uid": "SYN04_EVAL_04",
+        "logsource_category": "process_creation",
+        "platform": "windows",
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Windows\\System32\\tasklist.exe",
+        "CommandLine": "tasklist.exe /svc"
+      }
+    },
+    {
+      "event_uid": "SYN04_EVAL_05",
+      "original_record": {
+        "EventID": 11,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Tools\\procdump.exe",
+        "TargetFilename": "C:\\Temp\\lsass.dmp"
+      },
+      "normalized_record": {
+        "event_uid": "SYN04_EVAL_05",
+        "logsource_category": "file_event",
+        "platform": "windows",
+        "EventID": 11,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Tools\\procdump.exe",
+        "TargetFilename": "C:\\Temp\\lsass.dmp"
+      }
+    }
+  ]
+}

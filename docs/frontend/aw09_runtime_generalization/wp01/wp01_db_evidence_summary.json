@@ -1,0 +1,1099 @@
+{
+  "generated_at_utc": "2026-12-02T16:19:35.821804+00:00",
+  "database_path": "data/app.db",
+  "table_counts": {
+    "security_tickets": 40,
+    "generation_runs": 54,
+    "generation_steps": 648,
+    "evidence_snapshots": 52,
+    "detection_specifications": 29,
+    "draft_revision_attempts": 0,
+    "sigma_rules": 29,
+    "validation_runs": 29,
+    "translation_runs": 29,
+    "replay_runs": 17,
+    "evaluation_runs": 10,
+    "webhook_deliveries": 80
+  },
+  "generation_runs": {
+    "total": 54,
+    "by_mode_and_status": {
+      "LIVE_GENERATION::COMPLETED": 26,
+      "LIVE_GENERATION::FAILED": 25,
+      "FROZEN_DEMO::COMPLETED": 3
+    },
+    "by_architecture_and_status": {
+      "KG_ASSISTED::COMPLETED": 25,
+      "KG_ASSISTED::FAILED": 21,
+      "FLAT_RETRIEVAL_NO_KG::FAILED": 4,
+      "FLAT_RETRIEVAL_NO_KG::COMPLETED": 1,
+      "FROZEN_DEMO::COMPLETED": 3
+    },
+    "failed_breakdown": [
+      {
+        "stage": "DRAFT_GENERATED",
+        "error_code": "LLM_DRAFT_FAILED",
+        "safe_error_message": "Detection specification draft generation failed.",
+        "count": 7
+      },
+      {
+        "stage": "CONTEXT_BUILT",
+        "error_code": "APPLICATION_INTEGRATION_BLOCKER",
+        "safe_error_message": "Authoritative runtime grounding contract is not available for this ticket.",
+        "count": 7
+      },
+      {
+        "stage": "DRAFT_GENERATED",
+        "error_code": "LLM_GENERATION_DISABLED",
+        "safe_error_message": "LLM draft generation is disabled (OPENAI_LIVE_ENABLED=false). Set OPENAI_LIVE_ENABLED=true or provide a valid LLM provider.",
+        "count": 6
+      },
+      {
+        "stage": "RETRIEVAL_COMPLETED",
+        "error_code": "APPLICATION_INTEGRATION_BLOCKER",
+        "safe_error_message": "Runtime retrieval pipeline cannot be executed for live tickets without modifying frozen research modules.",
+        "count": 3
+      },
+      {
+        "stage": "SPEC_VERIFIED",
+        "error_code": "DETECTION_SPEC_NOT_VERIFIED",
+        "safe_error_message": "Detection specification did not pass deterministic verification.",
+        "count": 2
+      }
+    ],
+    "draft_generated_provider_breakdown": [
+      {
+        "provider_class": null,
+        "provider_mode": null,
+        "model_identifier": null,
+        "step_status": "NOT_AVAILABLE",
+        "count": 3
+      },
+      {
+        "provider_class": null,
+        "provider_mode": null,
+        "model_identifier": null,
+        "step_status": "SKIPPED",
+        "count": 10
+      },
+      {
+        "provider_class": null,
+        "provider_mode": null,
+        "model_identifier": null,
+        "step_status": "FAILED",
+        "count": 13
+      },
+      {
+        "provider_class": "ControlledDemoLLMProvider",
+        "provider_mode": "CONTROLLED_TEST_PROVIDER",
+        "model_identifier": "controlled-deterministic-v1",
+        "step_status": "SUCCESS",
+        "count": 28
+      }
+    ]
+  },
+  "target_run_108a4177": {
+    "run": {
+      "id": "108a4177-f33c-499b-871e-e77868ecddb8",
+      "ticket_id": "75ee2606-5b92-47d7-879d-2937c4d29041",
+      "mode": "LIVE_GENERATION",
+      "status": "COMPLETED",
+      "current_stage": "RULE_READY",
+      "research_checkpoint": "f38dd00",
+      "authoritative_case_id": null,
+      "generation_architecture": "KG_ASSISTED",
+      "started_at": "2026-11-10 07:09:33.513484",
+      "completed_at": "2026-11-10 07:09:37.234366"
+    },
+    "ticket": {
+      "id": "75ee2606-5b92-47d7-879d-2937c4d29041",
+      "ticket_id": "TICKET-LIVE-E2E-002",
+      "title": "Scheduled Task Creation via Schtasks Command Line",
+      "severity": "HIGH",
+      "status": "INGESTED",
+      "raw_hash": "dd682ac38d287dec91845e7ad20aef1926d75958e77ef0d1c6460c332a13822b"
+    },
+    "steps": [
+      {
+        "step_order": 1,
+        "stage_name": "CREATED",
+        "status": "SUCCESS",
+        "execution_mode": "EXECUTED",
+        "duration_ms": null,
+        "step_metadata": {}
+      },
+      {
+        "step_order": 2,
+        "stage_name": "TICKET_INGESTED",
+        "status": "SUCCESS",
+        "execution_mode": "EXECUTED",
+        "duration_ms": 1,
+        "step_metadata": {
+          "observables_count": 0,
+          "observable_types": [],
+          "observable_summaries": [],
+          "severity": "high",
+          "quality_gate_result": {
+            "status": "PASS_WITH_WARNINGS",
+            "quality_score": 0.43,
+            "completeness_score": 0.6,
+            "observable_validity_score": 0.0,
+            "content_signal_score": 0.7,
+            "provenance_completeness": 0.7,
+            "valid_observable_count": 0,
+            "invalid_observable_count": 1,
+            "duplicate_observable_count": 0,
+            "observable_candidates_truncated": 0,
+            "pre_extraction_truncation_count": 0,
+            "warnings": [
+              "Ticket contains behavioral security narrative but no technical network/file observables were extracted.",
+              "1 candidate observable(s) were malformed or rejected during normalization."
+            ],
+            "errors": [],
+            "rejected_observables": [
+              {
+                "claimed_type": "domain",
+                "raw_value": "schtasks.exe",
+                "extraction_source": "raw_text",
+                "reason": "Invalid domain 'schtasks.exe': filename artifact, not a domain."
+              }
+            ],
+            "quality_gate_passed": true
+          }
+        }
+      },
+      {
+        "step_order": 3,
+        "stage_name": "ENRICHMENT_COMPLETED",
+        "status": "SUCCESS",
+        "execution_mode": "EXECUTED",
+        "duration_ms": 1,
+        "step_metadata": {
+          "grounded_evidence_count": 0,
+          "grounded_entities_count": 0,
+          "grounded_attacks_count": 0,
+          "canonical_entity_ids": [],
+          "attack_technique_ids": [],
+          "query_text": "Adversary achieves persistence by executing schtasks.exe with /create flag to create a scheduled task named 'SecurityUpdate' running a malicious payload.",
+          "enrichment_status": "SUCCESS"
+        }
+      },
+      {
+        "step_order": 4,
+        "stage_name": "RETRIEVAL_COMPLETED",
+        "status": "SUCCESS",
+        "execution_mode": "EXECUTED",
+        "duration_ms": 102,
+        "step_metadata": {
+          "retrieved_count": 50,
+          "top_evidence_ids": [
+            "7452d721-d5bb-597d-9519-e69417a701b1",
+            "1e2acb63-c67e-5419-91d7-156acfce819a",
+            "8287e0c0-3904-59aa-8f06-2d7481bed8e3",
+            "4d58d16a-f589-5325-ada9-b1c3106be1f3",
+            "a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e",
+            "8177e591-283c-5b92-a3b3-16d04c3d2756",
+            "451a3fa4-13c6-5d40-838c-126f4f98d9e3",
+            "2c94b4ca-a527-5f44-8440-22cc266b23cb",
+            "c965d170-8a8d-52a0-b693-c577b625a4c1",
+            "55cf1738-0997-5362-9e6e-829919a9b024"
+          ],
+          "items": [
+            {
+              "evidence_id": "7452d721-d5bb-597d-9519-e69417a701b1",
+              "source_dataset": "EvidenceSource.MITRE_ATTACK",
+              "source_uri": null,
+              "retrieval_score": 0.0306,
+              "canonical_entity_id": "attack_technique:T1053.005",
+              "rank": 1,
+              "exact_match": false,
+              "bm25_score": 38.715457,
+              "dense_score": 0.586157,
+              "rrf_score": 0.03055
+            },
+            {
+              "evidence_id": "1e2acb63-c67e-5419-91d7-156acfce819a",
+              "source_dataset": "EvidenceSource.MITRE_ATTACK",
+              "source_uri": null,
+              "retrieval_score": 0.0299,
+              "canonical_entity_id": "attack_technique:T1053",
+              "rank": 2,
+              "exact_match": false,
+              "bm25_score": 34.716792,
+              "dense_score": 0.620235,
+              "rrf_score": 0.029907
+            },
+            {
+              "evidence_id": "8287e0c0-3904-59aa-8f06-2d7481bed8e3",
+              "source_dataset": "EvidenceSource.MITRE_ATTACK",
+              "source_uri": null,
+              "retrieval_score": 0.0281,
+              "canonical_entity_id": "threat_actor:t1053",
+              "rank": 3,
+              "exact_match": false,
+              "bm25_score": 37.144507,
+              "dense_score": 0.500646,
+              "rrf_score": 0.028139
+            },
+            {
+              "evidence_id": "4d58d16a-f589-5325-ada9-b1c3106be1f3",
+              "source_dataset": "EvidenceSource.CTI_REALM",
+              "source_uri": null,
+              "retrieval_score": 0.0277,
+              "canonical_entity_id": null,
+              "rank": 4,
+              "exact_match": false,
+              "bm25_score": 33.08914,
+              "dense_score": 0.590562,
+              "rrf_score": 0.02773
+            },
+            {
+              "evidence_id": "a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e",
+              "source_dataset": "EvidenceSource.MITRE_ATTACK",
+              "source_uri": null,
+              "retrieval_score": 0.0275,
+              "canonical_entity_id": null,
+              "rank": 5,
+              "exact_match": false,
+              "bm25_score": 32.548781,
+              "dense_score": 0.595286,
+              "rrf_score": 0.02753
+            },
+            {
+              "evidence_id": "8177e591-283c-5b92-a3b3-16d04c3d2756",
+              "source_dataset": "EvidenceSource.CTI_REALM",
+              "source_uri": null,
+              "retrieval_score": 0.0266,
+              "canonical_entity_id": "attack_technique:T1053",
+              "rank": 6,
+              "exact_match": false,
+              "bm25_score": 36.538425,
+              "dense_score": 0.462145,
+              "rrf_score": 0.026611
+            },
+            {
+              "evidence_id": "451a3fa4-13c6-5d40-838c-126f4f98d9e3",
+              "source_dataset": "EvidenceSource.MITRE_ATTACK",
+              "source_uri": null,
+              "retrieval_score": 0.0265,
+              "canonical_entity_id": null,
+              "rank": 7,
+              "exact_match": false,
+              "bm25_score": 25.115474,
+              "dense_score": 0.614223,
+              "rrf_score": 0.026546
+            },
+            {
+              "evidence_id": "2c94b4ca-a527-5f44-8440-22cc266b23cb",
+              "source_dataset": "EvidenceSource.CTI_REALM",
+              "source_uri": null,
+              "retrieval_score": 0.0258,
+              "canonical_entity_id": null,
+              "rank": 8,
+              "exact_match": false,
+              "bm25_score": 32.368594,
+              "dense_score": 0.53485,
+              "rrf_score": 0.025849
+            },
+            {
+              "evidence_id": "c965d170-8a8d-52a0-b693-c577b625a4c1",
+              "source_dataset": "EvidenceSource.MITRE_ATTACK",
+              "source_uri": null,
+              "retrieval_score": 0.0258,
+              "canonical_entity_id": "tool:S0111",
+              "rank": 9,
+              "exact_match": false,
+              "bm25_score": 22.715522,
+              "dense_score": 0.598969,
+              "rrf_score": 0.025774
+            },
+            {
+              "evidence_id": "55cf1738-0997-5362-9e6e-829919a9b024",
+              "source_dataset": "EvidenceSource.CTI_REALM",
+              "source_uri": null,
+              "retrieval_score": 0.025,
+              "canonical_entity_id": null,
+              "rank": 10,
+              "exact_match": false,
+              "bm25_score": 26.728552,
+              "dense_score": 0.552188,
+              "rrf_score": 0.025038
+            },
+            {
+              "evidence_id": "16340c20-fda4-58a6-973a-927659ad3440",
+              "source_dataset": "EvidenceSource.MITRE_ATTACK",
+              "source_uri": null,
+              "retrieval_score": 0.025,
+              "canonical_entity_id": null,
+              "rank": 11,
+              "exact_match": false,
+              "bm25_score": 22.529554,
+              "dense_score": 0.58876,
+              "rrf_score": 0.024955
+            },
+            {
+              "evidence_id": "c64b1655-08d6-5a7e-974a-84522949dcaf",
+              "source_dataset": "EvidenceSource.MITRE_ATTACK",
+              "source_uri": null,
+              "retrieval_score": 0.0249,
+              "canonical_entity_id": null,
+              "rank": 12,
+              "exact_match": false,
+              "bm25_score": 27.496205,
+              "dense_score": 0.516965,
+              "rrf_score": 0.024878
+            },
+            {
+              "evidence_id": "6e079805-8a90-5d5b-a03d-0b594aed8c80",
+              "source_dataset": "EvidenceSource.CTI_REALM",
+              "source_uri": null,
+              "retrieval_score": 0.0242,
+              "canonical_entity_id": null,
+              "rank": 13,
+              "exact_match": false,
+              "bm25_score": 25.159378,
+              "dense_score": 0.512063,
+              "rrf_score": 0.024225
+            },
+            {
+              "evidence_id": "551c1342-d28e-58f3-9001-2ce9064ebfe0",
+              "source_dataset": "EvidenceSource.MITRE_ATTACK",
+              "source_uri": null,
+              "retrieval_score": 0.0242,
+              "canonical_entity_id": null,
+              "rank": 14,
+              "exact_match": false,
+              "bm25_score": 22.413966,
+              "dense_score": 0.573118,
+              "rrf_score": 0.024201
+            },
+            {
+              "evidence_id": "221b307e-748f-5c0d-8e37-f54e6920c35b",
+              "source_dataset": "EvidenceSource.CTI_REALM",
+              "source_uri": null,
+              "retrieval_score": 0.0241,
+              "canonical_entity_id": "attack_technique:T1053",
+              "rank": 15,
+              "exact_match": false,
+              "bm25_score": 38.965141,
+              "dense_score": 0.412609,
+              "rrf_score": 0.024137
+            },
+            {
+              "evidence_id": "a083bb75-f0a7-5940-9d51-7bd58a6294c2",
+              "source_dataset": "EvidenceSource.CTI_REALM",
+              "source_uri": null,
+              "retrieval_score": 0.0239,
+              "canonical_entity_id": null,
+              "rank": 16,
+              "exact_match": false,
+              "bm25_score": 29.312756,
+              "dense_score": 0.495756,
+              "rrf_score": 0.023932
+            },
+            {
+              "evidence_id": "48172ac9-94ec-562e-8cbd-ebebf35a4453",
+              "source_dataset": "EvidenceSource.MITRE_ATTACK",
+              "source_uri": null,
+              "retrieval_score": 0.0233,
+              "canonical_entity_id": null,
+              "rank": 17,
+              "exact_match": false,
+              "bm25_score": 23.396847,
+              "dense_score": 0.500772,
+              "rrf_score": 0.023259
+            },
+            {
+              "evidence_id": "4da0270c-607e-5292-99b0-b757a65c6322",
+              "source_dataset": "EvidenceSource.MITRE_ATTACK",
+              "source_uri": null,
+              "retrieval_score": 0.0229,
+              "canonical_entity_id": null,
+              "rank": 18,
+              "exact_match": false,
+              "bm25_score": 30.414628,
+              "dense_score": 0.460027,
+              "rrf_score": 0.022858
+            },
+            {
+              "evidence_id": "0ffb3ffe-5643-5301-8b3e-b755e344ec75",
+              "source_dataset": "EvidenceSource.MITRE_ATTACK",
+              "source_uri": null,
+              "retrieval_score": 0.0227,
+              "canonical_entity_id": null,
+              "rank": 19,
+              "exact_match": false,
+              "bm25_score": 16.598399,
+              "dense_score": 0.583877,
+              "rrf_score": 0.022706
+            },
+            {
+              "evidence_id": "f8029055-0f76-543b-8de0-1efa8c4171ec",
+              "source_dataset": "EvidenceSource.MITRE_ATTACK",
+              "source_uri": null,
+              "retrieval_score": 0.0227,
+              "canonical_entity_id": "threat_actor:t1029",
+              "rank": 20,
+              "exact_match": false,
+              "bm25_score": 19.451989,
+              "dense_score": 0.504952,
+              "rrf_score": 0.022688
+            }
+          ]
+        }
+      },
+      {
+        "step_order": 5,
+        "stage_name": "KG_COMPLETED",
+        "status": "SUCCESS",
+        "execution_mode": "EXECUTED",
+        "duration_ms": 1,
+        "step_metadata": {
+          "kg_expanded": true,
+          "kg_mode": "EXECUTED",
+          "kg_candidate_count": 20,
+          "kg_path_count": 34,
+          "kg_edge_count": 48,
+          "seed_ids": [
+            "7452d721-d5bb-597d-9519-e69417a701b1",
+            "1e2acb63-c67e-5419-91d7-156acfce819a",
+            "8287e0c0-3904-59aa-8f06-2d7481bed8e3",
+            "4d58d16a-f589-5325-ada9-b1c3106be1f3",
+            "a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e",
+            "8177e591-283c-5b92-a3b3-16d04c3d2756",
+            "451a3fa4-13c6-5d40-838c-126f4f98d9e3",
+            "2c94b4ca-a527-5f44-8440-22cc266b23cb",
+            "c965d170-8a8d-52a0-b693-c577b625a4c1",
+            "55cf1738-0997-5362-9e6e-829919a9b024",
+            "16340c20-fda4-58a6-973a-927659ad3440",
+            "c64b1655-08d6-5a7e-974a-84522949dcaf",
+            "6e079805-8a90-5d5b-a03d-0b594aed8c80",
+            "551c1342-d28e-58f3-9001-2ce9064ebfe0",
+            "221b307e-748f-5c0d-8e37-f54e6920c35b",
+            "a083bb75-f0a7-5940-9d51-7bd58a6294c2",
+            "48172ac9-94ec-562e-8cbd-ebebf35a4453",
+            "4da0270c-607e-5292-99b0-b757a65c6322",
+            "0ffb3ffe-5643-5301-8b3e-b755e344ec75",
+            "f8029055-0f76-543b-8de0-1efa8c4171ec",
+            "e878480a-0851-5cb7-85b8-5f90658bfb8b",
+            "a3b2fb39-ec28-50d4-b2ae-649eab05a916",
+            "f61708e7-f885-5df4-b231-6334d68379bc",
+            "677e35e1-4b3f-5ca0-98f1-99694e67cab5",
+            "ec3b64f7-8f82-57ff-9118-7c2fc05a9aeb",
+            "213fdb5f-a2ac-58bf-a3b1-a0e313c65cd6",
+            "d2e0c5c7-3495-5e88-9210-3e41e9fa0faa",
+            "7b02e62a-42e9-5871-803e-b20242243a0a",
+            "059e4353-78bb-5472-8b9d-d2588be237ef",
+            "9c91f18a-3605-5930-9add-ac0e4175beb6",
+            "c65b57ee-137d-573e-b1cc-eeba37a080e6",
+            "c6d3fb40-47ef-5164-9cd7-5a729853fe6f",
+            "7e36129f-d903-5bea-ba75-d8d0abdb800b",
+            "d2b17add-529e-51af-8cf3-7de8a4998dab",
+            "e3d84a50-03a8-5f72-8c3f-2f525ab7d550",
+            "49d4d701-1310-5d3a-b944-8d19f6d6b480",
+            "38c0b9ef-7bd4-5f33-a3c0-d2aa811fb395",
+            "45a28e4e-8cf5-5dba-aea3-abf42e5afd2d",
+            "4074d377-5356-5dd7-a1e1-d89a3ea19994",
+            "18aa4158-3f20-53a3-b9bc-32f0b4b51b86",
+            "78092671-63af-5b52-803a-14f4e29a7812",
+            "27c50475-b4ba-5702-9395-e72392848f51",
+            "d9b73da0-0b0a-5fb0-aec8-ea58078e2a0c",
+            "fe275904-bb40-5f5a-b0bd-ff858cb64616",
+            "634ec3f0-116c-5221-b6cb-37037459a052",
+            "b040bc5b-99e4-50b3-8ef6-3b04653753f0",
+            "d49d27d1-4210-53da-a105-2e7bf6d6db8f",
+            "ffc0508b-6506-5e0e-a88a-cdb9fffd0d69",
+            "8d6c7027-c0b4-5968-a7c4-bf5191039062",
+            "70822a94-30b2-5e99-8c5f-36c1e8ab57c9"
+          ],
+          "candidate_node_ids": [
+            "0ebbbd9c-3e0b-5b3f-b588-7401e9b454e2",
+            "22b7777d-06e0-53df-aa24-0e37e464cbde",
+            "0f8ae96b-81cd-5015-99bf-a937d79b5489",
+            "01b0715b-8882-508e-8817-a46c5eb4f722",
+            "e915c986-2567-5a83-9e02-a945b7e68118",
+            "0c7fdc95-e96b-58ea-92a1-27c402d6fdd7",
+            "6a74fd52-b781-51fb-8a64-744ef51ffe99",
+            "6e4984a0-be39-51a6-aed5-99adf9e84174",
+            "e02a988e-98fc-5b40-bf42-cf6b65edf7a1",
+            "86d1a46f-34fc-5616-93ea-2843085762a9",
+            "77001c86-ceab-5380-b154-60614a4f8ec9",
+            "5e89f68a-e767-5234-a8bc-31c4bb25d46d",
+            "8366483b-faa9-5b3a-b847-56880a4ecacb",
+            "c2b55fde-821f-58b7-a6c4-5963587ebd85",
+            "cdf6fa48-0a5d-5516-9885-a8d46b37cd9b",
+            "297a4230-f1d3-5759-8136-a6d80167c162",
+            "84a94d34-1762-5713-a3fa-dce34c7e8ded",
+            "e943cccd-7fa0-5588-ba9c-0f5def09398b",
+            "51ef74c7-7c48-5991-87aa-209254b94fff",
+            "8727afd8-61ce-506a-b1ee-a1cdc23391c0"
+          ],
+          "discovered_evidence_ids": [
+            "0ebbbd9c-3e0b-5b3f-b588-7401e9b454e2",
+            "22b7777d-06e0-53df-aa24-0e37e464cbde",
+            "0f8ae96b-81cd-5015-99bf-a937d79b5489",
+            "01b0715b-8882-508e-8817-a46c5eb4f722",
+            "e915c986-2567-5a83-9e02-a945b7e68118",
+            "0c7fdc95-e96b-58ea-92a1-27c402d6fdd7",
+            "6a74fd52-b781-51fb-8a64-744ef51ffe99",
+            "6e4984a0-be39-51a6-aed5-99adf9e84174",
+            "e02a988e-98fc-5b40-bf42-cf6b65edf7a1",
+            "86d1a46f-34fc-5616-93ea-2843085762a9",
+            "77001c86-ceab-5380-b154-60614a4f8ec9",
+            "5e89f68a-e767-5234-a8bc-31c4bb25d46d",
+            "8366483b-faa9-5b3a-b847-56880a4ecacb",
+            "c2b55fde-821f-58b7-a6c4-5963587ebd85",
+            "cdf6fa48-0a5d-5516-9885-a8d46b37cd9b",
+            "297a4230-f1d3-5759-8136-a6d80167c162",
+            "84a94d34-1762-5713-a3fa-dce34c7e8ded",
+            "e943cccd-7fa0-5588-ba9c-0f5def09398b",
+            "51ef74c7-7c48-5991-87aa-209254b94fff",
+            "8727afd8-61ce-506a-b1ee-a1cdc23391c0"
+          ],
+          "bounded_hop_depth": 2,
+          "path_explanations": [
+            "evidence:18aa4158-3f20-53a3-b9bc-32f0b4b51b86 -> EVIDENCE_REFERS_TO -> entity:tool:S0106",
+            "evidence:1e2acb63-c67e-5419-91d7-156acfce819a -> EVIDENCE_REFERS_TO -> entity:attack_technique:T1053",
+            "evidence:7e36129f-d903-5bea-ba75-d8d0abdb800b -> EVIDENCE_REFERS_TO -> entity:attack_technique:T1053.002",
+            "evidence:c65b57ee-137d-573e-b1cc-eeba37a080e6 -> EVIDENCE_REFERS_TO -> entity:malware:S1072",
+            "evidence:18aa4158-3f20-53a3-b9bc-32f0b4b51b86 -> EVIDENCE_REFERS_TO -> entity:tool:S0106 -> USES -> entity:attack_technique:T1083",
+            "evidence:18aa4158-3f20-53a3-b9bc-32f0b4b51b86 -> EVIDENCE_REFERS_TO -> entity:tool:S0106 -> USES -> entity:attack_technique:T1059.003",
+            "evidence:18aa4158-3f20-53a3-b9bc-32f0b4b51b86 -> EVIDENCE_REFERS_TO -> entity:tool:S0106 -> USES -> entity:attack_technique:T1105",
+            "evidence:18aa4158-3f20-53a3-b9bc-32f0b4b51b86 -> EVIDENCE_REFERS_TO -> entity:tool:S0106 -> USES -> entity:attack_technique:T1082",
+            "evidence:18aa4158-3f20-53a3-b9bc-32f0b4b51b86 -> EVIDENCE_REFERS_TO -> entity:tool:S0106 <- EVIDENCE_REFERS_TO <- evidence:0ebbbd9c-3e0b-5b3f-b588-7401e9b454e2",
+            "evidence:18aa4158-3f20-53a3-b9bc-32f0b4b51b86 -> EVIDENCE_REFERS_TO -> entity:tool:S0106 <- EVIDENCE_REFERS_TO <- evidence:22b7777d-06e0-53df-aa24-0e37e464cbde",
+            "evidence:1e2acb63-c67e-5419-91d7-156acfce819a -> EVIDENCE_REFERS_TO -> entity:attack_technique:T1053 -> BELONGS_TO -> entity:attack_tactic:TA0003",
+            "evidence:1e2acb63-c67e-5419-91d7-156acfce819a -> EVIDENCE_REFERS_TO -> entity:attack_technique:T1053 -> BELONGS_TO -> entity:attack_tactic:TA0004",
+            "evidence:1e2acb63-c67e-5419-91d7-156acfce819a -> EVIDENCE_REFERS_TO -> entity:attack_technique:T1053 <- EVIDENCE_REFERS_TO <- evidence:0f8ae96b-81cd-5015-99bf-a937d79b5489",
+            "evidence:1e2acb63-c67e-5419-91d7-156acfce819a -> EVIDENCE_REFERS_TO -> entity:attack_technique:T1053 <- EVIDENCE_REFERS_TO <- evidence:01b0715b-8882-508e-8817-a46c5eb4f722",
+            "evidence:1e2acb63-c67e-5419-91d7-156acfce819a -> EVIDENCE_REFERS_TO -> entity:attack_technique:T1053 <- SUBTECHNIQUE_OF <- entity:attack_technique:T1053.003",
+            "evidence:1e2acb63-c67e-5419-91d7-156acfce819a -> EVIDENCE_REFERS_TO -> entity:attack_technique:T1053 <- EVIDENCE_REFERS_TO <- evidence:e915c986-2567-5a83-9e02-a945b7e68118",
+            "evidence:1e2acb63-c67e-5419-91d7-156acfce819a -> EVIDENCE_REFERS_TO -> entity:attack_technique:T1053 <- DETECTS <- strategy:DET0094",
+            "evidence:1e2acb63-c67e-5419-91d7-156acfce819a -> EVIDENCE_REFERS_TO -> entity:attack_technique:T1053 <- SUBTECHNIQUE_OF <- entity:attack_technique:T1053.006",
+            "evidence:7e36129f-d903-5bea-ba75-d8d0abdb800b -> EVIDENCE_REFERS_TO -> entity:attack_technique:T1053.002 <- EVIDENCE_REFERS_TO <- evidence:0c7fdc95-e96b-58ea-92a1-27c402d6fdd7",
+            "evidence:7e36129f-d903-5bea-ba75-d8d0abdb800b -> EVIDENCE_REFERS_TO -> entity:attack_technique:T1053.002 <- EVIDENCE_REFERS_TO <- evidence:6a74fd52-b781-51fb-8a64-744ef51ffe99",
+            "evidence:7e36129f-d903-5bea-ba75-d8d0abdb800b -> EVIDENCE_REFERS_TO -> entity:attack_technique:T1053.002 <- DETECTS <- strategy:DET0333",
+            "evidence:7e36129f-d903-5bea-ba75-d8d0abdb800b -> EVIDENCE_REFERS_TO -> entity:attack_technique:T1053.002 <- EVIDENCE_REFERS_TO <- evidence:6e4984a0-be39-51a6-aed5-99adf9e84174",
+            "evidence:c65b57ee-137d-573e-b1cc-eeba37a080e6 -> EVIDENCE_REFERS_TO -> entity:malware:S1072 <- EVIDENCE_REFERS_TO <- evidence:e02a988e-98fc-5b40-bf42-cf6b65edf7a1",
+            "evidence:c65b57ee-137d-573e-b1cc-eeba37a080e6 -> EVIDENCE_REFERS_TO -> entity:malware:S1072 <- EVIDENCE_REFERS_TO <- evidence:86d1a46f-34fc-5616-93ea-2843085762a9",
+            "evidence:c65b57ee-137d-573e-b1cc-eeba37a080e6 -> EVIDENCE_REFERS_TO -> entity:malware:S1072 <- EVIDENCE_REFERS_TO <- evidence:77001c86-ceab-5380-b154-60614a4f8ec9",
+            "evidence:c65b57ee-137d-573e-b1cc-eeba37a080e6 -> EVIDENCE_REFERS_TO -> entity:malware:S1072 <- EVIDENCE_REFERS_TO <- evidence:5e89f68a-e767-5234-a8bc-31c4bb25d46d",
+            "evidence:c65b57ee-137d-573e-b1cc-eeba37a080e6 -> EVIDENCE_REFERS_TO -> entity:malware:S1072 <- EVIDENCE_REFERS_TO <- evidence:8366483b-faa9-5b3a-b847-56880a4ecacb",
+            "evidence:c65b57ee-137d-573e-b1cc-eeba37a080e6 -> EVIDENCE_REFERS_TO -> entity:malware:S1072 <- EVIDENCE_REFERS_TO <- evidence:c2b55fde-821f-58b7-a6c4-5963587ebd85",
+            "evidence:c65b57ee-137d-573e-b1cc-eeba37a080e6 -> EVIDENCE_REFERS_TO -> entity:malware:S1072 <- EVIDENCE_REFERS_TO <- evidence:cdf6fa48-0a5d-5516-9885-a8d46b37cd9b",
+            "evidence:c65b57ee-137d-573e-b1cc-eeba37a080e6 -> EVIDENCE_REFERS_TO -> entity:malware:S1072 <- EVIDENCE_REFERS_TO <- evidence:297a4230-f1d3-5759-8136-a6d80167c162",
+            "evidence:c65b57ee-137d-573e-b1cc-eeba37a080e6 -> EVIDENCE_REFERS_TO -> entity:malware:S1072 <- EVIDENCE_REFERS_TO <- evidence:84a94d34-1762-5713-a3fa-dce34c7e8ded",
+            "evidence:c65b57ee-137d-573e-b1cc-eeba37a080e6 -> EVIDENCE_REFERS_TO -> entity:malware:S1072 <- EVIDENCE_REFERS_TO <- evidence:e943cccd-7fa0-5588-ba9c-0f5def09398b",
+            "evidence:c65b57ee-137d-573e-b1cc-eeba37a080e6 -> EVIDENCE_REFERS_TO -> entity:malware:S1072 <- EVIDENCE_REFERS_TO <- evidence:51ef74c7-7c48-5991-87aa-209254b94fff",
+            "evidence:c65b57ee-137d-573e-b1cc-eeba37a080e6 -> EVIDENCE_REFERS_TO -> entity:malware:S1072 <- EVIDENCE_REFERS_TO <- evidence:8727afd8-61ce-506a-b1ee-a1cdc23391c0"
+          ],
+          "traversed_edges": [
+            {
+              "source_node": "evidence:18aa4158-3f20-53a3-b9bc-32f0b4b51b86",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:tool:S0106"
+            },
+            {
+              "source_node": "evidence:1e2acb63-c67e-5419-91d7-156acfce819a",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:attack_technique:T1053"
+            },
+            {
+              "source_node": "evidence:213fdb5f-a2ac-58bf-a3b1-a0e313c65cd6",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:attack_technique:T1053"
+            },
+            {
+              "source_node": "evidence:221b307e-748f-5c0d-8e37-f54e6920c35b",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:attack_technique:T1053"
+            },
+            {
+              "source_node": "evidence:45a28e4e-8cf5-5dba-aea3-abf42e5afd2d",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:attack_technique:T1053"
+            },
+            {
+              "source_node": "evidence:78092671-63af-5b52-803a-14f4e29a7812",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:attack_technique:T1053"
+            },
+            {
+              "source_node": "evidence:7e36129f-d903-5bea-ba75-d8d0abdb800b",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:attack_technique:T1053.002"
+            },
+            {
+              "source_node": "evidence:8177e591-283c-5b92-a3b3-16d04c3d2756",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:attack_technique:T1053"
+            },
+            {
+              "source_node": "evidence:a3b2fb39-ec28-50d4-b2ae-649eab05a916",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:attack_technique:T1053"
+            },
+            {
+              "source_node": "evidence:c65b57ee-137d-573e-b1cc-eeba37a080e6",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:malware:S1072"
+            },
+            {
+              "source_node": "evidence:d2b17add-529e-51af-8cf3-7de8a4998dab",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:attack_technique:T1053"
+            },
+            {
+              "source_node": "evidence:e3d84a50-03a8-5f72-8c3f-2f525ab7d550",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:attack_technique:T1053"
+            },
+            {
+              "source_node": "evidence:e878480a-0851-5cb7-85b8-5f90658bfb8b",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:attack_technique:T1053"
+            },
+            {
+              "source_node": "evidence:ec3b64f7-8f82-57ff-9118-7c2fc05a9aeb",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:attack_technique:T1053.002"
+            },
+            {
+              "source_node": "evidence:fe275904-bb40-5f5a-b0bd-ff858cb64616",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:attack_technique:T1053.002"
+            },
+            {
+              "source_node": "entity:tool:S0106",
+              "relation": "USES",
+              "target_node": "entity:attack_technique:T1083"
+            },
+            {
+              "source_node": "entity:tool:S0106",
+              "relation": "USES",
+              "target_node": "entity:attack_technique:T1059.003"
+            },
+            {
+              "source_node": "entity:tool:S0106",
+              "relation": "USES",
+              "target_node": "entity:attack_technique:T1105"
+            },
+            {
+              "source_node": "entity:tool:S0106",
+              "relation": "USES",
+              "target_node": "entity:attack_technique:T1082"
+            },
+            {
+              "source_node": "evidence:0ebbbd9c-3e0b-5b3f-b588-7401e9b454e2",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:tool:S0106"
+            },
+            {
+              "source_node": "evidence:22b7777d-06e0-53df-aa24-0e37e464cbde",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:tool:S0106"
+            },
+            {
+              "source_node": "entity:attack_technique:T1053",
+              "relation": "BELONGS_TO",
+              "target_node": "entity:attack_tactic:TA0003"
+            },
+            {
+              "source_node": "entity:attack_technique:T1053",
+              "relation": "BELONGS_TO",
+              "target_node": "entity:attack_tactic:TA0004"
+            },
+            {
+              "source_node": "evidence:0f8ae96b-81cd-5015-99bf-a937d79b5489",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:attack_technique:T1053"
+            },
+            {
+              "source_node": "entity:attack_technique:T1053.002",
+              "relation": "SUBTECHNIQUE_OF",
+              "target_node": "entity:attack_technique:T1053"
+            },
+            {
+              "source_node": "evidence:01b0715b-8882-508e-8817-a46c5eb4f722",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:attack_technique:T1053"
+            },
+            {
+              "source_node": "entity:attack_technique:T1053.003",
+              "relation": "SUBTECHNIQUE_OF",
+              "target_node": "entity:attack_technique:T1053"
+            },
+            {
+              "source_node": "evidence:e915c986-2567-5a83-9e02-a945b7e68118",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:attack_technique:T1053"
+            },
+            {
+              "source_node": "strategy:DET0094",
+              "relation": "DETECTS",
+              "target_node": "entity:attack_technique:T1053"
+            },
+            {
+              "source_node": "entity:attack_technique:T1053.006",
+              "relation": "SUBTECHNIQUE_OF",
+              "target_node": "entity:attack_technique:T1053"
+            },
+            {
+              "source_node": "entity:attack_technique:T1053.002",
+              "relation": "BELONGS_TO",
+              "target_node": "entity:attack_tactic:TA0003"
+            },
+            {
+              "source_node": "entity:attack_technique:T1053.002",
+              "relation": "BELONGS_TO",
+              "target_node": "entity:attack_tactic:TA0004"
+            },
+            {
+              "source_node": "evidence:0c7fdc95-e96b-58ea-92a1-27c402d6fdd7",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:attack_technique:T1053.002"
+            },
+            {
+              "source_node": "evidence:6a74fd52-b781-51fb-8a64-744ef51ffe99",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:attack_technique:T1053.002"
+            },
+            {
+              "source_node": "strategy:DET0333",
+              "relation": "DETECTS",
+              "target_node": "entity:attack_technique:T1053.002"
+            },
+            {
+              "source_node": "evidence:6e4984a0-be39-51a6-aed5-99adf9e84174",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:attack_technique:T1053.002"
+            },
+            {
+              "source_node": "evidence:e02a988e-98fc-5b40-bf42-cf6b65edf7a1",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:malware:S1072"
+            },
+            {
+              "source_node": "evidence:86d1a46f-34fc-5616-93ea-2843085762a9",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:malware:S1072"
+            },
+            {
+              "source_node": "evidence:77001c86-ceab-5380-b154-60614a4f8ec9",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:malware:S1072"
+            },
+            {
+              "source_node": "evidence:5e89f68a-e767-5234-a8bc-31c4bb25d46d",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:malware:S1072"
+            },
+            {
+              "source_node": "evidence:8366483b-faa9-5b3a-b847-56880a4ecacb",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:malware:S1072"
+            },
+            {
+              "source_node": "evidence:c2b55fde-821f-58b7-a6c4-5963587ebd85",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:malware:S1072"
+            },
+            {
+              "source_node": "evidence:cdf6fa48-0a5d-5516-9885-a8d46b37cd9b",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:malware:S1072"
+            },
+            {
+              "source_node": "evidence:297a4230-f1d3-5759-8136-a6d80167c162",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:malware:S1072"
+            },
+            {
+              "source_node": "evidence:84a94d34-1762-5713-a3fa-dce34c7e8ded",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:malware:S1072"
+            },
+            {
+              "source_node": "evidence:e943cccd-7fa0-5588-ba9c-0f5def09398b",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:malware:S1072"
+            },
+            {
+              "source_node": "evidence:51ef74c7-7c48-5991-87aa-209254b94fff",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:malware:S1072"
+            },
+            {
+              "source_node": "evidence:8727afd8-61ce-506a-b1ee-a1cdc23391c0",
+              "relation": "EVIDENCE_REFERS_TO",
+              "target_node": "entity:malware:S1072"
+            }
+          ],
+          "kg_discovered_evidence_ids": [
+            "0ebbbd9c-3e0b-5b3f-b588-7401e9b454e2",
+            "22b7777d-06e0-53df-aa24-0e37e464cbde",
+            "0f8ae96b-81cd-5015-99bf-a937d79b5489",
+            "01b0715b-8882-508e-8817-a46c5eb4f722",
+            "e915c986-2567-5a83-9e02-a945b7e68118",
+            "0c7fdc95-e96b-58ea-92a1-27c402d6fdd7",
+            "6a74fd52-b781-51fb-8a64-744ef51ffe99",
+            "6e4984a0-be39-51a6-aed5-99adf9e84174",
+            "e02a988e-98fc-5b40-bf42-cf6b65edf7a1",
+            "86d1a46f-34fc-5616-93ea-2843085762a9",
+            "77001c86-ceab-5380-b154-60614a4f8ec9",
+            "5e89f68a-e767-5234-a8bc-31c4bb25d46d",
+            "8366483b-faa9-5b3a-b847-56880a4ecacb",
+            "c2b55fde-821f-58b7-a6c4-5963587ebd85",
+            "cdf6fa48-0a5d-5516-9885-a8d46b37cd9b",
+            "297a4230-f1d3-5759-8136-a6d80167c162",
+            "84a94d34-1762-5713-a3fa-dce34c7e8ded",
+            "e943cccd-7fa0-5588-ba9c-0f5def09398b",
+            "51ef74c7-7c48-5991-87aa-209254b94fff",
+            "8727afd8-61ce-506a-b1ee-a1cdc23391c0"
+          ]
+        }
+      },
+      {
+        "step_order": 6,
+        "stage_name": "FUSION_COMPLETED",
+        "status": "SUCCESS",
+        "execution_mode": "EXECUTED",
+        "duration_ms": 7,
+        "step_metadata": {
+          "bundle_id": "667e58c9-8061-59f7-8172-54b1ae6c4caf",
+          "supporting_evidence_count": 10,
+          "supporting_evidence_ids": [
+            "7452d721-d5bb-597d-9519-e69417a701b1",
+            "1e2acb63-c67e-5419-91d7-156acfce819a",
+            "8287e0c0-3904-59aa-8f06-2d7481bed8e3",
+            "a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e",
+            "8177e591-283c-5b92-a3b3-16d04c3d2756",
+            "451a3fa4-13c6-5d40-838c-126f4f98d9e3",
+            "2c94b4ca-a527-5f44-8440-22cc266b23cb",
+            "16340c20-fda4-58a6-973a-927659ad3440",
+            "c965d170-8a8d-52a0-b693-c577b625a4c1",
+            "c64b1655-08d6-5a7e-974a-84522949dcaf"
+          ],
+          "secondary_evidence_ids": [],
+          "candidate_count": 70,
+          "selected_evidence_count": 10,
+          "provenance_summaries": [
+            {
+              "sources": [
+                "EvidenceSource.CTI_REALM",
+                "EvidenceSource.MITRE_ATTACK"
+              ],
+              "source_revisions": [
+                "2999eaadad35edebada59bac4a687793c11d1c3c",
+                "6cda5ad8462c79e14fbb872f4e09059b18e0cfc4"
+              ],
+              "count_by_source": {
+                "EvidenceSource.MITRE_ATTACK": 8,
+                "EvidenceSource.CTI_REALM": 2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "step_order": 7,
+        "stage_name": "CONTEXT_BUILT",
+        "status": "SUCCESS",
+        "execution_mode": "EXECUTED",
+        "duration_ms": 2,
+        "step_metadata": {
+          "evidence_items_count": 10,
+          "included_evidence_ids": [
+            "7452d721-d5bb-597d-9519-e69417a701b1",
+            "1e2acb63-c67e-5419-91d7-156acfce819a",
+            "8287e0c0-3904-59aa-8f06-2d7481bed8e3",
+            "a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e",
+            "8177e591-283c-5b92-a3b3-16d04c3d2756",
+            "451a3fa4-13c6-5d40-838c-126f4f98d9e3",
+            "2c94b4ca-a527-5f44-8440-22cc266b23cb",
+            "16340c20-fda4-58a6-973a-927659ad3440",
+            "c965d170-8a8d-52a0-b693-c577b625a4c1",
+            "c64b1655-08d6-5a7e-974a-84522949dcaf"
+          ],
+          "included_attack_techniques": [
+            "T1053",
+            "T1053.005",
+            "T1453"
+          ],
+          "required_fields": [
+            "Image",
+            "CommandLine"
+          ],
+          "required_log_sources": [
+            "process_creation"
+          ],
+          "bounded_token_estimate": "NOT_AVAILABLE"
+        }
+      },
+      {
+        "step_order": 8,
+        "stage_name": "DRAFT_GENERATED",
+        "status": "SUCCESS",
+        "execution_mode": "EXECUTED",
+        "duration_ms": 13,
+        "step_metadata": {
+          "title": "Grounded Detection Rule for schtasks.exe",
+          "draft_generated": true,
+          "provider_class": "ControlledDemoLLMProvider",
+          "provider_mode": "CONTROLLED_TEST_PROVIDER",
+          "model_identifier": "controlled-deterministic-v1",
+          "draft_title": "Grounded Detection Rule for schtasks.exe",
+          "draft_evidence_ids": [],
+          "draft_attack_technique_ids": []
+        }
+      },
+      {
+        "step_order": 9,
+        "stage_name": "SPEC_VERIFIED",
+        "status": "SUCCESS",
+        "execution_mode": "EXECUTED",
+        "duration_ms": 0,
+        "step_metadata": {
+          "validation_status": "VERIFIED",
+          "validated_confidence": 0.95,
+          "validation_issue_count": 0,
+          "public_validation_reasons": []
+        }
+      },
+      {
+        "step_order": 10,
+        "stage_name": "RULE_COMPILED",
+        "status": "SUCCESS",
+        "execution_mode": "EXECUTED",
+        "duration_ms": 5,
+        "step_metadata": {
+          "rule_id": "d6fc013a-3834-59ab-9eed-a36ba414e8a9",
+          "sigma_title": "Grounded Detection Rule for schtasks.exe",
+          "sigma_level": "SigmaLevel.HIGH",
+          "sigma_logsource": {
+            "category": "process_creation",
+            "product": "windows",
+            "service": null,
+            "definition": null
+          }
+        }
+      },
+      {
+        "step_order": 11,
+        "stage_name": "RULE_VALIDATED",
+        "status": "SUCCESS",
+        "execution_mode": "EXECUTED",
+        "duration_ms": 3527,
+        "step_metadata": {
+          "conformance_status": "CONFORMANCE_VERIFIED",
+          "parser_status": "PASS",
+          "schema_status": "PASS",
+          "error_count": 0,
+          "warning_count": 0
+        }
+      },
+      {
+        "step_order": 12,
+        "stage_name": "RULE_READY",
+        "status": "SUCCESS",
+        "execution_mode": "EXECUTED",
+        "duration_ms": null,
+        "step_metadata": {
+          "rule_id": "d08a623b-e643-4270-bcc0-4d9391b73880",
+          "logical_rule_id": "LR-TEST-002",
+          "version": 1,
+          "note": "Rule readiness verified by external Sigma conformance validation"
+        }
+      }
+    ],
+    "detection_specification": {
+      "id": "294f1e69-fbb4-439b-b703-b1bdbd738b42",
+      "title": "Grounded Detection Rule for schtasks.exe",
+      "validation_status": "VERIFIED",
+      "validated_confidence": 0.95,
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows",
+        "service": null,
+        "dataset": null,
+        "source_evidence_ids": [
+          "7452d721-d5bb-597d-9519-e69417a701b1"
+        ]
+      },
+      "condition": "sel_image and sel_cmd",
+      "spec_hash": "26c824ff745cd0c70a81d274a2bec47b63a945ac0455ce636af0365905f9d56b",
+      "generated_at": "2026-11-10 07:09:33.680403"
+    },
+    "sigma_rule": {
+      "id": "d08a623b-e643-4270-bcc0-4d9391b73880",
+      "logical_rule_id": "LR-TEST-002",
+      "version": 1,
+      "title": "Grounded Detection Rule for schtasks.exe",
+      "level": "SigmaLevel.HIGH",
+      "status": "ACTIVE",
+      "authoritative_case_id": null,
+      "artifact_sha256": "8bfff6ca041212adb1e6c0f0625b89695de6e6376224cdaab92a93c8ec62d444",
+      "created_at": "2026-11-10 07:09:37.222843"
+    }
+  },
+  "sigma_rules": {
+    "total": 29,
+    "distinct_logical_rule_ids": 20,
+    "repeated_logical_rule_ids": {
+      "LR-LIVE-005": 2,
+      "LR-RECOVERY-DUP-001": 2,
+      "LR-RECOVERY-DUP-04F0B6": 2,
+      "LR-RECOVERY-DUP-0AAB35": 2,
+      "LR-RECOVERY-DUP-8AA1A3": 2,
+      "LR-RECOVERY-DUP-D0D7F9": 2,
+      "LR-TICKET-DEMO-LIVE-PWSH-001": 2,
+      "LR-TICKET-LLM-001": 2,
+      "LR-TICKET-TEST-RUNDLL32-01": 2
+    },
+    "all_status_counts": {
+      "ACTIVE": 29
+    },
+    "authoritative_seeded_count": 3
+  },
+  "webhook_deliveries": {
+    "total": 80,
+    "total_http_attempts": 0,
+    "breakdown": [
+      {
+        "event_type": "generation.completed",
+        "delivery_status": "DISABLED",
+        "attempt_count": 0,
+        "last_error": "Webhooks are disabled in configuration.",
+        "count": 20
+      },
+      {
+        "event_type": "rule.ready",
+        "delivery_status": "DISABLED",
+        "attempt_count": 0,
+        "last_error": "Webhooks are disabled in configuration.",
+        "count": 20
+      },
+      {
+        "event_type": "generation.failed",
+        "delivery_status": "DISABLED",
+        "attempt_count": 0,
+        "last_error": "Webhooks are disabled in configuration.",
+        "count": 19
+      },
+      {
+        "event_type": "replay.completed",
+        "delivery_status": "DISABLED",
+        "attempt_count": 0,
+        "last_error": "Webhooks are disabled in configuration.",
+        "count": 14
+      },
+      {
+        "event_type": "evaluation.completed",
+        "delivery_status": "DISABLED",
+        "attempt_count": 0,
+        "last_error": "Webhooks are disabled in configuration.",
+        "count": 7
+      }
+    ]
+  }
+}

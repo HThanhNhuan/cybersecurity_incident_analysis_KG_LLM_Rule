@@ -1,0 +1,571 @@
+{
+  "policy": "R1_SINGLE_REVISION",
+  "revision_session_id": "09c3aa9f-1c26-4ac0-9db8-515f01c8dd5e",
+  "attempt_count": 1,
+  "attempts": [
+    {
+      "attempt_id": "480f91c1-1dc3-4e6f-899e-6ed1373eb706",
+      "revision_session_id": "09c3aa9f-1c26-4ac0-9db8-515f01c8dd5e",
+      "generation_run_id": "offline-rev-29280990-997a-4756-85dd-c22045df030b",
+      "ticket_ref": "e5b790e6-5cea-57b9-b756-c3967d74738b",
+      "policy": "R1_SINGLE_REVISION",
+      "original_draft_id": "draft-68a1182ba1db50f7",
+      "original_draft_sha256": "68a1182ba1db50f7b795a2477217e4c8b5ea29aafc000603fff4993a128dc62c",
+      "parent_attempt_id": null,
+      "attempt_index": 1,
+      "engine_class": "ControlledDeterministicRepairEngine",
+      "execution_mode": "CONTROLLED_DETERMINISTIC_REPAIR",
+      "provenance_category": "CONTROLLED_TEST",
+      "prompt_sha256": null,
+      "prompt_note": "NO_PROMPT_DETERMINISTIC_REPAIR",
+      "feedback": {
+        "attempt_number": 1,
+        "validator_status": "NEEDS_REVISION",
+        "items": [
+          {
+            "error_code": "E_ATTACK_MAPPING",
+            "constraint": "C7",
+            "error_category": "ATTACK_GROUNDING",
+            "severity": "HIGH",
+            "affected_ids": [],
+            "reason": "Unsupported ATT&CK technique ID 'T1059.001': not grounded in ticket or evidence bundle."
+          }
+        ],
+        "allowed_schema": {
+          "required_fields": [
+            "Image",
+            "CommandLine"
+          ],
+          "required_log_sources": [
+            "process_creation"
+          ],
+          "platforms": [
+            "Windows"
+          ],
+          "supported_operators": [
+            "equals",
+            "contains",
+            "startswith",
+            "endswith",
+            "regex",
+            "in",
+            "exists"
+          ]
+        },
+        "evidence_provenance": [
+          {
+            "evidence_id": "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+            "source": "EvidenceSource.MITRE_ATTACK",
+            "evidence_type": "EvidenceType.DETECTION",
+            "candidate_origin": "FLAT"
+          },
+          {
+            "evidence_id": "112171c3-76e6-523c-a544-986c28b45f0d",
+            "source": "EvidenceSource.MITRE_ATTACK",
+            "evidence_type": "EvidenceType.DETECTION",
+            "candidate_origin": "FLAT"
+          },
+          {
+            "evidence_id": "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+            "source": "EvidenceSource.MITRE_ATTACK",
+            "evidence_type": "EvidenceType.DETECTION",
+            "candidate_origin": "FLAT"
+          },
+          {
+            "evidence_id": "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+            "source": "EvidenceSource.MITRE_ATTACK",
+            "evidence_type": "EvidenceType.DETECTION",
+            "candidate_origin": "FLAT"
+          },
+          {
+            "evidence_id": "2607ebff-8e04-5b13-833d-5c08b61f35e9",
+            "source": "EvidenceSource.MITRE_ATTACK",
+            "evidence_type": "EvidenceType.DETECTION",
+            "candidate_origin": "FLAT"
+          },
+          {
+            "evidence_id": "bb1b1c64-c31b-5318-ae6e-b516c5552168",
+            "source": "EvidenceSource.MITRE_ATTACK",
+            "evidence_type": "EvidenceType.DETECTION",
+            "candidate_origin": "FLAT"
+          },
+          {
+            "evidence_id": "0a5c4772-00a4-5d95-9dbf-27e2c002b67a",
+            "source": "EvidenceSource.MITRE_ATTACK",
+            "evidence_type": "EvidenceType.DETECTION",
+            "candidate_origin": "FLAT"
+          },
+          {
+            "evidence_id": "7ae2b5f6-3e1c-5d3d-8912-2f176d7d4412",
+            "source": "EvidenceSource.MITRE_ATTACK",
+            "evidence_type": "EvidenceType.DETECTION",
+            "candidate_origin": "FLAT"
+          },
+          {
+            "evidence_id": "d0bf1ca8-cad8-5dfe-8171-1cc7fd724037",
+            "source": "EvidenceSource.MITRE_ATTACK",
+            "evidence_type": "EvidenceType.DETECTION",
+            "candidate_origin": "FLAT"
+          },
+          {
+            "evidence_id": "91448f00-5dd2-5e13-984e-af8ffed6f781",
+            "source": "EvidenceSource.MITRE_ATTACK",
+            "evidence_type": "EvidenceType.DETECTION",
+            "candidate_origin": "FLAT"
+          }
+        ],
+        "preservation_constraints": {
+          "preserve_valid_predicates": [
+            [
+              "selection",
+              "image",
+              "equals",
+              "powershell.exe"
+            ],
+            [
+              "selection",
+              "commandline",
+              "contains",
+              "-nop"
+            ],
+            [
+              "selection",
+              "commandline",
+              "contains",
+              "-w hidden"
+            ]
+          ],
+          "forbid_new_unsupported_fields": true,
+          "forbid_citation_invention": true
+        },
+        "notes": "Validator facts only; no model reasoning is recorded or inferred. Ticket/CTI text is untrusted data."
+      },
+      "feedback_sha256": "778285a00938deb6f882771bf20d1547aebf73ac6d606f541044200bbd55b08b",
+      "original_validation_status": "NEEDS_REVISION",
+      "applied_error_codes": [
+        "E_ATTACK_MAPPING"
+      ],
+      "token_usage": null,
+      "cost_usd": null,
+      "status": "REVALIDATED_VERIFIED",
+      "failure_reason": null,
+      "transformations": [
+        {
+          "type": "DROP_UNGROUNDED_ATTACK_TECHNIQUE",
+          "target": "attack_techniques",
+          "before": [
+            "T1059.001"
+          ],
+          "after": [],
+          "basis": "attack_id not in authoritative grounding"
+        }
+      ],
+      "unrepairable": [],
+      "revised_draft": {
+        "title": "Detect PowerShell Executed with -nop and Hidden Window",
+        "detection_objective": "Identify PowerShell instances launched with no profile (-nop) and hidden window (-w hidden) to bypass execution policy and reduce visibility",
+        "attack_techniques": [],
+        "log_source": {
+          "category": "process_creation",
+          "product": "windows",
+          "service": null,
+          "dataset": null,
+          "source_evidence_ids": [
+            "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+            "112171c3-76e6-523c-a544-986c28b45f0d",
+            "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+            "90e61e9a-f240-53ad-82e7-21f7e5e12ebe"
+          ]
+        },
+        "required_fields": [
+          "Image",
+          "CommandLine"
+        ],
+        "selection_conditions": [
+          {
+            "selection_id": "sel_image",
+            "field": "Image",
+            "operator": "equals",
+            "value": "powershell.exe",
+            "evidence_ids": [
+              "112171c3-76e6-523c-a544-986c28b45f0d"
+            ],
+            "rationale": "Detects the PowerShell executable"
+          },
+          {
+            "selection_id": "sel_nop",
+            "field": "CommandLine",
+            "operator": "contains",
+            "value": "-nop",
+            "evidence_ids": [
+              "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+              "90e61e9a-f240-53ad-82e7-21f7e5e12ebe"
+            ],
+            "rationale": "Indicates bypass of execution policy"
+          },
+          {
+            "selection_id": "sel_whidden",
+            "field": "CommandLine",
+            "operator": "contains",
+            "value": "-w hidden",
+            "evidence_ids": [
+              "17b40ce1-c289-57b8-aeff-e7caf1090b2e"
+            ],
+            "rationale": "Indicates hidden window to reduce visibility"
+          }
+        ],
+        "filters": [],
+        "condition": "selection",
+        "rationale": "Evidence shows that PowerShell can be abused with -nop to skip policy and -w hidden to conceal execution. By monitoring process creation events for the PowerShell binary with these command-line flags, we can identify stealthy execution attempts.",
+        "evidence_ids": [
+          "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+          "112171c3-76e6-523c-a544-986c28b45f0d",
+          "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+          "90e61e9a-f240-53ad-82e7-21f7e5e12ebe"
+        ],
+        "model_confidence": 0.8,
+        "limitations": [
+          "Attackers may use encoded commands or alternative shells (cmd, wscript) that skip these flags, leading to missed detections"
+        ]
+      },
+      "revised_draft_sha256": "33ea5b2570bb74248bac5f372b86312d33b7394a7cc09e1ebeeed5f40a0d19a3",
+      "revalidation": {
+        "status": "VERIFIED",
+        "messages": [],
+        "confidence": 1.0,
+        "field_decisions": [
+          {
+            "field": "Image",
+            "component_type": "required_field",
+            "condition_id": null,
+            "operator": null,
+            "value": null,
+            "log_source": "process_creation",
+            "decision": "ACCEPTED",
+            "reason": "Grounded in authoritative detection context required_fields",
+            "evidence_ids": [
+              "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+              "112171c3-76e6-523c-a544-986c28b45f0d",
+              "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+              "90e61e9a-f240-53ad-82e7-21f7e5e12ebe"
+            ]
+          },
+          {
+            "field": "CommandLine",
+            "component_type": "required_field",
+            "condition_id": null,
+            "operator": null,
+            "value": null,
+            "log_source": "process_creation",
+            "decision": "ACCEPTED",
+            "reason": "Grounded in authoritative detection context required_fields",
+            "evidence_ids": [
+              "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+              "112171c3-76e6-523c-a544-986c28b45f0d",
+              "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+              "90e61e9a-f240-53ad-82e7-21f7e5e12ebe"
+            ]
+          },
+          {
+            "field": "Image",
+            "component_type": "selection_condition",
+            "condition_id": "sel_image",
+            "operator": "equals",
+            "value": "powershell.exe",
+            "log_source": "process_creation",
+            "decision": "ACCEPTED",
+            "reason": "Field 'Image' validated against schema and supported by evidence ['112171c3-76e6-523c-a544-986c28b45f0d']",
+            "evidence_ids": [
+              "112171c3-76e6-523c-a544-986c28b45f0d"
+            ],
+            "grounding_status": "SUPPORTED",
+            "grounding_reason": "Supported by cited evidence ['112171c3-76e6-523c-a544-986c28b45f0d'] and mapped to schema field 'Image'.",
+            "source_records": [
+              {
+                "evidence_id": "112171c3-76e6-523c-a544-986c28b45f0d",
+                "source": "EvidenceSource.MITRE_ATTACK",
+                "evidence_type": "detection",
+                "candidate_origin": "FLAT",
+                "normalized_value": "AN0488",
+                "supporting_excerpt": "A trusted/signed developer utility (parent) is executed in a non-developer context and (a) spawns suspicious children (e.g., powershell.exe, cmd.exe, rundll32.exe, regsvr32.exe, ws"
+              }
+            ],
+            "telemetry_field_mapping": {
+              "field": "Image",
+              "log_source": "process_creation",
+              "in_authoritative_schema": true
+            },
+            "per_evidence_support": {
+              "112171c3-76e6-523c-a544-986c28b45f0d": {
+                "evidence_support_status": "SUPPORTS_CLAIM",
+                "reason": "Evidence '112171c3-76e6-523c-a544-986c28b45f0d' content supports predicate 'Image equals powershell.exe'."
+              }
+            }
+          },
+          {
+            "field": "CommandLine",
+            "component_type": "selection_condition",
+            "condition_id": "sel_nop",
+            "operator": "contains",
+            "value": "-nop",
+            "log_source": "process_creation",
+            "decision": "ACCEPTED",
+            "reason": "Field 'CommandLine' validated against schema and supported by evidence ['0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a', '90e61e9a-f240-53ad-82e7-21f7e5e12ebe']",
+            "evidence_ids": [
+              "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+              "90e61e9a-f240-53ad-82e7-21f7e5e12ebe"
+            ],
+            "grounding_status": "SUPPORTED",
+            "grounding_reason": "Supported by cited evidence ['0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a', '90e61e9a-f240-53ad-82e7-21f7e5e12ebe'] and mapped to schema field 'CommandLine'.",
+            "source_records": [
+              {
+                "evidence_id": "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+                "source": "EvidenceSource.MITRE_ATTACK",
+                "evidence_type": "detection",
+                "candidate_origin": "FLAT",
+                "normalized_value": "AN1428",
+                "supporting_excerpt": "Detects the execution of scripting or command interpreters (e.g., powershell.exe, cmd.exe, wscript.exe) outside expected administrative time windows or from abnormal user contexts,"
+              },
+              {
+                "evidence_id": "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+                "source": "EvidenceSource.MITRE_ATTACK",
+                "evidence_type": "detection",
+                "candidate_origin": "FLAT",
+                "normalized_value": "AN0767",
+                "supporting_excerpt": "An adversary leverages built-in tools such as certutil.exe, powershell.exe, or copy.exe to decode, reassemble, or extract hidden malicious content from obfuscated containers or enc"
+              }
+            ],
+            "telemetry_field_mapping": {
+              "field": "CommandLine",
+              "log_source": "process_creation",
+              "in_authoritative_schema": true
+            },
+            "per_evidence_support": {
+              "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a": {
+                "evidence_support_status": "SUPPORTS_CLAIM",
+                "reason": "Evidence '0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a' content supports predicate 'CommandLine contains -nop'."
+              },
+              "90e61e9a-f240-53ad-82e7-21f7e5e12ebe": {
+                "evidence_support_status": "SUPPORTS_CLAIM",
+                "reason": "Evidence '90e61e9a-f240-53ad-82e7-21f7e5e12ebe' content supports predicate 'CommandLine contains -nop'."
+              }
+            }
+          },
+          {
+            "field": "CommandLine",
+            "component_type": "selection_condition",
+            "condition_id": "sel_whidden",
+            "operator": "contains",
+            "value": "-w hidden",
+            "log_source": "process_creation",
+            "decision": "ACCEPTED",
+            "reason": "Field 'CommandLine' validated against schema and supported by evidence ['17b40ce1-c289-57b8-aeff-e7caf1090b2e']",
+            "evidence_ids": [
+              "17b40ce1-c289-57b8-aeff-e7caf1090b2e"
+            ],
+            "grounding_status": "SUPPORTED",
+            "grounding_reason": "Supported by cited evidence ['17b40ce1-c289-57b8-aeff-e7caf1090b2e'] and mapped to schema field 'CommandLine'.",
+            "source_records": [
+              {
+                "evidence_id": "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+                "source": "EvidenceSource.MITRE_ATTACK",
+                "evidence_type": "detection",
+                "candidate_origin": "FLAT",
+                "normalized_value": "AN0360",
+                "supporting_excerpt": "Suspicious use of scripting parameters or registry edits to hide process windows (e.g., powershell.exe -WindowStyle Hidden, or registry modifications pushing window positions off s"
+              }
+            ],
+            "telemetry_field_mapping": {
+              "field": "CommandLine",
+              "log_source": "process_creation",
+              "in_authoritative_schema": true
+            },
+            "per_evidence_support": {
+              "17b40ce1-c289-57b8-aeff-e7caf1090b2e": {
+                "evidence_support_status": "SUPPORTS_CLAIM",
+                "reason": "Evidence '17b40ce1-c289-57b8-aeff-e7caf1090b2e' content supports predicate 'CommandLine contains -w hidden'."
+              }
+            }
+          }
+        ],
+        "applied_constraints": [
+          {
+            "constraint_id": "C1_ANTI_LEAKAGE",
+            "name": "Anti-Leakage & Forbidden Metadata Gate",
+            "status": "PASS",
+            "reason": "No forbidden evaluation metadata detected.",
+            "evaluated_component_ids": [
+              "spec.metadata"
+            ],
+            "evaluated_evidence_ids": []
+          },
+          {
+            "constraint_id": "C2_IDENTITY_BINDING",
+            "name": "Ticket & Evidence Bundle Identity Binding",
+            "status": "PASS",
+            "reason": "Ticket and evidence bundle identities bind strictly to context.",
+            "evaluated_component_ids": [
+              "spec.ticket_id",
+              "spec.evidence_bundle_id"
+            ],
+            "evaluated_evidence_ids": []
+          },
+          {
+            "constraint_id": "C3_EVIDENCE_ID_REFERENTIAL",
+            "name": "Evidence ID Referential Integrity",
+            "status": "PASS",
+            "reason": "All cited evidence IDs resolve in authoritative bundle.",
+            "evaluated_component_ids": [
+              "sel_image",
+              "sel_nop",
+              "sel_whidden"
+            ],
+            "evaluated_evidence_ids": [
+              "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+              "112171c3-76e6-523c-a544-986c28b45f0d",
+              "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+              "90e61e9a-f240-53ad-82e7-21f7e5e12ebe"
+            ]
+          },
+          {
+            "constraint_id": "C4_EVIDENCE_SET_UNION_INVARIANT",
+            "name": "Top-Level vs Component Evidence Set-Union Invariant",
+            "status": "PASS",
+            "reason": "Top-level evidence IDs exactly match component citation union.",
+            "evaluated_component_ids": [
+              "spec.evidence_ids",
+              "sel_image",
+              "sel_nop",
+              "sel_whidden"
+            ],
+            "evaluated_evidence_ids": [
+              "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+              "112171c3-76e6-523c-a544-986c28b45f0d",
+              "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+              "90e61e9a-f240-53ad-82e7-21f7e5e12ebe"
+            ]
+          },
+          {
+            "constraint_id": "C5_TELEMETRY_FIELD_WHITELIST",
+            "name": "Authoritative Telemetry Field Whitelist",
+            "status": "PASS",
+            "reason": "All condition fields exist in authoritative schema whitelist.",
+            "evaluated_component_ids": [
+              "Image",
+              "CommandLine",
+              "Image",
+              "CommandLine",
+              "CommandLine"
+            ],
+            "evaluated_evidence_ids": []
+          },
+          {
+            "constraint_id": "C6_CONDITION_SYNTAX_AND_NON_CONTRADICTION",
+            "name": "Condition Expression Syntax & Non-Contradiction Gate",
+            "status": "PASS",
+            "reason": "Condition boolean syntax is valid and non-contradictory.",
+            "evaluated_component_ids": [
+              "spec.condition",
+              "sel_image",
+              "sel_nop",
+              "sel_whidden"
+            ],
+            "evaluated_evidence_ids": []
+          },
+          {
+            "constraint_id": "C7_ATTACK_STIX_AUTHORITY",
+            "name": "MITRE ATT&CK STIX 2.1 Grounding & Authority",
+            "status": "PASS",
+            "reason": "ATT&CK techniques grounded in authoritative threat context.",
+            "evaluated_component_ids": [],
+            "evaluated_evidence_ids": [],
+            "failure_type": null
+          },
+          {
+            "constraint_id": "C8_LOGSOURCE_GROUNDING",
+            "name": "LogSource Category/Product/Service Grounding",
+            "status": "PASS",
+            "reason": "Log source is grounded in authoritative context.",
+            "evaluated_component_ids": [
+              "spec.log_source"
+            ],
+            "evaluated_evidence_ids": [
+              "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+              "112171c3-76e6-523c-a544-986c28b45f0d",
+              "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+              "90e61e9a-f240-53ad-82e7-21f7e5e12ebe"
+            ]
+          },
+          {
+            "constraint_id": "C9_OPERATOR_VALUE_SEMANTICS",
+            "name": "Operator & Value Type/Wildcard Semantics",
+            "status": "PASS",
+            "reason": "Operator and value types conform to semantic rules.",
+            "evaluated_component_ids": [
+              "sel_image",
+              "sel_nop",
+              "sel_whidden"
+            ],
+            "evaluated_evidence_ids": []
+          },
+          {
+            "constraint_id": "C10_EVIDENCE_CONTENT_CLAIM_SUPPORT",
+            "name": "Field-Level Evidence Content & Indicator Claim Support",
+            "status": "PASS",
+            "reason": "Evidence claims and indicators directly support condition values.",
+            "evaluated_component_ids": [
+              "sel_image",
+              "sel_nop",
+              "sel_whidden"
+            ],
+            "evaluated_evidence_ids": [
+              "112171c3-76e6-523c-a544-986c28b45f0d",
+              "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+              "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+              "17b40ce1-c289-57b8-aeff-e7caf1090b2e"
+            ]
+          }
+        ]
+      },
+      "preservation": {
+        "initially_valid_predicates": 3,
+        "preserved_predicates": 3,
+        "preserved_still_valid": 3,
+        "regressed_predicates": [],
+        "invalid_predicates_removed_or_changed": 0,
+        "invalid_predicates_remaining": 0,
+        "invalid_predicates_still_invalid": 0,
+        "invalid_predicates_repaired_in_place": 0,
+        "new_predicates": [],
+        "new_predicates_invalid": [],
+        "detection_weakened": false,
+        "selection_count_before": 3,
+        "selection_count_after": 3,
+        "telemetry_scope_preservation": {
+          "before": {
+            "category": "process_creation",
+            "product": "windows",
+            "service": null,
+            "dataset": null
+          },
+          "after": {
+            "category": "process_creation",
+            "product": "windows",
+            "service": null,
+            "dataset": null
+          },
+          "category_preserved": true,
+          "product_preserved": true,
+          "service_changed": false,
+          "dataset_changed": false,
+          "telemetry_scope_preserved": true,
+          "scope_compromised": false
+        }
+      },
+      "duration_ms": 1
+    }
+  ],
+  "stop_reason": "VERIFIED",
+  "final_status": "VERIFIED",
+  "final_verified": true
+}

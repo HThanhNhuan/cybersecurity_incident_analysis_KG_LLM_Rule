@@ -1,0 +1,289 @@
+{
+  "version": "task05_behavior_preserving_v1_2",
+  "case_id": "pub_06_otrf_registry_run_key",
+  "representation": {
+    "version": "task05_behavior_preserving_v1_1",
+    "logsource_category": "registry_event",
+    "claims": [
+      {
+        "claim_id": "CLM_01",
+        "source_id": "pub_06_otrf_registry_run_key",
+        "source_span": "Persistence",
+        "normalized_field": null,
+        "authorized_evidence_id": null,
+        "logsource_category": "registry_event",
+        "logsource_compatible": true,
+        "requirement_type": "UNOBSERVABLE_INTENT",
+        "boolean_modality": "UNOBSERVABLE",
+        "alternative_group_id": null,
+        "evidence_support_status": "UNOBSERVED_OR_UNSUPPORTED"
+      },
+      {
+        "claim_id": "CLM_02",
+        "source_id": "pub_06_otrf_registry_run_key",
+        "source_span": "powershell.exe",
+        "normalized_field": "Image",
+        "authorized_evidence_id": "obs-pub06_gen_01",
+        "logsource_category": "registry_event",
+        "logsource_compatible": true,
+        "requirement_type": "ACTOR",
+        "boolean_modality": "GLOBAL_REQUIRED",
+        "alternative_group_id": null,
+        "evidence_support_status": "OBSERVED_ENTAILED"
+      },
+      {
+        "claim_id": "CLM_03",
+        "source_id": "pub_06_otrf_registry_run_key",
+        "source_span": "\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\",
+        "normalized_field": "TargetObject",
+        "authorized_evidence_id": "obs-pub06_gen_01",
+        "logsource_category": "registry_event",
+        "logsource_compatible": true,
+        "requirement_type": "BEHAVIORAL_CONTEXT",
+        "boolean_modality": "GLOBAL_REQUIRED",
+        "alternative_group_id": null,
+        "evidence_support_status": "OBSERVED_ENTAILED"
+      }
+    ],
+    "alternative_groups": {},
+    "reused_v2_requirements": [
+      {
+        "requirement_id": "REQ_01",
+        "role": "ACTOR",
+        "source_text_span": "powershell.exe",
+        "observed_evidence_refs": [
+          "obs-pub06_gen_01"
+        ],
+        "expected_telemetry_semantics": "registry_event:Image:endswith_or_contains:powershell.exe",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Entailed by authorized observation facts.",
+        "alternative_group_id": null
+      },
+      {
+        "requirement_id": "REQ_02",
+        "role": "TARGET",
+        "source_text_span": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater",
+        "observed_evidence_refs": [
+          "obs-pub06_gen_01"
+        ],
+        "expected_telemetry_semantics": "registry_event:targetobject:contains:hklm\\software\\microsoft\\windows\\currentversion\\run\\updater",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Explicit target path/extension/registry artifact entailed in observations.",
+        "alternative_group_id": null
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "candidate_id": "beh_a5d4d3e2824a",
+      "canonical_predicate_id": "registry_event:TargetObject:contains:\\CurrentVersion\\Run",
+      "logsource_category": "registry_event",
+      "field": "TargetObject",
+      "operator": "contains",
+      "value": "\\CurrentVersion\\Run",
+      "observed_source_ref": "obs-pub06_gen_01",
+      "reference_knowledge_id": "relationship--384c75e4-04e7-4ff8-9da6-0c8a03cb7a61",
+      "provenance_class": "JOINTLY_SUPPORTED",
+      "claim_ids": [],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "beh_39a8c0dd5ca9",
+      "canonical_predicate_id": "registry_event:TargetObject:contains:\\currentversion\\run",
+      "logsource_category": "registry_event",
+      "field": "TargetObject",
+      "operator": "contains",
+      "value": "\\currentversion\\run",
+      "observed_source_ref": "obs-pub06_gen_01",
+      "reference_knowledge_id": "relationship--a307922f-1cd2-4f95-aaa4-dcd40a8fcaab",
+      "provenance_class": "JOINTLY_SUPPORTED",
+      "claim_ids": [],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "obs_51e3af8741",
+      "canonical_predicate_id": "registry_event:Image:endswith:\\powershell.exe",
+      "logsource_category": "registry_event",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\powershell.exe",
+      "observed_source_ref": "obs-pub06_gen_01",
+      "reference_knowledge_id": null,
+      "provenance_class": "OBSERVED_SUPPORTED",
+      "claim_ids": [
+        "CLM_02"
+      ],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "obs_da4e2dd8a0",
+      "canonical_predicate_id": "registry_event:TargetObject:contains:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\",
+      "logsource_category": "registry_event",
+      "field": "TargetObject",
+      "operator": "contains",
+      "value": "\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\",
+      "observed_source_ref": "obs-pub06_gen_01",
+      "reference_knowledge_id": null,
+      "provenance_class": "OBSERVED_SUPPORTED",
+      "claim_ids": [
+        "CLM_03"
+      ],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "refonly_09041c09",
+      "canonical_predicate_id": "registry_event:Image:endswith:\\mmc.exe",
+      "logsource_category": "registry_event",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\mmc.exe",
+      "observed_source_ref": null,
+      "reference_knowledge_id": "analytic:AN0622",
+      "provenance_class": "REFERENCE_GUIDANCE_SUPPORTED",
+      "claim_ids": [],
+      "admitted": false,
+      "rejection_reason": "REFERENCE_GUIDANCE_WITHOUT_OBSERVED_INCIDENT_FACT"
+    },
+    {
+      "candidate_id": "refonly_545c3d7d",
+      "canonical_predicate_id": "registry_event:Image:endswith:\\CMSTP.exe",
+      "logsource_category": "registry_event",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\CMSTP.exe",
+      "observed_source_ref": null,
+      "reference_knowledge_id": "analytic:AN0932",
+      "provenance_class": "REFERENCE_GUIDANCE_SUPPORTED",
+      "claim_ids": [],
+      "admitted": false,
+      "rejection_reason": "REFERENCE_GUIDANCE_WITHOUT_OBSERVED_INCIDENT_FACT"
+    },
+    {
+      "candidate_id": "refonly_63e2873e",
+      "canonical_predicate_id": "registry_event:Image:endswith:\\Regsvcs.exe",
+      "logsource_category": "registry_event",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\Regsvcs.exe",
+      "observed_source_ref": null,
+      "reference_knowledge_id": "analytic:AN1028",
+      "provenance_class": "REFERENCE_GUIDANCE_SUPPORTED",
+      "claim_ids": [],
+      "admitted": false,
+      "rejection_reason": "REFERENCE_GUIDANCE_WITHOUT_OBSERVED_INCIDENT_FACT"
+    },
+    {
+      "candidate_id": "refonly_c7eb681d",
+      "canonical_predicate_id": "registry_event:Image:endswith:\\Regasm.exe",
+      "logsource_category": "registry_event",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\Regasm.exe",
+      "observed_source_ref": null,
+      "reference_knowledge_id": "analytic:AN1028",
+      "provenance_class": "REFERENCE_GUIDANCE_SUPPORTED",
+      "claim_ids": [],
+      "admitted": false,
+      "rejection_reason": "REFERENCE_GUIDANCE_WITHOUT_OBSERVED_INCIDENT_FACT"
+    }
+  ],
+  "mappings": [
+    {
+      "claim_id": "CLM_01",
+      "requirement_type": "UNOBSERVABLE_INTENT",
+      "evidence_id": null,
+      "candidate_ids": [],
+      "canonical_predicate_ids": [],
+      "required_boolean_relationship": "UNOBSERVABLE",
+      "support_classification": "UNRESOLVED"
+    },
+    {
+      "claim_id": "CLM_02",
+      "requirement_type": "ACTOR",
+      "evidence_id": "obs-pub06_gen_01",
+      "candidate_ids": [
+        "obs_51e3af8741"
+      ],
+      "canonical_predicate_ids": [
+        "registry_event:Image:endswith:\\powershell.exe"
+      ],
+      "required_boolean_relationship": "GLOBAL_REQUIRED",
+      "support_classification": "EXACT_SUPPORT"
+    },
+    {
+      "claim_id": "CLM_03",
+      "requirement_type": "BEHAVIORAL_CONTEXT",
+      "evidence_id": "obs-pub06_gen_01",
+      "candidate_ids": [
+        "obs_da4e2dd8a0"
+      ],
+      "canonical_predicate_ids": [
+        "registry_event:TargetObject:contains:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\"
+      ],
+      "required_boolean_relationship": "GLOBAL_REQUIRED",
+      "support_classification": "JUSTIFIED_GENERALIZED_SUPPORT"
+    }
+  ],
+  "feasibility": {
+    "feasibility_status": "FULL_BEHAVIORAL_REPRESENTATION_FEASIBLE",
+    "witnesses": [
+      {
+        "branch_id": "BR_01",
+        "evidence_ids": [
+          "obs-pub06_gen_01"
+        ],
+        "candidate_ids": [
+          "obs_51e3af8741",
+          "obs_da4e2dd8a0"
+        ],
+        "global_claim_ids": [
+          "CLM_02",
+          "CLM_03"
+        ],
+        "branch_local_claim_ids": [],
+        "alt_member_claim_ids": [],
+        "satisfiable": true,
+        "satisfiability_errors": []
+      }
+    ],
+    "missing_global_claims": [],
+    "missing_alt_members": [],
+    "missing_branch_local_claims": [],
+    "unresolved_claims": [],
+    "unresolved_alt_groups": []
+  },
+  "legacy_c0_compatible": "NOT_EVALUATED",
+  "c0_v41_accepted": true,
+  "final_behavioral_status": "BEHAVIORAL_VERIFICATION_REJECTED",
+  "yaml_reconciled": false,
+  "overall_status": "BEHAVIORAL_VERIFICATION_REJECTED",
+  "sigma_yaml": null,
+  "final_spec_dict": null,
+  "normalized_dnf": null,
+  "c0_v41": {
+    "verifier_version": "task05_behavior_preserving_v1_2_c0_v41",
+    "c0_v41_accepted": true,
+    "violations": [],
+    "dnf_branch_count": 1,
+    "reference_corroboration_checked": false
+  },
+  "final_behavioral_verification": {
+    "final_behavioral_status": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "covered_claim_ids": [
+      "CLM_02",
+      "CLM_03"
+    ],
+    "missing_essential_claims": [],
+    "unresolved_essential_claims": [],
+    "omitted_v2_requirements": [
+      "REQ_02:HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater"
+    ],
+    "extraction_completeness_established": false
+  }
+}

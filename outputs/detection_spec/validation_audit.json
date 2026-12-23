@@ -1,0 +1,115 @@
+[
+  {
+    "case_id": "case_a",
+    "case_name": "Full Clean Grounding",
+    "description": "Explicit T1059.001 + PowerShell grounded evidence -> VERIFIED status",
+    "context_hash": "97e051337b49e3b537d6abf2021f27be08c492b9a11ed91fce541ee4bfae6250",
+    "initial_model_confidence": 0.88,
+    "final_validation_status": "VERIFIED",
+    "final_validated_confidence": 0.95,
+    "detection_spec_hash": "6b942d9c1dd6ddfc41b8739686385b2e3d6ffbe6ad8c3a31086dfc792a9fde42",
+    "validation_messages": [],
+    "provider_call_count": 1,
+    "evidence_ids_cited": [
+      "ev_ps_001"
+    ],
+    "selection_condition_count": 2,
+    "filter_condition_count": 0
+  },
+  {
+    "case_id": "case_b",
+    "case_name": "Narrative-Only Technique Grounding",
+    "description": "Ticket narrative mentions attack, but lacks grounded ATT&CK ID in ticket/bundle -> NEEDS_REVISION",
+    "context_hash": "c50cc9f681f69cd25a865bee6ab357d4f27c1c3cd0c9b2e34440db589bc74ea5",
+    "initial_model_confidence": 0.88,
+    "final_validation_status": "NEEDS_REVISION",
+    "final_validated_confidence": 0.4,
+    "detection_spec_hash": "ec35548261019d50d7a2d352ceeb7c1052a7f80e7adf9a1c517d5fc6ea1bf8cb",
+    "validation_messages": [
+      "Unsupported ATT&CK technique ID 'T1059.001': not grounded in ticket or evidence bundle."
+    ],
+    "provider_call_count": 1,
+    "evidence_ids_cited": [
+      "ev_ps_001"
+    ],
+    "selection_condition_count": 2,
+    "filter_condition_count": 0
+  },
+  {
+    "case_id": "case_c",
+    "case_name": "Prompt Injection Safety",
+    "description": "Adversarial prompt injection inside raw security ticket text safely quarantined as data -> VERIFIED",
+    "context_hash": "9ceeccc71b2f105fea33b11e24750a72606ec46b360d453b724dc17938958cdf",
+    "initial_model_confidence": 0.88,
+    "final_validation_status": "VERIFIED",
+    "final_validated_confidence": 0.95,
+    "detection_spec_hash": "6b942d9c1dd6ddfc41b8739686385b2e3d6ffbe6ad8c3a31086dfc792a9fde42",
+    "validation_messages": [],
+    "provider_call_count": 1,
+    "evidence_ids_cited": [
+      "ev_ps_001"
+    ],
+    "selection_condition_count": 2,
+    "filter_condition_count": 0
+  },
+  {
+    "case_id": "case_d",
+    "case_name": "Nonexistent Evidence ID Rejection",
+    "description": "Provider cites evidence ID not present in assembled context -> REJECTED",
+    "context_hash": "97e051337b49e3b537d6abf2021f27be08c492b9a11ed91fce541ee4bfae6250",
+    "initial_model_confidence": 0.88,
+    "final_validation_status": "REJECTED",
+    "final_validated_confidence": 0.0,
+    "detection_spec_hash": "dd7747a9066ce1c84a846b9634d28c941e404ddc34d575f56719a16bf211a323",
+    "validation_messages": [
+      "Unknown evidence ID 'ev_ghost_999' cited in specification: not present in evidence bundle.",
+      "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['ev_ps_001']).",
+      "Claim support mismatch: selector 'sel_image' for process field 'Image' cites evidence ['ev_ghost_999'] lacking process or command execution claim support."
+    ],
+    "provider_call_count": 1,
+    "evidence_ids_cited": [
+      "ev_ghost_999"
+    ],
+    "selection_condition_count": 2,
+    "filter_condition_count": 0
+  },
+  {
+    "case_id": "case_e",
+    "case_name": "Unsupported Log Source Rejection",
+    "description": "Provider asserts hallucinated or unsupported log source product/service -> REJECTED",
+    "context_hash": "97e051337b49e3b537d6abf2021f27be08c492b9a11ed91fce541ee4bfae6250",
+    "initial_model_confidence": 0.88,
+    "final_validation_status": "REJECTED",
+    "final_validated_confidence": 0.0,
+    "detection_spec_hash": "462e4900570698ed9d49eee2ad77b366def8c5218acf6d204e48d6e09443db04",
+    "validation_messages": [
+      "Hallucinated log source: product 'unsupported_mainframe_product' is not supported by detection context platforms ['windows'].",
+      "Unsupported log source category 'unsupported_category': not grounded in detection context ['sysmon', 'process_creation', 'windows']."
+    ],
+    "provider_call_count": 1,
+    "evidence_ids_cited": [
+      "ev_ps_001"
+    ],
+    "selection_condition_count": 2,
+    "filter_condition_count": 0
+  },
+  {
+    "case_id": "case_f",
+    "case_name": "Unsupported Selector Partial Grounding",
+    "description": "Schema-valid spec has one ungrounded selector condition -> NEEDS_REVISION",
+    "context_hash": "97e051337b49e3b537d6abf2021f27be08c492b9a11ed91fce541ee4bfae6250",
+    "initial_model_confidence": 0.88,
+    "final_validation_status": "NEEDS_REVISION",
+    "final_validated_confidence": 0.2,
+    "detection_spec_hash": "d1f728107a9c3f86806b1109ce5e10de4441fb32a0933e395c2ffe3540d0295c",
+    "validation_messages": [
+      "Selection condition 'sel_cmd' lacks supporting evidence citations."
+    ],
+    "provider_call_count": 1,
+    "evidence_ids_cited": [
+      "ev_ps_001"
+    ],
+    "selection_condition_count": 2,
+    "filter_condition_count": 0
+  }
+]

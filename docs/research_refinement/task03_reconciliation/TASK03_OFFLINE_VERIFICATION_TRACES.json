@@ -1,0 +1,2157 @@
+{
+  "manifest_sha256": "d6e58ea751610f285de958a03f92398d7125d062eb9f486cfcb01f2c8919d165",
+  "cells": [
+    {
+      "case_id": "pub_05_splunk_schtasks",
+      "config": "M2_A",
+      "response_origin": "LIVE_CALL",
+      "request_sha256": "5d0e2e769049ebefde722aa691949861c8a161209d023307cf459a0883dcf7d0",
+      "original_live_overall_status": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+      "original_objective_screening_status": "PENDING_REVIEW",
+      "reconciled_overall_status": "SUCCEEDED",
+      "decision_valid": true,
+      "abstained": false,
+      "original_required_claims": [
+        "C46",
+        "C01"
+      ],
+      "resolved_required_claims": [
+        "Image endswith \\schtasks.exe",
+        "CommandLine contains /CREATE"
+      ],
+      "reconciled_objective_screening_status": "CONSISTENT",
+      "narrative_audit_status": "AUDITED",
+      "c0_v2_accepted": true,
+      "canonicalization_status": "CANONICALIZED_AND_REVALIDATED",
+      "validator_status": "VERIFIED",
+      "compilation_status": "COMPILED",
+      "pysigma_status": "VALID",
+      "orig_predicate_count": 2,
+      "orig_branch_count": 1,
+      "canonical_predicate_count": 2,
+      "canonical_branch_count": 1,
+      "selected_predicates": [
+        {
+          "candidate_id": "beh_7e7bba96b169",
+          "observation_id": "obs-pub05_gen_01",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\schtasks.exe",
+          "reference_knowledge_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        },
+        {
+          "candidate_id": "beh_da47f42e2254",
+          "observation_id": "obs-pub05_gen_01",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/CREATE",
+          "reference_knowledge_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        }
+      ],
+      "graph_provenance": {
+        "graph_supported_selected_count": 0,
+        "graph_supported_selected_details": [],
+        "graph_supported_compiled_count": 0,
+        "graph_supported_compiled_details": []
+      },
+      "errors": [],
+      "narrative_audit": {
+        "task01_version": "task01_semantic_refinement_v2",
+        "abstain": false,
+        "audited_narratives": [
+          {
+            "field": "incident_analysis_summary",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "TOKENS_IN_EVIDENCE",
+            "present_tokens_screened": [
+              "schtasks.exe",
+              "/Create",
+              "explorer.exe"
+            ],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          },
+          {
+            "field": "detection_objective",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "TOKENS_IN_EVIDENCE",
+            "present_tokens_screened": [
+              "schtasks.exe"
+            ],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          },
+          {
+            "field": "rationale",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "TOKENS_IN_EVIDENCE",
+            "present_tokens_screened": [
+              "schtasks.exe",
+              "/CREATE"
+            ],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          }
+        ],
+        "has_unverified_or_contradicted": true,
+        "contradicted_count": 0,
+        "unverified_count": 3
+      },
+      "original_contextual_notes": [
+        "The observed process creation involves the Windows utility schtasks.exe with a /Create flag, indicating an attempt to establish a scheduled task for persistence. This aligns with ATT&CK technique T1053.005 (Scheduled Task/Job: Windows Scheduled Task).",
+        "The detection logic focuses on the combination of the executable name and the presence of the /Create argument to reduce false positives from benign uses of schtasks.exe.",
+        "Additional contextual evidence from the reference guidance confirms that attackers frequently use schtasks.exe with /Create to create persistence mechanisms."
+      ],
+      "llm_cited_graph_evidence_ids": [],
+      "c0_v2_result": {
+        "c0_version": "c0_v2_hardened",
+        "atomic_support": true,
+        "branch_support": true,
+        "incident_applicable": true,
+        "c0_accepted": true,
+        "c0_status": "SUPPORTED",
+        "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+        "human_confirmation_required": false,
+        "c0_violations": [],
+        "branch_traces": [
+          {
+            "branch_index": 0,
+            "observed_ref": "obs-pub05_gen_01",
+            "selections": [
+              "beh_7e7bba96b169",
+              "beh_da47f42e2254"
+            ],
+            "supported": true
+          }
+        ]
+      },
+      "claim_reconciliation": {
+        "adapter_version": "task03_claim_reconciliation_v1",
+        "status": "CONSISTENT",
+        "fallback_to_detection_objective": false,
+        "original_required_claims": [
+          "C46",
+          "C01"
+        ],
+        "original_contextual_notes": [
+          "The observed process creation involves the Windows utility schtasks.exe with a /Create flag, indicating an attempt to establish a scheduled task for persistence. This aligns with ATT&CK technique T1053.005 (Scheduled Task/Job: Windows Scheduled Task).",
+          "The detection logic focuses on the combination of the executable name and the presence of the /Create argument to reduce false positives from benign uses of schtasks.exe.",
+          "Additional contextual evidence from the reference guidance confirms that attackers frequently use schtasks.exe with /Create to create persistence mechanisms."
+        ],
+        "resolved_alias_claims": [
+          {
+            "alias": "C46",
+            "candidate_id": "beh_7e7bba96b169",
+            "typed_claim": "Image endswith \\schtasks.exe",
+            "field": "Image",
+            "operator": "endswith",
+            "value": "\\schtasks.exe",
+            "observation_id": "obs-pub05_gen_01",
+            "reference_knowledge_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+            "support_strength": "LITERAL_REFERENCE_SUPPORT"
+          },
+          {
+            "alias": "C01",
+            "candidate_id": "beh_da47f42e2254",
+            "typed_claim": "CommandLine contains /CREATE",
+            "field": "CommandLine",
+            "operator": "contains",
+            "value": "/CREATE",
+            "observation_id": "obs-pub05_gen_01",
+            "reference_knowledge_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+            "support_strength": "LITERAL_REFERENCE_SUPPORT"
+          }
+        ],
+        "rejected_alias_claims": [],
+        "free_text_claims": [],
+        "unresolved_required_claims": [],
+        "free_text_and_contextual_audit": {
+          "required_detection_claims": [],
+          "contextual_notes": [
+            "The observed process creation involves the Windows utility schtasks.exe with a /Create flag, indicating an attempt to establish a scheduled task for persistence. This aligns with ATT&CK technique T1053.005 (Scheduled Task/Job: Windows Scheduled Task).",
+            "The detection logic focuses on the combination of the executable name and the presence of the /Create argument to reduce false positives from benign uses of schtasks.exe.",
+            "Additional contextual evidence from the reference guidance confirms that attackers frequently use schtasks.exe with /Create to create persistence mechanisms."
+          ],
+          "unverified_claims": [
+            {
+              "claim": "The observed process creation involves the Windows utility schtasks.exe with a /Create flag, indicating an attempt to establish a scheduled task for persistence. This aligns with ATT&CK technique T1053.005 (Scheduled Task/Job: Windows Scheduled Task).",
+              "role": "contextual_note",
+              "status": "UNVERIFIED_CLAIM"
+            },
+            {
+              "claim": "The detection logic focuses on the combination of the executable name and the presence of the /Create argument to reduce false positives from benign uses of schtasks.exe.",
+              "role": "contextual_note",
+              "status": "UNVERIFIED_CLAIM"
+            },
+            {
+              "claim": "Additional contextual evidence from the reference guidance confirms that attackers frequently use schtasks.exe with /Create to create persistence mechanisms.",
+              "role": "contextual_note",
+              "status": "UNVERIFIED_CLAIM"
+            }
+          ],
+          "unresolved_required_claims": [],
+          "claim_results": [],
+          "unsupported_required_claims": [],
+          "partial_branch_claims": [],
+          "objective_logic_consistent": false,
+          "status": "PENDING_REVIEW",
+          "blocks_compilation": true
+        }
+      },
+      "canonicalization": {
+        "status": "CANONICALIZED_AND_REVALIDATED",
+        "c0_original": {
+          "c0_version": "c0_v2_hardened",
+          "atomic_support": true,
+          "branch_support": true,
+          "incident_applicable": true,
+          "c0_accepted": true,
+          "c0_status": "SUPPORTED",
+          "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+          "human_confirmation_required": false,
+          "c0_violations": [],
+          "branch_traces": [
+            {
+              "branch_index": 0,
+              "observed_ref": "obs-pub05_gen_01",
+              "selections": [
+                "beh_7e7bba96b169",
+                "beh_da47f42e2254"
+              ],
+              "supported": true
+            }
+          ]
+        },
+        "original_predicate_count": 2,
+        "canonical_predicate_count": 2,
+        "original_branch_count": 1,
+        "canonical_branch_count": 1,
+        "equivalence_verified": true,
+        "revalidated": true,
+        "validator_status": "VERIFIED",
+        "validator_messages": [],
+        "predicate_provenance_map": {
+          "can_86bb10dcec": {
+            "canonical_key": [
+              "process_creation",
+              "image",
+              "endswith",
+              "\\schtasks.exe"
+            ],
+            "original_selection_ids": [
+              "beh_7e7bba96b169"
+            ],
+            "original_evidence_ids": [
+              "obs-pub05_gen_01",
+              "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77"
+            ]
+          },
+          "can_7b351737a5": {
+            "canonical_key": [
+              "process_creation",
+              "commandline",
+              "contains",
+              "/create"
+            ],
+            "original_selection_ids": [
+              "beh_da47f42e2254"
+            ],
+            "original_evidence_ids": [
+              "obs-pub05_gen_01",
+              "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c"
+            ]
+          }
+        },
+        "branch_provenance_map": [
+          {
+            "canonical_branch_index": 0,
+            "canonical_selections": [
+              "can_7b351737a5",
+              "can_86bb10dcec"
+            ],
+            "original_branch_witnesses": [
+              {
+                "original_branch_index": 0,
+                "original_selections": [
+                  "beh_7e7bba96b169",
+                  "beh_da47f42e2254"
+                ],
+                "observed_ref": "obs-pub05_gen_01"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "pub_05_splunk_schtasks",
+      "config": "M3",
+      "response_origin": "LIVE_CALL",
+      "request_sha256": "66c899d41c3154864a2c7ad368e856756a2e1d78e1e115c6a31e691ea31a4e0a",
+      "original_live_overall_status": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+      "original_objective_screening_status": "PENDING_REVIEW",
+      "reconciled_overall_status": "SUCCEEDED",
+      "decision_valid": true,
+      "abstained": false,
+      "original_required_claims": [
+        "C02",
+        "C46"
+      ],
+      "resolved_required_claims": [
+        "CommandLine contains /Create",
+        "Image endswith \\schtasks.exe"
+      ],
+      "reconciled_objective_screening_status": "CONSISTENT",
+      "narrative_audit_status": "AUDITED",
+      "c0_v2_accepted": true,
+      "canonicalization_status": "CANONICALIZED_AND_REVALIDATED",
+      "validator_status": "VERIFIED",
+      "compilation_status": "COMPILED",
+      "pysigma_status": "VALID",
+      "orig_predicate_count": 2,
+      "orig_branch_count": 1,
+      "canonical_predicate_count": 2,
+      "canonical_branch_count": 1,
+      "selected_predicates": [
+        {
+          "candidate_id": "beh_16835b0474dc",
+          "observation_id": "obs-pub05_gen_01",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/Create",
+          "reference_knowledge_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        },
+        {
+          "candidate_id": "beh_7e7bba96b169",
+          "observation_id": "obs-pub05_gen_01",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\schtasks.exe",
+          "reference_knowledge_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        }
+      ],
+      "graph_provenance": {
+        "graph_supported_selected_count": 0,
+        "graph_supported_selected_details": [],
+        "graph_supported_compiled_count": 0,
+        "graph_supported_compiled_details": []
+      },
+      "errors": [],
+      "narrative_audit": {
+        "task01_version": "task01_semantic_refinement_v2",
+        "abstain": false,
+        "audited_narratives": [
+          {
+            "field": "incident_analysis_summary",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "TOKENS_IN_EVIDENCE",
+            "present_tokens_screened": [
+              "schtasks.exe",
+              "/Create"
+            ],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          },
+          {
+            "field": "detection_objective",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "TOKENS_IN_EVIDENCE",
+            "present_tokens_screened": [
+              "schtasks.exe"
+            ],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          },
+          {
+            "field": "rationale",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "TOKENS_IN_EVIDENCE",
+            "present_tokens_screened": [
+              "/Create",
+              "schtasks.exe"
+            ],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          }
+        ],
+        "has_unverified_or_contradicted": true,
+        "contradicted_count": 0,
+        "unverified_count": 3
+      },
+      "original_contextual_notes": [
+        "The observed process is a Windows scheduled task creation via schtasks.exe, a known persistence technique documented in ATT&CK procedure S0532 and multiple threat actor reports.",
+        "Detection focuses on the combination of the schtasks.exe image and the /Create command-line switch, which together indicate a scheduled task creation event.",
+        "Additional evidence from event logs (EventCode 4698 for task creation and 4688 for process creation) is available in the graph evidence."
+      ],
+      "llm_cited_graph_evidence_ids": [
+        "analytic:AN1221",
+        "analytic:AN0578"
+      ],
+      "c0_v2_result": {
+        "c0_version": "c0_v2_hardened",
+        "atomic_support": true,
+        "branch_support": true,
+        "incident_applicable": true,
+        "c0_accepted": true,
+        "c0_status": "SUPPORTED",
+        "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+        "human_confirmation_required": false,
+        "c0_violations": [],
+        "branch_traces": [
+          {
+            "branch_index": 0,
+            "observed_ref": "obs-pub05_gen_01",
+            "selections": [
+              "beh_16835b0474dc",
+              "beh_7e7bba96b169"
+            ],
+            "supported": true
+          }
+        ]
+      },
+      "claim_reconciliation": {
+        "adapter_version": "task03_claim_reconciliation_v1",
+        "status": "CONSISTENT",
+        "fallback_to_detection_objective": false,
+        "original_required_claims": [
+          "C02",
+          "C46"
+        ],
+        "original_contextual_notes": [
+          "The observed process is a Windows scheduled task creation via schtasks.exe, a known persistence technique documented in ATT&CK procedure S0532 and multiple threat actor reports.",
+          "Detection focuses on the combination of the schtasks.exe image and the /Create command-line switch, which together indicate a scheduled task creation event.",
+          "Additional evidence from event logs (EventCode 4698 for task creation and 4688 for process creation) is available in the graph evidence."
+        ],
+        "resolved_alias_claims": [
+          {
+            "alias": "C02",
+            "candidate_id": "beh_16835b0474dc",
+            "typed_claim": "CommandLine contains /Create",
+            "field": "CommandLine",
+            "operator": "contains",
+            "value": "/Create",
+            "observation_id": "obs-pub05_gen_01",
+            "reference_knowledge_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+            "support_strength": "LITERAL_REFERENCE_SUPPORT"
+          },
+          {
+            "alias": "C46",
+            "candidate_id": "beh_7e7bba96b169",
+            "typed_claim": "Image endswith \\schtasks.exe",
+            "field": "Image",
+            "operator": "endswith",
+            "value": "\\schtasks.exe",
+            "observation_id": "obs-pub05_gen_01",
+            "reference_knowledge_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+            "support_strength": "LITERAL_REFERENCE_SUPPORT"
+          }
+        ],
+        "rejected_alias_claims": [],
+        "free_text_claims": [],
+        "unresolved_required_claims": [],
+        "free_text_and_contextual_audit": {
+          "required_detection_claims": [],
+          "contextual_notes": [
+            "The observed process is a Windows scheduled task creation via schtasks.exe, a known persistence technique documented in ATT&CK procedure S0532 and multiple threat actor reports.",
+            "Detection focuses on the combination of the schtasks.exe image and the /Create command-line switch, which together indicate a scheduled task creation event.",
+            "Additional evidence from event logs (EventCode 4698 for task creation and 4688 for process creation) is available in the graph evidence."
+          ],
+          "unverified_claims": [
+            {
+              "claim": "The observed process is a Windows scheduled task creation via schtasks.exe, a known persistence technique documented in ATT&CK procedure S0532 and multiple threat actor reports.",
+              "role": "contextual_note",
+              "status": "UNVERIFIED_CLAIM"
+            },
+            {
+              "claim": "Detection focuses on the combination of the schtasks.exe image and the /Create command-line switch, which together indicate a scheduled task creation event.",
+              "role": "contextual_note",
+              "status": "UNVERIFIED_CLAIM"
+            },
+            {
+              "claim": "Additional evidence from event logs (EventCode 4698 for task creation and 4688 for process creation) is available in the graph evidence.",
+              "role": "contextual_note",
+              "status": "UNVERIFIED_CLAIM"
+            }
+          ],
+          "unresolved_required_claims": [],
+          "claim_results": [],
+          "unsupported_required_claims": [],
+          "partial_branch_claims": [],
+          "objective_logic_consistent": false,
+          "status": "PENDING_REVIEW",
+          "blocks_compilation": true
+        }
+      },
+      "canonicalization": {
+        "status": "CANONICALIZED_AND_REVALIDATED",
+        "c0_original": {
+          "c0_version": "c0_v2_hardened",
+          "atomic_support": true,
+          "branch_support": true,
+          "incident_applicable": true,
+          "c0_accepted": true,
+          "c0_status": "SUPPORTED",
+          "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+          "human_confirmation_required": false,
+          "c0_violations": [],
+          "branch_traces": [
+            {
+              "branch_index": 0,
+              "observed_ref": "obs-pub05_gen_01",
+              "selections": [
+                "beh_16835b0474dc",
+                "beh_7e7bba96b169"
+              ],
+              "supported": true
+            }
+          ]
+        },
+        "original_predicate_count": 2,
+        "canonical_predicate_count": 2,
+        "original_branch_count": 1,
+        "canonical_branch_count": 1,
+        "equivalence_verified": true,
+        "revalidated": true,
+        "validator_status": "VERIFIED",
+        "validator_messages": [],
+        "predicate_provenance_map": {
+          "can_7b351737a5": {
+            "canonical_key": [
+              "process_creation",
+              "commandline",
+              "contains",
+              "/create"
+            ],
+            "original_selection_ids": [
+              "beh_16835b0474dc"
+            ],
+            "original_evidence_ids": [
+              "obs-pub05_gen_01",
+              "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597"
+            ]
+          },
+          "can_86bb10dcec": {
+            "canonical_key": [
+              "process_creation",
+              "image",
+              "endswith",
+              "\\schtasks.exe"
+            ],
+            "original_selection_ids": [
+              "beh_7e7bba96b169"
+            ],
+            "original_evidence_ids": [
+              "obs-pub05_gen_01",
+              "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77"
+            ]
+          }
+        },
+        "branch_provenance_map": [
+          {
+            "canonical_branch_index": 0,
+            "canonical_selections": [
+              "can_7b351737a5",
+              "can_86bb10dcec"
+            ],
+            "original_branch_witnesses": [
+              {
+                "original_branch_index": 0,
+                "original_selections": [
+                  "beh_16835b0474dc",
+                  "beh_7e7bba96b169"
+                ],
+                "observed_ref": "obs-pub05_gen_01"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "pub_05_splunk_schtasks",
+      "config": "M2_B",
+      "response_origin": "LIVE_CALL",
+      "request_sha256": "71ec866daf81587b8cddc3383730f4a7c824aebfa105798f858b2587c201f934",
+      "original_live_overall_status": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+      "original_objective_screening_status": "PENDING_REVIEW",
+      "reconciled_overall_status": "SUCCEEDED",
+      "decision_valid": true,
+      "abstained": false,
+      "original_required_claims": [
+        "C46",
+        "C02"
+      ],
+      "resolved_required_claims": [
+        "Image endswith \\schtasks.exe",
+        "CommandLine contains /Create"
+      ],
+      "reconciled_objective_screening_status": "CONSISTENT",
+      "narrative_audit_status": "AUDITED",
+      "c0_v2_accepted": true,
+      "canonicalization_status": "CANONICALIZED_AND_REVALIDATED",
+      "validator_status": "VERIFIED",
+      "compilation_status": "COMPILED",
+      "pysigma_status": "VALID",
+      "orig_predicate_count": 2,
+      "orig_branch_count": 1,
+      "canonical_predicate_count": 2,
+      "canonical_branch_count": 1,
+      "selected_predicates": [
+        {
+          "candidate_id": "beh_7e7bba96b169",
+          "observation_id": "obs-pub05_gen_01",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\schtasks.exe",
+          "reference_knowledge_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        },
+        {
+          "candidate_id": "beh_16835b0474dc",
+          "observation_id": "obs-pub05_gen_01",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/Create",
+          "reference_knowledge_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        }
+      ],
+      "graph_provenance": {
+        "graph_supported_selected_count": 0,
+        "graph_supported_selected_details": [],
+        "graph_supported_compiled_count": 0,
+        "graph_supported_compiled_details": []
+      },
+      "errors": [],
+      "narrative_audit": {
+        "task01_version": "task01_semantic_refinement_v2",
+        "abstain": false,
+        "audited_narratives": [
+          {
+            "field": "incident_analysis_summary",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "TOKENS_IN_EVIDENCE",
+            "present_tokens_screened": [
+              "schtasks.exe",
+              "/Create"
+            ],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          },
+          {
+            "field": "detection_objective",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "TOKENS_IN_EVIDENCE",
+            "present_tokens_screened": [
+              "schtasks.exe"
+            ],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          },
+          {
+            "field": "rationale",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "TOKENS_IN_EVIDENCE",
+            "present_tokens_screened": [
+              "schtasks.exe",
+              "/Create"
+            ],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          }
+        ],
+        "has_unverified_or_contradicted": true,
+        "contradicted_count": 0,
+        "unverified_count": 3
+      },
+      "original_contextual_notes": [
+        "The detection focuses on the creation of scheduled tasks via the Windows utility schtasks.exe, a known persistence technique (ATT&CK T1053.005).",
+        "The presence of the /Create flag in the command line indicates a task creation operation.",
+        "Legitimate use of schtasks.exe for benign scheduled tasks may trigger this rule; additional context such as task name or trigger schedule can help reduce false positives."
+      ],
+      "llm_cited_graph_evidence_ids": [],
+      "c0_v2_result": {
+        "c0_version": "c0_v2_hardened",
+        "atomic_support": true,
+        "branch_support": true,
+        "incident_applicable": true,
+        "c0_accepted": true,
+        "c0_status": "SUPPORTED",
+        "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+        "human_confirmation_required": false,
+        "c0_violations": [],
+        "branch_traces": [
+          {
+            "branch_index": 0,
+            "observed_ref": "obs-pub05_gen_01",
+            "selections": [
+              "beh_7e7bba96b169",
+              "beh_16835b0474dc"
+            ],
+            "supported": true
+          }
+        ]
+      },
+      "claim_reconciliation": {
+        "adapter_version": "task03_claim_reconciliation_v1",
+        "status": "CONSISTENT",
+        "fallback_to_detection_objective": false,
+        "original_required_claims": [
+          "C46",
+          "C02"
+        ],
+        "original_contextual_notes": [
+          "The detection focuses on the creation of scheduled tasks via the Windows utility schtasks.exe, a known persistence technique (ATT&CK T1053.005).",
+          "The presence of the /Create flag in the command line indicates a task creation operation.",
+          "Legitimate use of schtasks.exe for benign scheduled tasks may trigger this rule; additional context such as task name or trigger schedule can help reduce false positives."
+        ],
+        "resolved_alias_claims": [
+          {
+            "alias": "C46",
+            "candidate_id": "beh_7e7bba96b169",
+            "typed_claim": "Image endswith \\schtasks.exe",
+            "field": "Image",
+            "operator": "endswith",
+            "value": "\\schtasks.exe",
+            "observation_id": "obs-pub05_gen_01",
+            "reference_knowledge_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+            "support_strength": "LITERAL_REFERENCE_SUPPORT"
+          },
+          {
+            "alias": "C02",
+            "candidate_id": "beh_16835b0474dc",
+            "typed_claim": "CommandLine contains /Create",
+            "field": "CommandLine",
+            "operator": "contains",
+            "value": "/Create",
+            "observation_id": "obs-pub05_gen_01",
+            "reference_knowledge_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+            "support_strength": "LITERAL_REFERENCE_SUPPORT"
+          }
+        ],
+        "rejected_alias_claims": [],
+        "free_text_claims": [],
+        "unresolved_required_claims": [],
+        "free_text_and_contextual_audit": {
+          "required_detection_claims": [],
+          "contextual_notes": [
+            "The detection focuses on the creation of scheduled tasks via the Windows utility schtasks.exe, a known persistence technique (ATT&CK T1053.005).",
+            "The presence of the /Create flag in the command line indicates a task creation operation.",
+            "Legitimate use of schtasks.exe for benign scheduled tasks may trigger this rule; additional context such as task name or trigger schedule can help reduce false positives."
+          ],
+          "unverified_claims": [
+            {
+              "claim": "The detection focuses on the creation of scheduled tasks via the Windows utility schtasks.exe, a known persistence technique (ATT&CK T1053.005).",
+              "role": "contextual_note",
+              "status": "UNVERIFIED_CLAIM"
+            },
+            {
+              "claim": "The presence of the /Create flag in the command line indicates a task creation operation.",
+              "role": "contextual_note",
+              "status": "UNVERIFIED_CLAIM"
+            },
+            {
+              "claim": "Legitimate use of schtasks.exe for benign scheduled tasks may trigger this rule; additional context such as task name or trigger schedule can help reduce false positives.",
+              "role": "contextual_note",
+              "status": "UNVERIFIED_CLAIM"
+            }
+          ],
+          "unresolved_required_claims": [],
+          "claim_results": [],
+          "unsupported_required_claims": [],
+          "partial_branch_claims": [],
+          "objective_logic_consistent": false,
+          "status": "PENDING_REVIEW",
+          "blocks_compilation": true
+        }
+      },
+      "canonicalization": {
+        "status": "CANONICALIZED_AND_REVALIDATED",
+        "c0_original": {
+          "c0_version": "c0_v2_hardened",
+          "atomic_support": true,
+          "branch_support": true,
+          "incident_applicable": true,
+          "c0_accepted": true,
+          "c0_status": "SUPPORTED",
+          "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+          "human_confirmation_required": false,
+          "c0_violations": [],
+          "branch_traces": [
+            {
+              "branch_index": 0,
+              "observed_ref": "obs-pub05_gen_01",
+              "selections": [
+                "beh_7e7bba96b169",
+                "beh_16835b0474dc"
+              ],
+              "supported": true
+            }
+          ]
+        },
+        "original_predicate_count": 2,
+        "canonical_predicate_count": 2,
+        "original_branch_count": 1,
+        "canonical_branch_count": 1,
+        "equivalence_verified": true,
+        "revalidated": true,
+        "validator_status": "VERIFIED",
+        "validator_messages": [],
+        "predicate_provenance_map": {
+          "can_86bb10dcec": {
+            "canonical_key": [
+              "process_creation",
+              "image",
+              "endswith",
+              "\\schtasks.exe"
+            ],
+            "original_selection_ids": [
+              "beh_7e7bba96b169"
+            ],
+            "original_evidence_ids": [
+              "obs-pub05_gen_01",
+              "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77"
+            ]
+          },
+          "can_7b351737a5": {
+            "canonical_key": [
+              "process_creation",
+              "commandline",
+              "contains",
+              "/create"
+            ],
+            "original_selection_ids": [
+              "beh_16835b0474dc"
+            ],
+            "original_evidence_ids": [
+              "obs-pub05_gen_01",
+              "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597"
+            ]
+          }
+        },
+        "branch_provenance_map": [
+          {
+            "canonical_branch_index": 0,
+            "canonical_selections": [
+              "can_7b351737a5",
+              "can_86bb10dcec"
+            ],
+            "original_branch_witnesses": [
+              {
+                "original_branch_index": 0,
+                "original_selections": [
+                  "beh_7e7bba96b169",
+                  "beh_16835b0474dc"
+                ],
+                "observed_ref": "obs-pub05_gen_01"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "syn_01_certutil_decode",
+      "config": "M2_A",
+      "response_origin": "LIVE_CALL",
+      "request_sha256": "3c1c27ec0692265c67df80399ece334f86f57e2931b16730fcd226a6e5e3af0b",
+      "original_live_overall_status": "SUCCEEDED",
+      "original_objective_screening_status": "CONSISTENT",
+      "reconciled_overall_status": "SUCCEEDED",
+      "decision_valid": true,
+      "abstained": false,
+      "original_required_claims": [
+        "Image endswith \\certutil.exe AND CommandLine contains -decode"
+      ],
+      "resolved_required_claims": [],
+      "reconciled_objective_screening_status": "CONSISTENT",
+      "narrative_audit_status": "AUDITED",
+      "c0_v2_accepted": true,
+      "canonicalization_status": "CANONICALIZED_AND_REVALIDATED",
+      "validator_status": "VERIFIED",
+      "compilation_status": "COMPILED",
+      "pysigma_status": "VALID",
+      "orig_predicate_count": 4,
+      "orig_branch_count": 2,
+      "canonical_predicate_count": 2,
+      "canonical_branch_count": 1,
+      "selected_predicates": [
+        {
+          "candidate_id": "beh_5046bd4240ed",
+          "observation_id": "obs-syn01_gen_01",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\certutil.exe",
+          "reference_knowledge_id": "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        },
+        {
+          "candidate_id": "beh_2c33360de8ac",
+          "observation_id": "obs-syn01_gen_01",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-decode",
+          "reference_knowledge_id": "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        },
+        {
+          "candidate_id": "beh_30cccf24a391",
+          "observation_id": "obs-syn01_gen_02",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\certutil.exe",
+          "reference_knowledge_id": "analytic:AN0767",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        },
+        {
+          "candidate_id": "beh_771426688a02",
+          "observation_id": "obs-syn01_gen_02",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-decode",
+          "reference_knowledge_id": "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        }
+      ],
+      "graph_provenance": {
+        "graph_supported_selected_count": 0,
+        "graph_supported_selected_details": [],
+        "graph_supported_compiled_count": 0,
+        "graph_supported_compiled_details": []
+      },
+      "errors": [],
+      "narrative_audit": {
+        "task01_version": "task01_semantic_refinement_v2",
+        "abstain": false,
+        "audited_narratives": [
+          {
+            "field": "incident_analysis_summary",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "TOKENS_IN_EVIDENCE",
+            "present_tokens_screened": [
+              "certutil.exe",
+              "-decode"
+            ],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          },
+          {
+            "field": "detection_objective",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "TOKENS_IN_EVIDENCE",
+            "present_tokens_screened": [
+              "certutil.exe",
+              "-decode"
+            ],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          },
+          {
+            "field": "rationale",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "TOKENS_IN_EVIDENCE",
+            "present_tokens_screened": [
+              "certutil.exe",
+              "-decode"
+            ],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          }
+        ],
+        "has_unverified_or_contradicted": true,
+        "contradicted_count": 0,
+        "unverified_count": 3
+      },
+      "original_contextual_notes": [
+        "The Windows utility certutil.exe is frequently leveraged by adversaries to decode Base64\u2011encoded payloads or data stored in files.  Multiple ATT&CK procedures (e.g., APT28, FIN13, Emotet, and others) document the use of the `-decode` flag to transform encoded files into executable binaries or DLLs.  Detecting the combination of the certutil executable with the `-decode` argument provides a reliable indicator of this decoding activity.",
+        "The provided observations show certutil being invoked with the `-decode` switch on two distinct files, confirming the pattern."
+      ],
+      "llm_cited_graph_evidence_ids": [],
+      "c0_v2_result": {
+        "c0_version": "c0_v2_hardened",
+        "atomic_support": true,
+        "branch_support": true,
+        "incident_applicable": true,
+        "c0_accepted": true,
+        "c0_status": "SUPPORTED",
+        "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+        "human_confirmation_required": false,
+        "c0_violations": [],
+        "branch_traces": [
+          {
+            "branch_index": 0,
+            "observed_ref": "obs-syn01_gen_01",
+            "selections": [
+              "beh_5046bd4240ed",
+              "beh_2c33360de8ac"
+            ],
+            "supported": true
+          },
+          {
+            "branch_index": 1,
+            "observed_ref": "obs-syn01_gen_02",
+            "selections": [
+              "beh_30cccf24a391",
+              "beh_771426688a02"
+            ],
+            "supported": true
+          }
+        ]
+      },
+      "claim_reconciliation": {
+        "adapter_version": "task03_claim_reconciliation_v1",
+        "status": "CONSISTENT",
+        "fallback_to_detection_objective": false,
+        "original_required_claims": [
+          "Image endswith \\certutil.exe AND CommandLine contains -decode"
+        ],
+        "original_contextual_notes": [
+          "The Windows utility certutil.exe is frequently leveraged by adversaries to decode Base64\u2011encoded payloads or data stored in files.  Multiple ATT&CK procedures (e.g., APT28, FIN13, Emotet, and others) document the use of the `-decode` flag to transform encoded files into executable binaries or DLLs.  Detecting the combination of the certutil executable with the `-decode` argument provides a reliable indicator of this decoding activity.",
+          "The provided observations show certutil being invoked with the `-decode` switch on two distinct files, confirming the pattern."
+        ],
+        "resolved_alias_claims": [],
+        "rejected_alias_claims": [],
+        "free_text_claims": [
+          "Image endswith \\certutil.exe AND CommandLine contains -decode"
+        ],
+        "unresolved_required_claims": [],
+        "free_text_and_contextual_audit": {
+          "required_detection_claims": [
+            "Image endswith \\certutil.exe AND CommandLine contains -decode"
+          ],
+          "contextual_notes": [
+            "The Windows utility certutil.exe is frequently leveraged by adversaries to decode Base64\u2011encoded payloads or data stored in files.  Multiple ATT&CK procedures (e.g., APT28, FIN13, Emotet, and others) document the use of the `-decode` flag to transform encoded files into executable binaries or DLLs.  Detecting the combination of the certutil executable with the `-decode` argument provides a reliable indicator of this decoding activity.",
+            "The provided observations show certutil being invoked with the `-decode` switch on two distinct files, confirming the pattern."
+          ],
+          "unverified_claims": [
+            {
+              "claim": "The Windows utility certutil.exe is frequently leveraged by adversaries to decode Base64\u2011encoded payloads or data stored in files.  Multiple ATT&CK procedures (e.g., APT28, FIN13, Emotet, and others) document the use of the `-decode` flag to transform encoded files into executable binaries or DLLs.  Detecting the combination of the certutil executable with the `-decode` argument provides a reliable indicator of this decoding activity.",
+              "role": "contextual_note",
+              "status": "UNVERIFIED_CLAIM"
+            },
+            {
+              "claim": "The provided observations show certutil being invoked with the `-decode` switch on two distinct files, confirming the pattern.",
+              "role": "contextual_note",
+              "status": "UNVERIFIED_CLAIM"
+            }
+          ],
+          "unresolved_required_claims": [],
+          "claim_results": [
+            {
+              "token": "certutil.exe",
+              "claim": "Image endswith \\certutil.exe AND CommandLine contains -decode",
+              "status": "SUPPORTED_ALL_BRANCHES",
+              "branch_coverage": "2/2"
+            },
+            {
+              "token": "-decode",
+              "claim": "Image endswith \\certutil.exe AND CommandLine contains -decode",
+              "status": "SUPPORTED_ALL_BRANCHES",
+              "branch_coverage": "2/2"
+            }
+          ],
+          "unsupported_required_claims": [],
+          "partial_branch_claims": [],
+          "objective_logic_consistent": true,
+          "status": "CONSISTENT",
+          "blocks_compilation": false
+        }
+      },
+      "canonicalization": {
+        "status": "CANONICALIZED_AND_REVALIDATED",
+        "c0_original": {
+          "c0_version": "c0_v2_hardened",
+          "atomic_support": true,
+          "branch_support": true,
+          "incident_applicable": true,
+          "c0_accepted": true,
+          "c0_status": "SUPPORTED",
+          "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+          "human_confirmation_required": false,
+          "c0_violations": [],
+          "branch_traces": [
+            {
+              "branch_index": 0,
+              "observed_ref": "obs-syn01_gen_01",
+              "selections": [
+                "beh_5046bd4240ed",
+                "beh_2c33360de8ac"
+              ],
+              "supported": true
+            },
+            {
+              "branch_index": 1,
+              "observed_ref": "obs-syn01_gen_02",
+              "selections": [
+                "beh_30cccf24a391",
+                "beh_771426688a02"
+              ],
+              "supported": true
+            }
+          ]
+        },
+        "original_predicate_count": 4,
+        "canonical_predicate_count": 2,
+        "original_branch_count": 2,
+        "canonical_branch_count": 1,
+        "equivalence_verified": true,
+        "revalidated": true,
+        "validator_status": "VERIFIED",
+        "validator_messages": [],
+        "predicate_provenance_map": {
+          "can_7281b7be8b": {
+            "canonical_key": [
+              "process_creation",
+              "image",
+              "endswith",
+              "\\certutil.exe"
+            ],
+            "original_selection_ids": [
+              "beh_5046bd4240ed",
+              "beh_30cccf24a391"
+            ],
+            "original_evidence_ids": [
+              "analytic:AN0767",
+              "obs-syn01_gen_01",
+              "obs-syn01_gen_02",
+              "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b"
+            ]
+          },
+          "can_f330cf3a78": {
+            "canonical_key": [
+              "process_creation",
+              "commandline",
+              "contains",
+              "-decode"
+            ],
+            "original_selection_ids": [
+              "beh_2c33360de8ac",
+              "beh_771426688a02"
+            ],
+            "original_evidence_ids": [
+              "obs-syn01_gen_01",
+              "obs-syn01_gen_02",
+              "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17"
+            ]
+          }
+        },
+        "branch_provenance_map": [
+          {
+            "canonical_branch_index": 0,
+            "canonical_selections": [
+              "can_7281b7be8b",
+              "can_f330cf3a78"
+            ],
+            "original_branch_witnesses": [
+              {
+                "original_branch_index": 0,
+                "original_selections": [
+                  "beh_5046bd4240ed",
+                  "beh_2c33360de8ac"
+                ],
+                "observed_ref": "obs-syn01_gen_01"
+              },
+              {
+                "original_branch_index": 1,
+                "original_selections": [
+                  "beh_30cccf24a391",
+                  "beh_771426688a02"
+                ],
+                "observed_ref": "obs-syn01_gen_02"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "syn_01_certutil_decode",
+      "config": "M3",
+      "response_origin": "LIVE_CALL",
+      "request_sha256": "8feeeb795a5b0697567524bd15f0975ecdd5d3746df8880636d7f7ec6b9b8689",
+      "original_live_overall_status": "SUCCEEDED",
+      "original_objective_screening_status": "CONSISTENT",
+      "reconciled_overall_status": "SUCCEEDED",
+      "decision_valid": true,
+      "abstained": false,
+      "original_required_claims": [
+        "CommandLine contains '-decode'",
+        "Image endswith '\\\\certutil.exe'"
+      ],
+      "resolved_required_claims": [],
+      "reconciled_objective_screening_status": "CONSISTENT",
+      "narrative_audit_status": "AUDITED",
+      "c0_v2_accepted": true,
+      "canonicalization_status": "CANONICALIZED_AND_REVALIDATED",
+      "validator_status": "VERIFIED",
+      "compilation_status": "COMPILED",
+      "pysigma_status": "VALID",
+      "orig_predicate_count": 4,
+      "orig_branch_count": 2,
+      "canonical_predicate_count": 2,
+      "canonical_branch_count": 1,
+      "selected_predicates": [
+        {
+          "candidate_id": "beh_2c33360de8ac",
+          "observation_id": "obs-syn01_gen_01",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-decode",
+          "reference_knowledge_id": "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        },
+        {
+          "candidate_id": "beh_5046bd4240ed",
+          "observation_id": "obs-syn01_gen_01",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\certutil.exe",
+          "reference_knowledge_id": "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        },
+        {
+          "candidate_id": "beh_771426688a02",
+          "observation_id": "obs-syn01_gen_02",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-decode",
+          "reference_knowledge_id": "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        },
+        {
+          "candidate_id": "beh_30cccf24a391",
+          "observation_id": "obs-syn01_gen_02",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\certutil.exe",
+          "reference_knowledge_id": "analytic:AN0767",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        }
+      ],
+      "graph_provenance": {
+        "graph_supported_selected_count": 0,
+        "graph_supported_selected_details": [],
+        "graph_supported_compiled_count": 0,
+        "graph_supported_compiled_details": []
+      },
+      "errors": [],
+      "narrative_audit": {
+        "task01_version": "task01_semantic_refinement_v2",
+        "abstain": false,
+        "audited_narratives": [
+          {
+            "field": "incident_analysis_summary",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "TOKENS_IN_EVIDENCE",
+            "present_tokens_screened": [
+              "certutil.exe",
+              "-decode"
+            ],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          },
+          {
+            "field": "detection_objective",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "TOKENS_IN_EVIDENCE",
+            "present_tokens_screened": [
+              "certutil.exe",
+              "-decode"
+            ],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          },
+          {
+            "field": "rationale",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "TOKENS_IN_EVIDENCE",
+            "present_tokens_screened": [
+              "-decode",
+              "certutil.exe"
+            ],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          }
+        ],
+        "has_unverified_or_contradicted": true,
+        "contradicted_count": 0,
+        "unverified_count": 3
+      },
+      "original_contextual_notes": [
+        "The observed process creations involve the Windows utility certutil.exe invoked with the -decode flag to transform Base64\u2011encoded files into binary payloads.  This technique is widely documented as a post\u2011exploitation staging method used by multiple threat groups (e.g., APT28, FIN13, Emotet, and others).  While certutil is a legitimate system tool, its -decode operation is a strong indicator of malicious payload delivery when combined with the presence of a non\u2011standard source file (e.g., .b64, .txt, or staged DLL)."
+      ],
+      "llm_cited_graph_evidence_ids": [
+        "analytic:AN0831"
+      ],
+      "c0_v2_result": {
+        "c0_version": "c0_v2_hardened",
+        "atomic_support": true,
+        "branch_support": true,
+        "incident_applicable": true,
+        "c0_accepted": true,
+        "c0_status": "SUPPORTED",
+        "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+        "human_confirmation_required": false,
+        "c0_violations": [],
+        "branch_traces": [
+          {
+            "branch_index": 0,
+            "observed_ref": "obs-syn01_gen_01",
+            "selections": [
+              "beh_2c33360de8ac",
+              "beh_5046bd4240ed"
+            ],
+            "supported": true
+          },
+          {
+            "branch_index": 1,
+            "observed_ref": "obs-syn01_gen_02",
+            "selections": [
+              "beh_771426688a02",
+              "beh_30cccf24a391"
+            ],
+            "supported": true
+          }
+        ]
+      },
+      "claim_reconciliation": {
+        "adapter_version": "task03_claim_reconciliation_v1",
+        "status": "CONSISTENT",
+        "fallback_to_detection_objective": false,
+        "original_required_claims": [
+          "CommandLine contains '-decode'",
+          "Image endswith '\\\\certutil.exe'"
+        ],
+        "original_contextual_notes": [
+          "The observed process creations involve the Windows utility certutil.exe invoked with the -decode flag to transform Base64\u2011encoded files into binary payloads.  This technique is widely documented as a post\u2011exploitation staging method used by multiple threat groups (e.g., APT28, FIN13, Emotet, and others).  While certutil is a legitimate system tool, its -decode operation is a strong indicator of malicious payload delivery when combined with the presence of a non\u2011standard source file (e.g., .b64, .txt, or staged DLL)."
+        ],
+        "resolved_alias_claims": [],
+        "rejected_alias_claims": [],
+        "free_text_claims": [
+          "CommandLine contains '-decode'",
+          "Image endswith '\\\\certutil.exe'"
+        ],
+        "unresolved_required_claims": [],
+        "free_text_and_contextual_audit": {
+          "required_detection_claims": [
+            "CommandLine contains '-decode'",
+            "Image endswith '\\\\certutil.exe'"
+          ],
+          "contextual_notes": [
+            "The observed process creations involve the Windows utility certutil.exe invoked with the -decode flag to transform Base64\u2011encoded files into binary payloads.  This technique is widely documented as a post\u2011exploitation staging method used by multiple threat groups (e.g., APT28, FIN13, Emotet, and others).  While certutil is a legitimate system tool, its -decode operation is a strong indicator of malicious payload delivery when combined with the presence of a non\u2011standard source file (e.g., .b64, .txt, or staged DLL)."
+          ],
+          "unverified_claims": [
+            {
+              "claim": "The observed process creations involve the Windows utility certutil.exe invoked with the -decode flag to transform Base64\u2011encoded files into binary payloads.  This technique is widely documented as a post\u2011exploitation staging method used by multiple threat groups (e.g., APT28, FIN13, Emotet, and others).  While certutil is a legitimate system tool, its -decode operation is a strong indicator of malicious payload delivery when combined with the presence of a non\u2011standard source file (e.g., .b64, .txt, or staged DLL).",
+              "role": "contextual_note",
+              "status": "UNVERIFIED_CLAIM"
+            }
+          ],
+          "unresolved_required_claims": [],
+          "claim_results": [
+            {
+              "token": "-decode",
+              "claim": "CommandLine contains '-decode'",
+              "status": "SUPPORTED_ALL_BRANCHES",
+              "branch_coverage": "2/2"
+            },
+            {
+              "token": "certutil.exe",
+              "claim": "Image endswith '\\\\certutil.exe'",
+              "status": "SUPPORTED_ALL_BRANCHES",
+              "branch_coverage": "2/2"
+            }
+          ],
+          "unsupported_required_claims": [],
+          "partial_branch_claims": [],
+          "objective_logic_consistent": true,
+          "status": "CONSISTENT",
+          "blocks_compilation": false
+        }
+      },
+      "canonicalization": {
+        "status": "CANONICALIZED_AND_REVALIDATED",
+        "c0_original": {
+          "c0_version": "c0_v2_hardened",
+          "atomic_support": true,
+          "branch_support": true,
+          "incident_applicable": true,
+          "c0_accepted": true,
+          "c0_status": "SUPPORTED",
+          "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+          "human_confirmation_required": false,
+          "c0_violations": [],
+          "branch_traces": [
+            {
+              "branch_index": 0,
+              "observed_ref": "obs-syn01_gen_01",
+              "selections": [
+                "beh_2c33360de8ac",
+                "beh_5046bd4240ed"
+              ],
+              "supported": true
+            },
+            {
+              "branch_index": 1,
+              "observed_ref": "obs-syn01_gen_02",
+              "selections": [
+                "beh_771426688a02",
+                "beh_30cccf24a391"
+              ],
+              "supported": true
+            }
+          ]
+        },
+        "original_predicate_count": 4,
+        "canonical_predicate_count": 2,
+        "original_branch_count": 2,
+        "canonical_branch_count": 1,
+        "equivalence_verified": true,
+        "revalidated": true,
+        "validator_status": "VERIFIED",
+        "validator_messages": [],
+        "predicate_provenance_map": {
+          "can_f330cf3a78": {
+            "canonical_key": [
+              "process_creation",
+              "commandline",
+              "contains",
+              "-decode"
+            ],
+            "original_selection_ids": [
+              "beh_2c33360de8ac",
+              "beh_771426688a02"
+            ],
+            "original_evidence_ids": [
+              "obs-syn01_gen_01",
+              "obs-syn01_gen_02",
+              "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17"
+            ]
+          },
+          "can_7281b7be8b": {
+            "canonical_key": [
+              "process_creation",
+              "image",
+              "endswith",
+              "\\certutil.exe"
+            ],
+            "original_selection_ids": [
+              "beh_5046bd4240ed",
+              "beh_30cccf24a391"
+            ],
+            "original_evidence_ids": [
+              "analytic:AN0767",
+              "obs-syn01_gen_01",
+              "obs-syn01_gen_02",
+              "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b"
+            ]
+          }
+        },
+        "branch_provenance_map": [
+          {
+            "canonical_branch_index": 0,
+            "canonical_selections": [
+              "can_7281b7be8b",
+              "can_f330cf3a78"
+            ],
+            "original_branch_witnesses": [
+              {
+                "original_branch_index": 0,
+                "original_selections": [
+                  "beh_2c33360de8ac",
+                  "beh_5046bd4240ed"
+                ],
+                "observed_ref": "obs-syn01_gen_01"
+              },
+              {
+                "original_branch_index": 1,
+                "original_selections": [
+                  "beh_771426688a02",
+                  "beh_30cccf24a391"
+                ],
+                "observed_ref": "obs-syn01_gen_02"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "syn_01_certutil_decode",
+      "config": "M2_B",
+      "response_origin": "LIVE_CALL",
+      "request_sha256": "3ecc8a4c0e39abcc76408721f084da109390faebd2cf55a85c56bea0112f33f8",
+      "original_live_overall_status": "SUCCEEDED",
+      "original_objective_screening_status": "CONSISTENT",
+      "reconciled_overall_status": "SUCCEEDED",
+      "decision_valid": true,
+      "abstained": false,
+      "original_required_claims": [
+        "Image endswith certutil.exe",
+        "CommandLine contains -decode"
+      ],
+      "resolved_required_claims": [],
+      "reconciled_objective_screening_status": "CONSISTENT",
+      "narrative_audit_status": "AUDITED",
+      "c0_v2_accepted": true,
+      "canonicalization_status": "CANONICALIZED_AND_REVALIDATED",
+      "validator_status": "VERIFIED",
+      "compilation_status": "COMPILED",
+      "pysigma_status": "VALID",
+      "orig_predicate_count": 8,
+      "orig_branch_count": 4,
+      "canonical_predicate_count": 2,
+      "canonical_branch_count": 1,
+      "selected_predicates": [
+        {
+          "candidate_id": "beh_5046bd4240ed",
+          "observation_id": "obs-syn01_gen_01",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\certutil.exe",
+          "reference_knowledge_id": "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        },
+        {
+          "candidate_id": "beh_2c33360de8ac",
+          "observation_id": "obs-syn01_gen_01",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-decode",
+          "reference_knowledge_id": "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        },
+        {
+          "candidate_id": "beh_c162c123d0e0",
+          "observation_id": "obs-syn01_gen_01",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\certutil.exe",
+          "reference_knowledge_id": "analytic:AN0767",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        },
+        {
+          "candidate_id": "beh_6a404581c012",
+          "observation_id": "obs-syn01_gen_01",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-decode",
+          "reference_knowledge_id": "relationship--a6ddb76d-4317-4cfd-9e1d-57d8a0c5fb21",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        },
+        {
+          "candidate_id": "beh_30cccf24a391",
+          "observation_id": "obs-syn01_gen_02",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\certutil.exe",
+          "reference_knowledge_id": "analytic:AN0767",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        },
+        {
+          "candidate_id": "beh_771426688a02",
+          "observation_id": "obs-syn01_gen_02",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-decode",
+          "reference_knowledge_id": "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        },
+        {
+          "candidate_id": "beh_e436a82479f7",
+          "observation_id": "obs-syn01_gen_02",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\certutil.exe",
+          "reference_knowledge_id": "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        },
+        {
+          "candidate_id": "beh_c78f493e8dd6",
+          "observation_id": "obs-syn01_gen_02",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-decode",
+          "reference_knowledge_id": "relationship--a6ddb76d-4317-4cfd-9e1d-57d8a0c5fb21",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        }
+      ],
+      "graph_provenance": {
+        "graph_supported_selected_count": 0,
+        "graph_supported_selected_details": [],
+        "graph_supported_compiled_count": 0,
+        "graph_supported_compiled_details": []
+      },
+      "errors": [],
+      "narrative_audit": {
+        "task01_version": "task01_semantic_refinement_v2",
+        "abstain": false,
+        "audited_narratives": [
+          {
+            "field": "incident_analysis_summary",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "TOKENS_IN_EVIDENCE",
+            "present_tokens_screened": [
+              "certutil.exe",
+              "-decode"
+            ],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          },
+          {
+            "field": "detection_objective",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "TOKENS_IN_EVIDENCE",
+            "present_tokens_screened": [
+              "certutil.exe",
+              "-decode"
+            ],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          },
+          {
+            "field": "rationale",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "TOKENS_IN_EVIDENCE",
+            "present_tokens_screened": [
+              "certutil.exe",
+              "-decode"
+            ],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          }
+        ],
+        "has_unverified_or_contradicted": true,
+        "contradicted_count": 0,
+        "unverified_count": 3
+      },
+      "original_contextual_notes": [
+        "The Windows utility certutil.exe is frequently leveraged by adversaries to decode Base64\u2011encoded payloads or data.  ATT&CK technique T1140 (Deobfuscate/Decode Files or Information) lists certutil as a common tool for this purpose.  Multiple threat groups (e.g., APT28, FIN13, Emotet, KONNI) have documented the use of the `-decode` flag to transform encoded files into executable binaries or DLLs.",
+        "The observed command lines match the canonical pattern `certutil.exe -decode <source> <destination>`, which is a direct indicator of decoding activity.",
+        "The candidate predicates capture both the presence of the certutil executable and the decoding flag, ensuring that the detection is specific to the intended activity and not triggered by unrelated certutil usage."
+      ],
+      "llm_cited_graph_evidence_ids": [],
+      "c0_v2_result": {
+        "c0_version": "c0_v2_hardened",
+        "atomic_support": true,
+        "branch_support": true,
+        "incident_applicable": true,
+        "c0_accepted": true,
+        "c0_status": "SUPPORTED",
+        "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+        "human_confirmation_required": false,
+        "c0_violations": [],
+        "branch_traces": [
+          {
+            "branch_index": 0,
+            "observed_ref": "obs-syn01_gen_01",
+            "selections": [
+              "beh_5046bd4240ed",
+              "beh_2c33360de8ac"
+            ],
+            "supported": true
+          },
+          {
+            "branch_index": 1,
+            "observed_ref": "obs-syn01_gen_01",
+            "selections": [
+              "beh_c162c123d0e0",
+              "beh_6a404581c012"
+            ],
+            "supported": true
+          },
+          {
+            "branch_index": 2,
+            "observed_ref": "obs-syn01_gen_02",
+            "selections": [
+              "beh_30cccf24a391",
+              "beh_771426688a02"
+            ],
+            "supported": true
+          },
+          {
+            "branch_index": 3,
+            "observed_ref": "obs-syn01_gen_02",
+            "selections": [
+              "beh_e436a82479f7",
+              "beh_c78f493e8dd6"
+            ],
+            "supported": true
+          }
+        ]
+      },
+      "claim_reconciliation": {
+        "adapter_version": "task03_claim_reconciliation_v1",
+        "status": "CONSISTENT",
+        "fallback_to_detection_objective": false,
+        "original_required_claims": [
+          "Image endswith certutil.exe",
+          "CommandLine contains -decode"
+        ],
+        "original_contextual_notes": [
+          "The Windows utility certutil.exe is frequently leveraged by adversaries to decode Base64\u2011encoded payloads or data.  ATT&CK technique T1140 (Deobfuscate/Decode Files or Information) lists certutil as a common tool for this purpose.  Multiple threat groups (e.g., APT28, FIN13, Emotet, KONNI) have documented the use of the `-decode` flag to transform encoded files into executable binaries or DLLs.",
+          "The observed command lines match the canonical pattern `certutil.exe -decode <source> <destination>`, which is a direct indicator of decoding activity.",
+          "The candidate predicates capture both the presence of the certutil executable and the decoding flag, ensuring that the detection is specific to the intended activity and not triggered by unrelated certutil usage."
+        ],
+        "resolved_alias_claims": [],
+        "rejected_alias_claims": [],
+        "free_text_claims": [
+          "Image endswith certutil.exe",
+          "CommandLine contains -decode"
+        ],
+        "unresolved_required_claims": [],
+        "free_text_and_contextual_audit": {
+          "required_detection_claims": [
+            "Image endswith certutil.exe",
+            "CommandLine contains -decode"
+          ],
+          "contextual_notes": [
+            "The Windows utility certutil.exe is frequently leveraged by adversaries to decode Base64\u2011encoded payloads or data.  ATT&CK technique T1140 (Deobfuscate/Decode Files or Information) lists certutil as a common tool for this purpose.  Multiple threat groups (e.g., APT28, FIN13, Emotet, KONNI) have documented the use of the `-decode` flag to transform encoded files into executable binaries or DLLs.",
+            "The observed command lines match the canonical pattern `certutil.exe -decode <source> <destination>`, which is a direct indicator of decoding activity.",
+            "The candidate predicates capture both the presence of the certutil executable and the decoding flag, ensuring that the detection is specific to the intended activity and not triggered by unrelated certutil usage."
+          ],
+          "unverified_claims": [
+            {
+              "claim": "The Windows utility certutil.exe is frequently leveraged by adversaries to decode Base64\u2011encoded payloads or data.  ATT&CK technique T1140 (Deobfuscate/Decode Files or Information) lists certutil as a common tool for this purpose.  Multiple threat groups (e.g., APT28, FIN13, Emotet, KONNI) have documented the use of the `-decode` flag to transform encoded files into executable binaries or DLLs.",
+              "role": "contextual_note",
+              "status": "UNVERIFIED_CLAIM"
+            },
+            {
+              "claim": "The observed command lines match the canonical pattern `certutil.exe -decode <source> <destination>`, which is a direct indicator of decoding activity.",
+              "role": "contextual_note",
+              "status": "UNVERIFIED_CLAIM"
+            },
+            {
+              "claim": "The candidate predicates capture both the presence of the certutil executable and the decoding flag, ensuring that the detection is specific to the intended activity and not triggered by unrelated certutil usage.",
+              "role": "contextual_note",
+              "status": "UNVERIFIED_CLAIM"
+            }
+          ],
+          "unresolved_required_claims": [],
+          "claim_results": [
+            {
+              "token": "certutil.exe",
+              "claim": "Image endswith certutil.exe",
+              "status": "SUPPORTED_ALL_BRANCHES",
+              "branch_coverage": "4/4"
+            },
+            {
+              "token": "-decode",
+              "claim": "CommandLine contains -decode",
+              "status": "SUPPORTED_ALL_BRANCHES",
+              "branch_coverage": "4/4"
+            }
+          ],
+          "unsupported_required_claims": [],
+          "partial_branch_claims": [],
+          "objective_logic_consistent": true,
+          "status": "CONSISTENT",
+          "blocks_compilation": false
+        }
+      },
+      "canonicalization": {
+        "status": "CANONICALIZED_AND_REVALIDATED",
+        "c0_original": {
+          "c0_version": "c0_v2_hardened",
+          "atomic_support": true,
+          "branch_support": true,
+          "incident_applicable": true,
+          "c0_accepted": true,
+          "c0_status": "SUPPORTED",
+          "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+          "human_confirmation_required": false,
+          "c0_violations": [],
+          "branch_traces": [
+            {
+              "branch_index": 0,
+              "observed_ref": "obs-syn01_gen_01",
+              "selections": [
+                "beh_5046bd4240ed",
+                "beh_2c33360de8ac"
+              ],
+              "supported": true
+            },
+            {
+              "branch_index": 1,
+              "observed_ref": "obs-syn01_gen_01",
+              "selections": [
+                "beh_c162c123d0e0",
+                "beh_6a404581c012"
+              ],
+              "supported": true
+            },
+            {
+              "branch_index": 2,
+              "observed_ref": "obs-syn01_gen_02",
+              "selections": [
+                "beh_30cccf24a391",
+                "beh_771426688a02"
+              ],
+              "supported": true
+            },
+            {
+              "branch_index": 3,
+              "observed_ref": "obs-syn01_gen_02",
+              "selections": [
+                "beh_e436a82479f7",
+                "beh_c78f493e8dd6"
+              ],
+              "supported": true
+            }
+          ]
+        },
+        "original_predicate_count": 8,
+        "canonical_predicate_count": 2,
+        "original_branch_count": 4,
+        "canonical_branch_count": 1,
+        "equivalence_verified": true,
+        "revalidated": true,
+        "validator_status": "VERIFIED",
+        "validator_messages": [],
+        "predicate_provenance_map": {
+          "can_7281b7be8b": {
+            "canonical_key": [
+              "process_creation",
+              "image",
+              "endswith",
+              "\\certutil.exe"
+            ],
+            "original_selection_ids": [
+              "beh_5046bd4240ed",
+              "beh_c162c123d0e0",
+              "beh_30cccf24a391",
+              "beh_e436a82479f7"
+            ],
+            "original_evidence_ids": [
+              "analytic:AN0767",
+              "obs-syn01_gen_01",
+              "obs-syn01_gen_02",
+              "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b"
+            ]
+          },
+          "can_f330cf3a78": {
+            "canonical_key": [
+              "process_creation",
+              "commandline",
+              "contains",
+              "-decode"
+            ],
+            "original_selection_ids": [
+              "beh_2c33360de8ac",
+              "beh_6a404581c012",
+              "beh_771426688a02",
+              "beh_c78f493e8dd6"
+            ],
+            "original_evidence_ids": [
+              "obs-syn01_gen_01",
+              "obs-syn01_gen_02",
+              "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+              "relationship--a6ddb76d-4317-4cfd-9e1d-57d8a0c5fb21"
+            ]
+          }
+        },
+        "branch_provenance_map": [
+          {
+            "canonical_branch_index": 0,
+            "canonical_selections": [
+              "can_7281b7be8b",
+              "can_f330cf3a78"
+            ],
+            "original_branch_witnesses": [
+              {
+                "original_branch_index": 0,
+                "original_selections": [
+                  "beh_5046bd4240ed",
+                  "beh_2c33360de8ac"
+                ],
+                "observed_ref": "obs-syn01_gen_01"
+              },
+              {
+                "original_branch_index": 1,
+                "original_selections": [
+                  "beh_c162c123d0e0",
+                  "beh_6a404581c012"
+                ],
+                "observed_ref": "obs-syn01_gen_01"
+              },
+              {
+                "original_branch_index": 2,
+                "original_selections": [
+                  "beh_30cccf24a391",
+                  "beh_771426688a02"
+                ],
+                "observed_ref": "obs-syn01_gen_02"
+              },
+              {
+                "original_branch_index": 3,
+                "original_selections": [
+                  "beh_e436a82479f7",
+                  "beh_c78f493e8dd6"
+                ],
+                "observed_ref": "obs-syn01_gen_02"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "syn_06_dns_dga_beacon",
+      "config": "M2_A",
+      "response_origin": "LIVE_CALL",
+      "request_sha256": "7303a1843cb773ca86e4028b298467dcb5a77dac8ec04277582715a449dcd85e",
+      "original_live_overall_status": "ABSTAINED",
+      "original_objective_screening_status": "NOT_RUN",
+      "reconciled_overall_status": "ABSTAINED",
+      "decision_valid": true,
+      "abstained": true,
+      "original_required_claims": [],
+      "resolved_required_claims": [],
+      "reconciled_objective_screening_status": "NOT_RUN",
+      "narrative_audit_status": "AUDITED",
+      "c0_v2_accepted": false,
+      "canonicalization_status": "NOT_RUN",
+      "validator_status": "NOT_RUN",
+      "compilation_status": "ABSTAINED",
+      "pysigma_status": "NOT_RUN",
+      "orig_predicate_count": 0,
+      "orig_branch_count": 0,
+      "canonical_predicate_count": 0,
+      "canonical_branch_count": 0,
+      "selected_predicates": [],
+      "graph_provenance": null,
+      "errors": [],
+      "narrative_audit": {
+        "task01_version": "task01_semantic_refinement_v2",
+        "abstain": true,
+        "audited_narratives": [
+          {
+            "field": "incident_analysis_summary",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "TOKENS_IN_EVIDENCE",
+            "present_tokens_screened": [
+              "cmd.exe",
+              ".example",
+              ".invalid"
+            ],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          },
+          {
+            "field": "detection_objective",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "NO_TECHNICAL_TOKENS",
+            "present_tokens_screened": [],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          },
+          {
+            "field": "rationale",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "NO_TECHNICAL_TOKENS",
+            "present_tokens_screened": [],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          }
+        ],
+        "has_unverified_or_contradicted": true,
+        "contradicted_count": 0,
+        "unverified_count": 3
+      },
+      "original_contextual_notes": [
+        "The provided candidate_registry is empty, so no detection predicates can be constructed from the available aliases.",
+        "Graph evidence is also absent, preventing the use of any graph-based evidence.",
+        "Reference guidance is available but cannot be mapped to concrete detection claims without candidate aliases."
+      ],
+      "llm_cited_graph_evidence_ids": []
+    },
+    {
+      "case_id": "syn_06_dns_dga_beacon",
+      "config": "M3",
+      "response_origin": "REUSED_FROM:syn_06_dns_dga_beacon__M2_A",
+      "request_sha256": "7303a1843cb773ca86e4028b298467dcb5a77dac8ec04277582715a449dcd85e",
+      "original_live_overall_status": "ABSTAINED",
+      "original_objective_screening_status": "NOT_RUN",
+      "reconciled_overall_status": "ABSTAINED",
+      "decision_valid": true,
+      "abstained": true,
+      "original_required_claims": [],
+      "resolved_required_claims": [],
+      "reconciled_objective_screening_status": "NOT_RUN",
+      "narrative_audit_status": "AUDITED",
+      "c0_v2_accepted": false,
+      "canonicalization_status": "NOT_RUN",
+      "validator_status": "NOT_RUN",
+      "compilation_status": "ABSTAINED",
+      "pysigma_status": "NOT_RUN",
+      "orig_predicate_count": 0,
+      "orig_branch_count": 0,
+      "canonical_predicate_count": 0,
+      "canonical_branch_count": 0,
+      "selected_predicates": [],
+      "graph_provenance": null,
+      "errors": [],
+      "narrative_audit": {
+        "task01_version": "task01_semantic_refinement_v2",
+        "abstain": true,
+        "audited_narratives": [
+          {
+            "field": "incident_analysis_summary",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "TOKENS_IN_EVIDENCE",
+            "present_tokens_screened": [
+              "cmd.exe",
+              ".example",
+              ".invalid"
+            ],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          },
+          {
+            "field": "detection_objective",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "NO_TECHNICAL_TOKENS",
+            "present_tokens_screened": [],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          },
+          {
+            "field": "rationale",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "NO_TECHNICAL_TOKENS",
+            "present_tokens_screened": [],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          }
+        ],
+        "has_unverified_or_contradicted": true,
+        "contradicted_count": 0,
+        "unverified_count": 3
+      },
+      "original_contextual_notes": [
+        "The provided candidate_registry is empty, so no detection predicates can be constructed from the available aliases.",
+        "Graph evidence is also absent, preventing the use of any graph-based evidence.",
+        "Reference guidance is available but cannot be mapped to concrete detection claims without candidate aliases."
+      ],
+      "llm_cited_graph_evidence_ids": []
+    },
+    {
+      "case_id": "syn_06_dns_dga_beacon",
+      "config": "M2_B",
+      "response_origin": "REUSED_FROM:syn_06_dns_dga_beacon__M2_A",
+      "request_sha256": "7303a1843cb773ca86e4028b298467dcb5a77dac8ec04277582715a449dcd85e",
+      "original_live_overall_status": "ABSTAINED",
+      "original_objective_screening_status": "NOT_RUN",
+      "reconciled_overall_status": "ABSTAINED",
+      "decision_valid": true,
+      "abstained": true,
+      "original_required_claims": [],
+      "resolved_required_claims": [],
+      "reconciled_objective_screening_status": "NOT_RUN",
+      "narrative_audit_status": "AUDITED",
+      "c0_v2_accepted": false,
+      "canonicalization_status": "NOT_RUN",
+      "validator_status": "NOT_RUN",
+      "compilation_status": "ABSTAINED",
+      "pysigma_status": "NOT_RUN",
+      "orig_predicate_count": 0,
+      "orig_branch_count": 0,
+      "canonical_predicate_count": 0,
+      "canonical_branch_count": 0,
+      "selected_predicates": [],
+      "graph_provenance": null,
+      "errors": [],
+      "narrative_audit": {
+        "task01_version": "task01_semantic_refinement_v2",
+        "abstain": true,
+        "audited_narratives": [
+          {
+            "field": "incident_analysis_summary",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "TOKENS_IN_EVIDENCE",
+            "present_tokens_screened": [
+              "cmd.exe",
+              ".example",
+              ".invalid"
+            ],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          },
+          {
+            "field": "detection_objective",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "NO_TECHNICAL_TOKENS",
+            "present_tokens_screened": [],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          },
+          {
+            "field": "rationale",
+            "status": "UNVERIFIED_CLAIM",
+            "token_screening_status": "NO_TECHNICAL_TOKENS",
+            "present_tokens_screened": [],
+            "missing_tokens": [],
+            "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+          }
+        ],
+        "has_unverified_or_contradicted": true,
+        "contradicted_count": 0,
+        "unverified_count": 3
+      },
+      "original_contextual_notes": [
+        "The provided candidate_registry is empty, so no detection predicates can be constructed from the available aliases.",
+        "Graph evidence is also absent, preventing the use of any graph-based evidence.",
+        "Reference guidance is available but cannot be mapped to concrete detection claims without candidate aliases."
+      ],
+      "llm_cited_graph_evidence_ids": []
+    }
+  ]
+}

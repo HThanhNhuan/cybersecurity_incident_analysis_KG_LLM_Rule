@@ -1,0 +1,148 @@
+{
+  "wp02a1_pytest_suite": {
+    "tests": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time_seconds": 18.11,
+    "cases": [
+      {
+        "classname": "tests.unit.test_wp02a1_provider_selection_and_capabilities",
+        "name": "test_auto_disabled_by_default",
+        "time": 0.002,
+        "status": "PASSED"
+      },
+      {
+        "classname": "tests.unit.test_wp02a1_provider_selection_and_capabilities",
+        "name": "test_external_strict_gemini_selection_and_fail_closed",
+        "time": 0.004,
+        "status": "PASSED"
+      },
+      {
+        "classname": "tests.unit.test_wp02a1_provider_selection_and_capabilities",
+        "name": "test_external_strict_openai_selection_and_no_controlled_fallback",
+        "time": 0.004,
+        "status": "PASSED"
+      },
+      {
+        "classname": "tests.unit.test_wp02a1_provider_selection_and_capabilities",
+        "name": "test_conflicting_and_invalid_policy_flags_rejected",
+        "time": 0.009,
+        "status": "PASSED"
+      },
+      {
+        "classname": "tests.unit.test_wp02a1_provider_selection_and_capabilities",
+        "name": "test_controlled_only_policy_and_test_override_isolation",
+        "time": 0.003,
+        "status": "PASSED"
+      },
+      {
+        "classname": "tests.unit.test_wp02a1_provider_telemetry",
+        "name": "test_gemini_request_scoped_telemetry_extracts_runtime_model_without_fallback",
+        "time": 0.001,
+        "status": "PASSED"
+      },
+      {
+        "classname": "tests.unit.test_wp02a1_provider_telemetry",
+        "name": "test_openai_runtime_model_extraction_and_sdk_max_retries_enforced",
+        "time": 0.12,
+        "status": "PASSED"
+      },
+      {
+        "classname": "tests.unit.test_wp02a1_provider_telemetry",
+        "name": "test_concurrent_shared_provider_has_zero_telemetry_cross_talk",
+        "time": 0.009,
+        "status": "PASSED"
+      },
+      {
+        "classname": "tests.unit.test_wp02a1_provider_telemetry",
+        "name": "test_sequential_stale_metadata_negative_control",
+        "time": 0.001,
+        "status": "PASSED"
+      },
+      {
+        "classname": "tests.unit.test_wp02a1_provider_telemetry",
+        "name": "test_retry_policy_bounds_and_retry_after_cap",
+        "time": 0.004,
+        "status": "PASSED"
+      },
+      {
+        "classname": "tests.unit.test_wp02a1_provider_telemetry",
+        "name": "test_request_fingerprint_excludes_secrets_and_reflects_parameters",
+        "time": 0.0,
+        "status": "PASSED"
+      },
+      {
+        "classname": "tests.integration.test_wp02a1_workflow_and_api_provenance",
+        "name": "test_controlled_provider_workflow_persists_request_scoped_provenance",
+        "time": 10.87,
+        "status": "PASSED"
+      },
+      {
+        "classname": "tests.integration.test_wp02a1_workflow_and_api_provenance",
+        "name": "test_mocked_external_gemini_and_stale_failure_isolation_in_workflow",
+        "time": 1.622,
+        "status": "PASSED"
+      },
+      {
+        "classname": "tests.integration.test_wp02a1_workflow_and_api_provenance",
+        "name": "test_config_failure_persists_zero_attempt_telemetry_and_legacy_db_stays_honest",
+        "time": 1.048,
+        "status": "PASSED"
+      },
+      {
+        "classname": "tests.integration.test_wp02a1_workflow_and_api_provenance",
+        "name": "test_capabilities_endpoint_contract_truthful_without_external_calls",
+        "time": 0.117,
+        "status": "PASSED"
+      },
+      {
+        "classname": "tests.integration.test_wp02a1_workflow_and_api_provenance",
+        "name": "test_mocked_openai_workflow_and_timeout_failure_persisted",
+        "time": 1.601,
+        "status": "PASSED"
+      },
+      {
+        "classname": "tests.integration.test_wp02a1_workflow_and_api_provenance",
+        "name": "test_api_post_generation_run_config_failure_persists_run_and_returns_409",
+        "time": 1.056,
+        "status": "PASSED"
+      }
+    ]
+  },
+  "frontend_vitest_targeted": {
+    "numTotalTestSuites": 11,
+    "numPassedTestSuites": 11,
+    "numTotalTests": 83,
+    "numPassedTests": 83,
+    "numFailedTests": 0
+  },
+  "regression_suites": {
+    "provider_trace_persistence_no_kg": {
+      "passed": 57,
+      "failed": 0,
+      "errors": 0
+    },
+    "factory_and_capabilities_isolated_env": {
+      "passed": 12,
+      "failed": 0,
+      "errors": 0
+    },
+    "live_fail_closed_and_case02_smoke_isolated_env": {
+      "passed": 5,
+      "failed": 0,
+      "errors": 0
+    },
+    "app44c_explainability_cases_1_to_10": {
+      "passed": 2,
+      "deselected": 1,
+      "failed": 0,
+      "note": "test_persisted_evaluation_artifact_completeness_and_ten_cases deselected (pre-existing AW08/WP01 sigmagen.db SHA mismatch)"
+    },
+    "frontend_build": {
+      "status": "PASS",
+      "duration_seconds": 14.39,
+      "c03_manifest": "71/72 historical + 1/1 operational delta"
+    }
+  }
+}

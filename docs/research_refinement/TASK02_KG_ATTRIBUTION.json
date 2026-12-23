@@ -1,0 +1,2061 @@
+{
+  "pub_05_splunk_schtasks": {
+    "st2_task02": {
+      "task02_version": "task02_kg_refinement_v1",
+      "ticket_id": "pub_05_splunk_schtasks",
+      "obs_platform": "windows",
+      "obs_logsource": "process_creation",
+      "obs_contexts": [
+        {
+          "platform": "windows",
+          "logsource_category": "process_creation"
+        }
+      ],
+      "exact_entity_resolutions": [
+        {
+          "matched_term": "schtasks.exe",
+          "target_id": "tool:S0111",
+          "target_name": "schtasks",
+          "epistemic_status": "CONFIRMED_EXACT_MATCH",
+          "source_provenance": "outputs/canonical_entities.json"
+        }
+      ],
+      "accepted_graph_seeds": [],
+      "rejected_graph_seeds": [],
+      "unknown_associations": []
+    },
+    "post_fusion_checks": {
+      "protocol_a_flat_base_order_identical": true,
+      "protocol_b_retained_ref_count_matched": true,
+      "canonical_source_deduplicated": true,
+      "graph_paths_preserved_count": 2
+    },
+    "m3_kg_discovered_ids": [
+      "analytic:AN1221",
+      "analytic:AN0578"
+    ],
+    "m3_graph_paths": [
+      [
+        {
+          "source_id": "strategy:DET0441",
+          "relation_type": "DETECTS",
+          "target_id": "entity:attack_technique:T1053.005",
+          "seed_trigger": "FLAT_PROCEDURE:relationship--5d972f64-4c81-43ce-ba08-2c791bd78287"
+        },
+        {
+          "source_id": "strategy:DET0441",
+          "relation_type": "HAS_ANALYTIC",
+          "target_id": "analytic:AN1221"
+        }
+      ],
+      [
+        {
+          "source_id": "strategy:DET0202",
+          "relation_type": "DETECTS",
+          "target_id": "entity:attack_technique:T1059.003",
+          "seed_trigger": "FLAT_PROCEDURE:relationship--3f03658e-6396-4777-adc1-4612abc54739"
+        },
+        {
+          "source_id": "strategy:DET0202",
+          "relation_type": "HAS_ANALYTIC",
+          "target_id": "analytic:AN0578"
+        }
+      ]
+    ],
+    "m3_admission_log_count": 2,
+    "m3_admission_log": [
+      {
+        "node_id": "analytic:AN1221",
+        "strategy_id": "strategy:DET0441",
+        "technique_id": "entity:attack_technique:T1053.005",
+        "decision": "ADMITTED",
+        "compatibility": "COMPATIBLE",
+        "reason": "Matched source-backed telemetry indicators for process_creation"
+      },
+      {
+        "node_id": "analytic:AN0578",
+        "strategy_id": "strategy:DET0202",
+        "technique_id": "entity:attack_technique:T1059.003",
+        "decision": "ADMITTED",
+        "compatibility": "COMPATIBLE",
+        "reason": "Matched source-backed telemetry indicators for process_creation"
+      }
+    ],
+    "m3_candidate_lineage": [
+      {
+        "candidate_id": "beh_e95b9789e8d8",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "Image = \"C:\\Windows\\System32\\schtasks.exe\"",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\schtasks.exe",
+        "reference_knowledge_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_COMMAND_OR_TARGET_PREDICATE"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_7e7bba96b169",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "Image = \"C:\\Windows\\System32\\schtasks.exe\"",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\schtasks.exe",
+        "reference_knowledge_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_COMMAND_OR_TARGET_PREDICATE"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_80247adceb52",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/create",
+        "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_c76b3de9da49",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/sc",
+        "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_33b9d00c35b6",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/mo",
+        "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_611de9e9d3bb",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/tn",
+        "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_7fd2a3dc61b9",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/tr",
+        "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_720871f0240d",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/Create",
+        "reference_knowledge_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_289db4310c3a",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/SC",
+        "reference_knowledge_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_80b8a117d1dd",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/TN",
+        "reference_knowledge_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_0f411ae0c1eb",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/TR",
+        "reference_knowledge_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_a320752d2c56",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/Create",
+        "reference_knowledge_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_844133c31d6d",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/TN",
+        "reference_knowledge_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_ab8175d7a87a",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/sc",
+        "reference_knowledge_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_f0b10db3eb4c",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/MO",
+        "reference_knowledge_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_ba50152aaee9",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/TR",
+        "reference_knowledge_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_897aa22311f9",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/Create",
+        "reference_knowledge_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_2f72fdd279c6",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/SC",
+        "reference_knowledge_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_a1a1e8ea3088",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/TN",
+        "reference_knowledge_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_a9e39b3990a9",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/TR",
+        "reference_knowledge_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_da47f42e2254",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/CREATE",
+        "reference_knowledge_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_e1e84203f4c1",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/SC",
+        "reference_knowledge_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_2a9c9f9e8c2d",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/TN",
+        "reference_knowledge_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_2dc1b149e980",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/TR",
+        "reference_knowledge_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_d8495a3bc78d",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/create",
+        "reference_knowledge_id": "relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_0a1f19bf148d",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/sc",
+        "reference_knowledge_id": "relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_82cd4bd3b398",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/Create",
+        "reference_knowledge_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_5527c83329c2",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/SC",
+        "reference_knowledge_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_d4faa89e3e22",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/TN",
+        "reference_knowledge_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_d00a2deeeeb1",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/TR",
+        "reference_knowledge_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_16835b0474dc",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/Create",
+        "reference_knowledge_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_108c6ca13aaf",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/SC",
+        "reference_knowledge_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_97334358e851",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/TN",
+        "reference_knowledge_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_406953deb10f",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/TR",
+        "reference_knowledge_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_95ec11558b83",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/Create",
+        "reference_knowledge_id": "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_7a8652d3f11d",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/TN",
+        "reference_knowledge_id": "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_e4412e76a6f9",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/SC",
+        "reference_knowledge_id": "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_aee9f3beffcb",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/MO",
+        "reference_knowledge_id": "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_ab89227da422",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/TR",
+        "reference_knowledge_id": "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_f39f8203cdf1",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/Create",
+        "reference_knowledge_id": "relationship--80e20d44-b799-4734-9de3-009f564f3ca0",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_50e79c9831e0",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/SC",
+        "reference_knowledge_id": "relationship--80e20d44-b799-4734-9de3-009f564f3ca0",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_c80617ebb452",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/TN",
+        "reference_knowledge_id": "relationship--80e20d44-b799-4734-9de3-009f564f3ca0",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_0c651fc53c06",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/TR",
+        "reference_knowledge_id": "relationship--80e20d44-b799-4734-9de3-009f564f3ca0",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_153f83cb629a",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/create",
+        "reference_knowledge_id": "relationship--0ca1948b-476c-4ff5-a792-f3790250bdc1",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_e4b860b21b3d",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/tn",
+        "reference_knowledge_id": "relationship--0ca1948b-476c-4ff5-a792-f3790250bdc1",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_f92a33ef8a12",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/tr",
+        "reference_knowledge_id": "relationship--0ca1948b-476c-4ff5-a792-f3790250bdc1",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_54366ab0a111",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/sc",
+        "reference_knowledge_id": "relationship--0ca1948b-476c-4ff5-a792-f3790250bdc1",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_1212c109f9e2",
+        "observed_source_ref": "obs-pub05_gen_01",
+        "observed_source_span": "ParentImage = \"C:\\Windows\\System32\\cmd.exe\"",
+        "field": "ParentImage",
+        "operator": "contains",
+        "value": "cmd.exe",
+        "reference_knowledge_id": "analytic:AN0578",
+        "retrieval_origin": "GRAPH_DISCOVERED",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": [
+          {
+            "source_id": "strategy:DET0202",
+            "relation_type": "DETECTS",
+            "target_id": "entity:attack_technique:T1059.003",
+            "seed_trigger": "FLAT_PROCEDURE:relationship--3f03658e-6396-4777-adc1-4612abc54739"
+          },
+          {
+            "source_id": "strategy:DET0202",
+            "relation_type": "HAS_ANALYTIC",
+            "target_id": "analytic:AN0578"
+          }
+        ]
+      }
+    ],
+    "m3_predicate_attribution": [
+      {
+        "canonical_predicate_identity": "process_creation:Image:endswith:\\schtasks.exe",
+        "attribution_class": "FLAT_ONLY",
+        "observation_ids": [
+          "obs-pub05_gen_01"
+        ],
+        "flat_supporting_ref_ids": [
+          "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+          "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+        ],
+        "graph_supporting_ref_ids": [],
+        "graph_relationship_paths": [],
+        "candidate_record_count": 2,
+        "llm_selection_outcome": "NOT_EVALUATED"
+      },
+      {
+        "canonical_predicate_identity": "process_creation:CommandLine:contains:/create",
+        "attribution_class": "FLAT_ONLY",
+        "observation_ids": [
+          "obs-pub05_gen_01"
+        ],
+        "flat_supporting_ref_ids": [
+          "relationship--0ca1948b-476c-4ff5-a792-f3790250bdc1",
+          "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+          "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+          "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+          "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+          "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01",
+          "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+          "relationship--80e20d44-b799-4734-9de3-009f564f3ca0",
+          "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+          "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+        ],
+        "graph_supporting_ref_ids": [],
+        "graph_relationship_paths": [],
+        "candidate_record_count": 11,
+        "llm_selection_outcome": "NOT_EVALUATED"
+      },
+      {
+        "canonical_predicate_identity": "process_creation:CommandLine:contains:/sc",
+        "attribution_class": "FLAT_ONLY",
+        "observation_ids": [
+          "obs-pub05_gen_01"
+        ],
+        "flat_supporting_ref_ids": [
+          "relationship--0ca1948b-476c-4ff5-a792-f3790250bdc1",
+          "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+          "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+          "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+          "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+          "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01",
+          "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+          "relationship--80e20d44-b799-4734-9de3-009f564f3ca0",
+          "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+          "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+        ],
+        "graph_supporting_ref_ids": [],
+        "graph_relationship_paths": [],
+        "candidate_record_count": 11,
+        "llm_selection_outcome": "NOT_EVALUATED"
+      },
+      {
+        "canonical_predicate_identity": "process_creation:CommandLine:contains:/mo",
+        "attribution_class": "FLAT_ONLY",
+        "observation_ids": [
+          "obs-pub05_gen_01"
+        ],
+        "flat_supporting_ref_ids": [
+          "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+          "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476"
+        ],
+        "graph_supporting_ref_ids": [],
+        "graph_relationship_paths": [],
+        "candidate_record_count": 3,
+        "llm_selection_outcome": "NOT_EVALUATED"
+      },
+      {
+        "canonical_predicate_identity": "process_creation:CommandLine:contains:/tn",
+        "attribution_class": "FLAT_ONLY",
+        "observation_ids": [
+          "obs-pub05_gen_01"
+        ],
+        "flat_supporting_ref_ids": [
+          "relationship--0ca1948b-476c-4ff5-a792-f3790250bdc1",
+          "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+          "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+          "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+          "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+          "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+          "relationship--80e20d44-b799-4734-9de3-009f564f3ca0",
+          "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+          "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+        ],
+        "graph_supporting_ref_ids": [],
+        "graph_relationship_paths": [],
+        "candidate_record_count": 10,
+        "llm_selection_outcome": "NOT_EVALUATED"
+      },
+      {
+        "canonical_predicate_identity": "process_creation:CommandLine:contains:/tr",
+        "attribution_class": "FLAT_ONLY",
+        "observation_ids": [
+          "obs-pub05_gen_01"
+        ],
+        "flat_supporting_ref_ids": [
+          "relationship--0ca1948b-476c-4ff5-a792-f3790250bdc1",
+          "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+          "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+          "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+          "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+          "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+          "relationship--80e20d44-b799-4734-9de3-009f564f3ca0",
+          "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+          "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+        ],
+        "graph_supporting_ref_ids": [],
+        "graph_relationship_paths": [],
+        "candidate_record_count": 10,
+        "llm_selection_outcome": "NOT_EVALUATED"
+      },
+      {
+        "canonical_predicate_identity": "process_creation:ParentImage:contains:cmd.exe",
+        "attribution_class": "GRAPH_ONLY",
+        "observation_ids": [
+          "obs-pub05_gen_01"
+        ],
+        "flat_supporting_ref_ids": [],
+        "graph_supporting_ref_ids": [
+          "analytic:AN0578"
+        ],
+        "graph_relationship_paths": [
+          [
+            {
+              "source_id": "strategy:DET0202",
+              "relation_type": "DETECTS",
+              "target_id": "entity:attack_technique:T1059.003",
+              "seed_trigger": "FLAT_PROCEDURE:relationship--3f03658e-6396-4777-adc1-4612abc54739"
+            },
+            {
+              "source_id": "strategy:DET0202",
+              "relation_type": "HAS_ANALYTIC",
+              "target_id": "analytic:AN0578"
+            }
+          ]
+        ],
+        "candidate_record_count": 1,
+        "llm_selection_outcome": "NOT_EVALUATED"
+      }
+    ],
+    "syn06_empty_registry_reason": null
+  },
+  "syn_01_certutil_decode": {
+    "st2_task02": {
+      "task02_version": "task02_kg_refinement_v1",
+      "ticket_id": "syn_01_certutil_decode",
+      "obs_platform": "windows",
+      "obs_logsource": "process_creation",
+      "obs_contexts": [
+        {
+          "platform": "windows",
+          "logsource_category": "process_creation"
+        }
+      ],
+      "exact_entity_resolutions": [
+        {
+          "matched_term": "certutil.exe",
+          "target_id": "tool:S0160",
+          "target_name": "certutil",
+          "epistemic_status": "CONFIRMED_EXACT_MATCH",
+          "source_provenance": "outputs/canonical_entities.json"
+        }
+      ],
+      "accepted_graph_seeds": [],
+      "rejected_graph_seeds": [
+        {
+          "matched_term": "certutil.exe",
+          "analytic_id": "analytic:AN0672",
+          "strategy_id": "strategy:DET0240",
+          "technique_id": "entity:attack_technique:T1649",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Platform mismatch: analytic=['linux'] != observed=windows",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        }
+      ],
+      "unknown_associations": []
+    },
+    "post_fusion_checks": {
+      "protocol_a_flat_base_order_identical": true,
+      "protocol_b_retained_ref_count_matched": true,
+      "canonical_source_deduplicated": true,
+      "graph_paths_preserved_count": 2
+    },
+    "m3_kg_discovered_ids": [
+      "analytic:AN1076",
+      "analytic:AN0831"
+    ],
+    "m3_graph_paths": [
+      [
+        {
+          "source_id": "strategy:DET0382",
+          "relation_type": "DETECTS",
+          "target_id": "entity:attack_technique:T1055.012",
+          "seed_trigger": "FLAT_PROCEDURE:relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b"
+        },
+        {
+          "source_id": "strategy:DET0382",
+          "relation_type": "HAS_ANALYTIC",
+          "target_id": "analytic:AN1076"
+        }
+      ],
+      [
+        {
+          "source_id": "strategy:DET0298",
+          "relation_type": "DETECTS",
+          "target_id": "entity:attack_technique:T1560.001",
+          "seed_trigger": "FLAT_PROCEDURE:relationship--0f5462cb-ac39-49d1-848e-aefaaab321e3"
+        },
+        {
+          "source_id": "strategy:DET0298",
+          "relation_type": "HAS_ANALYTIC",
+          "target_id": "analytic:AN0831"
+        }
+      ]
+    ],
+    "m3_admission_log_count": 7,
+    "m3_admission_log": [
+      {
+        "node_id": "analytic:AN0767",
+        "decision": "EXCLUDED",
+        "reason": "DUPLICATE_OF_FLAT"
+      },
+      {
+        "node_id": "analytic:AN0769",
+        "decision": "EXCLUDED",
+        "reason": "DUPLICATE_OF_FLAT"
+      },
+      {
+        "node_id": "analytic:AN0768",
+        "strategy_id": "strategy:DET0275",
+        "technique_id": "entity:attack_technique:T1140",
+        "decision": "EXCLUDED",
+        "compatibility": "INCOMPATIBLE",
+        "reason": "Platform mismatch: analytic=['linux'] != observed=windows"
+      },
+      {
+        "node_id": "analytic:AN1076",
+        "strategy_id": "strategy:DET0382",
+        "technique_id": "entity:attack_technique:T1055.012",
+        "decision": "ADMITTED",
+        "compatibility": "COMPATIBLE",
+        "reason": "Matched source-backed telemetry indicators for process_creation"
+      },
+      {
+        "node_id": "analytic:AN0833",
+        "strategy_id": "strategy:DET0298",
+        "technique_id": "entity:attack_technique:T1560.001",
+        "decision": "EXCLUDED",
+        "compatibility": "INCOMPATIBLE",
+        "reason": "Platform mismatch: analytic=['macos'] != observed=windows"
+      },
+      {
+        "node_id": "analytic:AN0832",
+        "strategy_id": "strategy:DET0298",
+        "technique_id": "entity:attack_technique:T1560.001",
+        "decision": "EXCLUDED",
+        "compatibility": "INCOMPATIBLE",
+        "reason": "Platform mismatch: analytic=['linux'] != observed=windows"
+      },
+      {
+        "node_id": "analytic:AN0831",
+        "strategy_id": "strategy:DET0298",
+        "technique_id": "entity:attack_technique:T1560.001",
+        "decision": "ADMITTED",
+        "compatibility": "COMPATIBLE",
+        "reason": "Matched source-backed telemetry indicators for process_creation"
+      }
+    ],
+    "m3_candidate_lineage": [
+      {
+        "candidate_id": "beh_5046bd4240ed",
+        "observed_source_ref": "obs-syn01_gen_01",
+        "observed_source_span": "Image = \"C:\\Windows\\System32\\certutil.exe\"",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\certutil.exe",
+        "reference_knowledge_id": "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_COMMAND_OR_TARGET_PREDICATE"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_c162c123d0e0",
+        "observed_source_ref": "obs-syn01_gen_01",
+        "observed_source_span": "Image = \"C:\\Windows\\System32\\certutil.exe\"",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\certutil.exe",
+        "reference_knowledge_id": "analytic:AN0767",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_COMMAND_OR_TARGET_PREDICATE"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_2c33360de8ac",
+        "observed_source_ref": "obs-syn01_gen_01",
+        "observed_source_span": "CommandLine = \"certutil.exe -decode C:\\Temp\\payload.b64 C:\\Temp\\payload.bin\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-decode",
+        "reference_knowledge_id": "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_6a404581c012",
+        "observed_source_ref": "obs-syn01_gen_01",
+        "observed_source_span": "CommandLine = \"certutil.exe -decode C:\\Temp\\payload.b64 C:\\Temp\\payload.bin\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-decode",
+        "reference_knowledge_id": "relationship--a6ddb76d-4317-4cfd-9e1d-57d8a0c5fb21",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_e436a82479f7",
+        "observed_source_ref": "obs-syn01_gen_02",
+        "observed_source_span": "Image = \"C:\\Windows\\System32\\certutil.exe\"",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\certutil.exe",
+        "reference_knowledge_id": "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_COMMAND_OR_TARGET_PREDICATE"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_30cccf24a391",
+        "observed_source_ref": "obs-syn01_gen_02",
+        "observed_source_span": "Image = \"C:\\Windows\\System32\\certutil.exe\"",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\certutil.exe",
+        "reference_knowledge_id": "analytic:AN0767",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_COMMAND_OR_TARGET_PREDICATE"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_771426688a02",
+        "observed_source_ref": "obs-syn01_gen_02",
+        "observed_source_span": "CommandLine = \"certutil.exe -decode C:\\Users\\Public\\stage.txt C:\\Users\\Public\\stage.dll\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-decode",
+        "reference_knowledge_id": "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      },
+      {
+        "candidate_id": "beh_c78f493e8dd6",
+        "observed_source_ref": "obs-syn01_gen_02",
+        "observed_source_span": "CommandLine = \"certutil.exe -decode C:\\Users\\Public\\stage.txt C:\\Users\\Public\\stage.dll\"",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-decode",
+        "reference_knowledge_id": "relationship--a6ddb76d-4317-4cfd-9e1d-57d8a0c5fb21",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "verification_status": "ELIGIBLE",
+        "verification_requirements": [
+          "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+        ],
+        "graph_relationship_path": null
+      }
+    ],
+    "m3_predicate_attribution": [
+      {
+        "canonical_predicate_identity": "process_creation:Image:endswith:\\certutil.exe",
+        "attribution_class": "FLAT_ONLY",
+        "observation_ids": [
+          "obs-syn01_gen_01",
+          "obs-syn01_gen_02"
+        ],
+        "flat_supporting_ref_ids": [
+          "analytic:AN0767",
+          "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b"
+        ],
+        "graph_supporting_ref_ids": [],
+        "graph_relationship_paths": [],
+        "candidate_record_count": 4,
+        "llm_selection_outcome": "NOT_EVALUATED"
+      },
+      {
+        "canonical_predicate_identity": "process_creation:CommandLine:contains:-decode",
+        "attribution_class": "FLAT_ONLY",
+        "observation_ids": [
+          "obs-syn01_gen_01",
+          "obs-syn01_gen_02"
+        ],
+        "flat_supporting_ref_ids": [
+          "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+          "relationship--a6ddb76d-4317-4cfd-9e1d-57d8a0c5fb21"
+        ],
+        "graph_supporting_ref_ids": [],
+        "graph_relationship_paths": [],
+        "candidate_record_count": 4,
+        "llm_selection_outcome": "NOT_EVALUATED"
+      }
+    ],
+    "syn06_empty_registry_reason": null
+  },
+  "syn_06_dns_dga_beacon": {
+    "st2_task02": {
+      "task02_version": "task02_kg_refinement_v1",
+      "ticket_id": "syn_06_dns_dga_beacon",
+      "obs_platform": "windows",
+      "obs_logsource": "dns_query",
+      "obs_contexts": [
+        {
+          "platform": "windows",
+          "logsource_category": "dns_query"
+        }
+      ],
+      "exact_entity_resolutions": [
+        {
+          "matched_term": "cmd.exe",
+          "target_id": "tool:S0106",
+          "target_name": "cmd",
+          "epistemic_status": "CONFIRMED_EXACT_MATCH",
+          "source_provenance": "outputs/canonical_entities.json"
+        }
+      ],
+      "accepted_graph_seeds": [],
+      "rejected_graph_seeds": [
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0016",
+          "strategy_id": "strategy:DET0007",
+          "technique_id": "entity:attack_technique:T1482",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0037",
+          "strategy_id": "strategy:DET0013",
+          "technique_id": "entity:attack_technique:T1217",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0085",
+          "strategy_id": "strategy:DET0029",
+          "technique_id": "entity:attack_technique:T1137.003",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0089",
+          "strategy_id": "strategy:DET0031",
+          "technique_id": "entity:attack_technique:T1036.001",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0152",
+          "strategy_id": "strategy:DET0055",
+          "technique_id": "entity:attack_technique:T1615",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0182",
+          "strategy_id": "strategy:DET0067",
+          "technique_id": "entity:attack_technique:T1564.011",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0194",
+          "strategy_id": "strategy:DET0071",
+          "technique_id": "entity:attack_technique:T1074.002",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0254",
+          "strategy_id": "strategy:DET0093",
+          "technique_id": "entity:attack_technique:T1033",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0263",
+          "strategy_id": "strategy:DET0095",
+          "technique_id": "entity:attack_technique:T1137.005",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0271",
+          "strategy_id": "strategy:DET0097",
+          "technique_id": "entity:attack_technique:T1010",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0274",
+          "strategy_id": "strategy:DET0098",
+          "technique_id": "entity:attack_technique:T1197",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0286",
+          "strategy_id": "strategy:DET0103",
+          "technique_id": "entity:attack_technique:T1070.005",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0345",
+          "strategy_id": "strategy:DET0124",
+          "technique_id": "entity:attack_technique:T1132.001",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0363",
+          "strategy_id": "strategy:DET0129",
+          "technique_id": "entity:attack_technique:T1087.002",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0388",
+          "strategy_id": "strategy:DET0138",
+          "technique_id": "entity:attack_technique:T1218.004",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0430",
+          "strategy_id": "strategy:DET0151",
+          "technique_id": "entity:attack_technique:T1124",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0455",
+          "strategy_id": "strategy:DET0161",
+          "technique_id": "entity:attack_technique:T1201",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0472",
+          "strategy_id": "strategy:DET0166",
+          "technique_id": "entity:attack_technique:T1505.002",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0502",
+          "strategy_id": "strategy:DET0177",
+          "technique_id": "entity:attack_technique:T1137.004",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0507",
+          "strategy_id": "strategy:DET0179",
+          "technique_id": "entity:attack_technique:T1069",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0513",
+          "strategy_id": "strategy:DET0182",
+          "technique_id": "entity:attack_technique:T1135",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0559",
+          "strategy_id": "strategy:DET0195",
+          "technique_id": "entity:attack_technique:T1016",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0589",
+          "strategy_id": "strategy:DET0209",
+          "technique_id": "entity:attack_technique:T1012",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0622",
+          "strategy_id": "strategy:DET0222",
+          "technique_id": "entity:attack_technique:T1218.014",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0641",
+          "strategy_id": "strategy:DET0229",
+          "technique_id": "entity:attack_technique:T1087.003",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0740",
+          "strategy_id": "strategy:DET0266",
+          "technique_id": "entity:attack_technique:T1070.008",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Platform mismatch: analytic=['office suite'] != observed=windows",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0834",
+          "strategy_id": "strategy:DET0299",
+          "technique_id": "entity:attack_technique:T1222",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0903",
+          "strategy_id": "strategy:DET0320",
+          "technique_id": "entity:attack_technique:T1049",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0927",
+          "strategy_id": "strategy:DET0326",
+          "technique_id": "entity:attack_technique:T1132.002",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0932",
+          "strategy_id": "strategy:DET0328",
+          "technique_id": "entity:attack_technique:T1218.003",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0962",
+          "strategy_id": "strategy:DET0340",
+          "technique_id": "entity:attack_technique:T1204.004",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1015",
+          "strategy_id": "strategy:DET0357",
+          "technique_id": "entity:attack_technique:T1016.001",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1025",
+          "strategy_id": "strategy:DET0360",
+          "technique_id": "entity:attack_technique:T1069.002",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1028",
+          "strategy_id": "strategy:DET0361",
+          "technique_id": "entity:attack_technique:T1218.009",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1052",
+          "strategy_id": "strategy:DET0373",
+          "technique_id": "entity:attack_technique:T1098.002",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1075",
+          "strategy_id": "strategy:DET0381",
+          "technique_id": "entity:attack_technique:T1552.006",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1089",
+          "strategy_id": "strategy:DET0386",
+          "technique_id": "entity:attack_technique:T1087.004",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Platform mismatch: analytic=['office suite'] != observed=windows",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1100",
+          "strategy_id": "strategy:DET0392",
+          "technique_id": "entity:attack_technique:T1518",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1177",
+          "strategy_id": "strategy:DET0418",
+          "technique_id": "entity:attack_technique:T1222.001",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1207",
+          "strategy_id": "strategy:DET0433",
+          "technique_id": "entity:attack_technique:T1218.013",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1220",
+          "strategy_id": "strategy:DET0440",
+          "technique_id": "entity:attack_technique:T1216.002",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1245",
+          "strategy_id": "strategy:DET0451",
+          "technique_id": "entity:attack_technique:T1546.013",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1252",
+          "strategy_id": "strategy:DET0455",
+          "technique_id": "entity:attack_technique:T1059.001",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1280",
+          "strategy_id": "strategy:DET0464",
+          "technique_id": "entity:attack_technique:T1016.002",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1288",
+          "strategy_id": "strategy:DET0466",
+          "technique_id": "entity:attack_technique:T1216",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1305",
+          "strategy_id": "strategy:DET0474",
+          "technique_id": "entity:attack_technique:T1480.001",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1325",
+          "strategy_id": "strategy:DET0483",
+          "technique_id": "entity:attack_technique:T1007",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1440",
+          "strategy_id": "strategy:DET0521",
+          "technique_id": "entity:attack_technique:T1056.002",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1448",
+          "strategy_id": "strategy:DET0524",
+          "technique_id": "entity:attack_technique:T1205",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1452",
+          "strategy_id": "strategy:DET0525",
+          "technique_id": "entity:attack_technique:T1082",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1461",
+          "strategy_id": "strategy:DET0527",
+          "technique_id": "entity:attack_technique:T1036.002",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1464",
+          "strategy_id": "strategy:DET0528",
+          "technique_id": "entity:attack_technique:T1216.001",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1502",
+          "strategy_id": "strategy:DET0545",
+          "technique_id": "entity:attack_technique:T1651",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Platform mismatch: analytic=['iaas'] != observed=windows",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1551",
+          "strategy_id": "strategy:DET0562",
+          "technique_id": "entity:attack_technique:T1480",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1557",
+          "strategy_id": "strategy:DET0563",
+          "technique_id": "entity:attack_technique:T1690",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1567",
+          "strategy_id": "strategy:DET0568",
+          "technique_id": "entity:attack_technique:T1674",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1589",
+          "strategy_id": "strategy:DET0576",
+          "technique_id": "entity:attack_technique:T1114.003",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1621",
+          "strategy_id": "strategy:DET0589",
+          "technique_id": "entity:attack_technique:T1556.005",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN2030",
+          "strategy_id": "strategy:DET0897",
+          "technique_id": "entity:attack_technique:T1679",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN2063",
+          "strategy_id": "strategy:DET0920",
+          "technique_id": "entity:attack_technique:T1027.018",
+          "compatibility": "INCOMPATIBLE",
+          "reason": "Analytic domain incompatible with logsource_category=dns_query",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        }
+      ],
+      "unknown_associations": [
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0131",
+          "strategy_id": "strategy:DET0048",
+          "technique_id": "entity:attack_technique:T1114.002",
+          "compatibility": "UNKNOWN",
+          "reason": "No explicit dns_query telemetry match in analytic log_sources",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0392",
+          "strategy_id": "strategy:DET0140",
+          "technique_id": "entity:attack_technique:T1070.004",
+          "compatibility": "UNKNOWN",
+          "reason": "No explicit dns_query telemetry match in analytic log_sources",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0469",
+          "strategy_id": "strategy:DET0165",
+          "technique_id": "entity:attack_technique:T1070.003",
+          "compatibility": "UNKNOWN",
+          "reason": "No explicit dns_query telemetry match in analytic log_sources",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0543",
+          "strategy_id": "strategy:DET0190",
+          "technique_id": "entity:attack_technique:T1556.006",
+          "compatibility": "UNKNOWN",
+          "reason": "No explicit dns_query telemetry match in analytic log_sources",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0551",
+          "strategy_id": "strategy:DET0192",
+          "technique_id": "entity:attack_technique:T1564.008",
+          "compatibility": "UNKNOWN",
+          "reason": "No explicit dns_query telemetry match in analytic log_sources",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN0737",
+          "strategy_id": "strategy:DET0266",
+          "technique_id": "entity:attack_technique:T1070.008",
+          "compatibility": "UNKNOWN",
+          "reason": "No explicit dns_query telemetry match in analytic log_sources",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        },
+        {
+          "matched_term": "powershell.exe",
+          "analytic_id": "analytic:AN1309",
+          "strategy_id": "strategy:DET0476",
+          "technique_id": "entity:attack_technique:T1114",
+          "compatibility": "UNKNOWN",
+          "reason": "No explicit dns_query telemetry match in analytic log_sources",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+        }
+      ]
+    },
+    "post_fusion_checks": {
+      "protocol_a_flat_base_order_identical": true,
+      "protocol_b_retained_ref_count_matched": true,
+      "canonical_source_deduplicated": true,
+      "graph_paths_preserved_count": 0
+    },
+    "m3_kg_discovered_ids": [],
+    "m3_graph_paths": [],
+    "m3_admission_log_count": 13,
+    "m3_admission_log": [
+      {
+        "node_id": "analytic:AN1122",
+        "strategy_id": "strategy:DET0400",
+        "technique_id": "entity:attack_technique:T1071.004",
+        "decision": "EXCLUDED",
+        "compatibility": "INCOMPATIBLE",
+        "reason": "Platform mismatch: analytic=['linux'] != observed=windows"
+      },
+      {
+        "node_id": "analytic:AN1123",
+        "strategy_id": "strategy:DET0400",
+        "technique_id": "entity:attack_technique:T1071.004",
+        "decision": "EXCLUDED",
+        "compatibility": "INCOMPATIBLE",
+        "reason": "Platform mismatch: analytic=['macos'] != observed=windows"
+      },
+      {
+        "node_id": "analytic:AN1125",
+        "strategy_id": "strategy:DET0400",
+        "technique_id": "entity:attack_technique:T1071.004",
+        "decision": "EXCLUDED",
+        "compatibility": "INCOMPATIBLE",
+        "reason": "Platform mismatch: analytic=['esxi'] != observed=windows"
+      },
+      {
+        "node_id": "analytic:AN1124",
+        "decision": "EXCLUDED",
+        "reason": "DUPLICATE_OF_FLAT"
+      },
+      {
+        "node_id": "analytic:AN1121",
+        "strategy_id": "strategy:DET0400",
+        "technique_id": "entity:attack_technique:T1071.004",
+        "decision": "EXCLUDED",
+        "compatibility": "UNKNOWN",
+        "reason": "No explicit dns_query telemetry match in analytic log_sources"
+      },
+      {
+        "node_id": "analytic:AN0347",
+        "strategy_id": "strategy:DET0124",
+        "technique_id": "entity:attack_technique:T1132.001",
+        "decision": "EXCLUDED",
+        "compatibility": "INCOMPATIBLE",
+        "reason": "Platform mismatch: analytic=['macos'] != observed=windows"
+      },
+      {
+        "node_id": "analytic:AN0348",
+        "strategy_id": "strategy:DET0124",
+        "technique_id": "entity:attack_technique:T1132.001",
+        "decision": "EXCLUDED",
+        "compatibility": "INCOMPATIBLE",
+        "reason": "Platform mismatch: analytic=['esxi'] != observed=windows"
+      },
+      {
+        "node_id": "analytic:AN0345",
+        "strategy_id": "strategy:DET0124",
+        "technique_id": "entity:attack_technique:T1132.001",
+        "decision": "EXCLUDED",
+        "compatibility": "INCOMPATIBLE",
+        "reason": "Analytic domain incompatible with logsource_category=dns_query"
+      },
+      {
+        "node_id": "analytic:AN0346",
+        "strategy_id": "strategy:DET0124",
+        "technique_id": "entity:attack_technique:T1132.001",
+        "decision": "EXCLUDED",
+        "compatibility": "INCOMPATIBLE",
+        "reason": "Platform mismatch: analytic=['linux'] != observed=windows"
+      },
+      {
+        "node_id": "analytic:AN0110",
+        "strategy_id": "strategy:DET0039",
+        "technique_id": "entity:attack_technique:T1568",
+        "decision": "EXCLUDED",
+        "compatibility": "INCOMPATIBLE",
+        "reason": "Platform mismatch: analytic=['linux'] != observed=windows"
+      },
+      {
+        "node_id": "analytic:AN0109",
+        "strategy_id": "strategy:DET0039",
+        "technique_id": "entity:attack_technique:T1568",
+        "decision": "EXCLUDED",
+        "compatibility": "INCOMPATIBLE",
+        "reason": "Analytic domain incompatible with logsource_category=dns_query"
+      },
+      {
+        "node_id": "analytic:AN0112",
+        "strategy_id": "strategy:DET0039",
+        "technique_id": "entity:attack_technique:T1568",
+        "decision": "EXCLUDED",
+        "compatibility": "INCOMPATIBLE",
+        "reason": "Platform mismatch: analytic=['esxi'] != observed=windows"
+      },
+      {
+        "node_id": "analytic:AN0111",
+        "strategy_id": "strategy:DET0039",
+        "technique_id": "entity:attack_technique:T1568",
+        "decision": "EXCLUDED",
+        "compatibility": "INCOMPATIBLE",
+        "reason": "Platform mismatch: analytic=['macos'] != observed=windows"
+      }
+    ],
+    "m3_candidate_lineage": [],
+    "m3_predicate_attribution": [],
+    "syn06_empty_registry_reason": "UNSUPPORTED_DGA_DNS_OPERATOR_AND_NO_IMAGE_CORROBORATION"
+  }
+}

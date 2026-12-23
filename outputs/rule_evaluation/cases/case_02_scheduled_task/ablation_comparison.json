@@ -1,0 +1,47 @@
+[
+  {
+    "ablation_id": "A0_FULL_SYSTEM",
+    "ablation_name": "Full System Pipeline",
+    "status": "EVALUATED",
+    "delta_precision": 0.0,
+    "delta_recall": 0.0,
+    "delta_f1": 0.0,
+    "notes": "Frozen reference pipeline: Multi-Source CTI + Retrieval + KG Expansion + Evidence Fusion + Grounded Compiler."
+  },
+  {
+    "ablation_id": "A1_NO_KG",
+    "ablation_name": "Ablation: No Knowledge Graph Traversal",
+    "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+    "delta_precision": null,
+    "delta_recall": null,
+    "delta_f1": null,
+    "notes": "Primary process and command line tokens survive from ticket observable ev_st_001. T1053.005 lineage lost. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+  },
+  {
+    "ablation_id": "A2_NO_EVIDENCE_FUSION",
+    "ablation_name": "Ablation: No Evidence Fusion Layer",
+    "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+    "delta_precision": null,
+    "delta_recall": null,
+    "delta_f1": null,
+    "notes": "Multi-evidence confidence weighting absent; detection predicate content is structurally hypothesized. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+  },
+  {
+    "ablation_id": "A3_SINGLE_SOURCE_CTI",
+    "ablation_name": "Ablation: Single-Source CTI (Binary Observables Only)",
+    "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+    "delta_precision": null,
+    "delta_recall": null,
+    "delta_f1": null,
+    "notes": "Without behavioral flag enrichment (/create), detection degrades to binary execution, which may increase false-positive exposure on administrative queries. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+  },
+  {
+    "ablation_id": "A4_NO_MULTISOURCE_ENRICHMENT",
+    "ablation_name": "Ablation: No Multi-Source Enrichment",
+    "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+    "delta_precision": null,
+    "delta_recall": null,
+    "delta_f1": null,
+    "notes": "Literal parameter matching without case-insensitive canonical normalization may reduce generalization/recall across varied creation syntax. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+  }
+]

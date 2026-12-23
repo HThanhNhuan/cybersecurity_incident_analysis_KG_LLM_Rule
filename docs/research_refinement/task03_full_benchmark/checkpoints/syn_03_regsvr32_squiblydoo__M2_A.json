@@ -1,0 +1,92 @@
+{
+  "cell": {
+    "case_id": "syn_03_regsvr32_squiblydoo",
+    "case_role": "POSITIVE_CASE",
+    "config": "M2_A",
+    "response_origin": "NEW_LIVE_REQUEST",
+    "request_sha256": "8010e4bdcb689376b44979267703f49be4abba4da64a24a93113ed9a5d75b200",
+    "overall_status": "C0_V2_REJECTED",
+    "failure_category": "C0_V2_REJECTED",
+    "decision_valid": true,
+    "abstained": false,
+    "objective_screening_status": "NOT_RUN",
+    "narrative_audit_status": "AUDITED",
+    "c0_v2_accepted": false,
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "NOT_RUN",
+    "pysigma_status": "NOT_RUN",
+    "orig_predicate_count": 1,
+    "orig_branch_count": 1,
+    "canonical_predicate_count": 0,
+    "canonical_branch_count": 0,
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_07cb0151b55d",
+        "observation_id": "obs-syn03_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\regsvr32.exe",
+        "reference_knowledge_id": "analytic:AN0785",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_compiled_count": 0
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "prompt_eval_tokens": 4121,
+    "output_tokens": 992,
+    "done_reason": "stop",
+    "retrieval_seconds": 0.063,
+    "inference_latency_seconds": 177.344,
+    "errors": [
+      "{'code': 'EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED', 'branch_index': 0, 'unsatisfied_requirements': ['MUST_PAIR_WITH_COMMAND_OR_TARGET_PREDICATE']}"
+    ],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "regsvr32.exe",
+            ".sct"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "regsvr32.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "regsvr32.exe",
+            "-line"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    }
+  },
+  "replay": null
+}

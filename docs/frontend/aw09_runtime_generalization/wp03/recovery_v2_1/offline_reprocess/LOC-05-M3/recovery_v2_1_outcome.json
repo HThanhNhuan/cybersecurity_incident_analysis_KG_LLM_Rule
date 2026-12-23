@@ -1,0 +1,132 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "b5b34bf39b4a0ed19c66796d442050885d34d564bf59e7fd3526a77db4287a0b",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'cloud_storage_access' incompatible with 'browser_extension'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['05a14184-b789-5029-8547-80402e174b18', '4cf520ad-56e4-5def-82f7-9d2fda981ee2']).",
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "attempted_repairs": [
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "cloud_storage_access"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "05a14184-b789-5029-8547-80402e174b18",
+        "4cf520ad-56e4-5def-82f7-9d2fda981ee2"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "rejected_repairs": [],
+  "rolled_back_repairs": [],
+  "repairs": [
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "cloud_storage_access"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "05a14184-b789-5029-8547-80402e174b18",
+        "4cf520ad-56e4-5def-82f7-9d2fda981ee2"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "4093f7ac9d75447ee0a007e814a61dd7ea391a52e017fa9a862325d986f01d68",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'cloud_storage_access' incompatible with 'browser_extension'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ],
+    "incident_applicable": false
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TKT-8837",
+    "evidence_bundle_id": "6ac2215c16842bb973eeb1dd717c6920",
+    "title": "Detect Cloud Storage Access via Mega.nz",
+    "detection_objective": "Identify potential data exfiltration via cloud storage services",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "browser_extension",
+      "product": null,
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "4cf520ad-56e4-5def-82f7-9d2fda981ee2"
+      ]
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "cloud_storage_access",
+        "operator": "equals",
+        "value": "true",
+        "evidence_ids": [
+          "05a14184-b789-5029-8547-80402e174b18"
+        ],
+        "rationale": "Detects when the endpoint performs an interaction with a cloud storage service."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1",
+    "rationale": "The rule monitors for interactions with cloud storage services, mapping to MITRE ATT&CK technique T1567.002 (Exfiltration to Cloud Storage). The detection strategy and telemetry evidence support identifying such activity on browser-based uploads, specifically to Mega.nz.",
+    "evidence_ids": [
+      "05a14184-b789-5029-8547-80402e174b18",
+      "4cf520ad-56e4-5def-82f7-9d2fda981ee2"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.75,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May not detect encrypted or tunneled exfiltration; may generate false positives for legitimate cloud usage."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

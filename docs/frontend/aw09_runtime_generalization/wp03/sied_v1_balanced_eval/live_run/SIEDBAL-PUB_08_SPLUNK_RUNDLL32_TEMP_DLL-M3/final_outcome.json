@@ -1,0 +1,60 @@
+{
+  "event_type": "FINAL_OUTCOME",
+  "campaign_id": "WP03_SIED_V1_BALANCED_PAIRED_KG_EVAL_V1",
+  "campaign_manifest_sha256": "55aed7051570aa40f0dedb1c6c42742f417b7feeadebe0bcaa78dd2202a7210f",
+  "local_request_id": "SIEDBAL-PUB_08_SPLUNK_RUNDLL32_TEMP_DLL-M3",
+  "source_planned_request_id": "SIEDBAL-PUB_08_SPLUNK_RUNDLL32_TEMP_DLL-M3",
+  "case_id": "pub_08_splunk_rundll32_temp_dll",
+  "arm": "M3",
+  "status": "MODEL_ABSTENTION",
+  "done": true,
+  "done_reason": "stop",
+  "raw_detection_spec_candidate": null,
+  "verification_result": {
+    "raw_selection_response": {
+      "title": "Detection for T1218.011 (Rundll32 execution with DLL)",
+      "detection_objective": "Detect execution of rundll32.exe loading a DLL from a user temp directory, as observed in attack T1218.011.",
+      "log_source_category": null,
+      "log_source_product": null,
+      "selected_predicate_ids": [],
+      "condition": "(pred_068a4c1ebb9d and pred_061841196e1c and pred_1717391bb4b5)",
+      "attack_techniques": [],
+      "rationale": "The incident telemetry matches all three approved predicates: the Image is rundll32.exe, the CommandLine includes a DLL path, and the ParentImage is cmd.exe. Combining these predicates with logical AND precisely matches the observed activity while remaining grounded in the approved registry.",
+      "model_confidence": 0.5,
+      "limitations": [],
+      "abstain": false
+    },
+    "materialization_errors": [],
+    "logsource_resolutions": []
+  },
+  "verified_system_output": null,
+  "compiler_invoked": false,
+  "replay_effectiveness": "NOT_EVALUATED",
+  "telemetry": {
+    "http_status": 200,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "runner": "llamacpp",
+    "observed_context_allocation": 16384,
+    "observed_vram_allocation": 0,
+    "done": true,
+    "done_reason": "stop",
+    "prompt_tokens": 2785,
+    "generated_tokens": 449,
+    "load_duration_ns": 5225900,
+    "prompt_evaluation_duration_ns": 29087100000,
+    "generation_duration_ns": 50482400000,
+    "total_duration_ns": 79602709400,
+    "generation_tokens_per_second": 8.8942,
+    "wall_clock_seconds": 79.62,
+    "effective_decoding_config": {
+      "num_gpu": 0,
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "temperature": "NOT_AVAILABLE",
+      "reasoning_effort": "NOT_AVAILABLE"
+    }
+  },
+  "timestamp_utc": "2026-12-06T05:06:28.693609+00:00"
+}

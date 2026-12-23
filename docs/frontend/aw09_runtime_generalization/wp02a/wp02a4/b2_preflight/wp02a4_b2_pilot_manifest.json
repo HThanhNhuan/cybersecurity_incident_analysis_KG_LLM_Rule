@@ -1,0 +1,76 @@
+{
+  "work_package": "AW09-WP02A.4-B2",
+  "locked_configuration": {
+    "LLM_PROVIDER": "groq",
+    "LLM_EXECUTION_POLICY": "external_strict",
+    "GROQ_LIVE_ENABLED": "true",
+    "GROQ_MODEL": "openai/gpt-oss-20b",
+    "GROQ_BASE_URL": "https://api.groq.com/openai/v1",
+    "GROQ_STRUCTURED_OUTPUT_MODE": "json_object",
+    "GROQ_STRUCTURED_OUTPUT_STRICT": "false",
+    "GROQ_TIMEOUT_SECONDS": "45",
+    "GEMINI_LIVE_ENABLED": "false",
+    "OPENAI_LIVE_ENABLED": "false",
+    "CONTROLLED_LLM_ENABLED": "false",
+    "sampling_policy": "provider_default_sampling",
+    "max_output_tokens": null
+  },
+  "budget_contract": {
+    "max_primary": 6,
+    "max_repair": 2,
+    "max_retry": 2,
+    "max_total": 10,
+    "gemini_p06_excluded": true
+  },
+  "pilot_cases": [
+    {
+      "slot": "P01",
+      "role": "primary_generation_integration_control",
+      "case_ref": "case_01_powershell_encoded",
+      "category": "process_creation",
+      "kg_mode": "KG_ASSISTED",
+      "enable_single_turn_llm_repair": false
+    },
+    {
+      "slot": "P02",
+      "role": "primary_generation_fresh_ticket_repair_eligible",
+      "case_ref": "PILOT-B2-P02-FILE",
+      "category": "file_event",
+      "kg_mode": "KG_ASSISTED",
+      "enable_single_turn_llm_repair": true
+    },
+    {
+      "slot": "P03",
+      "role": "primary_generation_fresh_ticket",
+      "case_ref": "PILOT-B2-P03-REG",
+      "category": "registry_event",
+      "kg_mode": "KG_ASSISTED",
+      "enable_single_turn_llm_repair": false
+    },
+    {
+      "slot": "P04",
+      "role": "primary_generation_fresh_ticket",
+      "case_ref": "PILOT-B2-P04-DNS",
+      "category": "dns_query",
+      "kg_mode": "KG_ASSISTED",
+      "enable_single_turn_llm_repair": false
+    },
+    {
+      "slot": "P05",
+      "role": "kg_flat_contrast_of_p01",
+      "case_ref": "case_01_powershell_encoded",
+      "category": "process_creation",
+      "kg_mode": "FLAT_RETRIEVAL",
+      "enable_single_turn_llm_repair": false
+    },
+    {
+      "slot": "N01",
+      "role": "insufficient_grounding_negative_control",
+      "case_ref": "PILOT-B2-N01-NEG",
+      "category": "none",
+      "kg_mode": "KG_ASSISTED",
+      "enable_single_turn_llm_repair": false,
+      "expected_external_dispatches": 0
+    }
+  ]
+}

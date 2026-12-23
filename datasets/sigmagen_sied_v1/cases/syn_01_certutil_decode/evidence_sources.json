@@ -1,0 +1,190 @@
+{
+  "case_id": "syn_01_certutil_decode",
+  "source_metadata": {
+    "source_name": "sigmagen_sied_v1_synthetic",
+    "protocol": "SIED_V1_FROZEN_SYNTHETIC_PROTOCOL",
+    "inert": true
+  },
+  "generation_observations": [
+    {
+      "event_uid": "SYN01_GEN_01",
+      "original_record": {
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Windows\\System32\\certutil.exe",
+        "CommandLine": "certutil.exe -decode C:\\Temp\\payload.b64 C:\\Temp\\payload.bin"
+      },
+      "normalized_record": {
+        "event_uid": "SYN01_GEN_01",
+        "logsource_category": "process_creation",
+        "platform": "windows",
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Windows\\System32\\certutil.exe",
+        "CommandLine": "certutil.exe -decode C:\\Temp\\payload.b64 C:\\Temp\\payload.bin"
+      },
+      "sigmagen_observation_record": {
+        "evidence_id": "tel-sied-syn01_gen_01",
+        "source": "sigmagen_sied_v1_synthetic",
+        "source_record_id": "SYN01_GEN_01",
+        "evidence_role": "observation",
+        "evidence_type": "indicator",
+        "origin": "FLAT_ONLY",
+        "canonical_text": "Sysmon process_creation observed Image = \"C:\\Windows\\System32\\certutil.exe\" and CommandLine = \"certutil.exe -decode C:\\Temp\\payload.b64 C:\\Temp\\payload.bin\"",
+        "raw_value": "Sysmon process_creation observed Image = \"C:\\Windows\\System32\\certutil.exe\" and CommandLine = \"certutil.exe -decode C:\\Temp\\payload.b64 C:\\Temp\\payload.bin\"",
+        "provenance": {
+          "case_id": "syn_01_certutil_decode",
+          "event_uid": "SYN01_GEN_01",
+          "source_name": "sigmagen_sied_v1_synthetic",
+          "protocol": "SIED_V1_FROZEN_SYNTHETIC_PROTOCOL",
+          "inert": true
+        }
+      }
+    },
+    {
+      "event_uid": "SYN01_GEN_02",
+      "original_record": {
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Windows\\System32\\certutil.exe",
+        "CommandLine": "certutil.exe -decode C:\\Users\\Public\\stage.txt C:\\Users\\Public\\stage.dll"
+      },
+      "normalized_record": {
+        "event_uid": "SYN01_GEN_02",
+        "logsource_category": "process_creation",
+        "platform": "windows",
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Windows\\System32\\certutil.exe",
+        "CommandLine": "certutil.exe -decode C:\\Users\\Public\\stage.txt C:\\Users\\Public\\stage.dll"
+      },
+      "sigmagen_observation_record": {
+        "evidence_id": "tel-sied-syn01_gen_02",
+        "source": "sigmagen_sied_v1_synthetic",
+        "source_record_id": "SYN01_GEN_02",
+        "evidence_role": "observation",
+        "evidence_type": "indicator",
+        "origin": "FLAT_ONLY",
+        "canonical_text": "Sysmon process_creation observed Image = \"C:\\Windows\\System32\\certutil.exe\" and CommandLine = \"certutil.exe -decode C:\\Users\\Public\\stage.txt C:\\Users\\Public\\stage.dll\"",
+        "raw_value": "Sysmon process_creation observed Image = \"C:\\Windows\\System32\\certutil.exe\" and CommandLine = \"certutil.exe -decode C:\\Users\\Public\\stage.txt C:\\Users\\Public\\stage.dll\"",
+        "provenance": {
+          "case_id": "syn_01_certutil_decode",
+          "event_uid": "SYN01_GEN_02",
+          "source_name": "sigmagen_sied_v1_synthetic",
+          "protocol": "SIED_V1_FROZEN_SYNTHETIC_PROTOCOL",
+          "inert": true
+        }
+      }
+    }
+  ],
+  "evaluation_records_provenance": [
+    {
+      "event_uid": "SYN01_EVAL_01",
+      "original_record": {
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Windows\\System32\\certutil.exe",
+        "CommandLine": "certutil.exe -decode C:\\Temp\\payload.b64 C:\\Temp\\payload.bin"
+      },
+      "normalized_record": {
+        "event_uid": "SYN01_EVAL_01",
+        "logsource_category": "process_creation",
+        "platform": "windows",
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Windows\\System32\\certutil.exe",
+        "CommandLine": "certutil.exe -decode C:\\Temp\\payload.b64 C:\\Temp\\payload.bin"
+      }
+    },
+    {
+      "event_uid": "SYN01_EVAL_02",
+      "original_record": {
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Windows\\System32\\certutil.exe",
+        "CommandLine": "certutil.exe -f -decode C:\\ProgramData\\a.b64 C:\\ProgramData\\a.exe"
+      },
+      "normalized_record": {
+        "event_uid": "SYN01_EVAL_02",
+        "logsource_category": "process_creation",
+        "platform": "windows",
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Windows\\System32\\certutil.exe",
+        "CommandLine": "certutil.exe -f -decode C:\\ProgramData\\a.b64 C:\\ProgramData\\a.exe"
+      }
+    },
+    {
+      "event_uid": "SYN01_EVAL_03",
+      "original_record": {
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Windows\\System32\\certutil.exe",
+        "CommandLine": "certutil.exe -decodehex C:\\Temp\\hex.txt C:\\Temp\\out.bin"
+      },
+      "normalized_record": {
+        "event_uid": "SYN01_EVAL_03",
+        "logsource_category": "process_creation",
+        "platform": "windows",
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Windows\\System32\\certutil.exe",
+        "CommandLine": "certutil.exe -decodehex C:\\Temp\\hex.txt C:\\Temp\\out.bin"
+      }
+    },
+    {
+      "event_uid": "SYN01_EVAL_04",
+      "original_record": {
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Windows\\System32\\certutil.exe",
+        "CommandLine": "certutil.exe -verifyCTL C:\\Temp\\root.sst"
+      },
+      "normalized_record": {
+        "event_uid": "SYN01_EVAL_04",
+        "logsource_category": "process_creation",
+        "platform": "windows",
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Windows\\System32\\certutil.exe",
+        "CommandLine": "certutil.exe -verifyCTL C:\\Temp\\root.sst"
+      }
+    },
+    {
+      "event_uid": "SYN01_EVAL_05",
+      "original_record": {
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Windows\\System32\\svchost.exe",
+        "CommandLine": "C:\\Windows\\System32\\svchost.exe -k netsvcs"
+      },
+      "normalized_record": {
+        "event_uid": "SYN01_EVAL_05",
+        "logsource_category": "process_creation",
+        "platform": "windows",
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Windows\\System32\\svchost.exe",
+        "CommandLine": "C:\\Windows\\System32\\svchost.exe -k netsvcs"
+      }
+    },
+    {
+      "event_uid": "SYN01_EVAL_06",
+      "original_record": {
+        "EventID": 11,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Windows\\System32\\certutil.exe",
+        "TargetFilename": "C:\\Temp\\payload.bin"
+      },
+      "normalized_record": {
+        "event_uid": "SYN01_EVAL_06",
+        "logsource_category": "file_event",
+        "platform": "windows",
+        "EventID": 11,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Windows\\System32\\certutil.exe",
+        "TargetFilename": "C:\\Temp\\payload.bin"
+      }
+    }
+  ]
+}

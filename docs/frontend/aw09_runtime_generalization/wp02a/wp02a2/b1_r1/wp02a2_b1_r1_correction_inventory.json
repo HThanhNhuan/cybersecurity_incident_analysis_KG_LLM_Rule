@@ -1,0 +1,50 @@
+{
+  "work_package": "AW09-WP02A.2-B1-R1",
+  "generated_at": "2026-12-03T04:30:01.191140+00:00",
+  "within_existing_b1_allowlist": true,
+  "additional_reviewer_authorization_required": [],
+  "confirmed_defects": [
+    {
+      "id": "R1-DEF-01",
+      "requirement": "R1-01",
+      "summary": "Tests (notably test_fresh_ticket_workflow.py and test_api_research_ablation.py) ran directly against workspace DB/outputs/.env instead of a disposable DB/output/env/network-blocked isolation harness.",
+      "fix_location": "docs/frontend/aw09_runtime_generalization/wp02a/wp02a2/b1_r1/isolated_test_runner.py"
+    },
+    {
+      "id": "R1-DEF-02",
+      "requirement": "R1-03",
+      "summary": "DetectionSpecValidator.build_evidence_claim_attribution() allowed serialized_evidence_ids=None to default is_serialized=True, did not validate non-empty/matching serialized_invocation_id, defaulted provenance_requirements_satisfied=True, and did not reject missing/conflicting evidence origin on VERIFIED promotion.",
+      "fix_location": "backend/detection_spec/detection_spec_validator.py"
+    },
+    {
+      "id": "R1-DEF-03",
+      "requirement": "R1-03 / R1-04",
+      "summary": "GenerationWorkflowService only switched active serialization/invocation to repair when APP-4.4C revised_after_rejection was set, missing LLM repair replacement from DetectionSpecificationService; also passed prompt_serialized_evidence_ids even when prompt verification failed or body wasn't verified.",
+      "fix_location": "backend/application/services/generation_workflow_service.py & backend/detection_spec/detection_spec_service.py"
+    },
+    {
+      "id": "R1-DEF-04",
+      "requirement": "R1-04",
+      "summary": "prompt_exposure_verifier did not detect duplicate or conflicting graph_context triples, returned VERIFIED when trusted_context is None, and did not fail verification when prompt_empty_body_ids is non-empty.",
+      "fix_location": "backend/detection_spec/prompt_exposure_verifier.py"
+    }
+  ],
+  "proposed_production_files": [
+    "backend/application/services/generation_workflow_service.py",
+    "backend/detection_spec/detection_spec_service.py",
+    "backend/detection_spec/detection_spec_validator.py",
+    "backend/detection_spec/prompt_exposure_verifier.py"
+  ],
+  "proposed_test_files": [
+    "tests/integration/test_wp02a2_lineage_and_attribution.py",
+    "tests/unit/test_wp02a2_prompt_exposure_verifier.py"
+  ],
+  "isolation_runner_files": [
+    "docs/frontend/aw09_runtime_generalization/wp02a/wp02a2/b1_r1/isolated_test_runner.py"
+  ],
+  "required_contract_changes": [
+    "build_evidence_claim_attribution() fails closed (requires explicit non-None serialized_evidence_ids, non-blank matching serialized_invocation_id, provenance_requirements_satisfied=True, valid non-conflicting evidence origin, and SUPPORTS_CLAIM proof; defaults provenance_requirements_satisfied=False).",
+    "verify_serialized_prompt_exposure() and verify_provider_outbound_envelope() fail closed on duplicate/conflicting graph triples, missing trusted_context (FAILED_MISSING_TRUSTED_CONTEXT), and empty evidence bodies.",
+    "Separate version-aware B1 regression tests added in tests/integration/test_wp02a2_lineage_and_attribution.py while leaving non-allowlisted legacy tests untouched."
+  ]
+}

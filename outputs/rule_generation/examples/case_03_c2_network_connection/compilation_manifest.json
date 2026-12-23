@@ -1,0 +1,43 @@
+{
+  "rule_id": "f8e70299-37c4-51c7-b2bd-706858d449f4",
+  "ticket_id": "TICKET-LLM-003",
+  "evidence_bundle_id": "BUNDLE-LLM-003",
+  "spec_hash": "7c7f249ce9f752e0d2021f529a323dc07155d60f2f74d9ae31818c187057fbea",
+  "predicate_mappings": [
+    {
+      "sigma_selection_id": "sel_dst_ip",
+      "field": "DestinationIp",
+      "modifier": null,
+      "value": "198.51.100.25",
+      "specification_path": "selection_conditions[0]",
+      "evidence_ids": [
+        "ev_ip_002"
+      ],
+      "rationale": "Matches grounded C2 observable IP address."
+    },
+    {
+      "sigma_selection_id": "sel_dst_port",
+      "field": "DestinationPort",
+      "modifier": null,
+      "value": 443,
+      "specification_path": "selection_conditions[1]",
+      "evidence_ids": [
+        "ev_ip_002"
+      ],
+      "rationale": "Matches HTTPS egress port."
+    }
+  ],
+  "attack_tag_mappings": {
+    "T1071.001": "attack.t1071.001"
+  },
+  "logsource_mapping": {
+    "category": "network_connection",
+    "product": "windows",
+    "service": "sysmon"
+  },
+  "limitations": [
+    "IP address may be reallocated or sinkholed over time."
+  ],
+  "diagnostic_preview": false,
+  "compiled_at": "2026-10-15T09:00:00Z"
+}

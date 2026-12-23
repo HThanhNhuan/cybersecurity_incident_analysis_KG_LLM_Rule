@@ -1,0 +1,37 @@
+{
+  "schema_version": "task03j_a_brgdg_v2",
+  "logsource_category": "process_creation",
+  "original_incident_objective": "Observed schtasks.exe /Create configuring scheduled task persistence.",
+  "extraction_completeness_status": "DETERMINISTIC_HINTS_COMPLETE",
+  "requirements": [
+    {
+      "requirement_id": "REQ_01",
+      "role": "ACTOR",
+      "source_text_span": "schtasks.exe",
+      "observed_evidence_refs": [
+        "obs-pub05_gen_01"
+      ],
+      "expected_telemetry_semantics": "process_creation:Image:endswith:\\schtasks.exe",
+      "modality": "GLOBAL_REQUIRED",
+      "uncertainty_status": "EXPLICIT",
+      "explanation_and_limitations": "Executable explicitly named in ticket and entailed in observed Image.",
+      "alternative_group_id": null
+    },
+    {
+      "requirement_id": "REQ_02",
+      "role": "ACTION",
+      "source_text_span": "/Create",
+      "observed_evidence_refs": [
+        "obs-pub05_gen_01"
+      ],
+      "expected_telemetry_semantics": "process_creation:CommandLine:contains:/create",
+      "modality": "GLOBAL_REQUIRED",
+      "uncertainty_status": "EXPLICIT",
+      "explanation_and_limitations": "Explicit CLI switch/flag in ticket entailed in CommandLine.",
+      "alternative_group_id": null
+    }
+  ],
+  "alternative_groups": [],
+  "unmatched_clauses": [],
+  "extraction_limitations": []
+}

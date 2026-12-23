@@ -1,0 +1,37 @@
+{
+  "experiment": "APP-4.4C-SUP R0/R1/R2",
+  "evaluation_type": "CONTROLLED_DETERMINISTIC",
+  "corpus_provenance": "RECONSTRUCTED_NOT_ORIGINAL_VERIFIED",
+  "corpus_version": "app44c-sup-corpus-v1",
+  "annotation_method": "CONTROLLED_SYNTHETIC_FIXTURE_AUTHOR_LABELLED",
+  "sample_count": 27,
+  "policy_count": 3,
+  "evaluation_count": 81,
+  "python_version": "3.11.9",
+  "policies": {
+    "R0_NO_REVISION": 0,
+    "R1_SINGLE_REVISION": 1,
+    "R2_MAX_THREE_REVISIONS": 3
+  },
+  "baseline_db_sha256_before": "10555ae76997e10866a22c0413d2fb7f4fa142bf5986a81e17c090a0ad9965ec",
+  "baseline_db_sha256_after": "10555ae76997e10866a22c0413d2fb7f4fa142bf5986a81e17c090a0ad9965ec",
+  "source_sha256": {
+    "scripts/app44c_sup_fixtures.py": "af0372d3bbd76d7b5e991e8648fb05b39f1d20f575666847e74c99738def848f",
+    "backend/detection_spec/draft_revision.py": "dbe77ef657a65ef5aaef31f2369964e6e14d76087e872bdfab091dfd033ba9ab",
+    "backend/detection_spec/detection_spec_validator.py": "dd3380349d5406437c03fcf714c55931530ec133c416e98b093da02e56f41221",
+    "scripts/run_app44c_sup_policy_experiment.py": "c3474e5888f7bcfb3e50bf7fa48797eaea743c808dfa35fd5975ded119fc4009"
+  },
+  "artifacts_sha256": {
+    "per_sample.csv": "9df66cbd9fd9bcab28a0f23096df39ed2a0aa4cabff642b0e862baebec75ab90",
+    "attempt_details.json": "ae2720b81a6f8465d2dd7552636372b112fe107f68e21af5c9679ca1d18eaa41",
+    "summary.json": "30f91fc188cb7f8aa62d43b9e07847afa3dab402f7ee75e301fdf1bdd422e7af"
+  },
+  "limitations": [
+    "Synthetic author-labelled reconstructed corpus",
+    "Parsed-spec revision path; raw schema parsing not evaluated",
+    "Deterministic repair engine, not LLM revision",
+    "Validator acceptance is not detection accuracy",
+    "Selection-count reduction is only a weakening proxy",
+    "Runtime includes Python overhead, not production latency"
+  ]
+}

@@ -1,0 +1,11 @@
+problem_id,original_problem_definition,gate1_status,evidence_and_notes
+P01,Insufficient behavioral candidate coverage,MITIGATED_OFFLINE,13/15 complete_c0_feasible across M2_A/M3/M2_B; 11/15 downstream-eligible (PUB06/SYN07 blocked in DetectionSpecValidator)
+P02,GSEL and C0 executable requirement mismatch,MITIGATED_OFFLINE,verify_task03g_c0 + canonicalize_task03g_spec align C0 pre/post canonicalization; DetectionSpecValidator still rejects Image on registry_event/file_event
+P03,Candidate redundancy,RESOLVED_OFFLINE,build_canonical_candidate_registry deduplicates while preserving all flat/graph refs and unique counts
+P04,Retrieval relevance versus executable detection utility,MITIGATED_OFFLINE,retrieve_flat_utility_reranked_task03f (pool_k=36 -> top_k) preserves identical 12 flat refs across M2_A and M3
+P05,LLM selection without sufficient constraint awareness,MITIGATED_OFFLINE,build_task03f_selection_payload exposes companion requirements and same-observation constraints; live effect NOT_RUN
+P06,Limited effective Knowledge Graph contribution,OPEN_EMPIRICAL,compute_cross_arm_graph_accounting tracks cross-arm candidate identity sets; live KG selection NOT_RUN
+P07,False positives on legitimate dual-use utilities,DOCUMENTED_LIMITATION,Grounding/feasibility does not establish benign robustness
+P08,Objective consistency and narrative verification limitations,MITIGATED_OFFLINE,reconcile_task03e_claims + boundary-aware verify_task03g_c0; semantic_objective_sufficiency remains NOT_ESTABLISHED
+P09,Incorrect graph provenance and metric accounting,RESOLVED,Early-return graph provenance fixed in evaluate_task03g_downstream; BinaryMetrics f1_score/false_positive_rate verified
+P10,Limited process registry file and DNS detection semantics,DOCUMENTED_LIMITATION,PUB04 and SYN06 remain infeasible/UNSUPPORTED_SEMANTICS; SYN08 remains EMPTY_REGISTRY

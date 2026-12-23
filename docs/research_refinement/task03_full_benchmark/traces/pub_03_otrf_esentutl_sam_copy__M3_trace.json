@@ -1,0 +1,100 @@
+{
+  "response": {
+    "transport_status": "OK",
+    "inference_latency_seconds": 49.312,
+    "prompt_eval_count": 2571,
+    "eval_count": 369,
+    "done_reason": "stop",
+    "content": "{\n  \"abstain\": true,\n  \"contextual_notes\": [],\n  \"detection_objective\": \"Detect adversarial use of esentutl.exe to copy the SAM registry hive via VSS.\",\n  \"graph_evidence_aliases\": [],\n  \"graph_evidence_used\": false,\n  \"graph_evidence_utilization\": \"No graph evidence was used due to lack of candidate registry entries.\",\n  \"incident_analysis_summary\": \"The observed process creation event shows esentutl.exe being invoked from cmd.exe with parameters that copy the SAM hive from a VSS snapshot to a staging directory. This aligns with known adversarial techniques for credential dumping.\",\n  \"limitations_or_abstention\": \"Unable to generate executable detection claims because the candidate registry is empty. No actionable predicates can be constructed.\",\n  \"predicate_groups\": [],\n  \"rationale\": \"The absence of candidate registry entries prevents the formulation of specific detection predicates. Therefore, the assistant abstains from providing detection claims.\",\n  \"reference_knowledge_utilization\": \"None\",\n  \"required_detection_claims\": []\n}",
+    "raw_response": {
+      "model": "gpt-oss:20b",
+      "created_at": "2026-12-07T01:52:38.2070142Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"abstain\": true,\n  \"contextual_notes\": [],\n  \"detection_objective\": \"Detect adversarial use of esentutl.exe to copy the SAM registry hive via VSS.\",\n  \"graph_evidence_aliases\": [],\n  \"graph_evidence_used\": false,\n  \"graph_evidence_utilization\": \"No graph evidence was used due to lack of candidate registry entries.\",\n  \"incident_analysis_summary\": \"The observed process creation event shows esentutl.exe being invoked from cmd.exe with parameters that copy the SAM hive from a VSS snapshot to a staging directory. This aligns with known adversarial techniques for credential dumping.\",\n  \"limitations_or_abstention\": \"Unable to generate executable detection claims because the candidate registry is empty. No actionable predicates can be constructed.\",\n  \"predicate_groups\": [],\n  \"rationale\": \"The absence of candidate registry entries prevents the formulation of specific detection predicates. Therefore, the assistant abstains from providing detection claims.\",\n  \"reference_knowledge_utilization\": \"None\",\n  \"required_detection_claims\": []\n}",
+        "thinking": "We need to produce JSON with all fields. candidate_registry empty => must set abstain=true, predicate_groups=[], required_detection_claims=[].\n\nAlso graph_evidence_used false, graph_evidence_aliases empty.\n\nWe must include all fields: incident_analysis_summary, detection_objective, required_detection_claims, contextual_notes, predicate_groups, reference_knowledge_utilization, graph_evidence_used, graph_evidence_aliases, graph_evidence_utilization, rationale, limitations_or_abstention, abstain.\n\nSince abstain true, we can set other fields maybe empty or minimal. But still need to provide values. Provide empty strings or empty arrays accordingly.\n\nLet's craft JSON."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 49310087300,
+      "load_duration": 3537100,
+      "prompt_eval_count": 2571,
+      "prompt_eval_cached_count": 1705,
+      "prompt_eval_duration": 14764082000,
+      "eval_count": 369,
+      "eval_duration": 34460485000
+    }
+  },
+  "result": {
+    "case_id": "pub_03_otrf_esentutl_sam_copy",
+    "case_role": "POSITIVE_CASE",
+    "config": "M3",
+    "response_origin": "NEW_LIVE_REQUEST",
+    "request_sha256": "eceb511cf99945338e86894ed78597f671147afc39004a4cbb80e808781046ff",
+    "overall_status": "ABSTAINED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": true,
+    "objective_screening_status": "NOT_RUN",
+    "narrative_audit_status": "AUDITED",
+    "c0_v2_accepted": false,
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "ABSTAINED",
+    "pysigma_status": "NOT_RUN",
+    "orig_predicate_count": 0,
+    "orig_branch_count": 0,
+    "canonical_predicate_count": 0,
+    "canonical_branch_count": 0,
+    "selected_predicates": [],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_compiled_count": 0
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "prompt_eval_tokens": 2571,
+    "output_tokens": 369,
+    "done_reason": "stop",
+    "retrieval_seconds": 0.079,
+    "inference_latency_seconds": 49.312,
+    "errors": [],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": true,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "esentutl.exe",
+            "cmd.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "esentutl.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "NO_TECHNICAL_TOKENS",
+          "present_tokens_screened": [],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    }
+  }
+}

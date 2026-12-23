@@ -1,0 +1,47 @@
+[
+  {
+    "ablation_id": "A0_FULL_SYSTEM",
+    "ablation_name": "Full System Pipeline",
+    "status": "EVALUATED",
+    "delta_precision": 0.0,
+    "delta_recall": 0.0,
+    "delta_f1": 0.0,
+    "notes": "Frozen reference pipeline: Multi-Source CTI + Retrieval + KG Expansion + Evidence Fusion + Grounded Compiler."
+  },
+  {
+    "ablation_id": "A1_NO_KG",
+    "ablation_name": "Ablation: No Knowledge Graph Traversal",
+    "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+    "delta_precision": null,
+    "delta_recall": null,
+    "delta_f1": null,
+    "notes": "Concrete network observable (198.51.100.25:443) originates directly from DigitalSide IOC feed. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+  },
+  {
+    "ablation_id": "A2_NO_EVIDENCE_FUSION",
+    "ablation_name": "Ablation: No Evidence Fusion Layer",
+    "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+    "delta_precision": null,
+    "delta_recall": null,
+    "delta_f1": null,
+    "notes": "Evidence fusion verified IP confidence (1.0). Omitting fusion leaves confidence uncalibrated. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+  },
+  {
+    "ablation_id": "A3_SINGLE_SOURCE_CTI",
+    "ablation_name": "Ablation: Single-Source CTI (MITRE ATT&CK Only)",
+    "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+    "delta_precision": null,
+    "delta_recall": null,
+    "delta_f1": null,
+    "notes": "ATT&CK contains no concrete network IOCs. Omitting DigitalSide would remove the concrete IOC used by the current rule. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+  },
+  {
+    "ablation_id": "A4_NO_MULTISOURCE_ENRICHMENT",
+    "ablation_name": "Ablation: No Multi-Source Enrichment",
+    "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+    "delta_precision": null,
+    "delta_recall": null,
+    "delta_f1": null,
+    "notes": "Single-feed network IOC without secondary threat validation. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+  }
+]

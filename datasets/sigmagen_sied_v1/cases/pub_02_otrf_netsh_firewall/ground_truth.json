@@ -1,0 +1,30 @@
+{
+  "case_id": "pub_02_otrf_netsh_firewall",
+  "cohort": "PUBLIC_TELEMETRY",
+  "review_status": "PENDING_RESEARCHER_REVIEW",
+  "auto_approved": false,
+  "attack_technique_reference": "T1562.004",
+  "events": [
+    {
+      "event_uid": "PUB02_EVAL_01",
+      "ground_truth_label": "ATTACK",
+      "variant_kind": "UNSEEN_POSITIVE_VARIANT",
+      "label_justification": "Second netsh.exe firewall rule modification (delete rule) from same scenario.",
+      "review_status": "PENDING_RESEARCHER_REVIEW"
+    },
+    {
+      "event_uid": "PUB02_EVAL_02",
+      "ground_truth_label": "BENIGN",
+      "variant_kind": "BENIGN_NEGATIVE",
+      "label_justification": "Standard svchost.exe gpsvc service host.",
+      "review_status": "PENDING_RESEARCHER_REVIEW"
+    },
+    {
+      "event_uid": "PUB02_EVAL_03",
+      "ground_truth_label": "UNKNOWN",
+      "variant_kind": "WRONG_LOGSOURCE_BACKGROUND",
+      "label_justification": "Explorer UserAssist registry background event.",
+      "review_status": "PENDING_RESEARCHER_REVIEW"
+    }
+  ]
+}

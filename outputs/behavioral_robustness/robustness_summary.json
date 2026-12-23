@@ -1,0 +1,106 @@
+{
+  "evaluation_id": "rob_eval_case_01_powershell_encoded_1794642712",
+  "evaluation_timestamp": "2026-11-14T07:51:52.892272+00:00",
+  "rule_id": "7483f79b-58bf-55aa-9326-b278000d43d9",
+  "logical_rule_id": "LR-WIN-PS-001",
+  "rule_version": 1,
+  "rule_source": "Database (LR-WIN-PS-001) / compilation_manifest.json",
+  "rule_title": "Suspicious Encoded PowerShell Execution",
+  "base_case_id": "case_01_powershell_encoded",
+  "total_variants": 26,
+  "positive_variants_count": 16,
+  "hard_negatives_count": 10,
+  "matched_positive_variants": 12,
+  "missed_positive_variants": 4,
+  "matched_negative_variants": 0,
+  "unmatched_negative_variants": 10,
+  "variant_recall": 0.75,
+  "hard_negative_fpr": 0.0,
+  "syntax_variant_recall": 0.25,
+  "formatting_variant_recall": 1.0,
+  "path_variant_recall": 0.75,
+  "ioc_payload_variant_recall": 1.0,
+  "original_case_detected": true,
+  "robustness_gap": 0.25,
+  "failure_taxonomy_distribution": {
+    "OPTION_LITERAL_OVERFIT": 3,
+    "PATH_OVERFIT": 1
+  },
+  "literal_dependency_audit": {
+    "rule_id": "7483f79b-58bf-55aa-9326-b278000d43d9",
+    "command_line_literal": "-enc",
+    "command_line_operator": "contains",
+    "executable_literal": "powershell.exe",
+    "executable_operator": "endswith",
+    "ioc_dependency": false,
+    "filename_hash_dependency": false,
+    "uses_contains": true,
+    "uses_endswith": true,
+    "uses_list_matching": false,
+    "uses_exact_equality": false,
+    "evasion_vulnerabilities": [
+      "Option literal shortening: Parameter abbreviation to -e or -ec completely bypasses '-enc' substring check.",
+      "Slash parameter delimiter: Windows CLI slash prefix (/enc, /e) bypasses hyphenated '-enc' check.",
+      "Modern interpreter displacement: Execution via PowerShell Core 7 (pwsh.exe) bypasses 'powershell.exe' basename check.",
+      "CLI splitting & quote obfuscation: Unhandled inline quoting or caret escaping in CommandLine avoids raw substring match."
+    ],
+    "risk_level": "HIGH"
+  },
+  "baseline_comparison": {
+    "baseline_id": "BASELINE_MINIMAL_LITERAL_MATCH",
+    "baseline_name": "Minimal Literal-Match Robustness Baseline",
+    "provenance": "A local bounded baseline used only for robustness comparison.",
+    "description": "Searches for literal '-enc' flag anywhere in CommandLine without process image scoping.",
+    "status": "EVALUATED",
+    "tp": 13,
+    "fn": 3,
+    "fp": 1,
+    "tn": 9,
+    "recall": 0.8125,
+    "hard_negative_fpr": 0.1,
+    "comparison_notes": "The Minimal Literal-Match Robustness Baseline exhibits 10.0% FPR due to keyword collision on certutil.exe -encode (lacks Image scoping), while achieving 81.2% recall because unscoped matching matches pwsh.exe -enc. In contrast, SigmaGen achieves 0.0% FPR through grounded Image scoping."
+  },
+  "evaluable_rule_metadata": {
+    "ticket_id": "TICKET-LLM-001",
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon",
+      "dataset": null,
+      "source_evidence_ids": [
+        "ev_ps_001"
+      ]
+    },
+    "predicates": [
+      {
+        "selection_id": "sel_image",
+        "field": "Image",
+        "operator": "endswith",
+        "expected_value": "powershell.exe"
+      },
+      {
+        "selection_id": "sel_cmd",
+        "field": "CommandLine",
+        "operator": "contains",
+        "expected_value": "-enc"
+      }
+    ],
+    "condition": "sel_image and sel_cmd"
+  },
+  "execution_engine": "Deterministic predicate and condition AST evaluator",
+  "execution_provenance": "The evaluation reconstructs executable predicates from the authoritative Detection Specification and does not directly execute the compiled Sigma YAML artifact.",
+  "compiled_sigma_directly_executed": false,
+  "replay_engine_directly_called": false,
+  "hyphen_syntax_subset_metrics": {
+    "positives_count": 15,
+    "matched_positives": 12,
+    "missed_positives": 3,
+    "variant_recall": 0.8,
+    "syntax_recall": 0.3333,
+    "robustness_gap": 0.2,
+    "note": "Excludes VAR-PS-SYN-04 (/enc) to assess sensitivity restricted strictly to hyphenated flags."
+  },
+  "isolation_confirmation": true,
+  "zero_llm_calls_confirmed": true,
+  "records_count": 26
+}

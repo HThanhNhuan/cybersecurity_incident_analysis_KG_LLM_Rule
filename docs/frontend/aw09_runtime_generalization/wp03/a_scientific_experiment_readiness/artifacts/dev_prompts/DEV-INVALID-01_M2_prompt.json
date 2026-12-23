@@ -1,0 +1,37 @@
+{
+  "pipeline_version": "a55_integrated_v1",
+  "ticket_id": "DEV-INVALID-01",
+  "enable_graph_arm": false,
+  "prompt_template_version": "condition_aligned_v1",
+  "context_sha256": "0c0f975b17992acd2f24cd76b271db85fa3086ff14caa2d3935d5ff1ea358dbe",
+  "prompt_sha256": "213349862e154cef345fda2cf95517a87ccf1454a21d8dade49ba5a3c543f0b7",
+  "user_prompt": "Synthesize a grounded DetectionSpecification draft based exclusively on the approved security context below.\n\nEXPECTED JSON OUTPUT SCHEMA:\n{\n  \"title\": \"<Concise Detection Rule Title>\",\n  \"detection_objective\": \"<Behavioral or Technical Threat Objective>\",\n  \"attack_techniques\": [\n    {\n      \"attack_id\": \"Txxxx.xxx\",\n      \"technique_name\": \"<Official Technique Name>\",\n      \"subtechnique\": true/false,\n      \"parent_technique_id\": \"Txxxx\" or null,\n      \"evidence_ids\": [\"ev_id_1\"],\n      \"revoked\": false,\n      \"deprecated\": false\n    }\n  ],\n  \"log_source\": {\n    \"category\": \"<single category from detection_context.required_log_sources>\",\n    \"product\": \"<windows | linux | null>\",\n    \"service\": null,\n    \"dataset\": null,\n    \"source_evidence_ids\": [\"ev_id_1\"]\n  },\n  \"required_fields\": [\"<Grounded Field Name from chosen category>\"],\n  \"selection_conditions\": [\n    {\n      \"selection_id\": \"sel_1\",\n      \"field\": \"<Field Name from chosen category>\",\n      \"operator\": \"equals | contains | startswith | endswith | regex | in\",\n      \"value\": \"<Target Value or List>\",\n      \"evidence_ids\": [\"ev_id_1\"],\n      \"rationale\": \"<Concise explanation of match criteria>\"\n    }\n  ],\n  \"filters\": [],\n  \"condition\": \"<boolean expression over declared selection_id / filter_id values, e.g. sel_1 or (sel_1 and not flt_1)>\",\n  \"rationale\": \"<Overall rationale summarizing how evidence supports this detection logic>\",\n  \"evidence_ids\": [\"<EXACT set-union of all component evidence IDs: must match COMPONENT_EVIDENCE exactly, no extra, no omitted>\"],\n  \"model_confidence\": <0.0 to 1.0>,\n  \"limitations\": [\"<Known evasion technique or blind spot>\"]\n}\n\nEVIDENCE CONSISTENCY INVARIANT:\n- Let COMPONENT_EVIDENCE = exact set-union of (attack_techniques[].evidence_ids + log_source.source_evidence_ids + selection_conditions[].evidence_ids + filters[].evidence_ids).\n- set(top_level evidence_ids) MUST equal COMPONENT_EVIDENCE exactly.\n- Do NOT list evidence at top-level merely because it exists in the Evidence Bundle.\n- Include evidence at top-level ONLY if at least one generated component actually cites it.\n- Every evidence ID cited by a generated component must also appear in top-level evidence_ids.\n- Never invent evidence IDs.\n\n<UNTRUSTED_SECURITY_DATA>\n{\n  \"detection_context\": {\n    \"analytic_support\": {},\n    \"analytics\": [],\n    \"attack_tactic_support\": {},\n    \"attack_tactics\": [],\n    \"attack_technique_names\": {},\n    \"attack_technique_support\": {},\n    \"attack_techniques\": [],\n    \"detection_strategies\": [],\n    \"detection_strategy_support\": {},\n    \"log_source_support\": {},\n    \"observable_types\": [],\n    \"platforms\": [],\n    \"required_fields\": [],\n    \"required_log_sources\": [],\n    \"supporting_evidence_ids\": [\n      \"a031b6fa-57bd-51b4-8988-427a284a3953\"\n    ]\n  },\n  \"evidence_items\": [\n    {\n      \"context\": \"\",\n      \"correlation_group_id\": null,\n      \"evidence_id\": \"a031b6fa-57bd-51b4-8988-427a284a3953\",\n      \"evidence_role\": \"reference_knowledge\",\n      \"evidence_type\": \"detection\",\n      \"multi_representation_possible\": false,\n      \"normalized_value\": \"Analytic 0501 Post-compromise identity & session anomalies that follow a drive-by compromise: token reuse from new/unfamiliar IPs, anomalous sign-in patterns for previously inactive users, unexpected consent/grant\",\n      \"raw_value\": \"Analytic 0501 Post-compromise identity & session anomalies that follow a drive-by compromise: token reuse from new/unfamiliar IPs, anomalous sign-in patterns for previously inactive users, unexpected consent/grant\",\n      \"representation_count\": 1,\n      \"source\": \"mitre_attack\",\n      \"source_family\": \"mitre_attack\"\n    }\n  ],\n  \"generation_constraints\": [\n    \"Cite ONLY evidence IDs that exist in 'evidence_items'.\",\n    \"Assert log sources supported by 'detection_context' or declared ticket context.\",\n    \"Do NOT invent new MITRE ATT&CK technique IDs not present in 'grounded_attacks' or 'detection_context'.\",\n    \"Do NOT treat 'source_context' observables (e.g. reporting URLs or blog domains) as malicious detection criteria.\",\n    \"Every selection condition must cite at least one valid evidence_id.\",\n    \"Filters are optional; if no evidence supports an exclusion filter, return an empty filters list.\",\n    \"Output must strictly adhere to the LLMDetectionSpecificationDraft JSON schema.\"\n  ],\n  \"graph_context\": [],\n  \"grounded_attacks\": [],\n  \"grounded_entities\": [],\n  \"ticket\": {\n    \"attack_references\": [],\n    \"description\": \"Alert references nonexistent T9999 and inactive identity.\",\n    \"security_indicators\": [],\n    \"severity\": \"medium\",\n    \"source\": \"browser_extension\",\n    \"source_context\": [],\n    \"ticket_id\": \"DEV-INVALID-01\",\n    \"title\": \"Unknown Technique\"\n  }\n}\n</UNTRUSTED_SECURITY_DATA>\n\nRemember: Respond with ONLY the raw JSON object. Do not include markdown code block formatting or narrative text before or after the JSON.",
+  "system_chars": 3830,
+  "user_chars": 4891,
+  "total_chars": 8722,
+  "total_bytes": 8722,
+  "token_count": 2012,
+  "tokenizer_identity": "tiktoken:cl100k_base",
+  "included_evidence_ids": [
+    "a031b6fa-57bd-51b4-8988-427a284a3953"
+  ],
+  "evidence_inclusion_details": [
+    {
+      "evidence_id": "a031b6fa-57bd-51b4-8988-427a284a3953",
+      "included_in_prompt": true,
+      "full_content_included": true,
+      "content_truncated": false
+    }
+  ],
+  "included_graph_path_records": [],
+  "excluded_or_truncated_items": [],
+  "leakage_audit_findings": [],
+  "lifecycle": {
+    "included_in_context": true,
+    "included_in_serialized_prompt": true,
+    "dispatched_to_llm": false,
+    "cited_in_generated_output": false,
+    "verified_rule_contribution": false
+  },
+  "prompt_serialization_latency_ms": 0.108
+}

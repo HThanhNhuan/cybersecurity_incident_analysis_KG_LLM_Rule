@@ -1,0 +1,16 @@
+title: Certutil Base64 Payload Decoding
+id: 8fc335bc-6c68-5ed3-ba7f-99a4e22fc85e
+status: experimental
+description: Detect execution of certutil.exe with the -decode flag to identify potential
+  Base64 decoding of malicious payloads.
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  can_7281b7be8b:
+    Image|endswith: \certutil.exe
+  can_f330cf3a78:
+    CommandLine|contains: -decode
+  condition: can_7281b7be8b and can_f330cf3a78
+level: informational

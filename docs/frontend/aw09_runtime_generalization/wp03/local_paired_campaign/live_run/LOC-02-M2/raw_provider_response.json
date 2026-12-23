@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 645.12,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-02-M2\\raw_ollama_http_response.json",
+  "raw_content": "{\n  \"title\": \"Detect Office Macro-Based PowerShell Execution via Process Creation\",\n  \"detection_objective\": \"Detect Office document execution leading to PowerShell spawning through macros or template injection\",\n  \"log_source\": {\n    \"category\": \"processes\",\n    \"product\": \"windows\",\n    \"service\": null,\n    \"dataset\": null,\n    \"source_evidence_ids\": [\n      \"aa167a2e-359b-504c-b619-293bd0b5239f\",\n      \"c1d34acd-db51-5789-86e8-ab3e61762a36\",\n      \"f2bd9546-f840-52be-928a-b862a0c8aa82\",\n      \"11d22beb-d279-5e53-8258-d8fe88f71d3f\",\n      \"1d491b85-c041-5587-ba0f-cf43ee3bfad2\"\n    ]\n  },\n  \"rationale\": \"Office document execution can trigger macro scripts that spawn PowerShell or other command utilities. This rule identifies process creations that match typical Office or PowerShell process names and correlates them with evidence of template injection or macro-based execution.\",\n  \"attack_techniques\": [\n    {\n      \"attack_id\": \"T1059.001\",\n      \"technique_name\": \"Command and Scripting Interpreter: PowerShell\",\n      \"subtechnique\": true,\n      \"parent_technique_id\": \"T1059\",\n      \"evidence_ids\": [\n        \"aa167a2e-359b-504c-b619-293bd0b5239f\",\n        \"c1d34acd-db51-5789-86e8-ab3e61762a36\",\n        \"f2bd9546-f840-52be-928a-b862a0c8aa82\",\n        \"11d22beb-d279-5e53-8258-d8fe88f71d3f\"\n      ],\n      \"revoked\": false,\n      \"deprecated\": false\n    },\n    {\n      \"attack_id\": \"T1177\",\n      \"technique_name\": \"Template Injection\",\n      \"subtechnique\": false,\n      \"parent_technique_id\": null,\n      \"evidence_ids\": [\n        \"1d491b85-c041-5587-ba0f-cf43ee3bfad2\"\n      ],\n      \"revoked\": false,\n      \"deprecated\": false\n    }\n  ],\n  \"required_fields\": [\n    \"CommandLine\"\n  ],\n  \"selection_conditions\": [\n    {\n      \"selection_id\": \"sel_1\",\n      \"field\": \"CommandLine\",\n      \"value\": \"(?i)(winword\\\\.exe|powershell\\\\.exe|bitsadmin\\\\.exe)\",\n      \"evidence_ids\": [\n        \"aa167a2e-359b-504c-b619-293bd0b5239f\"\n      ],\n      \"operator\": \"regex\",\n      \"rationale\": \"Matches Office document viewer or PowerShell processes spawned by malicious macros.\"\n    }\n  ],\n  \"filters\": [],\n  \"condition\": \"sel_1\",\n  \"evidence_ids\": [\n    \"aa167a2e-359b-504c-b619-293bd0b5239f\",\n    \"c1d34acd-db51-5789-86e8-ab3e61762a36\",\n    \"f2bd9546-f840-52be-928a-b862a0c8aa82\",\n    \"11d22beb-d279-5e53-8258-d8fe88f71d3f\",\n    \"1d491b85-c041-5587-ba0f-cf43ee3bfad2\"\n  ],\n  \"model_confidence\": 0.85,\n  \"limitations\": [\n    \"May miss macro-less Office exploitation or alternative execution paths that do not spawn PowerShell or Bitsadmin.\"\n  ]\n}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 3208,
+  "eval_count": 5021,
+  "load_duration_ns": 3827100,
+  "prompt_eval_duration_ns": 64879387000,
+  "eval_duration_ns": 580083448000,
+  "total_duration_ns": 645101161200,
+  "generation_tokens_per_second": 8.6557
+}

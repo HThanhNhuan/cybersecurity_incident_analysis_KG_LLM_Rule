@@ -1,0 +1,136 @@
+{
+  "detection_context": {
+    "attack_techniques": [],
+    "attack_technique_names": {},
+    "attack_tactics": [],
+    "detection_strategies": [],
+    "analytics": [],
+    "required_log_sources": [],
+    "required_fields": [],
+    "observable_types": [],
+    "platforms": [],
+    "supporting_evidence_ids": [
+      "7f93a1e6-18a6-56a0-b20d-bec76e20c537",
+      "b430b7ef-04f1-583e-8e51-f2edeac620fc",
+      "b488bfbf-aa99-5d34-987a-210c3f2c7cd7",
+      "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+      "f007e3c1-dde9-5161-8a78-b1012c0f9c9f",
+      "12c55039-5e67-59d1-a1db-0138fc235169"
+    ],
+    "attack_technique_support": {},
+    "attack_tactic_support": {},
+    "detection_strategy_support": {},
+    "analytic_support": {},
+    "log_source_support": {}
+  },
+  "evidence_items": [
+    {
+      "correlation_group_id": null,
+      "evidence_id": "7f93a1e6-18a6-56a0-b20d-bec76e20c537",
+      "evidence_role": "source_claim",
+      "evidence_type": "entity",
+      "multi_representation_possible": false,
+      "normalized_value": "certutil binary by utilizing the --gpu-launcher argument. Similarly, certutil can download executable files , bypassing typical download",
+      "raw_value": "certutil binary by utilizing the --gpu-launcher argument. Similarly, certutil can download executable files , bypassing typical download",
+      "context": "",
+      "representation_count": 1,
+      "source": "cti_realm",
+      "source_family": "cti_realm"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "b430b7ef-04f1-583e-8e51-f2edeac620fc",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Detection Strategy for Process Argument Spoofing on Windows",
+      "raw_value": "Detection Strategy for Process Argument Spoofing on Windows",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "b488bfbf-aa99-5d34-987a-210c3f2c7cd7",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Download File To Potentially Suspicious Directory Via Wget Detects the use of wget to download content to a suspicious directory",
+      "raw_value": "Download File To Potentially Suspicious Directory Via Wget Detects the use of wget to download content to a suspicious directory",
+      "context": "",
+      "representation_count": 1,
+      "source": "cti_realm",
+      "source_family": "cti_realm"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Analytic 0767 An adversary leverages built-in tools such as certutil.exe, powershell.exe, or copy.exe to decode, reassemble, or extract hidden malicious content from obfuscated containers or encoded formats. The de",
+      "raw_value": "Analytic 0767 An adversary leverages built-in tools such as certutil.exe, powershell.exe, or copy.exe to decode, reassemble, or extract hidden malicious content from obfuscated containers or encoded formats. The de",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "f007e3c1-dde9-5161-8a78-b1012c0f9c9f",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Suspicious Download and Execute Pattern via Curl/Wget Detects suspicious use of command-line tools such as curl or wget to download remote\ncontent - particularly scripts - into temporary directories (e.g., /dev/shm, /tmp), followed by\nimmediate execution",
+      "raw_value": "Suspicious Download and Execute Pattern via Curl/Wget Detects suspicious use of command-line tools such as curl or wget to download remote\ncontent - particularly scripts - into temporary directories (e.g., /dev/shm, /tmp), followed by\nimmediate execution",
+      "context": "",
+      "representation_count": 1,
+      "source": "cti_realm",
+      "source_family": "cti_realm"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "12c55039-5e67-59d1-a1db-0138fc235169",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Encrypted or Encoded File Payload Detection Strategy",
+      "raw_value": "Encrypted or Encoded File Payload Detection Strategy",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    }
+  ],
+  "generation_constraints": [
+    "Cite ONLY evidence IDs that exist in 'evidence_items'.",
+    "Assert log sources supported by 'detection_context' or declared ticket context.",
+    "Do NOT invent new MITRE ATT&CK technique IDs not present in 'grounded_attacks' or 'detection_context'.",
+    "Do NOT treat 'source_context' observables (e.g. reporting URLs or blog domains) as malicious detection criteria.",
+    "Every selection condition must cite at least one valid evidence_id.",
+    "Filters are optional; if no evidence supports an exclusion filter, return an empty filters list.",
+    "Output must strictly adhere to the LLMDetectionSpecificationDraft JSON schema."
+  ],
+  "graph_context": [
+    {
+      "confidence_tier": "DETERMINISTIC",
+      "hop": 1,
+      "relation_type": "EVIDENCE_REFERS_TO",
+      "source_node_id": "evidence:7f93a1e6-18a6-56a0-b20d-bec76e20c537",
+      "target_node_id": "entity:tool:S0160"
+    }
+  ],
+  "grounded_attacks": [],
+  "grounded_entities": [],
+  "ticket": {
+    "ticket_id": "TICKET-DEMO-FINAL-001",
+    "title": "Adversary executes certutil.exe with -urlcache argument to download remote payload",
+    "description": "",
+    "severity": "medium",
+    "source": "browser_extension",
+    "security_indicators": [],
+    "source_context": [],
+    "attack_references": []
+  }
+}

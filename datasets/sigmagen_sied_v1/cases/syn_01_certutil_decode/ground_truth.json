@@ -1,0 +1,51 @@
+{
+  "case_id": "syn_01_certutil_decode",
+  "cohort": "SYNTHETIC_CONTROLLED",
+  "review_status": "PENDING_RESEARCHER_REVIEW",
+  "auto_approved": false,
+  "attack_technique_reference": "T1140",
+  "events": [
+    {
+      "event_uid": "SYN01_EVAL_01",
+      "ground_truth_label": "ATTACK",
+      "variant_kind": "EXACT_REPEAT_POSITIVE",
+      "label_justification": "Exact repeat of generation observation SYN01_GEN_01.",
+      "review_status": "PENDING_RESEARCHER_REVIEW"
+    },
+    {
+      "event_uid": "SYN01_EVAL_02",
+      "ground_truth_label": "ATTACK",
+      "variant_kind": "UNSEEN_POSITIVE_VARIANT",
+      "label_justification": "Unseen variant adding -f flag and different path.",
+      "review_status": "PENDING_RESEARCHER_REVIEW"
+    },
+    {
+      "event_uid": "SYN01_EVAL_03",
+      "ground_truth_label": "ATTACK",
+      "variant_kind": "UNSEEN_POSITIVE_VARIANT",
+      "label_justification": "Unseen variant using -decodehex.",
+      "review_status": "PENDING_RESEARCHER_REVIEW"
+    },
+    {
+      "event_uid": "SYN01_EVAL_04",
+      "ground_truth_label": "BENIGN",
+      "variant_kind": "BENIGN_NEGATIVE",
+      "label_justification": "Legitimate certificate trust list verification.",
+      "review_status": "PENDING_RESEARCHER_REVIEW"
+    },
+    {
+      "event_uid": "SYN01_EVAL_05",
+      "ground_truth_label": "BENIGN",
+      "variant_kind": "BENIGN_NEGATIVE",
+      "label_justification": "Routine Windows service host execution.",
+      "review_status": "PENDING_RESEARCHER_REVIEW"
+    },
+    {
+      "event_uid": "SYN01_EVAL_06",
+      "ground_truth_label": "UNKNOWN",
+      "variant_kind": "BOUNDARY_WRONG_LOGSOURCE",
+      "label_justification": "File creation event rather than process_creation.",
+      "review_status": "PENDING_RESEARCHER_REVIEW"
+    }
+  ]
+}

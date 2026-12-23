@@ -1,0 +1,60 @@
+{
+  "work_package": "AW09-WP02A.4-B2",
+  "phase": "FINAL_REGRESSION_CLOSURE",
+  "prior_16_failures_reconciled": [
+    {
+      "group": "A_THIRTEEN_FINGERPRINT_PINNED_STRICT_SCHEMA_FAILURES",
+      "count": 13,
+      "tests": [
+        "tests/unit/test_wp02a4_b2_strict_schema_v1.py::test_t08_fingerprint_deterministic_and_distinct_from_historical",
+        "tests/unit/test_wp02a4_b2_strict_schema_v1.py::test_t10_preflight_only_verifies_p01_fingerprint_without_real_key_or_dispatches",
+        "tests/unit/test_wp02a4_b2_strict_schema_v1.py::test_t12_mocked_http_400_preserves_diagnostics_without_retry_repair_fallback",
+        "tests/unit/test_wp02a4_b2_strict_schema_v1.py::test_t13_mocked_http_200_malformed_json_and_r1_f03_ambiguity_semantics",
+        "tests/unit/test_wp02a4_b2_strict_schema_v1.py::test_t14_mocked_http_200_schema_invalid_json_fails_local_validation",
+        "tests/unit/test_wp02a4_b2_strict_schema_v1.py::test_t15_schema_valid_semantically_unsupported_cannot_verify_or_compile",
+        "tests/unit/test_wp02a4_b2_strict_schema_v1.py::test_t16_r1_f01_grounded_positive_downstream_path_succeeds_without_external_eligibility",
+        "tests/unit/test_wp02a4_b2_strict_schema_v2.py::test_08_09_10_11_v1_reproducibility_v2_deterministic_distinct_fp_and_request_construction",
+        "tests/unit/test_wp02a4_b2_strict_schema_v2.py::test_12_13_14_v2_runner_positive_negative_semantic_and_provider_rejection",
+        "tests/unit/test_wp02a4_b2_strict_schema_v2.py::test_15_16_17_18_v2_preflight_six_file_history_and_protected_integrity",
+        "tests/unit/test_wp02a4_b2_strict_schema_v3.py::test_04_05_06_v3_deterministic_fingerprint_and_sensitivity_to_token_budget",
+        "tests/unit/test_wp02a4_b2_strict_schema_v3.py::test_07_08_09_token_exhaustion_error_and_positive_mock_downstream_no_retry_repair",
+        "tests/unit/test_wp02a4_b2_strict_schema_v3.py::test_10_11_12_v3_preflight_eight_file_history_and_protected_integrity"
+      ],
+      "root_cause": "prompt_builder.py previously overwrote the default templates in-place without versioning.",
+      "resolution": "Restored exact historical templates under prompt_version='historical_v1_v2_v3' while keeping 'condition_aligned_v1' as default; wired historical runners/fixtures to 'historical_v1_v2_v3'.",
+      "final_status": "PASSED_13_OF_13"
+    },
+    {
+      "group": "B_HISTORICAL_V3_OFFLINE_REVISION_FAILURE",
+      "count": 1,
+      "tests": [
+        "tests/unit/test_wp02a4_b2_v3_offline_revision.py::test_02_to_10_offline_revision_pipeline_reconstruction_validation_and_downstream"
+      ],
+      "root_cause": "run_v3_offline_revision.py used the new aligned C6 validator while asserting exact parity with historical Stage 9 messages and R1 VERIFIED outcome.",
+      "resolution": "Added explicit condition_contract_version='historical_unaligned' option to DetectionSpecValidator (default remains 'aligned_v1') and wired run_v3_offline_revision.py to 'historical_unaligned' while keeping P01 aligned replay in run_condition_contract_alignment.py.",
+      "final_status": "PASSED_1_OF_1"
+    },
+    {
+      "group": "C_SOURCE_CONTEXT_OVERLAP_TEST",
+      "count": 1,
+      "tests": [
+        "tests/test_detection_specification.py::test_source_context_overlap_with_indicator_evidence_allowed"
+      ],
+      "root_cause": "Fixture appended selection 'sel_overlap_url' to selection_conditions without referencing it in draft['condition'], which was masked under unaligned C6.",
+      "resolution": "Updated fixture condition to 'sel_image and sel_cmd and sel_overlap_url', preserving the original evidence-role assertion, and added negative test test_omitted_selection_predicate_in_condition_rejected.",
+      "final_status": "PASSED_1_OF_1"
+    },
+    {
+      "group": "D_HISTORICAL_DB_SHA256_FAILURE",
+      "count": 1,
+      "tests": [
+        "tests/test_app44c_llm_validator_explainability.py::test_persisted_evaluation_artifact_completeness_and_ten_cases"
+      ],
+      "classification": "PRE_EXISTING_BASELINE_FAILURE",
+      "expected_sha256": "10555ae76997e10866a22c0413d2fb7f4fa142bf5986a81e17c090a0ad9965ec",
+      "observed_sha256": "a2d15ee03f3a1ead7a6b876c90f1ebf6085893cd2ad5c7f250ea871ba994d3f5",
+      "resolution": "Verified pre-existing prior to WP02A.4-B2 condition alignment edits; historical DB and expected hash left untouched.",
+      "final_status": "REMAINS_FAILED_PRE_EXISTING"
+    }
+  ]
+}

@@ -1,0 +1,1033 @@
+[
+  {
+    "fixture_id": "SMOKE-TICKET-001",
+    "canonical_hash": "7a96c0abda9a6e8415319f78c910f0e0aebed0e7c72d2ce59c024c95a0dbf000",
+    "ticket": {
+      "ticket_id": "0b52c918-7f33-5ce4-b059-e260e1a70f7f",
+      "ingestion_source": "threat_feed",
+      "created_at": "2026-10-14T10:34:54.493168Z",
+      "telemetry": {
+        "url": "https://malware-drop.example.com/payload.bin",
+        "domain": "malware-drop.example.com",
+        "page_title": "Active Cobalt Strike Beacons and Drop Zones",
+        "page_context": "Threat actor deployed Cobalt Strike beacon reaching out to 198.51.100.45:443. Associated sample SHA256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.",
+        "referrer": null,
+        "user_agent": null
+      },
+      "iocs": [
+        {
+          "type": "url",
+          "value": "https://malware-drop.example.com/payload.bin",
+          "extraction_source": "source_url",
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "type": "domain",
+          "value": "malware-drop.example.com",
+          "extraction_source": "derived_from_source_url",
+          "confidence": 1.0,
+          "tags": [
+            "derived_domain"
+          ]
+        },
+        {
+          "type": "ipv4",
+          "value": "198.51.100.45",
+          "extraction_source": "raw_text",
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "type": "sha256",
+          "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "extraction_source": "raw_text",
+          "confidence": 1.0,
+          "tags": []
+        }
+      ],
+      "cti_matches": [],
+      "mitre_mapping": [],
+      "evidence_scores": {},
+      "llm_claims": [],
+      "verification_results": [],
+      "graph_reasoning_score": null,
+      "reasoning_paths": [],
+      "final_confidence": null,
+      "verdict": "unknown",
+      "severity": "high",
+      "generated_rules": [],
+      "recommendation": null,
+      "title": "Active Cobalt Strike Beacons and Drop Zones",
+      "description": "Threat actor deployed Cobalt Strike beacon reaching out to 198.51.100.45:443. Associated sample SHA256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.",
+      "source_url": "https://malware-drop.example.com/payload.bin",
+      "source_domain": "malware-drop.example.com",
+      "analyst_note": "High confidence C2 infrastructure.",
+      "observables": [
+        {
+          "type": "url",
+          "raw_value": "hxxps://malware-drop[.]example[.]com/payload.bin",
+          "normalized_value": "https://malware-drop.example.com/payload.bin",
+          "extraction_source": "source_url",
+          "char_span": null,
+          "confidence": 1.0,
+          "validation_status": "valid",
+          "normalization_actions": [
+            "refang_scheme",
+            "refang_dot"
+          ],
+          "network_scope": null,
+          "occurrences": [
+            {
+              "source": "source_url",
+              "raw_value": "hxxps://malware-drop[.]example[.]com/payload.bin",
+              "char_span": null,
+              "confidence": 1.0
+            }
+          ],
+          "tags": []
+        },
+        {
+          "type": "domain",
+          "raw_value": "malware-drop.example.com",
+          "normalized_value": "malware-drop.example.com",
+          "extraction_source": "derived_from_source_url",
+          "char_span": null,
+          "confidence": 1.0,
+          "validation_status": "valid",
+          "normalization_actions": [
+            "derived_from_url"
+          ],
+          "network_scope": null,
+          "occurrences": [
+            {
+              "source": "derived_from_source_url",
+              "raw_value": "hxxps://malware-drop[.]example[.]com/payload.bin",
+              "char_span": null,
+              "confidence": 1.0
+            }
+          ],
+          "tags": [
+            "derived_domain"
+          ]
+        },
+        {
+          "type": "ipv4",
+          "raw_value": "198.51.100.45",
+          "normalized_value": "198.51.100.45",
+          "extraction_source": "raw_text",
+          "char_span": [
+            59,
+            72
+          ],
+          "confidence": 1.0,
+          "validation_status": "valid",
+          "normalization_actions": [],
+          "network_scope": "documentation",
+          "occurrences": [
+            {
+              "source": "raw_text",
+              "raw_value": "198.51.100.45",
+              "char_span": [
+                59,
+                72
+              ],
+              "confidence": 1.0
+            }
+          ],
+          "tags": []
+        },
+        {
+          "type": "sha256",
+          "raw_value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "extraction_source": "raw_text",
+          "char_span": [
+            104,
+            168
+          ],
+          "confidence": 1.0,
+          "validation_status": "valid",
+          "normalization_actions": [],
+          "network_scope": null,
+          "occurrences": [
+            {
+              "source": "raw_text",
+              "raw_value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "char_span": [
+                104,
+                168
+              ],
+              "confidence": 1.0
+            }
+          ],
+          "tags": []
+        }
+      ],
+      "quality": {
+        "status": "PASS",
+        "quality_score": 0.955,
+        "completeness_score": 1.0,
+        "observable_validity_score": 1.0,
+        "content_signal_score": 1.0,
+        "provenance_completeness": 0.7,
+        "valid_observable_count": 4,
+        "invalid_observable_count": 0,
+        "duplicate_observable_count": 0,
+        "observable_candidates_truncated": 0,
+        "warnings": [],
+        "errors": [],
+        "rejected_observables": [],
+        "quality_gate_passed": true
+      },
+      "ingestion_provenance": {
+        "ingestion_source": "threat_feed",
+        "source_url": "https://malware-drop.example.com/payload.bin",
+        "captured_at": "2026-10-14T10:34:54.493168Z",
+        "parser_version": "1.0",
+        "normalization_version": "1.0",
+        "raw_content_hash": "0d2aad21428e2c3fb1fffae5b26e78562e92721dd3ac7e7c7c98194c846716b4",
+        "submitted_observable_count": 0,
+        "extracted_observable_count": 3,
+        "observable_candidates_total": 3,
+        "observable_candidates_processed": 3,
+        "observable_candidates_truncated": 0
+      },
+      "normalization_metadata": {
+        "content_trust": "untrusted_external_text",
+        "config_hash": "5546a762e24dfc149d7b59e36ae67b7bd695353d65dd54317f930665f4e10737",
+        "duplicate_observables_collapsed": 0,
+        "rejected_observables_count": 0,
+        "refanged_observables_count": 2,
+        "observable_candidates_total": 3,
+        "observable_candidates_processed": 3,
+        "observable_candidates_truncated": 0
+      }
+    },
+    "retrieval_input": {
+      "query_text": "Active Cobalt Strike Beacons and Drop Zones Threat actor deployed Cobalt Strike beacon reaching out to 198.51.100.45:443. Associated sample SHA256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855. High confidence C2 infrastructure.",
+      "iocs": [
+        [
+          "url",
+          "https://malware-drop.example.com/payload.bin"
+        ],
+        [
+          "domain",
+          "malware-drop.example.com"
+        ],
+        [
+          "ipv4",
+          "198.51.100.45"
+        ],
+        [
+          "sha256",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      ],
+      "attack_ids": [],
+      "canonical_ids": []
+    }
+  },
+  {
+    "fixture_id": "SMOKE-TICKET-002",
+    "canonical_hash": "ecd77394429de087211deceaa2d8d77f890a8d91ea34db99711e9caa0a233ed0",
+    "ticket": {
+      "ticket_id": "ff0df5df-c883-5c03-bbe0-d176ee3709ed",
+      "ingestion_source": "edr_alert",
+      "created_at": "2026-10-14T10:34:54.494184Z",
+      "telemetry": {
+        "url": null,
+        "domain": null,
+        "page_title": "Suspicious Sudoers Modification and Privilege Escalation",
+        "page_context": "Analyst investigated unauthorized echo entry added to /etc/sudoers by non-root service account. Adversary executed local privilege escalation commands before persistence was contained.",
+        "referrer": null,
+        "user_agent": null
+      },
+      "iocs": [],
+      "cti_matches": [],
+      "mitre_mapping": [],
+      "evidence_scores": {},
+      "llm_claims": [],
+      "verification_results": [],
+      "graph_reasoning_score": null,
+      "reasoning_paths": [],
+      "final_confidence": null,
+      "verdict": "unknown",
+      "severity": "medium",
+      "generated_rules": [],
+      "recommendation": null,
+      "title": "Suspicious Sudoers Modification and Privilege Escalation",
+      "description": "Analyst investigated unauthorized echo entry added to /etc/sudoers by non-root service account. Adversary executed local privilege escalation commands before persistence was contained.",
+      "source_url": null,
+      "source_domain": null,
+      "analyst_note": "Behavioral alert without network observables.",
+      "observables": [],
+      "quality": {
+        "status": "PASS_WITH_WARNINGS",
+        "quality_score": 0.605,
+        "completeness_score": 0.6,
+        "observable_validity_score": 0.5,
+        "content_signal_score": 0.7,
+        "provenance_completeness": 0.7,
+        "valid_observable_count": 0,
+        "invalid_observable_count": 0,
+        "duplicate_observable_count": 0,
+        "observable_candidates_truncated": 0,
+        "warnings": [
+          "Ticket contains behavioral security narrative but no technical network/file observables were extracted."
+        ],
+        "errors": [],
+        "rejected_observables": [],
+        "quality_gate_passed": true
+      },
+      "ingestion_provenance": {
+        "ingestion_source": "edr_alert",
+        "source_url": null,
+        "captured_at": "2026-10-14T10:34:54.494184Z",
+        "parser_version": "1.0",
+        "normalization_version": "1.0",
+        "raw_content_hash": "6830c3d598f193653f7921f6451ecbe76f2100c89dd30d6d4e9da1b91a3ac3fa",
+        "submitted_observable_count": 0,
+        "extracted_observable_count": 0,
+        "observable_candidates_total": 0,
+        "observable_candidates_processed": 0,
+        "observable_candidates_truncated": 0
+      },
+      "normalization_metadata": {
+        "content_trust": "untrusted_external_text",
+        "config_hash": "5546a762e24dfc149d7b59e36ae67b7bd695353d65dd54317f930665f4e10737",
+        "duplicate_observables_collapsed": 0,
+        "rejected_observables_count": 0,
+        "refanged_observables_count": 0,
+        "observable_candidates_total": 0,
+        "observable_candidates_processed": 0,
+        "observable_candidates_truncated": 0
+      }
+    },
+    "retrieval_input": {
+      "query_text": "Suspicious Sudoers Modification and Privilege Escalation Analyst investigated unauthorized echo entry added to /etc/sudoers by non-root service account. Adversary executed local privilege escalation commands before persistence was contained. Behavioral alert without network observables.",
+      "iocs": [],
+      "attack_ids": [],
+      "canonical_ids": []
+    }
+  },
+  {
+    "fixture_id": "SMOKE-TICKET-003",
+    "canonical_hash": "3865dfcc2547740bb3151906cfd8d3f630b81bc6b98a6e77cc82951f5c6d6f0b",
+    "ticket": {
+      "ticket_id": "948f0418-c5b0-54a0-95db-e7a49cc5786a",
+      "ingestion_source": "alert_replay",
+      "created_at": "2026-10-14T10:34:54.494184Z",
+      "telemetry": {
+        "url": "https://internal-siem.corp/alerts/78912",
+        "domain": "internal-siem.corp",
+        "page_title": "PowerShell Encoded Script Execution Associated with T1059.001",
+        "page_context": "Endpoint detected powershell.exe executing base64 encoded command. Observed technique T1059 and sub-technique T1059.001. Vulnerability exploited: CVE-2024-38077. Callback IP: 203.0.113.195.",
+        "referrer": null,
+        "user_agent": null
+      },
+      "iocs": [
+        {
+          "type": "url",
+          "value": "https://internal-siem.corp/alerts/78912",
+          "extraction_source": "source_url",
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "type": "domain",
+          "value": "internal-siem.corp",
+          "extraction_source": "derived_from_source_url",
+          "confidence": 1.0,
+          "tags": [
+            "derived_domain"
+          ]
+        },
+        {
+          "type": "ipv4",
+          "value": "203.0.113.195",
+          "extraction_source": "raw_text",
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "type": "cve",
+          "value": "CVE-2024-38077",
+          "extraction_source": "raw_text",
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "type": "attack_technique_id",
+          "value": "T1059",
+          "extraction_source": "raw_text",
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "type": "attack_technique_id",
+          "value": "T1059.001",
+          "extraction_source": "raw_text",
+          "confidence": 1.0,
+          "tags": []
+        }
+      ],
+      "cti_matches": [],
+      "mitre_mapping": [],
+      "evidence_scores": {},
+      "llm_claims": [],
+      "verification_results": [],
+      "graph_reasoning_score": null,
+      "reasoning_paths": [],
+      "final_confidence": null,
+      "verdict": "unknown",
+      "severity": "critical",
+      "generated_rules": [],
+      "recommendation": null,
+      "title": "PowerShell Encoded Script Execution Associated with T1059.001",
+      "description": "Endpoint detected powershell.exe executing base64 encoded command. Observed technique T1059 and sub-technique T1059.001. Vulnerability exploited: CVE-2024-38077. Callback IP: 203.0.113.195.",
+      "source_url": "https://internal-siem.corp/alerts/78912",
+      "source_domain": "internal-siem.corp",
+      "analyst_note": "",
+      "observables": [
+        {
+          "type": "url",
+          "raw_value": "https://internal-siem.corp/alerts/78912",
+          "normalized_value": "https://internal-siem.corp/alerts/78912",
+          "extraction_source": "source_url",
+          "char_span": null,
+          "confidence": 1.0,
+          "validation_status": "valid",
+          "normalization_actions": [],
+          "network_scope": null,
+          "occurrences": [
+            {
+              "source": "source_url",
+              "raw_value": "https://internal-siem.corp/alerts/78912",
+              "char_span": null,
+              "confidence": 1.0
+            }
+          ],
+          "tags": []
+        },
+        {
+          "type": "domain",
+          "raw_value": "internal-siem.corp",
+          "normalized_value": "internal-siem.corp",
+          "extraction_source": "derived_from_source_url",
+          "char_span": null,
+          "confidence": 1.0,
+          "validation_status": "valid",
+          "normalization_actions": [
+            "derived_from_url"
+          ],
+          "network_scope": null,
+          "occurrences": [
+            {
+              "source": "derived_from_source_url",
+              "raw_value": "https://internal-siem.corp/alerts/78912",
+              "char_span": null,
+              "confidence": 1.0
+            }
+          ],
+          "tags": [
+            "derived_domain"
+          ]
+        },
+        {
+          "type": "ipv4",
+          "raw_value": "203.0.113.195",
+          "normalized_value": "203.0.113.195",
+          "extraction_source": "raw_text",
+          "char_span": [
+            175,
+            188
+          ],
+          "confidence": 1.0,
+          "validation_status": "valid",
+          "normalization_actions": [],
+          "network_scope": "documentation",
+          "occurrences": [
+            {
+              "source": "raw_text",
+              "raw_value": "203.0.113.195",
+              "char_span": [
+                175,
+                188
+              ],
+              "confidence": 1.0
+            }
+          ],
+          "tags": []
+        },
+        {
+          "type": "cve",
+          "raw_value": "CVE-2024-38077",
+          "normalized_value": "CVE-2024-38077",
+          "extraction_source": "raw_text",
+          "char_span": [
+            146,
+            160
+          ],
+          "confidence": 1.0,
+          "validation_status": "valid",
+          "normalization_actions": [],
+          "network_scope": null,
+          "occurrences": [
+            {
+              "source": "raw_text",
+              "raw_value": "CVE-2024-38077",
+              "char_span": [
+                146,
+                160
+              ],
+              "confidence": 1.0
+            }
+          ],
+          "tags": []
+        },
+        {
+          "type": "attack_technique_id",
+          "raw_value": "T1059",
+          "normalized_value": "T1059",
+          "extraction_source": "raw_text",
+          "char_span": [
+            86,
+            91
+          ],
+          "confidence": 1.0,
+          "validation_status": "valid",
+          "normalization_actions": [],
+          "network_scope": null,
+          "occurrences": [
+            {
+              "source": "raw_text",
+              "raw_value": "T1059",
+              "char_span": [
+                86,
+                91
+              ],
+              "confidence": 1.0
+            }
+          ],
+          "tags": []
+        },
+        {
+          "type": "attack_technique_id",
+          "raw_value": "T1059.001",
+          "normalized_value": "T1059.001",
+          "extraction_source": "raw_text",
+          "char_span": [
+            110,
+            119
+          ],
+          "confidence": 1.0,
+          "validation_status": "valid",
+          "normalization_actions": [],
+          "network_scope": null,
+          "occurrences": [
+            {
+              "source": "raw_text",
+              "raw_value": "T1059.001",
+              "char_span": [
+                110,
+                119
+              ],
+              "confidence": 1.0
+            }
+          ],
+          "tags": []
+        }
+      ],
+      "quality": {
+        "status": "PASS_WITH_WARNINGS",
+        "quality_score": 0.905,
+        "completeness_score": 1.0,
+        "observable_validity_score": 0.8571,
+        "content_signal_score": 1.0,
+        "provenance_completeness": 0.7,
+        "valid_observable_count": 6,
+        "invalid_observable_count": 1,
+        "duplicate_observable_count": 0,
+        "observable_candidates_truncated": 0,
+        "warnings": [
+          "1 candidate observable(s) were malformed or rejected during normalization."
+        ],
+        "errors": [],
+        "rejected_observables": [
+          {
+            "claimed_type": "domain",
+            "raw_value": "powershell.exe",
+            "extraction_source": "raw_text",
+            "reason": "Invalid domain 'powershell.exe': filename artifact, not a domain."
+          }
+        ],
+        "quality_gate_passed": true
+      },
+      "ingestion_provenance": {
+        "ingestion_source": "alert_replay",
+        "source_url": "https://internal-siem.corp/alerts/78912",
+        "captured_at": "2026-10-14T10:34:54.494184Z",
+        "parser_version": "1.0",
+        "normalization_version": "1.0",
+        "raw_content_hash": "e7d6fce95a4caec784aa07fb379303a7cdf0f70a8f8ee1f1443eb057f29b6f16",
+        "submitted_observable_count": 0,
+        "extracted_observable_count": 6,
+        "observable_candidates_total": 6,
+        "observable_candidates_processed": 6,
+        "observable_candidates_truncated": 0
+      },
+      "normalization_metadata": {
+        "content_trust": "untrusted_external_text",
+        "config_hash": "5546a762e24dfc149d7b59e36ae67b7bd695353d65dd54317f930665f4e10737",
+        "duplicate_observables_collapsed": 0,
+        "rejected_observables_count": 1,
+        "refanged_observables_count": 1,
+        "observable_candidates_total": 6,
+        "observable_candidates_processed": 6,
+        "observable_candidates_truncated": 0
+      }
+    },
+    "retrieval_input": {
+      "query_text": "PowerShell Encoded Script Execution Associated with T1059.001 Endpoint detected powershell.exe executing base64 encoded command. Observed technique T1059 and sub-technique T1059.001. Vulnerability exploited: CVE-2024-38077. Callback IP: 203.0.113.195.",
+      "iocs": [
+        [
+          "url",
+          "https://internal-siem.corp/alerts/78912"
+        ],
+        [
+          "domain",
+          "internal-siem.corp"
+        ],
+        [
+          "ipv4",
+          "203.0.113.195"
+        ],
+        [
+          "cve",
+          "CVE-2024-38077"
+        ]
+      ],
+      "attack_ids": [
+        "T1059",
+        "T1059.001"
+      ],
+      "canonical_ids": []
+    }
+  },
+  {
+    "fixture_id": "SMOKE-TICKET-004",
+    "canonical_hash": "992ec61b4686e77983ee412b9852411eb9c9d79b8ba985ed096313d2c27736ce",
+    "ticket": {
+      "ticket_id": "e04640be-ccc0-56b3-997e-02a27ca7122c",
+      "ingestion_source": "browser_extension",
+      "created_at": "2026-10-14T10:34:54.495196Z",
+      "telemetry": {
+        "url": "https://security-blog.example.org/apt28-espionage",
+        "domain": "security-blog.example.org",
+        "page_title": "Analysis of Recent APT28 Espionage Campaign",
+        "page_context": "Blog excerpt: APT28 registered decoy domain security-update[.]org and routed communications through 192.0.2.10. Hashes: md5 d41d8cd98f00b204e9800998ecf8427e, sha1 da39a3ee5e6b4b0d3255bfef95601890afd80709.",
+        "referrer": null,
+        "user_agent": null
+      },
+      "iocs": [
+        {
+          "type": "url",
+          "value": "https://security-blog.example.org/apt28-espionage",
+          "extraction_source": "source_url",
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "type": "domain",
+          "value": "security-blog.example.org",
+          "extraction_source": "derived_from_source_url",
+          "confidence": 1.0,
+          "tags": [
+            "derived_domain"
+          ]
+        },
+        {
+          "type": "ipv4",
+          "value": "192.0.2.10",
+          "extraction_source": "raw_text",
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "type": "sha1",
+          "value": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+          "extraction_source": "raw_text",
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "type": "md5",
+          "value": "d41d8cd98f00b204e9800998ecf8427e",
+          "extraction_source": "raw_text",
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "type": "domain",
+          "value": "security-update.org",
+          "extraction_source": "raw_text,submitted",
+          "confidence": 1.0,
+          "tags": [
+            "c2"
+          ]
+        }
+      ],
+      "cti_matches": [],
+      "mitre_mapping": [],
+      "evidence_scores": {},
+      "llm_claims": [],
+      "verification_results": [],
+      "graph_reasoning_score": null,
+      "reasoning_paths": [],
+      "final_confidence": null,
+      "verdict": "unknown",
+      "severity": "high",
+      "generated_rules": [],
+      "recommendation": null,
+      "title": "Analysis of Recent APT28 Espionage Campaign",
+      "description": "Blog excerpt: APT28 registered decoy domain security-update[.]org and routed communications through 192.0.2.10. Hashes: md5 d41d8cd98f00b204e9800998ecf8427e, sha1 da39a3ee5e6b4b0d3255bfef95601890afd80709.",
+      "source_url": "https://security-blog.example.org/apt28-espionage",
+      "source_domain": "security-blog.example.org",
+      "analyst_note": "",
+      "observables": [
+        {
+          "type": "url",
+          "raw_value": "https://security-blog.example.org/apt28-espionage",
+          "normalized_value": "https://security-blog.example.org/apt28-espionage",
+          "extraction_source": "source_url",
+          "char_span": null,
+          "confidence": 1.0,
+          "validation_status": "valid",
+          "normalization_actions": [],
+          "network_scope": null,
+          "occurrences": [
+            {
+              "source": "source_url",
+              "raw_value": "https://security-blog.example.org/apt28-espionage",
+              "char_span": null,
+              "confidence": 1.0
+            }
+          ],
+          "tags": []
+        },
+        {
+          "type": "domain",
+          "raw_value": "security-blog.example.org",
+          "normalized_value": "security-blog.example.org",
+          "extraction_source": "derived_from_source_url",
+          "char_span": null,
+          "confidence": 1.0,
+          "validation_status": "valid",
+          "normalization_actions": [
+            "derived_from_url"
+          ],
+          "network_scope": null,
+          "occurrences": [
+            {
+              "source": "derived_from_source_url",
+              "raw_value": "https://security-blog.example.org/apt28-espionage",
+              "char_span": null,
+              "confidence": 1.0
+            }
+          ],
+          "tags": [
+            "derived_domain"
+          ]
+        },
+        {
+          "type": "ipv4",
+          "raw_value": "192.0.2.10",
+          "normalized_value": "192.0.2.10",
+          "extraction_source": "raw_text",
+          "char_span": [
+            100,
+            110
+          ],
+          "confidence": 1.0,
+          "validation_status": "valid",
+          "normalization_actions": [],
+          "network_scope": "documentation",
+          "occurrences": [
+            {
+              "source": "raw_text",
+              "raw_value": "192.0.2.10",
+              "char_span": [
+                100,
+                110
+              ],
+              "confidence": 1.0
+            }
+          ],
+          "tags": []
+        },
+        {
+          "type": "sha1",
+          "raw_value": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+          "normalized_value": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+          "extraction_source": "raw_text",
+          "char_span": [
+            163,
+            203
+          ],
+          "confidence": 1.0,
+          "validation_status": "valid",
+          "normalization_actions": [],
+          "network_scope": null,
+          "occurrences": [
+            {
+              "source": "raw_text",
+              "raw_value": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+              "char_span": [
+                163,
+                203
+              ],
+              "confidence": 1.0
+            }
+          ],
+          "tags": []
+        },
+        {
+          "type": "md5",
+          "raw_value": "d41d8cd98f00b204e9800998ecf8427e",
+          "normalized_value": "d41d8cd98f00b204e9800998ecf8427e",
+          "extraction_source": "raw_text",
+          "char_span": [
+            124,
+            156
+          ],
+          "confidence": 1.0,
+          "validation_status": "valid",
+          "normalization_actions": [],
+          "network_scope": null,
+          "occurrences": [
+            {
+              "source": "raw_text",
+              "raw_value": "d41d8cd98f00b204e9800998ecf8427e",
+              "char_span": [
+                124,
+                156
+              ],
+              "confidence": 1.0
+            }
+          ],
+          "tags": []
+        },
+        {
+          "type": "domain",
+          "raw_value": "security-update[.]org",
+          "normalized_value": "security-update.org",
+          "extraction_source": "raw_text,submitted",
+          "char_span": [
+            44,
+            65
+          ],
+          "confidence": 1.0,
+          "validation_status": "valid",
+          "normalization_actions": [
+            "refang_dot"
+          ],
+          "network_scope": null,
+          "occurrences": [
+            {
+              "source": "raw_text",
+              "raw_value": "security-update[.]org",
+              "char_span": [
+                44,
+                65
+              ],
+              "confidence": 1.0
+            },
+            {
+              "source": "submitted",
+              "raw_value": "security-update[.]org",
+              "char_span": null,
+              "confidence": 0.9
+            }
+          ],
+          "tags": [
+            "c2"
+          ]
+        }
+      ],
+      "quality": {
+        "status": "PASS",
+        "quality_score": 0.955,
+        "completeness_score": 1.0,
+        "observable_validity_score": 1.0,
+        "content_signal_score": 1.0,
+        "provenance_completeness": 0.7,
+        "valid_observable_count": 6,
+        "invalid_observable_count": 0,
+        "duplicate_observable_count": 1,
+        "observable_candidates_truncated": 0,
+        "warnings": [],
+        "errors": [],
+        "rejected_observables": [],
+        "quality_gate_passed": true
+      },
+      "ingestion_provenance": {
+        "ingestion_source": "browser_extension",
+        "source_url": "https://security-blog.example.org/apt28-espionage",
+        "captured_at": "2026-10-14T10:34:54.495196Z",
+        "parser_version": "1.0",
+        "normalization_version": "1.0",
+        "raw_content_hash": "1c64882d82e861e19ce996dd9ac2dac2da2c8138e28c6ad12021481b4ed98f3e",
+        "submitted_observable_count": 1,
+        "extracted_observable_count": 6,
+        "observable_candidates_total": 6,
+        "observable_candidates_processed": 6,
+        "observable_candidates_truncated": 0
+      },
+      "normalization_metadata": {
+        "content_trust": "untrusted_external_text",
+        "config_hash": "5546a762e24dfc149d7b59e36ae67b7bd695353d65dd54317f930665f4e10737",
+        "duplicate_observables_collapsed": 1,
+        "rejected_observables_count": 0,
+        "refanged_observables_count": 2,
+        "observable_candidates_total": 6,
+        "observable_candidates_processed": 6,
+        "observable_candidates_truncated": 0
+      }
+    },
+    "retrieval_input": {
+      "query_text": "Analysis of Recent APT28 Espionage Campaign Blog excerpt: APT28 registered decoy domain security-update[.]org and routed communications through 192.0.2.10. Hashes: md5 d41d8cd98f00b204e9800998ecf8427e, sha1 da39a3ee5e6b4b0d3255bfef95601890afd80709.",
+      "iocs": [
+        [
+          "url",
+          "https://security-blog.example.org/apt28-espionage"
+        ],
+        [
+          "domain",
+          "security-blog.example.org"
+        ],
+        [
+          "ipv4",
+          "192.0.2.10"
+        ],
+        [
+          "sha1",
+          "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+        ],
+        [
+          "md5",
+          "d41d8cd98f00b204e9800998ecf8427e"
+        ],
+        [
+          "domain",
+          "security-update.org"
+        ]
+      ],
+      "attack_ids": [],
+      "canonical_ids": []
+    }
+  },
+  {
+    "fixture_id": "SMOKE-TICKET-005",
+    "canonical_hash": "923b4559ff37520d7c6c89cf04235a00e3fd9c5095fb6585622f09661b7dea2c",
+    "ticket": {
+      "ticket_id": "50a3df35-b792-5a29-9a0f-362de21f3961",
+      "ingestion_source": "analyst_manual",
+      "created_at": "2026-10-14T10:34:54.496194Z",
+      "telemetry": {
+        "url": null,
+        "domain": null,
+        "page_title": "Potentially Invalid Telemetry Report",
+        "page_context": "Log timestamp: 2026-10-14T08:30:00Z. Process spawned: malware.exe. Kubernetes schema authorization.k8s.io observed. Destination: 999.999.999.999.",
+        "referrer": null,
+        "user_agent": null
+      },
+      "iocs": [],
+      "cti_matches": [],
+      "mitre_mapping": [],
+      "evidence_scores": {},
+      "llm_claims": [],
+      "verification_results": [],
+      "graph_reasoning_score": null,
+      "reasoning_paths": [],
+      "final_confidence": null,
+      "verdict": "unknown",
+      "severity": "low",
+      "generated_rules": [],
+      "recommendation": null,
+      "title": "Potentially Invalid Telemetry Report",
+      "description": "Log timestamp: 2026-10-14T08:30:00Z. Process spawned: malware.exe. Kubernetes schema authorization.k8s.io observed. Destination: 999.999.999.999.",
+      "source_url": null,
+      "source_domain": null,
+      "analyst_note": "Contains noisy tokens and malformed IP.",
+      "observables": [],
+      "quality": {
+        "status": "PASS_WITH_WARNINGS",
+        "quality_score": 0.43,
+        "completeness_score": 0.6,
+        "observable_validity_score": 0.0,
+        "content_signal_score": 0.7,
+        "provenance_completeness": 0.7,
+        "valid_observable_count": 0,
+        "invalid_observable_count": 3,
+        "duplicate_observable_count": 0,
+        "observable_candidates_truncated": 0,
+        "warnings": [
+          "Ticket contains behavioral security narrative but no technical network/file observables were extracted.",
+          "3 candidate observable(s) were malformed or rejected during normalization."
+        ],
+        "errors": [],
+        "rejected_observables": [
+          {
+            "claimed_type": "ipv4",
+            "raw_value": "999.999.999.999",
+            "extraction_source": "raw_text",
+            "reason": "Invalid IPv4 address '999.999.999.999': Octet 999 (> 255) not permitted in '999.999.999.999'"
+          },
+          {
+            "claimed_type": "domain",
+            "raw_value": "malware.exe",
+            "extraction_source": "raw_text",
+            "reason": "Invalid domain 'malware.exe': filename artifact, not a domain."
+          },
+          {
+            "claimed_type": "domain",
+            "raw_value": "authorization.k8s.io",
+            "extraction_source": "raw_text",
+            "reason": "Invalid domain 'authorization.k8s.io': Kubernetes API group/schema identifier, not a network domain."
+          }
+        ],
+        "quality_gate_passed": true
+      },
+      "ingestion_provenance": {
+        "ingestion_source": "analyst_manual",
+        "source_url": null,
+        "captured_at": "2026-10-14T10:34:54.496194Z",
+        "parser_version": "1.0",
+        "normalization_version": "1.0",
+        "raw_content_hash": "04ed735be9bb7ba44d65f57cd514f0abf523030b406aafdb0ddf09c1934d18ea",
+        "submitted_observable_count": 0,
+        "extracted_observable_count": 3,
+        "observable_candidates_total": 3,
+        "observable_candidates_processed": 3,
+        "observable_candidates_truncated": 0
+      },
+      "normalization_metadata": {
+        "content_trust": "untrusted_external_text",
+        "config_hash": "5546a762e24dfc149d7b59e36ae67b7bd695353d65dd54317f930665f4e10737",
+        "duplicate_observables_collapsed": 0,
+        "rejected_observables_count": 3,
+        "refanged_observables_count": 0,
+        "observable_candidates_total": 3,
+        "observable_candidates_processed": 3,
+        "observable_candidates_truncated": 0
+      }
+    },
+    "retrieval_input": {
+      "query_text": "Potentially Invalid Telemetry Report Log timestamp: 2026-10-14T08:30:00Z. Process spawned: malware.exe. Kubernetes schema authorization.k8s.io observed. Destination: 999.999.999.999. Contains noisy tokens and malformed IP.",
+      "iocs": [],
+      "attack_ids": [],
+      "canonical_ids": []
+    }
+  }
+]

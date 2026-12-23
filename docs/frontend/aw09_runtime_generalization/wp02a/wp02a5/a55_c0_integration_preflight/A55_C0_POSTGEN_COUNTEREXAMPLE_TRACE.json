@@ -1,0 +1,173 @@
+{
+  "contract_version": "a55_c0_v1",
+  "supporting_evidence": "process_creation: Image equals alpha.exe and CommandLine contains beta",
+  "cases": {
+    "1_wrong_field_value_binding": {
+      "contract_version": "a55_c0_v1",
+      "accepted": false,
+      "verified": false,
+      "status": "UNSUPPORTED",
+      "violations": [
+        {
+          "code": "NO_ATOMIC_PREDICATE_SUPPORT",
+          "selection_id": "sel_0",
+          "reason": "No atomic 'CommandLine contains alpha.exe' predicate in cited evidence."
+        }
+      ],
+      "verified_selections": [],
+      "selection_results": [
+        {
+          "selection_id": "sel_0",
+          "status": "UNSUPPORTED",
+          "reason": "NO_ATOMIC_PREDICATE_SUPPORT_IN_CITED_EVIDENCE"
+        }
+      ],
+      "condition_validation": {
+        "valid": true,
+        "error": null
+      },
+      "incident_applicable": false
+    },
+    "2_unsupported_operator_substitution": {
+      "contract_version": "a55_c0_v1",
+      "accepted": false,
+      "verified": false,
+      "status": "UNSUPPORTED",
+      "violations": [
+        {
+          "code": "NO_ATOMIC_PREDICATE_SUPPORT",
+          "selection_id": "sel_0",
+          "reason": "No atomic 'Image contains alpha.exe' predicate in cited evidence."
+        }
+      ],
+      "verified_selections": [],
+      "selection_results": [
+        {
+          "selection_id": "sel_0",
+          "status": "UNSUPPORTED",
+          "reason": "NO_ATOMIC_PREDICATE_SUPPORT_IN_CITED_EVIDENCE"
+        }
+      ],
+      "condition_validation": {
+        "valid": true,
+        "error": null
+      },
+      "incident_applicable": false
+    },
+    "3_empty_value": {
+      "contract_version": "a55_c0_v1",
+      "accepted": false,
+      "verified": false,
+      "status": "INCOMPLETE_SUPPORT",
+      "violations": [
+        {
+          "code": "EMPTY_OR_MALFORMED_VALUE",
+          "selection_id": "sel_0",
+          "reason": "Selection 'sel_0' has empty or missing value."
+        }
+      ],
+      "verified_selections": [],
+      "selection_results": [
+        {
+          "selection_id": "sel_0",
+          "status": "INCOMPLETE_SUPPORT",
+          "reason": "EMPTY_OR_MALFORMED_VALUE"
+        }
+      ],
+      "condition_validation": {
+        "valid": true,
+        "error": null
+      },
+      "incident_applicable": false
+    },
+    "4_invalid_condition_nonexistent": {
+      "contract_version": "a55_c0_v1",
+      "accepted": false,
+      "verified": false,
+      "status": "UNSUPPORTED",
+      "violations": [
+        {
+          "code": "INVALID_CONDITION_EXPRESSION",
+          "reason": "UNDECLARED_OR_INVALID_CONDITION_IDENTIFIER:nonexistent"
+        }
+      ],
+      "verified_selections": [
+        {
+          "selection_id": "sel_0",
+          "status": "SUPPORTED",
+          "incident_applicable": true,
+          "reason": "Verified against atomic source predicate and Sigma schema."
+        }
+      ],
+      "selection_results": [
+        {
+          "selection_id": "sel_0",
+          "status": "SUPPORTED",
+          "incident_applicable": true,
+          "reason": "Verified against atomic source predicate and Sigma schema."
+        }
+      ],
+      "condition_validation": {
+        "valid": false,
+        "error": "UNDECLARED_OR_INVALID_CONDITION_IDENTIFIER:nonexistent"
+      },
+      "incident_applicable": false
+    },
+    "5_cross_ticket_bundle": {
+      "contract_version": "a55_c0_v1",
+      "accepted": false,
+      "verified": false,
+      "status": "UNSUPPORTED",
+      "violations": [
+        {
+          "code": "TICKET_ID_MISMATCH",
+          "reason": "Ticket 'CE-OTHER' does not match grounding 'CE-01'/'CE-01'."
+        }
+      ],
+      "verified_selections": [],
+      "selection_results": [],
+      "incident_applicable": false
+    },
+    "6_valid_supported_proposal": {
+      "contract_version": "a55_c0_v1",
+      "accepted": true,
+      "verified": true,
+      "status": "SUPPORTED",
+      "violations": [],
+      "verified_selections": [
+        {
+          "selection_id": "sel_0",
+          "status": "SUPPORTED",
+          "incident_applicable": true,
+          "reason": "Verified against atomic source predicate and Sigma schema."
+        },
+        {
+          "selection_id": "sel_1",
+          "status": "SUPPORTED",
+          "incident_applicable": true,
+          "reason": "Verified against atomic source predicate and Sigma schema."
+        }
+      ],
+      "selection_results": [
+        {
+          "selection_id": "sel_0",
+          "status": "SUPPORTED",
+          "incident_applicable": true,
+          "reason": "Verified against atomic source predicate and Sigma schema."
+        },
+        {
+          "selection_id": "sel_1",
+          "status": "SUPPORTED",
+          "incident_applicable": true,
+          "reason": "Verified against atomic source predicate and Sigma schema."
+        }
+      ],
+      "condition_validation": {
+        "valid": true,
+        "error": null
+      },
+      "incident_applicable": true
+    }
+  },
+  "fail_closed_missing_status": false
+}

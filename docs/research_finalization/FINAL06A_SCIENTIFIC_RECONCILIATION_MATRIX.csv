@@ -1,0 +1,18 @@
+topic,authoritative_source_value,current_ui_value,status,exact_source_path,notes
+Retained Methodology,task03j_e2_brgdg_v1,task03j_e2_brgdg_v1,RECONCILED,backend/api/routes/research.py,Primary retained methodology
+Governance Decision,RETAIN_E2_WITH_EXPLICIT_LIMITS,RETAIN_E2_WITH_EXPLICIT_LIMITS,RECONCILED,backend/api/routes/research.py,Authoritative research decision
+E2 Manifest SHA-256,e944ef14ed95d5ad160bedc54444bbaa3ec0d194d227cfe9314616328dc71127,e944ef14ed95...,RECONCILED,docs/research_refinement/task03j_e2_execution_closure/TASK03J_E2_CLOSURE_EXECUTION_MANIFEST.json,Full 64-char SHA-256 verified
+Total Security Tickets,16 (15 Positive + 1 Control),16 (15 Positive + 1 Control),RECONCILED,TASK03J_E2_CLOSURE_EXECUTION_MANIFEST.json,Cohort composition
+Total Experimental Cells,80 (32 Deterministic + 48 LLM),48 cells (5 configs),DEFECT_A,backend/api/routes/research.py:103,total_cells used len(manifest.cells)=48 while configs_count=5
+LLM Configuration Cells,48 (39 response-backed + 9 abstained),48 LLM cells = 39 + 9,RECONCILED,TASK03J_E2_CLOSURE_EXECUTION_MANIFEST.json,37 NEW_LIVE_REQUEST + 2 REUSED_IDENTICAL_BATCH_RESPONSE
+Unique Persisted Responses,37,37,RECONCILED,TASK03J_E2_CLOSURE_EXECUTION_MANIFEST.json,syn_03 reused across M2_B/M3 or identical batch
+Compiled Rule Instances,57,57,RECONCILED,docs/research_finalization/final02_semantic_review/FINAL02_57_RULE_SEMANTIC_ASSESSMENTS.csv,Across 5 configs
+SIED Ledger Rows,285,285,RECONCILED,docs/research_finalization/final01_comparative_evaluation/FINAL01_285_EVENT_LEDGER.csv,57 rows per config x 5 configs
+M3 Positive Compilations,13/15,13/15,RECONCILED,FINAL02_57_RULE_SEMANTIC_ASSESSMENTS.csv,13/16 across full cohort
+M3 Structural / Core / Full,10/15 structural | 6/15 core | 3/15 full,Core 6/15 | Full 3/15,PARTIAL_BOUND,FINAL02_57_RULE_SEMANTIC_ASSESSMENTS.csv,10/15 structural not yet surfaced in /research/e2-summary
+M3 SIED Matrix & Determinate,TP=11 FP=2 TN=19 FN=4 (36/57 det),11/2/19/4 (36/57),RECONCILED,FINAL01_285_EVENT_LEDGER.csv,Cond P=84.62% R=73.33% F1=78.57% FPR=9.52%
+M3 End-to-End Attack Recall,11/17 (64.71%),11/17 (64.71%),RECONCILED,FINAL01_285_EVENT_LEDGER.csv,17 POSITIVE_CASE ATTACK rows in M3
+M3 Predicate Provenance,23 FLAT_ONLY / 12 BOTH / 0 GRAPH_ONLY,23 FLAT_ONLY / 12 BOTH / 0 GRAPH_ONLY,RECONCILED,FINAL02_57_RULE_SEMANTIC_ASSESSMENTS.csv,Sum of comp_flat_only / comp_both / comp_graph_only
+Gemini Pilot Heatmap Counts,TICKET-LLM-001: 5/5 | E2-002: 4/5 | E2-003: 0/5,0/5 for all 3 tickets,DEFECT_B,outputs/llm_stability_gemini_final/llm_stability_trials.csv,LLMGroundingTab.vue:258 checks SUCCEEDED instead of SUCCESS
+BP-EGDG E2E Recall Column,9/17 (52.94%) E2E Attack Recall,Displayed under Cond. FPR column,DEFECT_C,frontend/src/views/ResearchExperiment.vue:126,Metric misplacement in T04 table
+Manuscript Reconciliation,PENDING for E2 (Rev 292 only for C01),VERIFIED_AGAINST_MANUSCRIPT (Rev 292),DEFECT_E,scratch/thesis_reference/ThesisTemplate (2).docx,Do not transfer Rev 292 status to E2

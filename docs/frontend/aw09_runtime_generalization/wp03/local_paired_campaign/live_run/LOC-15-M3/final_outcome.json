@@ -1,0 +1,152 @@
+{
+  "event_type": "FINAL_OUTCOME",
+  "campaign_id": "WP03_LOCAL_GPTOSS20B_PAIRED_M2_VS_M3_V1",
+  "campaign_manifest_sha256": "77492e6c2ac0be0f9e9413bbf62e41e231bbfce2cf4dd7b051d9b430da3bb6c8",
+  "local_request_id": "LOC-15-M3",
+  "source_planned_request_id": "REQ-R1-15-M3",
+  "case_id": "TICKET-DEMO-FINAL-001",
+  "arm": "M3",
+  "status": "VERIFICATION_REJECTED",
+  "done": true,
+  "done_reason": "stop",
+  "raw_detection_spec_candidate": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-DEMO-FINAL-001",
+    "evidence_bundle_id": "6704e33cf220e9b0ccf7fdbeee600daa",
+    "title": "Detect certutil.exe execution with -urlcache argument",
+    "detection_objective": "Identify adversary use of certutil to download a remote payload via specific command-line arguments",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "b430b7ef-04f1-583e-8e51-f2edeac620fc",
+        "7f93a1e6-18a6-56a0-b20d-bec76e20c537"
+      ]
+    },
+    "required_fields": [
+      "image",
+      "command_line"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "image",
+        "operator": "contains",
+        "value": "certutil.exe",
+        "evidence_ids": [
+          "7f93a1e6-18a6-56a0-b20d-bec76e20c537"
+        ],
+        "rationale": "Matches execution of certutil.exe"
+      },
+      {
+        "selection_id": "sel_2",
+        "field": "command_line",
+        "operator": "contains",
+        "value": "-urlcache",
+        "evidence_ids": [
+          "7f93a1e6-18a6-56a0-b20d-bec76e20c537"
+        ],
+        "rationale": "Identifies the -urlcache argument used to trigger a download"
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1 and sel_2",
+    "rationale": "The rule monitors Windows process creation events for certutil.exe with arguments indicative of payload download. Evidence from the ATT&CK repository maps certutil usage to Valid Accounts (T1078) and the argument patterns to Process Argument Spoofing strategy.",
+    "evidence_ids": [],
+    "confidence": 0.0,
+    "model_confidence": 0.8,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May miss certutil executions if arguments are obfuscated or removed via process argument spoofing"
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "verification_result": {
+    "identity_binding_ok": true,
+    "gate_passed": false,
+    "compiler_invoked": false,
+    "c0_verification": {
+      "contract_version": "a55_c0_v1",
+      "accepted": false,
+      "verified": false,
+      "status": "INCOMPATIBLE_SCHEMA",
+      "violations": [
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_1",
+          "reason": "Field 'image' incompatible with 'process_creation'."
+        },
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_2",
+          "reason": "Field 'command_line' incompatible with 'process_creation'."
+        }
+      ],
+      "verified_selections": [],
+      "selection_results": [
+        {
+          "selection_id": "sel_1",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'image' incompatible with 'process_creation'."
+        },
+        {
+          "selection_id": "sel_2",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'command_line' incompatible with 'process_creation'."
+        }
+      ],
+      "filter_results": [],
+      "condition_validation": {
+        "valid": true,
+        "error": null
+      },
+      "incident_applicable": false
+    },
+    "spec_validator": {
+      "status": "NEEDS_REVISION",
+      "messages": [
+        "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['7f93a1e6-18a6-56a0-b20d-bec76e20c537', 'b430b7ef-04f1-583e-8e51-f2edeac620fc']).",
+        "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+        "Absence of authoritative log-source context in evidence bundle prevents verification of log source.",
+        "Claim support mismatch: selector 'sel_1' for process field 'image' cites evidence ['7f93a1e6-18a6-56a0-b20d-bec76e20c537'] lacking process or command execution claim support."
+      ],
+      "validated_confidence": 0.4
+    },
+    "sigma_compilation": null
+  },
+  "verified_system_output": null,
+  "compiler_invoked": false,
+  "replay_effectiveness": "NOT_EVALUATED",
+  "telemetry": {
+    "http_status": 200,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "runner": "llamacpp",
+    "observed_context_allocation": 16384,
+    "observed_vram_allocation": 0,
+    "done": true,
+    "done_reason": "stop",
+    "prompt_tokens": 3291,
+    "generated_tokens": 3130,
+    "load_duration_ns": 2127900,
+    "prompt_evaluation_duration_ns": 44191027000,
+    "generation_duration_ns": 327807965000,
+    "total_duration_ns": 372072976100,
+    "generation_tokens_per_second": 9.5483,
+    "wall_clock_seconds": 372.094,
+    "effective_decoding_config": {
+      "num_gpu": 0,
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "temperature": "NOT_AVAILABLE",
+      "reasoning_effort": "NOT_AVAILABLE"
+    }
+  },
+  "timestamp_utc": "2026-12-05T13:34:46.906080+00:00"
+}

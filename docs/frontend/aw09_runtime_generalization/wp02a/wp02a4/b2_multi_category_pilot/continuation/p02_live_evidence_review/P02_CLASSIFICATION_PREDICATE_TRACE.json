@@ -1,0 +1,106 @@
+{
+  "work_package": "AW09-WP02A.4-B2",
+  "case_slot": "P02",
+  "continuation_run_id": "cont_P02_20261204T102953Z_29a271",
+  "decision": "CONFIRMED_RUNNER_CLASSIFICATION_DEFECT",
+  "observed_runner_outcome": "FAILED_VERIFICATION_INCOMPLETE",
+  "observed_runner_exit_code": 1,
+  "predicate_trace": [
+    {
+      "predicate": "http_st == 200",
+      "source_file": "docs/frontend/aw09_runtime_generalization/wp02a/wp02a4/b2_multi_category_pilot/continuation/run_quota_aware_continuation.py",
+      "lines": "680",
+      "expected": 200,
+      "observed": 200,
+      "status": "PASS",
+      "evidence_source": "CONTINUATION_P02_RESULT.json:http_status & continuation_P02.db:DRAFT_GENERATED.http_status"
+    },
+    {
+      "predicate": "model_ok (requested_model == cfg['model'] and runtime_model == cfg['model'])",
+      "source_file": "docs/frontend/aw09_runtime_generalization/wp02a/wp02a4/b2_multi_category_pilot/continuation/run_quota_aware_continuation.py",
+      "lines": "663",
+      "expected": "openai/gpt-oss-20b",
+      "observed": {
+        "requested_model": "openai/gpt-oss-20b",
+        "runtime_model": "openai/gpt-oss-20b"
+      },
+      "status": "PASS",
+      "evidence_source": "CONTINUATION_P02_RESULT.json & DRAFT_GENERATED"
+    },
+    {
+      "predicate": "fp_ok (exp_fp == observed_fingerprint == persisted_fingerprint)",
+      "source_file": "docs/frontend/aw09_runtime_generalization/wp02a/wp02a4/b2_multi_category_pilot/continuation/run_quota_aware_continuation.py",
+      "lines": "664",
+      "expected": "7707e9371118e280b50ab7d8f3ba56b2733a67ee5c7f9387d5aff564c017e9d8",
+      "observed": {
+        "expected": "7707e9371118e280b50ab7d8f3ba56b2733a67ee5c7f9387d5aff564c017e9d8",
+        "observed": "7707e9371118e280b50ab7d8f3ba56b2733a67ee5c7f9387d5aff564c017e9d8",
+        "persisted": "7707e9371118e280b50ab7d8f3ba56b2733a67ee5c7f9387d5aff564c017e9d8"
+      },
+      "status": "PASS",
+      "evidence_source": "CONTINUATION_P02_RESULT.json & DRAFT_GENERATED"
+    },
+    {
+      "predicate": "ids_ok (invocation_id and provider_request_id)",
+      "source_file": "docs/frontend/aw09_runtime_generalization/wp02a/wp02a4/b2_multi_category_pilot/continuation/run_quota_aware_continuation.py",
+      "lines": "665",
+      "expected": "non-empty invocation_id and provider_request_id",
+      "observed": {
+        "invocation_id": "e4de6b1b-c6fb-4630-a1bc-008cd4261a93",
+        "provider_request_id": "req_01m909n0ayejm9ca054nakhkax"
+      },
+      "status": "PASS",
+      "evidence_source": "CONTINUATION_P02_RESULT.json & DRAFT_GENERATED"
+    },
+    {
+      "predicate": "persisted_ok (COMPLETED / RULE_READY / VERIFIED / rule_id / artifact_sha256 / CONFORMANCE_VERIFIED)",
+      "source_file": "docs/frontend/aw09_runtime_generalization/wp02a/wp02a4/b2_multi_category_pilot/continuation/run_quota_aware_continuation.py",
+      "lines": "666-675",
+      "expected": {
+        "status": "COMPLETED",
+        "current_stage": "RULE_READY",
+        "final_spec_status": "VERIFIED",
+        "rule_id": "non-null",
+        "artifact_sha256": "non-null",
+        "conformance_status": "CONFORMANCE_VERIFIED"
+      },
+      "observed": {
+        "status": "COMPLETED",
+        "current_stage": "RULE_READY",
+        "final_spec_status": "VERIFIED",
+        "rule_id": "305e6d80-4240-4b45-b283-a660b7d41f76",
+        "artifact_sha256": "3b004114abcd1ffb1e00a5b16e6165a2f5690a015dc363bb800b23b7bd28a277",
+        "conformance_status": "CONFORMANCE_VERIFIED"
+      },
+      "status": "PASS",
+      "evidence_source": "continuation_P02.db (generation_runs, detection_specifications, sigma_rules, validation_runs)"
+    },
+    {
+      "predicate": "prov_ok.external_execution_verified",
+      "source_file": "docs/frontend/aw09_runtime_generalization/wp02a/wp02a4/b2_multi_category_pilot/continuation/run_quota_aware_continuation.py",
+      "lines": "676-677",
+      "expected": true,
+      "observed": true,
+      "status": "PASS",
+      "evidence_source": "CONTINUATION_P02_RESULT.json & DRAFT_GENERATED.external_execution_verified"
+    },
+    {
+      "predicate": "prov_ok.vendor_execution_provenance",
+      "source_file": "docs/frontend/aw09_runtime_generalization/wp02a/wp02a4/b2_multi_category_pilot/continuation/run_quota_aware_continuation.py",
+      "lines": "678",
+      "expected": "REAL_GROQ_EXTERNAL_API",
+      "observed": "VENDOR_RESPONSE_CORROBORATED",
+      "status": "FAIL",
+      "evidence_source": "backend/detection_spec/provider_telemetry.py:1001-1019 (canonical Groq external provenance enum is VENDOR_RESPONSE_CORROBORATED; REAL_GROQ_EXTERNAL_API does not exist in backend/detection_spec/)"
+    },
+    {
+      "predicate": "actual_provider_attempt_id extraction (informational, non-blocking)",
+      "source_file": "docs/frontend/aw09_runtime_generalization/wp02a/wp02a4/b2_multi_category_pilot/continuation/run_quota_aware_continuation.py",
+      "lines": "920-923",
+      "expected": "attempt_outcomes[0].get('attempt_id') if present else NOT_RECORDED",
+      "observed": "NOT_RECORDED (attempt_number = 1)",
+      "status": "NOT_VERIFIABLE",
+      "evidence_source": "backend/detection_spec/provider_telemetry.py:1421-1441 (AttemptOutcomeRecord has extra='forbid' and no attempt_id field; uses attempt_number + invocation_id + provider_request_id)"
+    }
+  ]
+}

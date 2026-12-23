@@ -1,0 +1,51 @@
+{
+  "manifest_sha256": "e944ef14ed95d5ad160bedc54444bbaa3ec0d194d227cfe9314616328dc71127",
+  "methodology_version": "task03j_e2_brgdg_v1",
+  "request_sha256": "9faecd50353e0d5735eb6ad16c5f3e1f3bcd4f35c34aeb029f3903abd3f1b82a",
+  "alias_map_sha256": "7a78687caf2063be4625c92a2cd9d9b48e27f1be8f95a3d6191b99c53dcdb58d",
+  "origin_key": "syn_07_startup_folder_drop__M2_B",
+  "batch_id": "batch_04",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "runtime_config": {
+    "provider": "ollama_local",
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "tags_endpoint": "http://127.0.0.1:11434/api/tags",
+    "model": "gpt-oss:20b",
+    "pinned_model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "temperature": 0.0,
+    "num_gpu": 0,
+    "num_ctx": 16384,
+    "num_predict": 6144,
+    "http_timeout_seconds": 1800.0,
+    "retries": 0,
+    "fallback": false,
+    "automatic_repair": false
+  },
+  "transport_status": "OK",
+  "inference_latency_seconds": 182.672,
+  "prompt_eval_count": 4366,
+  "eval_count": 1431,
+  "done_reason": "stop",
+  "error": null,
+  "content": "{\"abstain\":false,\"abstention_or_partial_scope_reason\":\"\",\"alternative_claim_groups\":[],\"branch_local_required_claims\":[],\"detection_objective\":\"Detect PowerShell execution that creates a file in the Windows Startup folder.\",\"evidence_utilization_and_graph_citations\":{\"graph_evidence_aliases\":[],\"graph_evidence_used\":false,\"reference_utilization_summary\":\"Cited R01 for startup folder persistence detection strategy.\"},\"global_required_claims\":[\"C04\"],\"identified_requirements\":[{\"modality\":\"GLOBAL_REQUIRED\",\"requirement_id\":\"REQ_01\",\"role\":\"TARGET\",\"source_span\":\"startup\",\"observed_refs\":[\"obs-syn07_gen_01\",\"obs-syn07_gen_02\"],\"reference_ids\":[\"R01\"]}],\"predicate_groups\":[[\"C02\",\"C04\"]],\"reduced_scope_explicit\":false,\"requirement_coverage_claims\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C04\"]}],\"requirement_to_candidate_mappings\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C04\"],\"mapping_rationale\":\"Selected C04 to satisfy the startup folder target requirement within the same observation as the PowerShell image.\"}],\"selected_aliases\":[\"C02\",\"C04\"],\"unsupported_or_unresolved_requirements\":[]}",
+  "response_content_sha256": "efe77e5ab0c19943be8e05fe16d1babfe087f599bd3436435e6e833ff094972c",
+  "raw_response": {
+    "model": "gpt-oss:20b",
+    "created_at": "2026-12-08T05:20:09.2125481Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"abstain\":false,\"abstention_or_partial_scope_reason\":\"\",\"alternative_claim_groups\":[],\"branch_local_required_claims\":[],\"detection_objective\":\"Detect PowerShell execution that creates a file in the Windows Startup folder.\",\"evidence_utilization_and_graph_citations\":{\"graph_evidence_aliases\":[],\"graph_evidence_used\":false,\"reference_utilization_summary\":\"Cited R01 for startup folder persistence detection strategy.\"},\"global_required_claims\":[\"C04\"],\"identified_requirements\":[{\"modality\":\"GLOBAL_REQUIRED\",\"requirement_id\":\"REQ_01\",\"role\":\"TARGET\",\"source_span\":\"startup\",\"observed_refs\":[\"obs-syn07_gen_01\",\"obs-syn07_gen_02\"],\"reference_ids\":[\"R01\"]}],\"predicate_groups\":[[\"C02\",\"C04\"]],\"reduced_scope_explicit\":false,\"requirement_coverage_claims\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C04\"]}],\"requirement_to_candidate_mappings\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C04\"],\"mapping_rationale\":\"Selected C04 to satisfy the startup folder target requirement within the same observation as the PowerShell image.\"}],\"selected_aliases\":[\"C02\",\"C04\"],\"unsupported_or_unresolved_requirements\":[]}",
+      "thinking": "We need to produce JSON with all required fields. We have a single requirement REQ_01: TARGET startup. Candidate aliases: C01 and C04. Both are TargetFilename contains startup. C01 observation obs-syn07_gen_01, C04 obs-syn07_gen_02. Constraint compatibility: cross_observation_conjunction_allowed false, so cannot combine across observations. We need same observation conjunction. We have observation obs-syn07_gen_02 has both C02 (Image) and C03/C04 (TargetFilename). C04 is targetfilename contains startup. C02 is image endswith powershell.exe. C03 is targetfilename contains .bat. But requirement only needs target startup. We can use C04 alone? But requirement mapping says candidate_aliases [\"C01\",\"C04\"] for REQ_01. But we need to satisfy requirement with a single event Sigma rule. We can choose C04 alone? But requirement mapping indicates both are candidates. But we need to produce predicate_groups: each branch must pair compatible predicates within same observation. Since cross_observation_conjunction_allowed false, we cannot combine C01 and C04. So we need to pick one observation branch. Which one? We need to satisfy requirement REQ_01. Both C01 and C04 satisfy. But we need to produce a rule that covers the requirement. We can choose C04 alone. But we also need to satisfy same_observation_conjunction_required: we need at least one image predicate? Wait same_observation_conjunction_required true. That means we must include at least one image predicate in the same observation. In obs-syn07_gen_02, we have C02 image. So we need to include C02 and C04 in same observation. That satisfies requirement. So predicate group branch: [\"C02\",\"C04\"]. That covers requirement REQ_01 via C04. Also includes image. Good.\n\nNow global_required_claims: any required across all branches. We have requirement REQ_01 is global required. So C04 is required. But we also need C02? The requirement mapping says requirement REQ_01 is supported by C01 and C04. But we need to include C04. So global_required_claims: [\"C04\"].\n\nbranch_local_required_claims: none.\n\nalternative_claim_groups: none.\n\nunsupported_or_unresolved_requirements: none? All requirements grounded. So empty.\n\nreduced_scope_explicit: true? The rule covers only C04 (TargetFilename contains startup) but not C01. But requirement was startup. The rule covers startup. But we didn't cover C01. But requirement is satisfied. However we might consider reduced scope if we only cover one observation? The requirement was generic startup. We cover startup in obs-syn07_gen_02. That is fine. But we didn't cover C01. But requirement mapping had two candidates. But we only need one. So not reduced scope? The rule covers the requirement. But we didn't cover C01. But requirement mapping had two candidates; we choose one. That is not reduced scope. Reduced scope refers to narrower or parent-path only. We are not narrowing. So reduced_scope_explicit false.\n\ndetection_objective: \"Detect file events where a PowerShell executable writes a file into the Windows Startup folder.\" Actually we detect TargetFilename contains startup and Image endswith powershell.exe. So detection objective: \"Detect PowerShell execution that creates a file in the Windows Startup folder.\" That is fine.\n\nevidence_utilization_and_graph_citations: graph_evidence_aliases empty, reference_utilization_summary: we used references R01? Actually we used R01 for detection strategy. Also R02 etc. But we can summarize: \"Cited R01 for startup folder persistence detection strategy.\" graph_evidence_used false.\n\nabstention_or_partial_scope_reason: empty.\n\nNow identified_requirements: list of requirement objects. We have one requirement REQ_01. role TARGET, source_span \"startup\", observed_refs [\"obs-syn07_gen_01\",\"obs-syn07_gen_02\"], reference_ids [\"R01\"], modality GLOBAL_REQUIRED.\n\nWe need to include \"observed_refs\" as list of observation ids. \"reference_ids\" as list of reference aliases. \"source_span\" exact span \"startup\". \"uncertainty_status\" not needed? Not part of schema. So we include fields: requirement_id, role, source_span, observed_refs, reference_ids, modality.\n\nNow requirement_to_candidate_mappings: mapping for REQ_01 to candidate_aliases [\"C04\"]? But requirement_to_candidate_support says candidate_aliases [\"C01\",\"C04\"]. But we choose C04. But mapping should reflect which candidate we used. The schema says mapping strictly to authorized canonical aliases. Use candidate_aliases: [] only for unsupported. So we should list [\"C04\"].\n\nselected_aliases: [\"C02\",\"C04\"].\n\npredicate_groups: [[\"C02\",\"C04\"]].\n\nglobal_required_claims: [\"C04\"].\n\nbranch_local_required_claims: none.\n\nalternative_claim_groups: none.\n\nrequirement_coverage_claims: list of requirement_id and candidate_aliases. For REQ_01: [\"C04\"].\n\nunsupported_or_unresolved_requirements: empty.\n\nreduced_scope_explicit: false.\n\ndetection_objective: \"Detect PowerShell execution that creates a file in the Windows Startup folder.\"\n\nevidence_utilization_and_graph_citations: graph_evidence_aliases [], reference_utilization_summary \"Cited R01 for startup folder persistence detection strategy.\", graph_evidence_used false.\n\nabstention_or_partial_scope_reason: \"\".\n\nNow produce JSON."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 182653462600,
+    "load_duration": 6699400,
+    "prompt_eval_count": 4366,
+    "prompt_eval_cached_count": 2860,
+    "prompt_eval_duration": 29307095000,
+    "eval_count": 1431,
+    "eval_duration": 153244979000
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "manifest_sha256": "35e357a10498987c76c7b72d06663d09777abaf5628bae6ee43b541c30bdc571",
+  "methodology_version": "task03j_e1_brgdg_v1",
+  "request_sha256": "af1295cddc792c0b5a04a241dbdfbfa38c5e5df23df2b37ba1cf881970dc4e98",
+  "alias_map_sha256": "9fb4b25d8da9c31420d7e500b27d6ee5e7bec7a7932b018d4aa57ad061dd37e6",
+  "origin_key": "syn_07_startup_folder_drop__M3",
+  "batch_id": "batch_01",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "runtime_config": {
+    "provider": "ollama_local",
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "tags_endpoint": "http://127.0.0.1:11434/api/tags",
+    "model": "gpt-oss:20b",
+    "pinned_model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "temperature": 0.0,
+    "num_gpu": 0,
+    "num_ctx": 16384,
+    "num_predict": 6144,
+    "http_timeout_seconds": 1800.0,
+    "retries": 0,
+    "fallback": false,
+    "automatic_repair": false
+  },
+  "transport_status": "OK",
+  "inference_latency_seconds": 205.36,
+  "prompt_eval_count": 4435,
+  "eval_count": 1153,
+  "done_reason": "stop",
+  "error": null,
+  "content": "{\"abstain\":false,\"abstention_or_partial_scope_reason\":\"\",\"alternative_claim_groups\":[],\"branch_local_required_claims\":[],\"detection_objective\":\"Detect file drop into Windows Startup folder by a process.\",\"evidence_utilization_and_graph_citations\":{\"graph_evidence_aliases\":[],\"graph_evidence_used\":false,\"reference_utilization_summary\":\"Reference R01 used to justify startup folder persistence detection.\"},\"global_required_claims\":[\"C04\"],\"identified_requirements\":[{\"modality\":\"GLOBAL_REQUIRED\",\"requirement_id\":\"REQ_01\",\"role\":\"TARGET\",\"source_span\":\"startup\",\"observed_refs\":[\"obs-syn07_gen_01\",\"obs-syn07_gen_02\"],\"reference_ids\":[\"R01\"]}],\"predicate_groups\":[[\"C02\",\"C04\"]],\"reduced_scope_explicit\":false,\"requirement_coverage_claims\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C04\"]}],\"requirement_to_candidate_mappings\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C04\"],\"mapping_rationale\":\"C04 matches startup folder target requirement\"}],\"selected_aliases\":[\"C02\",\"C04\"],\"unsupported_or_unresolved_requirements\":[]}",
+  "response_content_sha256": "d5dbf10cb65c4572bcdc34157401e20cf652c71313778c84ee4bd03bd8dae313",
+  "raw_response": {
+    "model": "gpt-oss:20b",
+    "created_at": "2026-12-08T00:54:32.3402968Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"abstain\":false,\"abstention_or_partial_scope_reason\":\"\",\"alternative_claim_groups\":[],\"branch_local_required_claims\":[],\"detection_objective\":\"Detect file drop into Windows Startup folder by a process.\",\"evidence_utilization_and_graph_citations\":{\"graph_evidence_aliases\":[],\"graph_evidence_used\":false,\"reference_utilization_summary\":\"Reference R01 used to justify startup folder persistence detection.\"},\"global_required_claims\":[\"C04\"],\"identified_requirements\":[{\"modality\":\"GLOBAL_REQUIRED\",\"requirement_id\":\"REQ_01\",\"role\":\"TARGET\",\"source_span\":\"startup\",\"observed_refs\":[\"obs-syn07_gen_01\",\"obs-syn07_gen_02\"],\"reference_ids\":[\"R01\"]}],\"predicate_groups\":[[\"C02\",\"C04\"]],\"reduced_scope_explicit\":false,\"requirement_coverage_claims\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C04\"]}],\"requirement_to_candidate_mappings\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C04\"],\"mapping_rationale\":\"C04 matches startup folder target requirement\"}],\"selected_aliases\":[\"C02\",\"C04\"],\"unsupported_or_unresolved_requirements\":[]}",
+      "thinking": "We need to produce JSON with all required fields. We have a single requirement REQ_01: TARGET startup. Candidate aliases: C01 and C04. Both are TargetFilename contains \\Start Menu\\Programs\\Startup\\. C01 is in obs-syn07_gen_01, C04 in obs-syn07_gen_02. Constraint: cross_observation_conjunction_allowed false, same_observation_conjunction_required true. So we need to pick a single observation group where both image and target are present. In obs-syn07_gen_02, we have C02 (Image endswith powershell.exe) and C03 (TargetFilename contains .bat) and C04 (TargetFilename contains startup). But C04 and C03 are both target predicates; we need one target and one image. C02 is image. So we can pair C02 with C04. That satisfies requirement REQ_01 (target startup). Also C02 has required companion fields: CommandLine, DestinationIp, QueryName, TargetFilename, TargetObject. But we don't have those fields in the observation? The observation has Image and TargetFilename. The required companion fields are not present, but the candidate has support_strengths LITERAL_REFERENCE_SUPPORT. The requirement_to_candidate_support says candidate_aliases [\"C01\",\"C04\"] are GLOBAL_REQUIRED. So we need to satisfy REQ_01 with target alias C04. We also need to include image alias C02 to satisfy same_observation_conjunction_required. So predicate group: [\"C02\",\"C04\"].\n\nWe must also consider that C01 is in a different observation group where observation_branch_feasible=false. So we cannot use C01. So we use C04.\n\nThus selected_aliases: [\"C02\",\"C04\"].\n\nGlobal_required_claims: C04 (target startup). Branch_local_required_claims: maybe none.\n\nAlternative_claim_groups: none.\n\nRequirement_coverage_claims: REQ_01 satisfied by C04.\n\nUnsupported_or_unresolved_requirements: none.\n\nReduced_scope_explicit: true? The requirement was startup folder persistence. We are detecting startup folder file drop. The rule covers startup folder. That's same granularity. But we are not covering registry run key. The requirement was only startup folder? The deterministic hint: file_event:targetfilename:contains:startup. So we are matching that. So reduced_scope_explicit maybe false because we are matching the same requirement. But we are not covering registry. The requirement didn't include registry. So no reduction. So reduced_scope_explicit false.\n\nDetection_objective: \"Detect execution of a process that writes a file into the Windows Startup folder.\" Or \"Detect file drop into Windows Startup folder by a process.\" Must be concise.\n\nEvidence_utilization_and_graph_citations: graph_evidence_aliases: we didn't use any graph evidence. So empty list, graph_evidence_used false. reference_utilization_summary: we used R01 for requirement. Also maybe R13? But we didn't use analytic. So summary: \"Used reference R01 for startup folder persistence.\" We can mention R01.\n\nAbstention_or_partial_scope_reason: empty string.\n\nNow fill all fields.\n\nWe need identified_requirements list: one requirement REQ_01 with role TARGET, source_span \"startup\", observed_refs [\"obs-syn07_gen_01\",\"obs-syn07_gen_02\"], reference_ids [\"R01\"], modality GLOBAL_REQUIRED.\n\nRequirement_to_candidate_mappings: REQ_01 -> [\"C04\"] mapping_rationale: \"C04 matches startup folder target requirement\".\n\nselected_aliases: [\"C02\",\"C04\"].\n\npredicate_groups: [[\"C02\",\"C04\"]].\n\nglobal_required_claims: [\"C04\"].\n\nbranch_local_required_claims: none.\n\nalternative_claim_groups: none.\n\nrequirement_coverage_claims: [{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C04\"]}].\n\nunsupported_or_unresolved_requirements: [].\n\nreduced_scope_explicit: false.\n\ndetection_objective: \"Detect file drop into Windows Startup folder by a process.\"\n\nevidence_utilization_and_graph_citations: graph_evidence_aliases: [], reference_utilization_summary: \"Reference R01 used to justify startup folder persistence detection.\", graph_evidence_used: false.\n\nabstention_or_partial_scope_reason: \"\".\n\nAlso abstain: false.\n\nCheck all fields present.\n\nLet's craft JSON."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 205359114800,
+    "load_duration": 4813100,
+    "prompt_eval_count": 4435,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 83478792000,
+    "eval_count": 1153,
+    "eval_duration": 121718993000
+  }
+}

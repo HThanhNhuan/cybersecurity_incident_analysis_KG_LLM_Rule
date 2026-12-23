@@ -1,0 +1,14 @@
+title: Grounded Detection Rule for procdump.exe
+id: f954bd4a-b718-54fd-9f08-4035faf8b379
+status: experimental
+description: Detects behavioral execution of procdump.exe matching grounded evidence.
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+detection:
+  sel_cmd:
+    CommandLine|contains: -ma
+  sel_image:
+    Image|endswith: procdump.exe
+  condition: sel_image and sel_cmd
+level: high

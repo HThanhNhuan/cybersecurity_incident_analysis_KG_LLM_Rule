@@ -1,0 +1,125 @@
+{
+  "response": {
+    "transport_status": "OK",
+    "inference_latency_seconds": 141.265,
+    "prompt_eval_count": 1945,
+    "eval_count": 1157,
+    "done_reason": "stop",
+    "content": "{\n  \"abstain\": false,\n  \"contextual_notes\": [\n    \"The ticket describes a synthetic scenario where a script engine (wscript.exe or powershell.exe) drops a file into the Windows Startup folder, a known persistence technique (T1060).\",\n    \"Both observations contain the same file path pattern: \\\"\\\\Start Menu\\\\Programs\\\\Startup\\\\\\\".\",\n    \"The candidate registry entries require pairing with the Image field to confirm the dropping process.\"\n  ],\n  \"detection_objective\": \"Detect when a process drops a file into the Windows Startup folder to establish persistence.\",\n  \"graph_evidence_aliases\": [],\n  \"graph_evidence_used\": false,\n  \"graph_evidence_utilization\": \"No graph evidence was available or used in this analysis.\",\n  \"incident_analysis_summary\": \"Two file creation events were observed: one by wscript.exe and one by powershell.exe, both targeting the Startup folder. The evidence matches known persistence behavior and is supported by multiple CTI references.\",\n  \"limitations_or_abstention\": \"The analysis relies solely on the provided file_event logs and candidate registry entries. It does not account for other persistence vectors or potential false positives from legitimate startup entries.\",\n  \"predicate_groups\": [\n    [\"C01\"],\n    [\"C02\"]\n  ],\n  \"rationale\": \"Each candidate alias represents a distinct observation of a file being dropped into the Startup folder. The detection logic requires both the TargetFilename pattern and the corresponding Image to be present in the same observation, as specified by the verification requirement. Using separate OR groups allows detection of either scenario.\",\n  \"reference_knowledge_utilization\": \"1. Detect Registry and Startup Folder Persistence (Windows)\\n2. Secureworks DarkTortilla Aug 2022 \u2013 Run key and Startup folder persistence\\n3. Unit 42 Kazuar May 2017 \u2013 .lnk file in Startup folder\\n4. Cybereason Bazar July 2020 \u2013 Startup folder shortcuts\\n5. MITRE ATT&CK T1060 \u2013 Registry Run Keys / Startup Folder\",\n  \"required_detection_claims\": [\n    \"TargetFilename contains '\\\\\\\\Start Menu\\\\\\\\Programs\\\\\\\\Startup\\\\\\\\' AND Image equals 'C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\wscript.exe'\",\n    \"TargetFilename contains '\\\\\\\\Start Menu\\\\\\\\Programs\\\\\\\\Startup\\\\\\\\' AND Image equals 'C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe'\"\n  ]\n}",
+    "raw_response": {
+      "model": "gpt-oss:20b",
+      "created_at": "2026-12-07T02:57:09.0634744Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"abstain\": false,\n  \"contextual_notes\": [\n    \"The ticket describes a synthetic scenario where a script engine (wscript.exe or powershell.exe) drops a file into the Windows Startup folder, a known persistence technique (T1060).\",\n    \"Both observations contain the same file path pattern: \\\"\\\\Start Menu\\\\Programs\\\\Startup\\\\\\\".\",\n    \"The candidate registry entries require pairing with the Image field to confirm the dropping process.\"\n  ],\n  \"detection_objective\": \"Detect when a process drops a file into the Windows Startup folder to establish persistence.\",\n  \"graph_evidence_aliases\": [],\n  \"graph_evidence_used\": false,\n  \"graph_evidence_utilization\": \"No graph evidence was available or used in this analysis.\",\n  \"incident_analysis_summary\": \"Two file creation events were observed: one by wscript.exe and one by powershell.exe, both targeting the Startup folder. The evidence matches known persistence behavior and is supported by multiple CTI references.\",\n  \"limitations_or_abstention\": \"The analysis relies solely on the provided file_event logs and candidate registry entries. It does not account for other persistence vectors or potential false positives from legitimate startup entries.\",\n  \"predicate_groups\": [\n    [\"C01\"],\n    [\"C02\"]\n  ],\n  \"rationale\": \"Each candidate alias represents a distinct observation of a file being dropped into the Startup folder. The detection logic requires both the TargetFilename pattern and the corresponding Image to be present in the same observation, as specified by the verification requirement. Using separate OR groups allows detection of either scenario.\",\n  \"reference_knowledge_utilization\": \"1. Detect Registry and Startup Folder Persistence (Windows)\\n2. Secureworks DarkTortilla Aug 2022 \u2013 Run key and Startup folder persistence\\n3. Unit 42 Kazuar May 2017 \u2013 .lnk file in Startup folder\\n4. Cybereason Bazar July 2020 \u2013 Startup folder shortcuts\\n5. MITRE ATT&CK T1060 \u2013 Registry Run Keys / Startup Folder\",\n  \"required_detection_claims\": [\n    \"TargetFilename contains '\\\\\\\\Start Menu\\\\\\\\Programs\\\\\\\\Startup\\\\\\\\' AND Image equals 'C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\wscript.exe'\",\n    \"TargetFilename contains '\\\\\\\\Start Menu\\\\\\\\Programs\\\\\\\\Startup\\\\\\\\' AND Image equals 'C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe'\"\n  ]\n}",
+        "thinking": "We need to produce JSON with required fields. Candidate_registry has two entries C01 and C02. We need to produce predicate_groups as DNF over candidate aliases. Each group is AND within group, OR between groups. We have two observations each with a predicate. We can create a group that includes both? But each observation is separate. We can create two groups: one for C01, one for C02. Or combine them? Since each observation is separate, we can create a group that includes both? But they are separate observations; we could create a group that includes both C01 AND C02? That would require both to be present. But detection objective: detect startup folder persistence file drop. We can detect either of them. So we can have OR between groups: group1: C01, group2: C02. Each group has one alias. So predicate_groups = [[\"C01\"], [\"C02\"]].\n\nRequired_detection_claims: list of executable conditions required by selected predicate_groups. Each claim is the condition: TargetFilename contains \\Start Menu\\Programs\\Startup\\ AND Image is wscript.exe? Wait verification requirement: MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION. So detection claim must include both conditions: TargetFilename contains ... AND Image is wscript.exe for C01; for C02: TargetFilename contains ... AND Image is powershell.exe. So required_detection_claims should list these conditions. Format? The instruction: \"required_detection_claims must list ONLY the executable conditions required by your selected predicate_groups.\" So we need to list conditions. We can express as strings: \"TargetFilename contains '\\\\Start Menu\\\\Programs\\\\Startup\\\\' AND Image equals 'C:\\\\Windows\\\\System32\\\\wscript.exe'\" etc. But we need to use exact Cxx aliases from candidate_registry. Wait rule: \"Do NOT write raw hash IDs or Boolean strings; use ONLY the exact Cxx aliases from candidate_registry.\" That refers to predicate_groups. For required_detection_claims, we can use the conditions. But maybe we need to refer to alias? The instruction says \"required_detection_claims must list ONLY the executable conditions required by your selected predicate_groups.\" So we can list the conditions. They are not raw hash IDs. So we can write them as strings.\n\nContextual_notes: background info.\n\ngraph_evidence_used: graph_evidence is empty. So set false, aliases empty.\n\nRationale: explain.\n\nLimitations: mention.\n\nAbstain: false.\n\nLet's craft JSON.\n\nFields: incident_analysis_summary, detection_objective, required_detection_claims, contextual_notes, predicate_groups, reference_knowledge_utilization, graph_evidence_used, graph_evidence_aliases, graph_evidence_utilization, rationale, limitations_or_abstention, abstain.\n\nWe need reference_knowledge_utilization: maybe list of references used. We can include the reference_guidance items. But maybe we just list the IDs? We can include the supporting_span references. But we can just list the ranks? Let's include a list of reference IDs or titles. We'll include the first few.\n\ngraph_evidence_utilization: maybe false.\n\nLet's produce.\n\n"
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 141264443000,
+      "load_duration": 6132500,
+      "prompt_eval_count": 1945,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 33611780000,
+      "eval_count": 1157,
+      "eval_duration": 107506301000
+    }
+  },
+  "result": {
+    "case_id": "syn_07_startup_folder_drop",
+    "case_role": "POSITIVE_CASE",
+    "config": "M2_A",
+    "response_origin": "NEW_LIVE_REQUEST",
+    "request_sha256": "0dafc7a89055217e9ce072a54718f2bae23828e2bb6d5c6a2034eaa48aff2809",
+    "overall_status": "C0_V2_REJECTED",
+    "failure_category": "C0_V2_REJECTED",
+    "decision_valid": true,
+    "abstained": false,
+    "objective_screening_status": "NOT_RUN",
+    "narrative_audit_status": "AUDITED",
+    "c0_v2_accepted": false,
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "NOT_RUN",
+    "pysigma_status": "NOT_RUN",
+    "orig_predicate_count": 2,
+    "orig_branch_count": 2,
+    "canonical_predicate_count": 0,
+    "canonical_branch_count": 0,
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_6550089e7b0f",
+        "observation_id": "obs-syn07_gen_01",
+        "field": "TargetFilename",
+        "operator": "contains",
+        "value": "\\Start Menu\\Programs\\Startup\\",
+        "reference_knowledge_id": "relationship--25d44b9e-3645-4fe7-96b0-3c2c31b90ac0",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_9112e25d1e04",
+        "observation_id": "obs-syn07_gen_02",
+        "field": "TargetFilename",
+        "operator": "contains",
+        "value": "\\Start Menu\\Programs\\Startup\\",
+        "reference_knowledge_id": "relationship--25d44b9e-3645-4fe7-96b0-3c2c31b90ac0",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_compiled_count": 0
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "prompt_eval_tokens": 1945,
+    "output_tokens": 1157,
+    "done_reason": "stop",
+    "retrieval_seconds": 0.063,
+    "inference_latency_seconds": 141.265,
+    "errors": [
+      "{'code': 'EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED', 'branch_index': 0, 'unsatisfied_requirements': ['MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION']}",
+      "{'code': 'EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED', 'branch_index': 1, 'unsatisfied_requirements': ['MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION']}",
+      "{'code': 'OBJECTIVE_COMPATIBILITY_PENDING_REVIEW', 'reason': 'Objective compatibility is PENDING_REVIEW and cannot be accepted by C0 V2.'}"
+    ],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "wscript.exe",
+            "powershell.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "NO_TECHNICAL_TOKENS",
+          "present_tokens_screened": [],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "NO_TECHNICAL_TOKENS",
+          "present_tokens_screened": [],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    }
+  }
+}

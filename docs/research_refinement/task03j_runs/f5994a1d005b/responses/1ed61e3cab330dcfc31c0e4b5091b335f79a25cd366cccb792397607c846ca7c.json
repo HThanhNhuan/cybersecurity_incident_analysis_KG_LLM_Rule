@@ -1,0 +1,48 @@
+{
+  "transport_status": "OK",
+  "inference_latency_seconds": 105.39,
+  "prompt_eval_count": 2761,
+  "eval_count": 553,
+  "done_reason": "stop",
+  "content": "{\n  \"abstain\": false,\n  \"predicate_groups\": [\n    [\"C02\", \"C01\"]\n  ],\n  \"requirement_to_candidate_mappings\": [],\n  \"selected_aliases\": [\"C02\", \"C01\"],\n  \"unsupported_or_unresolved_requirements\": [\n    \"No graph evidence available for cross‑observation validation\"\n  ]\n}",
+  "raw_response": {
+    "model": "gpt-oss:20b",
+    "created_at": "2026-12-07T14:56:58.6778638Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"abstain\": false,\n  \"predicate_groups\": [\n    [\"C02\", \"C01\"]\n  ],\n  \"requirement_to_candidate_mappings\": [],\n  \"selected_aliases\": [\"C02\", \"C01\"],\n  \"unsupported_or_unresolved_requirements\": [\n    \"No graph evidence available for cross‑observation validation\"\n  ]\n}",
+      "thinking": "We need to produce JSON with required fields. Candidate registry has two aliases C01 and C02. We have constraints: same observation conjunction required. So we need predicate_groups with at least one group containing both C01 and C02? Actually pairing rule: select >=1 from compatible_image_aliases and >=1 from compatible_command_or_target_aliases within same observation. So group should be [C02 AND C01] maybe. DNF: single group with AND of both. So predicate_groups: [[\"C02\",\"C01\"]]. required_detection_claims: list of executable conditions required by selected predicate_groups. That would be the conditions: C02: Image endswith \\rundll32.exe; C01: CommandLine contains .dll. So required_detection_claims: [\"C02\",\"C01\"]? But spec: required_detection_claims must list ONLY the executable conditions required by your selected predicate_groups. So list of alias names? Probably alias names. So [\"C02\",\"C01\"].\n\ncontextual_notes: background info like references, explanation. Provide.\n\ngraph_evidence_used: false, graph_evidence_aliases: [] because graph_evidence empty.\n\nrationale: explain selection.\n\nlimitations_or_abstention: mention no graph evidence, limited to process_creation only.\n\nabstain: false.\n\nAlso need incident_analysis_summary, detection_objective, required_detection_claims, contextual_notes, predicate_groups, reference_knowledge_utilization, graph_evidence_used, graph_evidence_aliases, graph_evidence_utilization, rationale, limitations_or_abstention, abstain.\n\nWe need reference_knowledge_utilization: maybe list of reference ids? Could be the reference_guidance list. Provide maybe top 3? But spec: \"reference_knowledge_utilization\" field. Probably list of reference ids used. We can include the ranks or IDs. Let's include the first 3 references. Provide as array of strings.\n\ngraph_evidence_utilization: maybe boolean? Not specified but likely same as graph_evidence_used? But we have field. We'll set false.\n\nincident_analysis_summary: summarise core requirement: rundll32.exe executed with .dll from temp. Provide.\n\ndetection_objective: maybe \"Detect rundll32.exe execution of DLLs from user temp directory\".\n\nLet's craft JSON."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 105362382000,
+    "load_duration": 4623700,
+    "prompt_eval_count": 2761,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 50314569000,
+    "eval_count": 553,
+    "eval_duration": 54917830000
+  },
+  "manifest_sha256": "f5994a1d005baff8aa977c6e41b5faf999b7e937d162d9f5f011d165cce4ce79",
+  "methodology_version": "task03j_a_brgdg_v2",
+  "runtime_config": {
+    "provider": "ollama_local",
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "tags_endpoint": "http://127.0.0.1:11434/api/tags",
+    "model": "gpt-oss:20b",
+    "pinned_model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "temperature": 0.0,
+    "num_gpu": 0,
+    "num_ctx": 16384,
+    "num_predict": 6144,
+    "http_timeout_seconds": 1800.0,
+    "retries": 0,
+    "fallback": false,
+    "automatic_repair": false
+  },
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "request_sha256": "b54293b96f81d7e977368fad7bfb81754ab08def2eb9c28f65db58e8552bb821",
+  "alias_map_sha256": "b1f9cbf8c12a307efd355f57efe3a2f36ca443c92dbb6e0f327c38db595fd59d",
+  "response_content_sha256": "1efb23430e61deca1bef9b859aec3c195fc0413e7494b2551535574181c3ec1b"
+}

@@ -1,0 +1,56 @@
+{
+  "work_package": "AW09-WP02A.2-B1-R1",
+  "generated_at": "2026-12-03T04:42:27.704711+00:00",
+  "criteria": [
+    {
+      "id": "AC-R1-01",
+      "status": "PASS",
+      "evidence": "Zero protected writes across all 1,290 paths before/during/after every suite; transient restoration eliminated."
+    },
+    {
+      "id": "AC-R1-02",
+      "status": "PASS",
+      "evidence": "isolated_test_runner.py + pre-flight write/network/dotenv self-tests PASS (wp02a2_b1_r1_isolation_selftest.json)."
+    },
+    {
+      "id": "AC-R1-03",
+      "status": "PASS",
+      "evidence": "Matched Pre-B1 vs Post-B1-R1 isolated runs reconcile all 3 behavior transitions, 5 pre-existing failures, and 1 env-dependent failure without weakening historical assertions."
+    },
+    {
+      "id": "AC-R1-04",
+      "status": "PASS",
+      "evidence": "Version-aware B1 regression tests pass under isolation (18/18 in r1_batch_a_b1_tests)."
+    },
+    {
+      "id": "AC-R1-05",
+      "status": "PASS",
+      "evidence": "build_evidence_claim_attribution() fails closed for None serialized_evidence_ids, None/blank/mismatched serialized_invocation_id, default provenance=False, conflicting/unknown origins, and missing support records."
+    },
+    {
+      "id": "AC-R1-06",
+      "status": "PASS",
+      "evidence": "Prompt verifier rejects duplicate/conflicting triples, missing trusted_context, empty/mismatched bodies, invocation mismatch; retains actual_external_dispatch_count=0 and external_execution_verified=False."
+    },
+    {
+      "id": "AC-R1-07",
+      "status": "PASS",
+      "evidence": "18/18 B1-R1 tests + 185/185 WP02A.1 & core KG/fusion/spec + 50+ workflow/trace/API tests pass under isolation."
+    },
+    {
+      "id": "AC-R1-08",
+      "status": "PASS",
+      "evidence": "Zero new regressions across API/unit/workflow/APP-4.4C-SUP/APP-4.4D/frontend."
+    },
+    {
+      "id": "AC-R1-09",
+      "status": "PASS",
+      "evidence": "1,290/1,290 protected paths (data/app.db, outputs/**, R2/B0/B1 archives, frozen bundles, manuscript) verified unchanged."
+    },
+    {
+      "id": "AC-R1-10",
+      "status": "PASS",
+      "evidence": "0 external LLM calls, 0 schema migrations, 0 historical backfills, 0 unauthorized edits outside allowlist."
+    }
+  ]
+}

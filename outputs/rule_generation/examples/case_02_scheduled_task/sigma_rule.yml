@@ -1,0 +1,22 @@
+title: Scheduled Task Creation via Schtasks
+id: e6eabe28-81a5-5597-b51c-cc81142b3172
+status: experimental
+description: Detects creation of scheduled tasks using schtasks utility for persistence.
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+author: CTI-Detection-Engineering-Pipeline
+date: '2026-10-15'
+tags:
+  - attack.t1053
+  - attack.t1053.005
+logsource:
+  category: process_creation
+  product: windows
+  service: sysmon
+detection:
+  sel_create_flag:
+    CommandLine|contains: /create
+  sel_schtasks:
+    Image|endswith: schtasks.exe
+  condition: sel_schtasks and sel_create_flag
+level: medium

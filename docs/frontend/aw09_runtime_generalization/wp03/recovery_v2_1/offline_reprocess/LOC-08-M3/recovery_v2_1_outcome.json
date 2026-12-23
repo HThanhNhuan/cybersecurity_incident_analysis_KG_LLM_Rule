@@ -1,0 +1,130 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "8b96d695ce06f02e815264c28780acef4394cd4e793a0f2af806cbf5b2de97fa",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'destination_ip' incompatible with 'network'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "attempted_repairs": [
+    {
+      "type": "CANONICALIZE_LOGSOURCE_ALIAS",
+      "target": "log_source.category",
+      "before": "network",
+      "candidate": "network_connection",
+      "reason": "CATEGORY_NOT_SUPPORTED_BY_INCIDENT_CONTEXT"
+    },
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "destination_ip",
+        "destination_port"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    }
+  ],
+  "rejected_repairs": [
+    {
+      "type": "CANONICALIZE_LOGSOURCE_ALIAS",
+      "target": "log_source.category",
+      "before": "network",
+      "candidate": "network_connection",
+      "reason": "CATEGORY_NOT_SUPPORTED_BY_INCIDENT_CONTEXT"
+    }
+  ],
+  "rolled_back_repairs": [],
+  "repairs": [
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "destination_ip",
+        "destination_port"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "93ea27259e36dc8875c55d688751b9085dee48653913c7226073e80afb918908",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'destination_ip' incompatible with 'network'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ],
+    "incident_applicable": false
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-LIVE-NEG-002",
+    "evidence_bundle_id": "6cdb746121e3f5da33d4cb843eba6ce1",
+    "title": "Outbound Network Connection Detection",
+    "detection_objective": "Detect suspicious outbound network connections from a host",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "network",
+      "product": null,
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "4cf697f1-1787-5da9-930e-006dd8c7c546",
+        "2e22fbb4-e417-5c05-b396-b9c65d2d6283"
+      ]
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "destination_ip",
+        "operator": "equals",
+        "value": "192.168.1.50",
+        "evidence_ids": [
+          "4cf697f1-1787-5da9-930e-006dd8c7c546",
+          "2e22fbb4-e417-5c05-b396-b9c65d2d6283"
+        ],
+        "rationale": "Matches the suspicious destination IP noted in the incident"
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1",
+    "rationale": "A rule that watches for outbound connections to the IP 192.168.1.50 on port 4444 allows operators to quickly spot potentially malicious activity consistent with early-stage C2 communications. The detection leverages evidence describing initial outbound connections to a C2 host and the general behavior of network connection creation.",
+    "evidence_ids": [
+      "4cf697f1-1787-5da9-930e-006dd8c7c546",
+      "2e22fbb4-e417-5c05-b396-b9c65d2d6283"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.7,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May generate false positives on legitimate outbound traffic to trusted hosts"
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

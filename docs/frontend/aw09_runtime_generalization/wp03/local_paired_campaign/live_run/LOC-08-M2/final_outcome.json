@@ -1,0 +1,150 @@
+{
+  "event_type": "FINAL_OUTCOME",
+  "campaign_id": "WP03_LOCAL_GPTOSS20B_PAIRED_M2_VS_M3_V1",
+  "campaign_manifest_sha256": "77492e6c2ac0be0f9e9413bbf62e41e231bbfce2cf4dd7b051d9b430da3bb6c8",
+  "local_request_id": "LOC-08-M2",
+  "source_planned_request_id": "REQ-R1-08-M2",
+  "case_id": "TICKET-LIVE-NEG-002",
+  "arm": "M2",
+  "status": "VERIFICATION_REJECTED",
+  "done": true,
+  "done_reason": "stop",
+  "raw_detection_spec_candidate": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-LIVE-NEG-002",
+    "evidence_bundle_id": "0edc8f768e3bfc71c637ad403b260153",
+    "title": "Outbound Connection to Suspicious IP on Port 4444",
+    "detection_objective": "Identify network connections initiated by a host to an external IP address that may indicate command-and-control activity.",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "network_connection",
+      "product": null,
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "2e22fbb4-e417-5c05-b396-b9c65d2d6283"
+      ]
+    },
+    "required_fields": [
+      "destination.ip",
+      "destination.port"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "destination.ip",
+        "operator": "equals",
+        "value": "192.168.1.50",
+        "evidence_ids": [
+          "2e22fbb4-e417-5c05-b396-b9c65d2d6283"
+        ],
+        "rationale": "Matches the destination IP reported in the ticket."
+      },
+      {
+        "selection_id": "sel_2",
+        "field": "destination.port",
+        "operator": "equals",
+        "value": "4444",
+        "evidence_ids": [
+          "2e22fbb4-e417-5c05-b396-b9c65d2d6283"
+        ],
+        "rationale": "Matches the destination port reported in the ticket."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1 and sel_2",
+    "rationale": "The ticket describes an outbound connection to 192.168.1.50:4444. Evidence 2e22fbb4 describes the telemetry for network connection creation, and evidence 4cf697f1 captures an analytic that flags outbound C2 connections. By detecting the specific IP and port, the rule can flag potential C2 activity.",
+    "evidence_ids": [],
+    "confidence": 0.0,
+    "model_confidence": 0.8,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "Detection relies solely on network connection telemetry; absence of process context may cause missed lateral movement or execution-based C2 channels."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "verification_result": {
+    "identity_binding_ok": true,
+    "gate_passed": false,
+    "compiler_invoked": false,
+    "c0_verification": {
+      "contract_version": "a55_c0_v1",
+      "accepted": false,
+      "verified": false,
+      "status": "INCOMPATIBLE_SCHEMA",
+      "violations": [
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_1",
+          "reason": "Field 'destination.ip' incompatible with 'network_connection'."
+        },
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_2",
+          "reason": "Field 'destination.port' incompatible with 'network_connection'."
+        }
+      ],
+      "verified_selections": [],
+      "selection_results": [
+        {
+          "selection_id": "sel_1",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'destination.ip' incompatible with 'network_connection'."
+        },
+        {
+          "selection_id": "sel_2",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'destination.port' incompatible with 'network_connection'."
+        }
+      ],
+      "filter_results": [],
+      "condition_validation": {
+        "valid": true,
+        "error": null
+      },
+      "incident_applicable": false
+    },
+    "spec_validator": {
+      "status": "NEEDS_REVISION",
+      "messages": [
+        "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['2e22fbb4-e417-5c05-b396-b9c65d2d6283']).",
+        "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+        "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+      ],
+      "validated_confidence": 0.4
+    },
+    "sigma_compilation": null
+  },
+  "verified_system_output": null,
+  "compiler_invoked": false,
+  "replay_effectiveness": "NOT_EVALUATED",
+  "telemetry": {
+    "http_status": 200,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "runner": "llamacpp",
+    "observed_context_allocation": 16384,
+    "observed_vram_allocation": 0,
+    "done": true,
+    "done_reason": "stop",
+    "prompt_tokens": 3220,
+    "generated_tokens": 2062,
+    "load_duration_ns": 3883300,
+    "prompt_evaluation_duration_ns": 268204000,
+    "generation_duration_ns": 228270223000,
+    "total_duration_ns": 228576851500,
+    "generation_tokens_per_second": 9.0332,
+    "wall_clock_seconds": 228.599,
+    "effective_decoding_config": {
+      "num_gpu": 0,
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "temperature": "NOT_AVAILABLE",
+      "reasoning_effort": "NOT_AVAILABLE"
+    }
+  },
+  "timestamp_utc": "2026-12-05T12:08:43.526157+00:00"
+}

@@ -1,0 +1,1077 @@
+{
+  "suite_version": "1.0.0",
+  "evaluated_cases_count": 3,
+  "total_targeted_cases": 3,
+  "benchmark_total_events": 15,
+  "benchmark_unique_event_count": 15,
+  "evaluated_event_rule_pair_count": 15,
+  "benchmark_attack_events": 7,
+  "benchmark_benign_events": 8,
+  "macro_metrics": {
+    "precision": 0.888889,
+    "recall": 1.0,
+    "f1_score": 0.933333,
+    "false_positive_rate": 0.111111,
+    "specificity": 0.888889,
+    "accuracy": 0.933333,
+    "support_attack": 7,
+    "support_benign": 8,
+    "evaluated_event_count": 15,
+    "skipped_event_count": 0,
+    "errored_event_count": 0,
+    "unknown_label_count": 0
+  },
+  "micro_metrics": {
+    "precision": 0.875,
+    "recall": 1.0,
+    "f1_score": 0.933333,
+    "false_positive_rate": 0.125,
+    "specificity": 0.875,
+    "accuracy": 0.933333,
+    "support_attack": 7,
+    "support_benign": 8,
+    "evaluated_event_count": 15,
+    "skipped_event_count": 0,
+    "errored_event_count": 0,
+    "unknown_label_count": 0
+  },
+  "verdict": "PASS WITH PARTIAL EVALUATION",
+  "verdict_limitations": [
+    "GROUND_TRUTH_UNAVAILABLE_IN_RAW_TELEMETRY: Empirical MDE telemetry is 100% unlabeled (UNKNOWN); formal metrics evaluated on controlled benchmark fixtures.",
+    "TELEMETRY_MISSING_FOR_CASE_03: Empirical network connection telemetry absent from repository cache; evaluated on controlled network testbed.",
+    "OFFICE_CTR_BENIGN_TRIGGER_IN_CASE_02: Case 02 correctly detects task creation but triggers on administrative Office ClickToRun tasks (FPR 0.33) requiring operational tuning.",
+    "HISTORICAL_LEAKAGE_STATUS_UNRESOLVED: Cases ['case_01_powershell_encoded', 'case_02_scheduled_task', 'case_03_c2_network_connection'] have unresolved historical generation context; evaluated under diagnostic partial evaluation protocol."
+  ],
+  "leakage_audit_summary": {
+    "audit_version": "1.0.0",
+    "leakage_protocol_enforced": true,
+    "all_cases_clean": false,
+    "any_unresolved_leakage": true,
+    "any_confirmed_leakage": false,
+    "asset_splits": [
+      {
+        "asset": "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_answers_stratified_50.jsonl",
+        "role": "CTI-REALM benchmark reference answers",
+        "split": "EXCLUDED_REFERENCE_ANSWER",
+        "used_for_generation": false,
+        "used_for_evaluation": false,
+        "leakage_risk": "HIGH_IF_INGESTED",
+        "decision": "STRICTLY_EXCLUDED: Confirmed zero injection into retrieval, KG, or prompts for evaluation cases."
+      },
+      {
+        "asset": "datasets/inspect_evals/src/inspect_evals/cti_realm/cti_reports/reports.jsonl",
+        "role": "CTI unstructured intelligence reports",
+        "split": "KNOWLEDGE",
+        "used_for_generation": true,
+        "used_for_evaluation": false,
+        "leakage_risk": "MINIMAL_UPSTREAM_CORPUS",
+        "decision": "PERMITTED_AS_KNOWLEDGE: Used as raw CTI corpus for initial retrieval and ticket ingestion."
+      },
+      {
+        "asset": "outputs/detection_spec/sample_contexts.json",
+        "role": "Development and validation staging fixtures",
+        "split": "DEVELOPMENT",
+        "used_for_generation": true,
+        "used_for_evaluation": false,
+        "leakage_risk": "DEVELOPMENT_CONTAMINATION_IF_TESTED",
+        "decision": "STRICTLY_DEVELOPMENT: Designates representative case contexts; evaluation must use independent ground truth."
+      },
+      {
+        "asset": "datasets/inspect_evals/src/inspect_evals/cti_realm/docker/kusto_init/data/deviceprocessevents.jsonl",
+        "role": "Empirical host process execution telemetry stream",
+        "split": "DEVELOPMENT",
+        "used_for_generation": false,
+        "used_for_evaluation": true,
+        "leakage_risk": "UNLABELED_EMPIRICAL",
+        "decision": "REPLAY_ONLY: Verified 100% unlabeled (UNKNOWN); cannot provide row-level ground truth."
+      },
+      {
+        "asset": "outputs/rule_evaluation/benchmark/labeled_events.jsonl",
+        "role": "Controlled labeled evaluation benchmark",
+        "split": "EVALUATION",
+        "used_for_generation": false,
+        "used_for_evaluation": true,
+        "leakage_risk": "ZERO",
+        "decision": "APPROVED_EVALUATION_SPLIT: Constructed independently of generated rule predicates."
+      }
+    ],
+    "case_audits": {
+      "case_01_powershell_encoded": {
+        "case_id": "case_01_powershell_encoded",
+        "evaluation_ground_truth_source": "Controlled MITRE ATT&CK T1059.001 Procedure Executions + Benign Baselines",
+        "evidence_checked": [
+          "ev_ps_001"
+        ],
+        "evidence_paths": [
+          "outputs/rule_generation/examples/case_01_powershell_encoded/compilation_manifest.json",
+          "outputs/rule_generation/examples/case_01_powershell_encoded/detection_specification.json",
+          "outputs/rule_generation/examples/case_01_powershell_encoded/result.json",
+          "outputs/rule_generation/examples/case_01_powershell_encoded/sigma_rule.yml",
+          "outputs/security_ticket_st2/st2_sample_tickets.json",
+          "outputs/detection_spec/sample_contexts.json",
+          "outputs/rule_generation/manifest.json",
+          "outputs/rule_evaluation/benchmark/labeled_events.jsonl",
+          "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_answers_stratified_50.jsonl"
+        ],
+        "inspected_artifact_paths": [
+          "outputs/rule_generation/examples/case_01_powershell_encoded/compilation_manifest.json",
+          "outputs/rule_generation/examples/case_01_powershell_encoded/detection_specification.json",
+          "outputs/rule_generation/examples/case_01_powershell_encoded/result.json",
+          "outputs/rule_generation/examples/case_01_powershell_encoded/sigma_rule.yml",
+          "outputs/security_ticket_st2/st2_sample_tickets.json",
+          "outputs/detection_spec/sample_contexts.json",
+          "outputs/rule_generation/manifest.json",
+          "outputs/rule_evaluation/benchmark/labeled_events.jsonl",
+          "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_answers_stratified_50.jsonl"
+        ],
+        "artifact_sha256": {
+          "outputs/rule_generation/examples/case_01_powershell_encoded/compilation_manifest.json": "3a501dbfcf19ed5ee2db90e2e9d611ca37606cfc9b35917337877c4390fc367b",
+          "outputs/rule_generation/examples/case_01_powershell_encoded/detection_specification.json": "3253524c0d7e5b494300b4328ad739a4029b294a406a3187ceb2c5ffdf269021",
+          "outputs/rule_generation/examples/case_01_powershell_encoded/result.json": "a6943e304a3891e0b66d2d913cde47173b8ee7e1b03864c58583e9da81e5a404",
+          "outputs/rule_generation/examples/case_01_powershell_encoded/sigma_rule.yml": "18b4ea2f68553dfd388950b75e43647954e3d3e753135e58fac3b9304892ffab",
+          "outputs/security_ticket_st2/st2_sample_tickets.json": "01102d0ce28c16ec905c8ea699a38e331415cf2e816cbad178e8e54b4fe23081",
+          "outputs/detection_spec/sample_contexts.json": "89b260f4089c1187e3d7fd53442623da46699fe735230e1647da5c9925572107",
+          "outputs/rule_generation/manifest.json": "0b8e54e02e9adee5ea5ce0edbc9c667d1d3b07aa08f7a971d9c86a17b8bc37cc",
+          "outputs/rule_evaluation/benchmark/labeled_events.jsonl": "b377afeac858cd9f1721ff5127be0015760bc7878eade1c022dfa241a7fdd3e7",
+          "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_answers_stratified_50.jsonl": "439424ecf4a81040f30dda34dd3d941256270bd80c80823329f42de72009ead4"
+        },
+        "identifier_contamination_hits": 0,
+        "semantic_overlap_checks": [
+          {
+            "check_name": "benchmark_scenario_id_isolation",
+            "description": "Verifies no synthetic benchmark scenario IDs are present in generation artifacts",
+            "passed": true
+          },
+          {
+            "check_name": "benchmark_synthetic_payload_isolation",
+            "description": "Verifies benchmark-specific payload strings do not originate from generation artifacts",
+            "passed": true
+          },
+          {
+            "check_name": "ground_truth_label_absence",
+            "description": "Verifies explicit evaluation labels (ATTACK, BENIGN) are absent from generation inputs",
+            "passed": true
+          }
+        ],
+        "generation_context_coverage": "INCOMPLETE",
+        "leakage_status": "UNRESOLVED",
+        "rationale": "NO_DIRECT_IDENTIFIER_CONTAMINATION_DETECTED_BUT_SEMANTIC_EXPOSURE_NOT_FULLY_PROVABLE: Inspected 9 upstream artifacts (SHA-256 verified) with zero direct identifier contamination hits. However, full historical retrieval queries and LLM prompt transcripts are incomplete on disk."
+      },
+      "case_02_scheduled_task": {
+        "case_id": "case_02_scheduled_task",
+        "evaluation_ground_truth_source": "Controlled MITRE ATT&CK T1053.005 Procedure Executions + Administrative Schtasks",
+        "evidence_checked": [
+          "ev_sch_001"
+        ],
+        "evidence_paths": [
+          "outputs/rule_generation/examples/case_02_scheduled_task/compilation_manifest.json",
+          "outputs/rule_generation/examples/case_02_scheduled_task/detection_specification.json",
+          "outputs/rule_generation/examples/case_02_scheduled_task/result.json",
+          "outputs/rule_generation/examples/case_02_scheduled_task/sigma_rule.yml",
+          "outputs/security_ticket_st2/st2_sample_tickets.json",
+          "outputs/detection_spec/sample_contexts.json",
+          "outputs/rule_generation/manifest.json",
+          "outputs/rule_evaluation/benchmark/labeled_events.jsonl",
+          "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_answers_stratified_50.jsonl"
+        ],
+        "inspected_artifact_paths": [
+          "outputs/rule_generation/examples/case_02_scheduled_task/compilation_manifest.json",
+          "outputs/rule_generation/examples/case_02_scheduled_task/detection_specification.json",
+          "outputs/rule_generation/examples/case_02_scheduled_task/result.json",
+          "outputs/rule_generation/examples/case_02_scheduled_task/sigma_rule.yml",
+          "outputs/security_ticket_st2/st2_sample_tickets.json",
+          "outputs/detection_spec/sample_contexts.json",
+          "outputs/rule_generation/manifest.json",
+          "outputs/rule_evaluation/benchmark/labeled_events.jsonl",
+          "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_answers_stratified_50.jsonl"
+        ],
+        "artifact_sha256": {
+          "outputs/rule_generation/examples/case_02_scheduled_task/compilation_manifest.json": "524c4e4321796c981147366cd302249c98390d2e57a4630e95b6a6abf73d5713",
+          "outputs/rule_generation/examples/case_02_scheduled_task/detection_specification.json": "08988abaa3aecdce16440e3033ea5ec1ffc47a941fd5141d5a1bea2e1079ee75",
+          "outputs/rule_generation/examples/case_02_scheduled_task/result.json": "0ffce311a1df497b1a6abc53af6d4326eda23ab461b7ae3d3d635bd8971f8209",
+          "outputs/rule_generation/examples/case_02_scheduled_task/sigma_rule.yml": "2008c810ed6b93f84b35145cfac42320cf9227ead82618b951a62cb8675ba72e",
+          "outputs/security_ticket_st2/st2_sample_tickets.json": "01102d0ce28c16ec905c8ea699a38e331415cf2e816cbad178e8e54b4fe23081",
+          "outputs/detection_spec/sample_contexts.json": "89b260f4089c1187e3d7fd53442623da46699fe735230e1647da5c9925572107",
+          "outputs/rule_generation/manifest.json": "0b8e54e02e9adee5ea5ce0edbc9c667d1d3b07aa08f7a971d9c86a17b8bc37cc",
+          "outputs/rule_evaluation/benchmark/labeled_events.jsonl": "b377afeac858cd9f1721ff5127be0015760bc7878eade1c022dfa241a7fdd3e7",
+          "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_answers_stratified_50.jsonl": "439424ecf4a81040f30dda34dd3d941256270bd80c80823329f42de72009ead4"
+        },
+        "identifier_contamination_hits": 0,
+        "semantic_overlap_checks": [
+          {
+            "check_name": "benchmark_scenario_id_isolation",
+            "description": "Verifies no synthetic benchmark scenario IDs are present in generation artifacts",
+            "passed": true
+          },
+          {
+            "check_name": "benchmark_synthetic_payload_isolation",
+            "description": "Verifies benchmark-specific payload strings do not originate from generation artifacts",
+            "passed": true
+          },
+          {
+            "check_name": "ground_truth_label_absence",
+            "description": "Verifies explicit evaluation labels (ATTACK, BENIGN) are absent from generation inputs",
+            "passed": true
+          }
+        ],
+        "generation_context_coverage": "INCOMPLETE",
+        "leakage_status": "UNRESOLVED",
+        "rationale": "NO_DIRECT_IDENTIFIER_CONTAMINATION_DETECTED_BUT_SEMANTIC_EXPOSURE_NOT_FULLY_PROVABLE: Inspected 9 upstream artifacts (SHA-256 verified) with zero direct identifier contamination hits. However, full historical retrieval queries and LLM prompt transcripts are incomplete on disk."
+      },
+      "case_03_c2_network_connection": {
+        "case_id": "case_03_c2_network_connection",
+        "evaluation_ground_truth_source": "DigitalSide Threat Intelligence IOC Records + Known Legitimate Egress",
+        "evidence_checked": [
+          "ev_ip_002"
+        ],
+        "evidence_paths": [
+          "outputs/rule_generation/examples/case_03_c2_network_connection/compilation_manifest.json",
+          "outputs/rule_generation/examples/case_03_c2_network_connection/detection_specification.json",
+          "outputs/rule_generation/examples/case_03_c2_network_connection/result.json",
+          "outputs/rule_generation/examples/case_03_c2_network_connection/sigma_rule.yml",
+          "outputs/security_ticket_st2/st2_sample_tickets.json",
+          "outputs/detection_spec/sample_contexts.json",
+          "outputs/rule_generation/manifest.json",
+          "outputs/rule_evaluation/benchmark/labeled_events.jsonl",
+          "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_answers_stratified_50.jsonl"
+        ],
+        "inspected_artifact_paths": [
+          "outputs/rule_generation/examples/case_03_c2_network_connection/compilation_manifest.json",
+          "outputs/rule_generation/examples/case_03_c2_network_connection/detection_specification.json",
+          "outputs/rule_generation/examples/case_03_c2_network_connection/result.json",
+          "outputs/rule_generation/examples/case_03_c2_network_connection/sigma_rule.yml",
+          "outputs/security_ticket_st2/st2_sample_tickets.json",
+          "outputs/detection_spec/sample_contexts.json",
+          "outputs/rule_generation/manifest.json",
+          "outputs/rule_evaluation/benchmark/labeled_events.jsonl",
+          "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_answers_stratified_50.jsonl"
+        ],
+        "artifact_sha256": {
+          "outputs/rule_generation/examples/case_03_c2_network_connection/compilation_manifest.json": "90af121136ccd03a267c3b2aff58a7c94669d5aa148f613ffc74d9c4279e23d3",
+          "outputs/rule_generation/examples/case_03_c2_network_connection/detection_specification.json": "0ead0134fbacc43849892f6e2283bf1d4b4a46722c0927639b3cf6817007121c",
+          "outputs/rule_generation/examples/case_03_c2_network_connection/result.json": "794944846d11753760bdda2931559ce43203bddc11bf158be691f719978f8926",
+          "outputs/rule_generation/examples/case_03_c2_network_connection/sigma_rule.yml": "c6f74c738edf77a3849f2cebc2704914f0fc60fde1cd087dd273a54fa80e4acb",
+          "outputs/security_ticket_st2/st2_sample_tickets.json": "01102d0ce28c16ec905c8ea699a38e331415cf2e816cbad178e8e54b4fe23081",
+          "outputs/detection_spec/sample_contexts.json": "89b260f4089c1187e3d7fd53442623da46699fe735230e1647da5c9925572107",
+          "outputs/rule_generation/manifest.json": "0b8e54e02e9adee5ea5ce0edbc9c667d1d3b07aa08f7a971d9c86a17b8bc37cc",
+          "outputs/rule_evaluation/benchmark/labeled_events.jsonl": "b377afeac858cd9f1721ff5127be0015760bc7878eade1c022dfa241a7fdd3e7",
+          "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_answers_stratified_50.jsonl": "439424ecf4a81040f30dda34dd3d941256270bd80c80823329f42de72009ead4"
+        },
+        "identifier_contamination_hits": 0,
+        "semantic_overlap_checks": [
+          {
+            "check_name": "benchmark_scenario_id_isolation",
+            "description": "Verifies no synthetic benchmark scenario IDs are present in generation artifacts",
+            "passed": true
+          },
+          {
+            "check_name": "benchmark_synthetic_payload_isolation",
+            "description": "Verifies benchmark-specific payload strings do not originate from generation artifacts",
+            "passed": true
+          },
+          {
+            "check_name": "ground_truth_label_absence",
+            "description": "Verifies explicit evaluation labels (ATTACK, BENIGN) are absent from generation inputs",
+            "passed": true
+          }
+        ],
+        "generation_context_coverage": "INCOMPLETE",
+        "leakage_status": "UNRESOLVED",
+        "rationale": "NO_DIRECT_IDENTIFIER_CONTAMINATION_DETECTED_BUT_SEMANTIC_EXPOSURE_NOT_FULLY_PROVABLE: Inspected 9 upstream artifacts (SHA-256 verified) with zero direct identifier contamination hits. However, full historical retrieval queries and LLM prompt transcripts are incomplete on disk."
+      }
+    }
+  },
+  "case_results": {
+    "case_01_powershell_encoded": {
+      "case_id": "case_01_powershell_encoded",
+      "rule_id": "7483f79b-58bf-55aa-9326-b278000d43d9",
+      "evaluation_status": "PARTIALLY_EVALUATED",
+      "leakage_status": "UNRESOLVED",
+      "confusion_matrix": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0
+      },
+      "metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "accuracy": 1.0,
+        "support_attack": 3,
+        "support_benign": 3,
+        "evaluated_event_count": 6,
+        "skipped_event_count": 0,
+        "errored_event_count": 0,
+        "unknown_label_count": 0
+      },
+      "predictions": [
+        {
+          "event_id": "bm_ps_att_01",
+          "predicted_positive": true,
+          "ground_truth_label": "ATTACK",
+          "matched_predicates": [
+            "sel_image",
+            "sel_cmd"
+          ],
+          "classification": "TP"
+        },
+        {
+          "event_id": "bm_ps_att_02",
+          "predicted_positive": true,
+          "ground_truth_label": "ATTACK",
+          "matched_predicates": [
+            "sel_image",
+            "sel_cmd"
+          ],
+          "classification": "TP"
+        },
+        {
+          "event_id": "bm_ps_att_03",
+          "predicted_positive": true,
+          "ground_truth_label": "ATTACK",
+          "matched_predicates": [
+            "sel_image",
+            "sel_cmd"
+          ],
+          "classification": "TP"
+        },
+        {
+          "event_id": "bm_ps_ben_01",
+          "predicted_positive": false,
+          "ground_truth_label": "BENIGN",
+          "matched_predicates": [
+            "sel_image"
+          ],
+          "classification": "TN"
+        },
+        {
+          "event_id": "bm_ps_ben_02",
+          "predicted_positive": false,
+          "ground_truth_label": "BENIGN",
+          "matched_predicates": [
+            "sel_image"
+          ],
+          "classification": "TN"
+        },
+        {
+          "event_id": "bm_ps_ben_03",
+          "predicted_positive": false,
+          "ground_truth_label": "BENIGN",
+          "matched_predicates": [],
+          "classification": "TN"
+        }
+      ],
+      "baselines": [
+        {
+          "baseline_id": "BASELINE_A_MINIMAL_IOC",
+          "baseline_name": "Minimal IOC / Unscoped Keyword Match",
+          "description": "Searches for literal '-enc' flag anywhere in command line without process image scoping.",
+          "status": "EVALUATED",
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "false_positive_rate": 0.0,
+            "specificity": 1.0,
+            "accuracy": 1.0,
+            "support_attack": 3,
+            "support_benign": 3,
+            "evaluated_event_count": 6,
+            "skipped_event_count": 0,
+            "errored_event_count": 0,
+            "unknown_label_count": 0
+          },
+          "confusion_matrix": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 3,
+            "fn": 0
+          },
+          "comparison_notes": "Matches encoded PowerShell but vulnerable to false positives on non-PowerShell tools containing '-enc'."
+        },
+        {
+          "baseline_id": "BASELINE_B_UNGROUNDED_TICKET",
+          "baseline_name": "Ungrounded Ticket Observable Rule",
+          "description": "Rule restricted to literal ticket observables (powershell.exe + specific IP 198.51.100.25) without behavioral generalization.",
+          "status": "EVALUATED",
+          "metrics": {
+            "precision": null,
+            "recall": 0.0,
+            "f1_score": null,
+            "false_positive_rate": 0.0,
+            "specificity": 1.0,
+            "accuracy": 0.5,
+            "support_attack": 3,
+            "support_benign": 3,
+            "evaluated_event_count": 6,
+            "skipped_event_count": 0,
+            "errored_event_count": 0,
+            "unknown_label_count": 0
+          },
+          "confusion_matrix": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 3,
+            "fn": 3
+          },
+          "comparison_notes": "High precision on exact IOC replay, but severely degrades Recall (misses encoded PowerShell without the exact IP)."
+        },
+        {
+          "baseline_id": "BASELINE_C_SIGMAHQ",
+          "baseline_name": "SigmaHQ Reference Heuristic (3b6ab547)",
+          "description": "Locally reconstructed heuristic approximating SigmaHQ community rule proc_creation_win_powershell_encoded_cmd.yml (ID: 3b6ab547-8ec2-4991-bc76-ee6615ae70bc).",
+          "status": "SIGMAHQ_INSPIRED_REFERENCE_HEURISTIC",
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "false_positive_rate": 0.0,
+            "specificity": 1.0,
+            "accuracy": 1.0,
+            "support_attack": 3,
+            "support_benign": 3,
+            "evaluated_event_count": 6,
+            "skipped_event_count": 0,
+            "errored_event_count": 0,
+            "unknown_label_count": 0
+          },
+          "confusion_matrix": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 3,
+            "fn": 0
+          },
+          "comparison_notes": "Community benchmark heuristic shows high precision and recall on canonical command-line invocations."
+        }
+      ],
+      "ablations": [
+        {
+          "ablation_id": "A0_FULL_SYSTEM",
+          "ablation_name": "Full System Pipeline",
+          "status": "EVALUATED",
+          "delta_precision": 0.0,
+          "delta_recall": 0.0,
+          "delta_f1": 0.0,
+          "notes": "Frozen reference pipeline: Multi-Source CTI + Retrieval + KG Expansion + Evidence Fusion + Grounded Compiler."
+        },
+        {
+          "ablation_id": "A1_NO_KG",
+          "ablation_name": "Ablation: No Knowledge Graph Traversal",
+          "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+          "delta_precision": null,
+          "delta_recall": null,
+          "delta_f1": null,
+          "notes": "Without KG expansion, rule predicates Image endswith powershell.exe and CommandLine contains -enc survive from primary report observable ev_ps_001. However, ATT&CK subtechnique grounding (T1059.001) and execution tactic metadata are omitted. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+        },
+        {
+          "ablation_id": "A2_NO_EVIDENCE_FUSION",
+          "ablation_name": "Ablation: No Evidence Fusion Layer",
+          "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+          "delta_precision": null,
+          "delta_recall": null,
+          "delta_f1": null,
+          "notes": "Without Evidence Fusion, raw un-weighted evidence items are passed directly to the generator. Confidence reconciliation is bypassed, resulting in unvalidated model confidence. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+        },
+        {
+          "ablation_id": "A3_SINGLE_SOURCE_CTI",
+          "ablation_name": "Ablation: Single-Source CTI (ATT&CK Only)",
+          "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+          "delta_precision": null,
+          "delta_recall": null,
+          "delta_f1": null,
+          "notes": "Relying solely on ATT&CK knowledgebase without threat report observables yields generic process execution patterns without concrete encoded flag tokens, which may increase false-positive exposure on administrative commands. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+        },
+        {
+          "ablation_id": "A4_NO_MULTISOURCE_ENRICHMENT",
+          "ablation_name": "Ablation: Ticket Observables Only (No External Enrichment)",
+          "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+          "delta_precision": null,
+          "delta_recall": null,
+          "delta_f1": null,
+          "notes": "Restricting rule logic solely to ticket observables without external enrichment limits detection to the single IP from the ticket, which may reduce generalization/recall across diverse attack procedures. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+        }
+      ],
+      "source_contributions": [
+        {
+          "selection_id": "sel_image",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "powershell.exe",
+          "source_evidence_ids": [
+            "ev_ps_001"
+          ],
+          "source_dataset": "CTI_REPORT",
+          "contribution_category": "BEHAVIORAL_PREDICATE",
+          "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+          "survives_ablation": null,
+          "performance_impact": "[Hypothesized / Architectural] Restricts detection to PowerShell process execution, preventing unrelated CLI matches."
+        },
+        {
+          "selection_id": "sel_cmd",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-enc",
+          "source_evidence_ids": [
+            "ev_ps_001"
+          ],
+          "source_dataset": "CTI_REPORT",
+          "contribution_category": "BEHAVIORAL_PREDICATE",
+          "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+          "survives_ablation": null,
+          "performance_impact": "[Hypothesized / Architectural] Differentiates encoded adversarial payloads from standard administrative scripts."
+        },
+        {
+          "selection_id": "meta_technique",
+          "field": "attack_id",
+          "operator": "equals",
+          "value": "T1059.001",
+          "source_evidence_ids": [
+            "ev_ps_001"
+          ],
+          "source_dataset": "MITRE_ATTACK",
+          "contribution_category": "TECHNIQUE_METADATA",
+          "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+          "survives_ablation": null,
+          "performance_impact": "[Hypothesized / Architectural] Provides formal ATT&CK ontology grounding and SOC category classification."
+        }
+      ],
+      "reference_answer_comparison": {
+        "case_id": "case_01_powershell_encoded",
+        "reference_scenario_available": false,
+        "reference_status": "NOT_AVAILABLE",
+        "reference_technique_match": null,
+        "mitre_technique_expected": null,
+        "mitre_technique_generated": "T1059.001",
+        "matched_items": [],
+        "missing_items": [],
+        "expected_item_count": 0,
+        "matched_item_count": 0,
+        "behavioral_predicate_overlap": [],
+        "structured_alignment_score": null,
+        "leakage_boundary_status": "UNRESOLVED",
+        "leakage_boundary_verified": null,
+        "notes": "CTI-REALM benchmark focuses on Linux bash audit scenarios (AKS); no official Windows reference answer exists for T1059.001 PowerShell encoded commands."
+      },
+      "limitations": [
+        "HISTORICAL_LEAKAGE_STATUS_UNRESOLVED: Evaluated for diagnostic benchmarking; semantic exposure cannot be fully ruled out due to incomplete historical generation context.",
+        "Rule targets -enc; does not capture alternate PowerShell encoding flags (-EncodedCommand) without expansion."
+      ]
+    },
+    "case_02_scheduled_task": {
+      "case_id": "case_02_scheduled_task",
+      "rule_id": "e6eabe28-81a5-5597-b51c-cc81142b3172",
+      "evaluation_status": "PARTIALLY_EVALUATED",
+      "leakage_status": "UNRESOLVED",
+      "confusion_matrix": {
+        "tp": 2,
+        "fp": 1,
+        "tn": 2,
+        "fn": 0
+      },
+      "metrics": {
+        "precision": 0.666667,
+        "recall": 1.0,
+        "f1_score": 0.8,
+        "false_positive_rate": 0.333333,
+        "specificity": 0.666667,
+        "accuracy": 0.8,
+        "support_attack": 2,
+        "support_benign": 3,
+        "evaluated_event_count": 5,
+        "skipped_event_count": 0,
+        "errored_event_count": 0,
+        "unknown_label_count": 0
+      },
+      "predictions": [
+        {
+          "event_id": "bm_st_att_01",
+          "predicted_positive": true,
+          "ground_truth_label": "ATTACK",
+          "matched_predicates": [
+            "sel_schtasks",
+            "sel_create_flag"
+          ],
+          "classification": "TP"
+        },
+        {
+          "event_id": "bm_st_att_02",
+          "predicted_positive": true,
+          "ground_truth_label": "ATTACK",
+          "matched_predicates": [
+            "sel_schtasks",
+            "sel_create_flag"
+          ],
+          "classification": "TP"
+        },
+        {
+          "event_id": "bm_st_ben_01",
+          "predicted_positive": false,
+          "ground_truth_label": "BENIGN",
+          "matched_predicates": [
+            "sel_schtasks"
+          ],
+          "classification": "TN"
+        },
+        {
+          "event_id": "bm_st_ben_02",
+          "predicted_positive": false,
+          "ground_truth_label": "BENIGN",
+          "matched_predicates": [
+            "sel_schtasks"
+          ],
+          "classification": "TN"
+        },
+        {
+          "event_id": "bm_st_ben_03",
+          "predicted_positive": true,
+          "ground_truth_label": "BENIGN",
+          "matched_predicates": [
+            "sel_schtasks",
+            "sel_create_flag"
+          ],
+          "classification": "FP"
+        }
+      ],
+      "baselines": [
+        {
+          "baseline_id": "BASELINE_A_MINIMAL_IOC",
+          "baseline_name": "Minimal Binary Indicator (schtasks.exe)",
+          "description": "Matches execution of schtasks.exe binary without command line flag filtering.",
+          "status": "EVALUATED",
+          "metrics": {
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1_score": 0.571429,
+            "false_positive_rate": 1.0,
+            "specificity": 0.0,
+            "accuracy": 0.4,
+            "support_attack": 2,
+            "support_benign": 3,
+            "evaluated_event_count": 5,
+            "skipped_event_count": 0,
+            "errored_event_count": 0,
+            "unknown_label_count": 0
+          },
+          "confusion_matrix": {
+            "tp": 2,
+            "fp": 3,
+            "tn": 0,
+            "fn": 0
+          },
+          "comparison_notes": "Suffers severe false positive rate (FPR 1.0 on benchmark schtasks operations) due to lack of behavioral verb filtering."
+        },
+        {
+          "baseline_id": "BASELINE_B_UNGROUNDED_TICKET",
+          "baseline_name": "Ungrounded Ticket Observable Rule",
+          "description": "Literal case-sensitive match on 'schtasks.exe /create' without parameter tokenization.",
+          "status": "EVALUATED",
+          "metrics": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1_score": 0.666667,
+            "false_positive_rate": 0.0,
+            "specificity": 1.0,
+            "accuracy": 0.8,
+            "support_attack": 2,
+            "support_benign": 3,
+            "evaluated_event_count": 5,
+            "skipped_event_count": 0,
+            "errored_event_count": 0,
+            "unknown_label_count": 0
+          },
+          "confusion_matrix": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 3,
+            "fn": 1
+          },
+          "comparison_notes": "Fails to detect variations using mixed case (e.g. /Create) or alternate binary paths."
+        },
+        {
+          "baseline_id": "BASELINE_C_SIGMAHQ",
+          "baseline_name": "SigmaHQ Reference Heuristic (926192f4)",
+          "description": "Locally reconstructed heuristic approximating SigmaHQ community rule proc_creation_win_schtasks_creation.yml (ID: 926192f4-ae57-4b0c-9f89-8b29e0618063).",
+          "status": "SIGMAHQ_INSPIRED_REFERENCE_HEURISTIC",
+          "metrics": {
+            "precision": 0.666667,
+            "recall": 1.0,
+            "f1_score": 0.8,
+            "false_positive_rate": 0.333333,
+            "specificity": 0.666667,
+            "accuracy": 0.8,
+            "support_attack": 2,
+            "support_benign": 3,
+            "evaluated_event_count": 5,
+            "skipped_event_count": 0,
+            "errored_event_count": 0,
+            "unknown_label_count": 0
+          },
+          "confusion_matrix": {
+            "tp": 2,
+            "fp": 1,
+            "tn": 2,
+            "fn": 0
+          },
+          "comparison_notes": "Community rule heuristic achieves perfect recall on creation events, but triggers on administrative tasks (Office CTR) requiring operational tuning."
+        }
+      ],
+      "ablations": [
+        {
+          "ablation_id": "A0_FULL_SYSTEM",
+          "ablation_name": "Full System Pipeline",
+          "status": "EVALUATED",
+          "delta_precision": 0.0,
+          "delta_recall": 0.0,
+          "delta_f1": 0.0,
+          "notes": "Frozen reference pipeline: Multi-Source CTI + Retrieval + KG Expansion + Evidence Fusion + Grounded Compiler."
+        },
+        {
+          "ablation_id": "A1_NO_KG",
+          "ablation_name": "Ablation: No Knowledge Graph Traversal",
+          "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+          "delta_precision": null,
+          "delta_recall": null,
+          "delta_f1": null,
+          "notes": "Primary process and command line tokens survive from ticket observable ev_st_001. T1053.005 lineage lost. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+        },
+        {
+          "ablation_id": "A2_NO_EVIDENCE_FUSION",
+          "ablation_name": "Ablation: No Evidence Fusion Layer",
+          "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+          "delta_precision": null,
+          "delta_recall": null,
+          "delta_f1": null,
+          "notes": "Multi-evidence confidence weighting absent; detection predicate content is structurally hypothesized. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+        },
+        {
+          "ablation_id": "A3_SINGLE_SOURCE_CTI",
+          "ablation_name": "Ablation: Single-Source CTI (Binary Observables Only)",
+          "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+          "delta_precision": null,
+          "delta_recall": null,
+          "delta_f1": null,
+          "notes": "Without behavioral flag enrichment (/create), detection degrades to binary execution, which may increase false-positive exposure on administrative queries. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+        },
+        {
+          "ablation_id": "A4_NO_MULTISOURCE_ENRICHMENT",
+          "ablation_name": "Ablation: No Multi-Source Enrichment",
+          "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+          "delta_precision": null,
+          "delta_recall": null,
+          "delta_f1": null,
+          "notes": "Literal parameter matching without case-insensitive canonical normalization may reduce generalization/recall across varied creation syntax. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+        }
+      ],
+      "source_contributions": [
+        {
+          "selection_id": "sel_schtasks",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "schtasks.exe",
+          "source_evidence_ids": [
+            "ev_st_001"
+          ],
+          "source_dataset": "CTI_REPORT",
+          "contribution_category": "BEHAVIORAL_PREDICATE",
+          "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+          "survives_ablation": null,
+          "performance_impact": "[Hypothesized / Architectural] Scopes detection specifically to Windows Task Scheduler utility."
+        },
+        {
+          "selection_id": "sel_create_flag",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/create",
+          "source_evidence_ids": [
+            "ev_st_001"
+          ],
+          "source_dataset": "CTI_REPORT",
+          "contribution_category": "BEHAVIORAL_PREDICATE",
+          "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+          "survives_ablation": null,
+          "performance_impact": "[Hypothesized / Architectural] Isolates task persistence creation from benign administrative queries and deletions."
+        },
+        {
+          "selection_id": "meta_technique",
+          "field": "attack_id",
+          "operator": "equals",
+          "value": "T1053.005",
+          "source_evidence_ids": [
+            "ev_st_001"
+          ],
+          "source_dataset": "MITRE_ATTACK",
+          "contribution_category": "TECHNIQUE_METADATA",
+          "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+          "survives_ablation": null,
+          "performance_impact": "[Hypothesized / Architectural] Maps detection to ATT&CK Scheduled Task persistence technique."
+        }
+      ],
+      "reference_answer_comparison": {
+        "case_id": "case_02_scheduled_task",
+        "reference_scenario_available": false,
+        "reference_status": "NOT_AVAILABLE",
+        "reference_technique_match": null,
+        "mitre_technique_expected": null,
+        "mitre_technique_generated": "T1053.005",
+        "matched_items": [],
+        "missing_items": [],
+        "expected_item_count": 0,
+        "matched_item_count": 0,
+        "behavioral_predicate_overlap": [],
+        "structured_alignment_score": null,
+        "leakage_boundary_status": "UNRESOLVED",
+        "leakage_boundary_verified": null,
+        "notes": "CTI-REALM benchmark focuses on Linux bash audit scenarios (AKS); no official Windows reference answer exists for T1053.005 Scheduled Task creation."
+      },
+      "limitations": [
+        "HISTORICAL_LEAKAGE_STATUS_UNRESOLVED: Evaluated for diagnostic benchmarking; semantic exposure cannot be fully ruled out due to incomplete historical generation context.",
+        "Rule triggers on legitimate administrative Office ClickToRun scheduled task creations (FPR 0.33 on benchmark)."
+      ]
+    },
+    "case_03_c2_network_connection": {
+      "case_id": "case_03_c2_network_connection",
+      "rule_id": "f8e70299-37c4-51c7-b2bd-706858d449f4",
+      "evaluation_status": "PARTIALLY_EVALUATED",
+      "leakage_status": "UNRESOLVED",
+      "confusion_matrix": {
+        "tp": 2,
+        "fp": 0,
+        "tn": 2,
+        "fn": 0
+      },
+      "metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "accuracy": 1.0,
+        "support_attack": 2,
+        "support_benign": 2,
+        "evaluated_event_count": 4,
+        "skipped_event_count": 0,
+        "errored_event_count": 0,
+        "unknown_label_count": 0
+      },
+      "predictions": [
+        {
+          "event_id": "bm_c2_att_01",
+          "predicted_positive": true,
+          "ground_truth_label": "ATTACK",
+          "matched_predicates": [
+            "sel_dst_ip",
+            "sel_dst_port"
+          ],
+          "classification": "TP"
+        },
+        {
+          "event_id": "bm_c2_att_02",
+          "predicted_positive": true,
+          "ground_truth_label": "ATTACK",
+          "matched_predicates": [
+            "sel_dst_ip",
+            "sel_dst_port"
+          ],
+          "classification": "TP"
+        },
+        {
+          "event_id": "bm_c2_ben_01",
+          "predicted_positive": false,
+          "ground_truth_label": "BENIGN",
+          "matched_predicates": [
+            "sel_dst_port"
+          ],
+          "classification": "TN"
+        },
+        {
+          "event_id": "bm_c2_ben_02",
+          "predicted_positive": false,
+          "ground_truth_label": "BENIGN",
+          "matched_predicates": [],
+          "classification": "TN"
+        }
+      ],
+      "baselines": [
+        {
+          "baseline_id": "BASELINE_A_MINIMAL_IOC",
+          "baseline_name": "Direct C2 IP Match",
+          "description": "Matches destination IP 198.51.100.25 without port filtering.",
+          "status": "EVALUATED",
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "false_positive_rate": 0.0,
+            "specificity": 1.0,
+            "accuracy": 1.0,
+            "support_attack": 2,
+            "support_benign": 2,
+            "evaluated_event_count": 4,
+            "skipped_event_count": 0,
+            "errored_event_count": 0,
+            "unknown_label_count": 0
+          },
+          "confusion_matrix": {
+            "tp": 2,
+            "fp": 0,
+            "tn": 2,
+            "fn": 0
+          },
+          "comparison_notes": "Direct IP matching detects all connections to the C2 address across all ports."
+        },
+        {
+          "baseline_id": "BASELINE_B_UNGROUNDED_TICKET",
+          "baseline_name": "Ticket Endpoint Match (IP:Port)",
+          "description": "Matches destination IP 198.51.100.25 and port 443.",
+          "status": "EVALUATED",
+          "metrics": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1_score": 1.0,
+            "false_positive_rate": 0.0,
+            "specificity": 1.0,
+            "accuracy": 1.0,
+            "support_attack": 2,
+            "support_benign": 2,
+            "evaluated_event_count": 4,
+            "skipped_event_count": 0,
+            "errored_event_count": 0,
+            "unknown_label_count": 0
+          },
+          "confusion_matrix": {
+            "tp": 2,
+            "fp": 0,
+            "tn": 2,
+            "fn": 0
+          },
+          "comparison_notes": "Matches the full pipeline rule exactly for this concrete indicator case."
+        },
+        {
+          "baseline_id": "BASELINE_C_SIGMAHQ",
+          "baseline_name": "SigmaHQ Reference Heuristic",
+          "description": "Static SigmaHQ rule for specific ephemeral adversary C2 IP; community SigmaHQ does not maintain static rules for ephemeral adversary IPs.",
+          "status": "REFERENCE_RULE_NOT_AVAILABLE",
+          "metrics": null,
+          "confusion_matrix": null,
+          "comparison_notes": "SigmaHQ does not maintain static rules for transient adversary IP addresses; dynamic threat feed integration is standard."
+        }
+      ],
+      "ablations": [
+        {
+          "ablation_id": "A0_FULL_SYSTEM",
+          "ablation_name": "Full System Pipeline",
+          "status": "EVALUATED",
+          "delta_precision": 0.0,
+          "delta_recall": 0.0,
+          "delta_f1": 0.0,
+          "notes": "Frozen reference pipeline: Multi-Source CTI + Retrieval + KG Expansion + Evidence Fusion + Grounded Compiler."
+        },
+        {
+          "ablation_id": "A1_NO_KG",
+          "ablation_name": "Ablation: No Knowledge Graph Traversal",
+          "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+          "delta_precision": null,
+          "delta_recall": null,
+          "delta_f1": null,
+          "notes": "Concrete network observable (198.51.100.25:443) originates directly from DigitalSide IOC feed. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+        },
+        {
+          "ablation_id": "A2_NO_EVIDENCE_FUSION",
+          "ablation_name": "Ablation: No Evidence Fusion Layer",
+          "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+          "delta_precision": null,
+          "delta_recall": null,
+          "delta_f1": null,
+          "notes": "Evidence fusion verified IP confidence (1.0). Omitting fusion leaves confidence uncalibrated. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+        },
+        {
+          "ablation_id": "A3_SINGLE_SOURCE_CTI",
+          "ablation_name": "Ablation: Single-Source CTI (MITRE ATT&CK Only)",
+          "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+          "delta_precision": null,
+          "delta_recall": null,
+          "delta_f1": null,
+          "notes": "ATT&CK contains no concrete network IOCs. Omitting DigitalSide would remove the concrete IOC used by the current rule. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+        },
+        {
+          "ablation_id": "A4_NO_MULTISOURCE_ENRICHMENT",
+          "ablation_name": "Ablation: No Multi-Source Enrichment",
+          "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+          "delta_precision": null,
+          "delta_recall": null,
+          "delta_f1": null,
+          "notes": "Single-feed network IOC without secondary threat validation. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+        }
+      ],
+      "source_contributions": [
+        {
+          "selection_id": "sel_ip",
+          "field": "DestinationIp",
+          "operator": "equals",
+          "value": "198.51.100.25",
+          "source_evidence_ids": [
+            "ev_ip_002"
+          ],
+          "source_dataset": "DIGITALSIDE_IOC",
+          "contribution_category": "CONCRETE_IOC",
+          "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+          "survives_ablation": null,
+          "performance_impact": "[Hypothesized / Architectural] Indispensable indicator for network egress detection; cannot be inferred from generic ATT&CK."
+        },
+        {
+          "selection_id": "sel_port",
+          "field": "DestinationPort",
+          "operator": "equals",
+          "value": 443,
+          "source_evidence_ids": [
+            "ev_ip_002"
+          ],
+          "source_dataset": "DIGITALSIDE_IOC",
+          "contribution_category": "CONCRETE_IOC",
+          "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+          "survives_ablation": null,
+          "performance_impact": "[Hypothesized / Architectural] Constrains match to HTTPS egress channel."
+        },
+        {
+          "selection_id": "meta_technique",
+          "field": "attack_id",
+          "operator": "equals",
+          "value": "T1071.001",
+          "source_evidence_ids": [
+            "ev_ip_002"
+          ],
+          "source_dataset": "MITRE_ATTACK",
+          "contribution_category": "TECHNIQUE_METADATA",
+          "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+          "survives_ablation": null,
+          "performance_impact": "[Hypothesized / Architectural] Categorizes traffic as Application Layer Web Protocol C2."
+        }
+      ],
+      "reference_answer_comparison": {
+        "case_id": "case_03_c2_network_connection",
+        "reference_scenario_available": false,
+        "reference_status": "NOT_AVAILABLE",
+        "reference_technique_match": null,
+        "mitre_technique_expected": null,
+        "mitre_technique_generated": "T1071.001",
+        "matched_items": [],
+        "missing_items": [],
+        "expected_item_count": 0,
+        "matched_item_count": 0,
+        "behavioral_predicate_overlap": [],
+        "structured_alignment_score": null,
+        "leakage_boundary_status": "UNRESOLVED",
+        "leakage_boundary_verified": null,
+        "notes": "Case 03 was compiled from DigitalSide IOC feed entry; CTI-REALM benchmark contains no matching network IOC scenario."
+      },
+      "limitations": [
+        "HISTORICAL_LEAKAGE_STATUS_UNRESOLVED: Evaluated for diagnostic benchmarking; semantic exposure cannot be fully ruled out due to incomplete historical generation context.",
+        "Evaluated on controlled network testbed; empirical telemetry devicenetworkevents.jsonl absent from repository cache."
+      ]
+    }
+  },
+  "executed_at": "2026-10-19T03:00:49.846982+00:00"
+}

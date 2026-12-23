@@ -1,0 +1,103 @@
+{
+  "manifest_sha256": "35e357a10498987c76c7b72d06663d09777abaf5628bae6ee43b541c30bdc571",
+  "methodology_version": "task03j_e1_brgdg_v1",
+  "case_id": "syn_07_startup_folder_drop",
+  "config": "M3",
+  "batch_id": "batch_01",
+  "request_sha256": "af1295cddc792c0b5a04a241dbdfbfa38c5e5df23df2b37ba1cf881970dc4e98",
+  "canonical_registry_sha256": "2ee3266bb20fa102eab6133c76344eee95d80af6c0946f3304e1b08f9227e1c1",
+  "alias_map_sha256": "9fb4b25d8da9c31420d7e500b27d6ee5e7bec7a7932b018d4aa57ad061dd37e6",
+  "requirement_bundle_sha256": "8b20da87d7357d3defe52912073e8c04a11e60941b08ffb88dabed55ef259a4a",
+  "response_sha256": "d5dbf10cb65c4572bcdc34157401e20cf652c71313778c84ee4bd03bd8dae313",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "terminal_outcome": "BEHAVIORAL_REJECTION",
+  "result": {
+    "methodology_version": "task03j_e1_brgdg_v1",
+    "overall_status": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "terminal_outcome": "BEHAVIORAL_REJECTION",
+    "failure_category": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_e1_brgdg_v1",
+      "c0_accepted": true,
+      "verified_structural_coverage": false,
+      "verified_evidence_support": false,
+      "original_incident_coverage": "PARTIAL_REDUCED_SCOPE",
+      "generated_objective_consistency": "UNRESOLVED_OR_OVERCLAIM_DETECTED",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_PENDING_REVIEW",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01"
+      ],
+      "parent_path_only_requirement_ids": [],
+      "unresolved_model_requirement_ids": [],
+      "resolved_reference_ids": [
+        "strategy:DET0365"
+      ],
+      "violations": [
+        "UNRESOLVED_GENERATED_OBJECTIVE_NO_EXTRACTABLE_TOKENS"
+      ],
+      "scope_diagnostics": [
+        "OBJECTIVE_UNRESOLVED_NO_EXTRACTABLE_TOKENS"
+      ]
+    },
+    "sigma_yaml": null,
+    "final_spec_dict": {
+      "ticket_id": "syn_07_startup_folder_drop",
+      "evidence_bundle_id": "task03je1_syn_07_startup_folder_drop",
+      "title": "Startup Folder Persistence File Drop",
+      "detection_objective": "Detect file drop into Windows Startup folder by a process.",
+      "log_source": {
+        "category": "file_event",
+        "product": "windows"
+      },
+      "required_fields": [
+        "Image",
+        "TargetFilename"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "beh_9bb4d6b30048",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\powershell.exe",
+          "evidence_ids": [
+            "obs-syn07_gen_02",
+            "relationship--fe86edf0-d69f-48bc-bdb7-7fd8a8dbcb82"
+          ]
+        },
+        {
+          "selection_id": "beh_9112e25d1e04",
+          "field": "TargetFilename",
+          "operator": "contains",
+          "value": "\\Start Menu\\Programs\\Startup\\",
+          "evidence_ids": [
+            "obs-syn07_gen_02",
+            "relationship--25d44b9e-3645-4fe7-96b0-3c2c31b90ac0"
+          ]
+        }
+      ],
+      "condition": "(beh_9bb4d6b30048 and beh_9112e25d1e04)",
+      "evidence_ids": [
+        "obs-syn07_gen_02",
+        "relationship--25d44b9e-3645-4fe7-96b0-3c2c31b90ac0",
+        "relationship--fe86edf0-d69f-48bc-bdb7-7fd8a8dbcb82"
+      ],
+      "validated_confidence": 0.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ]
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [
+      "UNRESOLVED_GENERATED_OBJECTIVE_NO_EXTRACTABLE_TOKENS"
+    ],
+    "generated_objective": "Detect file drop into Windows Startup folder by a process."
+  }
+}

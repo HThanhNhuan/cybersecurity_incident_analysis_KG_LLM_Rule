@@ -1,0 +1,135 @@
+{
+  "manifest_sha256": "e944ef14ed95d5ad160bedc54444bbaa3ec0d194d227cfe9314616328dc71127",
+  "methodology_version": "task03j_e2_brgdg_v1",
+  "case_id": "syn_01_certutil_decode",
+  "config": "M2_B",
+  "batch_id": "batch_03",
+  "request_sha256": "c7c23e770c7c25e208fb75ad2d217566e5388e4ba392c4c676fa65a9113f35b5",
+  "canonical_registry_sha256": "2703bebfafdcc113eb5dd6da71c3f338d52156fe0801c1a3ce6961b26961e32e",
+  "alias_map_sha256": "fbd7467b4d9bb710fbdc951f0ab0c03d183625e81bea9dfbe0f8f324de5fb317",
+  "requirement_bundle_sha256": "2d570c1888f9d51f5e5aeb21ffc1c03c64bc9fd3f880c472fd6e897f37e6adb4",
+  "response_sha256": "9fd22db0d29d6ce4ac73aa60509a23d9f88fe2077bde2ff7adab506dc44b1f09",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "terminal_outcome": "BEHAVIORAL_REJECTION",
+  "result": {
+    "methodology_version": "task03j_e2_brgdg_v1",
+    "overall_status": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "terminal_outcome": "BEHAVIORAL_REJECTION",
+    "failure_category": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_e2_brgdg_v1",
+      "c0_accepted": true,
+      "verified_structural_coverage": false,
+      "verified_evidence_support": false,
+      "original_incident_coverage": "PARTIAL_REDUCED_SCOPE",
+      "generated_objective_consistency": "CONSISTENT",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_PENDING_REVIEW",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01",
+        "REQ_02"
+      ],
+      "parent_path_only_requirement_ids": [],
+      "unresolved_model_requirement_ids": [],
+      "resolved_reference_ids": [
+        "analytic:AN0767",
+        "relationship--06f8a778-eebf-4d73-86d3-6ebdbf94ce46",
+        "relationship--0f5462cb-ac39-49d1-848e-aefaaab321e3",
+        "relationship--48148fb9-6a21-4c66-83e3-c3f6ef72d392",
+        "relationship--566d783a-2d86-4b9a-8ca0-5013de5f7fb4",
+        "relationship--5918cee6-c2f1-41be-ab96-36f3d17e5293",
+        "relationship--67469b79-67e2-4932-9776-b09a82871723",
+        "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+        "relationship--94f5837a-6e62-4402-ad2e-b7ef7f3c60d9",
+        "relationship--a53879ca-2185-42ea-84de-823878fb871d",
+        "relationship--a6ddb76d-4317-4cfd-9e1d-57d8a0c5fb21",
+        "relationship--d7702458-8b9d-49e8-a494-b5d87681f2c5",
+        "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b",
+        "relationship--fa22812f-01a4-420a-be11-7cb5822026e5"
+      ],
+      "violations": [
+        "MODEL_REQUIREMENT_ID_COLLISION:REQ_02"
+      ],
+      "scope_diagnostics": []
+    },
+    "sigma_yaml": null,
+    "final_spec_dict": {
+      "ticket_id": "syn_01_certutil_decode",
+      "evidence_bundle_id": "task03je2_syn_01_certutil_decode",
+      "title": "Certutil Base64 Payload Decoding",
+      "detection_objective": "Detect process creation events where certutil.exe is executed with a command line containing '-decode'.",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "beh_2c33360de8ac",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-decode",
+          "evidence_ids": [
+            "obs-syn01_gen_01",
+            "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17"
+          ]
+        },
+        {
+          "selection_id": "beh_a4b78424b965",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\certutil.exe",
+          "evidence_ids": [
+            "obs-syn01_gen_01",
+            "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17"
+          ]
+        },
+        {
+          "selection_id": "beh_771426688a02",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-decode",
+          "evidence_ids": [
+            "obs-syn01_gen_02",
+            "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17"
+          ]
+        },
+        {
+          "selection_id": "beh_caa283164dd7",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\certutil.exe",
+          "evidence_ids": [
+            "obs-syn01_gen_02",
+            "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17"
+          ]
+        }
+      ],
+      "condition": "(beh_2c33360de8ac and beh_a4b78424b965) or (beh_771426688a02 and beh_caa283164dd7)",
+      "evidence_ids": [
+        "obs-syn01_gen_01",
+        "obs-syn01_gen_02",
+        "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17"
+      ],
+      "validated_confidence": 0.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ]
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [
+      "MODEL_REQUIREMENT_ID_COLLISION:REQ_02"
+    ],
+    "generated_objective": "Detect process creation events where certutil.exe is executed with a command line containing '-decode'."
+  }
+}

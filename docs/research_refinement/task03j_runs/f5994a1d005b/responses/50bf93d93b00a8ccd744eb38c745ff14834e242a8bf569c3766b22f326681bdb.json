@@ -1,0 +1,48 @@
+{
+  "transport_status": "OK",
+  "inference_latency_seconds": 115.0,
+  "prompt_eval_count": 2992,
+  "eval_count": 605,
+  "done_reason": "stop",
+  "content": "{\"abstain\":false,\"predicate_groups\":[[\"C01\",\"C02\"]],\"requirement_to_candidate_mappings\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C02\"]},{\"requirement_id\":\"REQ_02\",\"candidate_aliases\":[\"C01\"]}],\"selected_aliases\":[\"C01\",\"C02\"],\"unsupported_or_unresolved_requirements\":[]}",
+  "raw_response": {
+    "model": "gpt-oss:20b",
+    "created_at": "2026-12-07T14:58:53.6993104Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"abstain\":false,\"predicate_groups\":[[\"C01\",\"C02\"]],\"requirement_to_candidate_mappings\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C02\"]},{\"requirement_id\":\"REQ_02\",\"candidate_aliases\":[\"C01\"]}],\"selected_aliases\":[\"C01\",\"C02\"],\"unsupported_or_unresolved_requirements\":[]}",
+      "thinking": "We need to produce JSON with required fields. We have candidate_registry with two aliases C01 and C02. Both have support. Constraint compatibility: observation_branch_feasible true. We need to produce predicate_groups: DNF over candidate aliases. Must pair C01 and C02 within same observation. So predicate group could be [\"C01\",\"C02\"] as one group. Since same observation, AND within group. So predicate_groups = [[\"C01\",\"C02\"]]. required_detection_claims: list of executable conditions required by selected predicate_groups. That would be the conditions: C01: CommandLine contains .dll; C02: Image endswith \\rundll32.exe. So required_detection_claims = [\"C01\",\"C02\"]? But spec: required_detection_claims must list ONLY the executable conditions required by your selected predicate_groups. So list of alias names? Probably alias names. So [\"C01\",\"C02\"].\n\nContextual_notes: background info. We can include explanation of detection objective: rundll32 loading dll from temp. Provide notes.\n\ngraph_evidence_used: we have graph_evidence G01 and G02. Are they used? The detection uses graph evidence? The candidate predicates don't rely on graph. But we can still say graph evidence used? The instruction: set graph_evidence_used=true and cite Gxx aliases ONLY if graph_evidence is present and used; otherwise false. We are not using graph evidence. So graph_evidence_used=false, graph_evidence_aliases=[].\n\nRationale: explain selection.\n\nLimitations: mention that detection may miss if rundll32 used with other args, or if dll not .dll etc.\n\nabstain: false.\n\nincident_analysis_summary: summarize core behavioral requirements: rundll32.exe invoked with .dll argument from temp directory.\n\ndetection_objective: detect rundll32.exe loading .dll from temp.\n\nrequired_detection_claims: as above.\n\ncontextual_notes: include references to ATT&CK T1218.011 etc.\n\npredicate_groups: as above.\n\nreference_knowledge_utilization: maybe list references used? We can include list of reference ids? But spec: field exists. We can include array of reference ids used: maybe [\"T1218.011\",\"AN1095\",\"AN0012\"].\n\ngraph_evidence_used: false.\n\ngraph_evidence_aliases: [].\n\ngraph_evidence_utilization: maybe empty.\n\nrationale: concise.\n\nlimitations_or_abstention: mention potential false positives.\n\nabstain: false.\n\nLet's craft JSON."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 114990187400,
+    "load_duration": 5626000,
+    "prompt_eval_count": 2992,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 54053581000,
+    "eval_count": 605,
+    "eval_duration": 60851646000
+  },
+  "manifest_sha256": "f5994a1d005baff8aa977c6e41b5faf999b7e937d162d9f5f011d165cce4ce79",
+  "methodology_version": "task03j_a_brgdg_v2",
+  "runtime_config": {
+    "provider": "ollama_local",
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "tags_endpoint": "http://127.0.0.1:11434/api/tags",
+    "model": "gpt-oss:20b",
+    "pinned_model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "temperature": 0.0,
+    "num_gpu": 0,
+    "num_ctx": 16384,
+    "num_predict": 6144,
+    "http_timeout_seconds": 1800.0,
+    "retries": 0,
+    "fallback": false,
+    "automatic_repair": false
+  },
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "request_sha256": "8b087efdd5c5d60589a37fc2dc9f7393f23746e6085930e451bc9bb54b767339",
+  "alias_map_sha256": "aebb828fccb42a0025f681c5d6d69644b0361c4d15548adb320dbd585f80c343",
+  "response_content_sha256": "13814deb8290532a066a7a20a6ac8bb44a45c7a65f32cf3f1af43f0cd8870a90"
+}

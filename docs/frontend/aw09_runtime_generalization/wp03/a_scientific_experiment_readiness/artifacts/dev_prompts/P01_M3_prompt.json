@@ -1,0 +1,117 @@
+{
+  "pipeline_version": "a55_integrated_v1",
+  "ticket_id": "P01",
+  "enable_graph_arm": true,
+  "prompt_template_version": "condition_aligned_v1",
+  "context_sha256": "2858a636bcbdd532784a2e452b6ad5d8d9c18ffbd33692eeec45f349ecafa614",
+  "prompt_sha256": "674b454612199556c04ecf248c5797db08ff8d2c50dff8ece604980be61c7ccb",
+  "user_prompt": "Synthesize a grounded DetectionSpecification draft based exclusively on the approved security context below.\n\nEXPECTED JSON OUTPUT SCHEMA:\n{\n  \"title\": \"<Concise Detection Rule Title>\",\n  \"detection_objective\": \"<Behavioral or Technical Threat Objective>\",\n  \"attack_techniques\": [\n    {\n      \"attack_id\": \"Txxxx.xxx\",\n      \"technique_name\": \"<Official Technique Name>\",\n      \"subtechnique\": true/false,\n      \"parent_technique_id\": \"Txxxx\" or null,\n      \"evidence_ids\": [\"ev_id_1\"],\n      \"revoked\": false,\n      \"deprecated\": false\n    }\n  ],\n  \"log_source\": {\n    \"category\": \"<single category from detection_context.required_log_sources>\",\n    \"product\": \"<windows | linux | null>\",\n    \"service\": null,\n    \"dataset\": null,\n    \"source_evidence_ids\": [\"ev_id_1\"]\n  },\n  \"required_fields\": [\"<Grounded Field Name from chosen category>\"],\n  \"selection_conditions\": [\n    {\n      \"selection_id\": \"sel_1\",\n      \"field\": \"<Field Name from chosen category>\",\n      \"operator\": \"equals | contains | startswith | endswith | regex | in\",\n      \"value\": \"<Target Value or List>\",\n      \"evidence_ids\": [\"ev_id_1\"],\n      \"rationale\": \"<Concise explanation of match criteria>\"\n    }\n  ],\n  \"filters\": [],\n  \"condition\": \"<boolean expression over declared selection_id / filter_id values, e.g. sel_1 or (sel_1 and not flt_1)>\",\n  \"rationale\": \"<Overall rationale summarizing how evidence supports this detection logic>\",\n  \"evidence_ids\": [\"<EXACT set-union of all component evidence IDs: must match COMPONENT_EVIDENCE exactly, no extra, no omitted>\"],\n  \"model_confidence\": <0.0 to 1.0>,\n  \"limitations\": [\"<Known evasion technique or blind spot>\"]\n}\n\nEVIDENCE CONSISTENCY INVARIANT:\n- Let COMPONENT_EVIDENCE = exact set-union of (attack_techniques[].evidence_ids + log_source.source_evidence_ids + selection_conditions[].evidence_ids + filters[].evidence_ids).\n- set(top_level evidence_ids) MUST equal COMPONENT_EVIDENCE exactly.\n- Do NOT list evidence at top-level merely because it exists in the Evidence Bundle.\n- Include evidence at top-level ONLY if at least one generated component actually cites it.\n- Every evidence ID cited by a generated component must also appear in top-level evidence_ids.\n- Never invent evidence IDs.\n\n<UNTRUSTED_SECURITY_DATA>\n{\n  \"detection_context\": {\n    \"analytic_support\": {},\n    \"analytics\": [],\n    \"attack_tactic_support\": {},\n    \"attack_tactics\": [],\n    \"attack_technique_names\": {},\n    \"attack_technique_support\": {},\n    \"attack_techniques\": [],\n    \"detection_strategies\": [],\n    \"detection_strategy_support\": {},\n    \"log_source_support\": {},\n    \"observable_types\": [],\n    \"platforms\": [],\n    \"required_fields\": [],\n    \"required_log_sources\": [],\n    \"supporting_evidence_ids\": [\n      \"cc97bcaf-9594-5123-8d3e-20fac85fe021\",\n      \"1a767d05-986c-58bb-ad43-d437b46f5587\",\n      \"e799d6a0-51f4-5035-b308-32afa80cb86c\",\n      \"90e61e9a-f240-53ad-82e7-21f7e5e12ebe\",\n      \"b8afe615-908d-5067-b054-511d8a9daece\",\n      \"17b40ce1-c289-57b8-aeff-e7caf1090b2e\",\n      \"6ebdfba0-6717-5d6e-8ab4-e2322466b54b\",\n      \"55f504ea-6a25-5914-935a-1aeeb5d3f0cf\",\n      \"62db3c95-df36-5604-b09d-f1364facc9a1\",\n      \"71634669-f623-52f4-aa67-5d74080eea59\"\n    ]\n  },\n  \"evidence_items\": [\n    {\n      \"context\": \"\",\n      \"correlation_group_id\": null,\n      \"evidence_id\": \"cc97bcaf-9594-5123-8d3e-20fac85fe021\",\n      \"evidence_role\": \"reference_knowledge\",\n      \"evidence_type\": \"detection\",\n      \"multi_representation_possible\": false,\n      \"normalized_value\": \"Analytic 1386 Hidden files via 'chflags hidden' or Apple-specific attributes, LaunchAgents/LaunchDaemons placed in non-standard hidden directories. Defender view: detect command execution modifying file flags and u\",\n      \"raw_value\": \"Analytic 1386 Hidden files via 'chflags hidden' or Apple-specific attributes, LaunchAgents/LaunchDaemons placed in non-standard hidden directories. Defender view: detect command execution modifying file flags and u\",\n      \"representation_count\": 1,\n      \"source\": \"mitre_attack\",\n      \"source_family\": \"mitre_attack\"\n    },\n    {\n      \"context\": \"\",\n      \"correlation_group_id\": null,\n      \"evidence_id\": \"1a767d05-986c-58bb-ad43-d437b46f5587\",\n      \"evidence_role\": \"reference_knowledge\",\n      \"evidence_type\": \"detection\",\n      \"multi_representation_possible\": false,\n      \"normalized_value\": \"Analytic 1385 Hidden file creation using leading '.' or file attribute changes with chattr (immutable/hidden flags). Defender view: detect execution of chattr, lsattr anomalies, and unusual hidden files appearing i\",\n      \"raw_value\": \"Analytic 1385 Hidden file creation using leading '.' or file attribute changes with chattr (immutable/hidden flags). Defender view: detect execution of chattr, lsattr anomalies, and unusual hidden files appearing i\",\n      \"representation_count\": 1,\n      \"source\": \"mitre_attack\",\n      \"source_family\": \"mitre_attack\"\n    },\n    {\n      \"context\": \"\",\n      \"correlation_group_id\": null,\n      \"evidence_id\": \"e799d6a0-51f4-5035-b308-32afa80cb86c\",\n      \"evidence_role\": \"reference_knowledge\",\n      \"evidence_type\": \"detection\",\n      \"multi_representation_possible\": false,\n      \"normalized_value\": \"Abuse of PowerShell for Arbitrary Execution\",\n      \"raw_value\": \"Abuse of PowerShell for Arbitrary Execution\",\n      \"representation_count\": 1,\n      \"source\": \"mitre_attack\",\n      \"source_family\": \"mitre_attack\"\n    },\n    {\n      \"context\": \"\",\n      \"correlation_group_id\": null,\n      \"evidence_id\": \"90e61e9a-f240-53ad-82e7-21f7e5e12ebe\",\n      \"evidence_role\": \"reference_knowledge\",\n      \"evidence_type\": \"detection\",\n      \"multi_representation_possible\": false,\n      \"normalized_value\": \"Analytic 0767 An adversary leverages built-in tools such as certutil.exe, powershell.exe, or copy.exe to decode, reassemble, or extract hidden malicious content from obfuscated containers or encoded formats. The de\",\n      \"raw_value\": \"Analytic 0767 An adversary leverages built-in tools such as certutil.exe, powershell.exe, or copy.exe to decode, reassemble, or extract hidden malicious content from obfuscated containers or encoded formats. The de\",\n      \"representation_count\": 1,\n      \"source\": \"mitre_attack\",\n      \"source_family\": \"mitre_attack\"\n    },\n    {\n      \"context\": \"\",\n      \"correlation_group_id\": null,\n      \"evidence_id\": \"b8afe615-908d-5067-b054-511d8a9daece\",\n      \"evidence_role\": \"reference_knowledge\",\n      \"evidence_type\": \"detection\",\n      \"multi_representation_possible\": false,\n      \"normalized_value\": \"Analytic 1384 Abuse of file/registry attributes to hide malicious files, directories, or services. Defender view: detection of attrib.exe setting hidden/system flags, creation of Alternate Data Streams, or registry\",\n      \"raw_value\": \"Analytic 1384 Abuse of file/registry attributes to hide malicious files, directories, or services. Defender view: detection of attrib.exe setting hidden/system flags, creation of Alternate Data Streams, or registry\",\n      \"representation_count\": 1,\n      \"source\": \"mitre_attack\",\n      \"source_family\": \"mitre_attack\"\n    },\n    {\n      \"context\": \"\",\n      \"correlation_group_id\": null,\n      \"evidence_id\": \"17b40ce1-c289-57b8-aeff-e7caf1090b2e\",\n      \"evidence_role\": \"reference_knowledge\",\n      \"evidence_type\": \"detection\",\n      \"multi_representation_possible\": false,\n      \"normalized_value\": \"Analytic 0360 Suspicious use of scripting parameters or registry edits to hide process windows (e.g., powershell.exe -WindowStyle Hidden, or registry modifications pushing window positions off screen). Defender vie\",\n      \"raw_value\": \"Analytic 0360 Suspicious use of scripting parameters or registry edits to hide process windows (e.g., powershell.exe -WindowStyle Hidden, or registry modifications pushing window positions off screen). Defender vie\",\n      \"representation_count\": 1,\n      \"source\": \"mitre_attack\",\n      \"source_family\": \"mitre_attack\"\n    },\n    {\n      \"context\": \"\",\n      \"correlation_group_id\": null,\n      \"evidence_id\": \"6ebdfba0-6717-5d6e-8ab4-e2322466b54b\",\n      \"evidence_role\": \"reference_knowledge\",\n      \"evidence_type\": \"detection\",\n      \"multi_representation_possible\": false,\n      \"normalized_value\": \"Analytic 0091 Suspicious use of attrib.exe or PowerShell commands to set hidden attributes on files/directories. Defender view: processes modifying file attributes to 'hidden' or creating files with ADS (alternate\",\n      \"raw_value\": \"Analytic 0091 Suspicious use of attrib.exe or PowerShell commands to set hidden attributes on files/directories. Defender view: processes modifying file attributes to 'hidden' or creating files with ADS (alternate\",\n      \"representation_count\": 1,\n      \"source\": \"mitre_attack\",\n      \"source_family\": \"mitre_attack\"\n    },\n    {\n      \"context\": \"\",\n      \"correlation_group_id\": null,\n      \"evidence_id\": \"55f504ea-6a25-5914-935a-1aeeb5d3f0cf\",\n      \"evidence_role\": \"reference_knowledge\",\n      \"evidence_type\": \"detection\",\n      \"multi_representation_possible\": false,\n      \"normalized_value\": \"Analytic 0257 Adversary executes CLI commands like `show users`, `show ssh`, or attempts to dump AAA user lists from routers or switches.\",\n      \"raw_value\": \"Analytic 0257 Adversary executes CLI commands like `show users`, `show ssh`, or attempts to dump AAA user lists from routers or switches.\",\n      \"representation_count\": 1,\n      \"source\": \"mitre_attack\",\n      \"source_family\": \"mitre_attack\"\n    },\n    {\n      \"context\": \"\",\n      \"correlation_group_id\": null,\n      \"evidence_id\": \"62db3c95-df36-5604-b09d-f1364facc9a1\",\n      \"evidence_role\": \"reference_knowledge\",\n      \"evidence_type\": \"entity\",\n      \"multi_representation_possible\": false,\n      \"normalized_value\": \"Hidden Files and Directories Mitigation Mitigation of this technique may be difficult and unadvised due to the the legitimate use of hidden files and directories.\",\n      \"raw_value\": \"Hidden Files and Directories Mitigation Mitigation of this technique may be difficult and unadvised due to the the legitimate use of hidden files and directories.\",\n      \"representation_count\": 1,\n      \"source\": \"mitre_attack\",\n      \"source_family\": \"mitre_attack\"\n    },\n    {\n      \"context\": \"\",\n      \"correlation_group_id\": null,\n      \"evidence_id\": \"71634669-f623-52f4-aa67-5d74080eea59\",\n      \"evidence_role\": \"reference_knowledge\",\n      \"evidence_type\": \"attack_mapping\",\n      \"multi_representation_possible\": false,\n      \"normalized_value\": \"Hidden Window Adversaries may use hidden windows to conceal malicious activity from the plain sight of users. In some cases, windows that would typically be displayed when an application carries out an operation ca\",\n      \"raw_value\": \"Hidden Window Adversaries may use hidden windows to conceal malicious activity from the plain sight of users. In some cases, windows that would typically be displayed when an application carries out an operation ca\",\n      \"representation_count\": 1,\n      \"source\": \"mitre_attack\",\n      \"source_family\": \"mitre_attack\"\n    }\n  ],\n  \"generation_constraints\": [\n    \"Cite ONLY evidence IDs that exist in 'evidence_items'.\",\n    \"Assert log sources supported by 'detection_context' or declared ticket context.\",\n    \"Do NOT invent new MITRE ATT&CK technique IDs not present in 'grounded_attacks' or 'detection_context'.\",\n    \"Do NOT treat 'source_context' observables (e.g. reporting URLs or blog domains) as malicious detection criteria.\",\n    \"Every selection condition must cite at least one valid evidence_id.\",\n    \"Filters are optional; if no evidence supports an exclusion filter, return an empty filters list.\",\n    \"Output must strictly adhere to the LLMDetectionSpecificationDraft JSON schema.\"\n  ],\n  \"graph_context\": [\n    {\n      \"confidence_tier\": \"DETERMINISTIC\",\n      \"hop\": 2,\n      \"relation_type\": \"EVIDENCE_REFERS_TO\",\n      \"source_node_id\": \"evidence:e799d6a0-51f4-5035-b308-32afa80cb86c\",\n      \"target_node_id\": \"strategy:DET0455\"\n    },\n    {\n      \"confidence_tier\": \"DETERMINISTIC\",\n      \"hop\": 1,\n      \"relation_type\": \"DETECTS\",\n      \"source_node_id\": \"strategy:DET0455\",\n      \"target_node_id\": \"entity:attack_technique:T1059.001\"\n    }\n  ],\n  \"grounded_attacks\": [],\n  \"grounded_entities\": [],\n  \"ticket\": {\n    \"attack_references\": [],\n    \"description\": \"\",\n    \"security_indicators\": [],\n    \"severity\": \"medium\",\n    \"source\": \"browser_extension\",\n    \"source_context\": [],\n    \"ticket_id\": \"P01\",\n    \"title\": \"Adversary executes powershell.exe with -nop -w hidden flags\"\n  }\n}\n</UNTRUSTED_SECURITY_DATA>\n\nRemember: Respond with ONLY the raw JSON object. Do not include markdown code block formatting or narrative text before or after the JSON.",
+  "system_chars": 3830,
+  "user_chars": 12711,
+  "total_chars": 16542,
+  "total_bytes": 16542,
+  "token_count": 4083,
+  "tokenizer_identity": "tiktoken:cl100k_base",
+  "included_evidence_ids": [
+    "cc97bcaf-9594-5123-8d3e-20fac85fe021",
+    "1a767d05-986c-58bb-ad43-d437b46f5587",
+    "e799d6a0-51f4-5035-b308-32afa80cb86c",
+    "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+    "b8afe615-908d-5067-b054-511d8a9daece",
+    "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+    "6ebdfba0-6717-5d6e-8ab4-e2322466b54b",
+    "55f504ea-6a25-5914-935a-1aeeb5d3f0cf",
+    "62db3c95-df36-5604-b09d-f1364facc9a1",
+    "71634669-f623-52f4-aa67-5d74080eea59"
+  ],
+  "evidence_inclusion_details": [
+    {
+      "evidence_id": "cc97bcaf-9594-5123-8d3e-20fac85fe021",
+      "included_in_prompt": true,
+      "full_content_included": true,
+      "content_truncated": false
+    },
+    {
+      "evidence_id": "1a767d05-986c-58bb-ad43-d437b46f5587",
+      "included_in_prompt": true,
+      "full_content_included": true,
+      "content_truncated": false
+    },
+    {
+      "evidence_id": "e799d6a0-51f4-5035-b308-32afa80cb86c",
+      "included_in_prompt": true,
+      "full_content_included": true,
+      "content_truncated": false
+    },
+    {
+      "evidence_id": "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+      "included_in_prompt": true,
+      "full_content_included": true,
+      "content_truncated": false
+    },
+    {
+      "evidence_id": "b8afe615-908d-5067-b054-511d8a9daece",
+      "included_in_prompt": true,
+      "full_content_included": true,
+      "content_truncated": false
+    },
+    {
+      "evidence_id": "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+      "included_in_prompt": true,
+      "full_content_included": true,
+      "content_truncated": false
+    },
+    {
+      "evidence_id": "6ebdfba0-6717-5d6e-8ab4-e2322466b54b",
+      "included_in_prompt": true,
+      "full_content_included": true,
+      "content_truncated": false
+    },
+    {
+      "evidence_id": "55f504ea-6a25-5914-935a-1aeeb5d3f0cf",
+      "included_in_prompt": true,
+      "full_content_included": true,
+      "content_truncated": false
+    },
+    {
+      "evidence_id": "62db3c95-df36-5604-b09d-f1364facc9a1",
+      "included_in_prompt": true,
+      "full_content_included": true,
+      "content_truncated": false
+    },
+    {
+      "evidence_id": "71634669-f623-52f4-aa67-5d74080eea59",
+      "included_in_prompt": true,
+      "full_content_included": true,
+      "content_truncated": false
+    }
+  ],
+  "included_graph_path_records": [
+    {
+      "source_node_id": "evidence:e799d6a0-51f4-5035-b308-32afa80cb86c",
+      "relation_type": "EVIDENCE_REFERS_TO",
+      "target_node_id": "strategy:DET0455",
+      "hop": 2,
+      "confidence_tier": "DETERMINISTIC",
+      "context_origin": "METHOD_D_TRAVERSAL"
+    },
+    {
+      "source_node_id": "strategy:DET0455",
+      "relation_type": "DETECTS",
+      "target_node_id": "entity:attack_technique:T1059.001",
+      "hop": 1,
+      "confidence_tier": "DETERMINISTIC",
+      "context_origin": "METHOD_D_TRAVERSAL"
+    }
+  ],
+  "excluded_or_truncated_items": [],
+  "leakage_audit_findings": [],
+  "lifecycle": {
+    "included_in_context": true,
+    "included_in_serialized_prompt": true,
+    "dispatched_to_llm": false,
+    "cited_in_generated_output": false,
+    "verified_rule_contribution": false
+  },
+  "prompt_serialization_latency_ms": 0.207
+}

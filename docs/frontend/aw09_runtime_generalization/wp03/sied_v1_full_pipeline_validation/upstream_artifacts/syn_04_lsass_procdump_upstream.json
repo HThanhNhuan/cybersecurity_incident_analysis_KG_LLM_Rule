@@ -1,0 +1,493 @@
+{
+  "case_id": "syn_04_lsass_procdump",
+  "st1": {
+    "ticket_id": "c4b1b5e8-67bd-5e88-b018-d5ab1121f3fa",
+    "ingestion_source": "alert_replay",
+    "created_at": "2026-12-06T07:03:42.709055Z",
+    "telemetry": {
+      "url": null,
+      "domain": null,
+      "page_title": "LSASS Memory Dump via ProcDump",
+      "page_context": "Inert synthetic scenario: procdump.exe targeting lsass.exe to dump credentials.\nSysmon process_creation observed Image = \"C:\\Tools\\procdump.exe\" and CommandLine = \"procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp\"\nSysmon process_creation observed Image = \"C:\\Users\\Public\\procdump64.exe\" and CommandLine = \"procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp\"",
+      "referrer": null,
+      "user_agent": null
+    },
+    "iocs": [
+      {
+        "type": "other",
+        "value": "C:\\Tools\\procdump.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "C:\\Temp\\lsass.dmp",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "C:\\Users\\Public\\procdump64.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "C:\\ProgramData\\mem.dmp",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp",
+        "extraction_source": "raw_text",
+        "confidence": 0.95,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp",
+        "extraction_source": "raw_text",
+        "confidence": 0.95,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "procdump.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": [
+          "strict_file_extension"
+        ]
+      },
+      {
+        "type": "other",
+        "value": "lsass.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": [
+          "strict_file_extension"
+        ]
+      },
+      {
+        "type": "other",
+        "value": "procdump64.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": [
+          "strict_file_extension"
+        ]
+      }
+    ],
+    "cti_matches": [],
+    "mitre_mapping": [],
+    "evidence_scores": {},
+    "llm_claims": [],
+    "verification_results": [],
+    "graph_reasoning_score": null,
+    "reasoning_paths": [],
+    "final_confidence": null,
+    "verdict": "unknown",
+    "severity": "info",
+    "generated_rules": [],
+    "recommendation": null,
+    "title": "LSASS Memory Dump via ProcDump",
+    "description": "Inert synthetic scenario: procdump.exe targeting lsass.exe to dump credentials.\nSysmon process_creation observed Image = \"C:\\Tools\\procdump.exe\" and CommandLine = \"procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp\"\nSysmon process_creation observed Image = \"C:\\Users\\Public\\procdump64.exe\" and CommandLine = \"procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp\"",
+    "source_url": null,
+    "source_domain": null,
+    "analyst_note": "",
+    "captured_at": null,
+    "ingested_at": "2026-12-06T07:03:42.709055Z",
+    "observables": [
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Tools\\procdump.exe",
+        "normalized_value": "C:\\Tools\\procdump.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          122,
+          143
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Tools\\procdump.exe",
+            "char_span": [
+              122,
+              143
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Temp\\lsass.dmp",
+        "normalized_value": "C:\\Temp\\lsass.dmp",
+        "extraction_source": "raw_text",
+        "char_span": [
+          203,
+          220
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Temp\\lsass.dmp",
+            "char_span": [
+              203,
+              220
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Users\\Public\\procdump64.exe",
+        "normalized_value": "C:\\Users\\Public\\procdump64.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          264,
+          294
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Users\\Public\\procdump64.exe",
+            "char_span": [
+              264,
+              294
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "file_path",
+        "raw_value": "C:\\ProgramData\\mem.dmp",
+        "normalized_value": "C:\\ProgramData\\mem.dmp",
+        "extraction_source": "raw_text",
+        "char_span": [
+          344,
+          366
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\ProgramData\\mem.dmp",
+            "char_span": [
+              344,
+              366
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "command_line",
+        "raw_value": "procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp",
+        "normalized_value": "procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp",
+        "extraction_source": "raw_text",
+        "char_span": [
+          164,
+          220
+        ],
+        "confidence": 0.95,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp",
+            "char_span": [
+              164,
+              220
+            ],
+            "confidence": 0.95
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "command_line",
+        "raw_value": "procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp",
+        "normalized_value": "procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp",
+        "extraction_source": "raw_text",
+        "char_span": [
+          315,
+          366
+        ],
+        "confidence": 0.95,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp",
+            "char_span": [
+              315,
+              366
+            ],
+            "confidence": 0.95
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "executable_name",
+        "raw_value": "procdump.exe",
+        "normalized_value": "procdump.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          26,
+          38
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "procdump.exe",
+            "char_span": [
+              26,
+              38
+            ],
+            "confidence": 1.0
+          },
+          {
+            "source": "raw_text",
+            "raw_value": "procdump.exe",
+            "char_span": [
+              164,
+              176
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": [
+          "strict_file_extension"
+        ]
+      },
+      {
+        "type": "executable_name",
+        "raw_value": "lsass.exe",
+        "normalized_value": "lsass.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          49,
+          58
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "lsass.exe",
+            "char_span": [
+              49,
+              58
+            ],
+            "confidence": 1.0
+          },
+          {
+            "source": "raw_text",
+            "raw_value": "lsass.exe",
+            "char_span": [
+              193,
+              202
+            ],
+            "confidence": 1.0
+          },
+          {
+            "source": "raw_text",
+            "raw_value": "lsass.exe",
+            "char_span": [
+              334,
+              343
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": [
+          "strict_file_extension"
+        ]
+      },
+      {
+        "type": "executable_name",
+        "raw_value": "procdump64.exe",
+        "normalized_value": "procdump64.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          315,
+          329
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "procdump64.exe",
+            "char_span": [
+              315,
+              329
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": [
+          "strict_file_extension"
+        ]
+      }
+    ],
+    "quality": {
+      "status": "PASS",
+      "quality_score": 0.9175,
+      "completeness_score": 0.85,
+      "observable_validity_score": 1.0,
+      "content_signal_score": 1.0,
+      "provenance_completeness": 0.7,
+      "valid_observable_count": 9,
+      "invalid_observable_count": 0,
+      "duplicate_observable_count": 3,
+      "observable_candidates_truncated": 0,
+      "pre_extraction_truncation_count": 0,
+      "warnings": [],
+      "errors": [],
+      "rejected_observables": [],
+      "quality_gate_passed": true
+    },
+    "ingestion_provenance": {
+      "ingestion_source": "alert_replay",
+      "source_url": null,
+      "captured_at": null,
+      "ingested_at": "2026-12-06T07:03:42.709055Z",
+      "parser_version": "1.0",
+      "normalization_version": "1.0",
+      "raw_content_hash": "b919a1fe3e677cb04d62a6335e23e082f0bcb8722c5c89a0545e5f7f27c8578e",
+      "submitted_observable_count": 0,
+      "extracted_observable_count": 12,
+      "observable_candidates_total": 12,
+      "observable_candidates_processed": 12,
+      "observable_candidates_truncated": 0,
+      "raw_text_extraction_truncated": false,
+      "analyst_note_extraction_truncated": false,
+      "submitted_observables_truncated": 0,
+      "pre_extraction_truncation_count": 0
+    },
+    "normalization_metadata": {
+      "content_trust": "untrusted_external_text",
+      "config_hash": "4114635f40fd637f57afb9d22fef34f3604b905298c2c8c835bad944aca11463",
+      "duplicate_observables_collapsed": 3,
+      "rejected_observables_count": 0,
+      "refanged_observables_count": 0,
+      "normalized_observables_with_actions_count": 9,
+      "observable_candidates_total": 12,
+      "observable_candidates_processed": 12,
+      "observable_candidates_truncated": 0,
+      "raw_text_extraction_truncated": false,
+      "analyst_note_extraction_truncated": false,
+      "submitted_observables_truncated": 0,
+      "pre_extraction_truncation_count": 0
+    }
+  },
+  "st2_summary": {
+    "grounded_evidence": 0,
+    "grounded_entities": 0,
+    "grounded_attacks": 0
+  },
+  "retrieval_rrf_ids": [
+    "cd6473e5-16a9-5453-8b8b-68be45517c71",
+    "89ab8e4b-aa24-5e3b-90c1-1136dfd61eb3",
+    "fce31c32-8289-5a32-9e52-b5fe0ffda2bc",
+    "ab631e10-5cc9-5b33-b264-210743c5abc0",
+    "a04a42f9-a3ff-5df6-8212-1ca584d508f4",
+    "c70804fb-f970-5179-a94e-a0362464b455",
+    "d1a058c7-63ac-5222-8c51-22398c9f166f",
+    "a0e86d0a-9f90-52f9-ae45-7b0e2c4a0c55",
+    "b0c3b1bf-a188-55b4-a034-7a0ccdeb1add",
+    "af9310d4-044f-5301-9442-40829440b3a0"
+  ],
+  "fusion_m2_ids": [
+    "89ab8e4b-aa24-5e3b-90c1-1136dfd61eb3",
+    "fce31c32-8289-5a32-9e52-b5fe0ffda2bc",
+    "cd6473e5-16a9-5453-8b8b-68be45517c71",
+    "c70804fb-f970-5179-a94e-a0362464b455",
+    "ab631e10-5cc9-5b33-b264-210743c5abc0",
+    "a04a42f9-a3ff-5df6-8212-1ca584d508f4",
+    "d1a058c7-63ac-5222-8c51-22398c9f166f",
+    "a0e86d0a-9f90-52f9-ae45-7b0e2c4a0c55",
+    "b0c3b1bf-a188-55b4-a034-7a0ccdeb1add",
+    "af9310d4-044f-5301-9442-40829440b3a0"
+  ],
+  "fusion_m3_ids": [
+    "89ab8e4b-aa24-5e3b-90c1-1136dfd61eb3",
+    "fce31c32-8289-5a32-9e52-b5fe0ffda2bc",
+    "cd6473e5-16a9-5453-8b8b-68be45517c71",
+    "c70804fb-f970-5179-a94e-a0362464b455",
+    "ab631e10-5cc9-5b33-b264-210743c5abc0",
+    "a04a42f9-a3ff-5df6-8212-1ca584d508f4",
+    "d1a058c7-63ac-5222-8c51-22398c9f166f",
+    "a0e86d0a-9f90-52f9-ae45-7b0e2c4a0c55",
+    "b0c3b1bf-a188-55b4-a034-7a0ccdeb1add",
+    "af9310d4-044f-5301-9442-40829440b3a0"
+  ]
+}

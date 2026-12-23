@@ -1,0 +1,222 @@
+{
+  "task": "TASK03H_CLAIM_NORMALIZATION_AUDIT",
+  "recovered_cells": 7,
+  "entries": [
+    {
+      "case_id": "pub_02_otrf_netsh_firewall",
+      "config": "M2_B",
+      "original_status": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+      "reprocessed_status": "SUCCEEDED",
+      "normalization_events": [
+        {
+          "original_claim": "Image endswith '\\\\netsh.exe'",
+          "raw_value": "'\\\\netsh.exe'",
+          "normalized_value": "\\netsh.exe",
+          "field": "image",
+          "operator": "endswith",
+          "semantics_preserved": true
+        },
+        {
+          "original_claim": "CommandLine contains 'add rule'",
+          "raw_value": "'add rule'",
+          "normalized_value": "add rule",
+          "field": "commandline",
+          "operator": "contains",
+          "semantics_preserved": true
+        },
+        {
+          "original_claim": "CommandLine contains 'advfirewall'",
+          "raw_value": "'advfirewall'",
+          "normalized_value": "advfirewall",
+          "field": "commandline",
+          "operator": "contains",
+          "semantics_preserved": true
+        },
+        {
+          "original_claim": "CommandLine contains 'firewall'",
+          "raw_value": "'firewall'",
+          "normalized_value": "firewall",
+          "field": "commandline",
+          "operator": "contains",
+          "semantics_preserved": true
+        },
+        {
+          "original_claim": "CommandLine contains 'localport'",
+          "raw_value": "'localport'",
+          "normalized_value": "localport",
+          "field": "commandline",
+          "operator": "contains",
+          "semantics_preserved": true
+        }
+      ]
+    },
+    {
+      "case_id": "pub_03_otrf_esentutl_sam_copy",
+      "config": "M2_A",
+      "original_status": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+      "reprocessed_status": "SUCCEEDED",
+      "normalization_events": [
+        {
+          "original_claim": "CommandLine contains \"/d\"",
+          "raw_value": "\"/d\"",
+          "normalized_value": "/d",
+          "field": "commandline",
+          "operator": "contains",
+          "semantics_preserved": true
+        },
+        {
+          "original_claim": "CommandLine contains \"/y\"",
+          "raw_value": "\"/y\"",
+          "normalized_value": "/y",
+          "field": "commandline",
+          "operator": "contains",
+          "semantics_preserved": true
+        },
+        {
+          "original_claim": "Image endswith \"\\\\esentutl.exe\"",
+          "raw_value": "\"\\\\esentutl.exe\"",
+          "normalized_value": "\\esentutl.exe",
+          "field": "image",
+          "operator": "endswith",
+          "semantics_preserved": true
+        }
+      ]
+    },
+    {
+      "case_id": "pub_05_splunk_schtasks",
+      "config": "M2_B",
+      "original_status": "SUCCEEDED",
+      "reprocessed_status": "SUCCEEDED",
+      "normalization_events": [
+        {
+          "original_claim": "Image endswith '\\\\schtasks.exe'",
+          "raw_value": "'\\\\schtasks.exe'",
+          "normalized_value": "\\schtasks.exe",
+          "field": "image",
+          "operator": "endswith",
+          "semantics_preserved": true
+        },
+        {
+          "original_claim": "CommandLine contains '/create'",
+          "raw_value": "'/create'",
+          "normalized_value": "/create",
+          "field": "commandline",
+          "operator": "contains",
+          "semantics_preserved": true
+        },
+        {
+          "original_claim": "CommandLine contains '/sc'",
+          "raw_value": "'/sc'",
+          "normalized_value": "/sc",
+          "field": "commandline",
+          "operator": "contains",
+          "semantics_preserved": true
+        },
+        {
+          "original_claim": "CommandLine contains '/tr'",
+          "raw_value": "'/tr'",
+          "normalized_value": "/tr",
+          "field": "commandline",
+          "operator": "contains",
+          "semantics_preserved": true
+        }
+      ]
+    },
+    {
+      "case_id": "pub_08_splunk_rundll32_temp_dll",
+      "config": "M2_A",
+      "original_status": "SUCCEEDED",
+      "reprocessed_status": "SUCCEEDED",
+      "normalization_events": [
+        {
+          "original_claim": "CommandLine contains '.dll'",
+          "raw_value": "'.dll'",
+          "normalized_value": ".dll",
+          "field": "commandline",
+          "operator": "contains",
+          "semantics_preserved": true
+        },
+        {
+          "original_claim": "Image endswith '\\\\rundll32.exe'",
+          "raw_value": "'\\\\rundll32.exe'",
+          "normalized_value": "\\rundll32.exe",
+          "field": "image",
+          "operator": "endswith",
+          "semantics_preserved": true
+        }
+      ]
+    },
+    {
+      "case_id": "pub_08_splunk_rundll32_temp_dll",
+      "config": "M3",
+      "original_status": "SUCCEEDED",
+      "reprocessed_status": "SUCCEEDED",
+      "normalization_events": [
+        {
+          "original_claim": "CommandLine contains \".dll\"",
+          "raw_value": "\".dll\"",
+          "normalized_value": ".dll",
+          "field": "commandline",
+          "operator": "contains",
+          "semantics_preserved": true
+        },
+        {
+          "original_claim": "Image endswith \"\\\\rundll32.exe\"",
+          "raw_value": "\"\\\\rundll32.exe\"",
+          "normalized_value": "\\rundll32.exe",
+          "field": "image",
+          "operator": "endswith",
+          "semantics_preserved": true
+        }
+      ]
+    },
+    {
+      "case_id": "syn_01_certutil_decode",
+      "config": "M2_B",
+      "original_status": "SUCCEEDED",
+      "reprocessed_status": "SUCCEEDED",
+      "normalization_events": [
+        {
+          "original_claim": "CommandLine contains '-decode'",
+          "raw_value": "'-decode'",
+          "normalized_value": "-decode",
+          "field": "commandline",
+          "operator": "contains",
+          "semantics_preserved": true
+        },
+        {
+          "original_claim": "Image endswith '\\certutil.exe'",
+          "raw_value": "'\\certutil.exe'",
+          "normalized_value": "\\certutil.exe",
+          "field": "image",
+          "operator": "endswith",
+          "semantics_preserved": true
+        }
+      ]
+    },
+    {
+      "case_id": "syn_05_wmic_shadowcopy_delete",
+      "config": "M3",
+      "original_status": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+      "reprocessed_status": "SUCCEEDED",
+      "normalization_events": [
+        {
+          "original_claim": "CommandLine contains 'Shadowcopy Delete'",
+          "raw_value": "'Shadowcopy Delete'",
+          "normalized_value": "Shadowcopy Delete",
+          "field": "commandline",
+          "operator": "contains",
+          "semantics_preserved": true
+        },
+        {
+          "original_claim": "Image endswith '\\\\WMIC.exe'",
+          "raw_value": "'\\\\WMIC.exe'",
+          "normalized_value": "\\WMIC.exe",
+          "field": "image",
+          "operator": "endswith",
+          "semantics_preserved": true
+        }
+      ]
+    }
+  ]
+}

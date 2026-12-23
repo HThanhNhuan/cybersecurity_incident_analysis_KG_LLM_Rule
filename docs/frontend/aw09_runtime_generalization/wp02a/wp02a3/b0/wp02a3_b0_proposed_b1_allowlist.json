@@ -1,0 +1,122 @@
+{
+  "artifact_id": "WP02A3_B0_PROPOSED_B1_ALLOWLIST",
+  "status": "PROPOSAL_ONLY_NOT_AUTHORIZED_FOR_EDIT_IN_B0",
+  "authorized_future_code_edit_targets_for_b1": [
+    {
+      "path": "backend/detection_spec/detection_spec_validator.py",
+      "scope": "B0-T00 + B0-T03",
+      "changes": [
+        "Require non-blank expected_invocation_id match in build_evidence_claim_attribution (remove None bypass)",
+        "Extend C8 service validation for compatible_services and generic/product pairs without weakening C1-C10",
+        "Add C10 claim-support rules for file_event, registry_event, dns_query, process_access fields while preserving existing process/network rules"
+      ]
+    },
+    {
+      "path": "backend/application/services/generation_workflow_service.py",
+      "scope": "B0-T00 + B0-T03 + B0-T05",
+      "changes": [
+        "Pre-generate expected_repair_invocation_id before DetectionSpecificationService call when repair enabled and remove active_expected_inv_id is None bypass",
+        "Wire configurable single-turn repair forwarding safely if enabled by policy",
+        "Consume hardened Stage 4 runtime-safe retrieval and expanded GroundingContractAdapter"
+      ]
+    },
+    {
+      "path": "backend/detection_spec/detection_spec_service.py",
+      "scope": "B0-T00",
+      "changes": [
+        "Accept optional caller-supplied repair_invocation_id (defaulting safely) so workflow holds authoritative expected repair ID pre-dispatch"
+      ]
+    },
+    {
+      "path": "backend/services/normalization_service.py",
+      "scope": "B0-T03",
+      "changes": [
+        "Expand NON_TLD_FILE_EXTENSIONS (.hta, .js, .jse, .vbs, .wsf, .scr, .cpl, .lnk, .reg, .msi, .ps1m1) with regression boundary checks"
+      ]
+    },
+    {
+      "path": "backend/tickets/observable_extractor.py",
+      "scope": "B0-T03",
+      "changes": [
+        "Classify executable/script/DLL filename tokens accurately instead of domain and extract registry key / file path / process_access indicators safely"
+      ]
+    },
+    {
+      "path": "backend/tickets/observable_normalizer.py",
+      "scope": "B0-T03",
+      "changes": [
+        "Normalize typed file_artifact / executable_name / registry_key / file_path observables without inflating invalid_observable_count on benign executable names"
+      ]
+    },
+    {
+      "path": "backend/application/integration/grounding_contract_adapter.py",
+      "scope": "B0-T03",
+      "changes": [
+        "Support non-exclusive multi-category union derivation across process_creation, network_connection, file_event, registry_event, dns_query, process_access plus compatible_services and platforms metadata"
+      ]
+    },
+    {
+      "path": "backend/detection_spec/prompt_builder.py",
+      "scope": "B0-T03",
+      "changes": [
+        "Fix misleading USER_PROMPT_TEMPLATE service='<sysmon | powershell | ...>' instruction to instruct service=null unless explicitly required in detection_context.compatible_services and document category/field rules"
+      ]
+    },
+    {
+      "path": "backend/detection_spec/draft_revision.py",
+      "scope": "B0-T04",
+      "changes": [
+        "Add bounded T8 unsupported-service clearing / alignment when context compatible_services is empty; preserve strict R0/R1/R2 predicate-preservation anti-weakening checks and zero semantic fabrication"
+      ]
+    },
+    {
+      "path": "backend/application/integration/retrieval_runtime_loader.py",
+      "scope": "B0-T05",
+      "changes": [
+        "Enforce fail-closed exclusion of benchmark_ground_truth records (and canonical entities referencing only BGT if any) at Stage 4 index build time without mutating outputs/retrieval_v1 caches"
+      ]
+    },
+    {
+      "path": "backend/application/integration/runtime_graph_loader.py",
+      "scope": "B0-T05",
+      "changes": [
+        "Runtime-safe graph projection filter excluding all benchmark_ground_truth EvidenceNodes and any incident edges upon load, reporting runtime projection counts cleanly while keeping outputs/kg_v1_runtime/ files untouched"
+      ]
+    },
+    {
+      "path": "backend/services/hybrid_retrieval_service.py",
+      "scope": "B0-T05",
+      "changes": [
+        "Optional runtime defense-in-depth guard rejecting any RetrievalResult tagged benchmark_ground_truth from runtime retrieval results"
+      ]
+    },
+    {
+      "path": "backend/application/services/replay_workflow_service.py",
+      "scope": "B0-T06",
+      "changes": [
+        "Replace silent else -> deviceprocessevents.jsonl fallback with explicit fail-closed category-to-telemetry resolution; replace silent unknown-operator -> EQUALS coercion with explicit UNSUPPORTED failure"
+      ]
+    }
+  ],
+  "new_tests_to_add_in_b1": [
+    "tests/unit/test_wp02a3_grounding_and_observables.py",
+    "tests/unit/test_wp02a3_runtime_safe_projection.py",
+    "tests/integration/test_wp02a3_e2e_multi_category_offline.py"
+  ],
+  "strictly_prohibited_from_b1_modification": [
+    "data/**",
+    "outputs/**",
+    "docs/research/**",
+    "docs/experiments/**",
+    "app44c_sup_v3_freeze_package/**",
+    "scratch/thesis_reference/**",
+    "docs/frontend/aw09_runtime_generalization/wp01/**",
+    "docs/frontend/aw09_runtime_generalization/wp02a/design/**",
+    "docs/frontend/aw09_runtime_generalization/wp02a/wp02a0/**",
+    "docs/frontend/aw09_runtime_generalization/wp02a/wp02a1/**",
+    "docs/frontend/aw09_runtime_generalization/wp02a/wp02a1_r1/**",
+    "docs/frontend/aw09_runtime_generalization/wp02a/wp02a1_r2/**",
+    "docs/frontend/aw09_runtime_generalization/wp02a/wp02a2/**",
+    "AW08_C03_FINAL_CLOSURE_REVIEW.zip"
+  ]
+}

@@ -1,0 +1,18 @@
+title: LLMPredicateSelectionDraft
+id: 00020d26-a99b-51e4-844c-8453f9bdac7e
+status: experimental
+description: Detect execution of rundll32.exe loading a DLL from a user's Temp directory,
+  consistent with ATT&CK technique T1218.011 (Rundll32).
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  pred_061841196e1c:
+    CommandLine: rundll32.exe  C:\Users\ADMINI~1\AppData\Local\Temp\tmp12345.dll,MessageBoxThread
+  pred_068a4c1ebb9d:
+    Image: C:\Windows\System32\rundll32.exe
+  pred_1717391bb4b5:
+    ParentImage: C:\Windows\System32\cmd.exe
+  condition: pred_068a4c1ebb9d and pred_061841196e1c and pred_1717391bb4b5
+level: informational

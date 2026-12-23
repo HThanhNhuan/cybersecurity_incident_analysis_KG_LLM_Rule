@@ -1,0 +1,67 @@
+{
+  "title": "Detect PowerShell Executed with -nop and Hidden Window",
+  "detection_objective": "Identify PowerShell instances launched with no profile (-nop) and hidden window (-w hidden) to bypass execution policy and reduce visibility",
+  "attack_techniques": [],
+  "log_source": {
+    "category": "process_creation",
+    "product": "windows",
+    "service": null,
+    "dataset": null,
+    "source_evidence_ids": [
+      "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+      "112171c3-76e6-523c-a544-986c28b45f0d",
+      "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+      "90e61e9a-f240-53ad-82e7-21f7e5e12ebe"
+    ]
+  },
+  "required_fields": [
+    "Image",
+    "CommandLine"
+  ],
+  "selection_conditions": [
+    {
+      "selection_id": "sel_image",
+      "field": "Image",
+      "operator": "equals",
+      "value": "powershell.exe",
+      "evidence_ids": [
+        "112171c3-76e6-523c-a544-986c28b45f0d"
+      ],
+      "rationale": "Detects the PowerShell executable"
+    },
+    {
+      "selection_id": "sel_nop",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "-nop",
+      "evidence_ids": [
+        "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+        "90e61e9a-f240-53ad-82e7-21f7e5e12ebe"
+      ],
+      "rationale": "Indicates bypass of execution policy"
+    },
+    {
+      "selection_id": "sel_whidden",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "-w hidden",
+      "evidence_ids": [
+        "17b40ce1-c289-57b8-aeff-e7caf1090b2e"
+      ],
+      "rationale": "Indicates hidden window to reduce visibility"
+    }
+  ],
+  "filters": [],
+  "condition": "selection",
+  "rationale": "Evidence shows that PowerShell can be abused with -nop to skip policy and -w hidden to conceal execution. By monitoring process creation events for the PowerShell binary with these command-line flags, we can identify stealthy execution attempts.",
+  "evidence_ids": [
+    "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+    "112171c3-76e6-523c-a544-986c28b45f0d",
+    "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+    "90e61e9a-f240-53ad-82e7-21f7e5e12ebe"
+  ],
+  "model_confidence": 0.8,
+  "limitations": [
+    "Attackers may use encoded commands or alternative shells (cmd, wscript) that skip these flags, leading to missed detections"
+  ]
+}

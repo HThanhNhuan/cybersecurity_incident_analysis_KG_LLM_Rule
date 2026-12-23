@@ -1,0 +1,28 @@
+{
+  "blockers": [
+    {
+      "id": "GLOBAL_PRE_DISPATCH_BUDGET_ENFORCEMENT_NOT_VERIFIED",
+      "status": "RESOLVED",
+      "mechanism": "CompositePilotBudgetGuard enforces global (6) + per-case (1/0) SharedPilotBudgetGuards atomically at GroqProvider pre-dispatch transport boundary.",
+      "verified_by": "test_03_integrated_global_and_per_case_pre_dispatch_budget_enforcement"
+    },
+    {
+      "id": "FINGERPRINT_FAIL_CLOSED_CONTRACT_NOT_SATISFIED",
+      "status": "RESOLVED",
+      "mechanism": "Separated --prepare-fingerprints from --preflight-only; _validate_fingerprint_manifest + _fingerprint_gate(require_expected_fp=True) fail closed on missing/malformed/mismatched fingerprints and locked config mismatches.",
+      "verified_by": "test_04_fail_closed_fingerprint_and_config_gates"
+    },
+    {
+      "id": "FATAL_ABORT_POLICY_INCOMPLETE",
+      "status": "RESOLVED",
+      "mechanism": "Explicit PilotFatalAbortError classifications (INTEGRITY_MISMATCH, FINGERPRINT_MISMATCH, UNAUTHORIZED_ENDPOINT, PROVIDER_CONFIGURATION_REJECTION, CREDENTIAL_EXPOSURE, BUDGET_VIOLATION, MODEL_IDENTITY_MISMATCH, MISSING_OR_INVALID_PROVENANCE) stop further dispatches, mark remaining SKIPPED_AFTER_ABORT, persist partial evidence, and return exit code 1.",
+      "verified_by": "test_03, test_04, test_05"
+    },
+    {
+      "id": "POSITIVE_END_TO_END_MOCK_SUCCESS_NOT_ESTABLISHED",
+      "status": "RESOLVED",
+      "mechanism": "Authoritative grounded P02 (TICKET-DS-003) mock reaches JSON/Pydantic PASSED, VERIFIED, COMPILED, CONFORMANCE_VERIFIED, RULE_READY, persisted rule_id, actual_external_execution_verified=False, scientific_cohort_eligible=False.",
+      "verified_by": "test_02_genuine_positive_e2e_mock_reaches_rule_ready_and_compiles"
+    }
+  ]
+}

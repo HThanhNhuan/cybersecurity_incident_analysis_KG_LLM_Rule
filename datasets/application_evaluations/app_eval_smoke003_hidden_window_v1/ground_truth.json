@@ -1,0 +1,57 @@
+{
+  "dataset_id": "app_eval_smoke003_hidden_window_v1",
+  "version": "1.0.0",
+  "evaluation_objective": "Detect individual process_creation events where powershell.exe executes with Hidden Window behavior (-WindowStyle Hidden).",
+  "evaluation_unit": "single_process_creation_event",
+  "label_semantics": "Positive labels indicate the presence of the target Hidden Window PowerShell behavior, not necessarily malicious intent.",
+  "labels": [
+    {
+      "event_id": "EV-01",
+      "label": "POSITIVE",
+      "category": "target_behavior",
+      "rationale": "Explicit powershell.exe execution with -WindowStyle Hidden."
+    },
+    {
+      "event_id": "EV-02",
+      "label": "POSITIVE",
+      "category": "target_behavior_case_variant",
+      "rationale": "Case-insensitive powershell.exe execution with -windowstyle hidden."
+    },
+    {
+      "event_id": "EV-03",
+      "label": "NEGATIVE",
+      "category": "near_neighbor_normal_windowstyle",
+      "rationale": "Uses -WindowStyle Normal, not Hidden Window."
+    },
+    {
+      "event_id": "EV-04",
+      "label": "NEGATIVE",
+      "category": "near_neighbor_minimized_windowstyle",
+      "rationale": "Uses -WindowStyle Minimized, not Hidden Window."
+    },
+    {
+      "event_id": "EV-05",
+      "label": "NEGATIVE",
+      "category": "near_neighbor_different_binary",
+      "rationale": "Evaluated at individual process creation event level; Image is cmd.exe, not powershell.exe."
+    },
+    {
+      "event_id": "EV-06",
+      "label": "NEGATIVE",
+      "category": "ordinary_benign_powershell",
+      "rationale": "Ordinary benign powershell.exe execution without -WindowStyle."
+    },
+    {
+      "event_id": "EV-07",
+      "label": "NEGATIVE",
+      "category": "ordinary_benign_non_powershell",
+      "rationale": "Unrelated svchost.exe process creation."
+    },
+    {
+      "event_id": "EV-08",
+      "label": "UNKNOWN",
+      "category": "missing_required_field",
+      "rationale": "Lacks CommandLine and therefore cannot establish the presence or absence of the target Hidden Window behavior. Excluded from determinate confusion matrix."
+    }
+  ]
+}

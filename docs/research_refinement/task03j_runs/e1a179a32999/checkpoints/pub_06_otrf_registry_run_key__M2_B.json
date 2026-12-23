@@ -1,0 +1,56 @@
+{
+  "manifest_sha256": "e1a179a32999cd3172d61a25a944bdd3342846b79191609a2edba3b7d530f803",
+  "case_id": "pub_06_otrf_registry_run_key",
+  "config": "M2_B",
+  "request_sha256": "c11048a740bca17fead88fb1ea1f991a460a50109659c1c556c30b275c134269",
+  "canonical_registry_sha256": "66341d1a9a121be4ee03af2ee71def0a9cd03155571c7787a8402d973d2b93e5",
+  "alias_map_sha256": "37cc7c8f7bb24fc489054c99dac8ff9daa88b5fe023109bb69fb22c6d473ab95",
+  "requirement_bundle_sha256": "f6de756168155657a12e2a1a140263c1958377d1bafbe795b1b06a67e3e85e64",
+  "response_sha256": "fe9112f4a196354835ee226a54b90db39c975f68e247662d1f683c924e74b3f1",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "methodology_version": "task03j_a_brgdg_v2",
+    "overall_status": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "failure_category": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_a_brgdg_v2",
+      "c0_accepted": true,
+      "verified_structural_coverage": false,
+      "verified_evidence_support": true,
+      "original_incident_coverage": "EXPLICIT_PARTIAL_SCOPE_DETECTOR",
+      "generated_objective_consistency": "CONSISTENT",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_PENDING_REVIEW",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01"
+      ],
+      "unresolved_model_requirement_ids": [
+        "REQ_02"
+      ],
+      "missing_mandatory_requirement_ids": [
+        "REQ_02"
+      ],
+      "violations": [
+        "INVALID_REQUIREMENT_COVERAGE_ALIASES:REQ_02:[]",
+        "MISSING_GLOBAL_REQUIREMENT:REQ_02:HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater"
+      ],
+      "scope_diagnostics": [
+        "MODEL_REQUIREMENT_UNRESOLVED:REQ_02",
+        "DECLARED_UNSUPPORTED_SCOPE:['REQ_02']"
+      ]
+    },
+    "sigma_yaml": null,
+    "final_spec_dict": null,
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [
+      "INVALID_REQUIREMENT_COVERAGE_ALIASES:REQ_02:[]",
+      "MISSING_GLOBAL_REQUIREMENT:REQ_02:HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater"
+    ],
+    "generated_objective": "Detect registry events where Image endswith powershell.exe and TargetObject contains HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
+  }
+}

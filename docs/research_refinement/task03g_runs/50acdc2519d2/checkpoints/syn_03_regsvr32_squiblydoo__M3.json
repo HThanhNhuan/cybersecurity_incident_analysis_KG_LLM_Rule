@@ -1,0 +1,565 @@
+{
+  "manifest_sha256": "50acdc2519d2e20f057d692b70d6aade1555ba0e2d2d77390fc1217b20f7ac50",
+  "case_id": "syn_03_regsvr32_squiblydoo",
+  "config": "M3",
+  "request_sha256": "2d7a067aa9b636799f82be1e984101ff62c84056182ca94a9d3de67e4e7be3d9",
+  "canonical_registry_sha256": "9b9423f3f4d4f6d93341d9c27d0267a0d89cbd27c5b6d3fbac940523018620d4",
+  "alias_map_sha256": "5d00aca5144595596c1a78a139b06fb5972b35d82be0332f0a2f2ce4d02f4197",
+  "response_sha256": "5ff83ac576ee9f591109e732423aad10973296b98be54be3db9b52d16f97fd6d",
+  "inference_source": "REUSED_IDENTICAL_BATCH_RESPONSE",
+  "result": {
+    "overall_status": "SUCCEEDED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "objective_screening_status": "CONSISTENT",
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "CANONICALIZED_AND_REVALIDATED",
+    "validator_status": "VERIFIED",
+    "compilation_status": "COMPILED",
+    "pysigma_status": "VALID",
+    "orig_predicate_count": 6,
+    "orig_branch_count": 1,
+    "canonical_predicate_count": 6,
+    "canonical_branch_count": 1,
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_07cb0151b55d",
+        "observation_id": "obs-syn03_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\regsvr32.exe",
+        "reference_knowledge_id": "analytic:AN0785",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_df828b00a57e",
+        "observation_id": "obs-syn03_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/i",
+        "reference_knowledge_id": "analytic:AN0785",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_8bd66bda3f17",
+        "observation_id": "obs-syn03_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": ".sct",
+        "reference_knowledge_id": "relationship--6246955e-05ae-4bd8-8ac7-c02447634486",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_e2fec9fadc08",
+        "observation_id": "obs-syn03_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": ".dll",
+        "reference_knowledge_id": "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_12914704c9ad",
+        "observation_id": "obs-syn03_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/s",
+        "reference_knowledge_id": "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_6bc19d3e37db",
+        "observation_id": "obs-syn03_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/u",
+        "reference_knowledge_id": "analytic:AN0785",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_selected_details": [],
+      "graph_supported_compiled_count": 0,
+      "graph_supported_compiled_details": []
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "sigma_yaml": "title: Regsvr32 Scriptlet Proxy Execution\nid: 1fca35dc-7828-5826-95a3-b0e36f3525e9\nstatus: experimental\ndescription: Detect executions of regsvr32.exe that use the /i switch to load a .sct\n  or .dll file, optionally with /s and /u flags, indicating potential malicious proxy\n  execution.\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  can_42aab0d215:\n    CommandLine|contains: /u\n  can_53fe598b51:\n    CommandLine|contains: /i\n  can_62556c9af3:\n    CommandLine|contains: .sct\n  can_8996070431:\n    CommandLine|contains: .dll\n  can_a029a5a289:\n    CommandLine|contains: /s\n  can_d6996b1432:\n    Image|endswith: \\regsvr32.exe\n  condition: can_42aab0d215 and can_53fe598b51 and can_62556c9af3 and can_8996070431\n    and can_a029a5a289 and can_d6996b1432\nlevel: informational\n",
+    "final_spec_dict": {
+      "ticket_id": "syn_03_regsvr32_squiblydoo",
+      "evidence_bundle_id": "task03g_syn_03_regsvr32_squiblydoo",
+      "title": "Regsvr32 Scriptlet Proxy Execution",
+      "detection_objective": "Detect executions of regsvr32.exe that use the /i switch to load a .sct or .dll file, optionally with /s and /u flags, indicating potential malicious proxy execution.",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "can_d6996b1432",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\regsvr32.exe",
+          "evidence_ids": [
+            "obs-syn03_gen_01",
+            "analytic:AN0785"
+          ]
+        },
+        {
+          "selection_id": "can_53fe598b51",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/i",
+          "evidence_ids": [
+            "obs-syn03_gen_01",
+            "analytic:AN0785"
+          ]
+        },
+        {
+          "selection_id": "can_62556c9af3",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": ".sct",
+          "evidence_ids": [
+            "obs-syn03_gen_01",
+            "relationship--6246955e-05ae-4bd8-8ac7-c02447634486"
+          ]
+        },
+        {
+          "selection_id": "can_8996070431",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": ".dll",
+          "evidence_ids": [
+            "obs-syn03_gen_01",
+            "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6"
+          ]
+        },
+        {
+          "selection_id": "can_a029a5a289",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/s",
+          "evidence_ids": [
+            "obs-syn03_gen_01",
+            "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828"
+          ]
+        },
+        {
+          "selection_id": "can_42aab0d215",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/u",
+          "evidence_ids": [
+            "obs-syn03_gen_01",
+            "analytic:AN0785"
+          ]
+        }
+      ],
+      "condition": "can_42aab0d215 and can_53fe598b51 and can_62556c9af3 and can_8996070431 and can_a029a5a289 and can_d6996b1432",
+      "evidence_ids": [
+        "analytic:AN0785",
+        "obs-syn03_gen_01",
+        "relationship--6246955e-05ae-4bd8-8ac7-c02447634486",
+        "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6",
+        "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828"
+      ],
+      "validated_confidence": 1.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ],
+      "validation_status": "VERIFIED"
+    },
+    "errors": [],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "regsvr32.exe",
+            ".sct",
+            "scrobj.dll"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "regsvr32.exe",
+            ".sct",
+            ".dll"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "MISSING_TOKENS",
+          "present_tokens_screened": [],
+          "missing_tokens": [
+            "-observation"
+          ],
+          "reason": "Technical token(s) absent from evidence: ['-observation']"
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "original_incident_objective": "Inert synthetic scenario: regsvr32.exe loading remote scriptlet via scrobj.dll.",
+    "generated_objective": "Detect executions of regsvr32.exe that use the /i switch to load a .sct or .dll file, optionally with /s and /u flags, indicating potential malicious proxy execution.",
+    "c0_result": {
+      "c0_version": "task03g_recovery_v1",
+      "atomic_support": true,
+      "branch_support": true,
+      "incident_applicable": true,
+      "c0_accepted": true,
+      "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+      "c0_violations": [],
+      "branch_traces": [
+        {
+          "branch_index": 0,
+          "observed_ref": "obs-syn03_gen_01",
+          "selections": [
+            "beh_07cb0151b55d",
+            "beh_df828b00a57e",
+            "beh_8bd66bda3f17",
+            "beh_e2fec9fadc08",
+            "beh_12914704c9ad",
+            "beh_6bc19d3e37db"
+          ],
+          "supported": true
+        }
+      ]
+    },
+    "canonicalization": {
+      "status": "CANONICALIZED_AND_REVALIDATED",
+      "c0_original": {
+        "c0_version": "task03g_recovery_v1",
+        "atomic_support": true,
+        "branch_support": true,
+        "incident_applicable": true,
+        "c0_accepted": true,
+        "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+        "c0_violations": [],
+        "branch_traces": [
+          {
+            "branch_index": 0,
+            "observed_ref": "obs-syn03_gen_01",
+            "selections": [
+              "beh_07cb0151b55d",
+              "beh_df828b00a57e",
+              "beh_8bd66bda3f17",
+              "beh_e2fec9fadc08",
+              "beh_12914704c9ad",
+              "beh_6bc19d3e37db"
+            ],
+            "supported": true
+          }
+        ]
+      },
+      "c0_post": {
+        "c0_version": "task03g_recovery_v1",
+        "atomic_support": true,
+        "branch_support": true,
+        "incident_applicable": true,
+        "c0_accepted": true,
+        "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+        "c0_violations": [],
+        "branch_traces": [
+          {
+            "branch_index": 0,
+            "observed_ref": "obs-syn03_gen_01",
+            "selections": [
+              "can_42aab0d215",
+              "can_53fe598b51",
+              "can_62556c9af3",
+              "can_8996070431",
+              "can_a029a5a289",
+              "can_d6996b1432"
+            ],
+            "supported": true
+          }
+        ]
+      },
+      "validator_messages": [],
+      "original_predicate_count": 6,
+      "canonical_predicate_count": 6,
+      "original_branch_count": 1,
+      "canonical_branch_count": 1,
+      "predicate_provenance_map": {
+        "can_d6996b1432": {
+          "canonical_key": [
+            "process_creation",
+            "image",
+            "endswith",
+            "\\regsvr32.exe",
+            "obs-syn03_gen_01"
+          ],
+          "original_selection_ids": [
+            "beh_07cb0151b55d"
+          ],
+          "original_evidence_ids": [
+            "obs-syn03_gen_01",
+            "analytic:AN0785"
+          ]
+        },
+        "can_53fe598b51": {
+          "canonical_key": [
+            "process_creation",
+            "commandline",
+            "contains",
+            "/i",
+            "obs-syn03_gen_01"
+          ],
+          "original_selection_ids": [
+            "beh_df828b00a57e"
+          ],
+          "original_evidence_ids": [
+            "obs-syn03_gen_01",
+            "analytic:AN0785"
+          ]
+        },
+        "can_62556c9af3": {
+          "canonical_key": [
+            "process_creation",
+            "commandline",
+            "contains",
+            ".sct",
+            "obs-syn03_gen_01"
+          ],
+          "original_selection_ids": [
+            "beh_8bd66bda3f17"
+          ],
+          "original_evidence_ids": [
+            "obs-syn03_gen_01",
+            "relationship--6246955e-05ae-4bd8-8ac7-c02447634486"
+          ]
+        },
+        "can_8996070431": {
+          "canonical_key": [
+            "process_creation",
+            "commandline",
+            "contains",
+            ".dll",
+            "obs-syn03_gen_01"
+          ],
+          "original_selection_ids": [
+            "beh_e2fec9fadc08"
+          ],
+          "original_evidence_ids": [
+            "obs-syn03_gen_01",
+            "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6"
+          ]
+        },
+        "can_a029a5a289": {
+          "canonical_key": [
+            "process_creation",
+            "commandline",
+            "contains",
+            "/s",
+            "obs-syn03_gen_01"
+          ],
+          "original_selection_ids": [
+            "beh_12914704c9ad"
+          ],
+          "original_evidence_ids": [
+            "obs-syn03_gen_01",
+            "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828"
+          ]
+        },
+        "can_42aab0d215": {
+          "canonical_key": [
+            "process_creation",
+            "commandline",
+            "contains",
+            "/u",
+            "obs-syn03_gen_01"
+          ],
+          "original_selection_ids": [
+            "beh_6bc19d3e37db"
+          ],
+          "original_evidence_ids": [
+            "obs-syn03_gen_01",
+            "analytic:AN0785"
+          ]
+        }
+      },
+      "branch_provenance_map": [
+        {
+          "canonical_branch_index": 0,
+          "canonical_selections": [
+            "can_42aab0d215",
+            "can_53fe598b51",
+            "can_62556c9af3",
+            "can_8996070431",
+            "can_a029a5a289",
+            "can_d6996b1432"
+          ],
+          "original_branch_witnesses": [
+            {
+              "original_branch_index": 0,
+              "original_selections": [
+                "beh_07cb0151b55d",
+                "beh_df828b00a57e",
+                "beh_8bd66bda3f17",
+                "beh_e2fec9fadc08",
+                "beh_12914704c9ad",
+                "beh_6bc19d3e37db"
+              ],
+              "observed_ref": "obs-syn03_gen_01"
+            }
+          ]
+        }
+      ],
+      "equivalence_verified": true,
+      "revalidated": true
+    },
+    "replay": {
+      "sied_v1_metrics": {
+        "total_events": 5,
+        "evaluated_events": 4,
+        "evaluation_coverage": 0.8,
+        "status_counts": {
+          "ERROR": 0,
+          "INDETERMINATE": 0,
+          "MATCH": 1,
+          "NO_MATCH": 4,
+          "SKIPPED": 0
+        },
+        "ground_truth_counts": {
+          "ATTACK": 2,
+          "BENIGN": 2,
+          "UNKNOWN": 1
+        },
+        "confusion_matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 2,
+          "fn": 1
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1_score": 0.666667,
+          "false_positive_rate": 0.0,
+          "specificity": 1.0,
+          "accuracy": 0.75,
+          "support_attack": 2,
+          "support_benign": 2,
+          "evaluated_event_count": 4,
+          "skipped_event_count": 0,
+          "errored_event_count": 0,
+          "unknown_label_count": 1
+        },
+        "accounting": {
+          "skipped_events": 0,
+          "indeterminate_events": 0,
+          "errored_events": 0,
+          "unknown_label_events": 1,
+          "determinate_unknown_events": 1
+        },
+        "evaluation_scope": "SPECIFICATION_LEVEL_CONTROLLED_REPLAY",
+        "exact_repeat_recall": "1/1",
+        "unseen_variant_recall": "0/1"
+      },
+      "sied_v1_traces": [
+        {
+          "event_id": "SYN03_EVAL_01",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_d6996b1432",
+            "can_53fe598b51",
+            "can_62556c9af3",
+            "can_8996070431",
+            "can_a029a5a289",
+            "can_42aab0d215"
+          ],
+          "ground_truth_label": "attack"
+        },
+        {
+          "event_id": "SYN03_EVAL_02",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_d6996b1432",
+            "can_53fe598b51",
+            "can_62556c9af3",
+            "can_8996070431",
+            "can_42aab0d215"
+          ],
+          "ground_truth_label": "attack"
+        },
+        {
+          "event_id": "SYN03_EVAL_03",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_d6996b1432",
+            "can_8996070431",
+            "can_a029a5a289"
+          ],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "SYN03_EVAL_04",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_53fe598b51"
+          ],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "SYN03_EVAL_05",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [
+            "Image"
+          ],
+          "matched_selections": [
+            "can_a029a5a289",
+            "can_42aab0d215"
+          ],
+          "ground_truth_label": "unknown"
+        }
+      ],
+      "benign_robustness_metrics": null,
+      "benign_robustness_traces": []
+    }
+  }
+}

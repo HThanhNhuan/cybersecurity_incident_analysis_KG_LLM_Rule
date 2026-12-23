@@ -1,0 +1,123 @@
+{
+  "manifest_sha256": "35e357a10498987c76c7b72d06663d09777abaf5628bae6ee43b541c30bdc571",
+  "methodology_version": "task03j_e1_brgdg_v1",
+  "case_id": "pub_06_otrf_registry_run_key",
+  "config": "M2_B",
+  "batch_id": "batch_01",
+  "request_sha256": "d98ffaa21a36ca9176662f946410e12c7cf5f7cc567e0712be36aed08aecb55d",
+  "canonical_registry_sha256": "66341d1a9a121be4ee03af2ee71def0a9cd03155571c7787a8402d973d2b93e5",
+  "alias_map_sha256": "161aa9371404855f2ed0e36e18dec15c050db04cada5b67f31138f0586a04f9f",
+  "requirement_bundle_sha256": "43b9145ba720bd8472f60ffeaa0c777354412bd911f75359f7154ab2301dc377",
+  "response_sha256": "c0c196dab702778218ef8f6a19498f8b9739ded445fe702e265b4e277a66edbe",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "terminal_outcome": "BEHAVIORAL_REJECTION",
+  "result": {
+    "methodology_version": "task03j_e1_brgdg_v1",
+    "overall_status": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "terminal_outcome": "BEHAVIORAL_REJECTION",
+    "failure_category": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_e1_brgdg_v1",
+      "c0_accepted": true,
+      "verified_structural_coverage": false,
+      "verified_evidence_support": false,
+      "original_incident_coverage": "PARTIAL_REDUCED_SCOPE",
+      "generated_objective_consistency": "UNRESOLVED_OR_OVERCLAIM_DETECTED",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_PENDING_REVIEW",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01"
+      ],
+      "parent_path_only_requirement_ids": [
+        "REQ_02"
+      ],
+      "unresolved_model_requirement_ids": [],
+      "resolved_reference_ids": [
+        "relationship--04558d61-aa04-46b5-a65f-921011ac9621",
+        "relationship--0500bac5-bc50-4529-ae5f-b4e1a85fa7d7",
+        "relationship--1215a807-77b4-465e-9c82-c4f023e668da",
+        "relationship--384c75e4-04e7-4ff8-9da6-0c8a03cb7a61",
+        "relationship--600e55f7-1a72-4289-9c4c-b66798a58776",
+        "relationship--6809f70c-63a2-415d-8c64-66784fd80caf",
+        "relationship--6cc7fc62-740a-47c4-988c-bdd9c5880c3f",
+        "relationship--6d4a7150-60f9-4ed5-b24b-088c76d6ab73",
+        "relationship--75b383eb-5483-4c44-a721-ee1cffa6edb7",
+        "relationship--82826722-4278-438e-a8d0-5bd9fd117b2b",
+        "relationship--99070a6a-e0c3-455b-8e4b-9239206e56ec",
+        "relationship--a307922f-1cd2-4f95-aaa4-dcd40a8fcaab",
+        "relationship--baca2e38-a6fa-430e-a829-7afc5537e45f",
+        "relationship--cb3117b7-3679-424d-bfb4-b28699cbba02",
+        "relationship--df05fecd-1eee-4139-8090-794a3310b478"
+      ],
+      "violations": [
+        "MODEL_REQUIREMENT_ID_COLLISION:REQ_02",
+        "UNRESOLVED_GENERATED_OBJECTIVE_NO_EXTRACTABLE_TOKENS"
+      ],
+      "scope_diagnostics": [
+        "EXPLICIT_UNSUPPORTED_REQUIREMENT_EMPTY_CLAIM:REQ_02",
+        "OBJECTIVE_UNRESOLVED_NO_EXTRACTABLE_TOKENS",
+        "PARENT_PATH_REDUCED_SCOPE:REQ_02:HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater"
+      ]
+    },
+    "sigma_yaml": null,
+    "final_spec_dict": {
+      "ticket_id": "pub_06_otrf_registry_run_key",
+      "evidence_bundle_id": "task03je1_pub_06_otrf_registry_run_key",
+      "title": "Registry Run Key Persistence via PowerShell",
+      "detection_objective": "Detect PowerShell execution that writes to HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run (any value).",
+      "log_source": {
+        "category": "registry_event",
+        "product": "windows"
+      },
+      "required_fields": [
+        "Image",
+        "TargetObject"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "beh_7c764b508c32",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\powershell.exe",
+          "evidence_ids": [
+            "obs-pub06_gen_01",
+            "relationship--82826722-4278-438e-a8d0-5bd9fd117b2b"
+          ]
+        },
+        {
+          "selection_id": "beh_a5d4d3e2824a",
+          "field": "TargetObject",
+          "operator": "contains",
+          "value": "\\CurrentVersion\\Run",
+          "evidence_ids": [
+            "obs-pub06_gen_01",
+            "relationship--384c75e4-04e7-4ff8-9da6-0c8a03cb7a61"
+          ]
+        }
+      ],
+      "condition": "(beh_7c764b508c32 and beh_a5d4d3e2824a)",
+      "evidence_ids": [
+        "obs-pub06_gen_01",
+        "relationship--384c75e4-04e7-4ff8-9da6-0c8a03cb7a61",
+        "relationship--82826722-4278-438e-a8d0-5bd9fd117b2b"
+      ],
+      "validated_confidence": 0.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ]
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [
+      "MODEL_REQUIREMENT_ID_COLLISION:REQ_02",
+      "UNRESOLVED_GENERATED_OBJECTIVE_NO_EXTRACTABLE_TOKENS"
+    ],
+    "generated_objective": "Detect PowerShell execution that writes to HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run (any value)."
+  }
+}

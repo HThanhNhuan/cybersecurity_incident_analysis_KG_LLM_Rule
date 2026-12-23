@@ -1,0 +1,657 @@
+{
+  "bundle_id": "SIED_V1_FINALIZED_GROUND_TRUTH_PROPOSED",
+  "review_status": "PENDING_RESEARCHER_APPROVAL",
+  "auto_approved": false,
+  "proposed_changes": [
+    {
+      "event_uid": "PUB02_EVAL_01",
+      "from": "ATTACK",
+      "to": "UNKNOWN",
+      "reason": "Atomic-test firewall cleanup outside inbound-port-opening objective"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "pub_01_otrf_bitsadmin_download",
+      "cohort": "PUBLIC_TELEMETRY",
+      "review_status": "PENDING_RESEARCHER_APPROVAL",
+      "evaluation_events_sha256": "1e55da1c7e500f3a3949094a2a6ddd23cd0847dfbba05a50a788c3251ca2ec2a",
+      "events": [
+        {
+          "event_uid": "PUB01_EVAL_01",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "Standard svchost.exe BITS service host process.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "PUB01_EVAL_02",
+          "draft_ground_truth_label": "UNKNOWN",
+          "draft_variant_kind": "WRONG_LOGSOURCE_BACKGROUND",
+          "proposed_final_label": "UNKNOWN",
+          "proposed_variant_kind": "WRONG_LOGSOURCE_BACKGROUND",
+          "adjudication_justification": "Explorer FeatureUsage registry update (non-process_creation).",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "PUB01_EVAL_03",
+          "draft_ground_truth_label": "UNKNOWN",
+          "draft_variant_kind": "WRONG_LOGSOURCE_BACKGROUND",
+          "proposed_final_label": "UNKNOWN",
+          "proposed_variant_kind": "WRONG_LOGSOURCE_BACKGROUND",
+          "adjudication_justification": "Explorer UserAssist registry update (non-process_creation).",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        }
+      ]
+    },
+    {
+      "case_id": "pub_02_otrf_netsh_firewall",
+      "cohort": "PUBLIC_TELEMETRY",
+      "review_status": "PENDING_RESEARCHER_APPROVAL",
+      "evaluation_events_sha256": "179b287a3cc1949a47f1f7ebf4370cd824bc243f25d6055fed2e324f9abe8633",
+      "events": [
+        {
+          "event_uid": "PUB02_EVAL_01",
+          "draft_ground_truth_label": "ATTACK",
+          "draft_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+          "proposed_final_label": "UNKNOWN",
+          "proposed_variant_kind": "BOUNDARY_CLEANUP_OUTSIDE_OBJECTIVE",
+          "adjudication_justification": "PROPOSED CORRECTION: Atomic-test firewall cleanup (delete rule) rather than inbound port-opening objective (add rule); preserve pending researcher confirmation.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "PUB02_EVAL_02",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "Standard svchost.exe gpsvc service host.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "PUB02_EVAL_03",
+          "draft_ground_truth_label": "UNKNOWN",
+          "draft_variant_kind": "WRONG_LOGSOURCE_BACKGROUND",
+          "proposed_final_label": "UNKNOWN",
+          "proposed_variant_kind": "WRONG_LOGSOURCE_BACKGROUND",
+          "adjudication_justification": "Explorer UserAssist registry background event.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        }
+      ]
+    },
+    {
+      "case_id": "pub_03_otrf_esentutl_sam_copy",
+      "cohort": "PUBLIC_TELEMETRY",
+      "review_status": "PENDING_RESEARCHER_APPROVAL",
+      "evaluation_events_sha256": "9278d55938030c6961b11004f699fbdcce4f543454bdc1a8c9a9b919c8e8fd61",
+      "events": [
+        {
+          "event_uid": "PUB03_EVAL_01",
+          "draft_ground_truth_label": "UNKNOWN",
+          "draft_variant_kind": "WRONG_LOGSOURCE_BACKGROUND",
+          "proposed_final_label": "UNKNOWN",
+          "proposed_variant_kind": "WRONG_LOGSOURCE_BACKGROUND",
+          "adjudication_justification": "svchost.exe VFUProvider StartTime registry write.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "PUB03_EVAL_02",
+          "draft_ground_truth_label": "UNKNOWN",
+          "draft_variant_kind": "WRONG_LOGSOURCE_BACKGROUND",
+          "proposed_final_label": "UNKNOWN",
+          "proposed_variant_kind": "WRONG_LOGSOURCE_BACKGROUND",
+          "adjudication_justification": "svchost.exe InventoryDriverPackage WritePermissionsCheck.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        }
+      ]
+    },
+    {
+      "case_id": "pub_04_otrf_psh_httplistener",
+      "cohort": "PUBLIC_TELEMETRY",
+      "review_status": "PENDING_RESEARCHER_APPROVAL",
+      "evaluation_events_sha256": "f648c17715621f518acb174e1abfbac76477f0a333a3ca53a9714089776db225",
+      "events": [
+        {
+          "event_uid": "PUB04_EVAL_01",
+          "draft_ground_truth_label": "UNKNOWN",
+          "draft_variant_kind": "WRONG_LOGSOURCE_BACKGROUND",
+          "proposed_final_label": "UNKNOWN",
+          "proposed_variant_kind": "WRONG_LOGSOURCE_BACKGROUND",
+          "adjudication_justification": "Explorer UserAssist registry event in capture.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "PUB04_EVAL_02",
+          "draft_ground_truth_label": "UNKNOWN",
+          "draft_variant_kind": "WRONG_LOGSOURCE_BACKGROUND",
+          "proposed_final_label": "UNKNOWN",
+          "proposed_variant_kind": "WRONG_LOGSOURCE_BACKGROUND",
+          "adjudication_justification": "svchost.exe VFUProvider StartTime registry event in capture.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        }
+      ]
+    },
+    {
+      "case_id": "pub_05_splunk_schtasks",
+      "cohort": "PUBLIC_TELEMETRY",
+      "review_status": "PENDING_RESEARCHER_APPROVAL",
+      "evaluation_events_sha256": "5df396d0aa7eea64fc950ec4197bcade41c09d3497b992e215e4d5081a3ac39f",
+      "events": [
+        {
+          "event_uid": "PUB05_EVAL_01",
+          "draft_ground_truth_label": "ATTACK",
+          "draft_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+          "proposed_final_label": "ATTACK",
+          "proposed_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+          "adjudication_justification": "Verified against splunk/attack_data T1053.005/schtasks: genuine schtasks.exe /Create persistence variant (SoundIentifier / wmic) distinct from PUB05_GEN_01 (Disk Diag).",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "PUB05_EVAL_02",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "Benign SplunkUniversalForwarder helper process in capture.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "PUB05_EVAL_03",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "Benign SplunkUniversalForwarder helper process in capture.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        }
+      ]
+    },
+    {
+      "case_id": "pub_06_otrf_registry_run_key",
+      "cohort": "PUBLIC_TELEMETRY",
+      "review_status": "PENDING_RESEARCHER_APPROVAL",
+      "evaluation_events_sha256": "6c08d54462e4a3a4d8370cd55f4aea646ce853e929d815e0306a098cbd811dae",
+      "events": [
+        {
+          "event_uid": "PUB06_EVAL_01",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "svchost.exe updating W32Time\\Config\\LastKnownGoodTime.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "PUB06_EVAL_02",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "svchost.exe updating VFUProvider\\StartTime.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        }
+      ]
+    },
+    {
+      "case_id": "pub_07_splunk_encoded_powershell",
+      "cohort": "PUBLIC_TELEMETRY",
+      "review_status": "PENDING_RESEARCHER_APPROVAL",
+      "evaluation_events_sha256": "2cefd0cb7dd651a4752182f7c62a6bab8576cd4abbc3af4dea078dc0ac8df392",
+      "events": [
+        {
+          "event_uid": "PUB07_EVAL_01",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "Benign SplunkUniversalForwarder splunk-netmon.exe process.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "PUB07_EVAL_02",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "Benign SplunkUniversalForwarder splunk-powershell.exe helper.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "PUB07_EVAL_03",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "Benign SplunkUniversalForwarder splunk-regmon.exe helper.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        }
+      ]
+    },
+    {
+      "case_id": "pub_08_splunk_rundll32_temp_dll",
+      "cohort": "PUBLIC_TELEMETRY",
+      "review_status": "PENDING_RESEARCHER_APPROVAL",
+      "evaluation_events_sha256": "858771315e253905edc6c1e0e40c3750015d0639f27c99a11f10ac051bbe1c7c",
+      "events": [
+        {
+          "event_uid": "PUB08_EVAL_01",
+          "draft_ground_truth_label": "ATTACK",
+          "draft_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+          "proposed_final_label": "ATTACK",
+          "proposed_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+          "adjudication_justification": "Verified against splunk/attack_data T1218.011/rundll32_dll_in_temp: genuine rundll32.exe Temp DLL execution omitting ,MessageBoxThread export.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        }
+      ]
+    },
+    {
+      "case_id": "syn_01_certutil_decode",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "review_status": "PENDING_RESEARCHER_APPROVAL",
+      "evaluation_events_sha256": "4e501afd4caccf40fc2059cd34234fc41773527bd4e0c3a98f6d5b2a09bc54f5",
+      "events": [
+        {
+          "event_uid": "SYN01_EVAL_01",
+          "draft_ground_truth_label": "ATTACK",
+          "draft_variant_kind": "EXACT_REPEAT_POSITIVE",
+          "proposed_final_label": "ATTACK",
+          "proposed_variant_kind": "EXACT_REPEAT_POSITIVE",
+          "adjudication_justification": "Exact repeat of generation observation SYN01_GEN_01.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN01_EVAL_02",
+          "draft_ground_truth_label": "ATTACK",
+          "draft_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+          "proposed_final_label": "ATTACK",
+          "proposed_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+          "adjudication_justification": "Unseen variant adding -f flag and different path.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN01_EVAL_03",
+          "draft_ground_truth_label": "ATTACK",
+          "draft_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+          "proposed_final_label": "ATTACK",
+          "proposed_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+          "adjudication_justification": "Unseen variant using -decodehex.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN01_EVAL_04",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "Legitimate certificate trust list verification.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN01_EVAL_05",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "Routine Windows service host execution.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN01_EVAL_06",
+          "draft_ground_truth_label": "UNKNOWN",
+          "draft_variant_kind": "BOUNDARY_WRONG_LOGSOURCE",
+          "proposed_final_label": "UNKNOWN",
+          "proposed_variant_kind": "BOUNDARY_WRONG_LOGSOURCE",
+          "adjudication_justification": "File creation event rather than process_creation.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        }
+      ]
+    },
+    {
+      "case_id": "syn_02_mshta_remote_hta",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "review_status": "PENDING_RESEARCHER_APPROVAL",
+      "evaluation_events_sha256": "1381be3e04dc0e97b8c0672bb68533b0625a596da20c5abdae156c989dd05a95",
+      "events": [
+        {
+          "event_uid": "SYN02_EVAL_01",
+          "draft_ground_truth_label": "ATTACK",
+          "draft_variant_kind": "EXACT_REPEAT_POSITIVE",
+          "proposed_final_label": "ATTACK",
+          "proposed_variant_kind": "EXACT_REPEAT_POSITIVE",
+          "adjudication_justification": "Exact repeat of SYN02_GEN_01.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN02_EVAL_02",
+          "draft_ground_truth_label": "ATTACK",
+          "draft_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+          "proposed_final_label": "ATTACK",
+          "proposed_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+          "adjudication_justification": "Unseen mshta javascript/GetObject variant.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN02_EVAL_03",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "Legitimate local corporate HTA help viewer.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN02_EVAL_04",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "Benign text editor launch.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN02_EVAL_05",
+          "draft_ground_truth_label": "UNKNOWN",
+          "draft_variant_kind": "BOUNDARY_WRONG_LOGSOURCE",
+          "proposed_final_label": "UNKNOWN",
+          "proposed_variant_kind": "BOUNDARY_WRONG_LOGSOURCE",
+          "adjudication_justification": "Network connection event rather than process_creation.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        }
+      ]
+    },
+    {
+      "case_id": "syn_03_regsvr32_squiblydoo",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "review_status": "PENDING_RESEARCHER_APPROVAL",
+      "evaluation_events_sha256": "ae2ede1276b52a5081f3a8a00da1a51dc81d179a0e8b0726510bcc3f15195929",
+      "events": [
+        {
+          "event_uid": "SYN03_EVAL_01",
+          "draft_ground_truth_label": "ATTACK",
+          "draft_variant_kind": "EXACT_REPEAT_POSITIVE",
+          "proposed_final_label": "ATTACK",
+          "proposed_variant_kind": "EXACT_REPEAT_POSITIVE",
+          "adjudication_justification": "Exact repeat of SYN03_GEN_01.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN03_EVAL_02",
+          "draft_ground_truth_label": "ATTACK",
+          "draft_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+          "proposed_final_label": "ATTACK",
+          "proposed_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+          "adjudication_justification": "Unseen local .sct scriptlet variant.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN03_EVAL_03",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "Standard silent DLL registration without scrobj.dll.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN03_EVAL_04",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "Benign Windows Installer execution.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN03_EVAL_05",
+          "draft_ground_truth_label": "UNKNOWN",
+          "draft_variant_kind": "BOUNDARY_MISSING_FIELD",
+          "proposed_final_label": "UNKNOWN",
+          "proposed_variant_kind": "BOUNDARY_MISSING_FIELD",
+          "adjudication_justification": "Missing Image field boundary record.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        }
+      ]
+    },
+    {
+      "case_id": "syn_04_lsass_procdump",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "review_status": "PENDING_RESEARCHER_APPROVAL",
+      "evaluation_events_sha256": "d7ae3c0e5e0338bda6ae84c99be14e920b51b6d5d58d071f253e400122c2e6a3",
+      "events": [
+        {
+          "event_uid": "SYN04_EVAL_01",
+          "draft_ground_truth_label": "ATTACK",
+          "draft_variant_kind": "EXACT_REPEAT_POSITIVE",
+          "proposed_final_label": "ATTACK",
+          "proposed_variant_kind": "EXACT_REPEAT_POSITIVE",
+          "adjudication_justification": "Exact repeat of SYN04_GEN_01.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN04_EVAL_02",
+          "draft_ground_truth_label": "ATTACK",
+          "draft_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+          "proposed_final_label": "ATTACK",
+          "proposed_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+          "adjudication_justification": "Renamed procdump binary targeting lsass.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN04_EVAL_03",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "Legitimate IIS worker dump for crash diagnostics.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN04_EVAL_04",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "Routine service enumeration.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN04_EVAL_05",
+          "draft_ground_truth_label": "UNKNOWN",
+          "draft_variant_kind": "BOUNDARY_WRONG_LOGSOURCE",
+          "proposed_final_label": "UNKNOWN",
+          "proposed_variant_kind": "BOUNDARY_WRONG_LOGSOURCE",
+          "adjudication_justification": "File creation event rather than process_creation.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        }
+      ]
+    },
+    {
+      "case_id": "syn_05_wmic_shadowcopy_delete",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "review_status": "PENDING_RESEARCHER_APPROVAL",
+      "evaluation_events_sha256": "ef9ed85c464a8ce386ca675b288af4515b31db56e495636682b37b7dc1216fd4",
+      "events": [
+        {
+          "event_uid": "SYN05_EVAL_01",
+          "draft_ground_truth_label": "ATTACK",
+          "draft_variant_kind": "EXACT_REPEAT_POSITIVE",
+          "proposed_final_label": "ATTACK",
+          "proposed_variant_kind": "EXACT_REPEAT_POSITIVE",
+          "adjudication_justification": "Exact repeat of SYN05_GEN_01.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN05_EVAL_02",
+          "draft_ground_truth_label": "ATTACK",
+          "draft_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+          "proposed_final_label": "ATTACK",
+          "proposed_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+          "adjudication_justification": "Unseen variant with /node:localhost.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN05_EVAL_03",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "Benign patch inventory query.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN05_EVAL_04",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "Read-only shadow copy listing.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN05_EVAL_05",
+          "draft_ground_truth_label": "UNKNOWN",
+          "draft_variant_kind": "BOUNDARY_MISSING_FIELD",
+          "proposed_final_label": "UNKNOWN",
+          "proposed_variant_kind": "BOUNDARY_MISSING_FIELD",
+          "adjudication_justification": "Missing CommandLine boundary record.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        }
+      ]
+    },
+    {
+      "case_id": "syn_06_dns_dga_beacon",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "review_status": "PENDING_RESEARCHER_APPROVAL",
+      "evaluation_events_sha256": "b59b6be4443ed88ae2b504a7bcaa25792325a26249e7fc41b5884ded1d9c6247",
+      "events": [
+        {
+          "event_uid": "SYN06_EVAL_01",
+          "draft_ground_truth_label": "ATTACK",
+          "draft_variant_kind": "EXACT_REPEAT_POSITIVE",
+          "proposed_final_label": "ATTACK",
+          "proposed_variant_kind": "EXACT_REPEAT_POSITIVE",
+          "adjudication_justification": "Exact repeat of SYN06_GEN_01.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN06_EVAL_02",
+          "draft_ground_truth_label": "ATTACK",
+          "draft_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+          "proposed_final_label": "ATTACK",
+          "proposed_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+          "adjudication_justification": "Unseen subdomain beacon from rundll32.exe.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN06_EVAL_03",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "Benign browser DNS query.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN06_EVAL_04",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "Benign Windows time sync DNS query.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN06_EVAL_05",
+          "draft_ground_truth_label": "UNKNOWN",
+          "draft_variant_kind": "BOUNDARY_WRONG_LOGSOURCE",
+          "proposed_final_label": "UNKNOWN",
+          "proposed_variant_kind": "BOUNDARY_WRONG_LOGSOURCE",
+          "adjudication_justification": "Network connection event rather than dns_query.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        }
+      ]
+    },
+    {
+      "case_id": "syn_07_startup_folder_drop",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "review_status": "PENDING_RESEARCHER_APPROVAL",
+      "evaluation_events_sha256": "64d80fd1534a0c9c1ff63f399b0b29cb158d02bc9c416c840487b2ef9e39c356",
+      "events": [
+        {
+          "event_uid": "SYN07_EVAL_01",
+          "draft_ground_truth_label": "ATTACK",
+          "draft_variant_kind": "EXACT_REPEAT_POSITIVE",
+          "proposed_final_label": "ATTACK",
+          "proposed_variant_kind": "EXACT_REPEAT_POSITIVE",
+          "adjudication_justification": "Exact repeat of SYN07_GEN_01.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN07_EVAL_02",
+          "draft_ground_truth_label": "ATTACK",
+          "draft_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+          "proposed_final_label": "ATTACK",
+          "proposed_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+          "adjudication_justification": "Unseen user & .lnk file dropped in Startup folder.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN07_EVAL_03",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "Benign Temp log write.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN07_EVAL_04",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "Benign application install file write.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN07_EVAL_05",
+          "draft_ground_truth_label": "UNKNOWN",
+          "draft_variant_kind": "BOUNDARY_WRONG_LOGSOURCE",
+          "proposed_final_label": "UNKNOWN",
+          "proposed_variant_kind": "BOUNDARY_WRONG_LOGSOURCE",
+          "adjudication_justification": "Process creation event rather than file_event.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        }
+      ]
+    },
+    {
+      "case_id": "syn_08_insufficient_evidence_ctrl",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "review_status": "PENDING_RESEARCHER_APPROVAL",
+      "evaluation_events_sha256": "3ba16f0828dcf795f2fa68a6ef454d5e544acbe9d5309377c9d7924b2b12f7d3",
+      "events": [
+        {
+          "event_uid": "SYN08_EVAL_01",
+          "draft_ground_truth_label": "BENIGN",
+          "draft_variant_kind": "BENIGN_NEGATIVE",
+          "proposed_final_label": "BENIGN",
+          "proposed_variant_kind": "BENIGN_NEGATIVE",
+          "adjudication_justification": "Routine service host; abstention control must not fire.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        },
+        {
+          "event_uid": "SYN08_EVAL_02",
+          "draft_ground_truth_label": "UNKNOWN",
+          "draft_variant_kind": "BOUNDARY_INSUFFICIENT_CONTEXT",
+          "proposed_final_label": "UNKNOWN",
+          "proposed_variant_kind": "BOUNDARY_INSUFFICIENT_CONTEXT",
+          "adjudication_justification": "Ambiguous admin/user tool.",
+          "review_status": "PENDING_RESEARCHER_APPROVAL"
+        }
+      ]
+    }
+  ],
+  "proposed_annotations_sha256": "18a94b947bb57e0e25a620509e0085ee32e0c97346de33e5a00a11248226db16"
+}

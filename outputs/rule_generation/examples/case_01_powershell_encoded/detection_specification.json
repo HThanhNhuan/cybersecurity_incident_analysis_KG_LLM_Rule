@@ -1,0 +1,70 @@
+{
+  "spec_version": "1.0",
+  "ticket_id": "TICKET-LLM-001",
+  "evidence_bundle_id": "BUNDLE-LLM-001",
+  "title": "Suspicious Encoded PowerShell Execution",
+  "detection_objective": "Detects execution of Windows PowerShell with base64 encoded command arguments.",
+  "attack_techniques": [
+    {
+      "attack_id": "T1059.001",
+      "technique_name": "PowerShell",
+      "subtechnique": true,
+      "parent_technique_id": "T1059",
+      "evidence_ids": [
+        "ev_ps_001"
+      ],
+      "revoked": false,
+      "deprecated": false
+    }
+  ],
+  "log_source": {
+    "category": "process_creation",
+    "product": "windows",
+    "service": "sysmon",
+    "dataset": null,
+    "source_evidence_ids": [
+      "ev_ps_001"
+    ]
+  },
+  "required_fields": [
+    "Image",
+    "CommandLine"
+  ],
+  "selection_conditions": [
+    {
+      "selection_id": "sel_image",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "powershell.exe",
+      "evidence_ids": [
+        "ev_ps_001"
+      ],
+      "rationale": "Matches PowerShell interpreter process."
+    },
+    {
+      "selection_id": "sel_cmd",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "-enc",
+      "evidence_ids": [
+        "ev_ps_001"
+      ],
+      "rationale": "Matches base64 encoded execution flag."
+    }
+  ],
+  "filters": [],
+  "condition": "sel_image and sel_cmd",
+  "rationale": "Evidence ev_ps_001 grounds PowerShell T1059.001 encoded execution.",
+  "evidence_ids": [
+    "ev_ps_001"
+  ],
+  "confidence": 0.95,
+  "model_confidence": null,
+  "validated_confidence": 0.95,
+  "limitations": [
+    "Attackers may invoke unencoded commands or alternate hosts."
+  ],
+  "validation_status": "VERIFIED",
+  "validation_messages": [],
+  "generated_at": "2026-10-15T08:00:00Z"
+}

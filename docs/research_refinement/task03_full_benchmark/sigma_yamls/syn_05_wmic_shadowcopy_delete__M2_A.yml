@@ -1,0 +1,16 @@
+title: WMIC Shadow Copy Deletion
+id: c800a4e6-42f8-576a-8399-68f476843806
+status: experimental
+description: Detect execution of WMIC.exe with a command line that deletes Volume
+  Shadow Copies.
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  can_48607d0ee0:
+    CommandLine|contains: Shadowcopy Delete
+  can_b154864db5:
+    Image|endswith: \WMIC.exe
+  condition: can_48607d0ee0 and can_b154864db5
+level: informational

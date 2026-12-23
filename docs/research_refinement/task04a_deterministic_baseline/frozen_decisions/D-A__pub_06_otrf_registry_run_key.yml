@@ -1,0 +1,15 @@
+title: Registry Run Key Persistence via PowerShell
+id: 86b74611-ba96-5e50-bc0d-e09f62320260
+status: experimental
+description: Detect registry_event activity matching powershell.exe and \CurrentVersion\Run.
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: registry_event
+  product: windows
+detection:
+  can_15e27e260b:
+    TargetObject|contains: \CurrentVersion\Run
+  can_dbf582069a:
+    Image|endswith: \powershell.exe
+  condition: can_15e27e260b and can_dbf582069a
+level: informational

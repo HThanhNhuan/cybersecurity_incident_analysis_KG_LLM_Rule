@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 599.761,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-16-M3\\raw_ollama_http_response.json",
+  "raw_content": "{\n  \"title\": \"Detect Rundll32 Abuse with /s Argument\",\n  \"detection_objective\": \"Detect adversary execution of rundll32.exe with suspicious /s argument for proxy execution\",\n  \"log_source\": {\n    \"category\": \"process_creation\",\n    \"product\": \"windows\",\n    \"service\": null,\n    \"dataset\": null,\n    \"source_evidence_ids\": [\n      \"831e4f66-5f84-553f-a5ce-b09e9a4aeded\",\n      \"1250fdec-1917-5b7c-9a94-3111b627a8bc\",\n      \"cae807a6-7457-5936-9991-a8b7dbea3b72\"\n    ]\n  },\n  \"rationale\": \"Rundll32 is a known proxy execution technique (T1218.011). The presence of the /s argument with a DLL indicates an attempt to execute code via rundll32, as documented in ATT&CK. Combining the process name and command line filters yields a focused detection for this adversary behavior.\",\n  \"attack_techniques\": [\n    {\n      \"attack_id\": \"T1218.011\",\n      \"technique_name\": \"Rundll32\",\n      \"subtechnique\": true,\n      \"parent_technique_id\": \"T1218\",\n      \"evidence_ids\": [\n        \"831e4f66-5f84-553f-a5ce-b09e9a4aeded\",\n        \"1250fdec-1917-5b7c-9a94-3111b627a8bc\",\n        \"cae807a6-7457-5936-9991-a8b7dbea3b72\"\n      ],\n      \"revoked\": false,\n      \"deprecated\": false\n    },\n    {\n      \"attack_id\": \"T1129\",\n      \"technique_name\": \"Shared Modules\",\n      \"subtechnique\": false,\n      \"parent_technique_id\": null,\n      \"evidence_ids\": [\n        \"831e4f66-5f84-553f-a5ce-b09e9a4aeded\"\n      ],\n      \"revoked\": false,\n      \"deprecated\": false\n    }\n  ],\n  \"required_fields\": [\n    \"process.name\",\n    \"process.command_line\"\n  ],\n  \"selection_conditions\": [\n    {\n      \"selection_id\": \"sel_1\",\n      \"field\": \"process.name\",\n      \"value\": \"rundll32.exe\",\n      \"evidence_ids\": [\n        \"831e4f66-5f84-553f-a5ce-b09e9a4aeded\"\n      ],\n      \"operator\": \"equals\",\n      \"rationale\": \"Identify rundll32 process execution\"\n    },\n    {\n      \"selection_id\": \"sel_2\",\n      \"field\": \"process.command_line\",\n      \"value\": \"/s malicious.dll\",\n      \"evidence_ids\": [\n        \"1250fdec-1917-5b7c-9a94-3111b627a8bc\"\n      ],\n      \"operator\": \"contains\",\n      \"rationale\": \"Detect suspicious /s argument indicating proxy execution\"\n    }\n  ],\n  \"filters\": [],\n  \"condition\": \"sel_1 and sel_2\",\n  \"evidence_ids\": [\n    \"831e4f66-5f84-553f-a5ce-b09e9a4aeded\",\n    \"1250fdec-1917-5b7c-9a94-3111b627a8bc\",\n    \"cae807a6-7457-5936-9991-a8b7dbea3b72\"\n  ],\n  \"model_confidence\": 0.85,\n  \"limitations\": [\n    \"Adversaries may overwrite the command line in process memory (Process Argument Spoofing) to evade detection.\"\n  ]\n}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 3688,
+  "eval_count": 4882,
+  "load_duration_ns": 2597900,
+  "prompt_eval_duration_ns": 51709896000,
+  "eval_duration_ns": 547934797999,
+  "total_duration_ns": 599736386800,
+  "generation_tokens_per_second": 8.9098
+}

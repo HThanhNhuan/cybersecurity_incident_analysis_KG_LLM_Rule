@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 352.302,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-10-M2\\raw_ollama_http_response.json",
+  "raw_content": "{\n  \"title\": \"Detect Scheduled Task Creation via schtasks.exe\",\n  \"detection_objective\": \"Identify adversary persistence established through creation of scheduled tasks on Windows systems\",\n  \"log_source\": {\n    \"category\": \"process_creation\",\n    \"product\": \"windows\",\n    \"service\": null,\n    \"dataset\": null,\n    \"source_evidence_ids\": [\n      \"a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e\"\n    ]\n  },\n  \"rationale\": \"Adversaries often use schtasks.exe to create scheduled tasks for persistence or scheduled execution. Monitoring process creation events for schtasks.exe and verifying task creation commands can surface malicious activity.\",\n  \"required_fields\": [\n    \"process_name\"\n  ],\n  \"selection_conditions\": [\n    {\n      \"selection_id\": \"sel_1\",\n      \"field\": \"process_name\",\n      \"value\": \"schtasks.exe\",\n      \"evidence_ids\": [\n        \"451a3fa4-13c6-5d40-838c-126f4f98d9e3\",\n        \"c965d170-8a8d-52a0-b693-c577b625a4c1\"\n      ],\n      \"operator\": \"equals\",\n      \"rationale\": \"Matches the execution of the Windows scheduling utility used to create tasks\"\n    }\n  ],\n  \"filters\": [],\n  \"condition\": \"sel_1\",\n  \"model_confidence\": 0.85,\n  \"limitations\": [\n    \"Adversaries may employ alternative task scheduling utilities such as at, PowerShell, or registry-based persistence, which are not covered by this rule.\"\n  ]\n}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 4123,
+  "eval_count": 2266,
+  "load_duration_ns": 24358400,
+  "prompt_eval_duration_ns": 98490228000,
+  "eval_duration_ns": 252691907000,
+  "total_duration_ns": 352260216800,
+  "generation_tokens_per_second": 8.9674
+}

@@ -1,0 +1,7 @@
+# AW09-WP02A.5-A5.3-R1 — Checkpoint C1: Consumer Integrity Report
+
+1. **Actual Graph Integrity (`C1.1`):** `_validate_consumer_integrity()` verifies ticket ID and SHA-256 `title_sha256`/`body_sha256` fingerprints, checks start nodes against `runtime_graph.nodes`, checks terminal `EvidenceNode` existence, verifies every `edge_id` in `runtime_graph.edges`, checks `FORWARD`/`REVERSE` endpoint connectivity, `graph_scope != EVALUATION_ONLY`, `is_traversable`, `relation_type` consistency, `hop_count == len(edge_ids)`, and `edge.provenance` (`source_record_id` + `source_record_hash`).
+2. **Seed Eligibility (`C1.2`):** Enforces `conflicted_values` across all channels (`CONFLICTING_OBSERVATION_ABSTAINED`, `NEGATED_OR_HYPOTHETICAL`, `SOURCE_CONTEXT`, `ATTACK_REFERENCE`).
+3. **Evidence Record Consistency (`C1.3`):** `_gather_consistent_evidence_record()` inspects `evidence_catalog`, `runtime_graph`, and `flat_results` without silently overwriting safety roles or defaulting missing `evidence_role` to `"observation"`.
+4. **Discovery vs Valid Contribution (`C1.4`):** Separately tracks `raw_flat_discovered_ids`, `raw_kg_discovered_ids`, `direct_observable_lookup_ids`, `eligible_kg_discovered_ids`, `effective_graph_support_ids`, and `selected_evidence_ids`. Zero-hop observable lookups remain ineligible for KG-exclusive contribution.
+5. **Lifecycle Honesty:** `included_in_context`, `serialized_to_llm`, `cited_in_output`, and `verified_contribution` remain `False`.

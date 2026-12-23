@@ -1,0 +1,166 @@
+{
+  "mock_only_notice": "Executed strictly offline with injected _FakeOpenAIClient; zero real network calls or credentials.",
+  "adapter_client_calls": [
+    {
+      "model": "openai/gpt-oss-20b",
+      "timeout": null,
+      "max_completion_tokens": 8192,
+      "messages_count": 2
+    }
+  ],
+  "summary": {
+    "campaign_id": "WP03_B_PAIRED_M2_VS_M3",
+    "campaign_manifest_sha256": "57109bb8ced46ddae88a97c6fcde41c8bca7976c2010142305cdfc5fa53675e2",
+    "mode": "live",
+    "total_authorized_cap": 1,
+    "previously_reserved_attempts": 0,
+    "dispatched_this_session": 1,
+    "total_reserved_attempts": 1,
+    "remaining_authorized_budget": 0,
+    "uncertain_interrupted_skipped": [],
+    "records_written_this_session": 1,
+    "ledger_path": "C:\\Users\\Legion\\AppData\\Local\\Temp\\tmplpiguok4\\mock_exec\\campaign_ledger.jsonl"
+  },
+  "wal_ledger_events": [
+    {
+      "attempt_index": 1,
+      "authorization_fingerprint": "7e5df5de8324669f014589b05f61926d390f4274593c408fcc569f17221b67d1",
+      "campaign_id": "WP03_B_PAIRED_M2_VS_M3",
+      "campaign_manifest_sha256": "57109bb8ced46ddae88a97c6fcde41c8bca7976c2010142305cdfc5fa53675e2",
+      "canonical_request_sha256": "24ebf89c0da30894b5352a0a47acae91715f054bc426eeb11b3a4c2ba45534dc",
+      "event_type": "DISPATCH_RESERVED",
+      "mode": "live",
+      "planned_request_id": "REQ-R1-02-M3",
+      "reservation_status": "RESERVED",
+      "timestamp_utc": "2026-12-05T06:17:47.326153+00:00"
+    },
+    {
+      "arm": "M3",
+      "authorization_fingerprint": "7e5df5de8324669f014589b05f61926d390f4274593c408fcc569f17221b67d1",
+      "campaign_id": "WP03_B_PAIRED_M2_VS_M3",
+      "campaign_manifest_sha256": "57109bb8ced46ddae88a97c6fcde41c8bca7976c2010142305cdfc5fa53675e2",
+      "canonical_request_sha256": "24ebf89c0da30894b5352a0a47acae91715f054bc426eeb11b3a4c2ba45534dc",
+      "case_id": "TKT-8841",
+      "dispatched_to_llm": true,
+      "event_type": "DISPATCH_OUTCOME",
+      "finish_reason": null,
+      "latency_ms": 924,
+      "mode": "live",
+      "planned_request_id": "REQ-R1-02-M3",
+      "raw_detection_spec_candidate": {
+        "attack_techniques": [
+          {
+            "attack_id": "T1059.001",
+            "deprecated": false,
+            "evidence_ids": [
+              "ev-1"
+            ],
+            "parent_technique_id": "T1059",
+            "revoked": false,
+            "subtechnique": true,
+            "technique_name": "PowerShell"
+          }
+        ],
+        "condition": "sel_0",
+        "confidence": 0.0,
+        "detection_objective": "Mocked test objective",
+        "evidence_bundle_id": "631a96e375ef7b16b913de63231b4704",
+        "evidence_ids": [
+          "ev-1"
+        ],
+        "filters": [],
+        "generated_at": null,
+        "limitations": [],
+        "log_source": {
+          "category": "process_creation",
+          "dataset": null,
+          "product": "windows",
+          "service": null,
+          "source_evidence_ids": [
+            "ev-1"
+          ]
+        },
+        "model_confidence": 0.5,
+        "rationale": "Mocked adapter wiring test.",
+        "required_fields": [
+          "CommandLine"
+        ],
+        "selection_conditions": [
+          {
+            "evidence_ids": [
+              "ev-1"
+            ],
+            "field": "CommandLine",
+            "operator": "contains",
+            "rationale": "Mock",
+            "selection_id": "sel_0",
+            "value": "-enc"
+          }
+        ],
+        "spec_version": "1.0",
+        "ticket_id": "TKT-8841",
+        "title": "Mocked Controlled Draft",
+        "validated_confidence": 0.0,
+        "validation_messages": [],
+        "validation_status": "DRAFT"
+      },
+      "raw_provider_response": {
+        "attack_techniques": [
+          {
+            "attack_id": "T1059.001",
+            "deprecated": false,
+            "evidence_ids": [
+              "ev-1"
+            ],
+            "parent_technique_id": "T1059",
+            "revoked": false,
+            "subtechnique": true,
+            "technique_name": "PowerShell"
+          }
+        ],
+        "condition": "sel_0",
+        "detection_objective": "Mocked test objective",
+        "evidence_ids": [
+          "ev-1"
+        ],
+        "filters": [],
+        "limitations": [],
+        "log_source": {
+          "category": "process_creation",
+          "dataset": null,
+          "product": "windows",
+          "service": null,
+          "source_evidence_ids": [
+            "ev-1"
+          ]
+        },
+        "model_confidence": 0.5,
+        "rationale": "Mocked adapter wiring test.",
+        "required_fields": [
+          "CommandLine"
+        ],
+        "selection_conditions": [
+          {
+            "evidence_ids": [
+              "ev-1"
+            ],
+            "field": "CommandLine",
+            "operator": "contains",
+            "rationale": "Mock",
+            "selection_id": "sel_0",
+            "value": "-enc"
+          }
+        ],
+        "title": "Mocked Controlled Draft"
+      },
+      "status": "PROVIDER_RESPONSE_RECEIVED",
+      "timestamp_utc": "2026-12-05T06:17:48.253644+00:00",
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 120,
+        "total_tokens": 165
+      },
+      "verified_system_output": null
+    }
+  ]
+}

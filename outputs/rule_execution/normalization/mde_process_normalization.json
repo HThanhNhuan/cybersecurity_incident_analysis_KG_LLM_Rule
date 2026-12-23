@@ -1,0 +1,31 @@
+{
+  "normalization_id": "mde_process_thesis_v1",
+  "source_schema": "DeviceProcessEvents",
+  "target_schema": "Sigma/Sysmon-compatible process_creation schema",
+  "mapping_type": "THESIS_NORMALIZATION",
+  "mappings": [
+    {
+      "target_field": "CommandLine",
+      "source_fields": [
+        "ProcessCommandLine"
+      ],
+      "transform": "identity",
+      "evidence": "Official Microsoft Defender for Endpoint schema documentation defines 'ProcessCommandLine' as the command line used to create the new process. Dataset-observed behavior in CTI-REALM DeviceProcessEvents demonstrates that this field contains the full invocation command string including argument flags. Thesis normalization decision: mapped via identity transform to canonical Sysmon/Sigma 'CommandLine' for predicate evaluation.",
+      "confidence": null,
+      "rationale": "Direct string preservation of process invocation command line based on official schema definition and empirical data inspection."
+    },
+    {
+      "target_field": "Image",
+      "source_fields": [
+        "FolderPath",
+        "FileName"
+      ],
+      "transform": "identity",
+      "evidence": "Official Microsoft Defender for Endpoint schema documentation defines 'FolderPath' as the folder containing the executed binary. Dataset-observed behavior in CTI-REALM DeviceProcessEvents empirically shows FolderPath contains the full filesystem path terminating in the binary name (e.g. 'C:\\Windows\\System32\\schtasks.exe'), while 'FileName' contains only the basename (e.g. 'schtasks.exe'). Thesis normalization decision: FolderPath is mapped to 'Image' (with FileName as fallback) for suffix matching (endswith). Universal semantic identity across all MDE deployments is not claimed beyond this empirical dataset.",
+      "confidence": null,
+      "rationale": "Dataset-observed behavior demonstrates FolderPath provides full binary paths suitable for Sigma 'Image|endswith' evaluation."
+    }
+  ],
+  "is_official": false,
+  "version": "1.0.0"
+}

@@ -1,0 +1,142 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "ea10906b68551626a5b8deb346614837524d59278159ab22f004c821e35b60e1",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'destination.ip' incompatible with 'network_connection'."
+      },
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_2",
+        "reason": "Field 'destination.port' incompatible with 'network_connection'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['2e22fbb4-e417-5c05-b396-b9c65d2d6283']).",
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "repairs": [
+    {
+      "type": "CANONICALIZE_FIELD_ALIAS",
+      "target": "sel_1",
+      "before": "destination.ip",
+      "after": "DestinationIp",
+      "basis": "semantically equivalent Sigma field in category 'network_connection'"
+    },
+    {
+      "type": "CANONICALIZE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "destination.ip",
+        "destination.port"
+      ],
+      "after": [
+        "DestinationIp",
+        "destination.port"
+      ],
+      "basis": "canonical Sigma fields for 'network_connection'"
+    },
+    {
+      "type": "DROP_UNKNOWN_FIELD_COMPONENT",
+      "target": "sel_1",
+      "before": "DestinationIp equals 192.168.1.50",
+      "after": null,
+      "basis": "field not in authoritative required_fields",
+      "condition_before": "sel_1 and sel_2",
+      "condition_after": "sel_2",
+      "weakens_detection": true
+    },
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "DestinationIp",
+        "destination.port"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "2e22fbb4-e417-5c05-b396-b9c65d2d6283"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "5757ac74efe9eb5f6d9f8c1928b0648b31ea341f943c656b1313b2d2d38fe6e4",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_2",
+        "reason": "Field 'destination.port' incompatible with 'network_connection'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-LIVE-NEG-002",
+    "evidence_bundle_id": "0edc8f768e3bfc71c637ad403b260153",
+    "title": "Outbound Connection to Suspicious IP on Port 4444",
+    "detection_objective": "Identify network connections initiated by a host to an external IP address that may indicate command-and-control activity.",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "network_connection",
+      "product": null,
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "2e22fbb4-e417-5c05-b396-b9c65d2d6283"
+      ]
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_2",
+        "field": "destination.port",
+        "operator": "equals",
+        "value": "4444",
+        "evidence_ids": [
+          "2e22fbb4-e417-5c05-b396-b9c65d2d6283"
+        ],
+        "rationale": "Matches the destination port reported in the ticket."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_2",
+    "rationale": "The ticket describes an outbound connection to 192.168.1.50:4444. Evidence 2e22fbb4 describes the telemetry for network connection creation, and evidence 4cf697f1 captures an analytic that flags outbound C2 connections. By detecting the specific IP and port, the rule can flag potential C2 activity.",
+    "evidence_ids": [
+      "2e22fbb4-e417-5c05-b396-b9c65d2d6283"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.8,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "Detection relies solely on network connection telemetry; absence of process context may cause missed lateral movement or execution-based C2 channels."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

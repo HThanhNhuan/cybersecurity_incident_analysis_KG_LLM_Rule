@@ -1,0 +1,105 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "b442bb1ca1851a3214dd46b539dc01fb137b172660c32ebdfe18baa4aa6368fa",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'CommandLine' incompatible with 'process'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source.",
+      "Claim support mismatch: selector 'sel_1' for process field 'CommandLine' cites evidence ['6ab82a41-2d3a-5423-8e16-4b50f18f622d', '771dda62-c1bf-543f-ab12-a252b8ef2f59'] lacking process or command execution claim support."
+    ]
+  },
+  "repairs": [
+    {
+      "type": "CANONICALIZE_LOGSOURCE_ALIAS",
+      "target": "log_source.category",
+      "before": "process",
+      "after": "process_creation",
+      "basis": "deterministic Sigma logsource alias map"
+    },
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "CommandLine"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "80e82c764a4702ed9ba3bc791aed738edca50a617d46cc4318ec44fccc15a1c1",
+    "c0_accepted": false,
+    "c0_status": "UNSUPPORTED",
+    "c0_violations": [
+      {
+        "code": "NO_ATOMIC_PREDICATE_SUPPORT",
+        "selection_id": "sel_1",
+        "reason": "No atomic 'CommandLine contains base64' predicate in cited evidence."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source.",
+      "Claim support mismatch: selector 'sel_1' for process field 'CommandLine' cites evidence ['6ab82a41-2d3a-5423-8e16-4b50f18f622d', '771dda62-c1bf-543f-ab12-a252b8ef2f59'] lacking process or command execution claim support."
+    ]
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-LLM-001",
+    "evidence_bundle_id": "61056637720d13dd084aec29440f56c3",
+    "title": "Detect Base64-Encoded PowerShell Commands via Process Command Line",
+    "detection_objective": "Identify obfuscated PowerShell executions that employ base64-encoded command strings",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "process_creation",
+      "product": "linux",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": []
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "base64",
+        "evidence_ids": [
+          "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+          "771dda62-c1bf-543f-ab12-a252b8ef2f59"
+        ],
+        "rationale": "Both evidence items describe detection of base64 usage in command lines, indicating obfuscated execution."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1",
+    "rationale": "The rule looks for process command lines containing base64 patterns, a common technique for obfuscating PowerShell scripts. Evidence supports this pattern across Linux and macOS terminal contexts.",
+    "evidence_ids": [
+      "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+      "771dda62-c1bf-543f-ab12-a252b8ef2f59"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.8,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May generate false positives for legitimate base64 usage in command lines; does not detect other obfuscation methods such as compression or encryption."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

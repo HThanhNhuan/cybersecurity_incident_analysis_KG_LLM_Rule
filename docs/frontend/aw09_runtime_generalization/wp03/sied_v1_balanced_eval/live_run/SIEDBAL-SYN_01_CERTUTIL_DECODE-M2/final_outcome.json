@@ -1,0 +1,172 @@
+{
+  "event_type": "FINAL_OUTCOME",
+  "campaign_id": "WP03_SIED_V1_BALANCED_PAIRED_KG_EVAL_V1",
+  "campaign_manifest_sha256": "55aed7051570aa40f0dedb1c6c42742f417b7feeadebe0bcaa78dd2202a7210f",
+  "local_request_id": "SIEDBAL-SYN_01_CERTUTIL_DECODE-M2",
+  "source_planned_request_id": "SIEDBAL-SYN_01_CERTUTIL_DECODE-M2",
+  "case_id": "syn_01_certutil_decode",
+  "arm": "M2",
+  "status": "VERIFICATION_REJECTED",
+  "done": true,
+  "done_reason": "stop",
+  "raw_detection_spec_candidate": {
+    "spec_version": "1.0",
+    "ticket_id": "syn_01_certutil_decode",
+    "evidence_bundle_id": "sied-bal-syn_01_certutil_decode-m2",
+    "title": "Certutil Base64 Payload Decoding",
+    "detection_objective": "Detect usage of certutil.exe for base64 decoding of payloads",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "tel-sied-syn01_gen_01",
+        "tel-sied-syn01_gen_02"
+      ]
+    },
+    "required_fields": [
+      "Image",
+      "CommandLine"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "pred_96bffdf8aeb4",
+        "field": "Image",
+        "operator": "equals",
+        "value": "C:\\Windows\\System32\\certutil.exe",
+        "evidence_ids": [
+          "tel-sied-syn01_gen_01"
+        ],
+        "rationale": "Materialized from grounded registry pred_96bffdf8aeb4"
+      },
+      {
+        "selection_id": "pred_7111b9db4827",
+        "field": "CommandLine",
+        "operator": "equals",
+        "value": "certutil.exe -decode C:\\Temp\\payload.b64 C:\\Temp\\payload.bin",
+        "evidence_ids": [
+          "tel-sied-syn01_gen_01"
+        ],
+        "rationale": "Materialized from grounded registry pred_7111b9db4827"
+      },
+      {
+        "selection_id": "pred_cfe78a0c6128",
+        "field": "Image",
+        "operator": "equals",
+        "value": "C:\\Windows\\System32\\certutil.exe",
+        "evidence_ids": [
+          "tel-sied-syn01_gen_02"
+        ],
+        "rationale": "Materialized from grounded registry pred_cfe78a0c6128"
+      },
+      {
+        "selection_id": "pred_b8862ff997a8",
+        "field": "CommandLine",
+        "operator": "equals",
+        "value": "certutil.exe -decode C:\\Users\\Public\\stage.txt C:\\Users\\Public\\stage.dll",
+        "evidence_ids": [
+          "tel-sied-syn01_gen_02"
+        ],
+        "rationale": "Materialized from grounded registry pred_b8862ff997a8"
+      }
+    ],
+    "filters": [],
+    "condition": "(pred_96bffdf8aeb4 and pred_7111b9db4827) or (pred_cfe78a0c6128 and pred_b8862ff997a8)",
+    "rationale": "Process creation events for certutil.exe with matching command lines indicate decoding activity consistent with ATT&CK technique T1140.",
+    "evidence_ids": [
+      "tel-sied-syn01_gen_01",
+      "tel-sied-syn01_gen_02"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.5,
+    "validated_confidence": 0.0,
+    "limitations": [],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "verification_result": {
+    "raw_selection_response": {
+      "title": "Certutil Base64 Payload Decoding",
+      "detection_objective": "Detect usage of certutil.exe for base64 decoding of payloads",
+      "log_source_category": null,
+      "log_source_product": null,
+      "selected_predicate_ids": [
+        "pred_96bffdf8aeb4",
+        "pred_7111b9db4827",
+        "pred_cfe78a0c6128",
+        "pred_b8862ff997a8"
+      ],
+      "condition": "(pred_96bffdf8aeb4 and pred_7111b9db4827) or (pred_cfe78a0c6128 and pred_b8862ff997a8)",
+      "attack_techniques": [],
+      "rationale": "Process creation events for certutil.exe with matching command lines indicate decoding activity consistent with ATT&CK technique T1140.",
+      "model_confidence": 0.5,
+      "limitations": [],
+      "abstain": false
+    },
+    "materialization_errors": [],
+    "logsource_resolutions": [
+      {
+        "field": "log_source.category",
+        "before": null,
+        "after": "process_creation",
+        "evidence_source": [
+          "tel-sied-syn01_gen_01",
+          "tel-sied-syn01_gen_02"
+        ],
+        "resolution_policy": "deterministic_v1"
+      },
+      {
+        "field": "log_source.product",
+        "before": null,
+        "after": "windows",
+        "evidence_source": "ticket.platform/detection_context.platforms",
+        "resolution_policy": "deterministic_v1"
+      }
+    ],
+    "c0_accepted": false,
+    "c0_status": "INCOMPLETE_SUPPORT",
+    "c0_violations": [
+      {
+        "code": "UNVERIFIED_MULTI_SOURCE_OR_FILTERED_CONDITION",
+        "reason": "UNVERIFIED_MULTI_SOURCE_OR_FILTERED_CONDITION"
+      }
+    ],
+    "incident_applicable": false,
+    "spec_validator_status": "VERIFIED",
+    "spec_validator_messages": [],
+    "pysigma_validation": null
+  },
+  "verified_system_output": null,
+  "compiler_invoked": false,
+  "replay_effectiveness": "NOT_EVALUATED",
+  "telemetry": {
+    "http_status": 200,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "runner": "llamacpp",
+    "observed_context_allocation": 16384,
+    "observed_vram_allocation": 0,
+    "done": true,
+    "done_reason": "stop",
+    "prompt_tokens": 2697,
+    "generated_tokens": 1466,
+    "load_duration_ns": 9813800,
+    "prompt_evaluation_duration_ns": 54423894000,
+    "generation_duration_ns": 145746606000,
+    "total_duration_ns": 200293811600,
+    "generation_tokens_per_second": 10.0586,
+    "wall_clock_seconds": 200.297,
+    "effective_decoding_config": {
+      "num_gpu": 0,
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "temperature": "NOT_AVAILABLE",
+      "reasoning_effort": "NOT_AVAILABLE"
+    }
+  },
+  "timestamp_utc": "2026-12-06T05:09:50.112021+00:00"
+}

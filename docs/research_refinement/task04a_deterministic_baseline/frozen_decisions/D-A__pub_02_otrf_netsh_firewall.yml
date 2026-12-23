@@ -1,0 +1,15 @@
+title: Netsh AdvFirewall Port Rule Modification
+id: 7490955d-ba5c-5d4e-9cd4-576bfc0bf7cb
+status: experimental
+description: Detect process_creation activity matching netsh.exe and advfirewall firewall.
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  can_4e532b74bb:
+    CommandLine|contains: advfirewall firewall
+  can_847b99b275:
+    Image|endswith: \netsh.exe
+  condition: can_4e532b74bb and can_847b99b275
+level: informational

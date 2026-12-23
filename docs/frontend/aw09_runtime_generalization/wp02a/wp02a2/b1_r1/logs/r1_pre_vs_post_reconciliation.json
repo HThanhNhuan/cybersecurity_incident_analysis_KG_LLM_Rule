@@ -1,0 +1,116 @@
+{
+  "note": "Matched isolated Pre-B1 (WP02A.1-R2 snapshots + WP02A.1-R1 detection_spec_service + WP02A.1 schemas + git HEAD; detection_spec_validator.py pre-B1 C1-C10 unchanged) vs Post-B1-R1 comparison under strict R1-01 isolation.",
+  "group_integration": {
+    "tests": [
+      "tests/integration/test_stage8_provenance_and_field_grounding.py",
+      "tests/integration/test_ablation_flat_vs_kg.py",
+      "tests/integration/test_ablation_case_02.py"
+    ],
+    "pre_b1": {
+      "command": "pytest tests/integration/test_stage8_provenance_and_field_grounding.py tests/integration/test_ablation_flat_vs_kg.py tests/integration/test_ablation_case_02.py -q",
+      "cwd": "C:\\Users\\Legion\\AppData\\Local\\Temp\\sigmagen_pre_b1_cmp_klrg5t3u\\pre_b1_repo",
+      "exit_code": 0,
+      "self_test_passed": true,
+      "pre_manifest_ok": true,
+      "post_manifest_ok": true,
+      "protected_matched_count": 1290,
+      "protected_total_count": 1290,
+      "suite_blocked_write_attempts": [],
+      "suite_blocked_network_attempts": [],
+      "suite_dotenv_suppressed_count": 3,
+      "log_path": "C:/CT502H/thesis-cti/docs/frontend/aw09_runtime_generalization/wp02a/wp02a2/b1_r1/logs/r1_matched_pre_b1_integration.log",
+      "tail": [
+        ".........                                                                [100%]",
+        "9 passed in 16.01s"
+      ]
+    },
+    "post_b1_r1": {
+      "command": "pytest tests/integration/test_stage8_provenance_and_field_grounding.py tests/integration/test_ablation_flat_vs_kg.py tests/integration/test_ablation_case_02.py -q",
+      "cwd": "C:\\CT502H\\thesis-cti",
+      "exit_code": 1,
+      "self_test_passed": true,
+      "pre_manifest_ok": true,
+      "post_manifest_ok": true,
+      "protected_matched_count": 1290,
+      "protected_total_count": 1290,
+      "suite_blocked_write_attempts": [],
+      "suite_blocked_network_attempts": [],
+      "suite_dotenv_suppressed_count": 3,
+      "log_path": "C:/CT502H/thesis-cti/docs/frontend/aw09_runtime_generalization/wp02a/wp02a2/b1_r1/logs/r1_matched_post_b1_integration.log",
+      "tail": [
+        "        assert flat_retrieval_eids == kg_retrieval_eids",
+        "        # Boundaries Check (Rules 24 & 25)",
+        ">       assert diff[\"kg_only_fusion_evidence_count\"] == 0",
+        "E       assert 1 == 0",
+        "tests\\integration\\test_ablation_case_02.py:100: AssertionError",
+        "=========================== short test summary info ===========================",
+        "FAILED tests/integration/test_stage8_provenance_and_field_grounding.py::test_stage8_persistence_and_stage9_field_decisions",
+        "FAILED tests/integration/test_ablation_flat_vs_kg.py::test_controlled_ablation_case_01",
+        "FAILED tests/integration/test_ablation_case_02.py::test_controlled_ablation_case_02",
+        "3 failed, 6 passed in 21.02s"
+      ]
+    }
+  },
+  "group_unit_api_app44": {
+    "tests": [
+      "tests/test_app44b_scientific_validity.py::test_negative_control_8_archived_experiment_records_and_provider_sensitivity",
+      "tests/unit/test_aw07_v02_c01_focused_provenance.py::test_source_manifest_and_event_ledger_hash_consistency",
+      "tests/api/test_api_phase4_evidence.py::test_stage9_diagnostics_run_b",
+      "tests/api/test_api_phase4_evidence.py::test_stage9_diagnostics_run_d4_claim_mismatch",
+      "tests/api/test_api_phase4_evidence.py::test_stage9_diagnostics_upstream_failure",
+      "tests/api/test_api_research_ablation.py::test_research_ablation_fails_when_llm_disabled"
+    ],
+    "pre_b1": {
+      "command": "pytest tests/test_app44b_scientific_validity.py::test_negative_control_8_archived_experiment_records_and_provider_sensitivity tests/unit/test_aw07_v02_c01_focused_provenance.py::test_source_manifest_and_event_ledger_hash_consistency tests/api/test_api_phase4_evidence.py::test_stage9_diagnostics_run_b tests/api/test_api_phase4_evidence.py::test_stage9_diagnostics_run_d4_claim_mismatch tests/api/test_api_phase4_evidence.py::test_stage9_diagnostics_upstream_failure tests/api/test_api_research_ablation.py::test_research_ablation_fails_when_llm_disabled -q",
+      "cwd": "C:\\Users\\Legion\\AppData\\Local\\Temp\\sigmagen_pre_b1_cmp_klrg5t3u\\pre_b1_repo",
+      "exit_code": 1,
+      "self_test_passed": true,
+      "pre_manifest_ok": true,
+      "post_manifest_ok": true,
+      "protected_matched_count": 1290,
+      "protected_total_count": 1290,
+      "suite_blocked_write_attempts": [],
+      "suite_blocked_network_attempts": [],
+      "suite_dotenv_suppressed_count": 2,
+      "log_path": "C:/CT502H/thesis-cti/docs/frontend/aw09_runtime_generalization/wp02a/wp02a2/b1_r1/logs/r1_matched_pre_b1_unit_api.log",
+      "tail": [
+        "  C:\\CT502H\\thesis-cti\\.venv\\Lib\\site-packages\\starlette\\testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.",
+        "    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "=========================== short test summary info ===========================",
+        "FAILED tests/test_app44b_scientific_validity.py::test_negative_control_8_archived_experiment_records_and_provider_sensitivity",
+        "FAILED tests/unit/test_aw07_v02_c01_focused_provenance.py::test_source_manifest_and_event_ledger_hash_consistency",
+        "FAILED tests/api/test_api_phase4_evidence.py::test_stage9_diagnostics_run_b",
+        "FAILED tests/api/test_api_phase4_evidence.py::test_stage9_diagnostics_run_d4_claim_mismatch",
+        "FAILED tests/api/test_api_phase4_evidence.py::test_stage9_diagnostics_upstream_failure",
+        "5 failed, 1 passed, 1 warning in 1.37s"
+      ]
+    },
+    "post_b1_r1": {
+      "command": "pytest tests/test_app44b_scientific_validity.py::test_negative_control_8_archived_experiment_records_and_provider_sensitivity tests/unit/test_aw07_v02_c01_focused_provenance.py::test_source_manifest_and_event_ledger_hash_consistency tests/api/test_api_phase4_evidence.py::test_stage9_diagnostics_run_b tests/api/test_api_phase4_evidence.py::test_stage9_diagnostics_run_d4_claim_mismatch tests/api/test_api_phase4_evidence.py::test_stage9_diagnostics_upstream_failure tests/api/test_api_research_ablation.py::test_research_ablation_fails_when_llm_disabled -q",
+      "cwd": "C:\\CT502H\\thesis-cti",
+      "exit_code": 1,
+      "self_test_passed": true,
+      "pre_manifest_ok": true,
+      "post_manifest_ok": true,
+      "protected_matched_count": 1290,
+      "protected_total_count": 1290,
+      "suite_blocked_write_attempts": [],
+      "suite_blocked_network_attempts": [],
+      "suite_dotenv_suppressed_count": 2,
+      "log_path": "C:/CT502H/thesis-cti/docs/frontend/aw09_runtime_generalization/wp02a/wp02a2/b1_r1/logs/r1_matched_post_b1_unit_api.log",
+      "tail": [
+        "  C:\\CT502H\\thesis-cti\\.venv\\Lib\\site-packages\\starlette\\testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.",
+        "    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "=========================== short test summary info ===========================",
+        "FAILED tests/test_app44b_scientific_validity.py::test_negative_control_8_archived_experiment_records_and_provider_sensitivity",
+        "FAILED tests/unit/test_aw07_v02_c01_focused_provenance.py::test_source_manifest_and_event_ledger_hash_consistency",
+        "FAILED tests/api/test_api_phase4_evidence.py::test_stage9_diagnostics_run_b",
+        "FAILED tests/api/test_api_phase4_evidence.py::test_stage9_diagnostics_run_d4_claim_mismatch",
+        "FAILED tests/api/test_api_phase4_evidence.py::test_stage9_diagnostics_upstream_failure",
+        "5 failed, 1 passed, 1 warning in 0.50s"
+      ]
+    }
+  }
+}

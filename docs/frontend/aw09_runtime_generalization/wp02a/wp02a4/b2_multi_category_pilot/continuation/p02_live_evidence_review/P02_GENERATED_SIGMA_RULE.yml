@@ -1,0 +1,19 @@
+title: Detect Suspicious Outbound Network Connection to C2
+id: 043605ed-47fb-54bb-b24b-9ea903dfa8f0
+status: experimental
+description: Detect outbound C2 communication from compromised hosts
+references:
+  - https://attack.mitre.org/techniques/T1041/
+  - https://attack.mitre.org/techniques/T1665/
+author: CTI-Detection-Engineering-Pipeline
+date: '2026-12-04'
+tags:
+  - attack.t1041
+  - attack.t1665
+logsource:
+  category: network_connection
+detection:
+  sel_1:
+    DestinationIp|contains: '10.'
+  condition: sel_1
+level: high

@@ -1,0 +1,363 @@
+{
+  "task": "TASK03I_B_EVIDENCE_LINEAGE",
+  "entries": [
+    {
+      "case_id": "pub_02_otrf_netsh_firewall",
+      "config": "M2_A",
+      "added_candidates": [
+        {
+          "predicate": "ParentImage:contains:cmd.exe",
+          "observed_source_ref": "obs-pub02_gen_01",
+          "observed_source_span": "ParentImage = \"C:\\Windows\\System32\\cmd.exe\"",
+          "reference_knowledge_id": "relationship--74bb0ae9-589c-4479-9bd5-b9a71a20e82d",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "pub_02_otrf_netsh_firewall",
+      "config": "M3",
+      "added_candidates": [
+        {
+          "predicate": "ParentImage:contains:cmd.exe",
+          "observed_source_ref": "obs-pub02_gen_01",
+          "observed_source_span": "ParentImage = \"C:\\Windows\\System32\\cmd.exe\"",
+          "reference_knowledge_id": "relationship--74bb0ae9-589c-4479-9bd5-b9a71a20e82d",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "pub_02_otrf_netsh_firewall",
+      "config": "M2_B",
+      "added_candidates": [
+        {
+          "predicate": "ParentImage:contains:cmd.exe",
+          "observed_source_ref": "obs-pub02_gen_01",
+          "observed_source_span": "ParentImage = \"C:\\Windows\\System32\\cmd.exe\"",
+          "reference_knowledge_id": "relationship--74bb0ae9-589c-4479-9bd5-b9a71a20e82d",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "pub_05_splunk_schtasks",
+      "config": "M3",
+      "added_candidates": [
+        {
+          "predicate": "ParentImage:contains:cmd.exe",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "ParentImage = \"C:\\Windows\\System32\\cmd.exe\"",
+          "reference_knowledge_id": "analytic:AN0578",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "pub_07_splunk_encoded_powershell",
+      "config": "M3",
+      "added_candidates": [
+        {
+          "predicate": "ParentImage:contains:cmd.exe",
+          "observed_source_ref": "obs-pub07_gen_01",
+          "observed_source_span": "ParentImage = \"C:\\Windows\\System32\\cmd.exe\"",
+          "reference_knowledge_id": "analytic:AN0037",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "syn_04_lsass_procdump",
+      "config": "M2_A",
+      "added_candidates": [
+        {
+          "predicate": "CommandLine:contains:lsass.exe",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "observed_source_span": "CommandLine = \"procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp\"",
+          "reference_knowledge_id": "entity:attack_technique:T1003.001",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:lsass.exe",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "observed_source_span": "CommandLine = \"procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp\"",
+          "reference_knowledge_id": "relationship--e841a3a3-de1f-4ce2-b218-fe99afaa15fa",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:LSASS.exe",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "observed_source_span": "CommandLine = \"procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp\"",
+          "reference_knowledge_id": "relationship--e40421c6-cf5e-4e99-8259-07dcc1234365",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:lsass.exe",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "observed_source_span": "CommandLine = \"procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp\"",
+          "reference_knowledge_id": "relationship--c948f964-e26c-4226-9577-7b78b5bf271f",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:lsass.exe",
+          "observed_source_ref": "obs-syn04_gen_02",
+          "observed_source_span": "CommandLine = \"procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp\"",
+          "reference_knowledge_id": "entity:attack_technique:T1003.001",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:lsass.exe",
+          "observed_source_ref": "obs-syn04_gen_02",
+          "observed_source_span": "CommandLine = \"procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp\"",
+          "reference_knowledge_id": "relationship--e841a3a3-de1f-4ce2-b218-fe99afaa15fa",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:LSASS.exe",
+          "observed_source_ref": "obs-syn04_gen_02",
+          "observed_source_span": "CommandLine = \"procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp\"",
+          "reference_knowledge_id": "relationship--e40421c6-cf5e-4e99-8259-07dcc1234365",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:lsass.exe",
+          "observed_source_ref": "obs-syn04_gen_02",
+          "observed_source_span": "CommandLine = \"procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp\"",
+          "reference_knowledge_id": "relationship--c948f964-e26c-4226-9577-7b78b5bf271f",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "syn_04_lsass_procdump",
+      "config": "M3",
+      "added_candidates": [
+        {
+          "predicate": "CommandLine:contains:lsass.exe",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "observed_source_span": "CommandLine = \"procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp\"",
+          "reference_knowledge_id": "entity:attack_technique:T1003.001",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:lsass.exe",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "observed_source_span": "CommandLine = \"procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp\"",
+          "reference_knowledge_id": "relationship--e841a3a3-de1f-4ce2-b218-fe99afaa15fa",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:LSASS.exe",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "observed_source_span": "CommandLine = \"procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp\"",
+          "reference_knowledge_id": "relationship--e40421c6-cf5e-4e99-8259-07dcc1234365",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:lsass.exe",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "observed_source_span": "CommandLine = \"procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp\"",
+          "reference_knowledge_id": "relationship--c948f964-e26c-4226-9577-7b78b5bf271f",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:lsass.exe",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "observed_source_span": "CommandLine = \"procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp\"",
+          "reference_knowledge_id": "analytic:AN1030",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:lsass.exe",
+          "observed_source_ref": "obs-syn04_gen_02",
+          "observed_source_span": "CommandLine = \"procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp\"",
+          "reference_knowledge_id": "entity:attack_technique:T1003.001",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:lsass.exe",
+          "observed_source_ref": "obs-syn04_gen_02",
+          "observed_source_span": "CommandLine = \"procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp\"",
+          "reference_knowledge_id": "relationship--e841a3a3-de1f-4ce2-b218-fe99afaa15fa",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:LSASS.exe",
+          "observed_source_ref": "obs-syn04_gen_02",
+          "observed_source_span": "CommandLine = \"procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp\"",
+          "reference_knowledge_id": "relationship--e40421c6-cf5e-4e99-8259-07dcc1234365",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:lsass.exe",
+          "observed_source_ref": "obs-syn04_gen_02",
+          "observed_source_span": "CommandLine = \"procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp\"",
+          "reference_knowledge_id": "relationship--c948f964-e26c-4226-9577-7b78b5bf271f",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:lsass.exe",
+          "observed_source_ref": "obs-syn04_gen_02",
+          "observed_source_span": "CommandLine = \"procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp\"",
+          "reference_knowledge_id": "analytic:AN1030",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "syn_04_lsass_procdump",
+      "config": "M2_B",
+      "added_candidates": [
+        {
+          "predicate": "CommandLine:contains:lsass.exe",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "observed_source_span": "CommandLine = \"procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp\"",
+          "reference_knowledge_id": "entity:attack_technique:T1003.001",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:lsass.exe",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "observed_source_span": "CommandLine = \"procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp\"",
+          "reference_knowledge_id": "relationship--e841a3a3-de1f-4ce2-b218-fe99afaa15fa",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:LSASS.exe",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "observed_source_span": "CommandLine = \"procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp\"",
+          "reference_knowledge_id": "relationship--e40421c6-cf5e-4e99-8259-07dcc1234365",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:lsass.exe",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "observed_source_span": "CommandLine = \"procdump.exe -accepteula -ma lsass.exe C:\\Temp\\lsass.dmp\"",
+          "reference_knowledge_id": "relationship--c948f964-e26c-4226-9577-7b78b5bf271f",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:lsass.exe",
+          "observed_source_ref": "obs-syn04_gen_02",
+          "observed_source_span": "CommandLine = \"procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp\"",
+          "reference_knowledge_id": "entity:attack_technique:T1003.001",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:lsass.exe",
+          "observed_source_ref": "obs-syn04_gen_02",
+          "observed_source_span": "CommandLine = \"procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp\"",
+          "reference_knowledge_id": "relationship--e841a3a3-de1f-4ce2-b218-fe99afaa15fa",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:LSASS.exe",
+          "observed_source_ref": "obs-syn04_gen_02",
+          "observed_source_span": "CommandLine = \"procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp\"",
+          "reference_knowledge_id": "relationship--e40421c6-cf5e-4e99-8259-07dcc1234365",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        },
+        {
+          "predicate": "CommandLine:contains:lsass.exe",
+          "observed_source_ref": "obs-syn04_gen_02",
+          "observed_source_span": "CommandLine = \"procdump64.exe -ma lsass.exe C:\\ProgramData\\mem.dmp\"",
+          "reference_knowledge_id": "relationship--c948f964-e26c-4226-9577-7b78b5bf271f",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        }
+      ]
+    }
+  ]
+}

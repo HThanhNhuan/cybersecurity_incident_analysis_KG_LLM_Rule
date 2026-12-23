@@ -1,0 +1,49 @@
+{
+  "ticket_id": "pub_05_splunk_schtasks",
+  "evidence_bundle_id": "task03c_pub_05_splunk_schtasks",
+  "title": "Schtasks Persistence Creation Variants",
+  "detection_objective": "Detect the creation of scheduled tasks using schtasks.exe to establish persistence.",
+  "log_source": {
+    "category": "process_creation",
+    "product": "windows"
+  },
+  "required_fields": [
+    "CommandLine",
+    "Image"
+  ],
+  "selection_conditions": [
+    {
+      "selection_id": "can_86bb10dcec",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\schtasks.exe",
+      "evidence_ids": [
+        "obs-pub05_gen_01",
+        "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77"
+      ]
+    },
+    {
+      "selection_id": "can_7b351737a5",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/Create",
+      "evidence_ids": [
+        "obs-pub05_gen_01",
+        "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597"
+      ]
+    }
+  ],
+  "condition": "can_7b351737a5 and can_86bb10dcec",
+  "evidence_ids": [
+    "obs-pub05_gen_01",
+    "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+    "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77"
+  ],
+  "validated_confidence": 1.0,
+  "attack_techniques": [],
+  "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+  "limitations": [
+    "Requires researcher review and held-out validation."
+  ],
+  "validation_status": "VERIFIED"
+}

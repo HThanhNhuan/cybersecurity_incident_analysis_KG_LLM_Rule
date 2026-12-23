@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 413.699,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-16-M2\\raw_ollama_http_response.json",
+  "raw_content": "{\n  \"title\": \"Detect Rundll32 Proxy Execution via /s Argument\",\n  \"detection_objective\": \"Identify adversary execution of rundll32.exe with a /s argument to load malicious DLLs, indicating proxy execution abuse.\",\n  \"log_source\": {\n    \"category\": \"process_creation\",\n    \"product\": \"windows\",\n    \"service\": null,\n    \"dataset\": null,\n    \"source_evidence_ids\": [\n      \"831e4f66-5f84-553f-a5ce-b09e9a4aeded\",\n      \"1250fdec-1917-5b7c-9a94-3111b627a8bc\"\n    ]\n  },\n  \"rationale\": \"The rule monitors process creation events on Windows, specifically looking for rundll32.exe invoked with the /s flag pointing to a DLL. This pattern is a known proxy execution technique used by adversaries to evade security controls. Evidence from MITRE ATT&CK confirms rundll32 as a proxy execution vector (T1129) and process argument spoofing detection strategies.\",\n  \"required_fields\": [\n    \"process_name\",\n    \"command_line\"\n  ],\n  \"selection_conditions\": [\n    {\n      \"selection_id\": \"sel_1\",\n      \"field\": \"process_name\",\n      \"value\": \"rundll32.exe\",\n      \"evidence_ids\": [\n        \"831e4f66-5f84-553f-a5ce-b09e9a4aeded\"\n      ],\n      \"operator\": \"equals\",\n      \"rationale\": \"Process name must be rundll32.exe to match the proxy execution tool.\"\n    },\n    {\n      \"selection_id\": \"sel_2\",\n      \"field\": \"command_line\",\n      \"value\": \"/s malicious.dll\",\n      \"evidence_ids\": [\n        \"831e4f66-5f84-553f-a5ce-b09e9a4aeded\",\n        \"b430b7ef-04f1-583e-8e51-f2edeac620fc\"\n      ],\n      \"operator\": \"contains\",\n      \"rationale\": \"Command line must include the /s flag with a DLL path, indicating proxy execution of the DLL.\"\n    }\n  ],\n  \"filters\": [],\n  \"condition\": \"sel_1 and sel_2\",\n  \"model_confidence\": 0.85,\n  \"limitations\": [\n    \"Adversaries may vary the /s flag or DLL name to avoid detection.\",\n    \"Processes may be launched from alternate shells that do not emit standard process_creation telemetry.\"\n  ]\n}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 3181,
+  "eval_count": 3516,
+  "load_duration_ns": 2183300,
+  "prompt_eval_duration_ns": 42451957000,
+  "eval_duration_ns": 371156907000,
+  "total_duration_ns": 413691136800,
+  "generation_tokens_per_second": 9.4731
+}

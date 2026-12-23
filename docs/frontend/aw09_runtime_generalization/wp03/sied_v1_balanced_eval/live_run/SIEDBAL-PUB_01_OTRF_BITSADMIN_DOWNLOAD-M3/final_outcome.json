@@ -1,0 +1,147 @@
+{
+  "event_type": "FINAL_OUTCOME",
+  "campaign_id": "WP03_SIED_V1_BALANCED_PAIRED_KG_EVAL_V1",
+  "campaign_manifest_sha256": "55aed7051570aa40f0dedb1c6c42742f417b7feeadebe0bcaa78dd2202a7210f",
+  "local_request_id": "SIEDBAL-PUB_01_OTRF_BITSADMIN_DOWNLOAD-M3",
+  "source_planned_request_id": "SIEDBAL-PUB_01_OTRF_BITSADMIN_DOWNLOAD-M3",
+  "case_id": "pub_01_otrf_bitsadmin_download",
+  "arm": "M3",
+  "status": "VERIFICATION_REJECTED",
+  "done": true,
+  "done_reason": "stop",
+  "raw_detection_spec_candidate": {
+    "spec_version": "1.0",
+    "ticket_id": "pub_01_otrf_bitsadmin_download",
+    "evidence_bundle_id": "sied-bal-pub_01_otrf_bitsadmin_download-m3",
+    "title": "LLMPredicateSelectionDraft",
+    "detection_objective": "T1197",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "tel-sied-pub01_gen_01"
+      ]
+    },
+    "required_fields": [
+      "Image",
+      "CommandLine"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "pred_c757084c4dca",
+        "field": "Image",
+        "operator": "equals",
+        "value": "C:\\Windows\\System32\\bitsadmin.exe",
+        "evidence_ids": [
+          "tel-sied-pub01_gen_01"
+        ],
+        "rationale": "Materialized from grounded registry pred_c757084c4dca"
+      },
+      {
+        "selection_id": "pred_5e9ad643c8c8",
+        "field": "CommandLine",
+        "operator": "equals",
+        "value": "bitsadmin.exe  /transfer /Download /priority Foreground https://raw.githubusercontent.com/redcanaryco/atomic-red-team/master/atomics/T1197/T1197.md C:\\Users\\wardog\\AppData\\Local\\Temp\\bitsadmin1_flag.ps1",
+        "evidence_ids": [
+          "tel-sied-pub01_gen_01"
+        ],
+        "rationale": "Materialized from grounded registry pred_5e9ad643c8c8"
+      }
+    ],
+    "filters": [],
+    "condition": "pred_c757084c4dca and pred_5e9ad643c8c8",
+    "rationale": "Selected predicates cover required fields Image and CommandLine",
+    "evidence_ids": [
+      "tel-sied-pub01_gen_01"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.5,
+    "validated_confidence": 0.0,
+    "limitations": [],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "verification_result": {
+    "raw_selection_response": {
+      "title": "LLMPredicateSelectionDraft",
+      "detection_objective": "T1197",
+      "log_source_category": null,
+      "log_source_product": null,
+      "selected_predicate_ids": [
+        "pred_c757084c4dca",
+        "pred_5e9ad643c8c8"
+      ],
+      "condition": "pred_c757084c4dca and pred_5e9ad643c8c8",
+      "attack_techniques": [],
+      "rationale": "Selected predicates cover required fields Image and CommandLine",
+      "model_confidence": 0.5,
+      "limitations": [],
+      "abstain": false
+    },
+    "materialization_errors": [],
+    "logsource_resolutions": [
+      {
+        "field": "log_source.category",
+        "before": null,
+        "after": "process_creation",
+        "evidence_source": [
+          "tel-sied-pub01_gen_01"
+        ],
+        "resolution_policy": "deterministic_v1"
+      },
+      {
+        "field": "log_source.product",
+        "before": null,
+        "after": "windows",
+        "evidence_source": "ticket.platform/detection_context.platforms",
+        "resolution_policy": "deterministic_v1"
+      }
+    ],
+    "c0_accepted": false,
+    "c0_status": "UNSUPPORTED",
+    "c0_violations": [
+      {
+        "code": "CONDITION_SEMANTIC_MISMATCH",
+        "reason": "CONDITION_SEMANTIC_MISMATCH: proposed 'pred_c757084c4dca and pred_5e9ad643c8c8' is not equivalent to source 'sel_0 and sel_1 and sel_2'."
+      }
+    ],
+    "incident_applicable": false,
+    "spec_validator_status": "VERIFIED",
+    "spec_validator_messages": [],
+    "pysigma_validation": null
+  },
+  "verified_system_output": null,
+  "compiler_invoked": false,
+  "replay_effectiveness": "NOT_EVALUATED",
+  "telemetry": {
+    "http_status": 200,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "runner": "llamacpp",
+    "observed_context_allocation": 16384,
+    "observed_vram_allocation": 0,
+    "done": true,
+    "done_reason": "stop",
+    "prompt_tokens": 2851,
+    "generated_tokens": 542,
+    "load_duration_ns": 4472200,
+    "prompt_evaluation_duration_ns": 25430385000,
+    "generation_duration_ns": 51000116000,
+    "total_duration_ns": 76484986900,
+    "generation_tokens_per_second": 10.6274,
+    "wall_clock_seconds": 76.506,
+    "effective_decoding_config": {
+      "num_gpu": 0,
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "temperature": "NOT_AVAILABLE",
+      "reasoning_effort": "NOT_AVAILABLE"
+    }
+  },
+  "timestamp_utc": "2026-12-06T04:42:57.869635+00:00"
+}

@@ -1,0 +1,16 @@
+title: Schtasks Persistence Creation Variants
+id: 1a39312a-9e81-5e5b-ab55-8b2b2906d720
+status: experimental
+description: Detect the creation of scheduled tasks using schtasks.exe to establish
+  persistence.
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  can_7b351737a5:
+    CommandLine|contains: /Create
+  can_86bb10dcec:
+    Image|endswith: \schtasks.exe
+  condition: can_7b351737a5 and can_86bb10dcec
+level: informational

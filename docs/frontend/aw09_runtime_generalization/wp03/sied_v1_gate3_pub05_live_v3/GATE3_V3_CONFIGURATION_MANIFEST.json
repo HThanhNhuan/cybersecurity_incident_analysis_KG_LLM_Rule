@@ -1,0 +1,69 @@
+{
+  "gate": "GATE_3_V3_FINAL_STRUCTURED_DECISION_PUB05",
+  "mode_run": "dry-run",
+  "live_authorization": "NOT_GRANTED_DRY_RUN",
+  "case_id": "pub_05_splunk_schtasks",
+  "runtime_config": {
+    "provider": "ollama_local",
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "tags_endpoint": "http://127.0.0.1:11434/api/tags",
+    "model": "gpt-oss:20b",
+    "pinned_model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "num_gpu": 0,
+    "num_ctx": 16384,
+    "num_predict": 8192,
+    "http_timeout_seconds": 1800.0,
+    "max_planned_requests": 2,
+    "retries": 0,
+    "fallback": false,
+    "automatic_repair": false
+  },
+  "gate2_manifest_sha256": "3c4364e74877712a4df8c27b828b8d5b11f8ca23785df2d9e4be425486fab3b1",
+  "catalog_sha256": "835d3cb7ede39e50d77bad2f4bf1c736b02afaeb89a30e98dc40ae0cc723b60d",
+  "script_sha256": "36d1771c9c1641e566049552118bec5bfd0e9c1e0e1f7ac24968b8c70831f0f4",
+  "arms_summary": {
+    "M2": {
+      "candidate_records": 46,
+      "unique_normalized_predicates": 6,
+      "graph_aliases": [],
+      "prompt_sha256": "5bb7ff1f8f028dbf2d1c85e289426f243bedf4ccc56156a49768ac6a872ac5fc",
+      "schema_sha256": "29795dd14e1fa98c9a1dcafef11351be02d0ea77fd3df98e389a09e09c9acb0a",
+      "token_estimate": {
+        "tokenizer": "tiktoken:cl100k_base (proxy_for_gpt_oss_20b)",
+        "uncertainty_note": "Proxy BPE tokenizer; +/-15% safety margin enforced at runtime.",
+        "system_tokens": 299,
+        "user_tokens": 5514,
+        "schema_and_message_overhead_tokens": 703,
+        "raw_estimated_input_tokens": 6516,
+        "buffered_input_tokens_1_15x": 7493,
+        "num_ctx": 16384,
+        "num_predict": 8192,
+        "remaining_for_generation_buffered": 8891,
+        "budget_safe": true
+      }
+    },
+    "M3": {
+      "candidate_records": 33,
+      "unique_normalized_predicates": 6,
+      "graph_aliases": [
+        "G01"
+      ],
+      "prompt_sha256": "f57f2991ea80945ae77937a317e86e7f15889805859175f3e9fa8c293b19d9c1",
+      "schema_sha256": "c2392de230842d01bc3cd50434f8f3c24112657cba3e9523fb6baccc541f6cfd",
+      "token_estimate": {
+        "tokenizer": "tiktoken:cl100k_base (proxy_for_gpt_oss_20b)",
+        "uncertainty_note": "Proxy BPE tokenizer; +/-15% safety margin enforced at runtime.",
+        "system_tokens": 299,
+        "user_tokens": 4128,
+        "schema_and_message_overhead_tokens": 652,
+        "raw_estimated_input_tokens": 5079,
+        "buffered_input_tokens_1_15x": 5840,
+        "num_ctx": 16384,
+        "num_predict": 8192,
+        "remaining_for_generation_buffered": 10544,
+        "budget_safe": true
+      }
+    }
+  }
+}

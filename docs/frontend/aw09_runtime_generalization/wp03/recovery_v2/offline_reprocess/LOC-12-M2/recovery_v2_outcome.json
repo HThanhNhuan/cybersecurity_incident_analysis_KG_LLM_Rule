@@ -1,0 +1,156 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "bcd0fc080a30f5d335cf6443b3f58490cb30f7c631a49e2c455536f49c4add2f",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'command_line' incompatible with 'process_creation'."
+      },
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_2",
+        "reason": "Field 'command_line' incompatible with 'process_creation'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['451a3fa4-13c6-5d40-838c-126f4f98d9e3', '7452d721-d5bb-597d-9519-e69417a701b1', 'a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e', 'c965d170-8a8d-52a0-b693-c577b625a4c1']).",
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "repairs": [
+    {
+      "type": "CANONICALIZE_FIELD_ALIAS",
+      "target": "sel_1",
+      "before": "command_line",
+      "after": "CommandLine",
+      "basis": "semantically equivalent Sigma field in category 'process_creation'"
+    },
+    {
+      "type": "CANONICALIZE_FIELD_ALIAS",
+      "target": "sel_2",
+      "before": "command_line",
+      "after": "CommandLine",
+      "basis": "semantically equivalent Sigma field in category 'process_creation'"
+    },
+    {
+      "type": "CANONICALIZE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "command_line"
+      ],
+      "after": [
+        "CommandLine"
+      ],
+      "basis": "canonical Sigma fields for 'process_creation'"
+    },
+    {
+      "type": "DROP_UNKNOWN_FIELD_COMPONENT",
+      "target": "sel_1",
+      "before": "CommandLine contains schtasks",
+      "after": null,
+      "basis": "field not in authoritative required_fields",
+      "condition_before": "sel_1 and sel_2",
+      "condition_after": "sel_2",
+      "weakens_detection": true
+    },
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "CommandLine"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "451a3fa4-13c6-5d40-838c-126f4f98d9e3",
+        "7452d721-d5bb-597d-9519-e69417a701b1",
+        "a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e",
+        "c965d170-8a8d-52a0-b693-c577b625a4c1"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "e8b603abd958ab609b965d9826d4cbc589e8f29583283e895b8eccd246cd98ba",
+    "c0_accepted": false,
+    "c0_status": "UNSUPPORTED",
+    "c0_violations": [
+      {
+        "code": "NO_ATOMIC_PREDICATE_SUPPORT",
+        "selection_id": "sel_2",
+        "reason": "No atomic 'CommandLine contains /create' predicate in cited evidence."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source.",
+      "Claim support mismatch: selector 'sel_2' for process field 'CommandLine' cites evidence ['451a3fa4-13c6-5d40-838c-126f4f98d9e3'] lacking process or command execution claim support."
+    ]
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-LIVE-E2E-002",
+    "evidence_bundle_id": "498a6058dd8b425cf7b13f34f1a1a8ef",
+    "title": "Detect Scheduled Task Creation via schtasks",
+    "detection_objective": "Detect malicious creation of scheduled tasks using schtasks.exe with /create flag",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "7452d721-d5bb-597d-9519-e69417a701b1",
+        "451a3fa4-13c6-5d40-838c-126f4f98d9e3",
+        "a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e",
+        "c965d170-8a8d-52a0-b693-c577b625a4c1"
+      ]
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_2",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/create",
+        "evidence_ids": [
+          "451a3fa4-13c6-5d40-838c-126f4f98d9e3"
+        ],
+        "rationale": "Detects creation flag for new scheduled task"
+      }
+    ],
+    "filters": [],
+    "condition": "sel_2",
+    "rationale": "The rule leverages evidence of scheduled task creation detection, specifically the use of schtasks.exe with the /create flag, and maps to the Windows Task Scheduler technique T1053.001. The detection relies on command line parsing to flag suspicious task creation activity.",
+    "evidence_ids": [
+      "451a3fa4-13c6-5d40-838c-126f4f98d9e3",
+      "7452d721-d5bb-597d-9519-e69417a701b1",
+      "a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e",
+      "c965d170-8a8d-52a0-b693-c577b625a4c1"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.85,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May miss obfuscated or signed schtasks usage; may not detect tasks created via PowerShell or other methods."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

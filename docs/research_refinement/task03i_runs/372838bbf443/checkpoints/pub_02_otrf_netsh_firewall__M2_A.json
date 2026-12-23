@@ -1,0 +1,295 @@
+{
+  "manifest_sha256": "372838bbf4437d1975347ad9f59b395e126c7fd40be1edab058aea1150dcd54d",
+  "case_id": "pub_02_otrf_netsh_firewall",
+  "config": "M2_A",
+  "request_sha256": "4342327aee906f02a80b83d8d2086dae49a5cecbdde01197b8c071a4edd6834a",
+  "canonical_registry_sha256": "dd581b2ae981449cdd9be2ce209645947106296dfcd4e3a8c185e8435d89a827",
+  "alias_map_sha256": "3bb85e9d78357d68030ce42849b238970445434af256b645ca594d332a12a8be",
+  "response_sha256": "92ee9a4be1e2174fe9f4ad3a5b46539c889012fd4a67c34bfadee5a9e246cd55",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "methodology_version": "task03h_recovery_v1",
+    "overall_status": "SUCCEEDED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "objective_screening_status": "CONSISTENT",
+    "normalization_events": [],
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "CANONICALIZED_AND_REVALIDATED",
+    "validator_status": "VERIFIED",
+    "compilation_status": "COMPILED",
+    "pysigma_status": "VALID",
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_ea0117b8c032",
+        "observation_id": "obs-pub02_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\netsh.exe",
+        "reference_knowledge_id": "relationship--07442853-5df4-425b-98cb-be22df646b43",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_552c90281e9c",
+        "observation_id": "obs-pub02_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "advfirewall firewall",
+        "reference_knowledge_id": "relationship--07442853-5df4-425b-98cb-be22df646b43",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_8061838fddc6",
+        "observation_id": "obs-pub02_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "localport",
+        "reference_knowledge_id": "relationship--07442853-5df4-425b-98cb-be22df646b43",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_273e1b851c45",
+        "observation_id": "obs-pub02_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "tcp localport",
+        "reference_knowledge_id": "relationship--b3bfde12-f470-46fc-abb3-dded4d92b5c5",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_selected_details": [],
+      "graph_supported_compiled_count": 0,
+      "graph_supported_compiled_details": []
+    },
+    "sigma_yaml": "title: Netsh AdvFirewall Port Rule Modification\nid: 2bce5e90-9559-5b8e-8caf-13ffd99731d2\nstatus: experimental\ndescription: Detect execution of netsh.exe that adds a firewall rule permitting inbound\n  TCP traffic on a specified local port (e.g., 450).\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  can_10ea676b48:\n    CommandLine|contains: localport\n  can_4e532b74bb:\n    CommandLine|contains: advfirewall firewall\n  can_847b99b275:\n    Image|endswith: \\netsh.exe\n  can_e107dbeec4:\n    CommandLine|contains: tcp localport\n  condition: can_10ea676b48 and can_4e532b74bb and can_847b99b275 and can_e107dbeec4\nlevel: informational\n",
+    "final_spec_dict": {
+      "ticket_id": "pub_02_otrf_netsh_firewall",
+      "evidence_bundle_id": "task03h_pub_02_otrf_netsh_firewall",
+      "title": "Netsh AdvFirewall Port Rule Modification",
+      "detection_objective": "Detect execution of netsh.exe that adds a firewall rule permitting inbound TCP traffic on a specified local port (e.g., 450).",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "can_847b99b275",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\netsh.exe",
+          "evidence_ids": [
+            "obs-pub02_gen_01",
+            "relationship--07442853-5df4-425b-98cb-be22df646b43"
+          ]
+        },
+        {
+          "selection_id": "can_4e532b74bb",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "advfirewall firewall",
+          "evidence_ids": [
+            "obs-pub02_gen_01",
+            "relationship--07442853-5df4-425b-98cb-be22df646b43"
+          ]
+        },
+        {
+          "selection_id": "can_10ea676b48",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "localport",
+          "evidence_ids": [
+            "obs-pub02_gen_01",
+            "relationship--07442853-5df4-425b-98cb-be22df646b43"
+          ]
+        },
+        {
+          "selection_id": "can_e107dbeec4",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "tcp localport",
+          "evidence_ids": [
+            "obs-pub02_gen_01",
+            "relationship--b3bfde12-f470-46fc-abb3-dded4d92b5c5"
+          ]
+        }
+      ],
+      "condition": "can_10ea676b48 and can_4e532b74bb and can_847b99b275 and can_e107dbeec4",
+      "evidence_ids": [
+        "obs-pub02_gen_01",
+        "relationship--07442853-5df4-425b-98cb-be22df646b43",
+        "relationship--b3bfde12-f470-46fc-abb3-dded4d92b5c5"
+      ],
+      "validated_confidence": 1.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ],
+      "validation_status": "VERIFIED"
+    },
+    "errors": [],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "netsh.exe",
+            "cmd.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "netsh.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "netsh.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "original_incident_objective": "Observed netsh.exe modifying Windows Defender Firewall rules for port 450.",
+    "generated_objective": "Detect execution of netsh.exe that adds a firewall rule permitting inbound TCP traffic on a specified local port (e.g., 450).",
+    "c0_result": {
+      "c0_version": "task03g_recovery_v1",
+      "atomic_support": true,
+      "branch_support": true,
+      "incident_applicable": true,
+      "c0_accepted": true,
+      "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+      "c0_violations": [],
+      "branch_traces": [
+        {
+          "branch_index": 0,
+          "observed_ref": "obs-pub02_gen_01",
+          "selections": [
+            "beh_ea0117b8c032",
+            "beh_552c90281e9c",
+            "beh_8061838fddc6",
+            "beh_273e1b851c45"
+          ],
+          "supported": true
+        }
+      ]
+    },
+    "replay": {
+      "sied_v1_metrics": {
+        "total_events": 3,
+        "evaluated_events": 1,
+        "evaluation_coverage": 0.3333333333333333,
+        "status_counts": {
+          "ERROR": 0,
+          "INDETERMINATE": 0,
+          "MATCH": 1,
+          "NO_MATCH": 1,
+          "SKIPPED": 1
+        },
+        "ground_truth_counts": {
+          "ATTACK": 0,
+          "BENIGN": 1,
+          "UNKNOWN": 2
+        },
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "metrics": {
+          "precision": null,
+          "recall": null,
+          "f1_score": null,
+          "false_positive_rate": 0.0,
+          "specificity": 1.0,
+          "accuracy": 1.0,
+          "support_attack": 0,
+          "support_benign": 1,
+          "evaluated_event_count": 1,
+          "skipped_event_count": 1,
+          "errored_event_count": 0,
+          "unknown_label_count": 2
+        },
+        "accounting": {
+          "skipped_events": 1,
+          "indeterminate_events": 0,
+          "errored_events": 0,
+          "unknown_label_events": 2,
+          "determinate_unknown_events": 1
+        },
+        "evaluation_scope": "SPECIFICATION_LEVEL_CONTROLLED_REPLAY",
+        "exact_repeat_recall": "N/A",
+        "unseen_variant_recall": "N/A"
+      },
+      "sied_v1_traces": [
+        {
+          "event_id": "PUB02_EVAL_01",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_847b99b275",
+            "can_4e532b74bb",
+            "can_10ea676b48",
+            "can_e107dbeec4"
+          ],
+          "ground_truth_label": "unknown"
+        },
+        {
+          "event_id": "PUB02_EVAL_02",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "PUB02_EVAL_03",
+          "status": "SKIPPED",
+          "reason": "LOGSOURCE_INCOMPATIBLE",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "unknown"
+        }
+      ],
+      "benign_robustness_metrics": null,
+      "benign_robustness_traces": []
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "detection_context": {
+    "attack_techniques": [],
+    "attack_technique_names": {},
+    "attack_tactics": [],
+    "detection_strategies": [],
+    "analytics": [],
+    "required_log_sources": [],
+    "required_fields": [],
+    "observable_types": [],
+    "platforms": [],
+    "supporting_evidence_ids": [
+      "22b7777d-06e0-53df-aa24-0e37e464cbde",
+      "18aa4158-3f20-53a3-b9bc-32f0b4b51b86",
+      "0ebbbd9c-3e0b-5b3f-b588-7401e9b454e2",
+      "6b1a9e19-cb61-5ee9-8253-94a1c7b19545",
+      "d759f485-8ac1-5e89-941a-52c44b7df753",
+      "4719c8f5-3375-5d2f-b276-93ddc963d245",
+      "d949e2c5-78de-5b70-9e17-140fe47142b5"
+    ],
+    "attack_technique_support": {},
+    "attack_tactic_support": {},
+    "detection_strategy_support": {},
+    "analytic_support": {},
+    "log_source_support": {}
+  },
+  "evidence_items": [
+    {
+      "correlation_group_id": null,
+      "evidence_id": "22b7777d-06e0-53df-aa24-0e37e464cbde",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "entity",
+      "multi_representation_possible": false,
+      "normalized_value": "cmd [cmd](https://attack.mitre.org/software/S0106) is the Windows command-line interpreter that can be used to interact with systems and execute other processes and utilities. (Citation: TechNet Cmd)\n\nCmd",
+      "raw_value": "cmd [cmd](https://attack.mitre.org/software/S0106) is the Windows command-line interpreter that can be used to interact with systems and execute other processes and utilities. (Citation: TechNet Cmd)\n\nCmd",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "18aa4158-3f20-53a3-b9bc-32f0b4b51b86",
+      "evidence_role": "source_claim",
+      "evidence_type": "entity",
+      "multi_representation_possible": false,
+      "normalized_value": "cmd.exe ws Command Shell - Adversaries usually execute commands via cmd.exe. It can be used to create batch files for automating operat",
+      "raw_value": "cmd.exe ws Command Shell - Adversaries usually execute commands via cmd.exe. It can be used to create batch files for automating operat",
+      "context": "",
+      "representation_count": 1,
+      "source": "cti_realm",
+      "source_family": "cti_realm"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "0ebbbd9c-3e0b-5b3f-b588-7401e9b454e2",
+      "evidence_role": "source_claim",
+      "evidence_type": "entity",
+      "multi_representation_possible": false,
+      "normalized_value": "cmd.exe from the command line, much less spawn a child process like\u00a0cmd.exe. Defending against LOTL abuses in Linux environments is muc",
+      "raw_value": "cmd.exe from the command line, much less spawn a child process like\u00a0cmd.exe. Defending against LOTL abuses in Linux environments is muc",
+      "context": "",
+      "representation_count": 1,
+      "source": "cti_realm",
+      "source_family": "cti_realm"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "6b1a9e19-cb61-5ee9-8253-94a1c7b19545",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Analytic 0254 Adversary launches built-in system tools (e.g., whoami, query user, net user) or scripts that enumerate user account information via local execution or remote API queries (e.g., WMI, PowerShell).",
+      "raw_value": "Analytic 0254 Adversary launches built-in system tools (e.g., whoami, query user, net user) or scripts that enumerate user account information via local execution or remote API queries (e.g., WMI, PowerShell).",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "d759f485-8ac1-5e89-941a-52c44b7df753",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Analytic 0006 Adversary uses built-in tools such as 'net user /add /domain' or PowerShell to create a domain user account. The behavior chain includes: (1) suspicious process execution on a domain controller follow",
+      "raw_value": "Analytic 0006 Adversary uses built-in tools such as 'net user /add /domain' or PowerShell to create a domain user account. The behavior chain includes: (1) suspicious process execution on a domain controller follow",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "4719c8f5-3375-5d2f-b276-93ddc963d245",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Analytic 0255 Adversary runs commands like `whoami`, `id`, `w`, or `cat /etc/passwd` from non-interactive or scripting contexts to enumerate system user details.",
+      "raw_value": "Analytic 0255 Adversary runs commands like `whoami`, `id`, `w`, or `cat /etc/passwd` from non-interactive or scripting contexts to enumerate system user details.",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "d949e2c5-78de-5b70-9e17-140fe47142b5",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "attack_mapping",
+      "multi_representation_possible": false,
+      "normalized_value": "Source **This technique has been deprecated and should no longer be used.**\n\nThe <code>source</code> command loads functions into the current shell or executes files in the current context. This built-in com",
+      "raw_value": "Source **This technique has been deprecated and should no longer be used.**\n\nThe <code>source</code> command loads functions into the current shell or executes files in the current context. This built-in com",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    }
+  ],
+  "generation_constraints": [
+    "Cite ONLY evidence IDs that exist in 'evidence_items'.",
+    "Assert log sources supported by 'detection_context' or declared ticket context.",
+    "Do NOT invent new MITRE ATT&CK technique IDs not present in 'grounded_attacks' or 'detection_context'.",
+    "Do NOT treat 'source_context' observables (e.g. reporting URLs or blog domains) as malicious detection criteria.",
+    "Every selection condition must cite at least one valid evidence_id.",
+    "Filters are optional; if no evidence supports an exclusion filter, return an empty filters list.",
+    "Output must strictly adhere to the LLMDetectionSpecificationDraft JSON schema."
+  ],
+  "graph_context": [
+    {
+      "confidence_tier": "DETERMINISTIC",
+      "hop": 1,
+      "relation_type": "EVIDENCE_REFERS_TO",
+      "source_node_id": "evidence:0ebbbd9c-3e0b-5b3f-b588-7401e9b454e2",
+      "target_node_id": "entity:tool:S0106"
+    },
+    {
+      "confidence_tier": "DETERMINISTIC",
+      "hop": 1,
+      "relation_type": "EVIDENCE_REFERS_TO",
+      "source_node_id": "evidence:18aa4158-3f20-53a3-b9bc-32f0b4b51b86",
+      "target_node_id": "entity:tool:S0106"
+    },
+    {
+      "confidence_tier": "DETERMINISTIC",
+      "hop": 1,
+      "relation_type": "EVIDENCE_REFERS_TO",
+      "source_node_id": "evidence:22b7777d-06e0-53df-aa24-0e37e464cbde",
+      "target_node_id": "entity:tool:S0106"
+    }
+  ],
+  "grounded_attacks": [],
+  "grounded_entities": [],
+  "ticket": {
+    "ticket_id": "TICKET-LIVE-E2E-001",
+    "title": "Live E2E Verification - Suspicious Cmd Execution",
+    "description": "Adversary executes cmd.exe /c whoami to discover current logged-in user account on endpoint 10.0.0.42.",
+    "severity": "info",
+    "source": "browser_extension",
+    "security_indicators": [],
+    "source_context": [],
+    "attack_references": []
+  }
+}

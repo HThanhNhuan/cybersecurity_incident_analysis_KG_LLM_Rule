@@ -1,0 +1,466 @@
+{
+  "manifest_sha256": "50acdc2519d2e20f057d692b70d6aade1555ba0e2d2d77390fc1217b20f7ac50",
+  "case_id": "syn_04_lsass_procdump",
+  "config": "M2_A",
+  "request_sha256": "c5a6ff35ad02940f32d63512815b50ff6348f65738c82ed90d86e5a391f708ad",
+  "canonical_registry_sha256": "a23c870a3490ee00fbbd88c6b9c958598e1b6aa4eb98edf197efd59d767d5cd7",
+  "alias_map_sha256": "965885d137dec6aebcbc6c299f295ae7916da60e7b57e2d30c87aeed3fdeca12",
+  "response_sha256": "65155a5e196b96f45a8ce03c30b5885defef6f1c3c5ceb4cf0b6dd58a8acefbe",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "overall_status": "SUCCEEDED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "objective_screening_status": "CONSISTENT",
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "CANONICALIZED_AND_REVALIDATED",
+    "validator_status": "VERIFIED",
+    "compilation_status": "COMPILED",
+    "pysigma_status": "VALID",
+    "orig_predicate_count": 4,
+    "orig_branch_count": 1,
+    "canonical_predicate_count": 4,
+    "canonical_branch_count": 1,
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_cfee9577ee26",
+        "observation_id": "obs-syn04_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\procdump.exe",
+        "reference_knowledge_id": "entity:attack_technique:T1003.001",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_818b28d98899",
+        "observation_id": "obs-syn04_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-ma",
+        "reference_knowledge_id": "entity:attack_technique:T1003.001",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_d62665e472ad",
+        "observation_id": "obs-syn04_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": ".dmp",
+        "reference_knowledge_id": "entity:attack_technique:T1003.001",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_84382376b6d8",
+        "observation_id": "obs-syn04_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "lsass.dmp",
+        "reference_knowledge_id": "entity:attack_technique:T1003.001",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_selected_details": [],
+      "graph_supported_compiled_count": 0,
+      "graph_supported_compiled_details": []
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "sigma_yaml": "title: LSASS Memory Dump via ProcDump\nid: 9794696b-1b6f-510b-9b68-e4f6c1272bd5\nstatus: experimental\ndescription: Detect the use of procdump to create a memory dump of the LSASS process\n  for credential harvesting.\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  can_0648f89643:\n    Image|endswith: \\procdump.exe\n  can_0b0123cbd0:\n    CommandLine|contains: -ma\n  can_5c63d730fa:\n    CommandLine|contains: .dmp\n  can_729ec834de:\n    CommandLine|contains: lsass.dmp\n  condition: can_0648f89643 and can_0b0123cbd0 and can_5c63d730fa and can_729ec834de\nlevel: informational\n",
+    "final_spec_dict": {
+      "ticket_id": "syn_04_lsass_procdump",
+      "evidence_bundle_id": "task03g_syn_04_lsass_procdump",
+      "title": "LSASS Memory Dump via ProcDump",
+      "detection_objective": "Detect the use of procdump to create a memory dump of the LSASS process for credential harvesting.",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "can_0648f89643",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\procdump.exe",
+          "evidence_ids": [
+            "obs-syn04_gen_01",
+            "entity:attack_technique:T1003.001"
+          ]
+        },
+        {
+          "selection_id": "can_0b0123cbd0",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-ma",
+          "evidence_ids": [
+            "obs-syn04_gen_01",
+            "entity:attack_technique:T1003.001"
+          ]
+        },
+        {
+          "selection_id": "can_5c63d730fa",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": ".dmp",
+          "evidence_ids": [
+            "obs-syn04_gen_01",
+            "entity:attack_technique:T1003.001"
+          ]
+        },
+        {
+          "selection_id": "can_729ec834de",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "lsass.dmp",
+          "evidence_ids": [
+            "obs-syn04_gen_01",
+            "entity:attack_technique:T1003.001"
+          ]
+        }
+      ],
+      "condition": "can_0648f89643 and can_0b0123cbd0 and can_5c63d730fa and can_729ec834de",
+      "evidence_ids": [
+        "entity:attack_technique:T1003.001",
+        "obs-syn04_gen_01"
+      ],
+      "validated_confidence": 1.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ],
+      "validation_status": "VERIFIED"
+    },
+    "errors": [],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "procdump.exe",
+            "procdump64.exe",
+            "-ma",
+            "lsass.exe",
+            ".dmp"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "NO_TECHNICAL_TOKENS",
+          "present_tokens_screened": [],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "-ma",
+            "lsass.exe",
+            ".dmp"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "original_incident_objective": "Inert synthetic scenario: procdump.exe targeting lsass.exe to dump credentials.",
+    "generated_objective": "Detect the use of procdump to create a memory dump of the LSASS process for credential harvesting.",
+    "c0_result": {
+      "c0_version": "task03g_recovery_v1",
+      "atomic_support": true,
+      "branch_support": true,
+      "incident_applicable": true,
+      "c0_accepted": true,
+      "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+      "c0_violations": [],
+      "branch_traces": [
+        {
+          "branch_index": 0,
+          "observed_ref": "obs-syn04_gen_01",
+          "selections": [
+            "beh_cfee9577ee26",
+            "beh_818b28d98899",
+            "beh_d62665e472ad",
+            "beh_84382376b6d8"
+          ],
+          "supported": true
+        }
+      ]
+    },
+    "canonicalization": {
+      "status": "CANONICALIZED_AND_REVALIDATED",
+      "c0_original": {
+        "c0_version": "task03g_recovery_v1",
+        "atomic_support": true,
+        "branch_support": true,
+        "incident_applicable": true,
+        "c0_accepted": true,
+        "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+        "c0_violations": [],
+        "branch_traces": [
+          {
+            "branch_index": 0,
+            "observed_ref": "obs-syn04_gen_01",
+            "selections": [
+              "beh_cfee9577ee26",
+              "beh_818b28d98899",
+              "beh_d62665e472ad",
+              "beh_84382376b6d8"
+            ],
+            "supported": true
+          }
+        ]
+      },
+      "c0_post": {
+        "c0_version": "task03g_recovery_v1",
+        "atomic_support": true,
+        "branch_support": true,
+        "incident_applicable": true,
+        "c0_accepted": true,
+        "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+        "c0_violations": [],
+        "branch_traces": [
+          {
+            "branch_index": 0,
+            "observed_ref": "obs-syn04_gen_01",
+            "selections": [
+              "can_0648f89643",
+              "can_0b0123cbd0",
+              "can_5c63d730fa",
+              "can_729ec834de"
+            ],
+            "supported": true
+          }
+        ]
+      },
+      "validator_messages": [],
+      "original_predicate_count": 4,
+      "canonical_predicate_count": 4,
+      "original_branch_count": 1,
+      "canonical_branch_count": 1,
+      "predicate_provenance_map": {
+        "can_0648f89643": {
+          "canonical_key": [
+            "process_creation",
+            "image",
+            "endswith",
+            "\\procdump.exe",
+            "obs-syn04_gen_01"
+          ],
+          "original_selection_ids": [
+            "beh_cfee9577ee26"
+          ],
+          "original_evidence_ids": [
+            "obs-syn04_gen_01",
+            "entity:attack_technique:T1003.001"
+          ]
+        },
+        "can_0b0123cbd0": {
+          "canonical_key": [
+            "process_creation",
+            "commandline",
+            "contains",
+            "-ma",
+            "obs-syn04_gen_01"
+          ],
+          "original_selection_ids": [
+            "beh_818b28d98899"
+          ],
+          "original_evidence_ids": [
+            "obs-syn04_gen_01",
+            "entity:attack_technique:T1003.001"
+          ]
+        },
+        "can_5c63d730fa": {
+          "canonical_key": [
+            "process_creation",
+            "commandline",
+            "contains",
+            ".dmp",
+            "obs-syn04_gen_01"
+          ],
+          "original_selection_ids": [
+            "beh_d62665e472ad"
+          ],
+          "original_evidence_ids": [
+            "obs-syn04_gen_01",
+            "entity:attack_technique:T1003.001"
+          ]
+        },
+        "can_729ec834de": {
+          "canonical_key": [
+            "process_creation",
+            "commandline",
+            "contains",
+            "lsass.dmp",
+            "obs-syn04_gen_01"
+          ],
+          "original_selection_ids": [
+            "beh_84382376b6d8"
+          ],
+          "original_evidence_ids": [
+            "obs-syn04_gen_01",
+            "entity:attack_technique:T1003.001"
+          ]
+        }
+      },
+      "branch_provenance_map": [
+        {
+          "canonical_branch_index": 0,
+          "canonical_selections": [
+            "can_0648f89643",
+            "can_0b0123cbd0",
+            "can_5c63d730fa",
+            "can_729ec834de"
+          ],
+          "original_branch_witnesses": [
+            {
+              "original_branch_index": 0,
+              "original_selections": [
+                "beh_cfee9577ee26",
+                "beh_818b28d98899",
+                "beh_d62665e472ad",
+                "beh_84382376b6d8"
+              ],
+              "observed_ref": "obs-syn04_gen_01"
+            }
+          ]
+        }
+      ],
+      "equivalence_verified": true,
+      "revalidated": true
+    },
+    "replay": {
+      "sied_v1_metrics": {
+        "total_events": 5,
+        "evaluated_events": 4,
+        "evaluation_coverage": 0.8,
+        "status_counts": {
+          "ERROR": 0,
+          "INDETERMINATE": 0,
+          "MATCH": 1,
+          "NO_MATCH": 3,
+          "SKIPPED": 1
+        },
+        "ground_truth_counts": {
+          "ATTACK": 2,
+          "BENIGN": 2,
+          "UNKNOWN": 1
+        },
+        "confusion_matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 2,
+          "fn": 1
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1_score": 0.666667,
+          "false_positive_rate": 0.0,
+          "specificity": 1.0,
+          "accuracy": 0.75,
+          "support_attack": 2,
+          "support_benign": 2,
+          "evaluated_event_count": 4,
+          "skipped_event_count": 1,
+          "errored_event_count": 0,
+          "unknown_label_count": 1
+        },
+        "accounting": {
+          "skipped_events": 1,
+          "indeterminate_events": 0,
+          "errored_events": 0,
+          "unknown_label_events": 1,
+          "determinate_unknown_events": 0
+        },
+        "evaluation_scope": "SPECIFICATION_LEVEL_CONTROLLED_REPLAY",
+        "exact_repeat_recall": "1/1",
+        "unseen_variant_recall": "0/1"
+      },
+      "sied_v1_traces": [
+        {
+          "event_id": "SYN04_EVAL_01",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_0648f89643",
+            "can_0b0123cbd0",
+            "can_5c63d730fa",
+            "can_729ec834de"
+          ],
+          "ground_truth_label": "attack"
+        },
+        {
+          "event_id": "SYN04_EVAL_02",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_0b0123cbd0",
+            "can_5c63d730fa"
+          ],
+          "ground_truth_label": "attack"
+        },
+        {
+          "event_id": "SYN04_EVAL_03",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_0648f89643",
+            "can_0b0123cbd0",
+            "can_5c63d730fa"
+          ],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "SYN04_EVAL_04",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "SYN04_EVAL_05",
+          "status": "SKIPPED",
+          "reason": "LOGSOURCE_INCOMPATIBLE",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "unknown"
+        }
+      ],
+      "benign_robustness_metrics": null,
+      "benign_robustness_traces": []
+    }
+  }
+}

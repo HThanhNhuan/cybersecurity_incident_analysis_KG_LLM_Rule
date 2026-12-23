@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 352.518,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-05-M2\\raw_ollama_http_response.json",
+  "raw_content": "{\n  \"title\": \"Detect Exfiltration to Cloud Storage via Mega.nz Upload\",\n  \"detection_objective\": \"Identify potential data exfiltration to cloud storage services by monitoring browser uploads to known cloud storage domains.\",\n  \"log_source\": {\n    \"category\": \"browser_extension\",\n    \"product\": null,\n    \"service\": null,\n    \"dataset\": null,\n    \"source_evidence_ids\": [\n      \"0bab5184-826d-510a-a089-e36769305bab\"\n    ]\n  },\n  \"rationale\": \"Combines MITRE ATT&CK mapping for exfiltration to cloud storage with telemetry of cloud storage access and detection strategy for exfiltration, focusing on uploads to Mega.nz from a browser.\",\n  \"attack_techniques\": [\n    {\n      \"attack_id\": \"T1537\",\n      \"technique_name\": \"Exfiltration to Cloud Storage\",\n      \"subtechnique\": false,\n      \"parent_technique_id\": null,\n      \"evidence_ids\": [\n        \"4cf520ad-56e4-5def-82f7-9d2fda981ee2\",\n        \"dbe99238-72ab-5e66-93df-69a4725c0a74\",\n        \"0bab5184-826d-510a-a089-e36769305bab\"\n      ],\n      \"revoked\": false,\n      \"deprecated\": false\n    }\n  ],\n  \"required_fields\": [\n    \"url\"\n  ],\n  \"selection_conditions\": [\n    {\n      \"selection_id\": \"sel_1\",\n      \"field\": \"url\",\n      \"value\": \"mega.nz\",\n      \"evidence_ids\": [\n        \"4cf520ad-56e4-5def-82f7-9d2fda981ee2\",\n        \"dbe99238-72ab-5e66-93df-69a4725c0a74\"\n      ],\n      \"operator\": \"contains\",\n      \"rationale\": \"Detects uploads to the Mega.nz cloud storage domain.\"\n    }\n  ],\n  \"filters\": [],\n  \"condition\": \"sel_1\",\n  \"evidence_ids\": [\n    \"4cf520ad-56e4-5def-82f7-9d2fda981ee2\",\n    \"dbe99238-72ab-5e66-93df-69a4725c0a74\",\n    \"0bab5184-826d-510a-a089-e36769305bab\"\n  ],\n  \"model_confidence\": 0.8,\n  \"limitations\": [\n    \"Evasion via obfuscated URLs or encrypted traffic may evade detection.\"\n  ]\n}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 3759,
+  "eval_count": 2517,
+  "load_duration_ns": 4172700,
+  "prompt_eval_duration_ns": 74490155000,
+  "eval_duration_ns": 277933146000,
+  "total_duration_ns": 352503362800,
+  "generation_tokens_per_second": 9.0561
+}

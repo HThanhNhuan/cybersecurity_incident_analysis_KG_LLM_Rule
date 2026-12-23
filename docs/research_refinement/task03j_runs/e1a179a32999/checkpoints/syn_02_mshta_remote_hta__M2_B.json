@@ -1,0 +1,59 @@
+{
+  "manifest_sha256": "e1a179a32999cd3172d61a25a944bdd3342846b79191609a2edba3b7d530f803",
+  "case_id": "syn_02_mshta_remote_hta",
+  "config": "M2_B",
+  "request_sha256": "b7d68ced4c8daf4eccb3aefba9e39b04c686c19a5d099d0d309a155f23240328",
+  "canonical_registry_sha256": "55d95090ea6ef01dc463f56644a190cea6e353787e4960de3b08b5a2e0009775",
+  "alias_map_sha256": "c3718ced424cfcc11e54dfd0bfd4d3212ee05539447bc0079bb88c3134cb3b97",
+  "requirement_bundle_sha256": "6df798c985835d58738c3b27ab249f399fb9aa31a60536ab45c23b64ea203dd7",
+  "response_sha256": "a1609704d7e18cdb449929a547d4bb20257cea9812500020d1d3c9f4434f70b2",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "methodology_version": "task03j_a_brgdg_v2",
+    "overall_status": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "failure_category": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_a_brgdg_v2",
+      "c0_accepted": true,
+      "verified_structural_coverage": false,
+      "verified_evidence_support": true,
+      "original_incident_coverage": "INCOMPLETE",
+      "generated_objective_consistency": "CONSISTENT",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_PENDING_REVIEW",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [],
+      "unresolved_model_requirement_ids": [
+        "REQ_02"
+      ],
+      "missing_mandatory_requirement_ids": [
+        "REQ_01"
+      ],
+      "violations": [
+        "SELECTED_MATERIALIZED_PREDICATE_MISMATCH",
+        "BRANCH_LOCAL_CLAIM_WRONG_BRANCH:C02@branch_0",
+        "INVALID_REQUIREMENT_COVERAGE_ALIASES:REQ_02:[]",
+        "GLOBAL_REQUIREMENT_OMITTED_IN_BRANCH:REQ_01:mshta.exe"
+      ],
+      "scope_diagnostics": [
+        "MODEL_REQUIREMENT_UNRESOLVED:REQ_02",
+        "UNRESOLVED_REQUIREMENT_PRESENT:REQ_02:Inert synthetic scenario: mshta.exe fetching and executing a remote HTA script.",
+        "DECLARED_UNSUPPORTED_SCOPE:['REQ_02']"
+      ]
+    },
+    "sigma_yaml": null,
+    "final_spec_dict": null,
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [
+      "SELECTED_MATERIALIZED_PREDICATE_MISMATCH",
+      "BRANCH_LOCAL_CLAIM_WRONG_BRANCH:C02@branch_0",
+      "INVALID_REQUIREMENT_COVERAGE_ALIASES:REQ_02:[]",
+      "GLOBAL_REQUIREMENT_OMITTED_IN_BRANCH:REQ_01:mshta.exe"
+    ],
+    "generated_objective": "Detect mshta.exe process creation with a command line containing .hta"
+  }
+}

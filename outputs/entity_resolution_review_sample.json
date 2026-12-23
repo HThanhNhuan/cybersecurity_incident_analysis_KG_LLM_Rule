@@ -1,0 +1,1715 @@
+{
+  "metadata": {
+    "generated_at": "2026-10-04T18:22:26.319777+00:00",
+    "milestone": "ENTITY_RESOLUTION_AND_CROSS_SOURCE_CORRELATION_V1.1_HARDENING",
+    "sample_count": 50,
+    "sampling_strategy": "15 deterministic, 15 strong, 10 candidate relations, 10 unresolved",
+    "deterministic_sample_count": 15,
+    "strong_sample_count": 15,
+    "candidate_sample_count": 10,
+    "unresolved_sample_count": 10,
+    "candidate_sampling_strategy": "Deterministic stratified sampling (seed=502) covering rare basis categories (version_variant_overlap, shred_family_pattern, wiper_pattern, multiword_token_overlap) and balancing entity types and source combinations",
+    "candidate_basis_distribution": {
+      "version_variant_overlap": 4,
+      "wiper_pattern": 3,
+      "multiword_token_overlap": 3
+    },
+    "candidate_entity_type_distribution": {
+      "malware": 7,
+      "threat_actor": 2,
+      "campaign": 1
+    },
+    "candidate_source_combination_distribution": {
+      "['cti_realm', 'mitre_attack']": 5,
+      "['mitre_attack']": 5
+    },
+    "note": "Candidate relationships remain unmerged; manual review decisions set to null"
+  },
+  "samples": [
+    {
+      "sample_id": "det-sample-01",
+      "entity_type": "attack_tactic",
+      "resolution_strength": "DETERMINISTIC",
+      "basis": "exact_attack_external_id, exact_attack_id",
+      "input_evidence": [
+        {
+          "evidence_id": "86245d05-a2ed-5996-914d-c22afa8335f4",
+          "source": "cti_realm",
+          "raw_value": "TA0006",
+          "normalized_value": "TA0006",
+          "evidence_type": "attack_mapping"
+        },
+        {
+          "evidence_id": "68276671-cd6b-5b3a-8494-32b21121a238",
+          "source": "cti_realm",
+          "raw_value": "TA0006",
+          "normalized_value": "TA0006",
+          "evidence_type": "attack_mapping"
+        },
+        {
+          "evidence_id": "2a0e1bc6-4f8c-55fe-89df-900fb79246e9",
+          "source": "mitre_attack",
+          "raw_value": "Credential Access",
+          "normalized_value": "TA0006",
+          "evidence_type": "entity"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "attack_tactic:TA0006",
+        "display_name": "TA0006 - Credential Access",
+        "canonical_value": "Credential Access",
+        "sources": [
+          "cti_realm",
+          "mitre_attack"
+        ],
+        "aliases": [
+          "TA0006",
+          "Credential Access"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "det-sample-02",
+      "entity_type": "attack_technique",
+      "resolution_strength": "DETERMINISTIC",
+      "basis": "exact_attack_external_id, exact_attack_id",
+      "input_evidence": [
+        {
+          "evidence_id": "6f45d1eb-7d87-5900-9178-d35a6c5d4da9",
+          "source": "cti_realm",
+          "raw_value": "T1036.003",
+          "normalized_value": "T1036.003",
+          "evidence_type": "attack_mapping"
+        },
+        {
+          "evidence_id": "7273b706-e629-5365-948b-4fa650f6cf19",
+          "source": "mitre_attack",
+          "raw_value": "Rename Legitimate Utilities",
+          "normalized_value": "T1036.003",
+          "evidence_type": "attack_mapping"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "attack_technique:T1036.003",
+        "display_name": "T1036.003 - Rename Legitimate Utilities",
+        "canonical_value": "Rename Legitimate Utilities",
+        "sources": [
+          "cti_realm",
+          "mitre_attack"
+        ],
+        "aliases": [
+          "T1036.003",
+          "Rename Legitimate Utilities"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "det-sample-03",
+      "entity_type": "cve",
+      "resolution_strength": "DETERMINISTIC",
+      "basis": "exact_cve",
+      "input_evidence": [
+        {
+          "evidence_id": "9d76095d-d14a-577a-876d-bd904aa94bd2",
+          "source": "cti_realm",
+          "raw_value": "CVE-2021–25742",
+          "normalized_value": "CVE-2021-25742",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "07eb493d-893a-5b25-a4b5-9cfad3f189dc",
+          "source": "cti_realm",
+          "raw_value": "CVE-2021–25742",
+          "normalized_value": "CVE-2021-25742",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "cve:CVE-2021-25742",
+        "display_name": "CVE-2021-25742",
+        "canonical_value": "CVE-2021-25742",
+        "sources": [
+          "cti_realm"
+        ],
+        "aliases": [
+          "CVE-2021–25742"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "det-sample-04",
+      "entity_type": "domain",
+      "resolution_strength": "DETERMINISTIC",
+      "basis": "digitalside_csv_misp_shared_uuid, exact_normalized_indicator",
+      "input_evidence": [
+        {
+          "evidence_id": "6d79268d-7f02-5ab2-b9bc-ca25a1a9f2bb",
+          "source": "digitalside",
+          "raw_value": "2024-10-15T06:34:43.000000+0000",
+          "normalized_value": "2024-10-15T06:34:43.000000+0000",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "af96b775-516d-51dd-8541-afd1d11bc6c9",
+          "source": "digitalside",
+          "raw_value": "2024-10-15T06:50:33.000000+0000",
+          "normalized_value": "2024-10-15T06:50:33.000000+0000",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "c1db7916-0114-5076-923f-810727b38afc",
+          "source": "digitalside",
+          "raw_value": "2024-10-15T06:34:43.000000+0000",
+          "normalized_value": "2024-10-15T06:34:43.000000+0000",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "domain:2024-10-15t06",
+        "display_name": "2024-10-15t06",
+        "canonical_value": "2024-10-15t06",
+        "sources": [
+          "digitalside"
+        ],
+        "aliases": [
+          "2024-10-15T06:34:43.000000+0000",
+          "2024-10-15T06:50:33.000000+0000"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "det-sample-05",
+      "entity_type": "ipv4",
+      "resolution_strength": "DETERMINISTIC",
+      "basis": "exact_ipv4",
+      "input_evidence": [
+        {
+          "evidence_id": "c4ae6fc7-8117-5e2e-9090-241e0abd2cd9",
+          "source": "cti_realm",
+          "raw_value": "10.130.8.242",
+          "normalized_value": "10.130.8.242",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "1ab76afc-e790-5ffc-9f60-8e1af2846ac0",
+          "source": "cti_realm",
+          "raw_value": "10.130.8.242",
+          "normalized_value": "10.130.8.242",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "9e3bea1f-e0d3-5a8b-885f-59e002f26787",
+          "source": "cti_realm",
+          "raw_value": "10.130.8.242",
+          "normalized_value": "10.130.8.242",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "ipv4:10.130.8.242",
+        "display_name": "10.130.8.242",
+        "canonical_value": "10.130.8.242",
+        "sources": [
+          "cti_realm"
+        ],
+        "aliases": [
+          "10.130.8.242"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "det-sample-06",
+      "entity_type": "malware",
+      "resolution_strength": "DETERMINISTIC",
+      "basis": "exact_attack_external_id, authoritative_mitre_alias, exact_normalized_canonical_name",
+      "input_evidence": [
+        {
+          "evidence_id": "297a4230-f1d3-5759-8136-a6d80167c162",
+          "source": "cti_realm",
+          "raw_value": "Industroyer2",
+          "normalized_value": "Industroyer2",
+          "evidence_type": "entity"
+        },
+        {
+          "evidence_id": "50b37ff8-715e-5c2b-8923-3572e5ad7a52",
+          "source": "cti_realm",
+          "raw_value": "industroyer2",
+          "normalized_value": "Industroyer2",
+          "evidence_type": "entity"
+        },
+        {
+          "evidence_id": "86d1a46f-34fc-5616-93ea-2843085762a9",
+          "source": "cti_realm",
+          "raw_value": "Industroyer2",
+          "normalized_value": "Industroyer2",
+          "evidence_type": "entity"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "malware:S1072",
+        "display_name": "Industroyer2",
+        "canonical_value": "industroyer2",
+        "sources": [
+          "cti_realm",
+          "mitre_attack"
+        ],
+        "aliases": [
+          "Industroyer2"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "det-sample-07",
+      "entity_type": "md5",
+      "resolution_strength": "DETERMINISTIC",
+      "basis": "digitalside_csv_misp_shared_uuid, exact_md5",
+      "input_evidence": [
+        {
+          "evidence_id": "37e1e93e-c019-51c2-8482-ac83166fbe46",
+          "source": "digitalside",
+          "raw_value": "ca93506ec6906b5f283b176d252e7be3",
+          "normalized_value": "ca93506ec6906b5f283b176d252e7be3",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "ea7a99f2-57f2-583a-ac28-7fb2017edb65",
+          "source": "digitalside",
+          "raw_value": "ca93506ec6906b5f283b176d252e7be3",
+          "normalized_value": "ca93506ec6906b5f283b176d252e7be3",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "md5:ca93506ec6906b5f283b176d252e7be3",
+        "display_name": "ca93506ec6906b5f283b176d252e7be3",
+        "canonical_value": "ca93506ec6906b5f283b176d252e7be3",
+        "sources": [
+          "digitalside"
+        ],
+        "aliases": [
+          "ca93506ec6906b5f283b176d252e7be3"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "det-sample-08",
+      "entity_type": "sha1",
+      "resolution_strength": "DETERMINISTIC",
+      "basis": "digitalside_csv_misp_shared_uuid, exact_sha1",
+      "input_evidence": [
+        {
+          "evidence_id": "446a0b6a-0845-5b33-b60d-a2bf7b787936",
+          "source": "digitalside",
+          "raw_value": "dc2a03f83f4c73e10a21c292ef8828973eaa6b49",
+          "normalized_value": "dc2a03f83f4c73e10a21c292ef8828973eaa6b49",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "adee7ce9-03db-5ae8-990d-c3c00283885b",
+          "source": "digitalside",
+          "raw_value": "dc2a03f83f4c73e10a21c292ef8828973eaa6b49",
+          "normalized_value": "dc2a03f83f4c73e10a21c292ef8828973eaa6b49",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "sha1:dc2a03f83f4c73e10a21c292ef8828973eaa6b49",
+        "display_name": "dc2a03f83f4c73e10a21c292ef8828973eaa6b49",
+        "canonical_value": "dc2a03f83f4c73e10a21c292ef8828973eaa6b49",
+        "sources": [
+          "digitalside"
+        ],
+        "aliases": [
+          "dc2a03f83f4c73e10a21c292ef8828973eaa6b49"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "det-sample-09",
+      "entity_type": "sha256",
+      "resolution_strength": "DETERMINISTIC",
+      "basis": "exact_sha256",
+      "input_evidence": [
+        {
+          "evidence_id": "dcda01fe-91a8-5a24-9aa1-580631f164c7",
+          "source": "cti_realm",
+          "raw_value": "c2892b77577af3610321a2e23bdb55b4146fb227a9d1dc788b2f8d9691424656",
+          "normalized_value": "c2892b77577af3610321a2e23bdb55b4146fb227a9d1dc788b2f8d9691424656",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "d2777e7c-30ce-56bf-b09d-8b10705c8fd5",
+          "source": "cti_realm",
+          "raw_value": "c2892b77577af3610321a2e23bdb55b4146fb227a9d1dc788b2f8d9691424656",
+          "normalized_value": "c2892b77577af3610321a2e23bdb55b4146fb227a9d1dc788b2f8d9691424656",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "sha256:c2892b77577af3610321a2e23bdb55b4146fb227a9d1dc788b2f8d9691424656",
+        "display_name": "c2892b77577af3610321a2e23bdb55b4146fb227a9d1dc788b2f8d9691424656",
+        "canonical_value": "c2892b77577af3610321a2e23bdb55b4146fb227a9d1dc788b2f8d9691424656",
+        "sources": [
+          "cti_realm"
+        ],
+        "aliases": [
+          "c2892b77577af3610321a2e23bdb55b4146fb227a9d1dc788b2f8d9691424656"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "det-sample-10",
+      "entity_type": "threat_actor",
+      "resolution_strength": "DETERMINISTIC",
+      "basis": "exact_attack_external_id, authoritative_mitre_alias, exact_normalized_canonical_name",
+      "input_evidence": [
+        {
+          "evidence_id": "a005d3fe-519c-51ad-a49f-e4c380154241",
+          "source": "cti_realm",
+          "raw_value": "TeamTNT",
+          "normalized_value": "TeamTNT",
+          "evidence_type": "entity"
+        },
+        {
+          "evidence_id": "573569cb-489e-5af4-8725-ac4139485aa6",
+          "source": "cti_realm",
+          "raw_value": "TeamTNT",
+          "normalized_value": "TeamTNT",
+          "evidence_type": "entity"
+        },
+        {
+          "evidence_id": "0f670aa0-d965-568c-905c-8dd16dd9bfdf",
+          "source": "cti_realm",
+          "raw_value": "TeamTNT",
+          "normalized_value": "TeamTNT",
+          "evidence_type": "entity"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "threat_actor:G0139",
+        "display_name": "TeamTNT",
+        "canonical_value": "teamtnt",
+        "sources": [
+          "cti_realm",
+          "mitre_attack"
+        ],
+        "aliases": [
+          "TeamTNT"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "det-sample-11",
+      "entity_type": "tool",
+      "resolution_strength": "DETERMINISTIC",
+      "basis": "exact_attack_external_id, authoritative_mitre_alias, exact_normalized_canonical_name",
+      "input_evidence": [
+        {
+          "evidence_id": "d17bdff7-c6d0-5ddf-ac38-8f88e0bbf46a",
+          "source": "cti_realm",
+          "raw_value": "netstat",
+          "normalized_value": "netstat",
+          "evidence_type": "entity"
+        },
+        {
+          "evidence_id": "53609fa2-deac-5fef-af92-eebcbdd01492",
+          "source": "cti_realm",
+          "raw_value": "netstat",
+          "normalized_value": "netstat",
+          "evidence_type": "entity"
+        },
+        {
+          "evidence_id": "3e0ff339-c655-59da-8e15-fa9c7851cd15",
+          "source": "mitre_attack",
+          "raw_value": "netstat",
+          "normalized_value": "S0104",
+          "evidence_type": "entity"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "tool:S0104",
+        "display_name": "netstat",
+        "canonical_value": "netstat",
+        "sources": [
+          "cti_realm",
+          "mitre_attack"
+        ],
+        "aliases": [
+          "netstat"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "det-sample-12",
+      "entity_type": "url",
+      "resolution_strength": "DETERMINISTIC",
+      "basis": "digitalside_csv_misp_shared_uuid, exact_normalized_indicator",
+      "input_evidence": [
+        {
+          "evidence_id": "c9f2a342-fae6-5ce4-8e34-8f4c0b091228",
+          "source": "digitalside",
+          "raw_value": "http://194.120.116.148/bins/arm5",
+          "normalized_value": "http://194.120.116.148/bins/arm5",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "6128272c-a8e4-509f-a435-59d25fd39070",
+          "source": "digitalside",
+          "raw_value": "http://194.120.116.148/bins/arm5",
+          "normalized_value": "http://194.120.116.148/bins/arm5",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "url:http://194.120.116.148/bins/arm5",
+        "display_name": "http://194.120.116.148/bins/arm5",
+        "canonical_value": "http://194.120.116.148/bins/arm5",
+        "sources": [
+          "digitalside"
+        ],
+        "aliases": [
+          "http://194.120.116.148/bins/arm5"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "det-sample-13",
+      "entity_type": "attack_tactic",
+      "resolution_strength": "DETERMINISTIC",
+      "basis": "exact_attack_external_id, exact_attack_id",
+      "input_evidence": [
+        {
+          "evidence_id": "8a522fc3-bbdc-57e8-8bca-7c893901fdb4",
+          "source": "cti_realm",
+          "raw_value": "TA0007",
+          "normalized_value": "TA0007",
+          "evidence_type": "attack_mapping"
+        },
+        {
+          "evidence_id": "21e1766f-4bdc-5f3f-9b45-1ff8a8717d24",
+          "source": "mitre_attack",
+          "raw_value": "Discovery",
+          "normalized_value": "TA0007",
+          "evidence_type": "entity"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "attack_tactic:TA0007",
+        "display_name": "TA0007 - Discovery",
+        "canonical_value": "Discovery",
+        "sources": [
+          "cti_realm",
+          "mitre_attack"
+        ],
+        "aliases": [
+          "TA0007",
+          "Discovery"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "det-sample-14",
+      "entity_type": "attack_technique",
+      "resolution_strength": "DETERMINISTIC",
+      "basis": "exact_attack_external_id, exact_attack_id",
+      "input_evidence": [
+        {
+          "evidence_id": "6c85e024-807f-5d87-909b-1f4905800afc",
+          "source": "cti_realm",
+          "raw_value": "T1068",
+          "normalized_value": "T1068",
+          "evidence_type": "attack_mapping"
+        },
+        {
+          "evidence_id": "3420ba36-92df-5665-9652-407a3186f720",
+          "source": "cti_realm",
+          "raw_value": "T1068",
+          "normalized_value": "T1068",
+          "evidence_type": "attack_mapping"
+        },
+        {
+          "evidence_id": "b5449f52-aa8b-5045-9df8-803414bf4c51",
+          "source": "mitre_attack",
+          "raw_value": "Exploitation for Privilege Escalation",
+          "normalized_value": "T1068",
+          "evidence_type": "attack_mapping"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "attack_technique:T1068",
+        "display_name": "T1068 - Exploitation for Privilege Escalation",
+        "canonical_value": "Exploitation for Privilege Escalation",
+        "sources": [
+          "cti_realm",
+          "mitre_attack"
+        ],
+        "aliases": [
+          "T1068",
+          "Exploitation for Privilege Escalation"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "det-sample-15",
+      "entity_type": "domain",
+      "resolution_strength": "DETERMINISTIC",
+      "basis": "digitalside_csv_misp_shared_uuid, exact_normalized_indicator",
+      "input_evidence": [
+        {
+          "evidence_id": "60c0c125-fb68-5bbb-8f45-d7134e98c4e8",
+          "source": "digitalside",
+          "raw_value": "67065b4c84713_Javiles.exe",
+          "normalized_value": "67065b4c84713_Javiles.exe",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "860ae195-940b-5234-ae7e-ffa4280d1300",
+          "source": "digitalside",
+          "raw_value": "67065b4c84713_Javiles.exe",
+          "normalized_value": "67065b4c84713_Javiles.exe",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "domain:67065b4c84713_javiles.exe",
+        "display_name": "67065b4c84713_javiles.exe",
+        "canonical_value": "67065b4c84713_javiles.exe",
+        "sources": [
+          "digitalside"
+        ],
+        "aliases": [
+          "67065b4c84713_Javiles.exe"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "strong-sample-01",
+      "entity_type": "domain",
+      "resolution_strength": "STRONG",
+      "basis": "exact_normalized_indicator",
+      "input_evidence": [
+        {
+          "evidence_id": "ace517c1-ca64-54b9-9d23-cbfa44edcd30",
+          "source": "cti_realm",
+          "raw_value": "external-secrets.io",
+          "normalized_value": "external-secrets.io",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "0ae3ffcf-5709-59d2-a78c-8feec1cceac7",
+          "source": "cti_realm",
+          "raw_value": "external-secrets.io",
+          "normalized_value": "external-secrets.io",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "domain:external-secrets.io",
+        "display_name": "external-secrets.io",
+        "canonical_value": "external-secrets.io",
+        "sources": [
+          "cti_realm"
+        ],
+        "aliases": [
+          "external-secrets.io"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "strong-sample-02",
+      "entity_type": "url",
+      "resolution_strength": "STRONG",
+      "basis": "exact_normalized_indicator",
+      "input_evidence": [
+        {
+          "evidence_id": "db174da7-b43f-5810-9356-a37fd600d421",
+          "source": "cti_realm",
+          "raw_value": "https://splunkbase.splunk.com/app/833",
+          "normalized_value": "https://splunkbase.splunk.com/app/833",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "7d508a4e-3d81-5c79-9acb-f0efedc14dae",
+          "source": "cti_realm",
+          "raw_value": "https://splunkbase.splunk.com/app/833",
+          "normalized_value": "https://splunkbase.splunk.com/app/833",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "2a64fb52-f26d-5c37-a5f9-7027801e90e9",
+          "source": "cti_realm",
+          "raw_value": "https://splunkbase.splunk.com/app/833",
+          "normalized_value": "https://splunkbase.splunk.com/app/833",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "url:https://splunkbase.splunk.com/app/833",
+        "display_name": "https://splunkbase.splunk.com/app/833",
+        "canonical_value": "https://splunkbase.splunk.com/app/833",
+        "sources": [
+          "cti_realm"
+        ],
+        "aliases": [
+          "https://splunkbase.splunk.com/app/833"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "strong-sample-03",
+      "entity_type": "domain",
+      "resolution_strength": "STRONG",
+      "basis": "exact_normalized_indicator",
+      "input_evidence": [
+        {
+          "evidence_id": "c77c0633-0070-5186-9cbc-b5921308c694",
+          "source": "cti_realm",
+          "raw_value": "iam.gserviceaccount.com",
+          "normalized_value": "iam.gserviceaccount.com",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "796fcb8e-166d-5431-9ca7-072b560a0ea5",
+          "source": "cti_realm",
+          "raw_value": "iam.gserviceaccount.com",
+          "normalized_value": "iam.gserviceaccount.com",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "11faa980-c824-5bb5-88a0-dd55c17f3ae1",
+          "source": "cti_realm",
+          "raw_value": "iam.gserviceaccount.com",
+          "normalized_value": "iam.gserviceaccount.com",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "domain:iam.gserviceaccount.com",
+        "display_name": "iam.gserviceaccount.com",
+        "canonical_value": "iam.gserviceaccount.com",
+        "sources": [
+          "cti_realm"
+        ],
+        "aliases": [
+          "iam.gserviceaccount.com"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "strong-sample-04",
+      "entity_type": "url",
+      "resolution_strength": "STRONG",
+      "basis": "exact_normalized_indicator",
+      "input_evidence": [
+        {
+          "evidence_id": "2102c639-bb66-56d4-8fd9-ed4537a557fb",
+          "source": "cti_realm",
+          "raw_value": "https://www.splunk.com/en_us/blog/security/deep-dive-on-persistence-privilege-escalation-technique-and-detection-in-linux-platform.html",
+          "normalized_value": "https://www.splunk.com/en_us/blog/security/deep-dive-on-persistence-privilege-escalation-technique-and-detection-in-linux-platform.html",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "5d90d453-8d19-562b-95d5-c4f779602d62",
+          "source": "cti_realm",
+          "raw_value": "https://www.splunk.com/en_us/blog/security/deep-dive-on-persistence-privilege-escalation-technique-and-detection-in-linux-platform.html",
+          "normalized_value": "https://www.splunk.com/en_us/blog/security/deep-dive-on-persistence-privilege-escalation-technique-and-detection-in-linux-platform.html",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "0c679776-909a-5907-8cc3-4a599f4398d4",
+          "source": "cti_realm",
+          "raw_value": "https://www.splunk.com/en_us/blog/security/deep-dive-on-persistence-privilege-escalation-technique-and-detection-in-linux-platform.html",
+          "normalized_value": "https://www.splunk.com/en_us/blog/security/deep-dive-on-persistence-privilege-escalation-technique-and-detection-in-linux-platform.html",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "url:https://www.splunk.com/en_us/blog/security/deep-dive-on-persistence-privilege-escalation-technique-and-detection-in-linux-platform.html",
+        "display_name": "https://www.splunk.com/en_us/blog/security/deep-dive-on-persistence-privilege-escalation-technique-and-detection-in-linux-platform.html",
+        "canonical_value": "https://www.splunk.com/en_us/blog/security/deep-dive-on-persistence-privilege-escalation-technique-and-detection-in-linux-platform.html",
+        "sources": [
+          "cti_realm"
+        ],
+        "aliases": [
+          "https://www.splunk.com/en_us/blog/security/deep-dive-on-persistence-privilege-escalation-technique-and-detection-in-linux-platform.html"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "strong-sample-05",
+      "entity_type": "domain",
+      "resolution_strength": "STRONG",
+      "basis": "exact_normalized_indicator",
+      "input_evidence": [
+        {
+          "evidence_id": "11b45768-55c4-5035-a9ff-221d0fa5fa30",
+          "source": "cti_realm",
+          "raw_value": "audit.k8s.io",
+          "normalized_value": "audit.k8s.io",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "c9b92ab6-c4ee-5469-80db-92b343a17b76",
+          "source": "cti_realm",
+          "raw_value": "audit.k8s.io",
+          "normalized_value": "audit.k8s.io",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "bbb57d85-0a06-5611-bbf1-d6059f2a760a",
+          "source": "cti_realm",
+          "raw_value": "audit.k8s.io",
+          "normalized_value": "audit.k8s.io",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "domain:audit.k8s.io",
+        "display_name": "audit.k8s.io",
+        "canonical_value": "audit.k8s.io",
+        "sources": [
+          "cti_realm"
+        ],
+        "aliases": [
+          "audit.k8s.io"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "strong-sample-06",
+      "entity_type": "url",
+      "resolution_strength": "STRONG",
+      "basis": "exact_normalized_indicator",
+      "input_evidence": [
+        {
+          "evidence_id": "ce8c95d5-13b5-5fcd-a928-28eb8447f317",
+          "source": "cti_realm",
+          "raw_value": "https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS",
+          "normalized_value": "https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "a7081a1e-6279-5fc9-b96b-7d30aa7490d7",
+          "source": "cti_realm",
+          "raw_value": "https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS",
+          "normalized_value": "https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "url:https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS",
+        "display_name": "https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS",
+        "canonical_value": "https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS",
+        "sources": [
+          "cti_realm"
+        ],
+        "aliases": [
+          "https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "strong-sample-07",
+      "entity_type": "domain",
+      "resolution_strength": "STRONG",
+      "basis": "exact_normalized_indicator",
+      "input_evidence": [
+        {
+          "evidence_id": "cdf4f839-3c61-5d3e-a4e3-90d5de273548",
+          "source": "cti_realm",
+          "raw_value": "authorization.k8s.io",
+          "normalized_value": "authorization.k8s.io",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "44bc20dc-db13-595a-af45-5bc22bf98522",
+          "source": "cti_realm",
+          "raw_value": "authorization.k8s.io",
+          "normalized_value": "authorization.k8s.io",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "dda3d023-d5f9-5426-ab18-f0a8d5a1068a",
+          "source": "cti_realm",
+          "raw_value": "authorization.k8s.io",
+          "normalized_value": "authorization.k8s.io",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "domain:authorization.k8s.io",
+        "display_name": "authorization.k8s.io",
+        "canonical_value": "authorization.k8s.io",
+        "sources": [
+          "cti_realm"
+        ],
+        "aliases": [
+          "authorization.k8s.io"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "strong-sample-08",
+      "entity_type": "url",
+      "resolution_strength": "STRONG",
+      "basis": "exact_normalized_indicator",
+      "input_evidence": [
+        {
+          "evidence_id": "6f924c54-9172-5492-bbce-d9d68d0394b0",
+          "source": "cti_realm",
+          "raw_value": "https://graph.microsoft.com/v1.0/directory/administrativeUnits",
+          "normalized_value": "https://graph.microsoft.com/v1.0/directory/administrativeUnits",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "92d379e7-f171-5821-a17b-aff9b36f7117",
+          "source": "cti_realm",
+          "raw_value": "https://graph.microsoft.com/v1.0/directory/administrativeUnits",
+          "normalized_value": "https://graph.microsoft.com/v1.0/directory/administrativeUnits",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "url:https://graph.microsoft.com/v1.0/directory/administrativeUnits",
+        "display_name": "https://graph.microsoft.com/v1.0/directory/administrativeUnits",
+        "canonical_value": "https://graph.microsoft.com/v1.0/directory/administrativeUnits",
+        "sources": [
+          "cti_realm"
+        ],
+        "aliases": [
+          "https://graph.microsoft.com/v1.0/directory/administrativeUnits"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "strong-sample-09",
+      "entity_type": "domain",
+      "resolution_strength": "STRONG",
+      "basis": "exact_normalized_indicator",
+      "input_evidence": [
+        {
+          "evidence_id": "c0ffb486-494d-523e-a039-98432be473a9",
+          "source": "cti_realm",
+          "raw_value": "certificates.k8s.io",
+          "normalized_value": "certificates.k8s.io",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "49ef01c0-9e18-586c-856f-34d2c3f13ec2",
+          "source": "cti_realm",
+          "raw_value": "certificates.k8s.io",
+          "normalized_value": "certificates.k8s.io",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "domain:certificates.k8s.io",
+        "display_name": "certificates.k8s.io",
+        "canonical_value": "certificates.k8s.io",
+        "sources": [
+          "cti_realm"
+        ],
+        "aliases": [
+          "certificates.k8s.io"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "strong-sample-10",
+      "entity_type": "url",
+      "resolution_strength": "STRONG",
+      "basis": "digitalside_csv_misp_shared_uuid, exact_normalized_indicator",
+      "input_evidence": [
+        {
+          "evidence_id": "882fc0d8-d15c-535d-8a95-9da520ab2788",
+          "source": "digitalside",
+          "raw_value": "http://160.22.160.59/ftp",
+          "normalized_value": "http://160.22.160.59/ftp",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "850be657-6962-5216-95a7-ff4085f93c27",
+          "source": "digitalside",
+          "raw_value": "http://160.22.160.59/ftp",
+          "normalized_value": "http://160.22.160.59/ftp",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "45f07482-8a84-56d6-8d4c-45536487a6a7",
+          "source": "digitalside",
+          "raw_value": "http://160.22.160.59/ftp",
+          "normalized_value": "http://160.22.160.59/ftp",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "url:http://160.22.160.59/ftp",
+        "display_name": "http://160.22.160.59/ftp",
+        "canonical_value": "http://160.22.160.59/ftp",
+        "sources": [
+          "digitalside"
+        ],
+        "aliases": [
+          "http://160.22.160.59/ftp"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "strong-sample-11",
+      "entity_type": "domain",
+      "resolution_strength": "STRONG",
+      "basis": "exact_normalized_indicator",
+      "input_evidence": [
+        {
+          "evidence_id": "fb02c663-413b-5f49-8f8c-d4fb9beea468",
+          "source": "cti_realm",
+          "raw_value": "rbac.authorization.k8s.io",
+          "normalized_value": "rbac.authorization.k8s.io",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "f4c1b8bb-0c4a-5871-9a76-cfe60ba12111",
+          "source": "cti_realm",
+          "raw_value": "rbac.authorization.k8s.io",
+          "normalized_value": "rbac.authorization.k8s.io",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "92b193a8-a5b0-5387-9765-7585adcc033f",
+          "source": "cti_realm",
+          "raw_value": "rbac.authorization.k8s.io",
+          "normalized_value": "rbac.authorization.k8s.io",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "domain:rbac.authorization.k8s.io",
+        "display_name": "rbac.authorization.k8s.io",
+        "canonical_value": "rbac.authorization.k8s.io",
+        "sources": [
+          "cti_realm"
+        ],
+        "aliases": [
+          "rbac.authorization.k8s.io"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "strong-sample-12",
+      "entity_type": "url",
+      "resolution_strength": "STRONG",
+      "basis": "digitalside_csv_misp_shared_uuid, exact_normalized_indicator",
+      "input_evidence": [
+        {
+          "evidence_id": "d9f93e4a-ab4a-5433-a05b-b0fd032480c8",
+          "source": "digitalside",
+          "raw_value": "http://93.123.85.141/bins/sora.x86",
+          "normalized_value": "http://93.123.85.141/bins/sora.x86",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "730e3d56-7d49-5261-8c53-35b200b5306b",
+          "source": "digitalside",
+          "raw_value": "http://93.123.85.141/bins/sora.x86",
+          "normalized_value": "http://93.123.85.141/bins/sora.x86",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "db90d80a-fbc4-5205-aad0-817db57058b7",
+          "source": "digitalside",
+          "raw_value": "http://93.123.85.141/bins/sora.x86",
+          "normalized_value": "http://93.123.85.141/bins/sora.x86",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "url:http://93.123.85.141/bins/sora.x86",
+        "display_name": "http://93.123.85.141/bins/sora.x86",
+        "canonical_value": "http://93.123.85.141/bins/sora.x86",
+        "sources": [
+          "digitalside"
+        ],
+        "aliases": [
+          "http://93.123.85.141/bins/sora.x86"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "strong-sample-13",
+      "entity_type": "domain",
+      "resolution_strength": "STRONG",
+      "basis": "exact_normalized_indicator",
+      "input_evidence": [
+        {
+          "evidence_id": "0c5c1165-603d-5cfb-ad7c-3bf9e4389e5a",
+          "source": "cti_realm",
+          "raw_value": "admissionregistration.k8s.io",
+          "normalized_value": "admissionregistration.k8s.io",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "2c66cd2b-bd63-5d53-8846-da6ea6ec82b6",
+          "source": "cti_realm",
+          "raw_value": "admissionregistration.k8s.io",
+          "normalized_value": "admissionregistration.k8s.io",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "301a3565-d02c-5153-8832-764f6e09ec9c",
+          "source": "cti_realm",
+          "raw_value": "admissionregistration.k8s.io",
+          "normalized_value": "admissionregistration.k8s.io",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "domain:admissionregistration.k8s.io",
+        "display_name": "admissionregistration.k8s.io",
+        "canonical_value": "admissionregistration.k8s.io",
+        "sources": [
+          "cti_realm"
+        ],
+        "aliases": [
+          "admissionregistration.k8s.io"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "strong-sample-14",
+      "entity_type": "url",
+      "resolution_strength": "STRONG",
+      "basis": "digitalside_csv_misp_shared_uuid, exact_normalized_indicator",
+      "input_evidence": [
+        {
+          "evidence_id": "c4294862-5d61-504e-9cba-830fb3923ccc",
+          "source": "digitalside",
+          "raw_value": "http://45.95.169.213/bins/mips",
+          "normalized_value": "http://45.95.169.213/bins/mips",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "6077bf50-fa92-5c9f-ad6d-d8a2fac35dd1",
+          "source": "digitalside",
+          "raw_value": "http://45.95.169.213/bins/mips",
+          "normalized_value": "http://45.95.169.213/bins/mips",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "dc37242a-e283-5bc2-ac60-bac8764f2fbb",
+          "source": "digitalside",
+          "raw_value": "http://45.95.169.213/bins/mips",
+          "normalized_value": "http://45.95.169.213/bins/mips",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "url:http://45.95.169.213/bins/mips",
+        "display_name": "http://45.95.169.213/bins/mips",
+        "canonical_value": "http://45.95.169.213/bins/mips",
+        "sources": [
+          "digitalside"
+        ],
+        "aliases": [
+          "http://45.95.169.213/bins/mips"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "strong-sample-15",
+      "entity_type": "domain",
+      "resolution_strength": "STRONG",
+      "basis": "exact_normalized_indicator",
+      "input_evidence": [
+        {
+          "evidence_id": "7bd741e1-5c1c-53a6-b828-7fa0b07546d8",
+          "source": "cti_realm",
+          "raw_value": "kubernetes.io",
+          "normalized_value": "kubernetes.io",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "1dc53946-2f82-5a53-ad0f-0c5d92d17772",
+          "source": "cti_realm",
+          "raw_value": "kubernetes.io",
+          "normalized_value": "kubernetes.io",
+          "evidence_type": "indicator"
+        },
+        {
+          "evidence_id": "2355b46c-0e24-54cc-9c39-0ee4c3781b39",
+          "source": "cti_realm",
+          "raw_value": "kubernetes.io",
+          "normalized_value": "kubernetes.io",
+          "evidence_type": "indicator"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "domain:kubernetes.io",
+        "display_name": "kubernetes.io",
+        "canonical_value": "kubernetes.io",
+        "sources": [
+          "cti_realm"
+        ],
+        "aliases": [
+          "kubernetes.io"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "candidate-sample-01",
+      "entity_type": "malware",
+      "resolution_strength": "CANDIDATE",
+      "basis": "Version or variant name overlap ('Industroyer2' vs 'Industroyer')",
+      "basis_category": "version_variant_overlap",
+      "input_evidence": [
+        {
+          "entity_a_canonical_id": "malware:S1072",
+          "entity_a_sources": [
+            "cti_realm",
+            "mitre_attack"
+          ]
+        },
+        {
+          "entity_b_canonical_id": "malware:S0604",
+          "entity_b_sources": [
+            "cti_realm",
+            "mitre_attack"
+          ]
+        }
+      ],
+      "proposed_candidate_relation": {
+        "relation_id": "4c325557-0df4-56da-bc53-1798b866bdeb",
+        "entity_a_id": "malware:S1072",
+        "entity_b_id": "malware:S0604",
+        "basis_category": "version_variant_overlap",
+        "auto_merged": false
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "candidate-sample-02",
+      "entity_type": "malware",
+      "resolution_strength": "CANDIDATE",
+      "basis": "Shared wiper naming pattern ('CaddyWiper' vs 'LazyWiper')",
+      "basis_category": "wiper_pattern",
+      "input_evidence": [
+        {
+          "entity_a_canonical_id": "malware:S0693",
+          "entity_a_sources": [
+            "cti_realm",
+            "mitre_attack"
+          ]
+        },
+        {
+          "entity_b_canonical_id": "malware:S9039",
+          "entity_b_sources": [
+            "mitre_attack"
+          ]
+        }
+      ],
+      "proposed_candidate_relation": {
+        "relation_id": "82333e6d-64fd-529b-95c1-939c0f4e395e",
+        "entity_a_id": "malware:S0693",
+        "entity_b_id": "malware:S9039",
+        "basis_category": "wiper_pattern",
+        "auto_merged": false
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "candidate-sample-03",
+      "entity_type": "threat_actor",
+      "resolution_strength": "CANDIDATE",
+      "basis": "Partial multi-word token overlap (['typhoon'])",
+      "basis_category": "multiword_token_overlap",
+      "input_evidence": [
+        {
+          "entity_a_canonical_id": "threat_actor:G1017",
+          "entity_a_sources": [
+            "cti_realm",
+            "mitre_attack"
+          ]
+        },
+        {
+          "entity_b_canonical_id": "threat_actor:G1045",
+          "entity_b_sources": [
+            "cti_realm",
+            "mitre_attack"
+          ]
+        }
+      ],
+      "proposed_candidate_relation": {
+        "relation_id": "3a6e3fbe-ce00-58b0-b773-da1bd5df9238",
+        "entity_a_id": "threat_actor:G1017",
+        "entity_b_id": "threat_actor:G1045",
+        "basis_category": "multiword_token_overlap",
+        "auto_merged": false
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "candidate-sample-04",
+      "entity_type": "threat_actor",
+      "resolution_strength": "CANDIDATE",
+      "basis": "Version or variant name overlap ('Dragonfly' vs 'Dragonfly 2.0')",
+      "basis_category": "version_variant_overlap",
+      "input_evidence": [
+        {
+          "entity_a_canonical_id": "threat_actor:G0035",
+          "entity_a_sources": [
+            "cti_realm",
+            "mitre_attack"
+          ]
+        },
+        {
+          "entity_b_canonical_id": "threat_actor:G0074",
+          "entity_b_sources": [
+            "mitre_attack"
+          ]
+        }
+      ],
+      "proposed_candidate_relation": {
+        "relation_id": "859e6cb3-d83c-5456-884d-06cfcb9162cd",
+        "entity_a_id": "threat_actor:G0035",
+        "entity_b_id": "threat_actor:G0074",
+        "basis_category": "version_variant_overlap",
+        "auto_merged": false
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "candidate-sample-05",
+      "entity_type": "malware",
+      "resolution_strength": "CANDIDATE",
+      "basis": "Shared wiper naming pattern ('MultiLayer Wiper' vs 'HermeticWiper')",
+      "basis_category": "wiper_pattern",
+      "input_evidence": [
+        {
+          "entity_a_canonical_id": "malware:S1135",
+          "entity_a_sources": [
+            "mitre_attack"
+          ]
+        },
+        {
+          "entity_b_canonical_id": "malware:S0697",
+          "entity_b_sources": [
+            "mitre_attack"
+          ]
+        }
+      ],
+      "proposed_candidate_relation": {
+        "relation_id": "e327e445-deab-57c1-b530-aaab8b166841",
+        "entity_a_id": "malware:S1135",
+        "entity_b_id": "malware:S0697",
+        "basis_category": "wiper_pattern",
+        "auto_merged": false
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "candidate-sample-06",
+      "entity_type": "campaign",
+      "resolution_strength": "CANDIDATE",
+      "basis": "Partial multi-word token overlap (['operation'])",
+      "basis_category": "multiword_token_overlap",
+      "input_evidence": [
+        {
+          "entity_a_canonical_id": "campaign:C0006",
+          "entity_a_sources": [
+            "mitre_attack"
+          ]
+        },
+        {
+          "entity_b_canonical_id": "campaign:C0023",
+          "entity_b_sources": [
+            "mitre_attack"
+          ]
+        }
+      ],
+      "proposed_candidate_relation": {
+        "relation_id": "81e514be-50c0-52ef-ad37-064ced6937e2",
+        "entity_a_id": "campaign:C0006",
+        "entity_b_id": "campaign:C0023",
+        "basis_category": "multiword_token_overlap",
+        "auto_merged": false
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "candidate-sample-07",
+      "entity_type": "malware",
+      "resolution_strength": "CANDIDATE",
+      "basis": "Version or variant name overlap ('TRAILBLAZE' vs 'TrailBlazer')",
+      "basis_category": "version_variant_overlap",
+      "input_evidence": [
+        {
+          "entity_a_canonical_id": "malware:S9012",
+          "entity_a_sources": [
+            "mitre_attack"
+          ]
+        },
+        {
+          "entity_b_canonical_id": "malware:S0682",
+          "entity_b_sources": [
+            "mitre_attack"
+          ]
+        }
+      ],
+      "proposed_candidate_relation": {
+        "relation_id": "1d14af95-a715-5608-a82f-1e5c4978c5e8",
+        "entity_a_id": "malware:S9012",
+        "entity_b_id": "malware:S0682",
+        "basis_category": "version_variant_overlap",
+        "auto_merged": false
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "candidate-sample-08",
+      "entity_type": "malware",
+      "resolution_strength": "CANDIDATE",
+      "basis": "Shared wiper naming pattern ('CaddyWiper' vs 'DynoWiper')",
+      "basis_category": "wiper_pattern",
+      "input_evidence": [
+        {
+          "entity_a_canonical_id": "malware:S0693",
+          "entity_a_sources": [
+            "cti_realm",
+            "mitre_attack"
+          ]
+        },
+        {
+          "entity_b_canonical_id": "malware:S9038",
+          "entity_b_sources": [
+            "mitre_attack"
+          ]
+        }
+      ],
+      "proposed_candidate_relation": {
+        "relation_id": "2b8ea794-2404-501d-8f19-8046ffcdcffb",
+        "entity_a_id": "malware:S0693",
+        "entity_b_id": "malware:S9038",
+        "basis_category": "wiper_pattern",
+        "auto_merged": false
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "candidate-sample-09",
+      "entity_type": "malware",
+      "resolution_strength": "CANDIDATE",
+      "basis": "Partial multi-word token overlap (['zeus'])",
+      "basis_category": "multiword_token_overlap",
+      "input_evidence": [
+        {
+          "entity_a_canonical_id": "malware:S0330",
+          "entity_a_sources": [
+            "mitre_attack"
+          ]
+        },
+        {
+          "entity_b_canonical_id": "malware:S0016",
+          "entity_b_sources": [
+            "mitre_attack"
+          ]
+        }
+      ],
+      "proposed_candidate_relation": {
+        "relation_id": "21284026-805e-558d-ba62-2c46b0ee42f9",
+        "entity_a_id": "malware:S0330",
+        "entity_b_id": "malware:S0016",
+        "basis_category": "multiword_token_overlap",
+        "auto_merged": false
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "candidate-sample-10",
+      "entity_type": "malware",
+      "resolution_strength": "CANDIDATE",
+      "basis": "Version or variant name overlap ('Akira' vs 'Akira _v2')",
+      "basis_category": "version_variant_overlap",
+      "input_evidence": [
+        {
+          "entity_a_canonical_id": "malware:S1129",
+          "entity_a_sources": [
+            "mitre_attack"
+          ]
+        },
+        {
+          "entity_b_canonical_id": "malware:S1194",
+          "entity_b_sources": [
+            "mitre_attack"
+          ]
+        }
+      ],
+      "proposed_candidate_relation": {
+        "relation_id": "88c351b5-13f3-53ca-b285-2144d22786d7",
+        "entity_a_id": "malware:S1129",
+        "entity_b_id": "malware:S1194",
+        "basis_category": "version_variant_overlap",
+        "auto_merged": false
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "unresolved-sample-01",
+      "entity_type": "attack_tactic",
+      "resolution_strength": "NONE",
+      "basis": "single_source_unmatched",
+      "input_evidence": [
+        {
+          "evidence_id": "b7fbe747-2051-5060-8d26-7b36af156081",
+          "source": "mitre_attack",
+          "raw_value": "Defense Impairment",
+          "normalized_value": "TA0112"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "attack_tactic:TA0112",
+        "display_name": "TA0112 - Defense Impairment",
+        "canonical_value": "Defense Impairment",
+        "sources": [
+          "mitre_attack"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "unresolved-sample-02",
+      "entity_type": "attack_technique",
+      "resolution_strength": "NONE",
+      "basis": "single_source_unmatched",
+      "input_evidence": [
+        {
+          "evidence_id": "7452d721-d5bb-597d-9519-e69417a701b1",
+          "source": "mitre_attack",
+          "raw_value": "Scheduled Task",
+          "normalized_value": "T1053.005"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "attack_technique:T1053.005",
+        "display_name": "T1053.005 - Scheduled Task",
+        "canonical_value": "Scheduled Task",
+        "sources": [
+          "mitre_attack"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "unresolved-sample-03",
+      "entity_type": "campaign",
+      "resolution_strength": "NONE",
+      "basis": "single_source_unmatched",
+      "input_evidence": [
+        {
+          "evidence_id": "9689dbde-d74c-5f04-97f9-865e1e4bcbc7",
+          "source": "mitre_attack",
+          "raw_value": "Operation Dream Job",
+          "normalized_value": "C0022"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "campaign:C0022",
+        "display_name": "Operation Dream Job",
+        "canonical_value": "operation dream job",
+        "sources": [
+          "mitre_attack"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "unresolved-sample-04",
+      "entity_type": "cve",
+      "resolution_strength": "NONE",
+      "basis": "single_source_unmatched",
+      "input_evidence": [
+        {
+          "evidence_id": "311b9c39-51fa-5704-83fb-b7c8f0f23c53",
+          "source": "cti_realm",
+          "raw_value": "CVE-2025-1974",
+          "normalized_value": "CVE-2025-1974"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "cve:CVE-2025-1974",
+        "display_name": "CVE-2025-1974",
+        "canonical_value": "CVE-2025-1974",
+        "sources": [
+          "cti_realm"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "unresolved-sample-05",
+      "entity_type": "domain",
+      "resolution_strength": "NONE",
+      "basis": "single_source_unmatched",
+      "input_evidence": [
+        {
+          "evidence_id": "89682b6e-3c51-53b5-a19c-b8cf80e3d25e",
+          "source": "cti_realm",
+          "raw_value": "bitnami.com",
+          "normalized_value": "bitnami.com"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "domain:bitnami.com",
+        "display_name": "bitnami.com",
+        "canonical_value": "bitnami.com",
+        "sources": [
+          "cti_realm"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "unresolved-sample-06",
+      "entity_type": "ipv4",
+      "resolution_strength": "NONE",
+      "basis": "single_source_unmatched",
+      "input_evidence": [
+        {
+          "evidence_id": "19e7c1f2-4b71-5bc7-aa8b-873528eee68d",
+          "source": "cti_realm",
+          "raw_value": "10.130.8.244",
+          "normalized_value": "10.130.8.244"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "ipv4:10.130.8.244",
+        "display_name": "10.130.8.244",
+        "canonical_value": "10.130.8.244",
+        "sources": [
+          "cti_realm"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "unresolved-sample-07",
+      "entity_type": "malware",
+      "resolution_strength": "NONE",
+      "basis": "single_source_unmatched",
+      "input_evidence": [
+        {
+          "evidence_id": "875572e5-e874-5515-992f-a41d2815d075",
+          "source": "mitre_attack",
+          "raw_value": "HDoor",
+          "normalized_value": "S0061"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "malware:S0061",
+        "display_name": "HDoor",
+        "canonical_value": "hdoor",
+        "sources": [
+          "mitre_attack"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "unresolved-sample-08",
+      "entity_type": "md5",
+      "resolution_strength": "NONE",
+      "basis": "single_source_unmatched",
+      "input_evidence": [
+        {
+          "evidence_id": "209f8cee-183a-5871-bf26-0ce7fa7d6f0f",
+          "source": "cti_realm",
+          "raw_value": "c08d3638e4a009872977a60f1909663b",
+          "normalized_value": "c08d3638e4a009872977a60f1909663b"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "md5:c08d3638e4a009872977a60f1909663b",
+        "display_name": "c08d3638e4a009872977a60f1909663b",
+        "canonical_value": "c08d3638e4a009872977a60f1909663b",
+        "sources": [
+          "cti_realm"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "unresolved-sample-09",
+      "entity_type": "sha1",
+      "resolution_strength": "NONE",
+      "basis": "single_source_unmatched",
+      "input_evidence": [
+        {
+          "evidence_id": "a453610f-2b0d-53a9-a1a4-c6a8bcf505f1",
+          "source": "cti_realm",
+          "raw_value": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+          "normalized_value": "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "sha1:4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+        "display_name": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+        "canonical_value": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+        "sources": [
+          "cti_realm"
+        ]
+      },
+      "manual_review": null
+    },
+    {
+      "sample_id": "unresolved-sample-10",
+      "entity_type": "sha256",
+      "resolution_strength": "NONE",
+      "basis": "single_source_unmatched",
+      "input_evidence": [
+        {
+          "evidence_id": "8c5a3fc3-0e5b-5e69-af21-63c8987cf123",
+          "source": "cti_realm",
+          "raw_value": "c5b1261d6d3e43071626931fc004f70149baeba2c8ec672bd4f27761f8e1ad6b",
+          "normalized_value": "c5b1261d6d3e43071626931fc004f70149baeba2c8ec672bd4f27761f8e1ad6b"
+        }
+      ],
+      "proposed_canonical_entity": {
+        "canonical_entity_id": "sha256:c5b1261d6d3e43071626931fc004f70149baeba2c8ec672bd4f27761f8e1ad6b",
+        "display_name": "c5b1261d6d3e43071626931fc004f70149baeba2c8ec672bd4f27761f8e1ad6b",
+        "canonical_value": "c5b1261d6d3e43071626931fc004f70149baeba2c8ec672bd4f27761f8e1ad6b",
+        "sources": [
+          "cti_realm"
+        ]
+      },
+      "manual_review": null
+    }
+  ]
+}

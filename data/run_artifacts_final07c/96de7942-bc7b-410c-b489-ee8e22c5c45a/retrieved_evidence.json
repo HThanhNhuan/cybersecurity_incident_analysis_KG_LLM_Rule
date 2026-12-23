@@ -1,0 +1,91 @@
+{
+  "observed_records": [
+    {
+      "evidence_id": "OBS-01",
+      "normalized_fields": {
+        "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "CommandLine": "powershell.exe -WindowStyle Hidden"
+      },
+      "raw_text": "Platform: windows\nLogsource: process_creation\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nCommandLine: powershell.exe -WindowStyle Hidden",
+      "origin": "ST1_RAW_TELEMETRY",
+      "source_kind": "STRUCTURED_TELEMETRY",
+      "authorization_decision": "AUTHORIZED",
+      "authorization_reason": "EXPLICIT_STRUCTURED_TELEMETRY_KEY_VALUE",
+      "normalization_decision": "VERBATIM_STRUCTURED_TELEMETRY",
+      "source_observation_ref": "OBS-TKT-TKT-FINAL07C-POS-01",
+      "logsource_category": "process_creation"
+    }
+  ],
+  "reference_records": [
+    {
+      "evidence_id": "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+      "record_kind": "cti_reference",
+      "canonical_text": "Suspicious use of scripting parameters or registry edits to hide process windows (e.g., powershell.exe -WindowStyle Hidden, or registry modifications pushing window positions off screen). Defender vie",
+      "origin": "FLAT",
+      "retrieval_origin": "FLAT"
+    },
+    {
+      "evidence_id": "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+      "record_kind": "cti_reference",
+      "canonical_text": "Detects the execution of scripting or command interpreters (e.g., powershell.exe, cmd.exe, wscript.exe) outside expected administrative time windows or from abnormal user contexts, often followed by e",
+      "origin": "FLAT",
+      "retrieval_origin": "FLAT"
+    },
+    {
+      "evidence_id": "71634669-f623-52f4-aa67-5d74080eea59",
+      "record_kind": "cti_reference",
+      "canonical_text": "Adversaries may use hidden windows to conceal malicious activity from the plain sight of users. In some cases, windows that would typically be displayed when an application carries out an operation ca",
+      "origin": "FLAT",
+      "retrieval_origin": "FLAT"
+    },
+    {
+      "evidence_id": "8abe1d54-382b-5f95-9919-207a168ccdbc",
+      "record_kind": "cti_reference",
+      "canonical_text": "Detects creation or modification of Windows Services through command-line tools (e.g., `sc.exe`, `powershell.exe`), Registry key changes under `HKLM\\System\\CurrentControlSet\\Services`, and service exe",
+      "origin": "FLAT",
+      "retrieval_origin": "FLAT"
+    },
+    {
+      "evidence_id": "02957a73-5002-5844-a4d7-f6a91b1bcf7f",
+      "record_kind": "cti_reference",
+      "canonical_text": "Detects command-line or API-based creation/modification of Windows Services via `sc.exe`, `powershell.exe`, `services.exe`, or `ChangeServiceConfig`. Looks for creation/modification of autostart servi",
+      "origin": "FLAT",
+      "retrieval_origin": "FLAT"
+    },
+    {
+      "evidence_id": "cc97bcaf-9594-5123-8d3e-20fac85fe021",
+      "record_kind": "cti_reference",
+      "canonical_text": "Hidden files via 'chflags hidden' or Apple-specific attributes, LaunchAgents/LaunchDaemons placed in non-standard hidden directories. Defender view: detect command execution modifying file flags and u",
+      "origin": "FLAT",
+      "retrieval_origin": "FLAT"
+    },
+    {
+      "evidence_id": "6ebdfba0-6717-5d6e-8ab4-e2322466b54b",
+      "record_kind": "cti_reference",
+      "canonical_text": "Suspicious use of attrib.exe or PowerShell commands to set hidden attributes on files/directories. Defender view: processes modifying file attributes to 'hidden' or creating files with ADS (alternate ",
+      "origin": "FLAT",
+      "retrieval_origin": "FLAT"
+    },
+    {
+      "evidence_id": "0dfd5d67-d1c2-55fc-bca5-eef2847529d3",
+      "record_kind": "cti_reference",
+      "canonical_text": "Adversaries may implement hidden windows to conceal malicious activity from the plain sight of users. In some cases, windows that would typically be displayed when an application carries out an operat",
+      "origin": "FLAT",
+      "retrieval_origin": "FLAT"
+    },
+    {
+      "evidence_id": "112171c3-76e6-523c-a544-986c28b45f0d",
+      "record_kind": "cti_reference",
+      "canonical_text": "A trusted/signed developer utility (parent) is executed in a non-developer context and (a) spawns suspicious children (e.g., powershell.exe, cmd.exe, rundll32.exe, regsvr32.exe, wscript.exe), (b) load",
+      "origin": "FLAT",
+      "retrieval_origin": "FLAT"
+    },
+    {
+      "evidence_id": "0a5c4772-00a4-5d95-9dbf-27e2c002b67a",
+      "record_kind": "cti_reference",
+      "canonical_text": "Unexpected file creation in web directories followed by web server processes (e.g., w3wp.exe) spawning command shells or script interpreters (e.g., cmd.exe, powershell.exe)",
+      "origin": "FLAT",
+      "retrieval_origin": "FLAT"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "response": {
+    "transport_status": "OK",
+    "inference_latency_seconds": 136.562,
+    "prompt_eval_count": 3089,
+    "eval_count": 1073,
+    "done_reason": "stop",
+    "content": "{\n  \"abstain\": false,\n  \"contextual_notes\": [\n    \"The observed process creation shows powershell.exe invoked with both the `-enc` (base64 encoded command) and `-exec` (execution policy bypass) flags, a pattern frequently used by adversaries to conceal malicious PowerShell scripts.\",\n    \"Reference guidance entries 1, 2, 3, 4, 5, 8, and 11 all document similar usage of encoded PowerShell with bypass flags by various threat actors.\",\n    \"Graph evidence G04 (PowerShell event logs) corroborates that PowerShell activity is a relevant analytic context for this detection.\"\n  ],\n  \"detection_objective\": \"Detect execution of PowerShell with base64\u2011encoded commands and execution\u2011policy bypass flags.\",\n  \"graph_evidence_aliases\": [\n    \"G04\"\n  ],\n  \"graph_evidence_used\": true,\n  \"graph_evidence_utilization\": \"G04 provides a known analytic for PowerShell activity, supporting the relevance of monitoring for encoded commands and bypass flags.\",\n  \"incident_analysis_summary\": \"A Windows process creation event shows `powershell.exe` launched from `cmd.exe` with `-Exec bypass -enc` arguments, indicating a likely malicious attempt to execute a base64\u2011encoded PowerShell script while bypassing policy enforcement.\",\n  \"limitations_or_abstention\": \"Legitimate administrative scripts may also use `-enc` and `-exec` flags, potentially generating false positives. The detection should be tuned with additional context such as the parent process, command length, and known malicious signatures.\",\n  \"predicate_groups\": [\n    [\n      \"C03\",\n      \"C01\",\n      \"C02\"\n    ]\n  ],\n  \"rationale\": \"The selected predicates collectively require the image to be `powershell.exe` (C03) and the command line to contain both `-enc` (C01) and `-exec` (C02). This combination matches the observed event and aligns with documented adversary behavior. The graph evidence G04 confirms that PowerShell activity is a relevant analytic context.\",\n  \"reference_knowledge_utilization\": \"Guidance entries 1, 2, 3, 4, 5, 8, and 11 provide evidence that encoded PowerShell with bypass flags is a common adversary technique.\",\n  \"required_detection_claims\": [\n    \"C03\",\n    \"C01\",\n    \"C02\"\n  ]\n}",
+    "raw_response": {
+      "model": "gpt-oss:20b",
+      "created_at": "2026-12-07T02:08:48.0677281Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"abstain\": false,\n  \"contextual_notes\": [\n    \"The observed process creation shows powershell.exe invoked with both the `-enc` (base64 encoded command) and `-exec` (execution policy bypass) flags, a pattern frequently used by adversaries to conceal malicious PowerShell scripts.\",\n    \"Reference guidance entries 1, 2, 3, 4, 5, 8, and 11 all document similar usage of encoded PowerShell with bypass flags by various threat actors.\",\n    \"Graph evidence G04 (PowerShell event logs) corroborates that PowerShell activity is a relevant analytic context for this detection.\"\n  ],\n  \"detection_objective\": \"Detect execution of PowerShell with base64\u2011encoded commands and execution\u2011policy bypass flags.\",\n  \"graph_evidence_aliases\": [\n    \"G04\"\n  ],\n  \"graph_evidence_used\": true,\n  \"graph_evidence_utilization\": \"G04 provides a known analytic for PowerShell activity, supporting the relevance of monitoring for encoded commands and bypass flags.\",\n  \"incident_analysis_summary\": \"A Windows process creation event shows `powershell.exe` launched from `cmd.exe` with `-Exec bypass -enc` arguments, indicating a likely malicious attempt to execute a base64\u2011encoded PowerShell script while bypassing policy enforcement.\",\n  \"limitations_or_abstention\": \"Legitimate administrative scripts may also use `-enc` and `-exec` flags, potentially generating false positives. The detection should be tuned with additional context such as the parent process, command length, and known malicious signatures.\",\n  \"predicate_groups\": [\n    [\n      \"C03\",\n      \"C01\",\n      \"C02\"\n    ]\n  ],\n  \"rationale\": \"The selected predicates collectively require the image to be `powershell.exe` (C03) and the command line to contain both `-enc` (C01) and `-exec` (C02). This combination matches the observed event and aligns with documented adversary behavior. The graph evidence G04 confirms that PowerShell activity is a relevant analytic context.\",\n  \"reference_knowledge_utilization\": \"Guidance entries 1, 2, 3, 4, 5, 8, and 11 provide evidence that encoded PowerShell with bypass flags is a common adversary technique.\",\n  \"required_detection_claims\": [\n    \"C03\",\n    \"C01\",\n    \"C02\"\n  ]\n}",
+        "thinking": "We need to produce JSON with required fields. Candidate_registry has 5 entries. We need to produce predicate_groups as DNF over candidate aliases. We need detection_objective: likely detect encoded PowerShell execution with bypass flag. required_detection_claims: list of executable conditions required by selected predicate_groups. We need to choose predicate groups that capture the scenario: powershell.exe with -enc and -exec or -ep bypass. Candidate C01: CommandLine contains \"-enc\". C02: contains \"-exec\". C03/C04: Image endswith \\powershell.exe. C05: ParentImage contains cmd.exe.\n\nWe need at least one group. We can combine: (C03 AND C01 AND C02) OR (C04 AND C01 AND C02). But C03 and C04 are same. So we can just use one group: C03 AND C01 AND C02. Also maybe include C05? Not necessary but could be optional. The detection objective: detect encoded PowerShell execution with bypass flag. So required_detection_claims: must include C03, C01, C02. Provide them.\n\nContextual_notes: mention that encoded command and bypass flag are typical malicious. Graph evidence: we have G01, G02, G03, G04. Which are relevant? G01 is about PowerShell enumeration of domain trust. G02 about browser artifacts. G03 about Outlook. G04 about PowerShell event logs. G04 seems relevant: event logs for PowerShell. So we can cite G04. graph_evidence_used=true, graph_evidence_aliases: [\"G04\"]. Provide rationale: we used candidate predicates to match powershell.exe with -enc and -exec. Graph evidence supports that PowerShell usage is relevant. Limitations: may produce false positives if legitimate use of encoded PowerShell with bypass. Provide abstain false.\n\nWe need to ensure predicate_groups is DNF: list of groups, each group list of aliases. So predicate_groups: [[\"C03\",\"C01\",\"C02\"]]. required_detection_claims: [\"C03\",\"C01\",\"C02\"].\n\nincident_analysis_summary: summarise. detection_objective: \"Detect encoded PowerShell execution with execution policy bypass.\" contextual_notes: mention references. reference_knowledge_utilization: maybe list of reference ids? We can include the reference_guidance IDs? But field expects something. Probably a string summarizing. We'll just provide a brief.\n\ngraph_evidence_used: true. graph_evidence_aliases: [\"G04\"]. graph_evidence_utilization: maybe mention that G04 supports detection of PowerShell usage. Provide rationale. limitations_or_abstention: mention false positives. abstain: false.\n\nLet's craft JSON."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 136547507700,
+      "load_duration": 4454300,
+      "prompt_eval_count": 3089,
+      "prompt_eval_cached_count": 1102,
+      "prompt_eval_duration": 34084271999,
+      "eval_count": 1073,
+      "eval_duration": 102380534000
+    }
+  },
+  "result": {
+    "case_id": "pub_07_splunk_encoded_powershell",
+    "case_role": "POSITIVE_CASE",
+    "config": "M3",
+    "response_origin": "NEW_LIVE_REQUEST",
+    "request_sha256": "376064c6687b9567aa87431174e5fc1c8732de191ef2962aa35236994b4e244a",
+    "overall_status": "C0_V2_REJECTED",
+    "failure_category": "C0_V2_REJECTED",
+    "decision_valid": true,
+    "abstained": false,
+    "objective_screening_status": "NOT_RUN",
+    "narrative_audit_status": "AUDITED",
+    "c0_v2_accepted": false,
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "NOT_RUN",
+    "pysigma_status": "NOT_RUN",
+    "orig_predicate_count": 3,
+    "orig_branch_count": 1,
+    "canonical_predicate_count": 0,
+    "canonical_branch_count": 0,
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_7baf7e4f61e3",
+        "observation_id": "obs-pub07_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\powershell.exe",
+        "reference_knowledge_id": "relationship--3339e98d-9078-496e-bc24-8bcf5f86ac33",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_0f7039fcd565",
+        "observation_id": "obs-pub07_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-enc",
+        "reference_knowledge_id": "relationship--2798da1f-3e11-43d3-b581-2b5e0926feb5",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_e600a1f6a303",
+        "observation_id": "obs-pub07_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-exec",
+        "reference_knowledge_id": "relationship--e58abef6-2089-4f55-b5ee-9fc24378b52f",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_compiled_count": 0
+    },
+    "llm_cited_graph_evidence_ids": [
+      "analytic:AN0089"
+    ],
+    "prompt_eval_tokens": 3089,
+    "output_tokens": 1073,
+    "done_reason": "stop",
+    "retrieval_seconds": 0.094,
+    "inference_latency_seconds": 136.562,
+    "errors": [
+      "{'code': 'OBJECTIVE_COMPATIBILITY_PENDING_REVIEW', 'reason': 'Objective compatibility is PENDING_REVIEW and cannot be accepted by C0 V2.'}"
+    ],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "powershell.exe",
+            "cmd.exe",
+            "-Exec",
+            "-enc"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "NO_TECHNICAL_TOKENS",
+          "present_tokens_screened": [],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "powershell.exe",
+            "-enc",
+            "-exec"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    }
+  }
+}

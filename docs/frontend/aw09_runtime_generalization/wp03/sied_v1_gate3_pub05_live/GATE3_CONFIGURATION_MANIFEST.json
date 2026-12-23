@@ -1,0 +1,65 @@
+{
+  "gate": "GATE_3_SINGLE_CASE_LIVE_LLM_PUB05",
+  "mode_run": "dry-run",
+  "live_authorization": "NOT_GRANTED_DRY_RUN",
+  "case_id": "pub_05_splunk_schtasks",
+  "runtime_config": {
+    "provider": "ollama_local",
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "tags_endpoint": "http://127.0.0.1:11434/api/tags",
+    "model": "gpt-oss:20b",
+    "pinned_model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "num_gpu": 0,
+    "num_ctx": 16384,
+    "num_predict": 8192,
+    "http_timeout_seconds": 1800.0,
+    "max_planned_requests": 2,
+    "retries": 0,
+    "fallback": false,
+    "automatic_repair": false
+  },
+  "gate2_manifest_sha256": "3c4364e74877712a4df8c27b828b8d5b11f8ca23785df2d9e4be425486fab3b1",
+  "catalog_sha256": "835d3cb7ede39e50d77bad2f4bf1c736b02afaeb89a30e98dc40ae0cc723b60d",
+  "script_sha256": "76bed426b97b6667174dcdae63411ae8e37fb63e37a66a632c4b510198a5bdeb",
+  "arms_summary": {
+    "M2": {
+      "candidate_records": 46,
+      "unique_normalized_predicates": 6,
+      "unverified_semantic_count": 0,
+      "prompt_sha256": "6b126d945c74c77913774aad5f7c308265c8218223f88f4233308515b621dab7",
+      "token_estimate": {
+        "tokenizer": "tiktoken:cl100k_base (proxy_for_gpt_oss_20b)",
+        "uncertainty_note": "Proxy BPE tokenizer; +/-15% safety margin enforced at runtime.",
+        "system_tokens": 84,
+        "user_tokens": 5939,
+        "schema_and_message_overhead_tokens": 486,
+        "raw_estimated_input_tokens": 6509,
+        "buffered_input_tokens_1_15x": 7485,
+        "num_ctx": 16384,
+        "num_predict": 8192,
+        "remaining_for_generation_buffered": 8899,
+        "budget_safe": true
+      }
+    },
+    "M3": {
+      "candidate_records": 33,
+      "unique_normalized_predicates": 6,
+      "unverified_semantic_count": 0,
+      "prompt_sha256": "3a05d227f96ab878492e46e567fb151ad0b85c097759d2f0ccecaf4c58058228",
+      "token_estimate": {
+        "tokenizer": "tiktoken:cl100k_base (proxy_for_gpt_oss_20b)",
+        "uncertainty_note": "Proxy BPE tokenizer; +/-15% safety margin enforced at runtime.",
+        "system_tokens": 84,
+        "user_tokens": 4407,
+        "schema_and_message_overhead_tokens": 486,
+        "raw_estimated_input_tokens": 4977,
+        "buffered_input_tokens_1_15x": 5723,
+        "num_ctx": 16384,
+        "num_predict": 8192,
+        "remaining_for_generation_buffered": 10661,
+        "budget_safe": true
+      }
+    }
+  }
+}

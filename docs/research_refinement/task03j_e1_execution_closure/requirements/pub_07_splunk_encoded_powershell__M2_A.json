@@ -1,0 +1,63 @@
+{
+  "schema_version": "task03j_e_brgdg_v1",
+  "logsource_category": "process_creation",
+  "original_incident_objective": "Encoded PowerShell Execution with Bypass Flag: Observed powershell.exe invoked with -Exec bypass -enc base64 command.",
+  "extraction_completeness_status": "DETERMINISTIC_HINTS_COMPLETE",
+  "requirements": [
+    {
+      "requirement_id": "REQ_01",
+      "role": "ACTOR",
+      "source_text_span": "powershell.exe",
+      "observed_evidence_refs": [
+        "obs-pub07_gen_01"
+      ],
+      "expected_telemetry_semantics": "process_creation:Image:endswith_or_contains:powershell.exe",
+      "modality": "GLOBAL_REQUIRED",
+      "uncertainty_status": "EXPLICIT",
+      "explanation_and_limitations": "Entailed by authorized observation facts.",
+      "alternative_group_id": null
+    },
+    {
+      "requirement_id": "REQ_02",
+      "role": "ACTION",
+      "source_text_span": "-Exec",
+      "observed_evidence_refs": [
+        "obs-pub07_gen_01"
+      ],
+      "expected_telemetry_semantics": "process_creation:CommandLine:contains:-Exec",
+      "modality": "GLOBAL_REQUIRED",
+      "uncertainty_status": "EXPLICIT",
+      "explanation_and_limitations": "Explicit CLI switch/flag in ticket entailed in CommandLine.",
+      "alternative_group_id": null
+    },
+    {
+      "requirement_id": "REQ_03",
+      "role": "ACTION",
+      "source_text_span": "-enc",
+      "observed_evidence_refs": [
+        "obs-pub07_gen_01"
+      ],
+      "expected_telemetry_semantics": "process_creation:CommandLine:contains:-enc",
+      "modality": "GLOBAL_REQUIRED",
+      "uncertainty_status": "EXPLICIT",
+      "explanation_and_limitations": "Explicit CLI switch/flag in ticket entailed in CommandLine.",
+      "alternative_group_id": null
+    },
+    {
+      "requirement_id": "REQ_04",
+      "role": "ACTION",
+      "source_text_span": "bypass",
+      "observed_evidence_refs": [
+        "obs-pub07_gen_01"
+      ],
+      "expected_telemetry_semantics": "process_creation:commandline:contains:bypass",
+      "modality": "GLOBAL_REQUIRED",
+      "uncertainty_status": "EXPLICIT",
+      "explanation_and_limitations": "Action/behavior keyword present in ticket and entailed in authorized observation.",
+      "alternative_group_id": null
+    }
+  ],
+  "alternative_groups": [],
+  "unmatched_clauses": [],
+  "extraction_limitations": []
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "asset": "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_answers_stratified_50.jsonl",
+    "role": "CTI-REALM benchmark reference answers",
+    "split": "EXCLUDED_REFERENCE_ANSWER",
+    "used_for_generation": false,
+    "used_for_evaluation": false,
+    "leakage_risk": "HIGH_IF_INGESTED",
+    "decision": "STRICTLY_EXCLUDED: Confirmed zero injection into retrieval, KG, or prompts for evaluation cases."
+  },
+  {
+    "asset": "datasets/inspect_evals/src/inspect_evals/cti_realm/cti_reports/reports.jsonl",
+    "role": "CTI unstructured intelligence reports",
+    "split": "KNOWLEDGE",
+    "used_for_generation": true,
+    "used_for_evaluation": false,
+    "leakage_risk": "MINIMAL_UPSTREAM_CORPUS",
+    "decision": "PERMITTED_AS_KNOWLEDGE: Used as raw CTI corpus for initial retrieval and ticket ingestion."
+  },
+  {
+    "asset": "outputs/detection_spec/sample_contexts.json",
+    "role": "Development and validation staging fixtures",
+    "split": "DEVELOPMENT",
+    "used_for_generation": true,
+    "used_for_evaluation": false,
+    "leakage_risk": "DEVELOPMENT_CONTAMINATION_IF_TESTED",
+    "decision": "STRICTLY_DEVELOPMENT: Designates representative case contexts; evaluation must use independent ground truth."
+  },
+  {
+    "asset": "datasets/inspect_evals/src/inspect_evals/cti_realm/docker/kusto_init/data/deviceprocessevents.jsonl",
+    "role": "Empirical host process execution telemetry stream",
+    "split": "DEVELOPMENT",
+    "used_for_generation": false,
+    "used_for_evaluation": true,
+    "leakage_risk": "UNLABELED_EMPIRICAL",
+    "decision": "REPLAY_ONLY: Verified 100% unlabeled (UNKNOWN); cannot provide row-level ground truth."
+  },
+  {
+    "asset": "outputs/rule_evaluation/benchmark/labeled_events.jsonl",
+    "role": "Controlled labeled evaluation benchmark",
+    "split": "EVALUATION",
+    "used_for_generation": false,
+    "used_for_evaluation": true,
+    "leakage_risk": "ZERO",
+    "decision": "APPROVED_EVALUATION_SPLIT: Constructed independently of generated rule predicates."
+  }
+]

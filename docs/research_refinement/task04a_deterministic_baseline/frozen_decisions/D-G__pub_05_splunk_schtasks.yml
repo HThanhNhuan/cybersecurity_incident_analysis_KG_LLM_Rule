@@ -1,0 +1,15 @@
+title: Schtasks Persistence Creation Variants
+id: d112cb8b-f76c-51e1-a084-3f16ec0901c9
+status: experimental
+description: Detect process_creation activity matching schtasks.exe and /create.
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  can_b44e249b5e:
+    Image|endswith: \schtasks.exe
+  can_e4578c858a:
+    CommandLine|contains: /create
+  condition: can_b44e249b5e and can_e4578c858a
+level: informational

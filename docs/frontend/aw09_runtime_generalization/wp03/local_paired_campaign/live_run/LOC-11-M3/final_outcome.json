@@ -1,0 +1,154 @@
+{
+  "event_type": "FINAL_OUTCOME",
+  "campaign_id": "WP03_LOCAL_GPTOSS20B_PAIRED_M2_VS_M3_V1",
+  "campaign_manifest_sha256": "77492e6c2ac0be0f9e9413bbf62e41e231bbfce2cf4dd7b051d9b430da3bb6c8",
+  "local_request_id": "LOC-11-M3",
+  "source_planned_request_id": "REQ-R1-11-M3",
+  "case_id": "TICKET-LIVE-E2E-001",
+  "arm": "M3",
+  "status": "VERIFICATION_REJECTED",
+  "done": true,
+  "done_reason": "stop",
+  "raw_detection_spec_candidate": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-LIVE-E2E-001",
+    "evidence_bundle_id": "d2ed449dc29e18d8c67d5cdf762f5084",
+    "title": "Detect cmd.exe whoami for Local Account Discovery",
+    "detection_objective": "Detect adversary execution of cmd.exe /c whoami for enumerating the current logged\u2011in user",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "22b7777d-06e0-53df-aa24-0e37e464cbde",
+        "18aa4158-3f20-53a3-b9bc-32f0b4b51b86",
+        "0ebbbd9c-3e0b-5b3f-b588-7401e9b454e2"
+      ]
+    },
+    "required_fields": [
+      "command_line"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "command_line",
+        "operator": "contains",
+        "value": "whoami",
+        "evidence_ids": [
+          "6b1a9e19-cb61-5ee9-8253-94a1c7b19545",
+          "4719c8f5-3375-5d2f-b276-93ddc963d245"
+        ],
+        "rationale": "Matches enumeration of the current user via whoami."
+      },
+      {
+        "selection_id": "sel_2",
+        "field": "command_line",
+        "operator": "contains",
+        "value": "cmd.exe",
+        "evidence_ids": [
+          "22b7777d-06e0-53df-aa24-0e37e464cbde",
+          "18aa4158-3f20-53a3-b9bc-32f0b4b51b86",
+          "0ebbbd9c-3e0b-5b3f-b588-7401e9b454e2"
+        ],
+        "rationale": "Detects usage of the Windows command shell."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1 and sel_2",
+    "rationale": "The rule flags process creations where cmd.exe is invoked with a whoami command, indicating an adversary attempting to identify the local user context.",
+    "evidence_ids": [],
+    "confidence": 0.0,
+    "model_confidence": 0.85,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "Adversaries may use alternative shells or scripts to run whoami, bypassing this detection."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "verification_result": {
+    "identity_binding_ok": true,
+    "gate_passed": false,
+    "compiler_invoked": false,
+    "c0_verification": {
+      "contract_version": "a55_c0_v1",
+      "accepted": false,
+      "verified": false,
+      "status": "INCOMPATIBLE_SCHEMA",
+      "violations": [
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_1",
+          "reason": "Field 'command_line' incompatible with 'process_creation'."
+        },
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_2",
+          "reason": "Field 'command_line' incompatible with 'process_creation'."
+        }
+      ],
+      "verified_selections": [],
+      "selection_results": [
+        {
+          "selection_id": "sel_1",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'command_line' incompatible with 'process_creation'."
+        },
+        {
+          "selection_id": "sel_2",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'command_line' incompatible with 'process_creation'."
+        }
+      ],
+      "filter_results": [],
+      "condition_validation": {
+        "valid": true,
+        "error": null
+      },
+      "incident_applicable": false
+    },
+    "spec_validator": {
+      "status": "NEEDS_REVISION",
+      "messages": [
+        "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['0ebbbd9c-3e0b-5b3f-b588-7401e9b454e2', '18aa4158-3f20-53a3-b9bc-32f0b4b51b86', '22b7777d-06e0-53df-aa24-0e37e464cbde', '4719c8f5-3375-5d2f-b276-93ddc963d245', '6b1a9e19-cb61-5ee9-8253-94a1c7b19545']).",
+        "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+        "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+      ],
+      "validated_confidence": 0.4
+    },
+    "sigma_compilation": null
+  },
+  "verified_system_output": null,
+  "compiler_invoked": false,
+  "replay_effectiveness": "NOT_EVALUATED",
+  "telemetry": {
+    "http_status": 200,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "runner": "llamacpp",
+    "observed_context_allocation": 16384,
+    "observed_vram_allocation": 0,
+    "done": true,
+    "done_reason": "stop",
+    "prompt_tokens": 3767,
+    "generated_tokens": 2468,
+    "load_duration_ns": 4308300,
+    "prompt_evaluation_duration_ns": 56842383000,
+    "generation_duration_ns": 274242142000,
+    "total_duration_ns": 331192818000,
+    "generation_tokens_per_second": 8.9993,
+    "wall_clock_seconds": 331.209,
+    "effective_decoding_config": {
+      "num_gpu": 0,
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "temperature": "NOT_AVAILABLE",
+      "reasoning_effort": "NOT_AVAILABLE"
+    }
+  },
+  "timestamp_utc": "2026-12-05T12:42:52.213052+00:00"
+}

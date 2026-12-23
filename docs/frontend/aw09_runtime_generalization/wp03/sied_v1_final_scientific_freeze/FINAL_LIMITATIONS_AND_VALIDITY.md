@@ -1,0 +1,8 @@
+# SIGMAGEN — Final Limitations & Threats to Validity
+
+1. **Development-Set Scope (External Validity):** Only `3` diagnostic cases (`PUB05`, `SYN01`, `SYN06`) were evaluated in the live V3/Gate 4 paired experiment. Results cannot be generalized to independent held-out incidents or production SOC streams.
+2. **No Observed KG Causal Advantage (Construct / Internal Validity):** M3 discovered `1`–`4` KG-exclusive records and cited `G01` (`strategy:DET0441`) in `PUB05` and `G04` (`strategy:DET0275`) in `SYN01`, but `0` selected predicates originated from KG-discovered records (`kg_derived_selected_predicates = 0`) because flat BM25+Dense+RRF `attack_procedure` records already provided literal token support (`\schtasks.exe`, `/create`, `\certutil.exe`, `-decode`).
+3. **Literal Token Corroboration Bottleneck (`SYN06` Abstention):** `GSEL V2` requires reference corroboration of extracted behavioral tokens. High-entropy DGA `QueryName` domains in `syn_06_dns_dga_beacon` do not appear literally in CTI/ATT&CK documents, resulting in `0` admissible candidates and `EMPTY_REGISTRY_ABSTENTION` (`2/6` requests).
+4. **Uncalibrated Validator Scores:** `DetectionSpecValidator` outputs (`1.0` for `VERIFIED` specs) reflect deterministic rule-grounding checks, **not** calibrated statistical probability of real-world detection correctness.
+5. **Proxy Tokenizer Margin:** Context budget enforcement used `tiktoken:cl100k_base` with a `1.15x` safety buffer as a proxy for `gpt-oss:20b` Harmony tokenization, though actual `prompt_eval_count` from Ollama (`2,035`–`5,893`) remained well within `num_ctx=16384`.
+6. **UNKNOWN Boundary Events Excluded from Precision/Recall:** `1` `UNKNOWN` event in `SYN01` and `1` in `SYN06` are reported separately and excluded from TP/FP/TN/FN.

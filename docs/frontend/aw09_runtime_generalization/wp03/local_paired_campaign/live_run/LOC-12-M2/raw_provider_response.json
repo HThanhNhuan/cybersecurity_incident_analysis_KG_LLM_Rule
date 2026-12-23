@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 514.491,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-12-M2\\raw_ollama_http_response.json",
+  "raw_content": "{\n  \"title\": \"Detect Scheduled Task Creation via schtasks\",\n  \"detection_objective\": \"Detect malicious creation of scheduled tasks using schtasks.exe with /create flag\",\n  \"log_source\": {\n    \"category\": \"process_creation\",\n    \"product\": \"windows\",\n    \"service\": null,\n    \"dataset\": null,\n    \"source_evidence_ids\": [\n      \"7452d721-d5bb-597d-9519-e69417a701b1\",\n      \"451a3fa4-13c6-5d40-838c-126f4f98d9e3\",\n      \"a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e\",\n      \"c965d170-8a8d-52a0-b693-c577b625a4c1\"\n    ]\n  },\n  \"rationale\": \"The rule leverages evidence of scheduled task creation detection, specifically the use of schtasks.exe with the /create flag, and maps to the Windows Task Scheduler technique T1053.001. The detection relies on command line parsing to flag suspicious task creation activity.\",\n  \"required_fields\": [\n    \"command_line\"\n  ],\n  \"selection_conditions\": [\n    {\n      \"selection_id\": \"sel_1\",\n      \"field\": \"command_line\",\n      \"value\": \"schtasks\",\n      \"evidence_ids\": [\n        \"451a3fa4-13c6-5d40-838c-126f4f98d9e3\",\n        \"c965d170-8a8d-52a0-b693-c577b625a4c1\"\n      ],\n      \"operator\": \"contains\",\n      \"rationale\": \"Detects invocation of schtasks utility\"\n    },\n    {\n      \"selection_id\": \"sel_2\",\n      \"field\": \"command_line\",\n      \"value\": \"/create\",\n      \"evidence_ids\": [\n        \"451a3fa4-13c6-5d40-838c-126f4f98d9e3\"\n      ],\n      \"operator\": \"contains\",\n      \"rationale\": \"Detects creation flag for new scheduled task\"\n    }\n  ],\n  \"filters\": [],\n  \"condition\": \"sel_1 and sel_2\",\n  \"model_confidence\": 0.85,\n  \"limitations\": [\n    \"May miss obfuscated or signed schtasks usage; may not detect tasks created via PowerShell or other methods.\"\n  ]\n}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 4031,
+  "eval_count": 4050,
+  "load_duration_ns": 4525200,
+  "prompt_eval_duration_ns": 61330358000,
+  "eval_duration_ns": 452552989000,
+  "total_duration_ns": 514460215400,
+  "generation_tokens_per_second": 8.9492
+}

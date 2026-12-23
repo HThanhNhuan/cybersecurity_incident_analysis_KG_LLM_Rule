@@ -1,0 +1,12 @@
+metric_name,population,numerator,denominator,source_file,source_field,backend_endpoint,frontend_destination
+E2 Total Experimental Cells,5 configs x 16 cases,80,80,TASK03J_E2_CLOSURE_EXECUTION_MANIFEST.json + D-A/D-G,cells (48 LLM) + 32 deterministic,/api/v1/research/e2-summary,T01 Overview
+E2 M3 Positive Compilation Rate,15 positive E2 cases,13,15,FINAL02_57_RULE_SEMANTIC_ASSESSMENTS.csv,config=='M3',/api/v1/research/e2-summary,T01 / T04 / T05
+E2 M3 Determinate Coverage,57 M3 SIED ledger events,36,57,FINAL01_285_EVENT_LEDGER.csv,reconciled_outcome in {TP FP TN FN},/api/v1/research/e2-summary,T04 / T05
+E2 M3 Conditional Precision,13 predicted positive determinate M3 events,11,13,FINAL01_285_EVENT_LEDGER.csv,TP/(TP+FP),/api/v1/research/e2-summary,T04 / T05
+E2 M3 Conditional Recall,15 actual positive determinate M3 events,11,15,FINAL01_285_EVENT_LEDGER.csv,TP/(TP+FN),/api/v1/research/e2-summary,T04 / T05
+E2 M3 Conditional F1,Determinate M3 events,22,28,FINAL01_285_EVENT_LEDGER.csv,2*TP/(2*TP+FP+FN),/api/v1/research/e2-summary,T04 / T05
+E2 M3 Conditional FPR,21 actual negative determinate M3 events,2,21,FINAL01_285_EVENT_LEDGER.csv,FP/(FP+TN),/api/v1/research/e2-summary,T04 / T05
+E2 M3 End-to-End Attack Recall,17 POSITIVE_CASE ATTACK rows in M3,11,17,FINAL01_285_EVENT_LEDGER.csv,TP / POSITIVE_CASE ATTACK rows,/api/v1/research/e2-summary,T04 / T05
+E2 M3 Compiled Predicate Provenance,35 compiled predicates across 13 M3 rules,23 FLAT_ONLY / 12 BOTH / 0 GRAPH_ONLY,35,FINAL02_57_RULE_SEMANTIC_ASSESSMENTS.csv,comp_flat_only / comp_both / comp_graph_only,/api/v1/research/e2-summary,T02 KG & Provenance
+Gemini Pilot Response Rate,15 attempted Gemini pilot trials,9 (5+4+0),15 (5+5+5),outputs/llm_stability_gemini_final/llm_stability_trials.csv,provider_call_status == 'SUCCESS',aw08ResearchEvidence.generated.ts,T03 Historical Gemini Pilot
+BP-EGDG E2E Attack Recall,17 POSITIVE_CASE ATTACK rows (supplementary),9,17,backend/api/routes/research.py,supplementary_bp_egdg.cohort_e2e_attack_recall,/api/v1/research/e2-summary,T04 Supplementary Section

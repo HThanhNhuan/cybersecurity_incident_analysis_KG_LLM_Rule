@@ -1,0 +1,1966 @@
+{
+  "cases": [
+    {
+      "ticket_id": "DEV-EXPLICIT-01",
+      "source_text_fingerprints": {
+        "title_sha256": "aa2357da0ecf25e0c1198e2d67c12b4cfeb5c3156554c461d916ccbfe10eb8fb",
+        "body_source_field": "description",
+        "body_sha256": "71d220c0b1c34d326a353a86a1cde65b9b521074e9f08c69245e2f2716d26924"
+      },
+      "extracted_observations": [
+        {
+          "source_field": "title",
+          "start": 0,
+          "end": 28,
+          "text": "Suspicious PowerShell Script"
+        },
+        {
+          "source_field": "description",
+          "start": 0,
+          "end": 37,
+          "text": "Observed execution matching T1059.001"
+        }
+      ],
+      "accepted_links": [
+        {
+          "source_ticket_id": "DEV-EXPLICIT-01",
+          "observation_span": {
+            "source_field": "description",
+            "start": 0,
+            "end": 37,
+            "text": "Observed execution matching T1059.001"
+          },
+          "canonical_graph_node_id": "entity:attack_technique:T1059.001",
+          "authoritative_external_id": "T1059.001",
+          "candidate_generation_channel": "EXPLICIT_ATTACK_ID",
+          "supporting_source_record_ids": [
+            "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736"
+          ],
+          "source_provenance": {
+            "provenance_tier": "EXPLICIT_ATTACK_REFERENCE_WITH_OBSERVED_ACTION",
+            "canonical_identity_provenance": {
+              "node_id": "entity:attack_technique:T1059.001",
+              "canonical_source": "canonical_entities_v1_2.json",
+              "resolution_strength": "DETERMINISTIC"
+            },
+            "authoritative_stix_provenance": {
+              "source_file": "enterprise-attack.json",
+              "source_record_id": "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736",
+              "source_record_hash": "cbd7c19f609991123169209b439b9dc378c88756a5b016cc65ceb03d0c793e03",
+              "external_id": "T1059.001"
+            }
+          },
+          "matching_rationale": "Active ATT&CK reference 'T1059.001' with observed action context verified against STIX and KG V2.",
+          "relevance_score": 1.0,
+          "contextual_acceptance": {
+            "observed_action": true,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "ACCEPTED_GROUNDED_LINK",
+          "acceptance_reason": "Active STIX external_id match with observed behavioral action context.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "rejected_links": [
+        {
+          "source_ticket_id": "DEV-EXPLICIT-01",
+          "observation_span": {
+            "source_field": "title",
+            "start": 0,
+            "end": 28,
+            "text": "Suspicious PowerShell Script"
+          },
+          "canonical_graph_node_id": "entity:attack_technique:T1059.001",
+          "authoritative_external_id": "T1059.001",
+          "candidate_generation_channel": "EXACT_NAME_OR_ALIAS",
+          "supporting_source_record_ids": [
+            "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736"
+          ],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "canonical_identity_provenance": {
+              "node_id": "entity:attack_technique:T1059.001",
+              "canonical_source": "canonical_entities_v1_2.json",
+              "resolution_strength": "DETERMINISTIC"
+            },
+            "authoritative_stix_provenance": {
+              "source_file": "enterprise-attack.json",
+              "source_record_id": "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736",
+              "source_record_hash": "cbd7c19f609991123169209b439b9dc378c88756a5b016cc65ceb03d0c793e03",
+              "external_id": "T1059.001"
+            }
+          },
+          "matching_rationale": "Exact canonical mention 'PowerShell' with action=False, inventory=False.",
+          "relevance_score": 0.4,
+          "contextual_acceptance": {
+            "observed_action": false,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "INSUFFICIENT_BEHAVIORAL_SUPPORT",
+          "acceptance_reason": "Entity mention only (inventory/documentation/search or missing observed action-target context).",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "conflicted_abstained_node_ids": []
+    },
+    {
+      "ticket_id": "DEV-NL-01",
+      "source_text_fingerprints": {
+        "title_sha256": "3c532ab0caa0bfeac5eca10521d58295f144bc4a4f1d53d81abbbad5b03f27b0",
+        "body_source_field": "description",
+        "body_sha256": "daac7ac635d0788c3f796f7068e4437e9881f9612825501b47a0edd71808fd85"
+      },
+      "extracted_observations": [
+        {
+          "source_field": "title",
+          "start": 0,
+          "end": 28,
+          "text": "Registry Run Key Persistence"
+        },
+        {
+          "source_field": "description",
+          "start": 0,
+          "end": 102,
+          "text": "Adversary modified Windows Registry RunOnce startup keys to maintain persistence across system reboots"
+        }
+      ],
+      "accepted_links": [
+        {
+          "source_ticket_id": "DEV-NL-01",
+          "observation_span": {
+            "source_field": "description",
+            "start": 0,
+            "end": 102,
+            "text": "Adversary modified Windows Registry RunOnce startup keys to maintain persistence across system reboots"
+          },
+          "canonical_graph_node_id": "entity:attack_technique:T1547.001",
+          "authoritative_external_id": "T1547.001",
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [
+            "attack-pattern--9efb1ea7-c37b-4595-9640-b7680cd84279"
+          ],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "canonical_identity_provenance": {
+              "node_id": "entity:attack_technique:T1547.001",
+              "canonical_source": "enterprise-attack.json",
+              "resolution_strength": "AUTHORITATIVE_STIX"
+            },
+            "authoritative_stix_provenance": {
+              "source_file": "enterprise-attack.json",
+              "source_record_id": "attack-pattern--9efb1ea7-c37b-4595-9640-b7680cd84279",
+              "source_record_hash": "d2e38afb117326c116b82ad085029deea19324709155bf58d5336f1013c85c1e",
+              "external_id": "T1547.001"
+            }
+          },
+          "matching_rationale": "Context-aware match 'Registry Run Keys / Startup Folder' tokens=['keys', 'persistence', 'startup'] (score=0.3219, margin=0.1398).",
+          "relevance_score": 0.3219,
+          "contextual_acceptance": {
+            "observed_action": true,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": true,
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "ACCEPTED_GROUNDED_LINK",
+          "acceptance_reason": "Behavioral overlap and contextual acceptance checks passed.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "rejected_links": [
+        {
+          "source_ticket_id": "DEV-NL-01",
+          "observation_span": {
+            "source_field": "title",
+            "start": 0,
+            "end": 28,
+            "text": "Registry Run Key Persistence"
+          },
+          "canonical_graph_node_id": "entity:attack_technique:T1547.001",
+          "authoritative_external_id": "T1547.001",
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [
+            "attack-pattern--9efb1ea7-c37b-4595-9640-b7680cd84279"
+          ],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "canonical_identity_provenance": {
+              "node_id": "entity:attack_technique:T1547.001",
+              "canonical_source": "enterprise-attack.json",
+              "resolution_strength": "AUTHORITATIVE_STIX"
+            },
+            "authoritative_stix_provenance": {
+              "source_file": "enterprise-attack.json",
+              "source_record_id": "attack-pattern--9efb1ea7-c37b-4595-9640-b7680cd84279",
+              "source_record_hash": "d2e38afb117326c116b82ad085029deea19324709155bf58d5336f1013c85c1e",
+              "external_id": "T1547.001"
+            }
+          },
+          "matching_rationale": "Ambiguous tie (0.2763 vs 0.2605, margin < 0.04); overlap=['key', 'persistence', 'run'].",
+          "relevance_score": 0.2763,
+          "contextual_acceptance": {
+            "observed_action": true,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "AMBIGUOUS_CANDIDATE",
+          "acceptance_reason": "Competing behavioral candidates within ambiguity margin; not promoted to seed.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        },
+        {
+          "source_ticket_id": "DEV-NL-01",
+          "observation_span": {
+            "source_field": "title",
+            "start": 0,
+            "end": 28,
+            "text": "Registry Run Key Persistence"
+          },
+          "canonical_graph_node_id": "entity:attack_technique:T1547.014",
+          "authoritative_external_id": "T1547.014",
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [
+            "attack-pattern--22522668-ddf6-470b-a027-9d6866679f67"
+          ],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "canonical_identity_provenance": {
+              "node_id": "entity:attack_technique:T1547.014",
+              "canonical_source": "enterprise-attack.json",
+              "resolution_strength": "AUTHORITATIVE_STIX"
+            },
+            "authoritative_stix_provenance": {
+              "source_file": "enterprise-attack.json",
+              "source_record_id": "attack-pattern--22522668-ddf6-470b-a027-9d6866679f67",
+              "source_record_hash": "97c71abec761ab73fb51806f072de429db1a541dd34b6f8e8df0d3b5b172d150",
+              "external_id": "T1547.014"
+            }
+          },
+          "matching_rationale": "Ambiguous tie (0.2763 vs 0.2605, margin < 0.04); overlap=['key', 'persistence'].",
+          "relevance_score": 0.2605,
+          "contextual_acceptance": {
+            "observed_action": true,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "AMBIGUOUS_CANDIDATE",
+          "acceptance_reason": "Competing behavioral candidates within ambiguity margin; not promoted to seed.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "conflicted_abstained_node_ids": []
+    },
+    {
+      "ticket_id": "DEV-AMBIG-01",
+      "source_text_fingerprints": {
+        "title_sha256": "3745922595ad4304e30bacb036fa33b0189e11b940dbd964a9e1fb9551f069fc",
+        "body_source_field": "description",
+        "body_sha256": "d067e0c580ff90f1e2b3072a7b3d799e584c6b05db02ac1f35cf6459aae5595c"
+      },
+      "extracted_observations": [
+        {
+          "source_field": "title",
+          "start": 0,
+          "end": 29,
+          "text": "Suspicious Script and Archive"
+        },
+        {
+          "source_field": "description",
+          "start": 0,
+          "end": 83,
+          "text": "Adversary executed malicious script interpreter and compressed staged archive files"
+        }
+      ],
+      "accepted_links": [],
+      "rejected_links": [
+        {
+          "source_ticket_id": "DEV-AMBIG-01",
+          "observation_span": {
+            "source_field": "title",
+            "start": 0,
+            "end": 29,
+            "text": "Suspicious Script and Archive"
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "No active KG V2 ATT&CK concept reached minimum behavioral overlap (>=2 tokens).",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "observed_action": false,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "NO_CANDIDATE",
+          "acceptance_reason": "No matching behavioral concept in KG V2.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        },
+        {
+          "source_ticket_id": "DEV-AMBIG-01",
+          "observation_span": {
+            "source_field": "description",
+            "start": 0,
+            "end": 83,
+            "text": "Adversary executed malicious script interpreter and compressed staged archive files"
+          },
+          "canonical_graph_node_id": "entity:attack_technique:T1027.015",
+          "authoritative_external_id": "T1027.015",
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [
+            "attack-pattern--fbd91bfc-75c2-4f0c-8116-3b4e722906b3"
+          ],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "canonical_identity_provenance": {
+              "node_id": "entity:attack_technique:T1027.015",
+              "canonical_source": "enterprise-attack.json",
+              "resolution_strength": "AUTHORITATIVE_STIX"
+            },
+            "authoritative_stix_provenance": {
+              "source_file": "enterprise-attack.json",
+              "source_record_id": "attack-pattern--fbd91bfc-75c2-4f0c-8116-3b4e722906b3",
+              "source_record_hash": "58a71d0ad1d4901d9d37e50236da2fe5159cac96c35a2b67c2067c535ffcc676",
+              "external_id": "T1027.015"
+            }
+          },
+          "matching_rationale": "Top candidate 'Compression' overlap=['archive', 'compressed', 'files'], score=0.2211 < 0.24.",
+          "relevance_score": 0.2211,
+          "contextual_acceptance": {
+            "observed_action": true,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "INSUFFICIENT_BEHAVIORAL_SUPPORT",
+          "acceptance_reason": "Lexical score 0.2211 below threshold 0.24.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "conflicted_abstained_node_ids": []
+    },
+    {
+      "ticket_id": "DEV-GENERIC-01",
+      "source_text_fingerprints": {
+        "title_sha256": "576cdb4187c747945006f569f2ca9dbad22a08a3ae704c5e95b213d7794db47e",
+        "body_source_field": "description",
+        "body_sha256": "86eb93e612ca34a08642a22e4c996ed4c5e80152e3e5b683e16f0506fe2a2c62"
+      },
+      "extracted_observations": [
+        {
+          "source_field": "title",
+          "start": 0,
+          "end": 20,
+          "text": "Windows Host Network"
+        },
+        {
+          "source_field": "description",
+          "start": 0,
+          "end": 59,
+          "text": "Windows server network connection traffic activity observed"
+        }
+      ],
+      "accepted_links": [],
+      "rejected_links": [
+        {
+          "source_ticket_id": "DEV-GENERIC-01",
+          "observation_span": {
+            "source_field": "title",
+            "start": 0,
+            "end": 20,
+            "text": "Windows Host Network"
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "Fewer than 2 non-generic behavioral tokens in observation span.",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "observed_action": false,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": false,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "INSUFFICIENT_BEHAVIORAL_SUPPORT",
+          "acceptance_reason": "Only generic platform/environment terms or insufficient behavioral tokens.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        },
+        {
+          "source_ticket_id": "DEV-GENERIC-01",
+          "observation_span": {
+            "source_field": "description",
+            "start": 0,
+            "end": 59,
+            "text": "Windows server network connection traffic activity observed"
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "Fewer than 2 non-generic behavioral tokens in observation span.",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "observed_action": true,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": false,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "INSUFFICIENT_BEHAVIORAL_SUPPORT",
+          "acceptance_reason": "Only generic platform/environment terms or insufficient behavioral tokens.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "conflicted_abstained_node_ids": []
+    },
+    {
+      "ticket_id": "DEV-NEG-01",
+      "source_text_fingerprints": {
+        "title_sha256": "cb009608a661c7847e2d4c9fc8a873ee2f138dc36a9d8fb4032a21260f0a2d0b",
+        "body_source_field": "description",
+        "body_sha256": "7cd588b4c7feb701fae189a493bae6f9c6067a28daa5524541cc8e9f8a009444"
+      },
+      "extracted_observations": [
+        {
+          "source_field": "title",
+          "start": 0,
+          "end": 20,
+          "text": "False Positive Alert"
+        },
+        {
+          "source_field": "description",
+          "start": 0,
+          "end": 97,
+          "text": "User did not execute PowerShell T1059.001; no evidence of malicious activity, ruled out as benign"
+        }
+      ],
+      "accepted_links": [],
+      "rejected_links": [
+        {
+          "source_ticket_id": "DEV-NEG-01",
+          "observation_span": {
+            "source_field": "title",
+            "start": 0,
+            "end": 20,
+            "text": "False Positive Alert"
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "Negated or hypothetical behavioral span abstained.",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "observed_action": false,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": true,
+            "hypothetical": false
+          },
+          "acceptance_decision": "NEGATED_OR_HYPOTHETICAL",
+          "acceptance_reason": "Span contains negation or hypothetical/instructional language.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        },
+        {
+          "source_ticket_id": "DEV-NEG-01",
+          "observation_span": {
+            "source_field": "description",
+            "start": 0,
+            "end": 97,
+            "text": "User did not execute PowerShell T1059.001; no evidence of malicious activity, ruled out as benign"
+          },
+          "canonical_graph_node_id": "entity:attack_technique:T1059.001",
+          "authoritative_external_id": "T1059.001",
+          "candidate_generation_channel": "EXPLICIT_ATTACK_ID",
+          "supporting_source_record_ids": [
+            "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736"
+          ],
+          "source_provenance": {
+            "provenance_tier": "EXPLICIT_ATTACK_REFERENCE",
+            "canonical_identity_provenance": {
+              "node_id": "entity:attack_technique:T1059.001",
+              "canonical_source": "canonical_entities_v1_2.json",
+              "resolution_strength": "DETERMINISTIC"
+            },
+            "authoritative_stix_provenance": {
+              "source_file": "enterprise-attack.json",
+              "source_record_id": "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736",
+              "source_record_hash": "cbd7c19f609991123169209b439b9dc378c88756a5b016cc65ceb03d0c793e03",
+              "external_id": "T1059.001"
+            }
+          },
+          "matching_rationale": "Explicit ATT&CK ID 'T1059.001' appears in negated or hypothetical context.",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "observed_action": true,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": true,
+            "hypothetical": false
+          },
+          "acceptance_decision": "NEGATED_OR_HYPOTHETICAL",
+          "acceptance_reason": "Span contains negation or hypothetical/instructional language.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "conflicted_abstained_node_ids": []
+    },
+    {
+      "ticket_id": "DEV-HYP-01",
+      "source_text_fingerprints": {
+        "title_sha256": "fab2b8bd31dcc07a255cdb19c382695ef1dd2c21c18120a270ace66dbda4f59b",
+        "body_source_field": "description",
+        "body_sha256": "49ccf8c3cbecbc97b300c7cb1f8c07d804b2958ec0ccc13caaec447837aa31fd"
+      },
+      "extracted_observations": [
+        {
+          "source_field": "title",
+          "start": 0,
+          "end": 26,
+          "text": "Tabletop Exercise Scenario"
+        },
+        {
+          "source_field": "description",
+          "start": 0,
+          "end": 94,
+          "text": "For example, if an attacker were to use T1059.001 during a simulation, how would we detect it?"
+        }
+      ],
+      "accepted_links": [],
+      "rejected_links": [
+        {
+          "source_ticket_id": "DEV-HYP-01",
+          "observation_span": {
+            "source_field": "title",
+            "start": 0,
+            "end": 26,
+            "text": "Tabletop Exercise Scenario"
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "Negated or hypothetical behavioral span abstained.",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "observed_action": false,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": true
+          },
+          "acceptance_decision": "NEGATED_OR_HYPOTHETICAL",
+          "acceptance_reason": "Span contains negation or hypothetical/instructional language.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        },
+        {
+          "source_ticket_id": "DEV-HYP-01",
+          "observation_span": {
+            "source_field": "description",
+            "start": 0,
+            "end": 94,
+            "text": "For example, if an attacker were to use T1059.001 during a simulation, how would we detect it?"
+          },
+          "canonical_graph_node_id": "entity:attack_technique:T1059.001",
+          "authoritative_external_id": "T1059.001",
+          "candidate_generation_channel": "EXPLICIT_ATTACK_ID",
+          "supporting_source_record_ids": [
+            "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736"
+          ],
+          "source_provenance": {
+            "provenance_tier": "EXPLICIT_ATTACK_REFERENCE",
+            "canonical_identity_provenance": {
+              "node_id": "entity:attack_technique:T1059.001",
+              "canonical_source": "canonical_entities_v1_2.json",
+              "resolution_strength": "DETERMINISTIC"
+            },
+            "authoritative_stix_provenance": {
+              "source_file": "enterprise-attack.json",
+              "source_record_id": "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736",
+              "source_record_hash": "cbd7c19f609991123169209b439b9dc378c88756a5b016cc65ceb03d0c793e03",
+              "external_id": "T1059.001"
+            }
+          },
+          "matching_rationale": "Explicit ATT&CK ID 'T1059.001' appears in negated or hypothetical context.",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "observed_action": false,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": true
+          },
+          "acceptance_decision": "NEGATED_OR_HYPOTHETICAL",
+          "acceptance_reason": "Span contains negation or hypothetical/instructional language.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "conflicted_abstained_node_ids": []
+    },
+    {
+      "ticket_id": "DEV-BENIGN-01",
+      "source_text_fingerprints": {
+        "title_sha256": "c9547cbfb955afd9ba0532295995dc0ff5b972ef23f849c3969f7c977e7184d4",
+        "body_source_field": "description",
+        "body_sha256": "f61721a44450a8af5d2a5a401ce40f9b28edd840939e34f89361058198118061"
+      },
+      "extracted_observations": [
+        {
+          "source_field": "title",
+          "start": 0,
+          "end": 21,
+          "text": "Laptop Keyboard Issue"
+        },
+        {
+          "source_field": "description",
+          "start": 0,
+          "end": 57,
+          "text": "Employee requested replacement keyboard for office laptop"
+        }
+      ],
+      "accepted_links": [],
+      "rejected_links": [
+        {
+          "source_ticket_id": "DEV-BENIGN-01",
+          "observation_span": {
+            "source_field": "title",
+            "start": 0,
+            "end": 21,
+            "text": "Laptop Keyboard Issue"
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "No active KG V2 ATT&CK concept reached minimum behavioral overlap (>=2 tokens).",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "observed_action": false,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "NO_CANDIDATE",
+          "acceptance_reason": "No matching behavioral concept in KG V2.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        },
+        {
+          "source_ticket_id": "DEV-BENIGN-01",
+          "observation_span": {
+            "source_field": "description",
+            "start": 0,
+            "end": 57,
+            "text": "Employee requested replacement keyboard for office laptop"
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "No active KG V2 ATT&CK concept reached minimum behavioral overlap (>=2 tokens).",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "observed_action": false,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "NO_CANDIDATE",
+          "acceptance_reason": "No matching behavioral concept in KG V2.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "conflicted_abstained_node_ids": []
+    },
+    {
+      "ticket_id": "DEV-INVALID-01",
+      "source_text_fingerprints": {
+        "title_sha256": "f38411d6e40c9adde0c69d3ffe12b64930072afdcbd2877e5d96010dac522779",
+        "body_source_field": "description",
+        "body_sha256": "f6e161c443a0c6f4972d0c7c4f221134d9328d533b67fcc3878897a1862a505f"
+      },
+      "extracted_observations": [
+        {
+          "source_field": "title",
+          "start": 0,
+          "end": 17,
+          "text": "Unknown Technique"
+        },
+        {
+          "source_field": "description",
+          "start": 0,
+          "end": 56,
+          "text": "Alert references nonexistent T9999 and inactive identity"
+        }
+      ],
+      "accepted_links": [],
+      "rejected_links": [
+        {
+          "source_ticket_id": "DEV-INVALID-01",
+          "observation_span": {
+            "source_field": "title",
+            "start": 0,
+            "end": 17,
+            "text": "Unknown Technique"
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "Fewer than 2 non-generic behavioral tokens in observation span.",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "observed_action": false,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": false,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "INSUFFICIENT_BEHAVIORAL_SUPPORT",
+          "acceptance_reason": "Only generic platform/environment terms or insufficient behavioral tokens.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        },
+        {
+          "source_ticket_id": "DEV-INVALID-01",
+          "observation_span": {
+            "source_field": "description",
+            "start": 0,
+            "end": 56,
+            "text": "Alert references nonexistent T9999 and inactive identity"
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": "T9999",
+          "candidate_generation_channel": "EXPLICIT_ATTACK_ID",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "ATT&CK ID 'T9999' is revoked, deprecated, or absent in active KG V2.",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "observed_action": false,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "INACTIVE_OR_INVALID_IDENTITY",
+          "acceptance_reason": "ATT&CK ID 'T9999' failed active STIX verification.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "conflicted_abstained_node_ids": []
+    },
+    {
+      "ticket_id": "DEV-NONSTIX-01",
+      "source_text_fingerprints": {
+        "title_sha256": "2a7a434cebc461579a640c5ea9afef8a6b8b5ae21e475899b0348776b1c19704",
+        "body_source_field": "description",
+        "body_sha256": "5920ea7918403a7997c2d5c21a5d7b2d0c0574484dacb50174dd888e37216632"
+      },
+      "extracted_observations": [
+        {
+          "source_field": "title",
+          "start": 0,
+          "end": 23,
+          "text": "Credential Dumping Tool"
+        },
+        {
+          "source_field": "description",
+          "start": 0,
+          "end": 37,
+          "text": "Detected Mimikatz execution in memory"
+        }
+      ],
+      "accepted_links": [
+        {
+          "source_ticket_id": "DEV-NONSTIX-01",
+          "observation_span": {
+            "source_field": "description",
+            "start": 0,
+            "end": 37,
+            "text": "Detected Mimikatz execution in memory"
+          },
+          "canonical_graph_node_id": "entity:tool:S0002",
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "EXACT_NAME_OR_ALIAS",
+          "supporting_source_record_ids": [
+            "tool:S0002"
+          ],
+          "source_provenance": {
+            "provenance_tier": "OBSERVED_ENTITY_IDENTITY",
+            "canonical_identity_provenance": {
+              "node_id": "entity:tool:S0002",
+              "canonical_source": "canonical_entities_v1_2.json",
+              "resolution_strength": "DETERMINISTIC"
+            }
+          },
+          "matching_rationale": "Exact canonical mention 'mimikatz' with action=True, inventory=False.",
+          "relevance_score": 0.9,
+          "contextual_acceptance": {
+            "observed_action": true,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "ACCEPTED_GROUNDED_LINK",
+          "acceptance_reason": "Observed action context supports 'mimikatz'.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "rejected_links": [
+        {
+          "source_ticket_id": "DEV-NONSTIX-01",
+          "observation_span": {
+            "source_field": "title",
+            "start": 0,
+            "end": 23,
+            "text": "Credential Dumping Tool"
+          },
+          "canonical_graph_node_id": "entity:attack_technique:T1003.001",
+          "authoritative_external_id": "T1003.001",
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [
+            "attack-pattern--65f2d882-3f41-4d48-8a06-29af77ec9f90"
+          ],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "canonical_identity_provenance": {
+              "node_id": "entity:attack_technique:T1003.001",
+              "canonical_source": "enterprise-attack.json",
+              "resolution_strength": "AUTHORITATIVE_STIX"
+            },
+            "authoritative_stix_provenance": {
+              "source_file": "enterprise-attack.json",
+              "source_record_id": "attack-pattern--65f2d882-3f41-4d48-8a06-29af77ec9f90",
+              "source_record_hash": "0026db126244457aa77677f2831682f21b306bf84ff4a25265951fef2ae36b37",
+              "external_id": "T1003.001"
+            }
+          },
+          "matching_rationale": "Top candidate 'LSASS Memory' overlap=['credential', 'dumping'], score=0.2204 < 0.24.",
+          "relevance_score": 0.2204,
+          "contextual_acceptance": {
+            "observed_action": true,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "INSUFFICIENT_BEHAVIORAL_SUPPORT",
+          "acceptance_reason": "Lexical score 0.2204 below threshold 0.24.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "conflicted_abstained_node_ids": []
+    },
+    {
+      "ticket_id": "DEV-R2-F01-NUM",
+      "source_text_fingerprints": {
+        "title_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "body_source_field": "description",
+        "body_sha256": "2f11a9c783625b0a3c798a9b579f4172fb0db6cf14c83b06f2cb375374ab1829"
+      },
+      "extracted_observations": [
+        {
+          "source_field": "description",
+          "start": 0,
+          "end": 18,
+          "text": "Observed T1059.001"
+        },
+        {
+          "source_field": "description",
+          "start": 20,
+          "end": 53,
+          "text": "Correction: no execution occurred"
+        }
+      ],
+      "accepted_links": [],
+      "rejected_links": [
+        {
+          "source_ticket_id": "DEV-R2-F01-NUM",
+          "observation_span": {
+            "source_field": "description",
+            "start": 0,
+            "end": 18,
+            "text": "Observed T1059.001"
+          },
+          "canonical_graph_node_id": "entity:attack_technique:T1059.001",
+          "authoritative_external_id": "T1059.001",
+          "candidate_generation_channel": "EXPLICIT_ATTACK_ID",
+          "supporting_source_record_ids": [
+            "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736"
+          ],
+          "source_provenance": {
+            "provenance_tier": "EXPLICIT_ATTACK_REFERENCE",
+            "canonical_identity_provenance": {
+              "node_id": "entity:attack_technique:T1059.001",
+              "canonical_source": "canonical_entities_v1_2.json",
+              "resolution_strength": "DETERMINISTIC"
+            },
+            "authoritative_stix_provenance": {
+              "source_file": "enterprise-attack.json",
+              "source_record_id": "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736",
+              "source_record_hash": "cbd7c19f609991123169209b439b9dc378c88756a5b016cc65ceb03d0c793e03",
+              "external_id": "T1059.001"
+            }
+          },
+          "matching_rationale": "Explicit ATT&CK reference 'T1059.001' preserved as reference only (insufficient observed behavioral context).",
+          "relevance_score": 0.5,
+          "contextual_acceptance": {
+            "observed_action": false,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": false,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "INSUFFICIENT_BEHAVIORAL_SUPPORT",
+          "acceptance_reason": "Explicit ATT&CK reference preserved as reference; observed behavioral context required for seed promotion.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        },
+        {
+          "source_ticket_id": "DEV-R2-F01-NUM",
+          "observation_span": {
+            "source_field": "description",
+            "start": 20,
+            "end": 53,
+            "text": "Correction: no execution occurred"
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "Negated or hypothetical behavioral span abstained.",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "observed_action": true,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": true,
+            "hypothetical": false
+          },
+          "acceptance_decision": "NEGATED_OR_HYPOTHETICAL",
+          "acceptance_reason": "Span contains negation or hypothetical/instructional language.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "conflicted_abstained_node_ids": []
+    },
+    {
+      "ticket_id": "DEV-R2-F01-CONTRA",
+      "source_text_fingerprints": {
+        "title_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "body_source_field": "description",
+        "body_sha256": "34ee3cb7296e7adf4fc30d82c640cc00c1f4acf508c4d9eb28ac8a0a25409adf"
+      },
+      "extracted_observations": [
+        {
+          "source_field": "description",
+          "start": 0,
+          "end": 31,
+          "text": "Observed execution of T1059.001"
+        },
+        {
+          "source_field": "description",
+          "start": 33,
+          "end": 76,
+          "text": "Correction: no T1059.001 execution occurred"
+        }
+      ],
+      "accepted_links": [],
+      "rejected_links": [
+        {
+          "source_ticket_id": "DEV-R2-F01-CONTRA",
+          "observation_span": {
+            "source_field": "description",
+            "start": 0,
+            "end": 31,
+            "text": "Observed execution of T1059.001"
+          },
+          "canonical_graph_node_id": "entity:attack_technique:T1059.001",
+          "authoritative_external_id": "T1059.001",
+          "candidate_generation_channel": "EXPLICIT_ATTACK_ID",
+          "supporting_source_record_ids": [
+            "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736"
+          ],
+          "source_provenance": {
+            "provenance_tier": "EXPLICIT_ATTACK_REFERENCE_WITH_OBSERVED_ACTION",
+            "canonical_identity_provenance": {
+              "node_id": "entity:attack_technique:T1059.001",
+              "canonical_source": "canonical_entities_v1_2.json",
+              "resolution_strength": "DETERMINISTIC"
+            },
+            "authoritative_stix_provenance": {
+              "source_file": "enterprise-attack.json",
+              "source_record_id": "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736",
+              "source_record_hash": "cbd7c19f609991123169209b439b9dc378c88756a5b016cc65ceb03d0c793e03",
+              "external_id": "T1059.001"
+            }
+          },
+          "matching_rationale": "Active ATT&CK reference 'T1059.001' with observed action context verified against STIX and KG V2.",
+          "relevance_score": 1.0,
+          "contextual_acceptance": {
+            "observed_action": true,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "CONFLICTING_OBSERVATION_ABSTAINED",
+          "acceptance_reason": "Cross-span contradiction: positive link contradicted by negated/hypothetical span on same identity.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        },
+        {
+          "source_ticket_id": "DEV-R2-F01-CONTRA",
+          "observation_span": {
+            "source_field": "description",
+            "start": 33,
+            "end": 76,
+            "text": "Correction: no T1059.001 execution occurred"
+          },
+          "canonical_graph_node_id": "entity:attack_technique:T1059.001",
+          "authoritative_external_id": "T1059.001",
+          "candidate_generation_channel": "EXPLICIT_ATTACK_ID",
+          "supporting_source_record_ids": [
+            "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736"
+          ],
+          "source_provenance": {
+            "provenance_tier": "EXPLICIT_ATTACK_REFERENCE",
+            "canonical_identity_provenance": {
+              "node_id": "entity:attack_technique:T1059.001",
+              "canonical_source": "canonical_entities_v1_2.json",
+              "resolution_strength": "DETERMINISTIC"
+            },
+            "authoritative_stix_provenance": {
+              "source_file": "enterprise-attack.json",
+              "source_record_id": "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736",
+              "source_record_hash": "cbd7c19f609991123169209b439b9dc378c88756a5b016cc65ceb03d0c793e03",
+              "external_id": "T1059.001"
+            }
+          },
+          "matching_rationale": "Explicit ATT&CK ID 'T1059.001' appears in negated or hypothetical context.",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "observed_action": true,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": true,
+            "hypothetical": false
+          },
+          "acceptance_decision": "NEGATED_OR_HYPOTHETICAL",
+          "acceptance_reason": "Span contains negation or hypothetical/instructional language.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "conflicted_abstained_node_ids": [
+        "entity:attack_technique:T1059.001"
+      ]
+    },
+    {
+      "ticket_id": "DEV-R2-F02-SEARCH",
+      "source_text_fingerprints": {
+        "title_sha256": "83786d355c43e88accc76da5ae850d64c3ceffee6b14a51fae2e654bb4218c97",
+        "body_source_field": "description",
+        "body_sha256": "e238ab64f2b75b657b61d11294fa8105ac86a88782b4a2a3fef9560065e495a0"
+      },
+      "extracted_observations": [
+        {
+          "source_field": "title",
+          "start": 0,
+          "end": 16,
+          "text": "Analyst Activity"
+        },
+        {
+          "source_field": "description",
+          "start": 0,
+          "end": 58,
+          "text": "The analyst executed a search for PowerShell documentation"
+        }
+      ],
+      "accepted_links": [],
+      "rejected_links": [
+        {
+          "source_ticket_id": "DEV-R2-F02-SEARCH",
+          "observation_span": {
+            "source_field": "title",
+            "start": 0,
+            "end": 16,
+            "text": "Analyst Activity"
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "Fewer than 2 non-generic behavioral tokens in observation span.",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "observed_action": false,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": false,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "INSUFFICIENT_BEHAVIORAL_SUPPORT",
+          "acceptance_reason": "Only generic platform/environment terms or insufficient behavioral tokens.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        },
+        {
+          "source_ticket_id": "DEV-R2-F02-SEARCH",
+          "observation_span": {
+            "source_field": "description",
+            "start": 0,
+            "end": 58,
+            "text": "The analyst executed a search for PowerShell documentation"
+          },
+          "canonical_graph_node_id": "entity:attack_technique:T1059.001",
+          "authoritative_external_id": "T1059.001",
+          "candidate_generation_channel": "EXACT_NAME_OR_ALIAS",
+          "supporting_source_record_ids": [
+            "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736"
+          ],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "canonical_identity_provenance": {
+              "node_id": "entity:attack_technique:T1059.001",
+              "canonical_source": "canonical_entities_v1_2.json",
+              "resolution_strength": "DETERMINISTIC"
+            },
+            "authoritative_stix_provenance": {
+              "source_file": "enterprise-attack.json",
+              "source_record_id": "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736",
+              "source_record_hash": "cbd7c19f609991123169209b439b9dc378c88756a5b016cc65ceb03d0c793e03",
+              "external_id": "T1059.001"
+            }
+          },
+          "matching_rationale": "Exact canonical mention 'PowerShell' with action=False, inventory=True.",
+          "relevance_score": 0.4,
+          "contextual_acceptance": {
+            "observed_action": false,
+            "is_inventory_or_non_exec": true,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "INSUFFICIENT_BEHAVIORAL_SUPPORT",
+          "acceptance_reason": "Entity mention only (inventory/documentation/search or missing observed action-target context).",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "conflicted_abstained_node_ids": []
+    },
+    {
+      "ticket_id": "DEV-R2-F02-REF",
+      "source_text_fingerprints": {
+        "title_sha256": "c205924de0fe636ccdde4ed616fef66f75b78e98b03620637965c033fd161141",
+        "body_source_field": "description",
+        "body_sha256": "0c27648b70c91c8b70bf8e9ba26706680c7d0e0e55436c21003b28487fbf19f3"
+      },
+      "extracted_observations": [
+        {
+          "source_field": "title",
+          "start": 0,
+          "end": 13,
+          "text": "Documentation"
+        },
+        {
+          "source_field": "description",
+          "start": 0,
+          "end": 50,
+          "text": "Reference: T1059.001 in MITRE ATT&CK documentation"
+        }
+      ],
+      "accepted_links": [],
+      "rejected_links": [
+        {
+          "source_ticket_id": "DEV-R2-F02-REF",
+          "observation_span": {
+            "source_field": "title",
+            "start": 0,
+            "end": 13,
+            "text": "Documentation"
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "Fewer than 2 non-generic behavioral tokens in observation span.",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "observed_action": false,
+            "is_inventory_or_non_exec": true,
+            "relevant_object_or_target": false,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "INSUFFICIENT_BEHAVIORAL_SUPPORT",
+          "acceptance_reason": "Only generic platform/environment terms or insufficient behavioral tokens.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        },
+        {
+          "source_ticket_id": "DEV-R2-F02-REF",
+          "observation_span": {
+            "source_field": "description",
+            "start": 0,
+            "end": 50,
+            "text": "Reference: T1059.001 in MITRE ATT&CK documentation"
+          },
+          "canonical_graph_node_id": "entity:attack_technique:T1059.001",
+          "authoritative_external_id": "T1059.001",
+          "candidate_generation_channel": "EXPLICIT_ATTACK_ID",
+          "supporting_source_record_ids": [
+            "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736"
+          ],
+          "source_provenance": {
+            "provenance_tier": "EXPLICIT_ATTACK_REFERENCE",
+            "canonical_identity_provenance": {
+              "node_id": "entity:attack_technique:T1059.001",
+              "canonical_source": "canonical_entities_v1_2.json",
+              "resolution_strength": "DETERMINISTIC"
+            },
+            "authoritative_stix_provenance": {
+              "source_file": "enterprise-attack.json",
+              "source_record_id": "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736",
+              "source_record_hash": "cbd7c19f609991123169209b439b9dc378c88756a5b016cc65ceb03d0c793e03",
+              "external_id": "T1059.001"
+            }
+          },
+          "matching_rationale": "Explicit ATT&CK reference 'T1059.001' preserved as reference only (insufficient observed behavioral context).",
+          "relevance_score": 0.5,
+          "contextual_acceptance": {
+            "observed_action": false,
+            "is_inventory_or_non_exec": true,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "INSUFFICIENT_BEHAVIORAL_SUPPORT",
+          "acceptance_reason": "Explicit ATT&CK reference preserved as reference; observed behavioral context required for seed promotion.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "conflicted_abstained_node_ids": []
+    },
+    {
+      "ticket_id": "DEV-R2-F02-TELBAD",
+      "source_text_fingerprints": {
+        "title_sha256": "3c532ab0caa0bfeac5eca10521d58295f144bc4a4f1d53d81abbbad5b03f27b0",
+        "body_source_field": "description",
+        "body_sha256": "daac7ac635d0788c3f796f7068e4437e9881f9612825501b47a0edd71808fd85"
+      },
+      "extracted_observations": [
+        {
+          "source_field": "title",
+          "start": 0,
+          "end": 28,
+          "text": "Registry Run Key Persistence"
+        },
+        {
+          "source_field": "description",
+          "start": 0,
+          "end": 102,
+          "text": "Adversary modified Windows Registry RunOnce startup keys to maintain persistence across system reboots"
+        }
+      ],
+      "accepted_links": [],
+      "rejected_links": [
+        {
+          "source_ticket_id": "DEV-R2-F02-TELBAD",
+          "observation_span": {
+            "source_field": "title",
+            "start": 0,
+            "end": 28,
+            "text": "Registry Run Key Persistence"
+          },
+          "canonical_graph_node_id": "entity:attack_technique:T1547.001",
+          "authoritative_external_id": "T1547.001",
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [
+            "attack-pattern--9efb1ea7-c37b-4595-9640-b7680cd84279"
+          ],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "canonical_identity_provenance": {
+              "node_id": "entity:attack_technique:T1547.001",
+              "canonical_source": "enterprise-attack.json",
+              "resolution_strength": "AUTHORITATIVE_STIX"
+            },
+            "authoritative_stix_provenance": {
+              "source_file": "enterprise-attack.json",
+              "source_record_id": "attack-pattern--9efb1ea7-c37b-4595-9640-b7680cd84279",
+              "source_record_hash": "d2e38afb117326c116b82ad085029deea19324709155bf58d5336f1013c85c1e",
+              "external_id": "T1547.001"
+            }
+          },
+          "matching_rationale": "Ambiguous tie (0.2763 vs 0.2605, margin < 0.04); overlap=['key', 'persistence', 'run'].",
+          "relevance_score": 0.2763,
+          "contextual_acceptance": {
+            "observed_action": true,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": false,
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "AMBIGUOUS_CANDIDATE",
+          "acceptance_reason": "Competing behavioral candidates within ambiguity margin; not promoted to seed.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        },
+        {
+          "source_ticket_id": "DEV-R2-F02-TELBAD",
+          "observation_span": {
+            "source_field": "title",
+            "start": 0,
+            "end": 28,
+            "text": "Registry Run Key Persistence"
+          },
+          "canonical_graph_node_id": "entity:attack_technique:T1547.014",
+          "authoritative_external_id": "T1547.014",
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [
+            "attack-pattern--22522668-ddf6-470b-a027-9d6866679f67"
+          ],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "canonical_identity_provenance": {
+              "node_id": "entity:attack_technique:T1547.014",
+              "canonical_source": "enterprise-attack.json",
+              "resolution_strength": "AUTHORITATIVE_STIX"
+            },
+            "authoritative_stix_provenance": {
+              "source_file": "enterprise-attack.json",
+              "source_record_id": "attack-pattern--22522668-ddf6-470b-a027-9d6866679f67",
+              "source_record_hash": "97c71abec761ab73fb51806f072de429db1a541dd34b6f8e8df0d3b5b172d150",
+              "external_id": "T1547.014"
+            }
+          },
+          "matching_rationale": "Ambiguous tie (0.2763 vs 0.2605, margin < 0.04); overlap=['key', 'persistence'].",
+          "relevance_score": 0.2605,
+          "contextual_acceptance": {
+            "observed_action": true,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": false,
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "AMBIGUOUS_CANDIDATE",
+          "acceptance_reason": "Competing behavioral candidates within ambiguity margin; not promoted to seed.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        },
+        {
+          "source_ticket_id": "DEV-R2-F02-TELBAD",
+          "observation_span": {
+            "source_field": "description",
+            "start": 0,
+            "end": 102,
+            "text": "Adversary modified Windows Registry RunOnce startup keys to maintain persistence across system reboots"
+          },
+          "canonical_graph_node_id": "entity:attack_technique:T1547.001",
+          "authoritative_external_id": "T1547.001",
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [
+            "attack-pattern--9efb1ea7-c37b-4595-9640-b7680cd84279"
+          ],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "canonical_identity_provenance": {
+              "node_id": "entity:attack_technique:T1547.001",
+              "canonical_source": "enterprise-attack.json",
+              "resolution_strength": "AUTHORITATIVE_STIX"
+            },
+            "authoritative_stix_provenance": {
+              "source_file": "enterprise-attack.json",
+              "source_record_id": "attack-pattern--9efb1ea7-c37b-4595-9640-b7680cd84279",
+              "source_record_hash": "d2e38afb117326c116b82ad085029deea19324709155bf58d5336f1013c85c1e",
+              "external_id": "T1547.001"
+            }
+          },
+          "matching_rationale": "High lexical score (0.3219) rejected by contextual acceptance check: {'observed_action': True, 'is_inventory_or_non_exec': False, 'relevant_object_or_target': True, 'platform_compatibility': True, 'telemetry_compatibility': False, 'negated': False, 'hypothetical': False}.",
+          "relevance_score": 0.3219,
+          "contextual_acceptance": {
+            "observed_action": true,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": true,
+            "telemetry_compatibility": false,
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "INSUFFICIENT_BEHAVIORAL_SUPPORT",
+          "acceptance_reason": "Contextual acceptance check failed (missing observed action, inventory text, or platform mismatch).",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "conflicted_abstained_node_ids": []
+    },
+    {
+      "ticket_id": "DEV-R2-F03-UNGR",
+      "source_text_fingerprints": {
+        "title_sha256": "44a57b22e03d9a661c22ffc5ffea51b3e1e33de24a53609e70f690dea8f70872",
+        "body_source_field": "description",
+        "body_sha256": "319b70cc51bcc67e72889d45b6cf407d33c9f442e3c57846d8ddddd27f8dbc50"
+      },
+      "extracted_observations": [
+        {
+          "source_field": "title",
+          "start": 0,
+          "end": 5,
+          "text": "Alert"
+        },
+        {
+          "source_field": "description",
+          "start": 0,
+          "end": 26,
+          "text": "Benign host log without IP"
+        }
+      ],
+      "accepted_links": [],
+      "rejected_links": [
+        {
+          "source_ticket_id": "DEV-R2-F03-UNGR",
+          "observation_span": {
+            "source_field": null,
+            "start": null,
+            "end": null,
+            "text": null
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "EXISTING_GROUNDED_IOC_ENTITY",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "UNVERIFIED_IOC_SPAN",
+            "source": "ticket.observables"
+          },
+          "matching_rationale": "Observable '198.51.100.99' (ipv4) not matched with type-appropriate boundary in any ticket span.",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "ioc_span_grounded": false
+          },
+          "acceptance_decision": "INSUFFICIENT_BEHAVIORAL_SUPPORT",
+          "acceptance_reason": "IOC_NOT_GROUNDED_IN_TICKET_SPANS",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        },
+        {
+          "source_ticket_id": "DEV-R2-F03-UNGR",
+          "observation_span": {
+            "source_field": "title",
+            "start": 0,
+            "end": 5,
+            "text": "Alert"
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "Fewer than 2 non-generic behavioral tokens in observation span.",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "observed_action": false,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": false,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "INSUFFICIENT_BEHAVIORAL_SUPPORT",
+          "acceptance_reason": "Only generic platform/environment terms or insufficient behavioral tokens.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        },
+        {
+          "source_ticket_id": "DEV-R2-F03-UNGR",
+          "observation_span": {
+            "source_field": "description",
+            "start": 0,
+            "end": 26,
+            "text": "Benign host log without IP"
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "Negated or hypothetical behavioral span abstained.",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "observed_action": false,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": true,
+            "hypothetical": false
+          },
+          "acceptance_decision": "NEGATED_OR_HYPOTHETICAL",
+          "acceptance_reason": "Span contains negation or hypothetical/instructional language.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "conflicted_abstained_node_ids": []
+    },
+    {
+      "ticket_id": "DEV-R2-F03-SRC",
+      "source_text_fingerprints": {
+        "title_sha256": "44a57b22e03d9a661c22ffc5ffea51b3e1e33de24a53609e70f690dea8f70872",
+        "body_source_field": "description",
+        "body_sha256": "390f1e312c1caec5dea64ca9646cb9d156fb3d861832c3ece65406cf2340c9e7"
+      },
+      "extracted_observations": [
+        {
+          "source_field": "title",
+          "start": 0,
+          "end": 5,
+          "text": "Alert"
+        },
+        {
+          "source_field": "description",
+          "start": 0,
+          "end": 33,
+          "text": "Source context host 198.51.100.99"
+        }
+      ],
+      "accepted_links": [],
+      "rejected_links": [
+        {
+          "source_ticket_id": "DEV-R2-F03-SRC",
+          "observation_span": {
+            "source_field": null,
+            "start": null,
+            "end": null,
+            "text": null
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "EXISTING_GROUNDED_IOC_ENTITY",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "SOURCE_CONTEXT_ONLY",
+            "source": "ticket.observables"
+          },
+          "matching_rationale": "Observable '198.51.100.99' has role SOURCE_CONTEXT; excluded from indicator seed promotion.",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "role": "SOURCE_CONTEXT"
+          },
+          "acceptance_decision": "INSUFFICIENT_BEHAVIORAL_SUPPORT",
+          "acceptance_reason": "NON_INDICATOR_SOURCE_CONTEXT",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        },
+        {
+          "source_ticket_id": "DEV-R2-F03-SRC",
+          "observation_span": {
+            "source_field": "title",
+            "start": 0,
+            "end": 5,
+            "text": "Alert"
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "Fewer than 2 non-generic behavioral tokens in observation span.",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "observed_action": false,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": false,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "INSUFFICIENT_BEHAVIORAL_SUPPORT",
+          "acceptance_reason": "Only generic platform/environment terms or insufficient behavioral tokens.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        },
+        {
+          "source_ticket_id": "DEV-R2-F03-SRC",
+          "observation_span": {
+            "source_field": "description",
+            "start": 0,
+            "end": 33,
+            "text": "Source context host 198.51.100.99"
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "No active KG V2 ATT&CK concept reached minimum behavioral overlap (>=2 tokens).",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "observed_action": false,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "NO_CANDIDATE",
+          "acceptance_reason": "No matching behavioral concept in KG V2.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "conflicted_abstained_node_ids": []
+    },
+    {
+      "ticket_id": "DEV-R2-F03-BOUND",
+      "source_text_fingerprints": {
+        "title_sha256": "44a57b22e03d9a661c22ffc5ffea51b3e1e33de24a53609e70f690dea8f70872",
+        "body_source_field": "description",
+        "body_sha256": "20722b29ed45b687e18997153581cd4e3a29b6ffd275effb2614b9a3f2522752"
+      },
+      "extracted_observations": [
+        {
+          "source_field": "title",
+          "start": 0,
+          "end": 5,
+          "text": "Alert"
+        },
+        {
+          "source_field": "description",
+          "start": 0,
+          "end": 27,
+          "text": "Host connected to 10.0.0.10"
+        }
+      ],
+      "accepted_links": [],
+      "rejected_links": [
+        {
+          "source_ticket_id": "DEV-R2-F03-BOUND",
+          "observation_span": {
+            "source_field": null,
+            "start": null,
+            "end": null,
+            "text": null
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "EXISTING_GROUNDED_IOC_ENTITY",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "UNVERIFIED_IOC_SPAN",
+            "source": "ticket.observables"
+          },
+          "matching_rationale": "Observable '10.0.0.1' (ipv4) not matched with type-appropriate boundary in any ticket span.",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "ioc_span_grounded": false
+          },
+          "acceptance_decision": "INSUFFICIENT_BEHAVIORAL_SUPPORT",
+          "acceptance_reason": "IOC_NOT_GROUNDED_IN_TICKET_SPANS",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        },
+        {
+          "source_ticket_id": "DEV-R2-F03-BOUND",
+          "observation_span": {
+            "source_field": "title",
+            "start": 0,
+            "end": 5,
+            "text": "Alert"
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "Fewer than 2 non-generic behavioral tokens in observation span.",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "observed_action": false,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": false,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "INSUFFICIENT_BEHAVIORAL_SUPPORT",
+          "acceptance_reason": "Only generic platform/environment terms or insufficient behavioral tokens.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        },
+        {
+          "source_ticket_id": "DEV-R2-F03-BOUND",
+          "observation_span": {
+            "source_field": "description",
+            "start": 0,
+            "end": 27,
+            "text": "Host connected to 10.0.0.10"
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "No active KG V2 ATT&CK concept reached minimum behavioral overlap (>=2 tokens).",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "observed_action": true,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "NO_CANDIDATE",
+          "acceptance_reason": "No matching behavioral concept in KG V2.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "conflicted_abstained_node_ids": []
+    },
+    {
+      "ticket_id": "P01",
+      "source_text_fingerprints": {
+        "title_sha256": "3dfc46fbb95a9abf89706e8f1a4c574b33c0650cdc084cc9602f884baff2d968",
+        "body_source_field": "description",
+        "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "extracted_observations": [
+        {
+          "source_field": "title",
+          "start": 0,
+          "end": 59,
+          "text": "Adversary executes powershell.exe with -nop -w hidden flags"
+        }
+      ],
+      "accepted_links": [
+        {
+          "source_ticket_id": "P01",
+          "observation_span": {
+            "source_field": "title",
+            "start": 0,
+            "end": 59,
+            "text": "Adversary executes powershell.exe with -nop -w hidden flags"
+          },
+          "canonical_graph_node_id": "entity:attack_technique:T1059.001",
+          "authoritative_external_id": "T1059.001",
+          "candidate_generation_channel": "EXACT_NAME_OR_ALIAS",
+          "supporting_source_record_ids": [
+            "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736"
+          ],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "canonical_identity_provenance": {
+              "node_id": "entity:attack_technique:T1059.001",
+              "canonical_source": "canonical_entities_v1_2.json",
+              "resolution_strength": "DETERMINISTIC"
+            },
+            "authoritative_stix_provenance": {
+              "source_file": "enterprise-attack.json",
+              "source_record_id": "attack-pattern--970a3432-3237-47ad-bcca-7d8cbb217736",
+              "source_record_hash": "cbd7c19f609991123169209b439b9dc378c88756a5b016cc65ceb03d0c793e03",
+              "external_id": "T1059.001"
+            }
+          },
+          "matching_rationale": "Exact canonical mention 'PowerShell' with action=True, inventory=False.",
+          "relevance_score": 0.9,
+          "contextual_acceptance": {
+            "observed_action": true,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": true,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "ACCEPTED_GROUNDED_LINK",
+          "acceptance_reason": "Observed action context supports 'PowerShell'.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "rejected_links": [],
+      "conflicted_abstained_node_ids": []
+    },
+    {
+      "ticket_id": "P02",
+      "source_text_fingerprints": {
+        "title_sha256": "f72462492f40a7d9c26a744280203c8b61711930c8cd855a9bfdd2a7e614117b",
+        "body_source_field": "description",
+        "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "extracted_observations": [
+        {
+          "source_field": "title",
+          "start": 0,
+          "end": 47,
+          "text": "Suspicious Outbound Network Connection to C2 IP"
+        }
+      ],
+      "accepted_links": [],
+      "rejected_links": [
+        {
+          "source_ticket_id": "P02",
+          "observation_span": {
+            "source_field": "title",
+            "start": 0,
+            "end": 47,
+            "text": "Suspicious Outbound Network Connection to C2 IP"
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "Fewer than 2 non-generic behavioral tokens in observation span.",
+          "relevance_score": 0.0,
+          "contextual_acceptance": {
+            "observed_action": true,
+            "is_inventory_or_non_exec": false,
+            "relevant_object_or_target": false,
+            "platform_compatibility": "UNKNOWN",
+            "telemetry_compatibility": "UNKNOWN",
+            "negated": false,
+            "hypothetical": false
+          },
+          "acceptance_decision": "INSUFFICIENT_BEHAVIORAL_SUPPORT",
+          "acceptance_reason": "Only generic platform/environment terms or insufficient behavioral tokens.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "conflicted_abstained_node_ids": []
+    }
+  ]
+}

@@ -1,0 +1,1265 @@
+--- b1/backend/application/services/generation_workflow_service.py
++++ b1_r1/backend/application/services/generation_workflow_service.py
+@@ -1581,17 +1581,43 @@
+             primary_inv_id: Optional[str] = None,
+             repair_inv_id: Optional[str] = None,
+             repair_attempted_flag: bool = False,
++            repair_replaced_spec: bool = False,
+             repair_citation_status: str = "NOT_APPLICABLE",
+         ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+             p_ver = prompt_ver or {}
+-            ser_eids = list(p_ver.get("prompt_serialized_evidence_ids", []))
+-            ser_by_orig = dict(p_ver.get("serialized_ids_by_origin", {
+-                "FLAT_ONLY": [],
+-                "KG_ONLY": [],
+-                "DUAL_ORIGIN": [],
+-                "UNKNOWN_ORIGIN": [],
+-            }))
+-            ser_triples = list(p_ver.get("prompt_serialized_triples", []))
++            rp_ver = repair_prompt_ver or {}
++            active_p_ver = rp_ver if (repair_replaced_spec and repair_prompt_ver is not None) else p_ver
++            active_p_verified = active_p_ver.get("verification_status") == "VERIFIED"
++            ser_eids = (
++                list(active_p_ver.get("prompt_evidence_body_verified_ids", []))
++                if active_p_verified
++                else []
++            )
++            ser_by_orig = (
++                dict(active_p_ver.get("serialized_ids_by_origin", {
++                    "FLAT_ONLY": [],
++                    "KG_ONLY": [],
++                    "DUAL_ORIGIN": [],
++                    "UNKNOWN_ORIGIN": [],
++                }))
++                if active_p_verified
++                else {"FLAT_ONLY": [], "KG_ONLY": [], "DUAL_ORIGIN": [], "UNKNOWN_ORIGIN": []}
++            )
++            ser_triples = (
++                list(active_p_ver.get("prompt_serialized_triples", []))
++                if active_p_verified
++                else []
++            )
++            primary_ser_eids = (
++                list(p_ver.get("prompt_evidence_body_verified_ids", []))
++                if p_ver.get("verification_status") == "VERIFIED"
++                else []
++            )
++            repair_ser_eids = (
++                list(rp_ver.get("prompt_evidence_body_verified_ids", []))
++                if rp_ver.get("verification_status") == "VERIFIED"
++                else []
++            )
+ 
+             cited_set = list(cited_all_ids or [])
+             unk_set = set(unknown_cited_ids or [])
+@@ -1617,8 +1643,8 @@
+                     "INCLUDED": "EXECUTED",
+                     "SERIALIZED": (
+                         "VERIFIED"
+-                        if p_ver.get("verification_status") == "VERIFIED"
+-                        else ("FAILED" if prompt_ver is not None else "NOT_REACHED")
++                        if active_p_verified
++                        else ("FAILED" if (repair_prompt_ver if repair_replaced_spec else prompt_ver) is not None else "NOT_REACHED")
+                     ),
+                     "CITED": citation_status,
+                     "VERIFIED": stage9_status,
+@@ -1642,15 +1668,17 @@
+                     "excluded_evidence_items": list(getattr(ctx, "excluded_evidence_items", []) or []),
+                 },
+                 "SERIALIZED": {
+-                    "verification_status": p_ver.get("verification_status", "NOT_REACHED"),
+-                    "prompt_verification_method": p_ver.get("prompt_verification_method"),
++                    "verification_status": active_p_ver.get("verification_status", "NOT_REACHED"),
++                    "prompt_verification_method": active_p_ver.get("prompt_verification_method"),
+                     "count": len(ser_eids),
+                     "evidence_ids": ser_eids,
+-                    "body_verified_evidence_ids": list(p_ver.get("prompt_evidence_body_verified_ids", [])),
+-                    "empty_body_ids": list(p_ver.get("prompt_empty_body_ids", [])),
+-                    "mismatched_body_ids": list(p_ver.get("prompt_mismatched_body_ids", [])),
++                    "body_verified_evidence_ids": list(active_p_ver.get("prompt_evidence_body_verified_ids", [])),
++                    "empty_body_ids": list(active_p_ver.get("prompt_empty_body_ids", [])),
++                    "mismatched_body_ids": list(active_p_ver.get("prompt_mismatched_body_ids", [])),
+                     "by_origin": ser_by_orig,
+                     "primary_invocation_id": primary_inv_id,
++                    "active_invocation_id": (repair_inv_id if repair_replaced_spec else primary_inv_id),
++                    "active_invocation_source": ("REPAIR_DRAFT" if repair_replaced_spec else "PRIMARY_DRAFT"),
+                     "stage8_outcome": stage8_status,
+                 },
+                 "CITED": {
+@@ -1685,21 +1713,27 @@
+                     }
+                 ),
+                 "invocations": {
++                    "active_invocation_source": ("REPAIR_DRAFT" if repair_replaced_spec else "PRIMARY_DRAFT"),
+                     "primary": {
+                         "invocation_id": primary_inv_id,
+                         "invocation_purpose": "SPEC_DRAFT",
+                         "serialized_status": p_ver.get("verification_status", "NOT_REACHED"),
+-                        "serialized_evidence_ids": ser_eids,
+-                        "citation_status": citation_status,
++                        "serialized_evidence_ids": primary_ser_eids,
++                        "citation_status": (
++                            "SUPERSEDED_BY_REPAIR" if repair_replaced_spec else citation_status
++                        ),
+                     },
+                     "repair": (
+                         {
+                             "executed": True,
++                            "replaced_primary_spec": repair_replaced_spec,
+                             "invocation_id": repair_inv_id,
+                             "invocation_purpose": "REPAIR_DRAFT",
+-                            "serialized_status": (repair_prompt_ver or {}).get("verification_status", "NOT_REACHED"),
+-                            "serialized_evidence_ids": list((repair_prompt_ver or {}).get("prompt_serialized_evidence_ids", [])),
+-                            "citation_status": repair_citation_status,
++                            "serialized_status": rp_ver.get("verification_status", "NOT_REACHED"),
++                            "serialized_evidence_ids": repair_ser_eids,
++                            "citation_status": (
++                                citation_status if repair_replaced_spec else repair_citation_status
++                            ),
+                         }
+                         if repair_attempted_flag
+                         else {"executed": False, "status": "NOT_APPLICABLE_DISABLED_BY_POLICY"}
+@@ -1781,15 +1815,27 @@
+             # Preserve serialized prompt evidence if prompt serialization completed prior to failure (B0-F02)
+             ser_ev = getattr(exc, "serialized_prompt_evidence", None)
+             fail_prompt_ver: Optional[Dict[str, Any]] = None
++            fail_inv_id = (
++                ser_ev.get("invocation_id")
++                if isinstance(ser_ev, dict) and isinstance(ser_ev.get("invocation_id"), str) and ser_ev.get("invocation_id").strip()
++                else expected_inv_id
++            )
+             if isinstance(ser_ev, dict) and isinstance(ser_ev.get("user_prompt"), str):
+                 f_sys = ser_ev.get("system_prompt") or ""
+                 f_usr = ser_ev.get("user_prompt") or ""
+                 f_ctx = ser_ev.get("context") or ctx
++                f_obs_inv = (
++                    getattr(verified_exc_tel, "invocation_id", None)
++                    if verified_exc_tel is not None
++                    else fail_inv_id
++                )
+                 fail_prompt_ver = verify_serialized_prompt_exposure(
+                     system_prompt=f_sys,
+                     user_prompt=f_usr,
+                     trusted_context=f_ctx,
+                     origin_by_evidence_id=origin_by_eid,
++                    expected_invocation_id=fail_inv_id,
++                    observed_invocation_id=f_obs_inv,
+                 )
+                 f_sys_sha = hashlib.sha256(f_sys.encode("utf-8")).hexdigest()
+                 f_usr_sha = hashlib.sha256(f_usr.encode("utf-8")).hexdigest()
+@@ -1797,6 +1843,13 @@
+                 fail_ser_eids = list(fail_prompt_ver.get("prompt_serialized_evidence_ids", []))
+                 fail_meta.update({
+                     "prompt_capture_status": "CAPTURED_BEFORE_PROVIDER_FAILURE",
++                    "prompt_construction_status": "CONSTRUCTED",
++                    "prompt_serialization_status": fail_prompt_ver.get("verification_status"),
++                    "envelope_verification_status": "NOT_EXERCISED_IN_WORKFLOW",
++                    "dispatch_status": fail_meta.get("execution_origin") or "PRE_DISPATCH_FAILURE",
++                    "external_execution_status": (
++                        "VERIFIED_EXTERNAL" if fail_meta.get("external_execution_verified") is True else "NOT_VERIFIED_EXTERNAL"
++                    ),
+                     "context_fingerprint": ctx_sha256,
+                     "system_prompt_sha256": f_sys_sha,
+                     "user_prompt_sha256": f_usr_sha,
+@@ -1827,7 +1880,14 @@
+                     step_ctx.step_metadata = upd_ctx
+                     self.gen_repo.add_step(step_ctx)
+             else:
+-                fail_meta["citation_status"] = "NOT_REACHED"
++                fail_meta.update({
++                    "prompt_construction_status": "FAILED_BEFORE_PROMPT",
++                    "prompt_serialization_status": "NOT_REACHED",
++                    "envelope_verification_status": "NOT_EXERCISED_IN_WORKFLOW",
++                    "dispatch_status": fail_meta.get("execution_origin") or "PRE_DISPATCH_FAILURE",
++                    "external_execution_status": "NOT_VERIFIED_EXTERNAL",
++                    "citation_status": "NOT_REACHED",
++                })
+ 
+             fail_ev_lineage, fail_triple_lineage = _build_lineage_ledgers(
+                 stage8_status="FAILED",
+@@ -1946,33 +2006,60 @@
+         prompt_text_sha256 = hashlib.sha256(prompt_str.encode("utf-8")).hexdigest()
+         prompt_serialized_sha256 = prompt_text_sha256
+ 
+-        # Structured prompt exposure verification (B0-F07, replacing raw substring heuristic)
++        # Structured prompt exposure verification (B0-F07 / R1-04)
++        primary_obs_inv_id = (
++            getattr(req_telemetry, "invocation_id", None)
++            if isinstance(req_telemetry, ProviderExecutionTelemetry)
++            else expected_inv_id
++        )
+         prompt_ver = verify_serialized_prompt_exposure(
+             system_prompt=sys_prompt_text,
+             user_prompt=user_prompt_text,
+             trusted_context=ctx,
+             origin_by_evidence_id=origin_by_eid,
++            expected_invocation_id=expected_inv_id,
++            observed_invocation_id=primary_obs_inv_id,
+         )
+         confirmed_prompt_injected_eids = list(prompt_ver.get("prompt_serialized_evidence_ids", []))
+         prompt_evidence_body_included_ids = list(prompt_ver.get("prompt_evidence_body_verified_ids", []))
+         kg_triples_serialized_count = prompt_ver.get("kg_triples_injected_count")
+         kg_prompt_status = prompt_ver.get("kg_prompt_injection_status", "PROMPT_PARSE_FAILED")
+ 
++        repair_tel = getattr(spec_result, "repair_provider_telemetry", None)
++        repair_inv_id_val = getattr(repair_tel, "invocation_id", None)
++        repair_ran = bool(getattr(spec_result, "repair_attempted", False))
+         repair_prompt_ver: Optional[Dict[str, Any]] = None
+-        if getattr(spec_result, "repair_attempted", False) and getattr(spec_result, "repair_user_prompt", None):
++        if repair_ran and getattr(spec_result, "repair_user_prompt", None):
+             repair_prompt_ver = verify_serialized_prompt_exposure(
+                 system_prompt=getattr(spec_result, "repair_system_prompt", None) or "",
+                 user_prompt=getattr(spec_result, "repair_user_prompt", None) or "",
+                 trusted_context=ctx,
+                 origin_by_evidence_id=origin_by_eid,
+-            )
++                expected_invocation_id=repair_inv_id_val,
++                observed_invocation_id=repair_inv_id_val,
++            )
++
++        llm_repair_replaced_spec = bool(
++            repair_ran
++            and getattr(spec_result, "raw_repair_output", None) is not None
++            and not any(
++                str(m).startswith(("Repair rejected:", "Repair failed schema validation:"))
++                for m in (getattr(spec, "validation_messages", None) or [])
++            )
++        )
++        winning_prompt_ver = (
++            repair_prompt_ver if (llm_repair_replaced_spec and repair_prompt_ver is not None) else prompt_ver
++        )
++        winning_inv_id = (
++            repair_inv_id_val if llm_repair_replaced_spec else success_tel_fields.get("invocation_id")
++        )
+ 
+         is_draft_parse_rejected = (
+             spec.validation_status == ValidationStatus.REJECTED and spec.title.startswith("Rejected:")
+         )
+         citation_status = "DRAFT_PARSE_REJECTED" if is_draft_parse_rejected else "RECORDED"
+ 
+-        # Gather all component + top-level citations; separate unknown/invalid from valid lineage (B0-F08)
++        # Gather all component + top-level citations; separate unknown/invalid from valid lineage (B0-F08 / R1-04)
+         all_draft_cited_set = set(spec.evidence_ids or [])
+         for at in spec.attack_techniques:
+             all_draft_cited_set.update(at.evidence_ids or [])
+@@ -1982,7 +2069,12 @@
+         for fl in spec.filters:
+             all_draft_cited_set.update(fl.evidence_ids or [])
+         all_draft_cited_ordered = sorted(all_draft_cited_set)
+-        serialized_eid_set = set(confirmed_prompt_injected_eids)
++        winning_prompt_ok = (winning_prompt_ver or {}).get("verification_status") == "VERIFIED"
++        serialized_eid_set = (
++            set((winning_prompt_ver or {}).get("prompt_evidence_body_verified_ids", []))
++            if winning_prompt_ok
++            else set()
++        )
+         unknown_cited_eids = sorted(all_draft_cited_set - serialized_eid_set)
+         valid_cited_by_origin: Dict[str, List[str]] = {
+             "FLAT_ONLY": [],
+@@ -2061,6 +2153,18 @@
+             "system_prompt_sha256": system_prompt_sha256,
+             "user_prompt_sha256": user_prompt_sha256,
+             "prompt_capture_status": "CAPTURED_AT_RUNTIME",
++            "prompt_construction_status": "CONSTRUCTED",
++            "prompt_serialization_status": prompt_ver.get("verification_status"),
++            "repair_prompt_serialization_status": (
++                (repair_prompt_ver or {}).get("verification_status") if repair_ran else "NOT_APPLICABLE"
++            ),
++            "envelope_verification_status": "NOT_EXERCISED_IN_WORKFLOW",
++            "dispatch_status": success_tel_fields.get("execution_origin") or "UNKNOWN_UNVERIFIED",
++            "external_execution_status": (
++                "VERIFIED_EXTERNAL" if success_tel_fields.get("external_execution_verified") is True else "NOT_VERIFIED_EXTERNAL"
++            ),
++            "active_invocation_source": ("REPAIR_DRAFT" if llm_repair_replaced_spec else "PRIMARY_DRAFT"),
++            "active_invocation_id": winning_inv_id,
+             "system_prompt_char_count": len(sys_prompt_text),
+             "system_prompt_utf8_byte_count": prompt_ver.get("system_prompt_utf8_byte_count"),
+             "user_prompt_char_count": len(user_prompt_text),
+@@ -2225,25 +2329,28 @@
+                 revision_meta["final_draft_sha256"] = draft_sha256(rev["final_spec"])
+                 revision_meta["revised_after_rejection"] = True
+ 
+-        # Evidence-level B0-F01 / B0-F09 attribution & canonical 6-stage lineage ledgers
+-        repair_tel = getattr(spec_result, "repair_provider_telemetry", None)
+-        repair_inv_id_val = getattr(repair_tel, "invocation_id", None)
+-        repair_ran = bool(getattr(spec_result, "repair_attempted", False))
+-        # Use repair serialized evidence set if repair succeeded; otherwise primary serialized set
+-        active_ser_eids = set(
+-            (repair_prompt_ver or {}).get("prompt_serialized_evidence_ids", [])
+-            if (repair_ran and revision_meta and revision_meta.get("revised_after_rejection"))
+-            else confirmed_prompt_injected_eids
+-        )
+-        active_ser_inv_id = (
+-            repair_inv_id_val
+-            if (repair_ran and revision_meta and revision_meta.get("revised_after_rejection"))
+-            else success_tel_fields.get("invocation_id")
+-        )
+-        active_prov_ok = (
+-            (repair_prompt_ver or {}).get("verification_status") == "VERIFIED"
+-            if (repair_ran and revision_meta and revision_meta.get("revised_after_rejection"))
+-            else prompt_ver.get("verification_status") == "VERIFIED"
++        # Evidence-level B0-F01 / B0-F09 / R1-03 attribution & canonical 6-stage lineage ledgers
++        # Bind strictly to the winning invocation (LLM repair when repair replaced spec; otherwise primary)
++        if llm_repair_replaced_spec:
++            active_prompt_ver = repair_prompt_ver
++            active_ser_inv_id = repair_inv_id_val
++            active_expected_inv_id = repair_inv_id_val
++        else:
++            active_prompt_ver = prompt_ver
++            active_ser_inv_id = success_tel_fields.get("invocation_id")
++            active_expected_inv_id = expected_inv_id
++
++        active_inv_valid = isinstance(active_ser_inv_id, str) and bool(active_ser_inv_id.strip())
++        active_prov_ok = bool(
++            active_prompt_ver is not None
++            and active_prompt_ver.get("verification_status") == "VERIFIED"
++            and active_inv_valid
++            and (active_expected_inv_id is None or active_ser_inv_id == active_expected_inv_id)
++        )
++        active_ser_eids = (
++            set(active_prompt_ver.get("prompt_evidence_body_verified_ids", []))
++            if active_prov_ok
++            else set()
+         )
+ 
+         if is_draft_parse_rejected:
+@@ -2288,6 +2395,7 @@
+                 evidence_origin_map=origin_by_eid,
+                 serialized_evidence_ids=active_ser_eids,
+                 serialized_invocation_id=active_ser_inv_id,
++                expected_invocation_id=active_expected_inv_id,
+                 provenance_requirements_satisfied=active_prov_ok,
+             )
+ 
+@@ -2303,7 +2411,12 @@
+             primary_inv_id=success_tel_fields.get("invocation_id"),
+             repair_inv_id=repair_inv_id_val,
+             repair_attempted_flag=repair_ran,
+-            repair_citation_status=("RECORDED" if repair_ran else "NOT_APPLICABLE"),
++            repair_replaced_spec=llm_repair_replaced_spec,
++            repair_citation_status=(
++                "RECORDED"
++                if (repair_ran and llm_repair_replaced_spec)
++                else ("REPAIR_REJECTED_OR_KEPT_PRIMARY" if repair_ran else "NOT_APPLICABLE")
++            ),
+         )
+ 
+         # Update snapshot cleanly with final 6-stage lineage ledgers
+
+--- b1/backend/detection_spec/detection_spec_service.py
++++ b1_r1/backend/detection_spec/detection_spec_service.py
+@@ -249,15 +249,33 @@
+                 draft=parsed_dict,
+                 validation_messages=spec.validation_messages,
+             )
+-            repair_inv_res = invoke_provider_with_telemetry(
+-                self.provider,
+-                system_prompt=repair_system_prompt,
+-                user_prompt=repair_user_prompt,
+-                response_schema=response_schema,
+-                generation_run_id=generation_run_id,
+-                invocation_id=repair_invocation_id,
+-                invocation_purpose="REPAIR_DRAFT",
+-            )
++            try:
++                repair_inv_res = invoke_provider_with_telemetry(
++                    self.provider,
++                    system_prompt=repair_system_prompt,
++                    user_prompt=repair_user_prompt,
++                    response_schema=response_schema,
++                    generation_run_id=generation_run_id,
++                    invocation_id=repair_invocation_id,
++                    invocation_purpose="REPAIR_DRAFT",
++                )
++            except Exception as exc:
++                try:
++                    setattr(
++                        exc,
++                        "serialized_prompt_evidence",
++                        {
++                            "system_prompt": repair_system_prompt,
++                            "user_prompt": repair_user_prompt,
++                            "context": context,
++                            "invocation_id": repair_invocation_id,
++                            "invocation_purpose": "REPAIR_DRAFT",
++                            "primary_invocation_id": invocation_id,
++                        },
++                    )
++                except Exception:
++                    pass
++                raise
+             raw_repair_output = repair_inv_res.output
+             repair_provider_telemetry = repair_inv_res.telemetry
+ 
+
+--- b1/backend/detection_spec/detection_spec_validator.py
++++ b1_r1/backend/detection_spec/detection_spec_validator.py
+@@ -1677,20 +1677,21 @@
+         evidence_origin_map: Optional[Dict[str, str]] = None,
+         serialized_evidence_ids: Optional[Set[str]] = None,
+         serialized_invocation_id: Optional[str] = None,
+-        provenance_requirements_satisfied: bool = True,
++        expected_invocation_id: Optional[str] = None,
++        provenance_requirements_satisfied: bool = False,
+     ) -> Dict[str, Any]:
+-        """Compute evidence-level claim & verified specification contribution attribution (B0-F01, B0-F09).
+-
+-        Does NOT alter C1-C10 pass/fail semantics or manufacture support:
+-        - Promotes an evidence_id to verified specification contribution ONLY when:
++        """Compute evidence-level claim & verified specification contribution attribution (B0-F01, B0-F09, R1-03).
++
++        Strictly fail-closed: DOES NOT alter C1-C10 pass/fail semantics or manufacture support.
++        Promotes an evidence_id to verified specification contribution ONLY when ALL hold:
+           1. Overall specification status is VERIFIED.
+           2. Relevant component claim is ACCEPTED.
+-          3. Evidence ID is traceable to the serialized invocation (when provided).
+-          4. Existing validator evidence-level records establish that THIS specific evidence supports the claim.
+-          5. Grounding and provenance requirements are satisfied.
+-        - Unknown/unserialized IDs -> UNTRACEABLE.
+-        - Claims/components where existing validator semantics do not evaluate individual evidence support
+-          (e.g. log_source.source_evidence_ids or ambiguous attack_technique citations) -> NOT_VERIFIABLE.
++          3. serialized_evidence_ids is explicitly provided (not None) and contains evidence_id.
++          4. serialized_invocation_id is non-blank and matches expected_invocation_id (if supplied).
++          5. provenance_requirements_satisfied is explicitly True.
++          6. Evidence origin is valid (FLAT_ONLY / KG_ONLY / DUAL_ORIGIN) without conflict.
++          7. Existing validator evidence-level records establish SUPPORTS_CLAIM.
++        Missing or contradictory metadata stays UNTRACEABLE, PROVENANCE_NOT_SATISFIED, or NOT_VERIFIABLE.
+         """
+         status_str = (
+             validation_status.value
+@@ -1699,20 +1700,36 @@
+         ).upper()
+         spec_verified = status_str == "VERIFIED"
+ 
++        has_serialized_set = serialized_evidence_ids is not None
++        inv_id_present = isinstance(serialized_invocation_id, str) and bool(serialized_invocation_id.strip())
++        inv_id_matches = (
++            (expected_invocation_id is None)
++            or (inv_id_present and serialized_invocation_id == expected_invocation_id)
++        )
++        provenance_ok = bool(provenance_requirements_satisfied is True)
++        invocation_traceable = bool(has_serialized_set and inv_id_present and inv_id_matches)
++
+         evidence_map = {e.evidence_id: e for e in context.evidence_items}
+         origin_lookup: Dict[str, str] = {}
+-        for eid, ev in evidence_map.items():
+-            raw_o = (evidence_origin_map or {}).get(eid) or getattr(ev, "candidate_origin", None)
+-            origin_lookup[eid] = _normalize_lineage_origin(raw_o)
+-        for eid, raw_o in (evidence_origin_map or {}).items():
+-            origin_lookup.setdefault(eid, _normalize_lineage_origin(raw_o))
++        origin_conflict_eids: Set[str] = set()
++        all_origin_keys = set(evidence_map.keys()) | set((evidence_origin_map or {}).keys())
++        for eid in all_origin_keys:
++            ev_obj = evidence_map.get(eid)
++            map_orig = _normalize_lineage_origin((evidence_origin_map or {}).get(eid))
++            ctx_orig = _normalize_lineage_origin(getattr(ev_obj, "candidate_origin", None) if ev_obj else None)
++            if map_orig != "UNKNOWN_ORIGIN" and ctx_orig != "UNKNOWN_ORIGIN" and map_orig != ctx_orig:
++                origin_conflict_eids.add(eid)
++                origin_lookup[eid] = "UNKNOWN_ORIGIN"
++            elif map_orig != "UNKNOWN_ORIGIN":
++                origin_lookup[eid] = map_orig
++            else:
++                origin_lookup[eid] = ctx_orig
+ 
+         trace_by_id = {
+             t.get("constraint_id"): t for t in (criterion_traces or []) if isinstance(t, dict)
+         }
+         c7_status = (trace_by_id.get("C7_ATTACK_STIX_AUTHORITY") or {}).get("status", "NOT_EXECUTED")
+         c8_status = (trace_by_id.get("C8_LOGSOURCE_GROUNDING") or {}).get("status", "NOT_EXECUTED")
+-        c10_status = (trace_by_id.get("C10_EVIDENCE_CONTENT_CLAIM_SUPPORT") or {}).get("status", "NOT_EXECUTED")
+ 
+         claim_attributions: List[Dict[str, Any]] = []
+         evidence_verdicts: Dict[str, Dict[str, Any]] = {}
+@@ -1722,10 +1739,12 @@
+                 evidence_verdicts[eid] = {
+                     "evidence_id": eid,
+                     "origin": origin_lookup.get(eid, "UNKNOWN_ORIGIN"),
++                    "origin_conflict": eid in origin_conflict_eids,
+                     "in_context": eid in evidence_map,
+                     "serialized_in_invocation": (
+-                        eid in serialized_evidence_ids if serialized_evidence_ids is not None else None
++                        (eid in serialized_evidence_ids) if serialized_evidence_ids is not None else False
+                     ),
++                    "invocation_traceable": invocation_traceable,
+                     "cited_by_claims": [],
+                     "claim_statuses": [],
+                     "support_statuses": [],
+@@ -1734,6 +1753,12 @@
+                     "reason": "",
+                 }
+             return evidence_verdicts[eid]
++
++        def _is_origin_valid(eid: str) -> bool:
++            return (
++                eid not in origin_conflict_eids
++                and origin_lookup.get(eid, "UNKNOWN_ORIGIN") in ("FLAT_ONLY", "KG_ONLY", "DUAL_ORIGIN")
++            )
+ 
+         # 1. Selection conditions and filters (exact field_decisions + per_evidence_support from C10)
+         for dec in field_decisions:
+@@ -1750,12 +1775,17 @@
+             for eid in cited:
+                 ev_entry = _ensure_ev_entry(eid)
+                 in_ctx = eid in evidence_map
+-                is_serialized = (
+-                    (eid in serialized_evidence_ids) if serialized_evidence_ids is not None else True
+-                )
++                is_serialized = bool(has_serialized_set and (eid in serialized_evidence_ids))
++                origin_ok = _is_origin_valid(eid)
+                 raw_supp = (per_ev.get(eid) or {}).get("evidence_support_status")
+ 
+-                if not in_ctx or not is_serialized:
++                if not has_serialized_set or not inv_id_present or not inv_id_matches:
++                    supp_status = "UNTRACEABLE"
++                    supp_reason = (
++                        f"Missing or mismatched invocation/serialization provenance for '{eid}' "
++                        f"(has_serialized_set={has_serialized_set}, inv_present={inv_id_present}, inv_matches={inv_id_matches})."
++                    )
++                elif not in_ctx or not is_serialized:
+                     supp_status = "UNTRACEABLE"
+                     supp_reason = (
+                         f"Evidence '{eid}' missing from context bundle or serialized invocation."
+@@ -1776,9 +1806,11 @@
+                 promoted = bool(
+                     spec_verified
+                     and claim_accepted
+-                    and provenance_requirements_satisfied
++                    and provenance_ok
++                    and invocation_traceable
+                     and in_ctx
+                     and is_serialized
++                    and origin_ok
+                     and supp_status == "SUPPORTS_CLAIM"
+                 )
+                 ev_details.append({
+@@ -1810,7 +1842,6 @@
+         for tech in spec.attack_techniques:
+             tech_upper = tech.attack_id.upper().strip()
+             cited = list(tech.evidence_ids or [])
+-            # Determine claim acceptance cleanly from C7 and spec status
+             claim_accepted = (c7_status == "PASS") and (status_str != "REJECTED")
+             if not cited:
+                 claim_attributions.append({
+@@ -1828,11 +1859,13 @@
+             for eid in cited:
+                 ev_entry = _ensure_ev_entry(eid)
+                 in_ctx = eid in evidence_map
+-                is_serialized = (
+-                    (eid in serialized_evidence_ids) if serialized_evidence_ids is not None else True
+-                )
++                is_serialized = bool(has_serialized_set and (eid in serialized_evidence_ids))
++                origin_ok = _is_origin_valid(eid)
+                 ev_obj = evidence_map.get(eid)
+-                if not in_ctx or not is_serialized or ev_obj is None:
++                if not has_serialized_set or not inv_id_present or not inv_id_matches:
++                    supp_status = "UNTRACEABLE"
++                    supp_reason = f"Missing or mismatched invocation/serialization provenance for '{eid}'."
++                elif not in_ctx or not is_serialized or ev_obj is None:
+                     supp_status = "UNTRACEABLE"
+                     supp_reason = f"Evidence '{eid}' not traceable to context or serialized invocation."
+                 else:
+@@ -1860,9 +1893,11 @@
+                 promoted = bool(
+                     spec_verified
+                     and claim_accepted
+-                    and provenance_requirements_satisfied
++                    and provenance_ok
++                    and invocation_traceable
+                     and in_ctx
+                     and is_serialized
++                    and origin_ok
+                     and supp_status == "SUPPORTS_CLAIM"
+                 )
+                 ev_details.append({
+@@ -1897,15 +1932,14 @@
+         for eid in ls_cited:
+             ev_entry = _ensure_ev_entry(eid)
+             in_ctx = eid in evidence_map
+-            is_serialized = (
+-                (eid in serialized_evidence_ids) if serialized_evidence_ids is not None else True
+-            )
+-            if not in_ctx or not is_serialized:
++            is_serialized = bool(has_serialized_set and (eid in serialized_evidence_ids))
++            if not has_serialized_set or not inv_id_present or not inv_id_matches:
++                supp_status = "UNTRACEABLE"
++                supp_reason = f"Missing or mismatched invocation/serialization provenance for LogSource evidence '{eid}'."
++            elif not in_ctx or not is_serialized:
+                 supp_status = "UNTRACEABLE"
+                 supp_reason = f"LogSource evidence '{eid}' not traceable to context or serialized invocation."
+             else:
+-                # Existing C8 checks context.detection_context & context.evidence_items source/type globally;
+-                # per-source_evidence_id claim verification is not performed by C8 (B0-F01 / B0-F09).
+                 supp_status = "NOT_VERIFIABLE"
+                 supp_reason = "Existing C8 log_source check validates context log sources globally rather than individual source_evidence_ids."
+             ls_ev_details.append({
+@@ -1929,7 +1963,7 @@
+             "reason": (trace_by_id.get("C8_LOGSOURCE_GROUNDING") or {}).get("reason", ""),
+         })
+ 
+-        # Finalize non-promoted evidence statuses conservatively
++        # Finalize non-promoted evidence statuses strictly fail-closed
+         verified_by_origin: Dict[str, List[str]] = {
+             "FLAT_ONLY": [],
+             "KG_ONLY": [],
+@@ -1941,11 +1975,12 @@
+             if ev_entry["verified_specification_contribution"]:
+                 verified_by_origin[ev_entry["origin"]].append(eid)
+                 continue
+-            if "UNTRACEABLE" in ev_entry["support_statuses"] and not any(
+-                s == "SUPPORTS_CLAIM" for s in ev_entry["support_statuses"]
++            if not invocation_traceable or (
++                "UNTRACEABLE" in ev_entry["support_statuses"]
++                and not any(s == "SUPPORTS_CLAIM" for s in ev_entry["support_statuses"])
+             ):
+                 ev_entry["attribution_status"] = "UNTRACEABLE"
+-                ev_entry["reason"] = "Cited evidence ID is unknown or omitted from context/serialized prompt."
++                ev_entry["reason"] = "Cited evidence ID is unknown, unserialized, or lacks matching invocation provenance."
+             elif any(s in ("UNRELATED_OR_NOT_SUPPORTING", "NOT_SUPPORTING_NEGATED") for s in ev_entry["support_statuses"]) and not any(
+                 s == "SUPPORTS_CLAIM" for s in ev_entry["support_statuses"]
+             ):
+@@ -1954,9 +1989,14 @@
+             elif not spec_verified:
+                 ev_entry["attribution_status"] = "SPEC_NOT_VERIFIED"
+                 ev_entry["reason"] = f"Overall specification validation status is '{status_str}', not VERIFIED."
+-            elif not provenance_requirements_satisfied:
++            elif not provenance_ok:
+                 ev_entry["attribution_status"] = "PROVENANCE_NOT_SATISFIED"
+                 ev_entry["reason"] = "Prompt serialization or invocation provenance requirements were not satisfied."
++            elif not _is_origin_valid(eid):
++                ev_entry["attribution_status"] = "NOT_VERIFIABLE"
++                ev_entry["reason"] = (
++                    f"Conflicting or unknown evidence origin for '{eid}' (fail closed)."
++                )
+             else:
+                 ev_entry["attribution_status"] = "NOT_VERIFIABLE"
+                 ev_entry["reason"] = "Existing validator semantics did not establish verified claim support for this evidence."
+
+--- b1/backend/detection_spec/prompt_exposure_verifier.py
++++ b1_r1/backend/detection_spec/prompt_exposure_verifier.py
+@@ -141,6 +141,8 @@
+     g_items = parsed.get("graph_context", [])
+     if not isinstance(g_items, list):
+         raise PromptExposureParseError("INVALID_GRAPH_CONTEXT_SCHEMA", "'graph_context' must be a JSON array.")
++    seen_triple_tuples: Set[Tuple[str, str, str, int, str]] = set()
++    seen_edge_meta: Dict[Tuple[str, str, str], Tuple[int, str]] = {}
+     for idx, g_it in enumerate(g_items):
+         if not isinstance(g_it, dict):
+             raise PromptExposureParseError(
+@@ -157,6 +159,25 @@
+             raise PromptExposureParseError(
+                 "INVALID_GRAPH_ITEM_HOP", f"graph_context[{idx}] has invalid hop={hop_v!r}."
+             )
++        edge_key = (
++            g_it["source_node_id"].strip(),
++            g_it["relation_type"].strip(),
++            g_it["target_node_id"].strip(),
++        )
++        tier_s = str(g_it.get("confidence_tier", "")).strip()
++        full_tup = (edge_key[0], edge_key[1], edge_key[2], hop_v, tier_s)
++        if full_tup in seen_triple_tuples:
++            raise PromptExposureParseError(
++                "DUPLICATE_GRAPH_TRIPLE",
++                f"Duplicate graph_context triple {edge_key!r} at index {idx}.",
++            )
++        if edge_key in seen_edge_meta and seen_edge_meta[edge_key] != (hop_v, tier_s):
++            raise PromptExposureParseError(
++                "CONFLICTING_DUPLICATE_GRAPH_TRIPLE",
++                f"Conflicting metadata for duplicate graph_context edge {edge_key!r} at index {idx}.",
++            )
++        seen_triple_tuples.add(full_tup)
++        seen_edge_meta[edge_key] = (hop_v, tier_s)
+ 
+     if not isinstance(parsed.get("ticket"), dict) or not isinstance(parsed.get("detection_context"), dict):
+         raise PromptExposureParseError(
+@@ -191,6 +212,8 @@
+     trusted_context: Optional[DetectionGenerationContext] = None,
+     origin_by_evidence_id: Optional[Mapping[str, str]] = None,
+     require_no_forbidden_telemetry_keys: bool = True,
++    expected_invocation_id: Optional[str] = None,
++    observed_invocation_id: Optional[str] = None,
+ ) -> Dict[str, Any]:
+     """Verify exact evidence IDs, bodies, triples, and prompt purity against serialized user_prompt."""
+     sys_chars = len(system_prompt or "")
+@@ -240,15 +263,60 @@
+             "prompt_verification_method": "STRUCTURED_UNTRUSTED_BLOCK_JSON_PARSE",
+         }
+ 
++    if trusted_context is None:
++        return {
++            "verification_status": "FAILED_MISSING_TRUSTED_CONTEXT",
++            "error_code": "MISSING_TRUSTED_CONTEXT",
++            "error_message": "Trusted DetectionGenerationContext is required to verify prompt exposure (fail closed).",
++            "system_prompt_char_count": sys_chars,
++            "system_prompt_utf8_byte_count": sys_bytes,
++            "user_prompt_char_count": usr_chars,
++            "user_prompt_utf8_byte_count": usr_bytes,
++            "context_block_unicode_chars": extracted["block_unicode_chars"],
++            "context_block_utf8_bytes": extracted["block_utf8_bytes"],
++            "estimated_tokens_char_div_4": est_tokens_char_div_4,
++            "prompt_serialized_evidence_ids": [],
++            "prompt_evidence_body_verified_ids": [],
++            "prompt_serialized_triples": [],
++            "kg_triples_injected_count": None,
++            "kg_prompt_injection_status": "MISSING_TRUSTED_CONTEXT",
++            "prompt_verification_method": "STRUCTURED_UNTRUSTED_BLOCK_JSON_PARSE",
++        }
++
++    if expected_invocation_id is not None and (
++        not isinstance(observed_invocation_id, str)
++        or not observed_invocation_id.strip()
++        or observed_invocation_id != expected_invocation_id
++    ):
++        return {
++            "verification_status": "FAILED_INVOCATION_MISMATCH",
++            "error_code": "INVOCATION_CORRELATION_MISMATCH",
++            "error_message": (
++                f"Observed invocation_id {observed_invocation_id!r} does not match expected {expected_invocation_id!r}."
++            ),
++            "system_prompt_char_count": sys_chars,
++            "system_prompt_utf8_byte_count": sys_bytes,
++            "user_prompt_char_count": usr_chars,
++            "user_prompt_utf8_byte_count": usr_bytes,
++            "context_block_unicode_chars": extracted["block_unicode_chars"],
++            "context_block_utf8_bytes": extracted["block_utf8_bytes"],
++            "estimated_tokens_char_div_4": est_tokens_char_div_4,
++            "prompt_serialized_evidence_ids": [],
++            "prompt_evidence_body_verified_ids": [],
++            "prompt_serialized_triples": [],
++            "kg_triples_injected_count": None,
++            "kg_prompt_injection_status": "INVOCATION_CORRELATION_MISMATCH",
++            "prompt_verification_method": "STRUCTURED_UNTRUSTED_BLOCK_JSON_PARSE",
++        }
++
+     trusted_ev_map: Dict[str, Any] = {}
+     trusted_triple_set: Set[Tuple[str, str, str, int, str]] = set()
+-    if trusted_context is not None:
+-        for t_ev in trusted_context.evidence_items:
+-            trusted_ev_map[t_ev.evidence_id] = t_ev
+-        for t_g in getattr(trusted_context, "graph_context", []) or []:
+-            trusted_triple_set.add(
+-                (t_g.source_node_id, t_g.relation_type, t_g.target_node_id, t_g.hop, t_g.confidence_tier)
+-            )
++    for t_ev in trusted_context.evidence_items:
++        trusted_ev_map[t_ev.evidence_id] = t_ev
++    for t_g in getattr(trusted_context, "graph_context", []) or []:
++        trusted_triple_set.add(
++            (t_g.source_node_id, t_g.relation_type, t_g.target_node_id, t_g.hop, t_g.confidence_tier)
++        )
+ 
+     serialized_ids: List[str] = []
+     verified_body_ids: List[str] = []
+@@ -265,30 +333,22 @@
+         p_ctx = _normalize_body_field(item.get("context"))
+         has_substantive_body = bool(p_raw.strip() or p_norm.strip() or p_ctx.strip())
+ 
+-        if trusted_context is not None:
+-            t_ev = trusted_ev_map.get(eid)
+-            if t_ev is None:
+-                unexpected_ids.append(eid)
+-                continue
+-            t_raw = _normalize_body_field(getattr(t_ev, "raw_value", None))
+-            t_norm = _normalize_body_field(getattr(t_ev, "normalized_value", None))
+-            t_ctx = _normalize_body_field(getattr(t_ev, "context", None))
+-            exact_body_match = (p_raw == t_raw) and (p_norm == t_norm) and (p_ctx == t_ctx)
+-            if not exact_body_match:
+-                mismatched_body_ids.append(eid)
+-            elif not has_substantive_body:
+-                empty_body_ids.append(eid)
+-            else:
+-                verified_body_ids.append(eid)
++        t_ev = trusted_ev_map.get(eid)
++        if t_ev is None:
++            unexpected_ids.append(eid)
++            continue
++        t_raw = _normalize_body_field(getattr(t_ev, "raw_value", None))
++        t_norm = _normalize_body_field(getattr(t_ev, "normalized_value", None))
++        t_ctx = _normalize_body_field(getattr(t_ev, "context", None))
++        exact_body_match = (p_raw == t_raw) and (p_norm == t_norm) and (p_ctx == t_ctx)
++        if not exact_body_match:
++            mismatched_body_ids.append(eid)
++        elif not has_substantive_body:
++            empty_body_ids.append(eid)
+         else:
+-            if has_substantive_body:
+-                verified_body_ids.append(eid)
+-            else:
+-                empty_body_ids.append(eid)
+-
+-    missing_from_prompt_ids = (
+-        sorted(set(trusted_ev_map.keys()) - set(serialized_ids)) if trusted_context is not None else []
+-    )
++            verified_body_ids.append(eid)
++
++    missing_from_prompt_ids = sorted(set(trusted_ev_map.keys()) - set(serialized_ids))
+ 
+     serialized_triples: List[Dict[str, Any]] = []
+     parsed_triple_set: Set[Tuple[str, str, str, int, str]] = set()
+@@ -309,9 +369,7 @@
+             "confidence_tier": tup[4],
+         })
+ 
+-    context_triple_mismatch = (
+-        trusted_context is not None and parsed_triple_set != trusted_triple_set
+-    )
++    context_triple_mismatch = parsed_triple_set != trusted_triple_set
+ 
+     origin_counts = {"FLAT_ONLY": 0, "KG_ONLY": 0, "DUAL_ORIGIN": 0, "UNKNOWN_ORIGIN": 0}
+     serialized_ids_by_origin: Dict[str, List[str]] = {
+@@ -322,7 +380,7 @@
+     }
+     for eid in serialized_ids:
+         raw_orig = (origin_by_evidence_id or {}).get(eid)
+-        if not raw_orig and trusted_context is not None and eid in trusted_ev_map:
++        if not raw_orig and eid in trusted_ev_map:
+             raw_orig = getattr(trusted_ev_map[eid], "candidate_origin", None)
+         norm_orig = _map_canonical_origin(raw_orig)
+         origin_counts[norm_orig] += 1
+@@ -332,6 +390,7 @@
+         not unexpected_ids
+         and not missing_from_prompt_ids
+         and not mismatched_body_ids
++        and not empty_body_ids
+         and not context_triple_mismatch
+     )
+ 
+
+--- b1/tests/integration/test_wp02a2_lineage_and_attribution.py
++++ b1_r1/tests/integration/test_wp02a2_lineage_and_attribution.py
+@@ -648,3 +648,360 @@
+     assert spec_res.provider_telemetry.invocation_id == "prim-inv-001"
+     assert spec_res.repair_provider_telemetry.invocation_id != "prim-inv-001"
+     assert spec_res.repair_provider_telemetry.invocation_purpose == "REPAIR_DRAFT"
++
++
++def test_r1_03_fail_closed_attribution_negative_controls_and_repair_invocation_binding(
++    test_db_session: Session,
++) -> None:
++    """R1-03 & R1-04: Missing/defaulted/mismatched serialization, invocation, provenance, origin, or support records cannot promote VERIFIED."""
++    from backend.detection_spec.context_assembler import DetectionContextAssembler
++    from backend.detection_spec.detection_spec_validator import DetectionSpecValidator
++    from backend.detection_spec.detection_spec_models import (
++        DetectionLogSource,
++        DetectionSelection,
++        DetectionSpecification,
++        ValidationStatus,
++    )
++    from backend.fusion.evidence_fusion_service import EvidenceFusionService
++    from backend.tickets.enrichment.ticket_enrichment_service import TicketEnrichmentService
++    from backend.tickets.ticket_ingestion_service import TicketIngestionService
++    from backend.tickets.ticket_models import RawSecurityTicketInput
++
++    retriever, kg_svc, grounding = _build_mixed_runtime_setup()
++    n_tk = TicketIngestionService().ingest(
++        RawSecurityTicketInput(source="analyst_manual", page_title="t", raw_text="C2 198.51.100.77", severity="high")
++    )
++    e_tk = TicketEnrichmentService().enrich(n_tk)
++    ret_res = retriever.retrieve_for_ticket(e_tk)
++    kg_res = kg_svc.expand(e_tk, seed_evidence_ids=[r.evidence_id for r in ret_res[:1]])
++    bundle = EvidenceFusionService().fuse(
++        ticket=e_tk,
++        flat_results=ret_res,
++        graph_expansion=kg_res,
++        expansion_stats=kg_res.expansion_stats,
++    )
++    grounding.apply_grounding(bundle, e_tk)
++    ctx = DetectionContextAssembler().assemble(e_tk, bundle)
++
++    spec = DetectionSpecification(
++        spec_version="1.0",
++        ticket_id=e_tk.ticket_id,
++        evidence_bundle_id=bundle.bundle_id,
++        title="Fail-Closed Attribution Test Rule",
++        detection_objective="Detect C2 IP and PowerShell command",
++        attack_techniques=[],
++        log_source=DetectionLogSource(category="network_connection", product="windows", source_evidence_ids=["ev_flat_ip"]),
++        required_fields=["DestinationIp"],
++        selection_conditions=[
++            DetectionSelection(
++                selection_id="sel_1",
++                field="DestinationIp",
++                operator="equals",
++                value="198.51.100.77",
++                evidence_ids=["ev_flat_ip"],
++            )
++        ],
++        filters=[],
++        condition="sel_1",
++        rationale="r",
++        evidence_ids=["ev_flat_ip"],
++    )
++    validator = DetectionSpecValidator()
++    val_status, _, _, field_decisions = validator.validate_detailed(spec, ctx)
++    assert val_status == ValidationStatus.VERIFIED
++    traces = list(validator.last_validation_telemetry.get("criterion_traces", []))
++
++    # NC-1: serialized_evidence_ids=None MUST NOT promote
++    a_none_ser = DetectionSpecValidator.build_evidence_claim_attribution(
++        spec=spec,
++        context=ctx,
++        validation_status=val_status,
++        field_decisions=field_decisions,
++        criterion_traces=traces,
++        serialized_evidence_ids=None,
++        serialized_invocation_id="inv-1",
++        provenance_requirements_satisfied=True,
++    )
++    assert a_none_ser["verified_evidence_ids"] == []
++    assert a_none_ser["unpromoted_evidence_statuses"]["ev_flat_ip"] == "UNTRACEABLE"
++
++    # NC-2: serialized_invocation_id=None MUST NOT promote
++    a_none_inv = DetectionSpecValidator.build_evidence_claim_attribution(
++        spec=spec,
++        context=ctx,
++        validation_status=val_status,
++        field_decisions=field_decisions,
++        criterion_traces=traces,
++        serialized_evidence_ids={"ev_flat_ip"},
++        serialized_invocation_id=None,
++        provenance_requirements_satisfied=True,
++    )
++    assert a_none_inv["verified_evidence_ids"] == []
++    assert a_none_inv["unpromoted_evidence_statuses"]["ev_flat_ip"] == "UNTRACEABLE"
++
++    # NC-3: Default provenance_requirements_satisfied (omitted -> False) MUST NOT promote
++    a_default_prov = DetectionSpecValidator.build_evidence_claim_attribution(
++        spec=spec,
++        context=ctx,
++        validation_status=val_status,
++        field_decisions=field_decisions,
++        criterion_traces=traces,
++        serialized_evidence_ids={"ev_flat_ip"},
++        serialized_invocation_id="inv-1",
++    )
++    assert a_default_prov["provenance_requirements_satisfied"] is False
++    assert a_default_prov["verified_evidence_ids"] == []
++    assert a_default_prov["unpromoted_evidence_statuses"]["ev_flat_ip"] == "PROVENANCE_NOT_SATISFIED"
++
++    # NC-4: Conflicting evidence origin & missing origin MUST NOT promote
++    a_conflict_orig = DetectionSpecValidator.build_evidence_claim_attribution(
++        spec=spec,
++        context=ctx,
++        validation_status=val_status,
++        field_decisions=field_decisions,
++        criterion_traces=traces,
++        evidence_origin_map={"ev_flat_ip": "KG_ONLY"},  # conflicts with context candidate_origin=FLAT
++        serialized_evidence_ids={"ev_flat_ip"},
++        serialized_invocation_id="inv-1",
++        provenance_requirements_satisfied=True,
++    )
++    assert a_conflict_orig["verified_evidence_ids"] == []
++    assert a_conflict_orig["evidence_verdicts"]["ev_flat_ip"]["origin_conflict"] is True
++    assert a_conflict_orig["unpromoted_evidence_statuses"]["ev_flat_ip"] == "NOT_VERIFIABLE"
++
++    # NC-5: Different invocation ID MUST NOT promote
++    a_mismatch_inv = DetectionSpecValidator.build_evidence_claim_attribution(
++        spec=spec,
++        context=ctx,
++        validation_status=val_status,
++        field_decisions=field_decisions,
++        criterion_traces=traces,
++        serialized_evidence_ids={"ev_flat_ip"},
++        serialized_invocation_id="inv-other",
++        expected_invocation_id="inv-expected",
++        provenance_requirements_satisfied=True,
++    )
++    assert a_mismatch_inv["verified_evidence_ids"] == []
++    assert a_mismatch_inv["unpromoted_evidence_statuses"]["ev_flat_ip"] == "UNTRACEABLE"
++
++    # NC-6: Missing per_evidence_support records MUST NOT promote
++    stripped_decisions = [
++        {k: v for k, v in d.items() if k != "per_evidence_support"} for d in field_decisions
++    ]
++    a_no_support = DetectionSpecValidator.build_evidence_claim_attribution(
++        spec=spec,
++        context=ctx,
++        validation_status=val_status,
++        field_decisions=stripped_decisions,
++        criterion_traces=traces,
++        serialized_evidence_ids={"ev_flat_ip"},
++        serialized_invocation_id="inv-1",
++        provenance_requirements_satisfied=True,
++    )
++    assert a_no_support["verified_evidence_ids"] == []
++    assert a_no_support["unpromoted_evidence_statuses"]["ev_flat_ip"] == "NOT_VERIFIABLE"
++
++    # NC-7: Positive control with all 6 conditions satisfied DOES promote ev_flat_ip
++    a_ok = DetectionSpecValidator.build_evidence_claim_attribution(
++        spec=spec,
++        context=ctx,
++        validation_status=val_status,
++        field_decisions=field_decisions,
++        criterion_traces=traces,
++        serialized_evidence_ids={"ev_flat_ip"},
++        serialized_invocation_id="inv-1",
++        expected_invocation_id="inv-1",
++        provenance_requirements_satisfied=True,
++    )
++    assert a_ok["verified_evidence_ids"] == ["ev_flat_ip"]
++    assert a_ok["verified_evidence_ids_by_origin"]["FLAT_ONLY"] == ["ev_flat_ip"]
++
++    # NC-8: End-to-end GenerationWorkflowService binds repair invocation when repair replaces spec, and keeps primary when repair fails parse
++    class _RepairWorkflowService(GenerationWorkflowService):
++        pass
++
++    tk_rep = _seed_ticket(test_db_session, "REP-BIND")
++    from unittest.mock import patch
++    from backend.detection_spec.detection_spec_service import DetectionSpecificationService
++
++    invalid_primary = {
++        "title": "Primary Invalid",
++        "detection_objective": "Detect C2",
++        "attack_techniques": [],
++        "log_source": {"category": "network_connection", "product": "windows", "source_evidence_ids": []},
++        "required_fields": ["UnknownFieldXYZ"],
++        "selection_conditions": [
++            {"selection_id": "s1", "field": "UnknownFieldXYZ", "operator": "equals", "value": "198.51.100.77", "evidence_ids": ["ev_flat_ip"]}
++        ],
++        "filters": [],
++        "condition": "s1",
++        "rationale": "r",
++        "evidence_ids": ["ev_flat_ip"],
++    }
++    valid_repair = {
++        "title": "Repaired Valid Rule",
++        "detection_objective": "Detect 198.51.100.77",
++        "attack_techniques": [],
++        "log_source": {"category": "network_connection", "product": "windows", "source_evidence_ids": []},
++        "required_fields": ["DestinationIp"],
++        "selection_conditions": [
++            {"selection_id": "s1", "field": "DestinationIp", "operator": "equals", "value": "198.51.100.77", "evidence_ids": ["ev_flat_ip"]}
++        ],
++        "filters": [],
++        "condition": "s1",
++        "rationale": "r",
++        "evidence_ids": ["ev_flat_ip"],
++    }
++    orig_gen_spec = DetectionSpecificationService.generate_specification
++
++    def _force_one_repair(self, *args, **kwargs):
++        kwargs["max_repair_attempts"] = 1
++        return orig_gen_spec(self, *args, **kwargs)
++
++    with patch.object(DetectionSpecificationService, "generate_specification", _force_one_repair):
++        dto_rep, _ = _RepairWorkflowService(
++            session=test_db_session,
++            retriever=retriever,
++            graph_service=kg_svc,
++            grounding_adapter=grounding,
++            llm_provider=FakeLLMProvider([invalid_primary, valid_repair]),
++        ).run_generation(ticket_id=tk_rep.id, mode="LIVE_GENERATION")
++
++    assert dto_rep.status == "COMPLETED"
++    steps_rep = {s.stage_name: s for s in dto_rep.steps}
++    d_meta = steps_rep["DRAFT_GENERATED"].step_metadata
++    s_meta = steps_rep["SPEC_VERIFIED"].step_metadata
++    assert d_meta["active_invocation_source"] == "REPAIR_DRAFT"
++    assert d_meta["active_invocation_id"] != d_meta["invocation_id"]
++    assert d_meta["prompt_construction_status"] == "CONSTRUCTED"
++    assert d_meta["prompt_serialization_status"] == "VERIFIED"
++    assert d_meta["envelope_verification_status"] == "NOT_EXERCISED_IN_WORKFLOW"
++    assert d_meta["external_execution_status"] == "NOT_VERIFIED_EXTERNAL"
++    assert s_meta["claim_attribution_result"]["serialized_invocation_id"] == d_meta["active_invocation_id"]
++    assert dto_rep.evidence_lineage["invocations"]["active_invocation_source"] == "REPAIR_DRAFT"
++    assert dto_rep.evidence_lineage["invocations"]["repair"]["replaced_primary_spec"] is True
++    assert dto_rep.evidence_lineage["invocations"]["primary"]["citation_status"] == "SUPERSEDED_BY_REPAIR"
++
++    # NC-9: When repair returns malformed JSON and primary draft is kept, attribution stays bound to PRIMARY invocation!
++    tk_rep_fail = _seed_ticket(test_db_session, "REP-KEEP-PRIM")
++    with patch.object(DetectionSpecificationService, "generate_specification", _force_one_repair):
++        dto_rep_keep, _ = _RepairWorkflowService(
++            session=test_db_session,
++            retriever=retriever,
++            graph_service=kg_svc,
++            grounding_adapter=grounding,
++            llm_provider=FakeLLMProvider([invalid_primary, "{not valid repair json"]),
++        ).run_generation(ticket_id=tk_rep_fail.id, mode="LIVE_GENERATION")
++
++    assert dto_rep_keep.status == "FAILED"  # NEEDS_REVISION fails hard gate
++    d_keep_meta = {s.stage_name: s for s in dto_rep_keep.steps}["DRAFT_GENERATED"].step_metadata
++    s_keep_meta = {s.stage_name: s for s in dto_rep_keep.steps}["SPEC_VERIFIED"].step_metadata
++    assert d_keep_meta["active_invocation_source"] == "PRIMARY_DRAFT"
++    assert d_keep_meta["active_invocation_id"] == d_keep_meta["invocation_id"]
++    assert s_keep_meta["claim_attribution_result"]["serialized_invocation_id"] == d_keep_meta["invocation_id"]
++    assert s_keep_meta["claim_attribution_result"]["verified_evidence_ids"] == []
++    assert dto_rep_keep.evidence_lineage["invocations"]["active_invocation_source"] == "PRIMARY_DRAFT"
++    assert dto_rep_keep.evidence_lineage["invocations"]["repair"]["replaced_primary_spec"] is False
++
++    # NC-10: Missing origin (UNKNOWN_ORIGIN) MUST NOT promote even when all other fields hold
++    ctx_unknown_orig = ctx.model_copy(deep=True)
++    ctx_unknown_orig.evidence_items[0].candidate_origin = None
++    a_unk_orig = DetectionSpecValidator.build_evidence_claim_attribution(
++        spec=spec,
++        context=ctx_unknown_orig,
++        validation_status=val_status,
++        field_decisions=field_decisions,
++        criterion_traces=traces,
++        evidence_origin_map=None,
++        serialized_evidence_ids={"ev_flat_ip"},
++        serialized_invocation_id="inv-1",
++        expected_invocation_id="inv-1",
++        provenance_requirements_satisfied=True,
++    )
++    assert a_unk_orig["verified_evidence_ids"] == []
++    assert a_unk_orig["unpromoted_evidence_statuses"]["ev_flat_ip"] == "NOT_VERIFIABLE"
++
++
++def test_r1_02_version_aware_b1_ablation_and_zero_contribution_contract(
++    test_db_session: Session,
++) -> None:
++    """R1-02: Separate version-aware B1 regression tests replacing silent assumptions about 0-KG legacy behavior."""
++    from pathlib import Path
++    from backend.application.integration.research_runtime_factory import ResearchRuntimeFactory
++    from backend.application.research_trace.ablation_runner import AblationRunner
++    from scripts.security_event_adapter import SimulatorEvent, adapt_event_to_ticket_request
++    from tests.integration.conftest import ControlledTestLLMProvider
++
++    repo_root = ResearchRuntimeFactory.resolve_repo_root()
++    fixture_path = repo_root / "scripts" / "fixtures" / "security_events" / "case_01_powershell_encoded.json"
++    event_dict = json.loads(fixture_path.read_text(encoding="utf-8"))
++    sim_event = SimulatorEvent.from_dict(event_dict)
++    ticket_req = adapt_event_to_ticket_request(sim_event, ticket_id="TICKET-R1-02-B1-AWARE")
++
++    tk = SecurityTicketRecord(
++        id="ticket-r1-02-aware-001",
++        ticket_id=ticket_req["ticket_id"],
++        title=ticket_req["title"],
++        severity=ticket_req["severity"],
++        status="INGESTED",
++        raw_content=ticket_req["raw_content"],
++        raw_hash=hashlib.sha256(ticket_req["raw_content"].encode("utf-8")).hexdigest(),
++        observables=[],
++        quality_gate_result={},
++    )
++    test_db_session.add(tk)
++    test_db_session.commit()
++
++    runner = AblationRunner(
++        session=test_db_session,
++        llm_provider=ControlledTestLLMProvider(model_identifier="controlled-deterministic-v1"),
++    )
++    cmp = runner.run_ablation(tk, experiment_id="EXP-R1-02-VERSION-AWARE")
++    diff = cmp.evidence_difference
++    trace_flat = runner.trace_service.build_trace(cmp.flat_run_id)
++    trace_kg = runner.trace_service.build_trace(cmp.kg_run_id)
++
++    # 1. Identical upstream flat retrieval
++    assert diff["upstream_retrieval_identical"] is True
++    assert [i.evidence_id for i in trace_flat.retrieval.evidence_items] == [
++        i.evidence_id for i in trace_kg.retrieval.evidence_items
++    ]
++    # 2. Zero KG contamination in FLAT arm
++    assert cmp.flat_metrics.kg_candidate_count == 0
++    assert cmp.flat_metrics.kg_path_count == 0
++    assert trace_flat.context.kg_triples_injected_count == 0
++    assert trace_flat.graph_triple_lineage["SERIALIZED"]["count"] == 0
++    # 3. Legitimate KG-only evidence admission and bounded serialized triple accounting in KG arm
++    assert diff["kg_only_fusion_evidence_count"] >= 1
++    assert trace_kg.context.kg_triples_injected_count == 10
++    assert trace_kg.graph_triple_lineage["SERIALIZED"]["count"] == 10
++    assert trace_kg.evidence_lineage["SERIALIZED"]["verification_status"] == "VERIFIED"
++    # 4. Excluded candidates never appear in INCLUDED/SERIALIZED/VERIFIED
++    excluded_ids = {
++        c.get("evidence_id")
++        for c in (trace_kg.evidence_lineage["SELECTED"].get("excluded_candidates") or [])
++        if isinstance(c, dict)
++    }
++    assert excluded_ids.isdisjoint(set(trace_kg.evidence_lineage["INCLUDED"]["evidence_ids"]))
++    assert excluded_ids.isdisjoint(set(trace_kg.evidence_lineage["SERIALIZED"]["evidence_ids"]))
++    assert excluded_ids.isdisjoint(set(trace_kg.evidence_lineage["VERIFIED"]["verified_evidence_ids"]))
++
++    # 5. Genuine zero-contribution KG_ASSISTED arm when KG yields 0 expansions keeps assigned architecture cleanly
++    from backend.application.integration.research_runtime_factory import ResearchRuntimeContainer
++    empty_rg = RuntimeKnowledgeGraph(nodes={}, edges={})
++    empty_runtime = ResearchRuntimeContainer(
++        retriever=runner.runtime.retriever,
++        graph_service=GraphExpansionService(empty_rg),
++        grounding_adapter=runner.runtime.grounding_adapter,
++    )
++    zero_runner = AblationRunner(
++        session=test_db_session,
++        runtime=empty_runtime,
++        llm_provider=ControlledTestLLMProvider(model_identifier="controlled-deterministic-v1"),
++    )
++    zero_cmp = zero_runner.run_ablation(tk, experiment_id="EXP-R1-02-GENUINE-ZERO-KG")
++    trace_zero_kg = zero_runner.trace_service.build_trace(zero_cmp.kg_run_id)
++    assert trace_zero_kg.generation_architecture == "KG_ASSISTED"
++    assert zero_cmp.evidence_difference["kg_only_fusion_evidence_count"] == 0
++    assert trace_zero_kg.context.kg_triples_injected_count == 0
++    assert trace_zero_kg.graph_triple_lineage["SERIALIZED"]["count"] == 0
+
+--- b1/tests/unit/test_wp02a2_prompt_exposure_verifier.py
++++ b1_r1/tests/unit/test_wp02a2_prompt_exposure_verifier.py
+@@ -308,3 +308,73 @@
+     assert full_cmp["added_evidence_ids"] == ["ev_kg_2"]
+     assert full_cmp["has_new_evidence_exposure"] is True
+     assert full_cmp["has_relational_exposure"] is True
++
++
++def test_r1_04_graph_triple_duplicates_missing_trusted_ctx_and_empty_bodies_fail_closed() -> None:
++    """R1-04: Duplicate/conflicting graph triples, missing trusted context, empty/altered bodies, and invocation mismatches fail closed."""
++    ctx = _sample_context(with_kg_item=True, with_triple=True)
++    sys_p, usr_p = DetectionPromptBuilder.build_prompt(ctx)
++
++    # 1. Missing trusted_context fails closed (never VERIFIED)
++    r_no_ctx = verify_serialized_prompt_exposure(system_prompt=sys_p, user_prompt=usr_p, trusted_context=None)
++    assert r_no_ctx["verification_status"] == "FAILED_MISSING_TRUSTED_CONTEXT"
++    assert r_no_ctx["error_code"] == "MISSING_TRUSTED_CONTEXT"
++    assert r_no_ctx["prompt_serialized_evidence_ids"] == []
++
++    # 2. Envelope verification with missing trusted_context also fails closed
++    env_no_ctx = verify_provider_outbound_envelope(
++        provider_vendor="gemini",
++        envelope={"system_instruction": {"parts": [{"text": sys_p}]}, "contents": [{"parts": [{"text": usr_p}]}]},
++        expected_system_prompt=sys_p,
++        expected_user_prompt=usr_p,
++        trusted_context=None,
++    )
++    assert env_no_ctx["envelope_verified"] is False
++    assert env_no_ctx["prompt_exposure_check"]["verification_status"] == "FAILED_MISSING_TRUSTED_CONTEXT"
++
++    # 3. Exact duplicate graph triple inside <UNTRUSTED_SECURITY_DATA> fails closed
++    parsed = extract_untrusted_security_data_block(usr_p)["parsed"]
++    dup_triple_payload = json.loads(json.dumps(parsed))
++    dup_triple_payload["graph_context"].append(dict(dup_triple_payload["graph_context"][0]))
++    dup_triple_prompt = f"<UNTRUSTED_SECURITY_DATA>\n{json.dumps(dup_triple_payload)}\n</UNTRUSTED_SECURITY_DATA>"
++    r_dup_tr = verify_serialized_prompt_exposure(system_prompt=sys_p, user_prompt=dup_triple_prompt, trusted_context=ctx)
++    assert r_dup_tr["verification_status"] == "FAILED_INVALID_PROMPT_BLOCK"
++    assert r_dup_tr["error_code"] == "DUPLICATE_GRAPH_TRIPLE"
++
++    # 4. Conflicting duplicate graph triple (same src/rel/dst, altered hop/confidence_tier) fails closed
++    conf_triple_payload = json.loads(json.dumps(parsed))
++    altered_triple = dict(conf_triple_payload["graph_context"][0])
++    altered_triple["hop"] = 2
++    conf_triple_payload["graph_context"].append(altered_triple)
++    conf_triple_prompt = f"<UNTRUSTED_SECURITY_DATA>\n{json.dumps(conf_triple_payload)}\n</UNTRUSTED_SECURITY_DATA>"
++    r_conf_tr = verify_serialized_prompt_exposure(system_prompt=sys_p, user_prompt=conf_triple_prompt, trusted_context=ctx)
++    assert r_conf_tr["verification_status"] == "FAILED_INVALID_PROMPT_BLOCK"
++    assert r_conf_tr["error_code"] == "CONFLICTING_DUPLICATE_GRAPH_TRIPLE"
++
++    # 5. Altered body fails exact body match; empty body fails verification
++    alt_payload = json.loads(json.dumps(parsed))
++    alt_payload["evidence_items"][0]["raw_value"] = "999.999.999.999"
++    alt_prompt = f"<UNTRUSTED_SECURITY_DATA>\n{json.dumps(alt_payload)}\n</UNTRUSTED_SECURITY_DATA>"
++    r_alt = verify_serialized_prompt_exposure(system_prompt=sys_p, user_prompt=alt_prompt, trusted_context=ctx)
++    assert r_alt["verification_status"] == "FAILED_CONTEXT_MISMATCH"
++    assert "ev_flat_1" in r_alt["prompt_mismatched_body_ids"]
++
++    empty_ctx = _sample_context()
++    empty_ctx.evidence_items[0].raw_value = ""
++    empty_ctx.evidence_items[0].normalized_value = ""
++    empty_ctx.evidence_items[0].context = "   "
++    s_emp, u_emp = DetectionPromptBuilder.build_prompt(empty_ctx)
++    r_emp = verify_serialized_prompt_exposure(system_prompt=s_emp, user_prompt=u_emp, trusted_context=empty_ctx)
++    assert r_emp["verification_status"] == "FAILED_CONTEXT_MISMATCH"
++    assert "ev_flat_1" in r_emp["prompt_empty_body_ids"]
++
++    # 6. Invocation correlation mismatch fails closed
++    r_inv_mis = verify_serialized_prompt_exposure(
++        system_prompt=sys_p,
++        user_prompt=usr_p,
++        trusted_context=ctx,
++        expected_invocation_id="inv-expected-1",
++        observed_invocation_id="inv-other-2",
++    )
++    assert r_inv_mis["verification_status"] == "FAILED_INVOCATION_MISMATCH"
++    assert r_inv_mis["error_code"] == "INVOCATION_CORRELATION_MISMATCH"

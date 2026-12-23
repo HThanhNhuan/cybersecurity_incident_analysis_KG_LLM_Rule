@@ -1,0 +1,37 @@
+{
+  "schema_version": "task03j_e_brgdg_v1",
+  "logsource_category": "process_creation",
+  "original_incident_objective": "BITSAdmin Remote File Transfer Execution: Observed bitsadmin.exe transfer downloading remote script to Temp.",
+  "extraction_completeness_status": "DETERMINISTIC_HINTS_COMPLETE",
+  "requirements": [
+    {
+      "requirement_id": "REQ_01",
+      "role": "ACTOR",
+      "source_text_span": "bitsadmin.exe",
+      "observed_evidence_refs": [
+        "obs-pub01_gen_01"
+      ],
+      "expected_telemetry_semantics": "process_creation:Image:endswith_or_contains:bitsadmin.exe",
+      "modality": "GLOBAL_REQUIRED",
+      "uncertainty_status": "EXPLICIT",
+      "explanation_and_limitations": "Entailed by authorized observation facts.",
+      "alternative_group_id": null
+    },
+    {
+      "requirement_id": "REQ_02",
+      "role": "ACTION",
+      "source_text_span": "transfer",
+      "observed_evidence_refs": [
+        "obs-pub01_gen_01"
+      ],
+      "expected_telemetry_semantics": "process_creation:commandline:contains:transfer",
+      "modality": "GLOBAL_REQUIRED",
+      "uncertainty_status": "EXPLICIT",
+      "explanation_and_limitations": "Action/behavior keyword present in ticket and entailed in authorized observation.",
+      "alternative_group_id": null
+    }
+  ],
+  "alternative_groups": [],
+  "unmatched_clauses": [],
+  "extraction_limitations": []
+}

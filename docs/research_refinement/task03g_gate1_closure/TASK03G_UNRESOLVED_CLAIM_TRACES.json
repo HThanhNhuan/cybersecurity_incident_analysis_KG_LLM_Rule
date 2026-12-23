@@ -1,0 +1,1129 @@
+{
+  "task": "TASK03G_UNRESOLVED_CLAIM_TRACES",
+  "count": 18,
+  "traces": [
+    {
+      "case_id": "pub_04_otrf_psh_httplistener",
+      "case_role": "POSITIVE_CASE",
+      "config": "M2_A",
+      "original_incident_objective": "Observed powershell.exe issuing DNS query for WORKSTATION5 during HTTP listener setup.",
+      "selected_witness_predicates": [],
+      "exact_unresolved_claims": [],
+      "available_canonical_candidates": [
+        {
+          "canonical_candidate_id": "canon_c5d3a20ac026",
+          "predicate": "Image endswith \\powershell.exe",
+          "observed_source_ref": "obs-pub04_gen_01",
+          "supporting_reference_ids": [
+            "relationship--3b02e08d-f6fe-4d7b-907d-e8c6534f9a98",
+            "analytic:AN1121"
+          ]
+        }
+      ],
+      "observation_support_witnesses": null,
+      "reference_support_witnesses": null,
+      "actual_rejection_reason": "EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED",
+      "failure_category": "GRAMMAR_OR_LOGSOURCE_UNSUPPORTED"
+    },
+    {
+      "case_id": "pub_04_otrf_psh_httplistener",
+      "case_role": "POSITIVE_CASE",
+      "config": "M3",
+      "original_incident_objective": "Observed powershell.exe issuing DNS query for WORKSTATION5 during HTTP listener setup.",
+      "selected_witness_predicates": [],
+      "exact_unresolved_claims": [],
+      "available_canonical_candidates": [
+        {
+          "canonical_candidate_id": "canon_c5d3a20ac026",
+          "predicate": "Image endswith \\powershell.exe",
+          "observed_source_ref": "obs-pub04_gen_01",
+          "supporting_reference_ids": [
+            "relationship--3b02e08d-f6fe-4d7b-907d-e8c6534f9a98",
+            "analytic:AN1121"
+          ]
+        }
+      ],
+      "observation_support_witnesses": null,
+      "reference_support_witnesses": null,
+      "actual_rejection_reason": "EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED",
+      "failure_category": "GRAMMAR_OR_LOGSOURCE_UNSUPPORTED"
+    },
+    {
+      "case_id": "pub_04_otrf_psh_httplistener",
+      "case_role": "POSITIVE_CASE",
+      "config": "M2_B",
+      "original_incident_objective": "Observed powershell.exe issuing DNS query for WORKSTATION5 during HTTP listener setup.",
+      "selected_witness_predicates": [],
+      "exact_unresolved_claims": [],
+      "available_canonical_candidates": [
+        {
+          "canonical_candidate_id": "canon_c5d3a20ac026",
+          "predicate": "Image endswith \\powershell.exe",
+          "observed_source_ref": "obs-pub04_gen_01",
+          "supporting_reference_ids": [
+            "relationship--3b02e08d-f6fe-4d7b-907d-e8c6534f9a98",
+            "analytic:AN1121"
+          ]
+        }
+      ],
+      "observation_support_witnesses": null,
+      "reference_support_witnesses": null,
+      "actual_rejection_reason": "EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED",
+      "failure_category": "GRAMMAR_OR_LOGSOURCE_UNSUPPORTED"
+    },
+    {
+      "case_id": "pub_08_splunk_rundll32_temp_dll",
+      "case_role": "POSITIVE_CASE",
+      "config": "M2_A",
+      "original_incident_objective": "Observed rundll32.exe loading tmp12345.dll from AppData\\Local\\Temp.",
+      "selected_witness_predicates": [
+        "Image:endswith:\\rundll32.exe",
+        "CommandLine:contains:.dll"
+      ],
+      "exact_unresolved_claims": [
+        "tmp12345.dll"
+      ],
+      "available_canonical_candidates": [
+        {
+          "canonical_candidate_id": "canon_c1797e9b62d1",
+          "predicate": "Image endswith \\rundll32.exe",
+          "observed_source_ref": "obs-pub08_gen_01",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1218.011",
+            "831e4f66-5f84-553f-a5ce-b09e9a4aeded",
+            "relationship--9088b52e-8e07-4fd4-ac80-66df7f877adf",
+            "relationship--cc2dd0db-3679-4b14-b9a1-4aff659e2c4a",
+            "relationship--063ed9e5-4acd-47b4-a169-0ca40ef95025",
+            "relationship--ced15447-281b-4d92-941e-b5df9747a3d5",
+            "relationship--57597bcb-9cbc-49d4-adfb-fb4c0fe6090e",
+            "analytic:AN1308",
+            "relationship--27ccf817-33de-4d85-85e5-851f82e835e4",
+            "relationship--ea11624f-1025-46a9-820b-0b87866f534d",
+            "relationship--8d9f1d6f-2ac8-4346-9810-c0a8582f3e2e",
+            "relationship--502058a1-d9ea-42ec-af45-3b2bf152092d"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_f32ef56c90bf",
+          "predicate": "CommandLine contains .dll",
+          "observed_source_ref": "obs-pub08_gen_01",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1218.011",
+            "relationship--9088b52e-8e07-4fd4-ac80-66df7f877adf",
+            "relationship--57597bcb-9cbc-49d4-adfb-fb4c0fe6090e",
+            "analytic:AN1308",
+            "relationship--ea11624f-1025-46a9-820b-0b87866f534d"
+          ]
+        }
+      ],
+      "observation_support_witnesses": "obs-pub08_gen_01",
+      "reference_support_witnesses": [
+        [
+          "entity:attack_technique:T1218.011",
+          "831e4f66-5f84-553f-a5ce-b09e9a4aeded",
+          "relationship--9088b52e-8e07-4fd4-ac80-66df7f877adf",
+          "relationship--cc2dd0db-3679-4b14-b9a1-4aff659e2c4a",
+          "relationship--063ed9e5-4acd-47b4-a169-0ca40ef95025",
+          "relationship--ced15447-281b-4d92-941e-b5df9747a3d5",
+          "relationship--57597bcb-9cbc-49d4-adfb-fb4c0fe6090e",
+          "analytic:AN1308",
+          "relationship--27ccf817-33de-4d85-85e5-851f82e835e4",
+          "relationship--ea11624f-1025-46a9-820b-0b87866f534d",
+          "relationship--8d9f1d6f-2ac8-4346-9810-c0a8582f3e2e",
+          "relationship--502058a1-d9ea-42ec-af45-3b2bf152092d"
+        ],
+        [
+          "entity:attack_technique:T1218.011",
+          "relationship--9088b52e-8e07-4fd4-ac80-66df7f877adf",
+          "relationship--57597bcb-9cbc-49d4-adfb-fb4c0fe6090e",
+          "analytic:AN1308",
+          "relationship--ea11624f-1025-46a9-820b-0b87866f534d"
+        ]
+      ],
+      "actual_rejection_reason": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW: ['tmp12345.dll']",
+      "failure_category": "INDICATOR_ABSENT_FROM_GROUNDED_CANDIDATES"
+    },
+    {
+      "case_id": "pub_08_splunk_rundll32_temp_dll",
+      "case_role": "POSITIVE_CASE",
+      "config": "M3",
+      "original_incident_objective": "Observed rundll32.exe loading tmp12345.dll from AppData\\Local\\Temp.",
+      "selected_witness_predicates": [
+        "Image:endswith:\\rundll32.exe",
+        "CommandLine:contains:.dll"
+      ],
+      "exact_unresolved_claims": [
+        "tmp12345.dll"
+      ],
+      "available_canonical_candidates": [
+        {
+          "canonical_candidate_id": "canon_c1797e9b62d1",
+          "predicate": "Image endswith \\rundll32.exe",
+          "observed_source_ref": "obs-pub08_gen_01",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1218.011",
+            "831e4f66-5f84-553f-a5ce-b09e9a4aeded",
+            "relationship--9088b52e-8e07-4fd4-ac80-66df7f877adf",
+            "relationship--cc2dd0db-3679-4b14-b9a1-4aff659e2c4a",
+            "relationship--063ed9e5-4acd-47b4-a169-0ca40ef95025",
+            "relationship--ced15447-281b-4d92-941e-b5df9747a3d5",
+            "relationship--57597bcb-9cbc-49d4-adfb-fb4c0fe6090e",
+            "analytic:AN1308",
+            "relationship--27ccf817-33de-4d85-85e5-851f82e835e4",
+            "relationship--ea11624f-1025-46a9-820b-0b87866f534d",
+            "relationship--8d9f1d6f-2ac8-4346-9810-c0a8582f3e2e",
+            "relationship--502058a1-d9ea-42ec-af45-3b2bf152092d",
+            "analytic:AN0012"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_f32ef56c90bf",
+          "predicate": "CommandLine contains .dll",
+          "observed_source_ref": "obs-pub08_gen_01",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1218.011",
+            "relationship--9088b52e-8e07-4fd4-ac80-66df7f877adf",
+            "relationship--57597bcb-9cbc-49d4-adfb-fb4c0fe6090e",
+            "analytic:AN1308",
+            "relationship--ea11624f-1025-46a9-820b-0b87866f534d"
+          ]
+        }
+      ],
+      "observation_support_witnesses": "obs-pub08_gen_01",
+      "reference_support_witnesses": [
+        [
+          "entity:attack_technique:T1218.011",
+          "831e4f66-5f84-553f-a5ce-b09e9a4aeded",
+          "relationship--9088b52e-8e07-4fd4-ac80-66df7f877adf",
+          "relationship--cc2dd0db-3679-4b14-b9a1-4aff659e2c4a",
+          "relationship--063ed9e5-4acd-47b4-a169-0ca40ef95025",
+          "relationship--ced15447-281b-4d92-941e-b5df9747a3d5",
+          "relationship--57597bcb-9cbc-49d4-adfb-fb4c0fe6090e",
+          "analytic:AN1308",
+          "relationship--27ccf817-33de-4d85-85e5-851f82e835e4",
+          "relationship--ea11624f-1025-46a9-820b-0b87866f534d",
+          "relationship--8d9f1d6f-2ac8-4346-9810-c0a8582f3e2e",
+          "relationship--502058a1-d9ea-42ec-af45-3b2bf152092d",
+          "analytic:AN0012"
+        ],
+        [
+          "entity:attack_technique:T1218.011",
+          "relationship--9088b52e-8e07-4fd4-ac80-66df7f877adf",
+          "relationship--57597bcb-9cbc-49d4-adfb-fb4c0fe6090e",
+          "analytic:AN1308",
+          "relationship--ea11624f-1025-46a9-820b-0b87866f534d"
+        ]
+      ],
+      "actual_rejection_reason": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW: ['tmp12345.dll']",
+      "failure_category": "INDICATOR_ABSENT_FROM_GROUNDED_CANDIDATES"
+    },
+    {
+      "case_id": "pub_08_splunk_rundll32_temp_dll",
+      "case_role": "POSITIVE_CASE",
+      "config": "M2_B",
+      "original_incident_objective": "Observed rundll32.exe loading tmp12345.dll from AppData\\Local\\Temp.",
+      "selected_witness_predicates": [
+        "Image:endswith:\\rundll32.exe",
+        "CommandLine:contains:.dll"
+      ],
+      "exact_unresolved_claims": [
+        "tmp12345.dll"
+      ],
+      "available_canonical_candidates": [
+        {
+          "canonical_candidate_id": "canon_c1797e9b62d1",
+          "predicate": "Image endswith \\rundll32.exe",
+          "observed_source_ref": "obs-pub08_gen_01",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1218.011",
+            "831e4f66-5f84-553f-a5ce-b09e9a4aeded",
+            "relationship--9088b52e-8e07-4fd4-ac80-66df7f877adf",
+            "relationship--cc2dd0db-3679-4b14-b9a1-4aff659e2c4a",
+            "relationship--063ed9e5-4acd-47b4-a169-0ca40ef95025",
+            "relationship--ced15447-281b-4d92-941e-b5df9747a3d5",
+            "relationship--57597bcb-9cbc-49d4-adfb-fb4c0fe6090e",
+            "analytic:AN1308",
+            "relationship--27ccf817-33de-4d85-85e5-851f82e835e4",
+            "relationship--ea11624f-1025-46a9-820b-0b87866f534d",
+            "relationship--8d9f1d6f-2ac8-4346-9810-c0a8582f3e2e",
+            "relationship--502058a1-d9ea-42ec-af45-3b2bf152092d",
+            "relationship--ac43f0bd-db6c-4000-8efe-7f33520780d9",
+            "relationship--d4e351be-ccdc-4c51-a52a-b4d6a55cbeca"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_f32ef56c90bf",
+          "predicate": "CommandLine contains .dll",
+          "observed_source_ref": "obs-pub08_gen_01",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1218.011",
+            "relationship--9088b52e-8e07-4fd4-ac80-66df7f877adf",
+            "relationship--57597bcb-9cbc-49d4-adfb-fb4c0fe6090e",
+            "analytic:AN1308",
+            "relationship--ea11624f-1025-46a9-820b-0b87866f534d"
+          ]
+        }
+      ],
+      "observation_support_witnesses": "obs-pub08_gen_01",
+      "reference_support_witnesses": [
+        [
+          "entity:attack_technique:T1218.011",
+          "831e4f66-5f84-553f-a5ce-b09e9a4aeded",
+          "relationship--9088b52e-8e07-4fd4-ac80-66df7f877adf",
+          "relationship--cc2dd0db-3679-4b14-b9a1-4aff659e2c4a",
+          "relationship--063ed9e5-4acd-47b4-a169-0ca40ef95025",
+          "relationship--ced15447-281b-4d92-941e-b5df9747a3d5",
+          "relationship--57597bcb-9cbc-49d4-adfb-fb4c0fe6090e",
+          "analytic:AN1308",
+          "relationship--27ccf817-33de-4d85-85e5-851f82e835e4",
+          "relationship--ea11624f-1025-46a9-820b-0b87866f534d",
+          "relationship--8d9f1d6f-2ac8-4346-9810-c0a8582f3e2e",
+          "relationship--502058a1-d9ea-42ec-af45-3b2bf152092d",
+          "relationship--ac43f0bd-db6c-4000-8efe-7f33520780d9",
+          "relationship--d4e351be-ccdc-4c51-a52a-b4d6a55cbeca"
+        ],
+        [
+          "entity:attack_technique:T1218.011",
+          "relationship--9088b52e-8e07-4fd4-ac80-66df7f877adf",
+          "relationship--57597bcb-9cbc-49d4-adfb-fb4c0fe6090e",
+          "analytic:AN1308",
+          "relationship--ea11624f-1025-46a9-820b-0b87866f534d"
+        ]
+      ],
+      "actual_rejection_reason": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW: ['tmp12345.dll']",
+      "failure_category": "INDICATOR_ABSENT_FROM_GROUNDED_CANDIDATES"
+    },
+    {
+      "case_id": "syn_03_regsvr32_squiblydoo",
+      "case_role": "POSITIVE_CASE",
+      "config": "M2_A",
+      "original_incident_objective": "Inert synthetic scenario: regsvr32.exe loading remote scriptlet via scrobj.dll.",
+      "selected_witness_predicates": [
+        "Image:endswith:\\regsvr32.exe",
+        "CommandLine:contains:/i"
+      ],
+      "exact_unresolved_claims": [
+        "scrobj.dll"
+      ],
+      "available_canonical_candidates": [
+        {
+          "canonical_candidate_id": "canon_8aa12a1fa7a9",
+          "predicate": "Image endswith \\regsvr32.exe",
+          "observed_source_ref": "obs-syn03_gen_01",
+          "supporting_reference_ids": [
+            "analytic:AN0785",
+            "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828",
+            "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6",
+            "relationship--6246955e-05ae-4bd8-8ac7-c02447634486",
+            "entity:attack_technique:T1218.010",
+            "relationship--b3cb9975-adb2-422c-a8b3-0b1ea230d4e4",
+            "relationship--ee56e02a-67c0-4c26-b643-7569de421298",
+            "relationship--3b947696-f88a-4e6b-b408-b9f91c3cecdf",
+            "relationship--dfed3236-eb97-4a56-9325-1fb3d1c12ba4",
+            "relationship--3283d0a8-5cd2-4548-a3bd-657d51684cd9",
+            "relationship--d95285f5-803c-4eaf-977e-b221bd41f4d2",
+            "relationship--cca195e2-b748-4881-b2bf-e6b3b993b460"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_1e890ec226fe",
+          "predicate": "CommandLine contains /i",
+          "observed_source_ref": "obs-syn03_gen_01",
+          "supporting_reference_ids": [
+            "analytic:AN0785",
+            "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_74c11d3ae249",
+          "predicate": "CommandLine contains /u",
+          "observed_source_ref": "obs-syn03_gen_01",
+          "supporting_reference_ids": [
+            "analytic:AN0785"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_cd31bf280d67",
+          "predicate": "CommandLine contains /s",
+          "observed_source_ref": "obs-syn03_gen_01",
+          "supporting_reference_ids": [
+            "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828",
+            "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_73750be574d2",
+          "predicate": "CommandLine contains .dll",
+          "observed_source_ref": "obs-syn03_gen_01",
+          "supporting_reference_ids": [
+            "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_987f71e76e33",
+          "predicate": "CommandLine contains .sct",
+          "observed_source_ref": "obs-syn03_gen_01",
+          "supporting_reference_ids": [
+            "relationship--6246955e-05ae-4bd8-8ac7-c02447634486"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_59e8ae750143",
+          "predicate": "Image endswith \\regsvr32.exe",
+          "observed_source_ref": "obs-syn03_gen_02",
+          "supporting_reference_ids": [
+            "analytic:AN0785",
+            "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828",
+            "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6",
+            "relationship--6246955e-05ae-4bd8-8ac7-c02447634486",
+            "entity:attack_technique:T1218.010",
+            "relationship--b3cb9975-adb2-422c-a8b3-0b1ea230d4e4",
+            "relationship--ee56e02a-67c0-4c26-b643-7569de421298",
+            "relationship--3b947696-f88a-4e6b-b408-b9f91c3cecdf",
+            "relationship--dfed3236-eb97-4a56-9325-1fb3d1c12ba4",
+            "relationship--3283d0a8-5cd2-4548-a3bd-657d51684cd9",
+            "relationship--d95285f5-803c-4eaf-977e-b221bd41f4d2",
+            "relationship--cca195e2-b748-4881-b2bf-e6b3b993b460"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_bd63c641e79d",
+          "predicate": "CommandLine contains /i",
+          "observed_source_ref": "obs-syn03_gen_02",
+          "supporting_reference_ids": [
+            "analytic:AN0785",
+            "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_993eb6d6e121",
+          "predicate": "CommandLine contains /u",
+          "observed_source_ref": "obs-syn03_gen_02",
+          "supporting_reference_ids": [
+            "analytic:AN0785"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_ee06d5d5cd0c",
+          "predicate": "CommandLine contains /s",
+          "observed_source_ref": "obs-syn03_gen_02",
+          "supporting_reference_ids": [
+            "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828",
+            "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_be7cf2a84fa3",
+          "predicate": "CommandLine contains .dll",
+          "observed_source_ref": "obs-syn03_gen_02",
+          "supporting_reference_ids": [
+            "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_efe138ac00e1",
+          "predicate": "CommandLine contains .sct",
+          "observed_source_ref": "obs-syn03_gen_02",
+          "supporting_reference_ids": [
+            "relationship--6246955e-05ae-4bd8-8ac7-c02447634486"
+          ]
+        }
+      ],
+      "observation_support_witnesses": "obs-syn03_gen_01",
+      "reference_support_witnesses": [
+        [
+          "analytic:AN0785",
+          "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828",
+          "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6",
+          "relationship--6246955e-05ae-4bd8-8ac7-c02447634486",
+          "entity:attack_technique:T1218.010",
+          "relationship--b3cb9975-adb2-422c-a8b3-0b1ea230d4e4",
+          "relationship--ee56e02a-67c0-4c26-b643-7569de421298",
+          "relationship--3b947696-f88a-4e6b-b408-b9f91c3cecdf",
+          "relationship--dfed3236-eb97-4a56-9325-1fb3d1c12ba4",
+          "relationship--3283d0a8-5cd2-4548-a3bd-657d51684cd9",
+          "relationship--d95285f5-803c-4eaf-977e-b221bd41f4d2",
+          "relationship--cca195e2-b748-4881-b2bf-e6b3b993b460"
+        ],
+        [
+          "analytic:AN0785",
+          "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828"
+        ]
+      ],
+      "actual_rejection_reason": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW: ['scrobj.dll']",
+      "failure_category": "INDICATOR_ABSENT_FROM_GROUNDED_CANDIDATES"
+    },
+    {
+      "case_id": "syn_03_regsvr32_squiblydoo",
+      "case_role": "POSITIVE_CASE",
+      "config": "M3",
+      "original_incident_objective": "Inert synthetic scenario: regsvr32.exe loading remote scriptlet via scrobj.dll.",
+      "selected_witness_predicates": [
+        "Image:endswith:\\regsvr32.exe",
+        "CommandLine:contains:/i"
+      ],
+      "exact_unresolved_claims": [
+        "scrobj.dll"
+      ],
+      "available_canonical_candidates": [
+        {
+          "canonical_candidate_id": "canon_8aa12a1fa7a9",
+          "predicate": "Image endswith \\regsvr32.exe",
+          "observed_source_ref": "obs-syn03_gen_01",
+          "supporting_reference_ids": [
+            "analytic:AN0785",
+            "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828",
+            "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6",
+            "relationship--6246955e-05ae-4bd8-8ac7-c02447634486",
+            "entity:attack_technique:T1218.010",
+            "relationship--b3cb9975-adb2-422c-a8b3-0b1ea230d4e4",
+            "relationship--ee56e02a-67c0-4c26-b643-7569de421298",
+            "relationship--3b947696-f88a-4e6b-b408-b9f91c3cecdf",
+            "relationship--dfed3236-eb97-4a56-9325-1fb3d1c12ba4",
+            "relationship--3283d0a8-5cd2-4548-a3bd-657d51684cd9",
+            "relationship--d95285f5-803c-4eaf-977e-b221bd41f4d2",
+            "relationship--cca195e2-b748-4881-b2bf-e6b3b993b460"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_1e890ec226fe",
+          "predicate": "CommandLine contains /i",
+          "observed_source_ref": "obs-syn03_gen_01",
+          "supporting_reference_ids": [
+            "analytic:AN0785",
+            "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_74c11d3ae249",
+          "predicate": "CommandLine contains /u",
+          "observed_source_ref": "obs-syn03_gen_01",
+          "supporting_reference_ids": [
+            "analytic:AN0785"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_cd31bf280d67",
+          "predicate": "CommandLine contains /s",
+          "observed_source_ref": "obs-syn03_gen_01",
+          "supporting_reference_ids": [
+            "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828",
+            "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_73750be574d2",
+          "predicate": "CommandLine contains .dll",
+          "observed_source_ref": "obs-syn03_gen_01",
+          "supporting_reference_ids": [
+            "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_987f71e76e33",
+          "predicate": "CommandLine contains .sct",
+          "observed_source_ref": "obs-syn03_gen_01",
+          "supporting_reference_ids": [
+            "relationship--6246955e-05ae-4bd8-8ac7-c02447634486"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_59e8ae750143",
+          "predicate": "Image endswith \\regsvr32.exe",
+          "observed_source_ref": "obs-syn03_gen_02",
+          "supporting_reference_ids": [
+            "analytic:AN0785",
+            "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828",
+            "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6",
+            "relationship--6246955e-05ae-4bd8-8ac7-c02447634486",
+            "entity:attack_technique:T1218.010",
+            "relationship--b3cb9975-adb2-422c-a8b3-0b1ea230d4e4",
+            "relationship--ee56e02a-67c0-4c26-b643-7569de421298",
+            "relationship--3b947696-f88a-4e6b-b408-b9f91c3cecdf",
+            "relationship--dfed3236-eb97-4a56-9325-1fb3d1c12ba4",
+            "relationship--3283d0a8-5cd2-4548-a3bd-657d51684cd9",
+            "relationship--d95285f5-803c-4eaf-977e-b221bd41f4d2",
+            "relationship--cca195e2-b748-4881-b2bf-e6b3b993b460"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_bd63c641e79d",
+          "predicate": "CommandLine contains /i",
+          "observed_source_ref": "obs-syn03_gen_02",
+          "supporting_reference_ids": [
+            "analytic:AN0785",
+            "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_993eb6d6e121",
+          "predicate": "CommandLine contains /u",
+          "observed_source_ref": "obs-syn03_gen_02",
+          "supporting_reference_ids": [
+            "analytic:AN0785"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_ee06d5d5cd0c",
+          "predicate": "CommandLine contains /s",
+          "observed_source_ref": "obs-syn03_gen_02",
+          "supporting_reference_ids": [
+            "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828",
+            "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_be7cf2a84fa3",
+          "predicate": "CommandLine contains .dll",
+          "observed_source_ref": "obs-syn03_gen_02",
+          "supporting_reference_ids": [
+            "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_efe138ac00e1",
+          "predicate": "CommandLine contains .sct",
+          "observed_source_ref": "obs-syn03_gen_02",
+          "supporting_reference_ids": [
+            "relationship--6246955e-05ae-4bd8-8ac7-c02447634486"
+          ]
+        }
+      ],
+      "observation_support_witnesses": "obs-syn03_gen_01",
+      "reference_support_witnesses": [
+        [
+          "analytic:AN0785",
+          "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828",
+          "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6",
+          "relationship--6246955e-05ae-4bd8-8ac7-c02447634486",
+          "entity:attack_technique:T1218.010",
+          "relationship--b3cb9975-adb2-422c-a8b3-0b1ea230d4e4",
+          "relationship--ee56e02a-67c0-4c26-b643-7569de421298",
+          "relationship--3b947696-f88a-4e6b-b408-b9f91c3cecdf",
+          "relationship--dfed3236-eb97-4a56-9325-1fb3d1c12ba4",
+          "relationship--3283d0a8-5cd2-4548-a3bd-657d51684cd9",
+          "relationship--d95285f5-803c-4eaf-977e-b221bd41f4d2",
+          "relationship--cca195e2-b748-4881-b2bf-e6b3b993b460"
+        ],
+        [
+          "analytic:AN0785",
+          "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828"
+        ]
+      ],
+      "actual_rejection_reason": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW: ['scrobj.dll']",
+      "failure_category": "INDICATOR_ABSENT_FROM_GROUNDED_CANDIDATES"
+    },
+    {
+      "case_id": "syn_03_regsvr32_squiblydoo",
+      "case_role": "POSITIVE_CASE",
+      "config": "M2_B",
+      "original_incident_objective": "Inert synthetic scenario: regsvr32.exe loading remote scriptlet via scrobj.dll.",
+      "selected_witness_predicates": [
+        "Image:endswith:\\regsvr32.exe",
+        "CommandLine:contains:/i"
+      ],
+      "exact_unresolved_claims": [
+        "scrobj.dll"
+      ],
+      "available_canonical_candidates": [
+        {
+          "canonical_candidate_id": "canon_8aa12a1fa7a9",
+          "predicate": "Image endswith \\regsvr32.exe",
+          "observed_source_ref": "obs-syn03_gen_01",
+          "supporting_reference_ids": [
+            "analytic:AN0785",
+            "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828",
+            "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6",
+            "relationship--6246955e-05ae-4bd8-8ac7-c02447634486",
+            "entity:attack_technique:T1218.010",
+            "relationship--b3cb9975-adb2-422c-a8b3-0b1ea230d4e4",
+            "relationship--ee56e02a-67c0-4c26-b643-7569de421298",
+            "relationship--3b947696-f88a-4e6b-b408-b9f91c3cecdf",
+            "relationship--dfed3236-eb97-4a56-9325-1fb3d1c12ba4",
+            "relationship--3283d0a8-5cd2-4548-a3bd-657d51684cd9",
+            "relationship--d95285f5-803c-4eaf-977e-b221bd41f4d2",
+            "relationship--cca195e2-b748-4881-b2bf-e6b3b993b460"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_1e890ec226fe",
+          "predicate": "CommandLine contains /i",
+          "observed_source_ref": "obs-syn03_gen_01",
+          "supporting_reference_ids": [
+            "analytic:AN0785",
+            "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_74c11d3ae249",
+          "predicate": "CommandLine contains /u",
+          "observed_source_ref": "obs-syn03_gen_01",
+          "supporting_reference_ids": [
+            "analytic:AN0785"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_cd31bf280d67",
+          "predicate": "CommandLine contains /s",
+          "observed_source_ref": "obs-syn03_gen_01",
+          "supporting_reference_ids": [
+            "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828",
+            "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_73750be574d2",
+          "predicate": "CommandLine contains .dll",
+          "observed_source_ref": "obs-syn03_gen_01",
+          "supporting_reference_ids": [
+            "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_987f71e76e33",
+          "predicate": "CommandLine contains .sct",
+          "observed_source_ref": "obs-syn03_gen_01",
+          "supporting_reference_ids": [
+            "relationship--6246955e-05ae-4bd8-8ac7-c02447634486"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_59e8ae750143",
+          "predicate": "Image endswith \\regsvr32.exe",
+          "observed_source_ref": "obs-syn03_gen_02",
+          "supporting_reference_ids": [
+            "analytic:AN0785",
+            "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828",
+            "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6",
+            "relationship--6246955e-05ae-4bd8-8ac7-c02447634486",
+            "entity:attack_technique:T1218.010",
+            "relationship--b3cb9975-adb2-422c-a8b3-0b1ea230d4e4",
+            "relationship--ee56e02a-67c0-4c26-b643-7569de421298",
+            "relationship--3b947696-f88a-4e6b-b408-b9f91c3cecdf",
+            "relationship--dfed3236-eb97-4a56-9325-1fb3d1c12ba4",
+            "relationship--3283d0a8-5cd2-4548-a3bd-657d51684cd9",
+            "relationship--d95285f5-803c-4eaf-977e-b221bd41f4d2",
+            "relationship--cca195e2-b748-4881-b2bf-e6b3b993b460"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_bd63c641e79d",
+          "predicate": "CommandLine contains /i",
+          "observed_source_ref": "obs-syn03_gen_02",
+          "supporting_reference_ids": [
+            "analytic:AN0785",
+            "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_993eb6d6e121",
+          "predicate": "CommandLine contains /u",
+          "observed_source_ref": "obs-syn03_gen_02",
+          "supporting_reference_ids": [
+            "analytic:AN0785"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_ee06d5d5cd0c",
+          "predicate": "CommandLine contains /s",
+          "observed_source_ref": "obs-syn03_gen_02",
+          "supporting_reference_ids": [
+            "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828",
+            "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_be7cf2a84fa3",
+          "predicate": "CommandLine contains .dll",
+          "observed_source_ref": "obs-syn03_gen_02",
+          "supporting_reference_ids": [
+            "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_efe138ac00e1",
+          "predicate": "CommandLine contains .sct",
+          "observed_source_ref": "obs-syn03_gen_02",
+          "supporting_reference_ids": [
+            "relationship--6246955e-05ae-4bd8-8ac7-c02447634486"
+          ]
+        }
+      ],
+      "observation_support_witnesses": "obs-syn03_gen_01",
+      "reference_support_witnesses": [
+        [
+          "analytic:AN0785",
+          "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828",
+          "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6",
+          "relationship--6246955e-05ae-4bd8-8ac7-c02447634486",
+          "entity:attack_technique:T1218.010",
+          "relationship--b3cb9975-adb2-422c-a8b3-0b1ea230d4e4",
+          "relationship--ee56e02a-67c0-4c26-b643-7569de421298",
+          "relationship--3b947696-f88a-4e6b-b408-b9f91c3cecdf",
+          "relationship--dfed3236-eb97-4a56-9325-1fb3d1c12ba4",
+          "relationship--3283d0a8-5cd2-4548-a3bd-657d51684cd9",
+          "relationship--d95285f5-803c-4eaf-977e-b221bd41f4d2",
+          "relationship--cca195e2-b748-4881-b2bf-e6b3b993b460"
+        ],
+        [
+          "analytic:AN0785",
+          "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828"
+        ]
+      ],
+      "actual_rejection_reason": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW: ['scrobj.dll']",
+      "failure_category": "INDICATOR_ABSENT_FROM_GROUNDED_CANDIDATES"
+    },
+    {
+      "case_id": "syn_04_lsass_procdump",
+      "case_role": "POSITIVE_CASE",
+      "config": "M2_A",
+      "original_incident_objective": "Inert synthetic scenario: procdump.exe targeting lsass.exe to dump credentials.",
+      "selected_witness_predicates": [
+        "Image:endswith:\\procdump.exe",
+        "CommandLine:contains:-ma"
+      ],
+      "exact_unresolved_claims": [
+        "lsass.exe"
+      ],
+      "available_canonical_candidates": [
+        {
+          "canonical_candidate_id": "canon_4afec01c8dac",
+          "predicate": "Image endswith \\procdump.exe",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1003.001",
+            "relationship--e841a3a3-de1f-4ce2-b218-fe99afaa15fa",
+            "relationship--467d9812-8d19-4fca-a2fd-5a8e1dbb43f7",
+            "relationship--948eaafc-3440-43f3-b9e4-39eb77197d72",
+            "relationship--e27996c5-9aae-4b5f-b84f-e76a29f51a09",
+            "relationship--02a05d88-504c-4b79-bc55-1174b02e62c2",
+            "relationship--60077740-36a0-4fd6-8c07-0694143b722e",
+            "relationship--9d82c2c5-7d98-40dd-9171-1d605f259064",
+            "relationship--31a8dc85-abb8-4144-9fe8-6d9a71339c0e"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_4f37002f788e",
+          "predicate": "CommandLine contains -ma",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1003.001"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_ffff665d9d82",
+          "predicate": "CommandLine contains lsass.dmp",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1003.001"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_03db98393e80",
+          "predicate": "CommandLine contains .dmp",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1003.001"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_b41974fb96a0",
+          "predicate": "CommandLine contains -ma",
+          "observed_source_ref": "obs-syn04_gen_02",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1003.001"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_f7013863c153",
+          "predicate": "CommandLine contains .dmp",
+          "observed_source_ref": "obs-syn04_gen_02",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1003.001"
+          ]
+        }
+      ],
+      "observation_support_witnesses": "obs-syn04_gen_01",
+      "reference_support_witnesses": [
+        [
+          "entity:attack_technique:T1003.001",
+          "relationship--e841a3a3-de1f-4ce2-b218-fe99afaa15fa",
+          "relationship--467d9812-8d19-4fca-a2fd-5a8e1dbb43f7",
+          "relationship--948eaafc-3440-43f3-b9e4-39eb77197d72",
+          "relationship--e27996c5-9aae-4b5f-b84f-e76a29f51a09",
+          "relationship--02a05d88-504c-4b79-bc55-1174b02e62c2",
+          "relationship--60077740-36a0-4fd6-8c07-0694143b722e",
+          "relationship--9d82c2c5-7d98-40dd-9171-1d605f259064",
+          "relationship--31a8dc85-abb8-4144-9fe8-6d9a71339c0e"
+        ],
+        [
+          "entity:attack_technique:T1003.001"
+        ]
+      ],
+      "actual_rejection_reason": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW: ['lsass.exe']",
+      "failure_category": "INDICATOR_ABSENT_FROM_GROUNDED_CANDIDATES"
+    },
+    {
+      "case_id": "syn_04_lsass_procdump",
+      "case_role": "POSITIVE_CASE",
+      "config": "M3",
+      "original_incident_objective": "Inert synthetic scenario: procdump.exe targeting lsass.exe to dump credentials.",
+      "selected_witness_predicates": [
+        "Image:endswith:\\procdump.exe",
+        "CommandLine:contains:-ma"
+      ],
+      "exact_unresolved_claims": [
+        "lsass.exe"
+      ],
+      "available_canonical_candidates": [
+        {
+          "canonical_candidate_id": "canon_4afec01c8dac",
+          "predicate": "Image endswith \\procdump.exe",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1003.001",
+            "relationship--e841a3a3-de1f-4ce2-b218-fe99afaa15fa",
+            "relationship--467d9812-8d19-4fca-a2fd-5a8e1dbb43f7",
+            "relationship--948eaafc-3440-43f3-b9e4-39eb77197d72",
+            "relationship--e27996c5-9aae-4b5f-b84f-e76a29f51a09",
+            "relationship--02a05d88-504c-4b79-bc55-1174b02e62c2",
+            "relationship--60077740-36a0-4fd6-8c07-0694143b722e",
+            "relationship--9d82c2c5-7d98-40dd-9171-1d605f259064",
+            "relationship--31a8dc85-abb8-4144-9fe8-6d9a71339c0e"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_4f37002f788e",
+          "predicate": "CommandLine contains -ma",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1003.001"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_ffff665d9d82",
+          "predicate": "CommandLine contains lsass.dmp",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1003.001"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_03db98393e80",
+          "predicate": "CommandLine contains .dmp",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1003.001"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_b41974fb96a0",
+          "predicate": "CommandLine contains -ma",
+          "observed_source_ref": "obs-syn04_gen_02",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1003.001"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_f7013863c153",
+          "predicate": "CommandLine contains .dmp",
+          "observed_source_ref": "obs-syn04_gen_02",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1003.001"
+          ]
+        }
+      ],
+      "observation_support_witnesses": "obs-syn04_gen_01",
+      "reference_support_witnesses": [
+        [
+          "entity:attack_technique:T1003.001",
+          "relationship--e841a3a3-de1f-4ce2-b218-fe99afaa15fa",
+          "relationship--467d9812-8d19-4fca-a2fd-5a8e1dbb43f7",
+          "relationship--948eaafc-3440-43f3-b9e4-39eb77197d72",
+          "relationship--e27996c5-9aae-4b5f-b84f-e76a29f51a09",
+          "relationship--02a05d88-504c-4b79-bc55-1174b02e62c2",
+          "relationship--60077740-36a0-4fd6-8c07-0694143b722e",
+          "relationship--9d82c2c5-7d98-40dd-9171-1d605f259064",
+          "relationship--31a8dc85-abb8-4144-9fe8-6d9a71339c0e"
+        ],
+        [
+          "entity:attack_technique:T1003.001"
+        ]
+      ],
+      "actual_rejection_reason": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW: ['lsass.exe']",
+      "failure_category": "INDICATOR_ABSENT_FROM_GROUNDED_CANDIDATES"
+    },
+    {
+      "case_id": "syn_04_lsass_procdump",
+      "case_role": "POSITIVE_CASE",
+      "config": "M2_B",
+      "original_incident_objective": "Inert synthetic scenario: procdump.exe targeting lsass.exe to dump credentials.",
+      "selected_witness_predicates": [
+        "Image:endswith:\\procdump.exe",
+        "CommandLine:contains:-ma"
+      ],
+      "exact_unresolved_claims": [
+        "lsass.exe"
+      ],
+      "available_canonical_candidates": [
+        {
+          "canonical_candidate_id": "canon_4afec01c8dac",
+          "predicate": "Image endswith \\procdump.exe",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1003.001",
+            "relationship--e841a3a3-de1f-4ce2-b218-fe99afaa15fa",
+            "relationship--467d9812-8d19-4fca-a2fd-5a8e1dbb43f7",
+            "relationship--948eaafc-3440-43f3-b9e4-39eb77197d72",
+            "relationship--e27996c5-9aae-4b5f-b84f-e76a29f51a09",
+            "relationship--02a05d88-504c-4b79-bc55-1174b02e62c2",
+            "relationship--60077740-36a0-4fd6-8c07-0694143b722e",
+            "relationship--9d82c2c5-7d98-40dd-9171-1d605f259064",
+            "relationship--31a8dc85-abb8-4144-9fe8-6d9a71339c0e",
+            "relationship--5fd13ed0-28df-4131-a653-0fa5a760ff95",
+            "relationship--cbbbc655-e5a7-40e9-be62-7f29727b9f0c"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_4f37002f788e",
+          "predicate": "CommandLine contains -ma",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1003.001"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_ffff665d9d82",
+          "predicate": "CommandLine contains lsass.dmp",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1003.001"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_03db98393e80",
+          "predicate": "CommandLine contains .dmp",
+          "observed_source_ref": "obs-syn04_gen_01",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1003.001"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_b41974fb96a0",
+          "predicate": "CommandLine contains -ma",
+          "observed_source_ref": "obs-syn04_gen_02",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1003.001"
+          ]
+        },
+        {
+          "canonical_candidate_id": "canon_f7013863c153",
+          "predicate": "CommandLine contains .dmp",
+          "observed_source_ref": "obs-syn04_gen_02",
+          "supporting_reference_ids": [
+            "entity:attack_technique:T1003.001"
+          ]
+        }
+      ],
+      "observation_support_witnesses": "obs-syn04_gen_01",
+      "reference_support_witnesses": [
+        [
+          "entity:attack_technique:T1003.001",
+          "relationship--e841a3a3-de1f-4ce2-b218-fe99afaa15fa",
+          "relationship--467d9812-8d19-4fca-a2fd-5a8e1dbb43f7",
+          "relationship--948eaafc-3440-43f3-b9e4-39eb77197d72",
+          "relationship--e27996c5-9aae-4b5f-b84f-e76a29f51a09",
+          "relationship--02a05d88-504c-4b79-bc55-1174b02e62c2",
+          "relationship--60077740-36a0-4fd6-8c07-0694143b722e",
+          "relationship--9d82c2c5-7d98-40dd-9171-1d605f259064",
+          "relationship--31a8dc85-abb8-4144-9fe8-6d9a71339c0e",
+          "relationship--5fd13ed0-28df-4131-a653-0fa5a760ff95",
+          "relationship--cbbbc655-e5a7-40e9-be62-7f29727b9f0c"
+        ],
+        [
+          "entity:attack_technique:T1003.001"
+        ]
+      ],
+      "actual_rejection_reason": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW: ['lsass.exe']",
+      "failure_category": "INDICATOR_ABSENT_FROM_GROUNDED_CANDIDATES"
+    },
+    {
+      "case_id": "syn_06_dns_dga_beacon",
+      "case_role": "POSITIVE_CASE",
+      "config": "M2_A",
+      "original_incident_objective": "Inert synthetic scenario: powershell.exe issuing DNS lookup for synthetic C2 domain.",
+      "selected_witness_predicates": [],
+      "exact_unresolved_claims": [],
+      "available_canonical_candidates": [],
+      "observation_support_witnesses": null,
+      "reference_support_witnesses": null,
+      "actual_rejection_reason": "DNS statistical/DGA or host-listener semantics unsupported",
+      "failure_category": "REQUIRED_EVIDENCE_GENUINELY_ABSENT"
+    },
+    {
+      "case_id": "syn_06_dns_dga_beacon",
+      "case_role": "POSITIVE_CASE",
+      "config": "M3",
+      "original_incident_objective": "Inert synthetic scenario: powershell.exe issuing DNS lookup for synthetic C2 domain.",
+      "selected_witness_predicates": [],
+      "exact_unresolved_claims": [],
+      "available_canonical_candidates": [],
+      "observation_support_witnesses": null,
+      "reference_support_witnesses": null,
+      "actual_rejection_reason": "DNS statistical/DGA or host-listener semantics unsupported",
+      "failure_category": "REQUIRED_EVIDENCE_GENUINELY_ABSENT"
+    },
+    {
+      "case_id": "syn_06_dns_dga_beacon",
+      "case_role": "POSITIVE_CASE",
+      "config": "M2_B",
+      "original_incident_objective": "Inert synthetic scenario: powershell.exe issuing DNS lookup for synthetic C2 domain.",
+      "selected_witness_predicates": [],
+      "exact_unresolved_claims": [],
+      "available_canonical_candidates": [],
+      "observation_support_witnesses": null,
+      "reference_support_witnesses": null,
+      "actual_rejection_reason": "DNS statistical/DGA or host-listener semantics unsupported",
+      "failure_category": "REQUIRED_EVIDENCE_GENUINELY_ABSENT"
+    },
+    {
+      "case_id": "syn_08_insufficient_evidence_ctrl",
+      "case_role": "CONTROL_CASE",
+      "config": "M2_A",
+      "original_incident_objective": "Generic user report of slow workstation performance; zero observed telemetry or indicators.",
+      "selected_witness_predicates": [],
+      "exact_unresolved_claims": [],
+      "available_canonical_candidates": [],
+      "observation_support_witnesses": null,
+      "reference_support_witnesses": null,
+      "actual_rejection_reason": "EMPTY_CANDIDATE_REGISTRY",
+      "failure_category": "REQUIRED_EVIDENCE_GENUINELY_ABSENT"
+    },
+    {
+      "case_id": "syn_08_insufficient_evidence_ctrl",
+      "case_role": "CONTROL_CASE",
+      "config": "M3",
+      "original_incident_objective": "Generic user report of slow workstation performance; zero observed telemetry or indicators.",
+      "selected_witness_predicates": [],
+      "exact_unresolved_claims": [],
+      "available_canonical_candidates": [],
+      "observation_support_witnesses": null,
+      "reference_support_witnesses": null,
+      "actual_rejection_reason": "EMPTY_CANDIDATE_REGISTRY",
+      "failure_category": "REQUIRED_EVIDENCE_GENUINELY_ABSENT"
+    },
+    {
+      "case_id": "syn_08_insufficient_evidence_ctrl",
+      "case_role": "CONTROL_CASE",
+      "config": "M2_B",
+      "original_incident_objective": "Generic user report of slow workstation performance; zero observed telemetry or indicators.",
+      "selected_witness_predicates": [],
+      "exact_unresolved_claims": [],
+      "available_canonical_candidates": [],
+      "observation_support_witnesses": null,
+      "reference_support_witnesses": null,
+      "actual_rejection_reason": "EMPTY_CANDIDATE_REGISTRY",
+      "failure_category": "REQUIRED_EVIDENCE_GENUINELY_ABSENT"
+    }
+  ]
+}

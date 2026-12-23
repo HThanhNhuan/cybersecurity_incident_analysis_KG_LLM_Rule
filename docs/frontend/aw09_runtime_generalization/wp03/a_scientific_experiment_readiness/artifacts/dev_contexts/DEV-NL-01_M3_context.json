@@ -1,0 +1,234 @@
+{
+  "detection_context": {
+    "attack_techniques": [],
+    "attack_technique_names": {},
+    "attack_tactics": [],
+    "detection_strategies": [],
+    "analytics": [],
+    "required_log_sources": [],
+    "required_fields": [],
+    "observable_types": [],
+    "platforms": [],
+    "supporting_evidence_ids": [
+      "3846bbe5-6af6-53c2-968c-f230bd8b23bd",
+      "eb1dc8cc-094f-562b-a5b5-6fae6be0061d",
+      "78015d1d-1fcf-5695-acca-708760131bc8",
+      "fc8b0029-f833-5dd8-99a3-765197a58171",
+      "7f6c38bf-c0c7-5566-a34c-98dbb34cc5fa",
+      "97dc57c4-3d46-59e9-ae63-5ecd39d982e0",
+      "62b11496-4dc8-5eba-ab12-5d800c49bc1e",
+      "facf1181-42cf-5013-b93a-dc9d0e0d7845",
+      "4485ffd0-32e6-5476-acdf-6c5f4da35b72",
+      "bbdc0a9b-c07b-5b4b-99a1-9c24a7db7535"
+    ],
+    "attack_technique_support": {},
+    "attack_tactic_support": {},
+    "detection_strategy_support": {},
+    "analytic_support": {},
+    "log_source_support": {}
+  },
+  "evidence_items": [
+    {
+      "correlation_group_id": null,
+      "evidence_id": "3846bbe5-6af6-53c2-968c-f230bd8b23bd",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "attack_mapping",
+      "multi_representation_possible": false,
+      "normalized_value": "Registry Run Keys / Startup Folder Adversaries may achieve persistence by adding a program to a startup folder or referencing it with a Registry run key. Adding an entry to the \"run keys\" in the Registry or startup folder will cause th",
+      "raw_value": "Registry Run Keys / Startup Folder Adversaries may achieve persistence by adding a program to a startup folder or referencing it with a Registry run key. Adding an entry to the \"run keys\" in the Registry or startup folder will cause th",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "eb1dc8cc-094f-562b-a5b5-6fae6be0061d",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Detect Registry and Startup Folder Persistence (Windows)",
+      "raw_value": "Detect Registry and Startup Folder Persistence (Windows)",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "78015d1d-1fcf-5695-acca-708760131bc8",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Analytic 0764 Correlation of registry key modification for Run/RunOnce with abnormal parent-child process relationships and outlier execution at user logon or system startup",
+      "raw_value": "Analytic 0764 Correlation of registry key modification for Run/RunOnce with abnormal parent-child process relationships and outlier execution at user logon or system startup",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "fc8b0029-f833-5dd8-99a3-765197a58171",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "entity",
+      "multi_representation_possible": false,
+      "normalized_value": "Persistence The adversary is trying to maintain their foothold.\n\nPersistence consists of techniques that adversaries use to keep access to systems across restarts, changed credentials, and other interruptions tha",
+      "raw_value": "Persistence The adversary is trying to maintain their foothold.\n\nPersistence consists of techniques that adversaries use to keep access to systems across restarts, changed credentials, and other interruptions tha",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "7f6c38bf-c0c7-5566-a34c-98dbb34cc5fa",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Analytic 0311 Monitoring modification and execution of user or system logon scripts such as in registry Run keys or startup folders.",
+      "raw_value": "Analytic 0311 Monitoring modification and execution of user or system logon scripts such as in registry Run keys or startup folders.",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "97dc57c4-3d46-59e9-ae63-5ecd39d982e0",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Analytic 1032 Correlation of Registry key creation/modification events under known Run/Startup keys with new or unusual binary paths or script-based payloads. Multi-event detection includes registry modification fo",
+      "raw_value": "Analytic 1032 Correlation of Registry key creation/modification events under known Run/Startup keys with new or unusual binary paths or script-based payloads. Multi-event detection includes registry modification fo",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "62b11496-4dc8-5eba-ab12-5d800c49bc1e",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "entity",
+      "multi_representation_possible": false,
+      "normalized_value": "Registry Run Keys / Startup Folder Mitigation Identify and block potentially malicious software that may be executed through run key or startup folder persistence using whitelisting (Citation: Beechey 2010) tools like AppLocker (Citation: Windows",
+      "raw_value": "Registry Run Keys / Startup Folder Mitigation Identify and block potentially malicious software that may be executed through run key or startup folder persistence using whitelisting (Citation: Beechey 2010) tools like AppLocker (Citation: Windows",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "facf1181-42cf-5013-b93a-dc9d0e0d7845",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "attack_mapping",
+      "multi_representation_possible": false,
+      "normalized_value": "Boot or Logon Autostart Execution Adversaries may configure system settings to automatically execute a program during system boot or logon to maintain persistence or gain higher-level privileges on compromised systems. Operating syste",
+      "raw_value": "Boot or Logon Autostart Execution Adversaries may configure system settings to automatically execute a program during system boot or logon to maintain persistence or gain higher-level privileges on compromised systems. Operating syste",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "4485ffd0-32e6-5476-acdf-6c5f4da35b72",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Analytic 0609 Unusual modifications to service binary paths, registry keys, or DLL load paths resulting in alternate execution flow. Defender observes registry key modifications, suspicious file writes into system",
+      "raw_value": "Analytic 0609 Unusual modifications to service binary paths, registry keys, or DLL load paths resulting in alternate execution flow. Defender observes registry key modifications, suspicious file writes into system",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "bbdc0a9b-c07b-5b4b-99a1-9c24a7db7535",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "telemetry",
+      "multi_representation_possible": false,
+      "normalized_value": "Windows Registry Key Creation Initial construction of a new registry key within the Windows operating system.",
+      "raw_value": "Windows Registry Key Creation Initial construction of a new registry key within the Windows operating system.",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    }
+  ],
+  "generation_constraints": [
+    "Cite ONLY evidence IDs that exist in 'evidence_items'.",
+    "Assert log sources supported by 'detection_context' or declared ticket context.",
+    "Do NOT invent new MITRE ATT&CK technique IDs not present in 'grounded_attacks' or 'detection_context'.",
+    "Do NOT treat 'source_context' observables (e.g. reporting URLs or blog domains) as malicious detection criteria.",
+    "Every selection condition must cite at least one valid evidence_id.",
+    "Filters are optional; if no evidence supports an exclusion filter, return an empty filters list.",
+    "Output must strictly adhere to the LLMDetectionSpecificationDraft JSON schema."
+  ],
+  "graph_context": [
+    {
+      "confidence_tier": "DETERMINISTIC",
+      "hop": 1,
+      "relation_type": "EVIDENCE_REFERS_TO",
+      "source_node_id": "evidence:3846bbe5-6af6-53c2-968c-f230bd8b23bd",
+      "target_node_id": "entity:attack_technique:T1547.001"
+    },
+    {
+      "confidence_tier": "DETERMINISTIC",
+      "hop": 2,
+      "relation_type": "EVIDENCE_REFERS_TO",
+      "source_node_id": "evidence:eb1dc8cc-094f-562b-a5b5-6fae6be0061d",
+      "target_node_id": "strategy:DET0365"
+    },
+    {
+      "confidence_tier": "DETERMINISTIC",
+      "hop": 2,
+      "relation_type": "EVIDENCE_REFERS_TO",
+      "source_node_id": "evidence:facf1181-42cf-5013-b93a-dc9d0e0d7845",
+      "target_node_id": "entity:attack_technique:T1547"
+    },
+    {
+      "confidence_tier": "DETERMINISTIC",
+      "hop": 2,
+      "relation_type": "EVIDENCE_REFERS_TO",
+      "source_node_id": "evidence:fc8b0029-f833-5dd8-99a3-765197a58171",
+      "target_node_id": "entity:attack_tactic:TA0003"
+    },
+    {
+      "confidence_tier": "DETERMINISTIC",
+      "hop": 1,
+      "relation_type": "BELONGS_TO",
+      "source_node_id": "entity:attack_technique:T1547.001",
+      "target_node_id": "entity:attack_tactic:TA0003"
+    },
+    {
+      "confidence_tier": "DETERMINISTIC",
+      "hop": 1,
+      "relation_type": "SUBTECHNIQUE_OF",
+      "source_node_id": "entity:attack_technique:T1547.001",
+      "target_node_id": "entity:attack_technique:T1547"
+    },
+    {
+      "confidence_tier": "DETERMINISTIC",
+      "hop": 1,
+      "relation_type": "DETECTS",
+      "source_node_id": "strategy:DET0365",
+      "target_node_id": "entity:attack_technique:T1547.001"
+    }
+  ],
+  "grounded_attacks": [],
+  "grounded_entities": [],
+  "ticket": {
+    "ticket_id": "DEV-NL-01",
+    "title": "Registry Run Key Persistence",
+    "description": "Adversary modified Windows Registry RunOnce startup keys to maintain persistence across system reboots.",
+    "severity": "medium",
+    "source": "browser_extension",
+    "security_indicators": [],
+    "source_context": [],
+    "attack_references": []
+  }
+}

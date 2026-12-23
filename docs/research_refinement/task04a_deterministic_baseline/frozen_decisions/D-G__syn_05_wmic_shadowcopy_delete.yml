@@ -1,0 +1,19 @@
+title: WMIC Shadow Copy Deletion
+id: 067a21fe-253d-5937-9b80-ec3477f6221f
+status: experimental
+description: Detect process_creation activity matching WMIC.exe and Shadowcopy Delete.
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  can_5410889cca:
+    CommandLine|contains: Shadowcopy Delete
+  can_83297f9030:
+    Image|endswith: \WMIC.exe
+  can_a4ca569ca9:
+    Image|endswith: \WMIC.exe
+  can_d9938cf275:
+    CommandLine|contains: Shadowcopy Delete
+  condition: (can_83297f9030 and can_d9938cf275) or (can_5410889cca and can_a4ca569ca9)
+level: informational

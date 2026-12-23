@@ -1,0 +1,123 @@
+{
+  "case_id": "pub_08_splunk_rundll32_temp_dll",
+  "source_metadata": {
+    "source_name": "splunk_attack_data",
+    "repo": "splunk/attack_data",
+    "commit": "282ddc739c551822584515f10fc7849d1f736bba",
+    "license": "Apache-2.0",
+    "file": "datasets/attack_techniques/T1218.011/rundll32_dll_in_temp/rundll32_tmp.log"
+  },
+  "generation_observations": [
+    {
+      "event_uid": "PUB08_GEN_01",
+      "original_record": {
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "_raw_index": 0,
+        "_raw_xml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'><System><Provider Name='Microsoft-Windows-Sysmon' Guid='{5770385F-C22A-43E0-BF4C-06F5698FFBD9}'/><EventID>1</EventID><Version>5</Version><Level>4</Level><Task>1</Task><Opcode>0</Opcode><Keywords>0x8000000000000000</Keywords><TimeCreated SystemTime='2025-07-29T09:42:00.175712200Z'/><EventRecordID>62359</EventRecordID><Correlation/><Execution ProcessID='2600' ThreadID='2936'/><Channel>Microsoft-Windows-Sysmon/Operational</Channel><Computer>ar-win-dc.attackrange.local</Computer><Security UserID='S-1-5-18'/></System><EventData><Data Name='RuleName'>-</Data><Data Name='UtcTime'>2025-07-29 09:42:00.174</Data><Data Name='ProcessGuid'>{E4B49A97-9768-6888-5F01-00000000F103}</Data><Data Name='ProcessId'>5668</Data><Data Name='Image'>C:\\Windows\\System32\\rundll32.exe</Data><Data Name='FileVersion'>10.0.14393.4169 (rs1_release.210107-1130)</Data><Data Name='Description'>Windows host process (Rundll32)</Data><Data Name='Product'>Microsoft® Windows® Operating System</Data><Data Name='Company'>Microsoft Corporation</Data><Data Name='OriginalFileName'>RUNDLL32.EXE</Data><Data Name='CommandLine'>rundll32.exe  C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmp12345.dll,MessageBoxThread</Data><Data Name='CurrentDirectory'>C:\\Temp\\test\\</Data><Data Name='User'>ATTACKRANGE\\Administrator</Data><Data Name='LogonGuid'>{E4B49A97-9495-6888-9179-410000000000}</Data><Data Name='LogonId'>0x417991</Data><Data Name='TerminalSessionId'>2</Data><Data Name='IntegrityLevel'>High</Data><Data Name='Hashes'>MD5=23DB802097F7B7E520E40068A7E68B14,SHA256=28DE7D3E8BF4B19E44063A4BFC2E7C30AE488CD9A1F63320ED374E14AAECA667,IMPHASH=7D1CE1BAFE48B63D9D19E8E0E5DF3E6C</Data><Data Name='ParentProcessGuid'>{E4B49A97-9749-6888-5A01-00000000F103}</Data><Data Name='ParentProcessId'>6124</Data><Data Name='ParentImage'>C:\\Windows\\System32\\cmd.exe</Data><Data Name='ParentCommandLine'>\"cmd.exe\" /s /k pushd \"C:\\Temp\\test\"</Data><Data Name='ParentUser'>ATTACKRANGE\\Administrator</Data></EventData></Event>",
+        "RuleName": "-",
+        "UtcTime": "2025-07-29 09:42:00.174",
+        "ProcessGuid": "{E4B49A97-9768-6888-5F01-00000000F103}",
+        "ProcessId": "5668",
+        "Image": "C:\\Windows\\System32\\rundll32.exe",
+        "FileVersion": "10.0.14393.4169 (rs1_release.210107-1130)",
+        "Description": "Windows host process (Rundll32)",
+        "Product": "Microsoft® Windows® Operating System",
+        "Company": "Microsoft Corporation",
+        "OriginalFileName": "RUNDLL32.EXE",
+        "CommandLine": "rundll32.exe  C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmp12345.dll,MessageBoxThread",
+        "CurrentDirectory": "C:\\Temp\\test\\",
+        "User": "ATTACKRANGE\\Administrator",
+        "LogonGuid": "{E4B49A97-9495-6888-9179-410000000000}",
+        "LogonId": "0x417991",
+        "TerminalSessionId": "2",
+        "IntegrityLevel": "High",
+        "Hashes": "MD5=23DB802097F7B7E520E40068A7E68B14,SHA256=28DE7D3E8BF4B19E44063A4BFC2E7C30AE488CD9A1F63320ED374E14AAECA667,IMPHASH=7D1CE1BAFE48B63D9D19E8E0E5DF3E6C",
+        "ParentProcessGuid": "{E4B49A97-9749-6888-5A01-00000000F103}",
+        "ParentProcessId": "6124",
+        "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+        "ParentCommandLine": "\"cmd.exe\" /s /k pushd \"C:\\Temp\\test\"",
+        "ParentUser": "ATTACKRANGE\\Administrator"
+      },
+      "normalized_record": {
+        "event_uid": "PUB08_GEN_01",
+        "logsource_category": "process_creation",
+        "platform": "windows",
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Windows\\System32\\rundll32.exe",
+        "CommandLine": "rundll32.exe  C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmp12345.dll,MessageBoxThread",
+        "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+        "ParentCommandLine": "\"cmd.exe\" /s /k pushd \"C:\\Temp\\test\"",
+        "User": "ATTACKRANGE\\Administrator",
+        "UtcTime": "2025-07-29 09:42:00.174"
+      },
+      "sigmagen_observation_record": {
+        "evidence_id": "tel-sied-pub08_gen_01",
+        "source": "splunk_attack_data",
+        "source_record_id": "PUB08_GEN_01",
+        "evidence_role": "observation",
+        "evidence_type": "indicator",
+        "origin": "FLAT_ONLY",
+        "canonical_text": "Sysmon process_creation observed Image = \"C:\\Windows\\System32\\rundll32.exe\" and CommandLine = \"rundll32.exe  C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmp12345.dll,MessageBoxThread\" and ParentImage = \"C:\\Windows\\System32\\cmd.exe\"",
+        "raw_value": "Sysmon process_creation observed Image = \"C:\\Windows\\System32\\rundll32.exe\" and CommandLine = \"rundll32.exe  C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmp12345.dll,MessageBoxThread\" and ParentImage = \"C:\\Windows\\System32\\cmd.exe\"",
+        "provenance": {
+          "case_id": "pub_08_splunk_rundll32_temp_dll",
+          "event_uid": "PUB08_GEN_01",
+          "source_name": "splunk_attack_data",
+          "repo": "splunk/attack_data",
+          "commit": "282ddc739c551822584515f10fc7849d1f736bba",
+          "license": "Apache-2.0",
+          "file": "datasets/attack_techniques/T1218.011/rundll32_dll_in_temp/rundll32_tmp.log"
+        }
+      }
+    }
+  ],
+  "evaluation_records_provenance": [
+    {
+      "event_uid": "PUB08_EVAL_01",
+      "original_record": {
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "_raw_index": 1,
+        "_raw_xml": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'><System><Provider Name='Microsoft-Windows-Sysmon' Guid='{5770385F-C22A-43E0-BF4C-06F5698FFBD9}'/><EventID>1</EventID><Version>5</Version><Level>4</Level><Task>1</Task><Opcode>0</Opcode><Keywords>0x8000000000000000</Keywords><TimeCreated SystemTime='2025-07-29T09:41:53.534035800Z'/><EventRecordID>62302</EventRecordID><Correlation/><Execution ProcessID='2600' ThreadID='2936'/><Channel>Microsoft-Windows-Sysmon/Operational</Channel><Computer>ar-win-dc.attackrange.local</Computer><Security UserID='S-1-5-18'/></System><EventData><Data Name='RuleName'>-</Data><Data Name='UtcTime'>2025-07-29 09:41:53.533</Data><Data Name='ProcessGuid'>{E4B49A97-9761-6888-5C01-00000000F103}</Data><Data Name='ProcessId'>1612</Data><Data Name='Image'>C:\\Windows\\System32\\rundll32.exe</Data><Data Name='FileVersion'>10.0.14393.4169 (rs1_release.210107-1130)</Data><Data Name='Description'>Windows host process (Rundll32)</Data><Data Name='Product'>Microsoft® Windows® Operating System</Data><Data Name='Company'>Microsoft Corporation</Data><Data Name='OriginalFileName'>RUNDLL32.EXE</Data><Data Name='CommandLine'>rundll32.exe  C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmp12345.dll</Data><Data Name='CurrentDirectory'>C:\\Temp\\test\\</Data><Data Name='User'>ATTACKRANGE\\Administrator</Data><Data Name='LogonGuid'>{E4B49A97-9495-6888-9179-410000000000}</Data><Data Name='LogonId'>0x417991</Data><Data Name='TerminalSessionId'>2</Data><Data Name='IntegrityLevel'>High</Data><Data Name='Hashes'>MD5=23DB802097F7B7E520E40068A7E68B14,SHA256=28DE7D3E8BF4B19E44063A4BFC2E7C30AE488CD9A1F63320ED374E14AAECA667,IMPHASH=7D1CE1BAFE48B63D9D19E8E0E5DF3E6C</Data><Data Name='ParentProcessGuid'>{E4B49A97-9749-6888-5A01-00000000F103}</Data><Data Name='ParentProcessId'>6124</Data><Data Name='ParentImage'>C:\\Windows\\System32\\cmd.exe</Data><Data Name='ParentCommandLine'>\"cmd.exe\" /s /k pushd \"C:\\Temp\\test\"</Data><Data Name='ParentUser'>ATTACKRANGE\\Administrator</Data></EventData></Event>",
+        "RuleName": "-",
+        "UtcTime": "2025-07-29 09:41:53.533",
+        "ProcessGuid": "{E4B49A97-9761-6888-5C01-00000000F103}",
+        "ProcessId": "1612",
+        "Image": "C:\\Windows\\System32\\rundll32.exe",
+        "FileVersion": "10.0.14393.4169 (rs1_release.210107-1130)",
+        "Description": "Windows host process (Rundll32)",
+        "Product": "Microsoft® Windows® Operating System",
+        "Company": "Microsoft Corporation",
+        "OriginalFileName": "RUNDLL32.EXE",
+        "CommandLine": "rundll32.exe  C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmp12345.dll",
+        "CurrentDirectory": "C:\\Temp\\test\\",
+        "User": "ATTACKRANGE\\Administrator",
+        "LogonGuid": "{E4B49A97-9495-6888-9179-410000000000}",
+        "LogonId": "0x417991",
+        "TerminalSessionId": "2",
+        "IntegrityLevel": "High",
+        "Hashes": "MD5=23DB802097F7B7E520E40068A7E68B14,SHA256=28DE7D3E8BF4B19E44063A4BFC2E7C30AE488CD9A1F63320ED374E14AAECA667,IMPHASH=7D1CE1BAFE48B63D9D19E8E0E5DF3E6C",
+        "ParentProcessGuid": "{E4B49A97-9749-6888-5A01-00000000F103}",
+        "ParentProcessId": "6124",
+        "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+        "ParentCommandLine": "\"cmd.exe\" /s /k pushd \"C:\\Temp\\test\"",
+        "ParentUser": "ATTACKRANGE\\Administrator"
+      },
+      "normalized_record": {
+        "event_uid": "PUB08_EVAL_01",
+        "logsource_category": "process_creation",
+        "platform": "windows",
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Windows\\System32\\rundll32.exe",
+        "CommandLine": "rundll32.exe  C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmp12345.dll",
+        "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+        "ParentCommandLine": "\"cmd.exe\" /s /k pushd \"C:\\Temp\\test\"",
+        "User": "ATTACKRANGE\\Administrator",
+        "UtcTime": "2025-07-29 09:41:53.533"
+      }
+    }
+  ]
+}

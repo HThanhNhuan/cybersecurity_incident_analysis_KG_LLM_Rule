@@ -1,0 +1,15 @@
+title: PUB05 M3 Behavioral Schtasks Detection
+id: d5102f6b-c66b-5809-9293-9c9dea30b816
+status: experimental
+description: Observed schtasks.exe /Create configuring scheduled task persistence.
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  beh_80247adceb52:
+    CommandLine|contains: /create
+  beh_e95b9789e8d8:
+    Image|endswith: \schtasks.exe
+  condition: beh_e95b9789e8d8 and beh_80247adceb52
+level: informational

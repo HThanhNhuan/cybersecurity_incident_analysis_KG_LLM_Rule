@@ -1,0 +1,74 @@
+{
+  "experiment": "APP44D_D2_12",
+  "status": "DIAGNOSTIC_ONLY",
+  "splunk_version": "10.6.1.1",
+  "splunk_build": "b2ae2962645c",
+  "splunk_server": "Pro-HTN-Future",
+  "splunk_index": "sigmagen_parity",
+  "dataset_tag": "APP44D_D212_V1",
+  "total_events": 45,
+  "splunk_matches": {
+    "case_01_powershell_encoded": [
+      "SGD212_001",
+      "SGD212_002",
+      "SGD212_003"
+    ],
+    "case_02_scheduled_task": [
+      "SGD212_016",
+      "SGD212_017",
+      "SGD212_018",
+      "SGD212_027"
+    ],
+    "case_03_c2_network_connection": [
+      "SGD212_031",
+      "SGD212_032",
+      "SGD212_033",
+      "SGD212_042"
+    ]
+  },
+  "counts": {
+    "PARITY": 29,
+    "INDETERMINATE": 15,
+    "MISMATCH": 1
+  },
+  "counts_by_case": {
+    "case_01_powershell_encoded": {
+      "PARITY": 9,
+      "INDETERMINATE": 5,
+      "MISMATCH": 1
+    },
+    "case_02_scheduled_task": {
+      "PARITY": 10,
+      "INDETERMINATE": 5
+    },
+    "case_03_c2_network_connection": {
+      "PARITY": 10,
+      "INDETERMINATE": 5
+    }
+  },
+  "comparable_events": 30,
+  "observed_parity": 0.9666666666666667,
+  "domain_constrained_comparable": 28,
+  "domain_constrained_parity": 1.0,
+  "dataset_sha256": "ec82618a0757b0fff88ed2b014f45930e7ae4fe12f658d74be3edaa9680442c7",
+  "manifest_sha256": "4b9f792ac97d5256a3dc5048951f6e00d9cdb816ee5b43bbce57ec409d5b97f0",
+  "splunk_export_sha256": {
+    "splunk_matches_case01.csv": "e5a7ce55c605bcf1a1a7f37adaa8f230e47c310a665bcb9a3d137dfbe4630aac",
+    "splunk_matches_case02.csv": "72337a2045c29052b65a9a6cb57d39681928d35b1709829cc3e3c6b750412fef",
+    "splunk_matches_case03.csv": "f62ee71217a3906dd4bb6b89d918c5a7be1ec1fb967a088f351847015296d7ab"
+  },
+  "generated_spl_sha256": {
+    "case_01_powershell_encoded": "fa8476483952195549490154253c93945d50656529359cc28a24324d6adc14b9",
+    "case_02_scheduled_task": "33325c1fd581137fbc914747308c8b0224b6b570203d14d09a2ee2711e785687",
+    "case_03_c2_network_connection": "4e06788907ebaca55196680396498323913a2a39458845891a2e4bef2e6f5a13"
+  },
+  "limitations": [
+    "Synthetic controlled events only",
+    "NO_MATCH requires verified complete ingestion and finished searches",
+    "CSV exports are evidence of MATCH sets, not full job metadata",
+    "Missing-field events are excluded from binary parity denominator",
+    "Domain constraint only addresses known PowerShell EventID restriction",
+    "No universal semantic equivalence proof",
+    "No production detection-effectiveness claim"
+  ]
+}

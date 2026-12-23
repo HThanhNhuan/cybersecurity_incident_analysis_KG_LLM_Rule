@@ -1,0 +1,847 @@
+{
+  "metadata": {
+    "generated_at": "2026-09-24T17:40:33.244152+00:00",
+    "milestone": "EVIDENCE_EXTRACTION_QUALITY_EVALUATION",
+    "evaluator": "EvidenceQualityEvaluator"
+  },
+  "annotation_metrics": {
+    "status": "evaluated",
+    "review_coverage": {
+      "total_samples": 45,
+      "reviewed_samples_by_source": {
+        "cti_realm": 15,
+        "mitre_attack": 15,
+        "digitalside": 15
+      },
+      "unreviewed_or_null_label_counts": {
+        "provenance_correct": 15,
+        "false_positive_category": 25,
+        "correct_entity_reference": 5
+      },
+      "coverage_status": "complete_45_sample_manual_annotation"
+    },
+    "overall_metrics": {
+      "reviewed_samples": 45,
+      "extraction_accuracy": {
+        "numerator": 45,
+        "denominator": 45,
+        "value": 1.0,
+        "reviewed_count": 45
+      },
+      "type_accuracy": {
+        "numerator": 25,
+        "denominator": 45,
+        "value": 0.5556,
+        "reviewed_count": 45
+      },
+      "normalization_accuracy": {
+        "numerator": 45,
+        "denominator": 45,
+        "value": 1.0,
+        "reviewed_count": 45
+      },
+      "entity_reference_accuracy": {
+        "numerator": 24,
+        "denominator": 40,
+        "value": 0.6,
+        "reviewed_count": 40
+      },
+      "provenance_accuracy": {
+        "numerator": 30,
+        "denominator": 30,
+        "value": 1.0,
+        "reviewed_count": 30
+      },
+      "sample_based_semantic_evidence_precision": {
+        "numerator": 25,
+        "denominator": 45,
+        "value": 0.5556
+      },
+      "recall": "not_available",
+      "f1": "not_available"
+    },
+    "source_metrics": {
+      "cti_realm": {
+        "reviewed_samples": 15,
+        "extraction_accuracy": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1.0,
+          "reviewed_count": 15
+        },
+        "type_accuracy": {
+          "numerator": 0,
+          "denominator": 15,
+          "value": 0.0,
+          "reviewed_count": 15
+        },
+        "normalization_accuracy": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1.0,
+          "reviewed_count": 15
+        },
+        "entity_reference_accuracy": {
+          "numerator": 0,
+          "denominator": 15,
+          "value": 0.0,
+          "reviewed_count": 15
+        },
+        "provenance_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": "not_applicable",
+          "reviewed_count": 0
+        },
+        "sample_based_semantic_evidence_precision": {
+          "numerator": 0,
+          "denominator": 15,
+          "value": 0.0
+        },
+        "recall": "not_available",
+        "f1": "not_available"
+      },
+      "digitalside": {
+        "reviewed_samples": 15,
+        "extraction_accuracy": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1.0,
+          "reviewed_count": 15
+        },
+        "type_accuracy": {
+          "numerator": 10,
+          "denominator": 15,
+          "value": 0.6667,
+          "reviewed_count": 15
+        },
+        "normalization_accuracy": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1.0,
+          "reviewed_count": 15
+        },
+        "entity_reference_accuracy": {
+          "numerator": 9,
+          "denominator": 10,
+          "value": 0.9,
+          "reviewed_count": 10
+        },
+        "provenance_accuracy": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1.0,
+          "reviewed_count": 15
+        },
+        "sample_based_semantic_evidence_precision": {
+          "numerator": 10,
+          "denominator": 15,
+          "value": 0.6667
+        },
+        "recall": "not_available",
+        "f1": "not_available"
+      },
+      "mitre_attack": {
+        "reviewed_samples": 15,
+        "extraction_accuracy": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1.0,
+          "reviewed_count": 15
+        },
+        "type_accuracy": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1.0,
+          "reviewed_count": 15
+        },
+        "normalization_accuracy": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1.0,
+          "reviewed_count": 15
+        },
+        "entity_reference_accuracy": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1.0,
+          "reviewed_count": 15
+        },
+        "provenance_accuracy": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1.0,
+          "reviewed_count": 15
+        },
+        "sample_based_semantic_evidence_precision": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1.0
+        },
+        "recall": "not_available",
+        "f1": "not_available"
+      }
+    },
+    "error_breakdown": {
+      "false_positive_categories": {
+        "package_repository_reference": 2,
+        "documentation_reference": 1,
+        "software_artifact_reference": 1,
+        "software_namespace": 3,
+        "software_annotation_namespace": 1,
+        "cloud_identity_namespace": 3,
+        "kubernetes_api_namespace": 1,
+        "cloud_annotation_namespace": 1,
+        "container_registry_reference": 1,
+        "vendor_domain_context": 1,
+        "filename_misclassified_as_indicator": 2,
+        "mime_type_misclassified_as_indicator": 1,
+        "stix_malware_object_misclassified_as_indicator": 1,
+        "stix_file_object_misclassified_as_indicator": 1
+      },
+      "errors_by_source": {
+        "cti_realm": 15,
+        "digitalside": 5
+      },
+      "errors_by_evidence_type": {
+        "indicator": 20
+      },
+      "main_semantic_error_categories": {
+        "documentation_or_reference_hostname_misclassified_as_indicator": 3,
+        "software_or_cloud_namespace_misclassified_as_indicator": 10,
+        "vendor_infrastructure_or_registry_misclassified_as_indicator": 2,
+        "filename_misclassified_as_indicator": 2,
+        "mime_type_misclassified_as_indicator": 1,
+        "stix_malware_object_misclassified_as_indicator": 1,
+        "stix_file_object_misclassified_as_indicator": 1,
+        "total_semantic_classification_errors": 20
+      }
+    },
+    "semantic_relevance_breakdown": {
+      "documentation_reference": 3,
+      "contextual_entity": 10,
+      "benign_infrastructure": 2,
+      "authoritative_reference_entity": 15,
+      "observable_attribute": 3,
+      "threat_indicator": 9,
+      "source_context": 1,
+      "malware_entity": 1,
+      "file_entity": 1
+    },
+    "main_semantic_error_categories": {
+      "documentation_or_reference_hostname_misclassified_as_indicator": 3,
+      "software_or_cloud_namespace_misclassified_as_indicator": 10,
+      "vendor_infrastructure_or_registry_misclassified_as_indicator": 2,
+      "filename_misclassified_as_indicator": 2,
+      "mime_type_misclassified_as_indicator": 1,
+      "stix_malware_object_misclassified_as_indicator": 1,
+      "stix_file_object_misclassified_as_indicator": 1,
+      "total_semantic_classification_errors": 20
+    },
+    "limitations": {
+      "recall_status": "not_available",
+      "f1_status": "not_available",
+      "rationale": "Calculating corpus-level recall and F1 requires exhaustive ground-truth annotation across entire unstructured CTI documents, identifying all false negatives (missed indicators, missed entities, missed ATT&CK mappings). The current 45-sample evaluation evaluates extraction precision, typing accuracy, normalization accuracy, and entity reference correctness over extracted candidates.",
+      "sample_precision_scope": "sample_based_semantic_evidence_precision represents precision evaluated on the stratified sample set (N=45) rather than a full corpus-wide prevalence estimate."
+    },
+    "interpretation": {
+      "cti_realm": {
+        "lexical_extraction_quality": "High lexical fidelity (100% extraction accuracy, 15/15). The regex and string tokenizer precisely captured URLs, domain tokens, and spans from the unstructured text.",
+        "semantic_indicator_classification_quality": "Low semantic precision (0% type accuracy, 0/15). 100% of the sampled indicators extracted from CTI reports were benign contextual infrastructure, package repositories, documentation links, or cloud/Kubernetes namespaces rather than genuine threat indicators."
+      },
+      "mitre_attack": {
+        "structured_authoritative_extraction_quality": "Flawless structured extraction (100% across all metrics: 15/15 extraction, typing, normalization, entity reference, and provenance). Authoritative STIX 2.1 campaign SDOs map deterministically to ATT&CK reference entities and IDs."
+      },
+      "digitalside": {
+        "structured_extraction_quality": "High extraction and normalization accuracy (100%, 15/15), and 100% hash canonical entity reference accuracy (9/9). Hash indicators and MISP source_context preserve fidelity across CSV, MISP, and STIX2 representations.",
+        "ontology_and_type_classification_weaknesses": "Ontological misclassification in feed adapter/extractor (type accuracy 66.7%, 10/15). 2 filenames (arm5), 1 MIME type (application/x-executable), 1 STIX malware SDO, and 1 STIX file SDO were improperly assigned evidence_type='indicator', conflating observable attributes and threat entities with discrete IOCs."
+      },
+      "overall_summary": "System achieves perfect lexical extraction (100%) and normalization (100%), but demonstrates significant semantic divergence: lexical correctness does not equal threat intelligence correctness. Unstructured CTI extraction requires contextual semantic gating to avoid treating benign URLs as IOCs, and feed ingestion requires strict ontology separation between indicators, entities, and observable attributes."
+    },
+    "total_samples": 45,
+    "labeled_count": 45,
+    "extraction_precision": 0.5556,
+    "extraction_recall": "not available (requires exhaustive corpus ground truth)",
+    "extraction_f1": "not available (recall unavailable)",
+    "type_accuracy": 0.5556,
+    "normalization_accuracy": 1.0,
+    "entity_reference_accuracy": 0.6,
+    "provenance_accuracy": 1.0
+  },
+  "occurrence_vs_unique_counts": {
+    "overall": {
+      "evidence_occurrence_count": 11581,
+      "unique_normalized_value_count": 7798,
+      "unique_canonical_entity_count": 3717
+    },
+    "by_source": {
+      "cti_realm": {
+        "evidence_occurrence_count": 1129,
+        "unique_normalized_value_count": 544,
+        "unique_canonical_entity_count": 319
+      },
+      "digitalside": {
+        "evidence_occurrence_count": 5632,
+        "unique_normalized_value_count": 2738,
+        "unique_canonical_entity_count": 1530
+      },
+      "mitre_attack": {
+        "evidence_occurrence_count": 4820,
+        "unique_normalized_value_count": 4596,
+        "unique_canonical_entity_count": 1948
+      }
+    },
+    "by_evidence_type": {
+      "attack_mapping": {
+        "evidence_occurrence_count": 1142,
+        "unique_normalized_value_count": 864,
+        "unique_canonical_entity_count": 864
+      },
+      "detection": {
+        "evidence_occurrence_count": 2669,
+        "unique_normalized_value_count": 2669,
+        "unique_canonical_entity_count": 0
+      },
+      "entity": {
+        "evidence_occurrence_count": 1645,
+        "unique_normalized_value_count": 1480,
+        "unique_canonical_entity_count": 1212
+      },
+      "indicator": {
+        "evidence_occurrence_count": 5792,
+        "unique_normalized_value_count": 2755,
+        "unique_canonical_entity_count": 1647
+      },
+      "source_context": {
+        "evidence_occurrence_count": 100,
+        "unique_normalized_value_count": 100,
+        "unique_canonical_entity_count": 0
+      },
+      "telemetry": {
+        "evidence_occurrence_count": 233,
+        "unique_normalized_value_count": 160,
+        "unique_canonical_entity_count": 0
+      }
+    },
+    "by_entity_subtype": {
+      "attack_technique": {
+        "evidence_occurrence_count": 952,
+        "unique_normalized_value_count": 858,
+        "unique_canonical_entity_count": 858
+      },
+      "campaign": {
+        "evidence_occurrence_count": 56,
+        "unique_normalized_value_count": 56,
+        "unique_canonical_entity_count": 56
+      },
+      "cve": {
+        "evidence_occurrence_count": 4,
+        "unique_normalized_value_count": 3,
+        "unique_canonical_entity_count": 3
+      },
+      "detection": {
+        "evidence_occurrence_count": 2669,
+        "unique_normalized_value_count": 2669,
+        "unique_canonical_entity_count": 0
+      },
+      "domain": {
+        "evidence_occurrence_count": 282,
+        "unique_normalized_value_count": 100,
+        "unique_canonical_entity_count": 100
+      },
+      "entity": {
+        "evidence_occurrence_count": 268,
+        "unique_normalized_value_count": 268,
+        "unique_canonical_entity_count": 0
+      },
+      "indicator": {
+        "evidence_occurrence_count": 2683,
+        "unique_normalized_value_count": 1108,
+        "unique_canonical_entity_count": 0
+      },
+      "ipv4": {
+        "evidence_occurrence_count": 263,
+        "unique_normalized_value_count": 94,
+        "unique_canonical_entity_count": 94
+      },
+      "malware": {
+        "evidence_occurrence_count": 799,
+        "unique_normalized_value_count": 741,
+        "unique_canonical_entity_count": 741
+      },
+      "md5": {
+        "evidence_occurrence_count": 709,
+        "unique_normalized_value_count": 388,
+        "unique_canonical_entity_count": 388
+      },
+      "sha1": {
+        "evidence_occurrence_count": 714,
+        "unique_normalized_value_count": 393,
+        "unique_canonical_entity_count": 393
+      },
+      "sha256": {
+        "evidence_occurrence_count": 711,
+        "unique_normalized_value_count": 389,
+        "unique_canonical_entity_count": 389
+      },
+      "source_context": {
+        "evidence_occurrence_count": 100,
+        "unique_normalized_value_count": 100,
+        "unique_canonical_entity_count": 0
+      },
+      "tactic": {
+        "evidence_occurrence_count": 22,
+        "unique_normalized_value_count": 15,
+        "unique_canonical_entity_count": 15
+      },
+      "technique": {
+        "evidence_occurrence_count": 183,
+        "unique_normalized_value_count": 47,
+        "unique_canonical_entity_count": 47
+      },
+      "telemetry": {
+        "evidence_occurrence_count": 233,
+        "unique_normalized_value_count": 160,
+        "unique_canonical_entity_count": 0
+      },
+      "threat_actor": {
+        "evidence_occurrence_count": 393,
+        "unique_normalized_value_count": 294,
+        "unique_canonical_entity_count": 294
+      },
+      "tool": {
+        "evidence_occurrence_count": 114,
+        "unique_normalized_value_count": 106,
+        "unique_canonical_entity_count": 106
+      },
+      "url": {
+        "evidence_occurrence_count": 426,
+        "unique_normalized_value_count": 280,
+        "unique_canonical_entity_count": 280
+      }
+    }
+  },
+  "false_positive_audit": {
+    "flagged_potential_false_positives": {
+      "benign_documentation_domains_count": 74,
+      "dual_use_administrative_tools_count": 10,
+      "sample_benign_domains": [
+        {
+          "evidence_id": "4ceb888a-d3bf-5270-a22d-e0e44ee2808d",
+          "source": "cti_realm",
+          "raw_value": "https://www.vaultproject.io/docs/auth/token",
+          "category": "benign_vendor_or_documentation_domain",
+          "context_snippet": "# points to a secret that contains a vault token         # https://www.vaultproject.io/docs/auth/tok"
+        },
+        {
+          "evidence_id": "9d878f60-ffe6-5997-9d86-17b9fe3a089e",
+          "source": "cti_realm",
+          "raw_value": "https://kubernetes-sigs.github.io/secrets-store-csi-driver/charts",
+          "category": "benign_vendor_or_documentation_domain",
+          "context_snippet": "following commands: helm repo add secrets-store-csi-driver https://kubernetes-sigs.github.io/secrets"
+        },
+        {
+          "evidence_id": "89682b6e-3c51-53b5-a19c-b8cf80e3d25e",
+          "source": "cti_realm",
+          "raw_value": "bitnami.com",
+          "category": "benign_vendor_or_documentation_domain",
+          "context_snippet": ", like the one below; # my-sealed-secret.yaml  apiVersion: bitnami.com/v1alpha1 kind: SealedSecret m"
+        },
+        {
+          "evidence_id": "c1c9cf1e-3daf-5a9d-8518-1afccd3c645b",
+          "source": "cti_realm",
+          "raw_value": "secrets-store.csi.x-k8s.io",
+          "category": "benign_vendor_or_documentation_domain",
+          "context_snippet": "r GCP project ID. # secret-provider-class.yaml  apiVersion: secrets-store.csi.x-k8s.io/v1 kind: Secr"
+        },
+        {
+          "evidence_id": "a1089534-9215-566c-9a5e-4ae7bd8130c4",
+          "source": "cti_realm",
+          "raw_value": "secrets-store.csi.k8s.io",
+          "category": "benign_vendor_or_documentation_domain",
+          "context_snippet": "volumes:     - name: mysecret       csi:         driver: secrets-store.csi.k8s.io         readOnly: "
+        },
+        {
+          "evidence_id": "d8f5da01-389d-5322-8ad4-23191f9b5172",
+          "source": "cti_realm",
+          "raw_value": "https://10.130.8.242:6443/apis/authorization.k8s.io/v1/selfsubjectaccessreviews",
+          "category": "benign_vendor_or_documentation_domain",
+          "context_snippet": "resourceAttributes\":{\"verb\":\"list\",\"resource\":\"secrets\"}}}' https://10.130.8.242:6443/apis/authoriza"
+        },
+        {
+          "evidence_id": "11b45768-55c4-5035-a9ff-221d0fa5fa30",
+          "source": "cti_realm",
+          "raw_value": "audit.k8s.io",
+          "category": "benign_vendor_or_documentation_domain",
+          "context_snippet": "tes Audit Policy with the following parameters: apiVersion: audit.k8s.io/v1 kind: Policy omitStages:"
+        },
+        {
+          "evidence_id": "0cb8558b-3e5e-5852-b5d9-689ab742b1ad",
+          "source": "cti_realm",
+          "raw_value": "coordination.k8s.io",
+          "category": "benign_vendor_or_documentation_domain",
+          "context_snippet": "n application instances. - level: None resources: - group: \"coordination.k8s.io\" resources: [\"leases"
+        },
+        {
+          "evidence_id": "cdf4f839-3c61-5d3e-a4e3-90d5de273548",
+          "source": "cti_realm",
+          "raw_value": "authorization.k8s.io",
+          "category": "benign_vendor_or_documentation_domain",
+          "context_snippet": "system:metrics-server\", \"system:node\"] resources: - group: \"authorization.k8s.io\" resources: [\"subje"
+        },
+        {
+          "evidence_id": "be8d17f4-6feb-5ebe-8406-ed001f1795f9",
+          "source": "cti_realm",
+          "raw_value": "authentication.k8s.io",
+          "category": "benign_vendor_or_documentation_domain",
+          "context_snippet": ": - group: \"\" resources: [\"secrets\", \"configmaps\"] - group: authentication.k8s.io resources: [\"token"
+        }
+      ],
+      "sample_dual_use_tools": [
+        {
+          "evidence_id": "d17bdff7-c6d0-5ddf-ac38-8f88e0bbf46a",
+          "source": "cti_realm",
+          "raw_value": "netstat",
+          "category": "dual_use_administrative_tool",
+          "context_snippet": "\"*/netcat\", \"*/cd\", \"*/chmod\", \"*/curl\", \"*/ps\", \"*/ls\", \"*/netstat\", \"*/kill\", \"*/pkill\", \"*/rm\", \""
+        },
+        {
+          "evidence_id": "b1e23f07-327a-5443-95ea-19a097b970f0",
+          "source": "cti_realm",
+          "raw_value": "certutil",
+          "category": "dual_use_administrative_tool",
+          "context_snippet": "etwork shares, then use copy to move files, and finally use certutil to encode and exfiltrate data. "
+        },
+        {
+          "evidence_id": "7f93a1e6-18a6-56a0-b20d-bec76e20c537",
+          "source": "cti_realm",
+          "raw_value": "certutil",
+          "category": "dual_use_administrative_tool",
+          "context_snippet": "binary by utilizing the --gpu-launcher argument. Similarly, certutil can download executable files ,"
+        },
+        {
+          "evidence_id": "d940c666-ce45-52ae-9e8d-7a9e8932efce",
+          "source": "cti_realm",
+          "raw_value": "PsExec",
+          "category": "dual_use_administrative_tool",
+          "context_snippet": "sted tools already present within systems. Many tools, like PsExec and PowerShell, are often explici"
+        },
+        {
+          "evidence_id": "3f6b2340-74bf-5ad6-a26d-f3b5a7d609be",
+          "source": "cti_realm",
+          "raw_value": "PsExec",
+          "category": "dual_use_administrative_tool",
+          "context_snippet": "ools like SysInternals' Process Explorer ( procexp.exe ) or PsExec (psexec.exe ), despite them not b"
+        },
+        {
+          "evidence_id": "251276a2-5183-5af4-af48-7eecf8b1ed15",
+          "source": "cti_realm",
+          "raw_value": "PsExec",
+          "category": "dual_use_administrative_tool",
+          "context_snippet": "rately omit tools primarily used for direct misuse, such as PsExec and basic PowerShell commands. Th"
+        },
+        {
+          "evidence_id": "ec12c682-57ca-540f-ad45-50b548692b81",
+          "source": "cti_realm",
+          "raw_value": "ifconfig",
+          "category": "dual_use_administrative_tool",
+          "context_snippet": "sible by the system by looking at the result of ip route or ifconfig -a . It always assumes a class "
+        },
+        {
+          "evidence_id": "cf32d096-6e25-54b9-8b21-f26d1453197e",
+          "source": "cti_realm",
+          "raw_value": "certutil",
+          "category": "dual_use_administrative_tool",
+          "context_snippet": "ansfer include: - Using built-in utilities like curl, wget, certutil, or PowerShell to download file"
+        },
+        {
+          "evidence_id": "1ebc3fde-3d99-531d-869f-15cd7d2ab7a7",
+          "source": "cti_realm",
+          "raw_value": "ifconfig",
+          "category": "dual_use_administrative_tool",
+          "context_snippet": "romise. Search `linux_auditd` type=SYSCALL comm IN (\"arp\", \"ifconfig\", \"ip\", \"netstat\", \"firewall-cm"
+        },
+        {
+          "evidence_id": "53609fa2-deac-5fef-af92-eebcbdd01492",
+          "source": "cti_realm",
+          "raw_value": "netstat",
+          "category": "dual_use_administrative_tool",
+          "context_snippet": "nux_auditd` type=SYSCALL comm IN (\"arp\", \"ifconfig\", \"ip\", \"netstat\", \"firewall-cmd\", \"ufw\", \"iptabl"
+        }
+      ]
+    },
+    "successfully_prevented_false_positives": {
+      "total_ambiguous_aliases_suppressed": 264,
+      "top_suppressed_words": {
+        "at": 222,
+        "expand": 15,
+        "page": 7,
+        "net": 5,
+        "cmd": 4,
+        "route": 3,
+        "play": 2,
+        "empire": 2,
+        "silence": 1,
+        "cuba": 1,
+        "ps1": 1,
+        "ftp": 1
+      },
+      "skipped_breakdown_by_reason": {
+        "invalid_tld": 334,
+        "ambiguous_alias_filtered": 264,
+        "non_domain_filename": 150,
+        "not_found_in_enterprise_matrix": 13,
+        "ambiguous_property_access": 10
+      }
+    },
+    "audit_observations": [
+      "Narrative CTI reports frequently cite official documentation links (attack.mitre.org, github.io) which are syntactically valid FQDNs but semantically benign claims.",
+      "Administrative CLI utilities (cmd.exe, netstat, certutil) are authentic MITRE tool objects but require execution context to distinguish benign system administration from adversary activity.",
+      "Common dictionary words (cat, find, tar, curl, net, play, silence) were successfully blocked from entity creation by the ambiguity catalog."
+    ]
+  },
+  "attack_matrix_audit": {
+    "total_not_found_in_enterprise_matrix": 13,
+    "found_in_mobile_matrix": {
+      "count": 5,
+      "items": [
+        "T1453"
+      ],
+      "example_technique": "T1453 (Abuse Accessibility Features - Mobile ATT&CK)"
+    },
+    "found_in_ics_matrix": {
+      "count": 0,
+      "items": []
+    },
+    "unmatched_candidates": {
+      "count": 8,
+      "items": [
+        "TA9018",
+        "TA9029",
+        "TA9019",
+        "TA2541",
+        "TA9006",
+        "TA9008",
+        "T1453.002"
+      ],
+      "notes": "Includes non-Enterprise tactics like MS-TA9018 (Microsoft Threat Matrix for Kubernetes) and TA2541 (Proofpoint threat actor ID matching TA pattern)."
+    }
+  },
+  "benchmark_role_audit": {
+    "total_benchmark_records": 392,
+    "role_breakdown": {
+      "benchmark_ground_truth": 218,
+      "reference_knowledge": 162,
+      "observation": 12
+    },
+    "epistemological_separation": {
+      "benchmark_ground_truth": "Ground truth labels and detection objective prompts (BENCHMARK_GROUND_TRUTH)",
+      "reference_knowledge": "Candidate Sigma detection rules (REFERENCE_KNOWLEDGE)",
+      "observation": "Required telemetry table schemas and telemetry event streams (OBSERVATION)"
+    },
+    "zero_report_sample_join_verified": true
+  },
+  "relationship_breakdown": {
+    "total_relationships": 22340,
+    "by_source": {
+      "mitre_attack": 21262,
+      "digitalside": 1078
+    },
+    "by_relation": {
+      "uses": 18457,
+      "mitigates": 1448,
+      "detects": 697,
+      "indicates": 539,
+      "based-on": 539,
+      "subtechnique-of": 477,
+      "revoked-by": 157,
+      "attributed-to": 26
+    },
+    "by_relation_provenance_type": {
+      "source_structured": 22340
+    },
+    "inferred_relationships_created": 0,
+    "guarantee": "Zero inferred relations created during deterministic evidence extraction"
+  },
+  "digitalside_accounting_summary": {
+    "csv_attribute": {
+      "raw_processed": 2254,
+      "eligible": 2254,
+      "candidates": 2254,
+      "evidence_produced": 2254,
+      "skipped": 0,
+      "unsupported": 0
+    },
+    "misp_event": {
+      "raw_processed": 100,
+      "eligible": 100,
+      "candidates": 100,
+      "evidence_produced": 100,
+      "skipped": 0,
+      "unsupported": 0
+    },
+    "misp_attribute": {
+      "raw_processed": 790,
+      "eligible": 790,
+      "candidates": 790,
+      "evidence_produced": 790,
+      "skipped": 0,
+      "unsupported": 0
+    },
+    "misp_object": {
+      "raw_processed": 285,
+      "eligible": 285,
+      "candidates": 285,
+      "evidence_produced": 285,
+      "skipped": 0,
+      "unsupported": 0
+    },
+    "misp_object_attribute": {
+      "raw_processed": 1464,
+      "eligible": 1464,
+      "candidates": 1464,
+      "evidence_produced": 1464,
+      "skipped": 0,
+      "unsupported": 0
+    },
+    "stix2_indicator": {
+      "raw_processed": 539,
+      "eligible": 539,
+      "candidates": 539,
+      "evidence_produced": 539,
+      "skipped": 0,
+      "unsupported": 0
+    },
+    "stix2_malware": {
+      "raw_processed": 100,
+      "eligible": 100,
+      "candidates": 100,
+      "evidence_produced": 100,
+      "skipped": 0,
+      "unsupported": 0
+    },
+    "stix2_file": {
+      "raw_processed": 100,
+      "eligible": 100,
+      "candidates": 100,
+      "evidence_produced": 100,
+      "skipped": 0,
+      "unsupported": 0
+    },
+    "stix2_relationship": {
+      "raw_processed": 1078,
+      "eligible": 1078,
+      "candidates": 1078,
+      "evidence_produced": 1078,
+      "skipped": 0,
+      "unsupported": 0
+    },
+    "stix2_structural_wrapper": {
+      "raw_processed": 400,
+      "eligible": 0,
+      "candidates": 0,
+      "evidence_produced": 0,
+      "skipped": 400,
+      "unsupported": 400
+    }
+  },
+  "cti_exhaustive_evaluation": {
+    "evaluation_date": "2026-10-04T16:14:47.280684+00:00",
+    "dataset": "outputs/cti_annotation_subset.json (9 stratified CTI reports)",
+    "micro_metrics": {
+      "occurrence_level": {
+        "total_extracted": 466,
+        "total_ground_truth": 358,
+        "tp": 324,
+        "fp": 142,
+        "fn": 34,
+        "precision": 0.6953,
+        "recall": 0.905,
+        "f1": 0.7864
+      },
+      "unique_level": {
+        "tp_unique": 135,
+        "fp_unique": 52,
+        "fn_unique": 22,
+        "precision": 0.7219,
+        "recall": 0.8599,
+        "f1": 0.7849
+      }
+    },
+    "macro_metrics": {
+      "occurrence_level": {
+        "applicable_reports_precision_count": 7,
+        "applicable_reports_recall_count": 8,
+        "macro_precision": 0.686,
+        "macro_recall": 0.8421,
+        "macro_f1": 0.7487
+      },
+      "unique_level": {
+        "applicable_reports_precision_count": 7,
+        "applicable_reports_recall_count": 8,
+        "macro_precision": 0.6459,
+        "macro_recall": 0.8111,
+        "macro_f1": 0.7298
+      }
+    },
+    "by_high_level_group": {
+      "ioc_types": {
+        "included_types": [
+          "ipv4",
+          "domain",
+          "url",
+          "md5",
+          "sha1",
+          "sha256",
+          "cve"
+        ],
+        "tp": 11,
+        "fp": 138,
+        "fn": 0,
+        "precision": 0.0738,
+        "recall": 1.0,
+        "f1": 0.1375
+      },
+      "threat_entity_types": {
+        "included_types": [
+          "threat_actor",
+          "malware",
+          "tool"
+        ],
+        "tp": 148,
+        "fp": 4,
+        "fn": 21,
+        "precision": 0.9737,
+        "recall": 0.8757,
+        "f1": 0.9221
+      },
+      "mitre_attack_types": {
+        "included_types": [
+          "attack_technique",
+          "attack_tactic"
+        ],
+        "tp": 165,
+        "fp": 0,
+        "fn": 13,
+        "precision": 1.0,
+        "recall": 0.927,
+        "f1": 0.9621
+      }
+    },
+    "false_positive_categories": {
+      "benign_infrastructure": 33,
+      "software_namespace": 31,
+      "software_artifact_reference": 1,
+      "kubernetes_api_namespace": 57,
+      "documentation_reference": 9,
+      "container_id_misclassified_as_sha256": 8,
+      "dual_use_tool_without_malicious_context": 2,
+      "package_repository_reference": 1
+    },
+    "false_negative_categories": {
+      "malware_alias_not_matched": 10,
+      "actor_alias_not_matched": 11,
+      "semantic_technique_not_explicit_id": 13
+    }
+  }
+}

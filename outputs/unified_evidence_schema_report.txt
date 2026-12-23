@@ -1,0 +1,134 @@
+===============================================================================
+UNIFIED EVIDENCE SCHEMA ARCHITECTURE & EMPIRICAL DATA REPORT
+Generated: 2026-09-19T16:40:53.855336+00:00
+Workspace: c:/CT502H/thesis-cti
+===============================================================================
+
+1. EXECUTIVE SUMMARY & THESIS OBJECTIVES
+-------------------------------------------------------------------------------
+This report documents the Unified Evidence Schema (`backend/models/evidence.py`)
+and the empirical findings derived from inspecting 100% authentic datasets:
+  - CTI-REALM (Inspect Evals benchmark suite; git 2999eaadad35edebada59bac4a687793c11d1c3c)
+  - MITRE ATT&CK Enterprise STIX 2.1 (v19.2, spec v3.3.0; git 6cda5ad8462c79e14fbb872f4e09059b18e0cfc4)
+  - DigitalSide Threat-Intel OSINT Feed (CSV, MISP JSON, STIX 2.1; git dddead29ee40ec97cea4776f0c73ea13f4f5edc9)
+
+The schema resolves the core challenge of multi-source cyber threat intelligence
+fusion: harmonizing heterogeneous unstructured reports, structured taxonomies,
+real-time OSINT indicators, and telemetry benchmarks into a lossless, reproducible,
+and verifiable evidence graph.
+
+
+2. ARCHITECTURAL PILLARS & DESIGN RULES
+-------------------------------------------------------------------------------
+A. Orthogonal Role and Type Dimensions:
+   - EvidenceRole captures the epistemological role of the information:
+     * SOURCE_CLAIM: Assertion or claim extracted from unstructured CTI text.
+     * OBSERVATION: Raw sensor, network, or host telemetry.
+     * REFERENCE_KNOWLEDGE: Curated authoritative knowledge (e.g. MITRE ATT&CK).
+     * BENCHMARK_GROUND_TRUTH: Verified evaluation labels (CTI-REALM benchmark).
+     * DERIVED: Pipeline-synthesized or fused output artifact.
+   - EvidenceType captures the ontological content:
+     * observation, indicator, entity, relationship, attack_mapping,
+       detection, telemetry, source_context.
+   * Rationale: Allows distinguishing SOURCE_CLAIM + INDICATOR (an unverified
+     indicator mentioned in a blog) from OBSERVATION + INDICATOR (a live sensor hit).
+
+B. Multi-Dimensional Confidence:
+   - Decomposes ambiguous scalar confidence into 4 explicit dimensions:
+     * extraction_confidence [0.0, 1.0]
+     * normalization_confidence [0.0, 1.0]
+     * entity_resolution_confidence [0.0, 1.0]
+     * source_confidence [0.0, 1.0]
+   - All fields default to None. Source confidence is strictly None when the
+     originating source provides no empirical assessment methodology.
+
+C. Deterministic Traceable Provenance & Hash Basis:
+   - EvidenceProvenance tracks:
+     * source_path: Relative path from workspace root (portable across machines).
+     * source_revision: Git commit SHA of the dataset repository.
+     * source_file_hash: SHA-256 of the complete source file on disk.
+     * source_record_hash: Deterministic SHA-256 computed according to record_hash_basis.
+     * record_hash_basis: Explicit representation basis:
+       - 'raw_bytes': Raw byte payload hashed directly.
+       - 'raw_jsonl_line': Raw JSONL text line stripped of trailing newline.
+       - 'canonical_json': Canonical JSON serialization (sort_keys=True, separators=(',', ':')).
+     * hash_algorithm: Cryptographic algorithm ('sha256').
+     * span_start & span_end: 0-indexed Python Unicode code-point offsets
+       measured directly on the RAW source field BEFORE any text normalization.
+   - Tested on 100% authentic data from Report ID 2: 'CVE-2021–25742' containing en-dash
+     (U+2013), verifying that 14 code points corresponds to 16 UTF-8 bytes without boundary drift.
+   - Evidence ID is generated via UUIDv5 over a stable tuple of provenance fields,
+     guaranteeing identical evidence IDs across multiple pipeline executions.
+
+D. DigitalSide Multi-Representation De-duplication & Pairwise Verification:
+   - Evaluated rigorously across format pairs rather than assuming an unverified 3-way join:
+     * Pair 1 (CSV <-> MISP): DETERMINISTIC. Exact attribute UUID match (e.g. 'c40bc773-e79c-4519-8f84-1e72aabf8bb1')
+       and event UUID match ('00441ff1-ea21-4e5c-b95d-0a4473ecbba9').
+     * Pair 2 (MISP <-> STIX2): STRONG. Shared MD5 hash ('ca93506ec6906b5f283b176d252e7be3') in
+       MISP Event.info and STIX2 indicator pattern. STIX2 does NOT contain MISP UUIDs.
+     * Pair 3 (CSV <-> STIX2): STRONG. Shared MD5 value between CSV row and STIX2 indicator pattern.
+     * 3-Way Match Status: "no verified 3-way match found". No single UUID or key spans all 3 formats.
+       Tri-format correlation is transitive via the primary MD5 hash.
+     * CANDIDATE: Value + date match without structural UUID (flagged only, not merged).
+     * NONE: Independent evidence records.
+
+E. Strict Collection Isolation in CTI-REALM:
+   - Narrative Reports (reports.jsonl) and Detection Benchmark (samples/answers/sigma)
+     are maintained as two strictly independent collections.
+   - "no deterministic link found" between reports and samples; no speculative join.
+   - Technique overlap between samples and Sigma rules is strictly categorized as
+     `technique_overlap` for candidate retrieval only, NOT ground-truth linkage.
+
+F. MITRE ATT&CK Terminology & Version Preservation:
+   - Local STIX raw names are preserved without modification (e.g. TA0005 is kept
+     as 'Stealth' as defined in local raw STIX, never altered to 'Defense Evasion').
+   - Versions are extracted dynamically from STIX collection objects (v19.2,
+     spec v3.3.0) rather than hardcoded.
+
+
+3. EMPIRICAL DATASET PROFILING SUMMARY
+-------------------------------------------------------------------------------
+1. CTI-REALM:
+   - Narrative Reports: 37 reports (min length: 26, max: 53594, avg: 14757).
+   - Benchmark Samples: 50 evaluation samples, 39 unique techniques, 10 unique data sources.
+   - Answers: 50 detection objectives (1-to-1 deterministic join on id).
+   - Sigma Rules: 162 rules with 8 standard fields.
+   - Telemetry Tables: 12 Kusto JSONL tables covering Azure, Kubernetes, and endpoint events.
+
+2. MITRE ATT&CK:
+   - Total STIX Objects: 26086.
+   - Active Object Types: attack-pattern (858), malware (733),
+     intrusion-set (191), tool (95),
+     campaign (56), x-mitre-detection-strategy (699),
+     x-mitre-analytic (1758), x-mitre-data-component (109),
+     x-mitre-data-source (38), x-mitre-tactic (15),
+     relationship (21262).
+   - Relationships:
+     * malware --[uses]--> attack-pattern: 10493
+     * intrusion-set --[uses]--> attack-pattern: 4628
+     * x-mitre-detection-strategy --[detects]--> attack-pattern: 697
+   - Notable Gaps: x-mitre-data-component has 0 STIX relationships to x-mitre-data-source.
+
+3. DigitalSide Threat-Intel:
+   - CSV: 1062 files, 13 header columns.
+   - MISP Feed: 1063 JSON files; 83.5% have embedded Objects (virustotal-report).
+     * Galaxy and top-level Event.id are absent ("not available in source").
+   - STIX 2.1: 1053 bundles; indicators use indicator_types ('malicious-activity')
+     rather than legacy labels ("not available in source").
+
+
+4. FILES GENERATED IN THIS MILESTONE
+-------------------------------------------------------------------------------
+1. backend/models/evidence.py
+   - Unified evidence schema, enums, models, deterministic ID & hash generators.
+2. outputs/data_dictionary_cti_realm.json
+   - Deep dictionary for reports, benchmark samples, answers, sigma, and telemetry.
+3. outputs/data_dictionary_mitre_attack.json
+   - Deep dictionary for 12 STIX object types, relationships, and raw name preservation.
+4. outputs/data_dictionary_digitalside.json
+   - Deep dictionary for CSV, MISP, STIX2, and multi-representation deduplication.
+5. outputs/cross_source_mapping_matrix.json
+   - Tabular mapping matrix across all 3 data sources with deterministic flags.
+6. outputs/unified_evidence_schema_report.txt
+   - This architectural and empirical report.
+===============================================================================

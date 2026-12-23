@@ -1,0 +1,21 @@
+{
+  "raw_response": {
+    "model": "gpt-oss:20b",
+    "created_at": "2026-12-06T09:27:51.9339265Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"incident_analysis_summary\":\"Two DNS queries were observed on a Windows host: one from PowerShell (C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe) and one from cmd.exe (C:\\\\Windows\\\\System32\\\\cmd.exe). Both queries resolved the same synthetic domain, c2‑beacon‑test.example.invalid. The domain is not recognized as benign, and the queries were issued by processes that are commonly used for malicious execution. No additional telemetry such as command‑line arguments or network activity is present in the dataset.\",\"detection_objective\":\"Detect Windows PowerShell or cmd.exe processes issuing DNS queries to potentially malicious or suspicious domains, especially those with atypical names (e.g., using an .invalid TLD or unusually long subdomains). Telemetry fields of interest include Image, QueryName, and any accompanying query flags.\",\"predicate_groups\":[],\"reference_knowledge_utilization\":\"The analysis references ATT&CK procedure entries that describe the use of DNS for command and control, including dynamic DNS services and encoded payloads. However, the candidate registry is empty, so no specific rule identifiers are applied.\",\"graph_evidence_used\":false,\"graph_evidence_aliases\":[],\"graph_evidence_utilization\":\"No graph evidence was available or used in this analysis.\",\"rationale\":\"Given the absence of candidate rules in the registry, the system cannot produce a concrete detection rule. The incident is documented and reference guidance is noted for future rule development, but no actionable rule can be generated from the current registry state.\",\"limitations_or_abstention\":\"The analysis is limited by an empty candidate registry; therefore no rule can be constructed or returned. The conclusions are based solely on the provided telemetry and reference guidance.\",\"abstain\":true}",
+      "thinking": "We need to produce a JSON with the fields. candidate_registry empty. So must set abstain=true and predicate_groups=[].\n\nAll other fields: we must still provide other values. For detection_objective: needs description of operational detection behavior and relevant telemetry fields/indicators. We can write generic objective: detect suspicious DNS queries from Windows PowerShell or cmd.exe to potentially malicious domain.\n\nincident_analysis_summary: summarise that we have observed DNS queries from PowerShell and cmd to synthetic domain.\n\nreference_knowledge_utilization: we have reference_guidance but candidate_registry empty, but we can still say we used reference guidance. But rule must not claim validity. Just mention referencing.\n\ngraph_evidence_used: no graph evidence. So false and aliases empty.\n\nrationale: reasoning about why abstain, etc.\n\nlimitations_or_abstention: note no candidate registry.\n\nabstain: true.\n\nMake sure all required fields present.\n\nReturn JSON.\n\n"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 90511970900,
+    "load_duration": 5470800,
+    "prompt_eval_count": 2035,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 39260096000,
+    "eval_count": 553,
+    "eval_duration": 51096622000
+  },
+  "elapsed_seconds": 90.515
+}

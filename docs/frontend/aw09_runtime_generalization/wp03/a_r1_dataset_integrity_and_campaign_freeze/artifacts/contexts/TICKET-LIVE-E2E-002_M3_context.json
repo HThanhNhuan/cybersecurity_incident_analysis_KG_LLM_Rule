@@ -1,0 +1,238 @@
+{
+  "detection_context": {
+    "attack_techniques": [
+      "T1053",
+      "T1053.002",
+      "T1053.003"
+    ],
+    "attack_technique_names": {},
+    "attack_tactics": [],
+    "detection_strategies": [],
+    "analytics": [],
+    "required_log_sources": [],
+    "required_fields": [],
+    "observable_types": [],
+    "platforms": [],
+    "supporting_evidence_ids": [
+      "a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e",
+      "7452d721-d5bb-597d-9519-e69417a701b1",
+      "451a3fa4-13c6-5d40-838c-126f4f98d9e3",
+      "1e2acb63-c67e-5419-91d7-156acfce819a",
+      "2c94b4ca-a527-5f44-8440-22cc266b23cb",
+      "d2b17add-529e-51af-8cf3-7de8a4998dab",
+      "16340c20-fda4-58a6-973a-927659ad3440",
+      "e3d84a50-03a8-5f72-8c3f-2f525ab7d550",
+      "a083bb75-f0a7-5940-9d51-7bd58a6294c2",
+      "c64b1655-08d6-5a7e-974a-84522949dcaf"
+    ],
+    "attack_technique_support": {},
+    "attack_tactic_support": {},
+    "detection_strategy_support": {},
+    "analytic_support": {},
+    "log_source_support": {}
+  },
+  "evidence_items": [
+    {
+      "correlation_group_id": null,
+      "evidence_id": "a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Detection of Suspicious Scheduled Task Creation and Execution on Windows",
+      "raw_value": "Detection of Suspicious Scheduled Task Creation and Execution on Windows",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "7452d721-d5bb-597d-9519-e69417a701b1",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "attack_mapping",
+      "multi_representation_possible": false,
+      "normalized_value": "Scheduled Task Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code. There are multiple ways to access the Task Scheduler in Windows. The [",
+      "raw_value": "Scheduled Task Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code. There are multiple ways to access the Task Scheduler in Windows. The [",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "451a3fa4-13c6-5d40-838c-126f4f98d9e3",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Analytic 0258 Detects creation or modification of scheduled tasks using schtasks.exe, at.exe, or COM objects followed by execution of outlier processes tied to the scheduled job.",
+      "raw_value": "Analytic 0258 Detects creation or modification of scheduled tasks using schtasks.exe, at.exe, or COM objects followed by execution of outlier processes tied to the scheduled job.",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "1e2acb63-c67e-5419-91d7-156acfce819a",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "attack_mapping",
+      "multi_representation_possible": false,
+      "normalized_value": "Scheduled Task/Job Adversaries may abuse task scheduling functionality to facilitate initial or recurring execution of malicious code. Utilities exist within all major operating systems to schedule programs or scripts t",
+      "raw_value": "Scheduled Task/Job Adversaries may abuse task scheduling functionality to facilitate initial or recurring execution of malicious code. Utilities exist within all major operating systems to schedule programs or scripts t",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "2c94b4ca-a527-5f44-8440-22cc266b23cb",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Scheduled Task/Job At Detects the use of at/atd which are utilities that are used to schedule tasks.\nThey are often abused by adversaries to maintain persistence or to perform task scheduling for initial or recurring execu",
+      "raw_value": "Scheduled Task/Job At Detects the use of at/atd which are utilities that are used to schedule tasks.\nThey are often abused by adversaries to maintain persistence or to perform task scheduling for initial or recurring execu",
+      "context": "",
+      "representation_count": 1,
+      "source": "cti_realm",
+      "source_family": "cti_realm"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "d2b17add-529e-51af-8cf3-7de8a4998dab",
+      "evidence_role": "source_claim",
+      "evidence_type": "attack_mapping",
+      "multi_representation_possible": false,
+      "normalized_value": "T1053 scheduled task/job:\u00a0at Persistence through T1053.002 -\u00a0\u00a0At T1053 -\u00a0 scheduled task/job: honorable\u00a0mentions Hunting for T1053",
+      "raw_value": "T1053 scheduled task/job:\u00a0at Persistence through T1053.002 -\u00a0\u00a0At T1053 -\u00a0 scheduled task/job: honorable\u00a0mentions Hunting for T1053",
+      "context": "",
+      "representation_count": 1,
+      "source": "cti_realm",
+      "source_family": "cti_realm"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "16340c20-fda4-58a6-973a-927659ad3440",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Analytic 0113 Detects adversary activity that removes persistence artifacts such as services, registry keys, scheduled tasks, user accounts, and binaries through commands like `sc delete`, `schtasks /delete`, or `r",
+      "raw_value": "Analytic 0113 Detects adversary activity that removes persistence artifacts such as services, registry keys, scheduled tasks, user accounts, and binaries through commands like `sc delete`, `schtasks /delete`, or `r",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "e3d84a50-03a8-5f72-8c3f-2f525ab7d550",
+      "evidence_role": "source_claim",
+      "evidence_type": "attack_mapping",
+      "multi_representation_possible": false,
+      "normalized_value": "T1053 ng! Jump to section Introduction What is\u00a0persistence? Setup T1053 -\u00a0 scheduled\u00a0task/job T1053.003 -\u00a0 scheduled task/job:\u00a0Cron",
+      "raw_value": "T1053 ng! Jump to section Introduction What is\u00a0persistence? Setup T1053 -\u00a0 scheduled\u00a0task/job T1053.003 -\u00a0 scheduled task/job:\u00a0Cron",
+      "context": "",
+      "representation_count": 1,
+      "source": "cti_realm",
+      "source_family": "cti_realm"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "a083bb75-f0a7-5940-9d51-7bd58a6294c2",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Scheduled Cron Task/Job - Linux Detects abuse of the cron utility to perform task scheduling for initial or recurring execution of malicious code. Detection will focus on crontab jobs uploaded from the tmp folder.",
+      "raw_value": "Scheduled Cron Task/Job - Linux Detects abuse of the cron utility to perform task scheduling for initial or recurring execution of malicious code. Detection will focus on crontab jobs uploaded from the tmp folder.",
+      "context": "",
+      "representation_count": 1,
+      "source": "cti_realm",
+      "source_family": "cti_realm"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "c64b1655-08d6-5a7e-974a-84522949dcaf",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Cross-Platform Behavioral Detection of Scheduled Task/Job Abuse",
+      "raw_value": "Cross-Platform Behavioral Detection of Scheduled Task/Job Abuse",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    }
+  ],
+  "generation_constraints": [
+    "Cite ONLY evidence IDs that exist in 'evidence_items'.",
+    "Assert log sources supported by 'detection_context' or declared ticket context.",
+    "Do NOT invent new MITRE ATT&CK technique IDs not present in 'grounded_attacks' or 'detection_context'.",
+    "Do NOT treat 'source_context' observables (e.g. reporting URLs or blog domains) as malicious detection criteria.",
+    "Every selection condition must cite at least one valid evidence_id.",
+    "Filters are optional; if no evidence supports an exclusion filter, return an empty filters list.",
+    "Output must strictly adhere to the LLMDetectionSpecificationDraft JSON schema."
+  ],
+  "graph_context": [
+    {
+      "confidence_tier": "DETERMINISTIC",
+      "hop": 1,
+      "relation_type": "EVIDENCE_REFERS_TO",
+      "source_node_id": "evidence:7452d721-d5bb-597d-9519-e69417a701b1",
+      "target_node_id": "entity:attack_technique:T1053.005"
+    },
+    {
+      "confidence_tier": "DETERMINISTIC",
+      "hop": 2,
+      "relation_type": "EVIDENCE_REFERS_TO",
+      "source_node_id": "evidence:1e2acb63-c67e-5419-91d7-156acfce819a",
+      "target_node_id": "entity:attack_technique:T1053"
+    },
+    {
+      "confidence_tier": "DETERMINISTIC",
+      "hop": 2,
+      "relation_type": "EVIDENCE_REFERS_TO",
+      "source_node_id": "evidence:a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e",
+      "target_node_id": "strategy:DET0441"
+    },
+    {
+      "confidence_tier": "DETERMINISTIC",
+      "hop": 2,
+      "relation_type": "EVIDENCE_REFERS_TO",
+      "source_node_id": "evidence:d2b17add-529e-51af-8cf3-7de8a4998dab",
+      "target_node_id": "entity:attack_technique:T1053"
+    },
+    {
+      "confidence_tier": "DETERMINISTIC",
+      "hop": 2,
+      "relation_type": "EVIDENCE_REFERS_TO",
+      "source_node_id": "evidence:e3d84a50-03a8-5f72-8c3f-2f525ab7d550",
+      "target_node_id": "entity:attack_technique:T1053"
+    },
+    {
+      "confidence_tier": "DETERMINISTIC",
+      "hop": 1,
+      "relation_type": "SUBTECHNIQUE_OF",
+      "source_node_id": "entity:attack_technique:T1053.005",
+      "target_node_id": "entity:attack_technique:T1053"
+    },
+    {
+      "confidence_tier": "DETERMINISTIC",
+      "hop": 1,
+      "relation_type": "DETECTS",
+      "source_node_id": "strategy:DET0441",
+      "target_node_id": "entity:attack_technique:T1053.005"
+    }
+  ],
+  "grounded_attacks": [],
+  "grounded_entities": [],
+  "ticket": {
+    "ticket_id": "TICKET-LIVE-E2E-002",
+    "title": "Scheduled Task Creation via Schtasks Command Line",
+    "description": "Adversary achieves persistence by executing schtasks.exe with /create flag to create a scheduled task named 'SecurityUpdate' running a malicious payload.",
+    "severity": "info",
+    "source": "browser_extension",
+    "security_indicators": [],
+    "source_context": [],
+    "attack_references": []
+  }
+}

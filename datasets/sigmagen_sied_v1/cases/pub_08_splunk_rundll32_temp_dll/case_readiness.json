@@ -1,0 +1,35 @@
+{
+  "case_id": "pub_08_splunk_rundll32_temp_dll",
+  "cohort": "PUBLIC_TELEMETRY",
+  "generation_eligible": true,
+  "replay_eligible": true,
+  "abstention_control": false,
+  "ground_truth_review_status": "PENDING_RESEARCHER_REVIEW",
+  "leakage_checks": {
+    "e_gen_e_eval_disjoint": true,
+    "ground_truth_absent_from_ticket_and_generation": true
+  },
+  "evaluability": {
+    "m2_selectable_predicates": 3,
+    "m3_selectable_predicates": 3,
+    "m2_m3_shared_input_verified": true,
+    "kg_opportunity": true,
+    "kg_opportunity_type": "ATTACK_TECHNIQUE_HYDRATION (T1218.011)",
+    "logsource_compatible": true,
+    "observed_telemetry_available": true,
+    "required_fields": [
+      "Image",
+      "CommandLine"
+    ]
+  },
+  "counts": {
+    "generation_observations": 1,
+    "exact_repeat_positive": 0,
+    "unseen_positive_variant": 1,
+    "benign_negative": 0,
+    "unknown_or_boundary": 0
+  },
+  "limitations": [
+    "Capture contains 2 positive variants only and 0 benign negatives."
+  ]
+}

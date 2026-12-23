@@ -1,0 +1,137 @@
+================================================================================
+OFFICIAL BASELINE EVIDENCE QUALITY METRICS REPORT
+================================================================================
+
+Generated At:    2026-10-04T16:02:05.610256+00:00
+Milestone:       EVIDENCE_EXTRACTION_QUALITY_EVALUATION
+Input Dataset:   outputs/manual_review_annotated.json
+Dataset SHA-256: 41d86c90387ca3a93ad730f09e3e056125e4edbcfd1d9727cc1505d3767e8601
+
+1. REVIEW COVERAGE
+--------------------------------------------------
+  - Total Evaluated Samples:     45
+    * Source 'cti_realm': 15 samples reviewed
+    * Source 'mitre_attack': 15 samples reviewed
+    * Source 'digitalside': 15 samples reviewed
+  - Unreviewed / Null Label Counts:
+    * provenance_correct          : 15 null(s)
+    * false_positive_category     : 25 null(s)
+    * correct_entity_reference    : 5 null(s)
+  - Status:                      complete_45_sample_manual_annotation
+
+2. BASIC ACCURACY METRICS (OVERALL N=45)
+--------------------------------------------------
+  - extraction_accuracy         : 45/45 = 1.0 (reviewed=45)
+  - type_accuracy               : 25/45 = 0.5556 (reviewed=45)
+  - normalization_accuracy      : 45/45 = 1.0 (reviewed=45)
+  - entity_reference_accuracy   : 24/40 = 0.6 (reviewed=40)
+  - provenance_accuracy         : 30/30 = 1.0 (reviewed=30)
+
+3. SAMPLE-BASED SEMANTIC EVIDENCE PRECISION
+--------------------------------------------------
+  - Metric Name:                 sample_based_semantic_evidence_precision
+  - True Positives (TP):         25 (correct_extraction=true AND correct_type=true)
+  - Total Candidates (TP + FP):  45 (all valid extractions reviewed for type)
+  - Precision Value:             25/45 = 0.5556
+  - Note:                        Evaluated strictly on sample set (N=45); not a corpus-wide estimate.
+
+4. SOURCE-LEVEL METRICS
+--------------------------------------------------
+Source: [CTI_REALM] (N=15)
+  - extraction_accuracy:         15/15 = 1.0
+  - type_accuracy:               0/15 = 0.0
+  - normalization_accuracy:      15/15 = 1.0
+  - entity_reference_accuracy:   0/15 = 0.0
+  - provenance_accuracy:         0/0 = not_applicable
+  - semantic_evidence_precision: 0/15 = 0.0
+  - recall:                      not_available
+  - f1:                          not_available
+
+Source: [DIGITALSIDE] (N=15)
+  - extraction_accuracy:         15/15 = 1.0
+  - type_accuracy:               10/15 = 0.6667
+  - normalization_accuracy:      15/15 = 1.0
+  - entity_reference_accuracy:   9/10 = 0.9
+  - provenance_accuracy:         15/15 = 1.0
+  - semantic_evidence_precision: 10/15 = 0.6667
+  - recall:                      not_available
+  - f1:                          not_available
+
+Source: [MITRE_ATTACK] (N=15)
+  - extraction_accuracy:         15/15 = 1.0
+  - type_accuracy:               15/15 = 1.0
+  - normalization_accuracy:      15/15 = 1.0
+  - entity_reference_accuracy:   15/15 = 1.0
+  - provenance_accuracy:         15/15 = 1.0
+  - semantic_evidence_precision: 15/15 = 1.0
+  - recall:                      not_available
+  - f1:                          not_available
+
+5. ERROR BREAKDOWN
+--------------------------------------------------
+A. False Positive Categories (N=20 misclassifications):
+  - package_repository_reference                    : 2
+  - documentation_reference                         : 1
+  - software_artifact_reference                     : 1
+  - software_namespace                              : 3
+  - software_annotation_namespace                   : 1
+  - cloud_identity_namespace                        : 3
+  - kubernetes_api_namespace                        : 1
+  - cloud_annotation_namespace                      : 1
+  - container_registry_reference                    : 1
+  - vendor_domain_context                           : 1
+  - filename_misclassified_as_indicator             : 2
+  - mime_type_misclassified_as_indicator            : 1
+  - stix_malware_object_misclassified_as_indicator  : 1
+  - stix_file_object_misclassified_as_indicator     : 1
+
+B. Semantic Relevance Distribution (All N=45):
+  - documentation_reference            : 3
+  - contextual_entity                  : 10
+  - benign_infrastructure              : 2
+  - authoritative_reference_entity     : 15
+  - observable_attribute               : 3
+  - threat_indicator                   : 9
+  - source_context                     : 1
+  - malware_entity                     : 1
+  - file_entity                        : 1
+
+C. Errors by Source:
+  - cti_realm                : 15
+  - digitalside              : 5
+
+D. Errors by Extracted Evidence Type:
+  - indicator                : 20
+
+E. Main Semantic Error Categories:
+  - documentation_or_reference_hostname_misclassified_as_indicator: 3
+  - software_or_cloud_namespace_misclassified_as_indicator      : 10
+  - vendor_infrastructure_or_registry_misclassified_as_indicator: 2
+  - filename_misclassified_as_indicator                         : 2
+  - mime_type_misclassified_as_indicator                        : 1
+  - stix_malware_object_misclassified_as_indicator              : 1
+  - stix_file_object_misclassified_as_indicator                 : 1
+  - total_semantic_classification_errors                        : 20
+
+6. QUALITATIVE & ARCHITECTURAL INTERPRETATION
+--------------------------------------------------
+CTI_REALM:
+  - Lexical Quality: High lexical fidelity (100% extraction accuracy, 15/15). The regex and string tokenizer precisely captured URLs, domain tokens, and spans from the unstructured text.
+  - Semantic Quality: Low semantic precision (0% type accuracy, 0/15). 100% of the sampled indicators extracted from CTI reports were benign contextual infrastructure, package repositories, documentation links, or cloud/Kubernetes namespaces rather than genuine threat indicators.
+
+MITRE_ATTACK:
+  - Structured Quality: Flawless structured extraction (100% across all metrics: 15/15 extraction, typing, normalization, entity reference, and provenance). Authoritative STIX 2.1 campaign SDOs map deterministically to ATT&CK reference entities and IDs.
+
+DIGITALSIDE:
+  - Structured Quality: High extraction and normalization accuracy (100%, 15/15), and 100% hash canonical entity reference accuracy (9/9). Hash indicators and MISP source_context preserve fidelity across CSV, MISP, and STIX2 representations.
+  - Ontology Weaknesses: Ontological misclassification in feed adapter/extractor (type accuracy 66.7%, 10/15). 2 filenames (arm5), 1 MIME type (application/x-executable), 1 STIX malware SDO, and 1 STIX file SDO were improperly assigned evidence_type='indicator', conflating observable attributes and threat entities with discrete IOCs.
+
+Overall Architectural Insight:
+  System achieves perfect lexical extraction (100%) and normalization (100%), but demonstrates significant semantic divergence: lexical correctness does not equal threat intelligence correctness. Unstructured CTI extraction requires contextual semantic gating to avoid treating benign URLs as IOCs, and feed ingestion requires strict ontology separation between indicators, entities, and observable attributes.
+
+7. RECALL & F1 LIMITATIONS
+--------------------------------------------------
+  - Recall Status: not_available
+  - F1 Status:     not_available
+  - Rationale:     Calculating corpus-level recall and F1 requires exhaustive ground-truth annotation across entire unstructured CTI documents, identifying all false negatives (missed indicators, missed entities, missed ATT&CK mappings). The current 45-sample evaluation evaluates extraction precision, typing accuracy, normalization accuracy, and entity reference correctness over extracted candidates.
+================================================================================

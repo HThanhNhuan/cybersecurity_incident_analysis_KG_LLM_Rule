@@ -1,0 +1,145 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "18931346dbcec7e1b878a97ba986819ad443cf39038ece6b7c1f21c24699d700",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'process.name' incompatible with 'process_creation'."
+      },
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_2",
+        "reason": "Field 'process.parent.name' incompatible with 'process_creation'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Unsupported ATT&CK technique ID 'T1059.001': not grounded in ticket or evidence bundle.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "repairs": [
+    {
+      "type": "CANONICALIZE_FIELD_ALIAS",
+      "target": "sel_1",
+      "before": "process.name",
+      "after": "Image",
+      "basis": "semantically equivalent Sigma field in category 'process_creation'"
+    },
+    {
+      "type": "CANONICALIZE_FIELD_ALIAS",
+      "target": "sel_2",
+      "before": "process.parent.name",
+      "after": "ParentImage",
+      "basis": "semantically equivalent Sigma field in category 'process_creation'"
+    },
+    {
+      "type": "CANONICALIZE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "process.name"
+      ],
+      "after": [
+        "Image"
+      ],
+      "basis": "canonical Sigma fields for 'process_creation'"
+    },
+    {
+      "type": "DROP_UNKNOWN_FIELD_COMPONENT",
+      "target": "sel_1",
+      "before": "Image equals powershell.exe",
+      "after": null,
+      "basis": "field not in authoritative required_fields",
+      "condition_before": "sel_1 and sel_2",
+      "condition_after": "sel_2",
+      "weakens_detection": true
+    },
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "Image"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "DROP_UNGROUNDED_ATTACK_TECHNIQUE",
+      "target": "attack_techniques",
+      "before": [
+        "T1059.001"
+      ],
+      "after": [],
+      "basis": "attack_id not in authoritative grounding"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "3a1d0dbfbb027eef51c29ea6141995b3394649904610242b5c3b5c1e2a8cd961",
+    "c0_accepted": false,
+    "c0_status": "UNSUPPORTED",
+    "c0_violations": [
+      {
+        "code": "NO_ATOMIC_PREDICATE_SUPPORT",
+        "selection_id": "sel_2",
+        "reason": "No atomic 'ParentImage equals WINWORD.EXE' predicate in cited evidence."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source.",
+      "Claim support mismatch: selector 'sel_2' for process field 'ParentImage' cites evidence ['e799d6a0-51f4-5035-b308-32afa80cb86c'] lacking process or command execution claim support."
+    ]
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TKT-8840",
+    "evidence_bundle_id": "f68e26f08d1fb9b9204060a6ea14b82d",
+    "title": "Detect PowerShell Execution from Word Process",
+    "detection_objective": "Identify suspicious PowerShell processes spawned by Microsoft Word indicative of macro-based code execution",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": []
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_2",
+        "field": "ParentImage",
+        "operator": "equals",
+        "value": "WINWORD.EXE",
+        "evidence_ids": [
+          "e799d6a0-51f4-5035-b308-32afa80cb86c"
+        ],
+        "rationale": "Ensures PowerShell was spawned by Word, indicating a macro or document-based trigger."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_2",
+    "rationale": "The rule looks for PowerShell instances that are child processes of WINWORD.EXE, a common vector for macro-based code execution. Evidence confirms that PowerShell is used for arbitrary execution and that Office processes can spawn such commands.",
+    "evidence_ids": [
+      "e799d6a0-51f4-5035-b308-32afa80cb86c"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.8,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May not detect obfuscated process names or non-standard launch mechanisms that avoid spawning PowerShell directly from WINWORD.EXE."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

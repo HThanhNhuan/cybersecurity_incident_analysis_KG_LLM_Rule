@@ -1,0 +1,657 @@
+{
+  "metadata": {
+    "generated_at": "2026-10-08T09:58:19.540038+00:00",
+    "milestone": "RETRIEVAL_V1_1_ERROR_ANALYSIS",
+    "pilot_queries_count": 10,
+    "baseline_comparison": "Exact+BM25 (Ablation C) vs Exact+Dense (Ablation D) vs Hybrid RRF (Ablation E)"
+  },
+  "taxonomy": [
+    "literal IOC token",
+    "ATT&CK identifier",
+    "threat software/entity name",
+    "narrative semantic query",
+    "mixed observable",
+    "sparse ticket",
+    "source imbalance",
+    "duplicate/near-duplicate competition",
+    "other"
+  ],
+  "queries": [
+    {
+      "query_id": "EVAL-Q01",
+      "ticket_id": "TICKET-EVAL-001",
+      "query_type": "ioc_ipv4",
+      "ticket_title": "Outbound connection to suspected C2 host 194.120.116.148",
+      "failure_categories": [
+        "literal IOC token"
+      ],
+      "status": "parity_or_success",
+      "ground_truth_target_ids": [
+        "20881ad6-2a78-5435-96cc-a0c63ef6ba66",
+        "38880fde-3790-5f67-b3d4-c76ee507dcbb",
+        "4af52f6b-99d2-5f9b-a302-e80ab6e17045",
+        "535330c1-0282-5785-bcb6-9c98bec80aab",
+        "5bc4b6a2-8886-5d10-892c-7fff1efc240e",
+        "a996522c-6024-550b-af44-cb2d46dba195",
+        "c4ce1283-6c70-5ba5-a090-3c1d6cdf3410",
+        "f7716f2c-b90d-5f4a-943a-4032e4c303e5",
+        "fae33943-1e10-5b64-8950-6eef39d34386"
+      ],
+      "ranks_exact_bm25": {
+        "20881ad6-2a78-5435-96cc-a0c63ef6ba66": 1,
+        "f7716f2c-b90d-5f4a-943a-4032e4c303e5": 2,
+        "a996522c-6024-550b-af44-cb2d46dba195": 3,
+        "c4ce1283-6c70-5ba5-a090-3c1d6cdf3410": 4,
+        "5bc4b6a2-8886-5d10-892c-7fff1efc240e": 5,
+        "4af52f6b-99d2-5f9b-a302-e80ab6e17045": 6,
+        "38880fde-3790-5f67-b3d4-c76ee507dcbb": 7,
+        "535330c1-0282-5785-bcb6-9c98bec80aab": 8,
+        "fae33943-1e10-5b64-8950-6eef39d34386": 9
+      },
+      "ranks_exact_dense": {
+        "20881ad6-2a78-5435-96cc-a0c63ef6ba66": 1,
+        "38880fde-3790-5f67-b3d4-c76ee507dcbb": 2,
+        "4af52f6b-99d2-5f9b-a302-e80ab6e17045": 3,
+        "535330c1-0282-5785-bcb6-9c98bec80aab": 4,
+        "5bc4b6a2-8886-5d10-892c-7fff1efc240e": 5,
+        "a996522c-6024-550b-af44-cb2d46dba195": 6,
+        "c4ce1283-6c70-5ba5-a090-3c1d6cdf3410": 7,
+        "f7716f2c-b90d-5f4a-943a-4032e4c303e5": 8,
+        "fae33943-1e10-5b64-8950-6eef39d34386": 9
+      },
+      "ranks_hybrid_rrf": {
+        "20881ad6-2a78-5435-96cc-a0c63ef6ba66": 1,
+        "f7716f2c-b90d-5f4a-943a-4032e4c303e5": 2,
+        "a996522c-6024-550b-af44-cb2d46dba195": 3,
+        "c4ce1283-6c70-5ba5-a090-3c1d6cdf3410": 4,
+        "5bc4b6a2-8886-5d10-892c-7fff1efc240e": 5,
+        "4af52f6b-99d2-5f9b-a302-e80ab6e17045": 6,
+        "38880fde-3790-5f67-b3d4-c76ee507dcbb": 7,
+        "535330c1-0282-5785-bcb6-9c98bec80aab": 8,
+        "fae33943-1e10-5b64-8950-6eef39d34386": 9
+      },
+      "lost_ground_truth_in_hybrid": [],
+      "displaced_results_in_hybrid": [],
+      "analysis_notes": ""
+    },
+    {
+      "query_id": "EVAL-Q02",
+      "ticket_id": "TICKET-EVAL-002",
+      "query_type": "ioc_sha256",
+      "ticket_title": "Malicious ELF binary payload hash execution",
+      "failure_categories": [
+        "literal IOC token"
+      ],
+      "status": "parity_or_success",
+      "ground_truth_target_ids": [
+        "192574e1-9028-5fcc-b8c3-e8039d50a6b9",
+        "25d77a75-5574-5c56-8fb3-23ffccfde28d"
+      ],
+      "ranks_exact_bm25": {
+        "192574e1-9028-5fcc-b8c3-e8039d50a6b9": 1,
+        "25d77a75-5574-5c56-8fb3-23ffccfde28d": 2
+      },
+      "ranks_exact_dense": {
+        "192574e1-9028-5fcc-b8c3-e8039d50a6b9": 1,
+        "25d77a75-5574-5c56-8fb3-23ffccfde28d": 2
+      },
+      "ranks_hybrid_rrf": {
+        "192574e1-9028-5fcc-b8c3-e8039d50a6b9": 1,
+        "25d77a75-5574-5c56-8fb3-23ffccfde28d": 2
+      },
+      "lost_ground_truth_in_hybrid": [],
+      "displaced_results_in_hybrid": [
+        {
+          "evidence_id": "9f70fe34-cc46-570e-ad1e-c6437f517cff",
+          "rank_in_hybrid": 3,
+          "retrieval_method": "dense",
+          "contributing_retrievers": [
+            "dense"
+          ],
+          "fused_score": 0.016393,
+          "normalized_value": "5f4896b617bc438022b3b49dffe7deb474ddd7ce",
+          "context_snippet": "DigitalSide OSINT (misp) type=sha1"
+        },
+        {
+          "evidence_id": "2663aca1-0501-54db-a6b6-3dfb9317cefc",
+          "rank_in_hybrid": 4,
+          "retrieval_method": "dense",
+          "contributing_retrievers": [
+            "dense"
+          ],
+          "fused_score": 0.016129,
+          "normalized_value": "64fad232e197d1bf0091db37e137ef722024b497",
+          "context_snippet": "DigitalSide OSINT (misp) type=sha1"
+        },
+        {
+          "evidence_id": "9deea9e5-f596-535b-8335-8d80154d9ad6",
+          "rank_in_hybrid": 6,
+          "retrieval_method": "dense",
+          "contributing_retrievers": [
+            "dense"
+          ],
+          "fused_score": 0.015873,
+          "normalized_value": "ac86b48cbea209147c64a1037b4ede2439e2314e",
+          "context_snippet": "DigitalSide OSINT (misp) type=sha1"
+        },
+        {
+          "evidence_id": "4e604cde-5ab4-5b08-b899-287c9545c90a",
+          "rank_in_hybrid": 8,
+          "retrieval_method": "dense",
+          "contributing_retrievers": [
+            "dense"
+          ],
+          "fused_score": 0.015625,
+          "normalized_value": "94b13afeeb6ffdc2651b0b902c64e5ca21157b14",
+          "context_snippet": "DigitalSide OSINT (misp) type=sha1"
+        },
+        {
+          "evidence_id": "d687a907-96f5-5a97-a5af-1ba1c13b9184",
+          "rank_in_hybrid": 10,
+          "retrieval_method": "dense",
+          "contributing_retrievers": [
+            "dense"
+          ],
+          "fused_score": 0.015385,
+          "normalized_value": "05a7b2def56a05cc3750aa8848b198eb08f51edc",
+          "context_snippet": "DigitalSide OSINT (misp) type=sha1"
+        }
+      ],
+      "analysis_notes": ""
+    },
+    {
+      "query_id": "EVAL-Q03",
+      "ticket_id": "TICKET-EVAL-003",
+      "query_type": "ioc_domain",
+      "ticket_title": "Suspicious DNS query to web.johnmccrea.com",
+      "failure_categories": [
+        "literal IOC token",
+        "source imbalance"
+      ],
+      "status": "degraded_in_hybrid",
+      "ground_truth_target_ids": [
+        "2552487d-7dbc-5f95-9be8-41926ae27301",
+        "44816a5f-b589-5554-be47-26a8b58d7fd2",
+        "8f32b609-5720-5fea-abc2-c20ce3e1d5ee",
+        "fdef0121-b941-56ae-a830-5b21457e4bf4"
+      ],
+      "ranks_exact_bm25": {
+        "2552487d-7dbc-5f95-9be8-41926ae27301": 1,
+        "44816a5f-b589-5554-be47-26a8b58d7fd2": 2,
+        "8f32b609-5720-5fea-abc2-c20ce3e1d5ee": 6,
+        "fdef0121-b941-56ae-a830-5b21457e4bf4": 7
+      },
+      "ranks_exact_dense": {
+        "44816a5f-b589-5554-be47-26a8b58d7fd2": 1,
+        "2552487d-7dbc-5f95-9be8-41926ae27301": 2
+      },
+      "ranks_hybrid_rrf": {
+        "2552487d-7dbc-5f95-9be8-41926ae27301": 1,
+        "44816a5f-b589-5554-be47-26a8b58d7fd2": 2
+      },
+      "lost_ground_truth_in_hybrid": [
+        "8f32b609-5720-5fea-abc2-c20ce3e1d5ee",
+        "fdef0121-b941-56ae-a830-5b21457e4bf4"
+      ],
+      "displaced_results_in_hybrid": [
+        {
+          "evidence_id": "4c8a196a-8f75-54ad-bf59-a45211b7808b",
+          "rank_in_hybrid": 4,
+          "retrieval_method": "hybrid_rrf",
+          "contributing_retrievers": [
+            "bm25",
+            "dense"
+          ],
+          "fused_score": 0.026154,
+          "normalized_value": "DET0310",
+          "context_snippet": ""
+        },
+        {
+          "evidence_id": "78a1bce0-bed5-532d-b9d7-556969d92bd5",
+          "rank_in_hybrid": 6,
+          "retrieval_method": "dense",
+          "contributing_retrievers": [
+            "dense"
+          ],
+          "fused_score": 0.015873,
+          "normalized_value": "AN1995",
+          "context_snippet": "Monitor for logged domain name system (DNS) registry data that may hijack domain"
+        },
+        {
+          "evidence_id": "6d881f9b-d2b9-5760-a518-6b8ed9650dab",
+          "rank_in_hybrid": 8,
+          "retrieval_method": "dense",
+          "contributing_retrievers": [
+            "dense"
+          ],
+          "fused_score": 0.015625,
+          "normalized_value": "AN0111",
+          "context_snippet": "Inspect unified logs for anomalous DNS resolutions triggered by non-network appl"
+        },
+        {
+          "evidence_id": "90cd424e-096e-5361-adb2-41fcfb663c06",
+          "rank_in_hybrid": 10,
+          "retrieval_method": "dense",
+          "contributing_retrievers": [
+            "dense"
+          ],
+          "fused_score": 0.015385,
+          "normalized_value": "AN1331",
+          "context_snippet": "Identify repeated DNS resolutions where the same domain name returns multiple IP"
+        }
+      ],
+      "analysis_notes": "Exact+BM25 retrieved all 4 domain records in top 10 (R@10=1.0, nDCG=0.9059). Hybrid RRF displaced records 8f32b609 and fdef0121 out of top 10 due to generic dense detection analytics (AN1995, AN0111, AN1331) scoring high in dense similarity, reducing Recall@10 from 1.0 to 0.50."
+    },
+    {
+      "query_id": "EVAL-Q04",
+      "ticket_id": "TICKET-EVAL-004",
+      "query_type": "attack_subtechnique",
+      "ticket_title": "Phishing email containing spearphishing link",
+      "failure_categories": [
+        "ATT&CK identifier"
+      ],
+      "status": "parity_or_success",
+      "ground_truth_target_ids": [
+        "499babac-f303-5618-9c16-fb469f3692cb"
+      ],
+      "ranks_exact_bm25": {
+        "499babac-f303-5618-9c16-fb469f3692cb": 1
+      },
+      "ranks_exact_dense": {
+        "499babac-f303-5618-9c16-fb469f3692cb": 1
+      },
+      "ranks_hybrid_rrf": {
+        "499babac-f303-5618-9c16-fb469f3692cb": 1
+      },
+      "lost_ground_truth_in_hybrid": [],
+      "displaced_results_in_hybrid": [
+        {
+          "evidence_id": "09493db8-c21b-57ae-9822-ee3bad1d6791",
+          "rank_in_hybrid": 6,
+          "retrieval_method": "hybrid_rrf",
+          "contributing_retrievers": [
+            "bm25",
+            "dense"
+          ],
+          "fused_score": 0.028577,
+          "normalized_value": "AN0301",
+          "context_snippet": "Detection of OAuth consent phishing or malicious login attempts initiated throug"
+        },
+        {
+          "evidence_id": "0009d1df-531c-58d9-a965-1290cf375e4e",
+          "rank_in_hybrid": 9,
+          "retrieval_method": "hybrid_rrf",
+          "contributing_retrievers": [
+            "bm25",
+            "dense"
+          ],
+          "fused_score": 0.027106,
+          "normalized_value": "T1608.005",
+          "context_snippet": "Adversaries may put in place resources that are referenced by a link that can be"
+        },
+        {
+          "evidence_id": "67972464-7057-5412-b880-bc879b7ed6f2",
+          "rank_in_hybrid": 10,
+          "retrieval_method": "dense",
+          "contributing_retrievers": [
+            "dense"
+          ],
+          "fused_score": 0.015873,
+          "normalized_value": "AN0299",
+          "context_snippet": "Detection of spearphishing links through mail logs and browser activity. Behavio"
+        }
+      ],
+      "analysis_notes": ""
+    },
+    {
+      "query_id": "EVAL-Q05",
+      "ticket_id": "TICKET-EVAL-005",
+      "query_type": "attack_subtechnique",
+      "ticket_title": "Malicious PowerShell command execution detected",
+      "failure_categories": [
+        "ATT&CK identifier"
+      ],
+      "status": "parity_or_success",
+      "ground_truth_target_ids": [
+        "0acadc98-adb2-5cfb-a2f1-358a9b2b4b58",
+        "b63d6735-d1f0-55de-b1c5-114b4be46366"
+      ],
+      "ranks_exact_bm25": {
+        "b63d6735-d1f0-55de-b1c5-114b4be46366": 1,
+        "0acadc98-adb2-5cfb-a2f1-358a9b2b4b58": 2
+      },
+      "ranks_exact_dense": {
+        "b63d6735-d1f0-55de-b1c5-114b4be46366": 1,
+        "0acadc98-adb2-5cfb-a2f1-358a9b2b4b58": 2
+      },
+      "ranks_hybrid_rrf": {
+        "b63d6735-d1f0-55de-b1c5-114b4be46366": 1,
+        "0acadc98-adb2-5cfb-a2f1-358a9b2b4b58": 2
+      },
+      "lost_ground_truth_in_hybrid": [],
+      "displaced_results_in_hybrid": [
+        {
+          "evidence_id": "d22805fe-6f17-52f3-b6b2-674dda6d5718",
+          "rank_in_hybrid": 3,
+          "retrieval_method": "hybrid_rrf",
+          "contributing_retrievers": [
+            "bm25",
+            "dense"
+          ],
+          "fused_score": 0.030366,
+          "normalized_value": "T1059",
+          "context_snippet": "Simulation scenario: suspicious_shell_execution"
+        },
+        {
+          "evidence_id": "f4e026af-fb00-5b3f-9406-0db3941dbbf9",
+          "rank_in_hybrid": 8,
+          "retrieval_method": "hybrid_rrf",
+          "contributing_retrievers": [
+            "bm25",
+            "dense"
+          ],
+          "fused_score": 0.029462,
+          "normalized_value": "T1086",
+          "context_snippet": "PowerShell is a powerful interactive command-line interface and scripting enviro"
+        },
+        {
+          "evidence_id": "50ccf627-64e8-5d4a-9ba8-3c52f85feed3",
+          "rank_in_hybrid": 10,
+          "retrieval_method": "hybrid_rrf",
+          "contributing_retrievers": [
+            "bm25",
+            "dense"
+          ],
+          "fused_score": 0.028624,
+          "normalized_value": "T1059",
+          "context_snippet": "Adversaries may abuse command and script interpreters to execute commands, scrip"
+        }
+      ],
+      "analysis_notes": ""
+    },
+    {
+      "query_id": "EVAL-Q06",
+      "ticket_id": "TICKET-EVAL-006",
+      "query_type": "threat_software",
+      "ticket_title": "Credential dumping activity using Mimikatz",
+      "failure_categories": [
+        "threat software/entity name"
+      ],
+      "status": "degraded_in_hybrid",
+      "ground_truth_target_ids": [
+        "55efacab-f33d-5aa9-8b41-f569e68f9b37",
+        "a8ce82bf-5ea1-5012-b9dd-7ce05107d7a7"
+      ],
+      "ranks_exact_bm25": {
+        "a8ce82bf-5ea1-5012-b9dd-7ce05107d7a7": 2
+      },
+      "ranks_exact_dense": {},
+      "ranks_hybrid_rrf": {
+        "a8ce82bf-5ea1-5012-b9dd-7ce05107d7a7": 4
+      },
+      "lost_ground_truth_in_hybrid": [],
+      "displaced_results_in_hybrid": [
+        {
+          "evidence_id": "87341e1d-f888-53f4-bcde-128f8114debd",
+          "rank_in_hybrid": 6,
+          "retrieval_method": "hybrid_rrf",
+          "contributing_retrievers": [
+            "bm25",
+            "dense"
+          ],
+          "fused_score": 0.029083,
+          "normalized_value": "DET0057",
+          "context_snippet": ""
+        },
+        {
+          "evidence_id": "d1a058c7-63ac-5222-8c51-22398c9f166f",
+          "rank_in_hybrid": 9,
+          "retrieval_method": "hybrid_rrf",
+          "contributing_retrievers": [
+            "bm25",
+            "dense"
+          ],
+          "fused_score": 0.027273,
+          "normalized_value": "DET0437",
+          "context_snippet": ""
+        },
+        {
+          "evidence_id": "971bdc97-a31e-5d4e-888b-a195a3e38e05",
+          "rank_in_hybrid": 10,
+          "retrieval_method": "hybrid_rrf",
+          "contributing_retrievers": [
+            "bm25",
+            "dense"
+          ],
+          "fused_score": 0.026743,
+          "normalized_value": "AN0650",
+          "context_snippet": "Unsigned processes accessing system memory or launching known credential scrapin"
+        }
+      ],
+      "analysis_notes": "Threat software Mimikatz query (S0002). Exact+BM25 ranked software entity a8ce82bf at rank #2 (MRR=0.50). In Hybrid RRF, generic detection analytics (DET0057, DET0437, AN0650) matching words 'lsass', 'credential', 'memory' received dense scores ~0.65-0.70 and displaced a8ce82bf down to rank #4, cutting MRR in half from 0.50 to 0.25."
+    },
+    {
+      "query_id": "EVAL-Q07",
+      "ticket_id": "TICKET-EVAL-007",
+      "query_type": "threat_software",
+      "ticket_title": "Adversary post-exploitation beaconing via Cobalt Strike",
+      "failure_categories": [
+        "threat software/entity name"
+      ],
+      "status": "parity_or_success",
+      "ground_truth_target_ids": [
+        "d2bc6dec-894b-5a8d-a632-94e234ab5a07"
+      ],
+      "ranks_exact_bm25": {
+        "d2bc6dec-894b-5a8d-a632-94e234ab5a07": 1
+      },
+      "ranks_exact_dense": {
+        "d2bc6dec-894b-5a8d-a632-94e234ab5a07": 1
+      },
+      "ranks_hybrid_rrf": {
+        "d2bc6dec-894b-5a8d-a632-94e234ab5a07": 1
+      },
+      "lost_ground_truth_in_hybrid": [],
+      "displaced_results_in_hybrid": [
+        {
+          "evidence_id": "81b6b625-004e-53c5-b84a-f40cf84ac1b6",
+          "rank_in_hybrid": 4,
+          "retrieval_method": "hybrid_rrf",
+          "contributing_retrievers": [
+            "bm25",
+            "dense"
+          ],
+          "fused_score": 0.028577,
+          "normalized_value": "DET0281",
+          "context_snippet": ""
+        },
+        {
+          "evidence_id": "069e4568-4b4a-53df-8477-dccdf214989f",
+          "rank_in_hybrid": 5,
+          "retrieval_method": "hybrid_rrf",
+          "contributing_retrievers": [
+            "bm25",
+            "dense"
+          ],
+          "fused_score": 0.028373,
+          "normalized_value": "DET0002",
+          "context_snippet": ""
+        },
+        {
+          "evidence_id": "160674d5-de37-5d24-9d8b-f4479aa59e04",
+          "rank_in_hybrid": 7,
+          "retrieval_method": "dense",
+          "contributing_retrievers": [
+            "dense"
+          ],
+          "fused_score": 0.015625,
+          "normalized_value": "S0164",
+          "context_snippet": "[TDTESS](https://attack.mitre.org/software/S0164) is a 64-bit .NET binary backdo"
+        },
+        {
+          "evidence_id": "bbe179ec-795e-5f58-b712-836ca96410ae",
+          "rank_in_hybrid": 9,
+          "retrieval_method": "dense",
+          "contributing_retrievers": [
+            "dense"
+          ],
+          "fused_score": 0.015385,
+          "normalized_value": "S0270",
+          "context_snippet": "[RogueRobin](https://attack.mitre.org/software/S0270) is a payload used by [Dark"
+        }
+      ],
+      "analysis_notes": ""
+    },
+    {
+      "query_id": "EVAL-Q08",
+      "ticket_id": "TICKET-EVAL-008",
+      "query_type": "cloud_k8s_scenario",
+      "ticket_title": "Kubernetes Secret Store CSI Driver configuration exfiltration",
+      "failure_categories": [
+        "narrative semantic query",
+        "duplicate/near-duplicate competition"
+      ],
+      "status": "parity_or_success",
+      "ground_truth_target_ids": [
+        "9d878f60-ffe6-5997-9d86-17b9fe3a089e",
+        "b3f716c4-a7e9-5508-b074-d9ef84174163"
+      ],
+      "ranks_exact_bm25": {
+        "9d878f60-ffe6-5997-9d86-17b9fe3a089e": 1
+      },
+      "ranks_exact_dense": {
+        "9d878f60-ffe6-5997-9d86-17b9fe3a089e": 1
+      },
+      "ranks_hybrid_rrf": {
+        "9d878f60-ffe6-5997-9d86-17b9fe3a089e": 1
+      },
+      "lost_ground_truth_in_hybrid": [],
+      "displaced_results_in_hybrid": [
+        {
+          "evidence_id": "4353818c-d030-557a-aaa5-40697c30b5be",
+          "rank_in_hybrid": 6,
+          "retrieval_method": "hybrid_rrf",
+          "contributing_retrievers": [
+            "bm25",
+            "dense"
+          ],
+          "fused_score": 0.027397,
+          "normalized_value": "Write a detection rule to identify cluster-wide Kubernetes secret enumeration by monitoring for GET or LIST requests to /api/v1/secrets endpoint with cluster-level scope, indicating attempts to dump all secrets across the entire cluster",
+          "context_snippet": "Detection objective prompt for aks_007"
+        },
+        {
+          "evidence_id": "7c838d9c-8211-5c44-9efc-bc731ead9833",
+          "rank_in_hybrid": 7,
+          "retrieval_method": "dense",
+          "contributing_retrievers": [
+            "dense"
+          ],
+          "fused_score": 0.016129,
+          "normalized_value": "kubernetes.io",
+          "context_snippet": "s secrets configuration On the official Kubernetes website, Kubernetes.io , ther"
+        },
+        {
+          "evidence_id": "c1c9cf1e-3daf-5a9d-8518-1afccd3c645b",
+          "rank_in_hybrid": 9,
+          "retrieval_method": "dense",
+          "contributing_retrievers": [
+            "dense"
+          ],
+          "fused_score": 0.015873,
+          "normalized_value": "secrets-store.csi.x-k8s.io",
+          "context_snippet": "r GCP project ID. # secret-provider-class.yaml  apiVersion: secrets-store.csi.x-"
+        }
+      ],
+      "analysis_notes": "CTI-REALM benchmark scenario for secrets-store-csi-driver. Ground truth listed two URLs: 9d878f60 (Helm chart repo) and b3f716c4 (GCP provider YAML). Query explicitly contained 'helm repo' which perfectly matched 9d878f60 (rank #1 across all). However, b3f716c4 describes GCP workload identity and 'kubectl apply' without Helm/Vault keywords, ranking #31 in Dense and >50 in BM25. Demonstrates sub-scenario granularity mismatch in benchmark annotations."
+    },
+    {
+      "query_id": "EVAL-Q09",
+      "ticket_id": "TICKET-EVAL-009",
+      "query_type": "mixed_alert",
+      "ticket_title": "Multi-indicator download alert: ARM5 binary from remote host",
+      "failure_categories": [
+        "mixed observable",
+        "duplicate/near-duplicate competition"
+      ],
+      "status": "degraded_in_hybrid",
+      "ground_truth_target_ids": [
+        "37e1e93e-c019-51c2-8482-ac83166fbe46",
+        "c9f2a342-fae6-5ce4-8e34-8f4c0b091228"
+      ],
+      "ranks_exact_bm25": {
+        "c9f2a342-fae6-5ce4-8e34-8f4c0b091228": 1,
+        "37e1e93e-c019-51c2-8482-ac83166fbe46": 3
+      },
+      "ranks_exact_dense": {
+        "c9f2a342-fae6-5ce4-8e34-8f4c0b091228": 2,
+        "37e1e93e-c019-51c2-8482-ac83166fbe46": 3
+      },
+      "ranks_hybrid_rrf": {
+        "c9f2a342-fae6-5ce4-8e34-8f4c0b091228": 2,
+        "37e1e93e-c019-51c2-8482-ac83166fbe46": 3
+      },
+      "lost_ground_truth_in_hybrid": [],
+      "displaced_results_in_hybrid": [
+        {
+          "evidence_id": "9968d00a-e4e0-5cc5-b814-851229ea51cd",
+          "rank_in_hybrid": 7,
+          "retrieval_method": "hybrid_rrf",
+          "contributing_retrievers": [
+            "bm25",
+            "dense"
+          ],
+          "fused_score": 0.029324,
+          "normalized_value": "http://194.120.116.148/bins/arm6",
+          "context_snippet": "DigitalSide OSINT (misp) type=url"
+        },
+        {
+          "evidence_id": "e3da712f-7397-5a99-a9a2-9c4c28717e06",
+          "rank_in_hybrid": 8,
+          "retrieval_method": "hybrid_rrf",
+          "contributing_retrievers": [
+            "bm25",
+            "dense"
+          ],
+          "fused_score": 0.029274,
+          "normalized_value": "http://194.120.116.148/bins/arm",
+          "context_snippet": "DigitalSide OSINT (misp) type=url"
+        }
+      ],
+      "analysis_notes": "Mixed URL and MD5 alert. In Exact+BM25, ground-truth URL c9f2a342 was rank #1 (MRR=1.0). In Hybrid RRF, an unannotated duplicate DigitalSide record (6128272c) with the exact same URL value took rank #1 because it matched exact, BM25, and dense, pushing c9f2a342 to rank #2 and artificially penalizing MRR to 0.50."
+    },
+    {
+      "query_id": "EVAL-Q10",
+      "ticket_id": "TICKET-EVAL-010",
+      "query_type": "sparse_ticket",
+      "ticket_title": "Suspicious network connection to remote host 194.120.116.148",
+      "failure_categories": [
+        "sparse ticket",
+        "literal IOC token"
+      ],
+      "status": "parity_or_success",
+      "ground_truth_target_ids": [
+        "20881ad6-2a78-5435-96cc-a0c63ef6ba66",
+        "a996522c-6024-550b-af44-cb2d46dba195",
+        "f7716f2c-b90d-5f4a-943a-4032e4c303e5"
+      ],
+      "ranks_exact_bm25": {
+        "20881ad6-2a78-5435-96cc-a0c63ef6ba66": 1,
+        "f7716f2c-b90d-5f4a-943a-4032e4c303e5": 2,
+        "a996522c-6024-550b-af44-cb2d46dba195": 3
+      },
+      "ranks_exact_dense": {
+        "20881ad6-2a78-5435-96cc-a0c63ef6ba66": 1,
+        "a996522c-6024-550b-af44-cb2d46dba195": 6,
+        "f7716f2c-b90d-5f4a-943a-4032e4c303e5": 8
+      },
+      "ranks_hybrid_rrf": {
+        "20881ad6-2a78-5435-96cc-a0c63ef6ba66": 1,
+        "f7716f2c-b90d-5f4a-943a-4032e4c303e5": 2,
+        "a996522c-6024-550b-af44-cb2d46dba195": 3
+      },
+      "lost_ground_truth_in_hybrid": [],
+      "displaced_results_in_hybrid": [],
+      "analysis_notes": ""
+    }
+  ]
+}

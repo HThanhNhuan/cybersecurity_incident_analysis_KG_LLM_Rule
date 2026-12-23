@@ -1,0 +1,19 @@
+title: Regsvr32 Scriptlet Proxy Execution
+id: 446dc423-72b1-5cea-8841-be00436d34fb
+status: experimental
+description: Detect process_creation activity matching regsvr32.exe and .dll.
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  can_0c7abe627c:
+    CommandLine|contains: .dll
+  can_35600b710f:
+    Image|endswith: \regsvr32.exe
+  can_8996070431:
+    CommandLine|contains: .dll
+  can_d6996b1432:
+    Image|endswith: \regsvr32.exe
+  condition: (can_8996070431 and can_d6996b1432) or (can_0c7abe627c and can_35600b710f)
+level: informational

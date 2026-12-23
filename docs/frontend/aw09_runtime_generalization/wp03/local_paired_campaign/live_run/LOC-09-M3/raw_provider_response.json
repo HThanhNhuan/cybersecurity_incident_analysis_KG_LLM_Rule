@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 433.098,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-09-M3\\raw_ollama_http_response.json",
+  "raw_content": "{\n  \"title\": \"Detect Base64 Encoded Shell Commands via Pipe\",\n  \"detection_objective\": \"Identify execution of base64 encoded commands piped into a Unix shell to evade monitoring.\",\n  \"log_source\": {\n    \"category\": \"process_creation\",\n    \"product\": \"linux\",\n    \"service\": null,\n    \"dataset\": null,\n    \"source_evidence_ids\": [\"6ab82a41-2d3a-5423-8e16-4b50f18f622d\"]\n  },\n  \"rationale\": \"The detection focuses on Linux processes that receive base64 encoded input piped into a shell, a common obfuscation technique used to bypass command\u2011line monitoring.\",\n  \"required_fields\": [\"command_line\"],\n  \"selection_conditions\": [\n    {\n      \"selection_id\": \"sel_1\",\n      \"field\": \"command_line\",\n      \"value\": \"base64\\\\s+\\\\w.*\\\\|\\\\s*(bash|sh|zsh)\",\n      \"evidence_ids\": [\"6ab82a41-2d3a-5423-8e16-4b50f18f622d\"],\n      \"operator\": \"regex\",\n      \"rationale\": \"Matches command lines that include a base64 decoding operation piped into a Unix shell.\"\n    }\n  ],\n  \"filters\": [],\n  \"condition\": \"sel_1\",\n  \"model_confidence\": 0.8,\n  \"limitations\": [\"Adversaries may use alternative encodings or non\u2011base64 obfuscation to avoid detection.\"]\n}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 4314,
+  "eval_count": 3142,
+  "load_duration_ns": 3094600,
+  "prompt_eval_duration_ns": 68710274000,
+  "eval_duration_ns": 364266721000,
+  "total_duration_ns": 433077103200,
+  "generation_tokens_per_second": 8.6255
+}

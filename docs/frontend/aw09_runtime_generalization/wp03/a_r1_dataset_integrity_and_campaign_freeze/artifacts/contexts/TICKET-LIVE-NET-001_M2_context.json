@@ -1,0 +1,142 @@
+{
+  "detection_context": {
+    "attack_techniques": [],
+    "attack_technique_names": {},
+    "attack_tactics": [],
+    "detection_strategies": [],
+    "analytics": [],
+    "required_log_sources": [],
+    "required_fields": [],
+    "observable_types": [],
+    "platforms": [],
+    "supporting_evidence_ids": [
+      "4cf697f1-1787-5da9-930e-006dd8c7c546",
+      "56325194-0dc2-5768-9339-040b60bd4a24",
+      "850021ee-995f-553b-ba1f-f9743381e122",
+      "98276cd0-affa-5dbc-8747-18cac7aeb057",
+      "a91de0a5-c06d-535b-be6d-bca44d47bdfd",
+      "e8574d40-a070-5d27-a2b9-1f3956c1ccbf",
+      "dd4be3b4-365d-5c00-ad72-24ed7c082123"
+    ],
+    "attack_technique_support": {},
+    "attack_tactic_support": {},
+    "detection_strategy_support": {},
+    "analytic_support": {},
+    "log_source_support": {}
+  },
+  "evidence_items": [
+    {
+      "correlation_group_id": null,
+      "evidence_id": "4cf697f1-1787-5da9-930e-006dd8c7c546",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Analytic 0637 Initial process initiates outbound connection to first-stage C2, receives payloads or commands, then spawns or injects into a second process that establishes a new outbound connection to an unrelated",
+      "raw_value": "Analytic 0637 Initial process initiates outbound connection to first-stage C2, receives payloads or commands, then spawns or injects into a second process that establishes a new outbound connection to an unrelated",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "56325194-0dc2-5768-9339-040b60bd4a24",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Analytic 0031 Outbound traffic with anomalous payload sizes and patterns from non-networking processes, often observed via packet inspection or connection logs.",
+      "raw_value": "Analytic 0031 Outbound traffic with anomalous payload sizes and patterns from non-networking processes, often observed via packet inspection or connection logs.",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "850021ee-995f-553b-ba1f-f9743381e122",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Detect Obfuscated C2 via Network Traffic Analysis",
+      "raw_value": "Detect Obfuscated C2 via Network Traffic Analysis",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "98276cd0-affa-5dbc-8747-18cac7aeb057",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Connection Proxy Detects setting proxy configuration",
+      "raw_value": "Connection Proxy Detects setting proxy configuration",
+      "context": "",
+      "representation_count": 1,
+      "source": "cti_realm",
+      "source_family": "cti_realm"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "a91de0a5-c06d-535b-be6d-bca44d47bdfd",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "attack_mapping",
+      "multi_representation_possible": false,
+      "normalized_value": "Uncommonly Used Port Adversaries may conduct C2 communications over a non-standard port to bypass proxies and firewalls that have been improperly configured.",
+      "raw_value": "Uncommonly Used Port Adversaries may conduct C2 communications over a non-standard port to bypass proxies and firewalls that have been improperly configured.",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "e8574d40-a070-5d27-a2b9-1f3956c1ccbf",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Suspicious Use of Web Services for C2",
+      "raw_value": "Suspicious Use of Web Services for C2",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "dd4be3b4-365d-5c00-ad72-24ed7c082123",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "attack_mapping",
+      "multi_representation_possible": false,
+      "normalized_value": "Clear Network Connection History and Configurations Adversaries may clear or remove evidence of malicious network connections in order to clean up traces of their operations. Configuration settings as well as various artifacts that highlight connection",
+      "raw_value": "Clear Network Connection History and Configurations Adversaries may clear or remove evidence of malicious network connections in order to clean up traces of their operations. Configuration settings as well as various artifacts that highlight connection",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    }
+  ],
+  "generation_constraints": [
+    "Cite ONLY evidence IDs that exist in 'evidence_items'.",
+    "Assert log sources supported by 'detection_context' or declared ticket context.",
+    "Do NOT invent new MITRE ATT&CK technique IDs not present in 'grounded_attacks' or 'detection_context'.",
+    "Do NOT treat 'source_context' observables (e.g. reporting URLs or blog domains) as malicious detection criteria.",
+    "Every selection condition must cite at least one valid evidence_id.",
+    "Filters are optional; if no evidence supports an exclusion filter, return an empty filters list.",
+    "Output must strictly adhere to the LLMDetectionSpecificationDraft JSON schema."
+  ],
+  "graph_context": [],
+  "grounded_attacks": [],
+  "grounded_entities": [],
+  "ticket": {
+    "ticket_id": "TICKET-LIVE-NET-001",
+    "title": "Suspicious C2 Network Connection",
+    "description": "network_connection alert: Outbound C2 connection observed to destination_ip=198.51.100.42 on port 443.",
+    "severity": "info",
+    "source": "browser_extension",
+    "security_indicators": [],
+    "source_context": [],
+    "attack_references": []
+  }
+}

@@ -1,0 +1,363 @@
+{
+  "task": "TASK03H_P12_BRANCH_FEEDBACK_AUDIT",
+  "entries": [
+    {
+      "feedback_version": "task03h_branch_feedback_v1",
+      "case_id": "pub_04_otrf_psh_httplistener",
+      "config": "M2_A",
+      "original_status": "C0_REJECTED",
+      "immutable_original_incident_objective": "Observed powershell.exe issuing DNS query for WORKSTATION5 during HTTP listener setup.",
+      "substantive_revision_required": false,
+      "revision_eligible": false,
+      "eligibility_reason": "INELIGIBLE_NO_DIRECT_DOWNSTREAM_WITNESS_IN_REGISTRY",
+      "invalid_branches": [],
+      "unresolved_objective_claims": [],
+      "compatible_grounded_options": []
+    },
+    {
+      "feedback_version": "task03h_branch_feedback_v1",
+      "case_id": "pub_04_otrf_psh_httplistener",
+      "config": "M3",
+      "original_status": "C0_REJECTED",
+      "immutable_original_incident_objective": "Observed powershell.exe issuing DNS query for WORKSTATION5 during HTTP listener setup.",
+      "substantive_revision_required": false,
+      "revision_eligible": false,
+      "eligibility_reason": "INELIGIBLE_NO_DIRECT_DOWNSTREAM_WITNESS_IN_REGISTRY",
+      "invalid_branches": [],
+      "unresolved_objective_claims": [],
+      "compatible_grounded_options": []
+    },
+    {
+      "feedback_version": "task03h_branch_feedback_v1",
+      "case_id": "pub_04_otrf_psh_httplistener",
+      "config": "M2_B",
+      "original_status": "C0_REJECTED",
+      "immutable_original_incident_objective": "Observed powershell.exe issuing DNS query for WORKSTATION5 during HTTP listener setup.",
+      "substantive_revision_required": false,
+      "revision_eligible": false,
+      "eligibility_reason": "INELIGIBLE_NO_DIRECT_DOWNSTREAM_WITNESS_IN_REGISTRY",
+      "invalid_branches": [],
+      "unresolved_objective_claims": [],
+      "compatible_grounded_options": []
+    },
+    {
+      "feedback_version": "task03h_branch_feedback_v1",
+      "case_id": "pub_06_otrf_registry_run_key",
+      "config": "M2_B",
+      "original_status": "C0_REJECTED",
+      "immutable_original_incident_objective": "Observed powershell.exe setting HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater.",
+      "substantive_revision_required": true,
+      "revision_eligible": true,
+      "eligibility_reason": "MISSING_COMPANION_OR_INVALID_BRANCH_WITH_FEASIBLE_REGISTRY",
+      "invalid_branches": [
+        {
+          "branch_index": 0,
+          "original_candidate_aliases": [
+            "C02"
+          ],
+          "relevant_observation_id": "obs-pub06_gen_01",
+          "code": "EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED",
+          "unsatisfied_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "original_selected_predicates": [
+            "TargetObject contains \\CurrentVersion\\Run"
+          ],
+          "required_companion_role": "IMAGE_IN_SAME_OBSERVATION"
+        }
+      ],
+      "unresolved_objective_claims": [],
+      "compatible_grounded_options": [
+        {
+          "alias": "C01",
+          "candidate_id": "beh_7c764b508c32",
+          "observation_id": "obs-pub06_gen_01",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\powershell.exe",
+          "compatibility_trace": {
+            "same_observation_verified": true,
+            "target_branch_indices": [
+              0
+            ],
+            "satisfies_image_companion": true
+          }
+        },
+        {
+          "alias": "C02",
+          "candidate_id": "beh_a5d4d3e2824a",
+          "observation_id": "obs-pub06_gen_01",
+          "field": "TargetObject",
+          "operator": "contains",
+          "value": "\\CurrentVersion\\Run",
+          "compatibility_trace": {
+            "same_observation_verified": true,
+            "target_branch_indices": [
+              0
+            ],
+            "satisfies_image_companion": false
+          }
+        }
+      ]
+    },
+    {
+      "feedback_version": "task03h_branch_feedback_v1",
+      "case_id": "pub_07_splunk_encoded_powershell",
+      "config": "M2_A",
+      "original_status": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+      "immutable_original_incident_objective": "Observed powershell.exe invoked with -Exec bypass -enc base64 command.",
+      "substantive_revision_required": true,
+      "revision_eligible": true,
+      "eligibility_reason": "UNRESOLVED_OBJECTIVE_CLAIM_WITH_FEASIBLE_REGISTRY",
+      "invalid_branches": [],
+      "unresolved_objective_claims": [
+        "-Exec"
+      ],
+      "compatible_grounded_options": [
+        {
+          "alias": "C01",
+          "candidate_id": "beh_0f7039fcd565",
+          "observation_id": "obs-pub07_gen_01",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-enc",
+          "compatibility_trace": {
+            "same_observation_verified": true,
+            "in_authorized_registry": true
+          }
+        },
+        {
+          "alias": "C02",
+          "candidate_id": "beh_e600a1f6a303",
+          "observation_id": "obs-pub07_gen_01",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-exec",
+          "compatibility_trace": {
+            "same_observation_verified": true,
+            "in_authorized_registry": true
+          }
+        },
+        {
+          "alias": "C03",
+          "candidate_id": "beh_682cef8b7ec8",
+          "observation_id": "obs-pub07_gen_01",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "exec bypass",
+          "compatibility_trace": {
+            "same_observation_verified": true,
+            "in_authorized_registry": true
+          }
+        },
+        {
+          "alias": "C04",
+          "candidate_id": "beh_72cb3014eed6",
+          "observation_id": "obs-pub07_gen_01",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\powershell.exe",
+          "compatibility_trace": {
+            "same_observation_verified": true,
+            "in_authorized_registry": true
+          }
+        }
+      ]
+    },
+    {
+      "feedback_version": "task03h_branch_feedback_v1",
+      "case_id": "syn_04_lsass_procdump",
+      "config": "M2_B",
+      "original_status": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+      "immutable_original_incident_objective": "Inert synthetic scenario: procdump.exe targeting lsass.exe to dump credentials.",
+      "substantive_revision_required": true,
+      "revision_eligible": true,
+      "eligibility_reason": "UNRESOLVED_OBJECTIVE_CLAIM_WITH_FEASIBLE_REGISTRY",
+      "invalid_branches": [],
+      "unresolved_objective_claims": [
+        "lsass.exe"
+      ],
+      "compatible_grounded_options": [
+        {
+          "alias": "C01",
+          "candidate_id": "beh_818b28d98899",
+          "observation_id": "obs-syn04_gen_01",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-ma",
+          "compatibility_trace": {
+            "same_observation_verified": true,
+            "in_authorized_registry": true
+          }
+        },
+        {
+          "alias": "C02",
+          "candidate_id": "beh_d62665e472ad",
+          "observation_id": "obs-syn04_gen_01",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": ".dmp",
+          "compatibility_trace": {
+            "same_observation_verified": true,
+            "in_authorized_registry": true
+          }
+        },
+        {
+          "alias": "C03",
+          "candidate_id": "beh_84382376b6d8",
+          "observation_id": "obs-syn04_gen_01",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "lsass.dmp",
+          "compatibility_trace": {
+            "same_observation_verified": true,
+            "in_authorized_registry": true
+          }
+        },
+        {
+          "alias": "C04",
+          "candidate_id": "beh_cfee9577ee26",
+          "observation_id": "obs-syn04_gen_01",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\procdump.exe",
+          "compatibility_trace": {
+            "same_observation_verified": true,
+            "in_authorized_registry": true
+          }
+        },
+        {
+          "alias": "C05",
+          "candidate_id": "beh_03f47ca8f3c2",
+          "observation_id": "obs-syn04_gen_02",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-ma",
+          "compatibility_trace": {
+            "same_observation_verified": true,
+            "in_authorized_registry": true
+          }
+        },
+        {
+          "alias": "C06",
+          "candidate_id": "beh_5801c4ae3f0d",
+          "observation_id": "obs-syn04_gen_02",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": ".dmp",
+          "compatibility_trace": {
+            "same_observation_verified": true,
+            "in_authorized_registry": true
+          }
+        }
+      ]
+    },
+    {
+      "feedback_version": "task03h_branch_feedback_v1",
+      "case_id": "syn_07_startup_folder_drop",
+      "config": "M2_A",
+      "original_status": "ABSTAINED",
+      "immutable_original_incident_objective": "Inert synthetic scenario: script engine dropping payload into Windows Startup folder.",
+      "substantive_revision_required": true,
+      "revision_eligible": true,
+      "eligibility_reason": "ABSTAINED_DESPITE_FEASIBLE_REGISTRY",
+      "invalid_branches": [],
+      "unresolved_objective_claims": [],
+      "compatible_grounded_options": [
+        {
+          "alias": "C01",
+          "candidate_id": "beh_6550089e7b0f",
+          "observation_id": "obs-syn07_gen_01",
+          "field": "TargetFilename",
+          "operator": "contains",
+          "value": "\\Start Menu\\Programs\\Startup\\",
+          "compatibility_trace": {
+            "same_observation_verified": true,
+            "in_authorized_registry": true
+          }
+        },
+        {
+          "alias": "C02",
+          "candidate_id": "beh_9bb4d6b30048",
+          "observation_id": "obs-syn07_gen_02",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\powershell.exe",
+          "compatibility_trace": {
+            "same_observation_verified": true,
+            "in_authorized_registry": true
+          }
+        },
+        {
+          "alias": "C03",
+          "candidate_id": "beh_cddca88942c4",
+          "observation_id": "obs-syn07_gen_02",
+          "field": "TargetFilename",
+          "operator": "contains",
+          "value": ".bat",
+          "compatibility_trace": {
+            "same_observation_verified": true,
+            "in_authorized_registry": true
+          }
+        },
+        {
+          "alias": "C04",
+          "candidate_id": "beh_9112e25d1e04",
+          "observation_id": "obs-syn07_gen_02",
+          "field": "TargetFilename",
+          "operator": "contains",
+          "value": "\\Start Menu\\Programs\\Startup\\",
+          "compatibility_trace": {
+            "same_observation_verified": true,
+            "in_authorized_registry": true
+          }
+        }
+      ]
+    },
+    {
+      "feedback_version": "task03h_branch_feedback_v1",
+      "case_id": "syn_07_startup_folder_drop",
+      "config": "M3",
+      "original_status": "C0_REJECTED",
+      "immutable_original_incident_objective": "Inert synthetic scenario: script engine dropping payload into Windows Startup folder.",
+      "substantive_revision_required": true,
+      "revision_eligible": true,
+      "eligibility_reason": "MISSING_COMPANION_OR_INVALID_BRANCH_WITH_FEASIBLE_REGISTRY",
+      "invalid_branches": [
+        {
+          "branch_index": 0,
+          "original_candidate_aliases": [
+            "C01"
+          ],
+          "relevant_observation_id": "obs-syn07_gen_01",
+          "code": "EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED",
+          "unsatisfied_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "original_selected_predicates": [
+            "TargetFilename contains \\Start Menu\\Programs\\Startup\\"
+          ],
+          "required_companion_role": "IMAGE_IN_SAME_OBSERVATION"
+        }
+      ],
+      "unresolved_objective_claims": [],
+      "compatible_grounded_options": [
+        {
+          "alias": "C01",
+          "candidate_id": "beh_6550089e7b0f",
+          "observation_id": "obs-syn07_gen_01",
+          "field": "TargetFilename",
+          "operator": "contains",
+          "value": "\\Start Menu\\Programs\\Startup\\",
+          "compatibility_trace": {
+            "same_observation_verified": true,
+            "target_branch_indices": [
+              0
+            ],
+            "satisfies_image_companion": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "event_type": "FINAL_OUTCOME",
+  "campaign_id": "WP03_GROUNDED_SELECTION_FEASIBILITY_V1",
+  "campaign_manifest_sha256": "ee6d6b716c35edf7b2932601ace5cf8f68602d61400f67886604e18a9b11c84a",
+  "local_request_id": "GSEL-POS-01-M3",
+  "source_planned_request_id": "GSEL-CASE01-M3",
+  "case_id": "CONTROLLED_SYNTHETIC_CASE_01_POWERSHELL",
+  "arm": "M3",
+  "status": "MATERIALIZATION_REJECTED",
+  "done": true,
+  "done_reason": "stop",
+  "raw_detection_spec_candidate": null,
+  "verification_result": {
+    "raw_selection_response": {
+      "title": "LLMPredicateSelectionDraft",
+      "detection_objective": "T1059.001",
+      "log_source_category": null,
+      "log_source_product": null,
+      "selected_predicate_ids": [
+        "pred_ba1f5799153c",
+        "pred_a3645bb7430c"
+      ],
+      "condition": "pred_ba1f5799153c and pred_a3645bb7430c",
+      "attack_techniques": [],
+      "rationale": "Detect PowerShell process creation with encoded command line using supported predicates.",
+      "model_confidence": 0.5,
+      "limitations": [],
+      "abstain": false
+    },
+    "materialization_errors": [
+      "MISSING_LOG_SOURCE_CATEGORY"
+    ]
+  },
+  "verified_system_output": null,
+  "compiler_invoked": false,
+  "replay_effectiveness": "NOT_EVALUATED",
+  "telemetry": {
+    "http_status": 200,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "runner": "llamacpp",
+    "observed_context_allocation": 16384,
+    "observed_vram_allocation": 0,
+    "done": true,
+    "done_reason": "stop",
+    "prompt_tokens": 2138,
+    "generated_tokens": 353,
+    "load_duration_ns": 4571500,
+    "prompt_evaluation_duration_ns": 23762071000,
+    "generation_duration_ns": 30797010000,
+    "total_duration_ns": 54600787200,
+    "generation_tokens_per_second": 11.4622,
+    "wall_clock_seconds": 54.625,
+    "effective_decoding_config": {
+      "num_gpu": 0,
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "temperature": "NOT_AVAILABLE",
+      "reasoning_effort": "NOT_AVAILABLE"
+    }
+  },
+  "timestamp_utc": "2026-12-06T03:13:04.764009+00:00"
+}

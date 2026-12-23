@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 282.338,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\recovery_v2_1\\pilot_v2_1\\live_run\\PILOTV21-POS-01-M3\\raw_ollama_http_response.json",
+  "raw_content": "{\"title\":\"Detect Encoded PowerShell Process Creation\",\"detection_objective\":\"Detect execution of PowerShell with encoded command line to identify potential obfuscated command execution\",\"log_source\":{\"category\":\"process_creation\",\"product\":\"windows\",\"service\":null,\"dataset\":null,\"source_evidence_ids\":[\"tel-v21-sgd212_001\"]},\"rationale\":\"This rule detects when a process creation event indicates PowerShell is invoked with an encoded command line, as seen in the evidence tel-v21-sgd212_001, which aligns with the PowerShell sub-technique T1059.001.\",\"attack_techniques\":[{\"attack_id\":\"T1059.001\",\"technique_name\":\"PowerShell\",\"subtechnique\":true,\"parent_technique_id\":\"T1059\",\"evidence_ids\":[\"ref-v21-t1059-001\"],\"revoked\":false,\"deprecated\":false}],\"required_fields\":[\"Image\",\"CommandLine\"],\"selection_conditions\":[{\"selection_id\":\"sel_1\",\"field\":\"Image\",\"value\":\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe\",\"evidence_ids\":[\"tel-v21-sgd212_001\"],\"operator\":\"equals\",\"rationale\":\"Match PowerShell executable\"},{\"selection_id\":\"sel_2\",\"field\":\"CommandLine\",\"value\":\"-enc\",\"evidence_ids\":[\"tel-v21-sgd212_001\"],\"operator\":\"contains\",\"rationale\":\"Detect encoded command usage\"}],\"filters\":[],\"condition\":\"sel_1 and sel_2\",\"evidence_ids\":[\"ref-v21-t1059-001\",\"tel-v21-sgd212_001\"],\"model_confidence\":0.9,\"limitations\":[\"May miss PowerShell executions that use alternative image paths or different encoding flags, such as -EncodedCommand, or when command line is obfuscated using other techniques.\"]}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 2888,
+  "eval_count": 2015,
+  "load_duration_ns": 30340014300,
+  "prompt_eval_duration_ns": 47406261000,
+  "eval_duration_ns": 204278711000,
+  "total_duration_ns": 282272719500,
+  "generation_tokens_per_second": 9.864
+}

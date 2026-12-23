@@ -1,0 +1,69 @@
+{
+  "experiment": "APP44D_D3_5",
+  "status": "DIAGNOSTIC_ONLY",
+  "evaluation_scope": "SPECIFICATION_LEVEL_CONTROLLED_REPLAY",
+  "telemetry_source": "CONTROLLED_PROCEDURE_DERIVED_FIXTURES",
+  "logsource_mapping": "EXPLICIT_CASE_PROFILE_NOT_EMPIRICALLY_VERIFIED",
+  "benchmark_manifest": {
+    "benchmark_version": "1.0.0",
+    "benchmark_id": "RULE5_CONTROLLED_LABELED_BENCHMARK_V1",
+    "provenance_classification": "CONTROLLED_PROCEDURE_DERIVED_FIXTURE",
+    "benchmark_provenance": "CONTROLLED_PROCEDURE_DERIVED_FIXTURE",
+    "provenance_rationale": "Procedure-derived controlled fixture based on ATT&CK/Atomic-style behavior.",
+    "generated_at": "2026-10-18T12:00:00Z",
+    "benchmark_unique_event_count": 15,
+    "total_events": 15,
+    "attack_events": 7,
+    "benign_events": 8,
+    "unknown_events": 0,
+    "coverage": {
+      "case_01_powershell_encoded": {
+        "attack": 3,
+        "benign": 3
+      },
+      "case_02_scheduled_task": {
+        "attack": 2,
+        "benign": 3
+      },
+      "case_03_c2_network_connection": {
+        "attack": 2,
+        "benign": 2
+      }
+    },
+    "data_split_policy": "Strict isolation under DATA_SPLIT_POLICY.md; zero answer key contamination."
+  },
+  "benchmark_event_count": 15,
+  "benchmark_labels": {
+    "ATTACK": 7,
+    "BENIGN": 8
+  },
+  "case_profiles": {
+    "case_01_powershell_encoded": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "case_02_scheduled_task": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": "sysmon"
+    },
+    "case_03_c2_network_connection": {
+      "category": "network_connection",
+      "product": "windows",
+      "service": "sysmon"
+    }
+  },
+  "source_spec_sha256": {
+    "case_01_powershell_encoded": "3253524c0d7e5b494300b4328ad739a4029b294a406a3187ceb2c5ffdf269021",
+    "case_02_scheduled_task": "08988abaa3aecdce16440e3033ea5ec1ffc47a941fd5141d5a1bea2e1079ee75",
+    "case_03_c2_network_connection": "0ead0134fbacc43849892f6e2283bf1d4b4a46722c0927639b3cf6817007121c"
+  },
+  "limitations": [
+    "Controlled synthetic benchmark, not production telemetry",
+    "Event logsource inferred from declared controlled case profile",
+    "Specification-level replay, not direct Sigma/SIEM execution",
+    "No independent post-generation leakage clearance",
+    "Small dataset; metrics are descriptive only"
+  ]
+}

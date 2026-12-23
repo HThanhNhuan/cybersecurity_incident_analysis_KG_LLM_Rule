@@ -1,0 +1,145 @@
+{
+  "case_id": "pub_03_otrf_esentutl_sam_copy",
+  "source_metadata": {
+    "source_name": "otrf_security_datasets",
+    "repo": "OTRF/Security-Datasets",
+    "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+    "license": "MIT",
+    "file": "cmd_sam_copy_esentutl.zip"
+  },
+  "generation_observations": [
+    {
+      "event_uid": "PUB03_GEN_01",
+      "original_record": {
+        "Company": "Microsoft Corporation",
+        "Task": "1",
+        "Description": "Extensible Storage Engine Utilities for Microsoft(R) Windows(R)",
+        "CommandLine": "esentutl.exe  /y /vss C:\\windows/system32/config/SAM /d C:\\ProgramData\\SAM",
+        "TimeCreated": "2020-10-19 12:28:31.098",
+        "Product": "Microsoft® Windows® Operating System",
+        "OriginalFileName": "esentutl.exe",
+        "User": "WORKSTATION5\\wardog",
+        "ParentProcessId": "5884",
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "IntegrityLevel": "High",
+        "ProcessGuid": "{39e4a257-15ef-5f8d-e704-000000000700}",
+        "CurrentDirectory": "C:\\Users\\wardog\\",
+        "Hashes": "SHA1=84D6F989C265677627306E01E5A2525E39B176B1,MD5=A9DF466F89B546452C955C6DFC91BF0F,SHA256=8A0BF768502C8006CEAC62E3F1564E6893595170A4601E89B0F67C574EC98C41,IMPHASH=46B1EC0A16C340EBA5EDDD8E6BE9B4F6",
+        "UtcTime": "2020-10-19 04:28:31.089",
+        "SourceName": "Microsoft-Windows-Sysmon",
+        "ParentCommandLine": "\"C:\\windows\\system32\\cmd.exe\" ",
+        "TerminalSessionId": "2",
+        "ProcessId": "5136",
+        "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+        "FileVersion": "10.0.18362.1 (WinBuild.160101.0800)",
+        "ParentProcessGuid": "{39e4a257-15ba-5f8d-e204-000000000700}",
+        "LogonGuid": "{39e4a257-f1ac-5f8b-d961-0c0000000000}",
+        "Image": "C:\\Windows\\System32\\esentutl.exe",
+        "Hostname": "WORKSTATION5",
+        "LogonId": "0xc61d9",
+        "EventID": 1,
+        "RuleName": "-",
+        "Message": "Process Create:\r\nRuleName: -\r\nUtcTime: 2020-10-19 04:28:31.089\r\nProcessGuid: {39e4a257-15ef-5f8d-e704-000000000700}\r\nProcessId: 5136\r\nImage: C:\\Windows\\System32\\esentutl.exe\r\nFileVersion: 10.0.18362.1 (WinBuild.160101.0800)\r\nDescription: Extensible Storage Engine Utilities for Microsoft(R) Windows(R)\r\nProduct: Microsoft® Windows® Operating System\r\nCompany: Microsoft Corporation\r\nOriginalFileName: esentutl.exe\r\nCommandLine: esentutl.exe  /y /vss C:\\windows/system32/config/SAM /d C:\\ProgramData\\SAM\r\nCurrentDirectory: C:\\Users\\wardog\\\r\nUser: WORKSTATION5\\wardog\r\nLogonGuid: {39e4a257-f1ac-5f8b-d961-0c0000000000}\r\nLogonId: 0xC61D9\r\nTerminalSessionId: 2\r\nIntegrityLevel: High\r\nHashes: SHA1=84D6F989C265677627306E01E5A2525E39B176B1,MD5=A9DF466F89B546452C955C6DFC91BF0F,SHA256=8A0BF768502C8006CEAC62E3F1564E6893595170A4601E89B0F67C574EC98C41,IMPHASH=46B1EC0A16C340EBA5EDDD8E6BE9B4F6\r\nParentProcessGuid: {39e4a257-15ba-5f8d-e204-000000000700}\r\nParentProcessId: 5884\r\nParentImage: C:\\Windows\\System32\\cmd.exe\r\nParentCommandLine: \"C:\\windows\\system32\\cmd.exe\" ",
+        "_raw_index": 889
+      },
+      "normalized_record": {
+        "event_uid": "PUB03_GEN_01",
+        "logsource_category": "process_creation",
+        "platform": "windows",
+        "EventID": 1,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Windows\\System32\\esentutl.exe",
+        "CommandLine": "esentutl.exe  /y /vss C:\\windows/system32/config/SAM /d C:\\ProgramData\\SAM",
+        "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+        "ParentCommandLine": "\"C:\\windows\\system32\\cmd.exe\" ",
+        "User": "WORKSTATION5\\wardog",
+        "UtcTime": "2020-10-19 04:28:31.089"
+      },
+      "sigmagen_observation_record": {
+        "evidence_id": "tel-sied-pub03_gen_01",
+        "source": "otrf_security_datasets",
+        "source_record_id": "PUB03_GEN_01",
+        "evidence_role": "observation",
+        "evidence_type": "indicator",
+        "origin": "FLAT_ONLY",
+        "canonical_text": "Sysmon process_creation observed Image = \"C:\\Windows\\System32\\esentutl.exe\" and CommandLine = \"esentutl.exe  /y /vss C:\\windows/system32/config/SAM /d C:\\ProgramData\\SAM\" and ParentImage = \"C:\\Windows\\System32\\cmd.exe\"",
+        "raw_value": "Sysmon process_creation observed Image = \"C:\\Windows\\System32\\esentutl.exe\" and CommandLine = \"esentutl.exe  /y /vss C:\\windows/system32/config/SAM /d C:\\ProgramData\\SAM\" and ParentImage = \"C:\\Windows\\System32\\cmd.exe\"",
+        "provenance": {
+          "case_id": "pub_03_otrf_esentutl_sam_copy",
+          "event_uid": "PUB03_GEN_01",
+          "source_name": "otrf_security_datasets",
+          "repo": "OTRF/Security-Datasets",
+          "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+          "license": "MIT",
+          "file": "cmd_sam_copy_esentutl.zip"
+        }
+      }
+    }
+  ],
+  "evaluation_records_provenance": [
+    {
+      "event_uid": "PUB03_EVAL_01",
+      "original_record": {
+        "TimeCreated": "2020-10-19 12:29:00.013",
+        "SourceName": "Microsoft-Windows-Sysmon",
+        "UtcTime": "2020-10-19 04:29:00.004",
+        "ProcessGuid": "{39e4a257-f137-5f8b-4c00-000000000700}",
+        "Image": "C:\\windows\\System32\\svchost.exe",
+        "EventID": 13,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Task": "13",
+        "RuleName": "-",
+        "Message": "Registry value set:\r\nRuleName: -\r\nEventType: SetValue\r\nUtcTime: 2020-10-19 04:29:00.004\r\nProcessGuid: {39e4a257-f137-5f8b-4c00-000000000700}\r\nProcessId: 3172\r\nImage: C:\\windows\\System32\\svchost.exe\r\nTargetObject: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime\r\nDetails: QWORD (0x01d6a5d0-0x5dd5455c)",
+        "Hostname": "WORKSTATION5",
+        "Details": "QWORD (0x01d6a5d0-0x5dd5455c)",
+        "ProcessId": "3172",
+        "EventType": "SetValue",
+        "TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime",
+        "_raw_index": 202
+      },
+      "normalized_record": {
+        "event_uid": "PUB03_EVAL_01",
+        "logsource_category": "registry_event",
+        "platform": "windows",
+        "EventID": 13,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\windows\\System32\\svchost.exe",
+        "TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime",
+        "Details": "QWORD (0x01d6a5d0-0x5dd5455c)",
+        "UtcTime": "2020-10-19 04:29:00.004"
+      }
+    },
+    {
+      "event_uid": "PUB03_EVAL_02",
+      "original_record": {
+        "TimeCreated": "2020-10-19 12:28:46.205",
+        "SourceName": "Microsoft-Windows-Sysmon",
+        "UtcTime": "2020-10-19 04:28:46.192",
+        "ProcessGuid": "{39e4a257-fa71-5f8b-0901-000000000700}",
+        "Image": "C:\\windows\\system32\\svchost.exe",
+        "EventID": 13,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Task": "13",
+        "RuleName": "-",
+        "Message": "Registry value set:\r\nRuleName: -\r\nEventType: SetValue\r\nUtcTime: 2020-10-19 04:28:46.192\r\nProcessGuid: {39e4a257-fa71-5f8b-0901-000000000700}\r\nProcessId: 5444\r\nImage: C:\\windows\\system32\\svchost.exe\r\nTargetObject: \\REGISTRY\\A\\{0ef83136-a15f-19d2-f40d-136b8d419f95}\\Root\\InventoryDriverPackage\\WritePermissionsCheck\r\nDetails: DWORD (0x00000001)",
+        "Hostname": "WORKSTATION5",
+        "Details": "DWORD (0x00000001)",
+        "ProcessId": "5444",
+        "EventType": "SetValue",
+        "TargetObject": "\\REGISTRY\\A\\{0ef83136-a15f-19d2-f40d-136b8d419f95}\\Root\\InventoryDriverPackage\\WritePermissionsCheck",
+        "_raw_index": 223
+      },
+      "normalized_record": {
+        "event_uid": "PUB03_EVAL_02",
+        "logsource_category": "registry_event",
+        "platform": "windows",
+        "EventID": 13,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\windows\\system32\\svchost.exe",
+        "TargetObject": "\\REGISTRY\\A\\{0ef83136-a15f-19d2-f40d-136b8d419f95}\\Root\\InventoryDriverPackage\\WritePermissionsCheck",
+        "Details": "DWORD (0x00000001)",
+        "UtcTime": "2020-10-19 04:28:46.192"
+      }
+    }
+  ]
+}

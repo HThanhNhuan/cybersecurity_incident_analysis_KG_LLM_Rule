@@ -1,0 +1,126 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "491479f7aed16558e0257d14d05886b3575c1772acadec8641765dc2a58c2cb9",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_fail",
+        "reason": "Field 'status' incompatible with 'authentication'."
+      },
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_success",
+        "reason": "Field 'status' incompatible with 'authentication'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['004f238f-ea26-5e1d-a0b6-b356d38c8216', '5c68f3d0-2166-5b10-9f6e-b8c5293e57e9']).",
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Contradictory detection conditions on field 'status': selectors ['sel_fail', 'sel_success'] require mutually exclusive exact values ['failure', 'success'] simultaneously under AND conjunction.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "repairs": [
+    {
+      "type": "DROP_UNKNOWN_FIELD_COMPONENT",
+      "target": "sel_fail",
+      "before": "status equals failure",
+      "after": null,
+      "basis": "field not in authoritative required_fields",
+      "condition_before": "sel_fail and sel_success",
+      "condition_after": "sel_success",
+      "weakens_detection": true
+    },
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "status",
+        "client_ip"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "004f238f-ea26-5e1d-a0b6-b356d38c8216",
+        "5c68f3d0-2166-5b10-9f6e-b8c5293e57e9"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "6dae0e0fb2f7b8aacca74cba6b9d658aa4a606c411eada722b968c6dd319b2e3",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_success",
+        "reason": "Field 'status' incompatible with 'authentication'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TKT-8838",
+    "evidence_bundle_id": "36ec7c7e8859cd1258c35e18f3e05e29",
+    "title": "Failed Logins Followed by Successful Authentication",
+    "detection_objective": "Detect brute\u2011force or credential\u2011guessing attempts that result in a successful login from an external source",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "authentication",
+      "product": null,
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "5c68f3d0-2166-5b10-9f6e-b8c5293e57e9",
+        "004f238f-ea26-5e1d-a0b6-b356d38c8216"
+      ]
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_success",
+        "field": "status",
+        "operator": "equals",
+        "value": "success",
+        "evidence_ids": [
+          "004f238f-ea26-5e1d-a0b6-b356d38c8216"
+        ],
+        "rationale": "Capture the successful login that follows the failures."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_success",
+    "rationale": "The rule correlates multiple failed authentication events with a subsequent successful login from an unknown external IP, a pattern that aligns with known credential\u2011guessing or brute\u2011force techniques.",
+    "evidence_ids": [
+      "004f238f-ea26-5e1d-a0b6-b356d38c8216",
+      "5c68f3d0-2166-5b10-9f6e-b8c5293e57e9"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.92,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "The rule does not enforce a time window or IP correlation, which could lead to false positives in high\u2011volume environments."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

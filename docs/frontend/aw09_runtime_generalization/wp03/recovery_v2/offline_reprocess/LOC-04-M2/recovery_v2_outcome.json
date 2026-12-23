@@ -1,0 +1,105 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "e2aa77b90017054412718f09f9da926926241e29f505fb3b7f7e326ad3609c35",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'event_type' incompatible with 'authentication'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "repairs": [
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "src_ip"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "b044e7f162817e47799dddafea662fb1bcd83742330055a6459dba8859a7e804",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'event_type' incompatible with 'authentication'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TKT-8838",
+    "evidence_bundle_id": "bbb9628e1fe6a14eddba065e70770c6b",
+    "title": "Detect Brute Force Login Attempts",
+    "detection_objective": "Identify patterns of multiple failed authentication attempts potentially leading to a successful login from an external source",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "authentication",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "5c68f3d0-2166-5b10-9f6e-b8c5293e57e9",
+        "004f238f-ea26-5e1d-a0b6-b356d38c8216",
+        "90b2b8d9-66ae-55b6-acb1-b9b7e0e91ba0",
+        "778a0caa-12cf-533a-b86c-6aa0aef50474"
+      ]
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "event_type",
+        "operator": "equals",
+        "value": "failure",
+        "evidence_ids": [
+          "5c68f3d0-2166-5b10-9f6e-b8c5293e57e9",
+          "004f238f-ea26-5e1d-a0b6-b356d38c8216",
+          "90b2b8d9-66ae-55b6-acb1-b9b7e0e91ba0",
+          "778a0caa-12cf-533a-b86c-6aa0aef50474"
+        ],
+        "rationale": "Match authentication failure events which are the core of brute force detection"
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1",
+    "rationale": "The evidence items collectively describe repeated failed login attempts followed by a successful authentication from the same IP, a classic brute force or credential stuffing pattern. By monitoring authentication failure events, this rule helps surface potential credential compromise attempts.",
+    "evidence_ids": [
+      "5c68f3d0-2166-5b10-9f6e-b8c5293e57e9",
+      "004f238f-ea26-5e1d-a0b6-b356d38c8216",
+      "90b2b8d9-66ae-55b6-acb1-b9b7e0e91ba0",
+      "778a0caa-12cf-533a-b86c-6aa0aef50474"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.8,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May generate alerts for legitimate high-volume login attempts; does not verify subsequent successful logon events within a single rule execution; requires correlation engine to link failure streaks to success events for full detection coverage."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

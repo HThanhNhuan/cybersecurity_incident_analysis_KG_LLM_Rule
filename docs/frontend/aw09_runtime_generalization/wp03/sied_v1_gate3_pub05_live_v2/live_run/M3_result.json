@@ -1,0 +1,37 @@
+{
+  "elapsed_seconds": 305.563,
+  "prompt_eval_count": 4812,
+  "eval_count": 2020,
+  "status": "INCONSISTENT_SELECTION",
+  "errors": [
+    "INVALID_BOOLEAN_CONDITION_SYNTAX: Unexpected token 'AND' at position 0",
+    "MISSING_REFERENCE_PROVENANCE_CITATION: relationship--5d972f64-4c81-43ce-ba08-2c791bd78287 for beh_611de9e9d3bb",
+    "MISSING_REFERENCE_PROVENANCE_CITATION: relationship--5d972f64-4c81-43ce-ba08-2c791bd78287 for beh_c76b3de9da49",
+    "MISSING_REFERENCE_PROVENANCE_CITATION: relationship--5d972f64-4c81-43ce-ba08-2c791bd78287 for beh_7fd2a3dc61b9"
+  ],
+  "llm_output": {
+    "incident_analysis_summary": "An adversary created a scheduled task using schtasks.exe to achieve persistence, launching a JavaScript file from the Public directory on a Windows host.",
+    "detection_objective": "Detect execution of schtasks.exe with a command line that contains the /Create option and the required scheduling parameters (/SC, /TN, /TR). Observe the Image and CommandLine fields in process creation logs.",
+    "selected_candidate_ids": [
+      "beh_e95b9789e8d8",
+      "beh_720871f0240d",
+      "beh_611de9e9d3bb",
+      "beh_c76b3de9da49",
+      "beh_7fd2a3dc61b9"
+    ],
+    "boolean_condition": "AND(beh_e95b9789e8d8, beh_720871f0240d, beh_611de9e9d3bb, beh_c76b3de9da49, beh_7fd2a3dc61b9)",
+    "supporting_evidence_ids": [
+      "obs-pub05_gen_01",
+      "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+    ],
+    "reference_knowledge_utilization": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+    "graph_evidence_utilization": "strategy:DET0441",
+    "rationale": "The selected predicates cover the critical indicators of scheduled task creation: the process image, the /Create flag, the schedule frequency (/SC), the task name (/TN), and the task action (/TR). All are supported by the observed telemetry and linked to a known ATT&CK technique reference. The graph evidence confirms the detection aligns with the established detection strategy for scheduled task persistence.",
+    "limitations_or_abstention": "Detection may generate false positives if legitimate applications use schtasks.exe with similar parameters. The rule does not discriminate between benign and malicious scheduled tasks, nor does it verify the resulting task's persistence. It also relies on the presence of the /Create flag; alternate methods of creating tasks (e.g., via PowerShell or third\u2011party utilities) are not covered.",
+    "abstain": false
+  },
+  "validator_status": "NOT_RUN",
+  "sigma_status": "NOT_RUN",
+  "pysigma_valid": null,
+  "diagnostic_replay": null
+}

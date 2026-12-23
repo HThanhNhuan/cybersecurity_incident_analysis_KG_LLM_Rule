@@ -1,0 +1,170 @@
+{
+  "event_type": "FINAL_OUTCOME",
+  "campaign_id": "WP03_LOCAL_GPTOSS20B_PAIRED_M2_VS_M3_V1",
+  "campaign_manifest_sha256": "77492e6c2ac0be0f9e9413bbf62e41e231bbfce2cf4dd7b051d9b430da3bb6c8",
+  "local_request_id": "LOC-06-M3",
+  "source_planned_request_id": "REQ-R1-01-M3",
+  "case_id": "TICKET-LIVE-NET-001",
+  "arm": "M3",
+  "status": "VERIFICATION_REJECTED",
+  "done": true,
+  "done_reason": "stop",
+  "raw_detection_spec_candidate": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-LIVE-NET-001",
+    "evidence_bundle_id": "0b43dc8bc42879be294f4fec1a03ca1a",
+    "title": "Outbound C2 Connection Detection",
+    "detection_objective": "Detect anomalous outbound C2 traffic",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "",
+      "product": null,
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "4cf697f1-1787-5da9-930e-006dd8c7c546",
+        "56325194-0dc2-5768-9339-040b60bd4a24",
+        "850021ee-995f-553b-ba1f-f9743381e122"
+      ]
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "dest_ip",
+        "operator": "equals",
+        "value": "198.51.100.42",
+        "evidence_ids": [
+          "4cf697f1-1787-5da9-930e-006dd8c7c546"
+        ],
+        "rationale": "Outbound connection to known C2 IP"
+      },
+      {
+        "selection_id": "sel_2",
+        "field": "payload",
+        "operator": "regex",
+        "value": ".*",
+        "evidence_ids": [
+          "56325194-0dc2-5768-9339-040b60bd4a24"
+        ],
+        "rationale": "Anomalous payload sizes and patterns from non-networking processes"
+      },
+      {
+        "selection_id": "sel_3",
+        "field": "connection_signature",
+        "operator": "contains",
+        "value": "obfuscated",
+        "evidence_ids": [
+          "850021ee-995f-553b-ba1f-f9743381e122"
+        ],
+        "rationale": "Obfuscated C2 traffic detected"
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1 or sel_2 or sel_3",
+    "rationale": "Rule triggers when any of the evidence-based conditions for outbound C2 traffic are met.",
+    "evidence_ids": [],
+    "confidence": 0.0,
+    "model_confidence": 0.8,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May miss C2 traffic that uses standard ports or non-obfuscated traffic"
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "verification_result": {
+    "identity_binding_ok": true,
+    "gate_passed": false,
+    "compiler_invoked": false,
+    "c0_verification": {
+      "contract_version": "a55_c0_v1",
+      "accepted": false,
+      "verified": false,
+      "status": "INCOMPATIBLE_SCHEMA",
+      "violations": [
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_1",
+          "reason": "Field 'dest_ip' incompatible with ''."
+        },
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_2",
+          "reason": "Field 'payload' incompatible with ''."
+        },
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_3",
+          "reason": "Field 'connection_signature' incompatible with ''."
+        }
+      ],
+      "verified_selections": [],
+      "selection_results": [
+        {
+          "selection_id": "sel_1",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'dest_ip' incompatible with ''."
+        },
+        {
+          "selection_id": "sel_2",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'payload' incompatible with ''."
+        },
+        {
+          "selection_id": "sel_3",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'connection_signature' incompatible with ''."
+        }
+      ],
+      "filter_results": [],
+      "condition_validation": {
+        "valid": true,
+        "error": null
+      },
+      "incident_applicable": false
+    },
+    "spec_validator": {
+      "status": "NEEDS_REVISION",
+      "messages": [
+        "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['4cf697f1-1787-5da9-930e-006dd8c7c546', '56325194-0dc2-5768-9339-040b60bd4a24', '850021ee-995f-553b-ba1f-f9743381e122']).",
+        "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+        "Log source missing identifying telemetry fields (category, product, service, or dataset).",
+        "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+      ],
+      "validated_confidence": 0.4
+    },
+    "sigma_compilation": null
+  },
+  "verified_system_output": null,
+  "compiler_invoked": false,
+  "replay_effectiveness": "NOT_EVALUATED",
+  "telemetry": {
+    "http_status": 200,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "runner": "llamacpp",
+    "observed_context_allocation": 16384,
+    "observed_vram_allocation": 0,
+    "done": true,
+    "done_reason": "stop",
+    "prompt_tokens": 3216,
+    "generated_tokens": 3267,
+    "load_duration_ns": 3158400,
+    "prompt_evaluation_duration_ns": 255384000,
+    "generation_duration_ns": 354556484000,
+    "total_duration_ns": 354882851100,
+    "generation_tokens_per_second": 9.2143,
+    "wall_clock_seconds": 354.903,
+    "effective_decoding_config": {
+      "num_gpu": 0,
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "temperature": "NOT_AVAILABLE",
+      "reasoning_effort": "NOT_AVAILABLE"
+    }
+  },
+  "timestamp_utc": "2026-12-05T11:48:40.248514+00:00"
+}

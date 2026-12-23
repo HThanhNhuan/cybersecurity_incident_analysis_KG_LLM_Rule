@@ -1,0 +1,909 @@
+{
+  "metadata": {
+    "generated_at": "2026-10-04T16:14:47.280684+00:00",
+    "milestone": "CTI_EXHAUSTIVE_HUMAN_ANNOTATION_AND_EVALUATION",
+    "dataset": "outputs/cti_annotation_subset.json",
+    "evaluator": "CTIExhaustiveEvaluator",
+    "total_reports": 9
+  },
+  "aggregate_metrics": {
+    "micro_metrics": {
+      "occurrence_level": {
+        "total_extracted": 466,
+        "total_ground_truth": 358,
+        "tp": 324,
+        "fp": 142,
+        "fn": 34,
+        "precision": 0.6953,
+        "recall": 0.905,
+        "f1": 0.7864
+      },
+      "unique_level": {
+        "tp_unique": 135,
+        "fp_unique": 52,
+        "fn_unique": 22,
+        "precision": 0.7219,
+        "recall": 0.8599,
+        "f1": 0.7849
+      }
+    },
+    "macro_metrics": {
+      "occurrence_level": {
+        "applicable_reports_precision_count": 7,
+        "applicable_reports_recall_count": 8,
+        "macro_precision": 0.686,
+        "macro_recall": 0.8421,
+        "macro_f1": 0.7487
+      },
+      "unique_level": {
+        "applicable_reports_precision_count": 7,
+        "applicable_reports_recall_count": 8,
+        "macro_precision": 0.6459,
+        "macro_recall": 0.8111,
+        "macro_f1": 0.7298
+      }
+    },
+    "by_high_level_group": {
+      "ioc_types": {
+        "included_types": [
+          "ipv4",
+          "domain",
+          "url",
+          "md5",
+          "sha1",
+          "sha256",
+          "cve"
+        ],
+        "tp": 11,
+        "fp": 138,
+        "fn": 0,
+        "precision": 0.0738,
+        "recall": 1.0,
+        "f1": 0.1375
+      },
+      "threat_entity_types": {
+        "included_types": [
+          "threat_actor",
+          "malware",
+          "tool"
+        ],
+        "tp": 148,
+        "fp": 4,
+        "fn": 21,
+        "precision": 0.9737,
+        "recall": 0.8757,
+        "f1": 0.9221
+      },
+      "mitre_attack_types": {
+        "included_types": [
+          "attack_technique",
+          "attack_tactic"
+        ],
+        "tp": 165,
+        "fp": 0,
+        "fn": 13,
+        "precision": 1.0,
+        "recall": 0.927,
+        "f1": 0.9621
+      }
+    },
+    "by_entity_type": {
+      "attack_tactic": {
+        "occurrence_level": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 9,
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714
+        },
+        "unique_level": {
+          "tp_unique": 5,
+          "fp_unique": 0,
+          "fn_unique": 9,
+          "precision": 1.0,
+          "recall": 0.3571,
+          "f1": 0.5263
+        }
+      },
+      "attack_technique": {
+        "occurrence_level": {
+          "tp": 159,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.9755,
+          "f1": 0.9876
+        },
+        "unique_level": {
+          "tp_unique": 32,
+          "fp_unique": 0,
+          "fn_unique": 4,
+          "precision": 1.0,
+          "recall": 0.8889,
+          "f1": 0.9412
+        }
+      },
+      "cve": {
+        "occurrence_level": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571
+        },
+        "unique_level": {
+          "tp_unique": 2,
+          "fp_unique": 1,
+          "fn_unique": 0,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8
+        }
+      },
+      "domain": {
+        "occurrence_level": {
+          "tp": 0,
+          "fp": 91,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unique_level": {
+          "tp_unique": 0,
+          "fp_unique": 28,
+          "fn_unique": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "ipv4": {
+        "occurrence_level": {
+          "tp": 0,
+          "fp": 31,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unique_level": {
+          "tp_unique": 0,
+          "fp_unique": 6,
+          "fn_unique": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "malware": {
+        "occurrence_level": {
+          "tp": 62,
+          "fp": 0,
+          "fn": 10,
+          "precision": 1.0,
+          "recall": 0.8611,
+          "f1": 0.9254
+        },
+        "unique_level": {
+          "tp_unique": 6,
+          "fp_unique": 0,
+          "fn_unique": 5,
+          "precision": 1.0,
+          "recall": 0.5455,
+          "f1": 0.7059
+        }
+      },
+      "md5": {
+        "occurrence_level": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unique_level": {
+          "tp_unique": 0,
+          "fp_unique": 3,
+          "fn_unique": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "sha1": {
+        "occurrence_level": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1": 0.9333
+        },
+        "unique_level": {
+          "tp_unique": 7,
+          "fp_unique": 1,
+          "fn_unique": 0,
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1": 0.9333
+        }
+      },
+      "sha256": {
+        "occurrence_level": {
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unique_level": {
+          "tp_unique": 0,
+          "fp_unique": 4,
+          "fn_unique": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "threat_actor": {
+        "occurrence_level": {
+          "tp": 86,
+          "fp": 2,
+          "fn": 11,
+          "precision": 0.9773,
+          "recall": 0.8866,
+          "f1": 0.9297
+        },
+        "unique_level": {
+          "tp_unique": 82,
+          "fp_unique": 1,
+          "fn_unique": 4,
+          "precision": 0.988,
+          "recall": 0.9535,
+          "f1": 0.9704
+        }
+      },
+      "tool": {
+        "occurrence_level": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unique_level": {
+          "tp_unique": 0,
+          "fp_unique": 2,
+          "fn_unique": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "url": {
+        "occurrence_level": {
+          "tp": 1,
+          "fp": 6,
+          "fn": 0,
+          "precision": 0.1429,
+          "recall": 1.0,
+          "f1": 0.2501
+        },
+        "unique_level": {
+          "tp_unique": 1,
+          "fp_unique": 6,
+          "fn_unique": 0,
+          "precision": 0.1429,
+          "recall": 1.0,
+          "f1": 0.2501
+        }
+      }
+    },
+    "false_positive_categories": {
+      "benign_infrastructure": 33,
+      "software_namespace": 31,
+      "software_artifact_reference": 1,
+      "kubernetes_api_namespace": 57,
+      "documentation_reference": 9,
+      "container_id_misclassified_as_sha256": 8,
+      "dual_use_tool_without_malicious_context": 2,
+      "package_repository_reference": 1
+    },
+    "false_negative_coverage_gap_categories": {
+      "malware_alias_not_matched": 10,
+      "actor_alias_not_matched": 11,
+      "semantic_technique_not_explicit_id": 13
+    }
+  },
+  "report_summaries": {
+    "22": {
+      "report_id": "22",
+      "title": "Linux Detection Engineering - A primer on persistence mechanisms — Elastic Security Labs",
+      "stratum": "rich_attack_and_long",
+      "occurrence_metrics": {
+        "extracted_count": 70,
+        "ground_truth_count": 62,
+        "tp": 61,
+        "fp": 9,
+        "fn": 1,
+        "precision": 0.8714,
+        "recall": 0.9839,
+        "f1": 0.9242
+      },
+      "unique_metrics": {
+        "tp_unique": 14,
+        "fp_unique": 1,
+        "fn_unique": 1,
+        "precision": 0.9333,
+        "recall": 0.9333,
+        "f1": 0.9333
+      },
+      "false_positive_categories": {
+        "benign_infrastructure": 9
+      },
+      "false_negative_categories": {
+        "malware_alias_not_matched": 1
+      },
+      "by_entity_type": {
+        "malware": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": "not_applicable",
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ipv4": {
+          "tp": 0,
+          "fp": 9,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": "not_applicable",
+          "f1": "not_applicable"
+        },
+        "attack_technique": {
+          "tp": 61,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    "23": {
+      "report_id": "23",
+      "title": "Linux Detection Engineering - A Sequel on Persistence Mechanisms — Elastic Security Labs",
+      "stratum": "rich_attack",
+      "occurrence_metrics": {
+        "extracted_count": 62,
+        "ground_truth_count": 50,
+        "tp": 49,
+        "fp": 13,
+        "fn": 1,
+        "precision": 0.7903,
+        "recall": 0.98,
+        "f1": 0.875
+      },
+      "unique_metrics": {
+        "tp_unique": 6,
+        "fp_unique": 3,
+        "fn_unique": 1,
+        "precision": 0.6667,
+        "recall": 0.8571,
+        "f1": 0.75
+      },
+      "false_positive_categories": {
+        "software_namespace": 1,
+        "benign_infrastructure": 11,
+        "software_artifact_reference": 1
+      },
+      "false_negative_categories": {
+        "malware_alias_not_matched": 1
+      },
+      "by_entity_type": {
+        "malware": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": "not_applicable",
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "sha1": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": "not_applicable",
+          "f1": "not_applicable"
+        },
+        "ipv4": {
+          "tp": 0,
+          "fp": 11,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": "not_applicable",
+          "f1": "not_applicable"
+        },
+        "domain": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": "not_applicable",
+          "f1": "not_applicable"
+        },
+        "attack_technique": {
+          "tp": 49,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    "20": {
+      "report_id": "20",
+      "title": "Cloud-native threat detection: Identifying suspicious K8s behavior",
+      "stratum": "rich_ioc",
+      "occurrence_metrics": {
+        "extracted_count": 77,
+        "ground_truth_count": 14,
+        "tp": 14,
+        "fp": 63,
+        "fn": 0,
+        "precision": 0.1818,
+        "recall": 1.0,
+        "f1": 0.3077
+      },
+      "unique_metrics": {
+        "tp_unique": 11,
+        "fp_unique": 14,
+        "fn_unique": 0,
+        "precision": 0.44,
+        "recall": 1.0,
+        "f1": 0.6111
+      },
+      "false_positive_categories": {
+        "software_namespace": 29,
+        "kubernetes_api_namespace": 33,
+        "documentation_reference": 1
+      },
+      "false_negative_categories": {},
+      "by_entity_type": {
+        "attack_tactic": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "cve": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667
+        },
+        "domain": {
+          "tp": 0,
+          "fp": 62,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": "not_applicable",
+          "f1": "not_applicable"
+        },
+        "attack_technique": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    "2": {
+      "report_id": "2",
+      "title": "Threat Detection in the K8s Environment | by Anton Medvedev | Exness Tech Blog | Medium",
+      "stratum": "balanced_ioc_and_attack",
+      "occurrence_metrics": {
+        "extracted_count": 54,
+        "ground_truth_count": 14,
+        "tp": 14,
+        "fp": 40,
+        "fn": 0,
+        "precision": 0.2593,
+        "recall": 1.0,
+        "f1": 0.4118
+      },
+      "unique_metrics": {
+        "tp_unique": 10,
+        "fp_unique": 24,
+        "fn_unique": 0,
+        "precision": 0.2941,
+        "recall": 1.0,
+        "f1": 0.4545
+      },
+      "false_positive_categories": {
+        "benign_infrastructure": 8,
+        "kubernetes_api_namespace": 24,
+        "container_id_misclassified_as_sha256": 7,
+        "dual_use_tool_without_malicious_context": 1
+      },
+      "false_negative_categories": {},
+      "by_entity_type": {
+        "md5": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": "not_applicable",
+          "f1": "not_applicable"
+        },
+        "cve": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ipv4": {
+          "tp": 0,
+          "fp": 6,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": "not_applicable",
+          "f1": "not_applicable"
+        },
+        "domain": {
+          "tp": 0,
+          "fp": 24,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": "not_applicable",
+          "f1": "not_applicable"
+        },
+        "attack_technique": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "url": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.3333,
+          "recall": 1.0,
+          "f1": 0.5
+        },
+        "tool": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": "not_applicable",
+          "f1": "not_applicable"
+        },
+        "threat_actor": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "sha256": {
+          "tp": 0,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": "not_applicable",
+          "f1": "not_applicable"
+        }
+      }
+    },
+    "32": {
+      "report_id": "32",
+      "title": "Industroyer2: Industroyer reloaded",
+      "stratum": "rich_actor_and_malware",
+      "occurrence_metrics": {
+        "extracted_count": 72,
+        "ground_truth_count": 83,
+        "tp": 67,
+        "fp": 5,
+        "fn": 16,
+        "precision": 0.9306,
+        "recall": 0.8072,
+        "f1": 0.8645
+      },
+      "unique_metrics": {
+        "tp_unique": 11,
+        "fp_unique": 4,
+        "fn_unique": 4,
+        "precision": 0.7333,
+        "recall": 0.7333,
+        "f1": 0.7333
+      },
+      "false_positive_categories": {
+        "documentation_reference": 4,
+        "dual_use_tool_without_malicious_context": 1
+      },
+      "false_negative_categories": {
+        "actor_alias_not_matched": 8,
+        "malware_alias_not_matched": 8
+      },
+      "by_entity_type": {
+        "malware": {
+          "tp": 60,
+          "fp": 0,
+          "fn": 8,
+          "precision": 1.0,
+          "recall": 0.8824,
+          "f1": 0.9375
+        },
+        "sha1": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "domain": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": "not_applicable",
+          "f1": "not_applicable"
+        },
+        "tool": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": "not_applicable",
+          "f1": "not_applicable"
+        },
+        "threat_actor": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "11": {
+      "report_id": "11",
+      "title": "Detection: Linux Curl Upload File | Splunk Security Content",
+      "stratum": "rich_actor_catalogue",
+      "occurrence_metrics": {
+        "extracted_count": 88,
+        "ground_truth_count": 87,
+        "tp": 84,
+        "fp": 4,
+        "fn": 3,
+        "precision": 0.9545,
+        "recall": 0.9655,
+        "f1": 0.96
+      },
+      "unique_metrics": {
+        "tp_unique": 83,
+        "fp_unique": 4,
+        "fn_unique": 3,
+        "precision": 0.954,
+        "recall": 0.9651,
+        "f1": 0.9595
+      },
+      "false_positive_categories": {
+        "documentation_reference": 3,
+        "software_namespace": 1
+      },
+      "false_negative_categories": {
+        "actor_alias_not_matched": 3
+      },
+      "by_entity_type": {
+        "domain": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": "not_applicable",
+          "f1": "not_applicable"
+        },
+        "attack_technique": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "url": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": "not_applicable",
+          "f1": "not_applicable"
+        },
+        "threat_actor": {
+          "tp": 83,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.9651,
+          "f1": 0.9822
+        }
+      }
+    },
+    "21": {
+      "report_id": "21",
+      "title": "Linux Detection Engineering - Approaching the Summit on Persistence Mechanisms — Elastic Security Labs",
+      "stratum": "long_report",
+      "occurrence_metrics": {
+        "extracted_count": 43,
+        "ground_truth_count": 35,
+        "tp": 35,
+        "fp": 8,
+        "fn": 0,
+        "precision": 0.814,
+        "recall": 1.0,
+        "f1": 0.8975
+      },
+      "unique_metrics": {
+        "tp_unique": 6,
+        "fp_unique": 6,
+        "fn_unique": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "false_positive_categories": {
+        "package_repository_reference": 1,
+        "documentation_reference": 1,
+        "benign_infrastructure": 5,
+        "container_id_misclassified_as_sha256": 1
+      },
+      "false_negative_categories": {},
+      "by_entity_type": {
+        "malware": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ipv4": {
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": "not_applicable",
+          "f1": "not_applicable"
+        },
+        "domain": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": "not_applicable",
+          "f1": "not_applicable"
+        },
+        "attack_technique": {
+          "tp": 33,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "url": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": "not_applicable",
+          "f1": "not_applicable"
+        },
+        "sha256": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": "not_applicable",
+          "f1": "not_applicable"
+        }
+      }
+    },
+    "31": {
+      "report_id": "31",
+      "title": "Protecting Kubernetes Against MITRE ATT&CK: Credential Access",
+      "stratum": "few_evidence",
+      "occurrence_metrics": {
+        "extracted_count": 0,
+        "ground_truth_count": 13,
+        "tp": 0,
+        "fp": 0,
+        "fn": 13,
+        "precision": "not_applicable",
+        "recall": 0.0,
+        "f1": "not_applicable"
+      },
+      "unique_metrics": {
+        "tp_unique": 0,
+        "fp_unique": 0,
+        "fn_unique": 13,
+        "precision": "not_applicable",
+        "recall": 0.0,
+        "f1": "not_applicable"
+      },
+      "false_positive_categories": {},
+      "false_negative_categories": {
+        "semantic_technique_not_explicit_id": 13
+      },
+      "by_entity_type": {
+        "attack_tactic": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 9,
+          "precision": "not_applicable",
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "attack_technique": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": "not_applicable",
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "19": {
+      "report_id": "19",
+      "title": "Linux Commands Most Used by Attackers | Cybrary",
+      "stratum": "few_evidence",
+      "occurrence_metrics": {
+        "extracted_count": 0,
+        "ground_truth_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": "not_applicable",
+        "recall": "not_applicable",
+        "f1": "not_applicable"
+      },
+      "unique_metrics": {
+        "tp_unique": 0,
+        "fp_unique": 0,
+        "fn_unique": 0,
+        "precision": "not_applicable",
+        "recall": "not_applicable",
+        "f1": "not_applicable"
+      },
+      "false_positive_categories": {},
+      "false_negative_categories": {},
+      "by_entity_type": {}
+    }
+  }
+}

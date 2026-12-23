@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 723.148,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-03-M2\\raw_ollama_http_response.json",
+  "raw_content": "{\"title\":\"Detect Suspicious TLS Outbound Traffic to Rare Domain on Non-Standard Port\",\"detection_objective\":\"Identify encrypted outbound connections to newly registered domains using uncommon ports and high data volumes, indicative of potential C2 activity.\",\"log_source\":{\"category\":\"network_traffic\",\"product\":null,\"service\":null,\"dataset\":null,\"source_evidence_ids\":[\"4c10d88e-68d5-5495-bae5-2cab74da3403\",\"8b7be3ba-567d-5dc7-8ef0-423ce87dbc22\",\"47865812-60d6-5a56-ba31-abacc6db1c75\"]},\"rationale\":\"The rule targets outbound TLS traffic on a non\u2011standard port (8443) directed at a newly registered domain, leveraging evidence of TLS tunnels, domain fronting, and high volume encrypted connections. Combining port and domain filters reduces noise while aligning with known C2 behaviors.\",\"required_fields\":[\"destination_port\",\"destination_hostname\"],\"selection_conditions\":[{\"selection_id\":\"sel_1\",\"field\":\"destination_port\",\"value\":\"8443\",\"evidence_ids\":[\"4c10d88e-68d5-5495-bae5-2cab74da3403\"],\"operator\":\"equals\",\"rationale\":\"Port 8443 is commonly used for TLS but is non\u2011standard for typical web traffic, flagging potential C2.\"},{\"selection_id\":\"sel_2\",\"field\":\"destination_hostname\",\"value\":\"c2-update-service.top\",\"evidence_ids\":[\"8b7be3ba-567d-5dc7-8ef0-423ce87dbc22\"],\"operator\":\"contains\",\"rationale\":\"Domain matches the newly registered C2 domain noted in the ticket.\"}],\"filters\":[],\"condition\":\"sel_1 and sel_2\",\"model_confidence\":0.85,\"limitations\":[\"False negatives may occur if attackers use standard HTTPS port 443 or legitimate high\u2011volume traffic; domain fronting may use different TLS SNI patterns not covered here.\" ]}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 3919,
+  "eval_count": 5442,
+  "load_duration_ns": 6550700,
+  "prompt_eval_duration_ns": 77628798000,
+  "eval_duration_ns": 645370137000,
+  "total_duration_ns": 723123290200,
+  "generation_tokens_per_second": 8.4324
+}

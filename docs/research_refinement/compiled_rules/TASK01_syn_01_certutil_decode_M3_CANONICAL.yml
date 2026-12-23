@@ -1,0 +1,18 @@
+title: GATE4 LIVE syn_01_certutil_decode M3
+id: be7ccae0-b719-501a-a893-b9d016e3177d
+status: experimental
+description: Detect any Windows process creation where the executable image ends with
+  "\certutil.exe" and the command line contains the flag "-decode". This rule should
+  alert on potential adversarial de‑obfuscation or payload decoding activities, distinguishing
+  them from legitimate system use by correlating with known benign patterns if needed.
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  can_7281b7be8b:
+    Image|endswith: \certutil.exe
+  can_f330cf3a78:
+    CommandLine|contains: -decode
+  condition: can_7281b7be8b and can_f330cf3a78
+level: informational

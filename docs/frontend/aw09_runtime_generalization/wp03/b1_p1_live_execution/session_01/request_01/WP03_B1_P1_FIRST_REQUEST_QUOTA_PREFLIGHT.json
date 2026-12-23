@@ -1,0 +1,35 @@
+{
+  "gate_decision": "AW09_WP03_B1_P1_BLOCKED_QUOTA_FEASIBILITY",
+  "feasible_for_live_dispatch": false,
+  "dispatched_to_llm": false,
+  "first_request": {
+    "planned_request_id": "REQ-R1-02-M3",
+    "case_id": "TKT-8841",
+    "arm": "M3",
+    "estimated_prompt_input_tokens": 3992,
+    "estimated_json_schema_overhead_tokens": 1869,
+    "estimated_total_input_tokens_with_schema": 5861,
+    "max_completion_tokens_ceiling": 8192,
+    "estimated_combined_token_allowance_prompt_only": 12184,
+    "estimated_combined_token_allowance_with_schema": 14053
+  },
+  "known_organization_quota": {
+    "source": "Researcher-provided Groq Console organization limits screenshot for openai/gpt-oss-20b",
+    "RPM": 30,
+    "RPD": 1000,
+    "TPM": 8000,
+    "TPD": 200000
+  },
+  "project_level_limits": "UNKNOWN_NOT_CONFIRMED_IN_SCREENSHOT",
+  "remaining_quota": "UNKNOWN_NOT_CONFIRMED_IN_SCREENSHOT",
+  "provider_rate_limit_accounting_semantics": "Groq admission accounting tracks tokens within a 60s rolling TPM window using actual input tokens plus requested max_completion_tokens headroom at admission time (pre-allocation behavior). Requests whose worst-case token footprint exceeds the 8,000 TPM cap are rejected with HTTP 429.",
+  "blocking_reasons": [
+    "Frozen max_completion_tokens (8192) alone exceeds the reported organization TPM ceiling (8000).",
+    "Combined first-request allowance (12184 prompt+completion; 14053 with json_schema overhead) exceeds 8000 TPM.",
+    "Project-level limits and current remaining TPM/TPD/RPD quota are unconfirmed."
+  ],
+  "missing_researcher_confirmations_required": [
+    "Confirm current Project-level TPM/TPD/RPM/RPD limits and remaining usage in Groq Console.",
+    "Resolve the 8192 max_completion_tokens vs 8000 TPM admission incompatibility (either confirm higher project/tier TPM > 12500 or explicitly issue a revised frozen configuration if desired)."
+  ]
+}

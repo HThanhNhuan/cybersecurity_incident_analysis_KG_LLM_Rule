@@ -1,0 +1,709 @@
+{
+  "$defs": {
+    "CandidateOrigin": {
+      "description": "Origin path of a candidate evidence item in the fusion pipeline.",
+      "enum": [
+        "FLAT",
+        "GRAPH_DISCOVERED",
+        "DUAL"
+      ],
+      "title": "CandidateOrigin",
+      "type": "string"
+    },
+    "DetectionContext": {
+      "additionalProperties": true,
+      "description": "Grounded ATT&CK, telemetry, and analytic context for downstream detection specification.",
+      "properties": {
+        "attack_techniques": {
+          "description": "Grounded MITRE ATT&CK technique IDs (e.g. T1548, T1548.001).",
+          "items": {
+            "type": "string"
+          },
+          "title": "Attack Techniques",
+          "type": "array"
+        },
+        "attack_technique_names": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Mapping from ATT&CK technique ID to official name.",
+          "title": "Attack Technique Names",
+          "type": "object"
+        },
+        "attack_tactics": {
+          "description": "Grounded MITRE ATT&CK tactic IDs or names.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Attack Tactics",
+          "type": "array"
+        },
+        "detection_strategies": {
+          "description": "Detection strategy concepts grounded in graph.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Detection Strategies",
+          "type": "array"
+        },
+        "analytics": {
+          "description": "Analytic identifiers (e.g. CAR, Sigma rule names).",
+          "items": {
+            "type": "string"
+          },
+          "title": "Analytics",
+          "type": "array"
+        },
+        "required_log_sources": {
+          "description": "Grounded log source requirements.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Log Sources",
+          "type": "array"
+        },
+        "required_fields": {
+          "description": "Field names required for telemetry matching.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Fields",
+          "type": "array"
+        },
+        "observable_types": {
+          "description": "Observable types present in query ticket.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Observable Types",
+          "type": "array"
+        },
+        "platforms": {
+          "description": "Target platforms (e.g. Windows, Linux, Kubernetes).",
+          "items": {
+            "type": "string"
+          },
+          "title": "Platforms",
+          "type": "array"
+        },
+        "supporting_evidence_ids": {
+          "description": "IDs of evidence records supporting context.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Supporting Evidence Ids",
+          "type": "array"
+        },
+        "attack_technique_support": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": "Technique ID -> supporting evidence IDs.",
+          "title": "Attack Technique Support",
+          "type": "object"
+        },
+        "attack_tactic_support": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": "Tactic -> supporting evidence IDs.",
+          "title": "Attack Tactic Support",
+          "type": "object"
+        },
+        "detection_strategy_support": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": "Strategy -> supporting evidence IDs.",
+          "title": "Detection Strategy Support",
+          "type": "object"
+        },
+        "analytic_support": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": "Analytic -> supporting evidence IDs.",
+          "title": "Analytic Support",
+          "type": "object"
+        },
+        "log_source_support": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": "Log source -> supporting evidence IDs.",
+          "title": "Log Source Support",
+          "type": "object"
+        }
+      },
+      "title": "DetectionContext",
+      "type": "object"
+    },
+    "FusedEvidenceItem": {
+      "additionalProperties": true,
+      "description": "Fused, deduplicated evidence candidate with dual-channel attribution.",
+      "properties": {
+        "evidence_id": {
+          "description": "Unique deterministic evidence identifier.",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "source": {
+          "description": "Evidence source catalog (e.g. mitre_attack, cti_realm, digitalside).",
+          "title": "Source",
+          "type": "string"
+        },
+        "source_record_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Identifier of the record within the source catalog.",
+          "title": "Source Record Id"
+        },
+        "evidence_type": {
+          "description": "Ontological type of the evidence.",
+          "title": "Evidence Type",
+          "type": "string"
+        },
+        "evidence_role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Epistemological role of the evidence.",
+          "title": "Evidence Role"
+        },
+        "raw_value": {
+          "description": "Original raw value or statement.",
+          "title": "Raw Value",
+          "type": "string"
+        },
+        "normalized_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Normalized canonical value representation.",
+          "title": "Normalized Value"
+        },
+        "context": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Narrative or structural context.",
+          "title": "Context"
+        },
+        "retrieval_rank": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Original 1-based rank from flat retrieval.",
+          "title": "Retrieval Rank"
+        },
+        "retrieval_method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Retriever method (e.g. hybrid_rrf, exact_match).",
+          "title": "Retrieval Method"
+        },
+        "retrieval_score": {
+          "default": 0.0,
+          "description": "Input retrieval score (fused or raw).",
+          "title": "Retrieval Score",
+          "type": "number"
+        },
+        "graph_relevance_score": {
+          "default": 0.0,
+          "description": "Relevance score assigned by graph traversal scorer.",
+          "title": "Graph Relevance Score",
+          "type": "number"
+        },
+        "graph_hops": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Shortest hop distance from seed evidence.",
+          "title": "Graph Hops"
+        },
+        "graph_path": {
+          "description": "Graph path strings tracing discovery.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Graph Path",
+          "type": "array"
+        },
+        "graph_relations": {
+          "description": "Relation predicates along graph discovery path.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Graph Relations",
+          "type": "array"
+        },
+        "source_reliability_score": {
+          "default": 0.0,
+          "description": "Policy-defined source reliability.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Source Reliability Score",
+          "type": "number"
+        },
+        "ticket_match_score": {
+          "default": 0.0,
+          "description": "Deterministic ticket-to-evidence match signal.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Ticket Match Score",
+          "type": "number"
+        },
+        "final_fusion_score": {
+          "default": 0.0,
+          "description": "Deterministic final fusion score.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Final Fusion Score",
+          "type": "number"
+        },
+        "candidate_origin": {
+          "$ref": "#/$defs/CandidateOrigin",
+          "description": "Channel origin: FLAT, GRAPH_DISCOVERED, or DUAL."
+        },
+        "provenance": {
+          "additionalProperties": true,
+          "description": "Complete source provenance metadata.",
+          "title": "Provenance",
+          "type": "object"
+        },
+        "quality_flags": {
+          "description": "Quality flags on the evidence item.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Quality Flags",
+          "type": "array"
+        },
+        "supporting_entity_ids": {
+          "description": "Canonical entity IDs supporting this item.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Supporting Entity Ids",
+          "type": "array"
+        },
+        "supporting_technique_ids": {
+          "description": "ATT&CK technique IDs associated with this item.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Supporting Technique Ids",
+          "type": "array"
+        },
+        "score_trace": {
+          "additionalProperties": true,
+          "description": "Transparent score breakdown and weights.",
+          "title": "Score Trace",
+          "type": "object"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "source",
+        "evidence_type",
+        "raw_value",
+        "candidate_origin"
+      ],
+      "title": "FusedEvidenceItem",
+      "type": "object"
+    },
+    "GraphContextItem": {
+      "additionalProperties": true,
+      "description": "A runtime-safe graph edge providing relational context to the bundle.",
+      "properties": {
+        "source_node_id": {
+          "description": "Subject node ID.",
+          "title": "Source Node Id",
+          "type": "string"
+        },
+        "relation_type": {
+          "description": "Knowledge Graph edge predicate.",
+          "title": "Relation Type",
+          "type": "string"
+        },
+        "target_node_id": {
+          "description": "Object node ID.",
+          "title": "Target Node Id",
+          "type": "string"
+        },
+        "hop": {
+          "default": 1,
+          "description": "Hop level from origin seed.",
+          "minimum": 1,
+          "title": "Hop",
+          "type": "integer"
+        },
+        "graph_scope": {
+          "description": "Graph scope (strictly OPERATIONAL or REFERENCE).",
+          "title": "Graph Scope",
+          "type": "string"
+        },
+        "confidence_tier": {
+          "description": "Edge confidence tier (e.g. DETERMINISTIC, STRONG).",
+          "title": "Confidence Tier",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 1.0,
+          "description": "Edge confidence weight.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "provenance": {
+          "additionalProperties": true,
+          "description": "Edge provenance details.",
+          "title": "Provenance",
+          "type": "object"
+        },
+        "path_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional path identifier.",
+          "title": "Path Id"
+        },
+        "path_order": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Order of traversal along path.",
+          "title": "Path Order"
+        },
+        "context_origin": {
+          "$ref": "#/$defs/GraphContextOrigin",
+          "default": "LOCAL_SUPPORTING_CONTEXT",
+          "description": "Whether this edge was traversed during Method D or harvested as local supporting context."
+        }
+      },
+      "required": [
+        "source_node_id",
+        "relation_type",
+        "target_node_id",
+        "graph_scope",
+        "confidence_tier"
+      ],
+      "title": "GraphContextItem",
+      "type": "object"
+    },
+    "GraphContextOrigin": {
+      "description": "Origin nature of a graph context item in the evidence bundle.",
+      "enum": [
+        "METHOD_D_TRAVERSAL",
+        "LOCAL_SUPPORTING_CONTEXT"
+      ],
+      "title": "GraphContextOrigin",
+      "type": "string"
+    },
+    "ProvenanceSummary": {
+      "additionalProperties": true,
+      "description": "Integrity and provenance summary across all evidence and graph items in the bundle.",
+      "properties": {
+        "evidence_sources": {
+          "description": "Unique source catalogs referenced in bundle.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Sources",
+          "type": "array"
+        },
+        "source_record_ids": {
+          "description": "Unique source record identifiers.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Record Ids",
+          "type": "array"
+        },
+        "source_revisions": {
+          "description": "Source catalog revisions or commit digests.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Revisions",
+          "type": "array"
+        },
+        "evidence_count_by_source": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Count of evidence items per source.",
+          "title": "Evidence Count By Source",
+          "type": "object"
+        },
+        "evidence_count_by_role": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Count of evidence items per role.",
+          "title": "Evidence Count By Role",
+          "type": "object"
+        },
+        "graph_relation_count": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Count of graph context items per relation.",
+          "title": "Graph Relation Count",
+          "type": "object"
+        },
+        "graph_scopes_used": {
+          "description": "Graph scopes appearing in graph context.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Graph Scopes Used",
+          "type": "array"
+        },
+        "confidence_tiers_used": {
+          "description": "Edge confidence tiers appearing in graph context.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Confidence Tiers Used",
+          "type": "array"
+        },
+        "benchmark_ground_truth_present": {
+          "default": false,
+          "description": "Runtime assertion: MUST remain False. True indicates fatal evaluation leakage.",
+          "title": "Benchmark Ground Truth Present",
+          "type": "boolean"
+        }
+      },
+      "title": "ProvenanceSummary",
+      "type": "object"
+    },
+    "TicketSummary": {
+      "additionalProperties": true,
+      "description": "Normalized summary of the query SecurityTicket.",
+      "properties": {
+        "ticket_id": {
+          "description": "Originating SecurityTicket identifier.",
+          "title": "Ticket Id",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "description": "Ticket title or incident summary.",
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "description": "Detailed narrative description or prompt.",
+          "title": "Description",
+          "type": "string"
+        },
+        "observables": {
+          "description": "Extracted IoCs and observables.",
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Observables",
+          "type": "array"
+        },
+        "tags": {
+          "description": "Categorization tags.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Reported severity if available.",
+          "title": "Severity"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Ingestion source or sensor channel.",
+          "title": "Source"
+        }
+      },
+      "required": [
+        "ticket_id"
+      ],
+      "title": "TicketSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "description": "Complete, provenance-preserving evidence bundle for downstream LLM detection engineering.",
+  "properties": {
+    "bundle_id": {
+      "description": "Deterministic UUIDv5 uniquely identifying this fused bundle.",
+      "title": "Bundle Id",
+      "type": "string"
+    },
+    "ticket_id": {
+      "description": "ID of the SecurityTicket for which evidence was fused.",
+      "title": "Ticket Id",
+      "type": "string"
+    },
+    "generated_at": {
+      "description": "ISO 8601 UTC timestamp of bundle creation.",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0",
+      "description": "Evidence bundle schema specification version.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "ticket_summary": {
+      "$ref": "#/$defs/TicketSummary",
+      "description": "Normalized summary of the originating ticket."
+    },
+    "observables": {
+      "description": "Observables from ticket.",
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Observables",
+      "type": "array"
+    },
+    "attack_techniques": {
+      "description": "Top-level grounded attack techniques.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Attack Techniques",
+      "type": "array"
+    },
+    "supporting_evidence": {
+      "description": "Ranked, deduplicated evidence.",
+      "items": {
+        "$ref": "#/$defs/FusedEvidenceItem"
+      },
+      "title": "Supporting Evidence",
+      "type": "array"
+    },
+    "graph_context": {
+      "description": "Runtime-safe graph relational context.",
+      "items": {
+        "$ref": "#/$defs/GraphContextItem"
+      },
+      "title": "Graph Context",
+      "type": "array"
+    },
+    "detection_context": {
+      "$ref": "#/$defs/DetectionContext",
+      "description": "Structured detection grounding."
+    },
+    "provenance_summary": {
+      "$ref": "#/$defs/ProvenanceSummary",
+      "description": "Provenance and anti-leakage audit."
+    },
+    "fusion_metadata": {
+      "additionalProperties": true,
+      "description": "Metadata regarding fusion execution and parameters.",
+      "title": "Fusion Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "bundle_id",
+    "ticket_id",
+    "generated_at",
+    "ticket_summary"
+  ],
+  "title": "EvidenceBundle",
+  "type": "object"
+}

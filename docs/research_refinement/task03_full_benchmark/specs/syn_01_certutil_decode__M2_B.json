@@ -1,0 +1,56 @@
+{
+  "ticket_id": "syn_01_certutil_decode",
+  "evidence_bundle_id": "task03c_syn_01_certutil_decode",
+  "title": "Certutil Base64 Payload Decoding",
+  "detection_objective": "Detect execution of certutil.exe with the -decode flag to identify potential Base64 decoding of malicious payloads.",
+  "log_source": {
+    "category": "process_creation",
+    "product": "windows"
+  },
+  "required_fields": [
+    "CommandLine",
+    "Image"
+  ],
+  "selection_conditions": [
+    {
+      "selection_id": "can_7281b7be8b",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\certutil.exe",
+      "evidence_ids": [
+        "analytic:AN0767",
+        "obs-syn01_gen_01",
+        "obs-syn01_gen_02",
+        "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b"
+      ]
+    },
+    {
+      "selection_id": "can_f330cf3a78",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "-decode",
+      "evidence_ids": [
+        "obs-syn01_gen_01",
+        "obs-syn01_gen_02",
+        "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+        "relationship--a6ddb76d-4317-4cfd-9e1d-57d8a0c5fb21"
+      ]
+    }
+  ],
+  "condition": "can_7281b7be8b and can_f330cf3a78",
+  "evidence_ids": [
+    "analytic:AN0767",
+    "obs-syn01_gen_01",
+    "obs-syn01_gen_02",
+    "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+    "relationship--a6ddb76d-4317-4cfd-9e1d-57d8a0c5fb21",
+    "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b"
+  ],
+  "validated_confidence": 1.0,
+  "attack_techniques": [],
+  "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+  "limitations": [
+    "Requires researcher review and held-out validation."
+  ],
+  "validation_status": "VERIFIED"
+}

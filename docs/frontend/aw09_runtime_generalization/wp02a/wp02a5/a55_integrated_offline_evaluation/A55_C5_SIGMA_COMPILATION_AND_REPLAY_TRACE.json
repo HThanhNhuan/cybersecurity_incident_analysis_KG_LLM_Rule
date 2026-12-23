@@ -1,0 +1,24 @@
+{
+  "controlled_synthetic_notice": "Compilation and validation exercised on controlled synthetic proposal; NOT an LLM-generated rule and NOT proof of detection effectiveness.",
+  "spec_validator": {
+    "status": "NEEDS_REVISION",
+    "messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Claim support mismatch: selector 'sel_0' for process field 'Image' cites evidence ['ev-ce-1'] lacking process or command execution claim support.",
+      "Claim support mismatch: selector 'sel_1' for process field 'CommandLine' cites evidence ['ev-ce-1'] lacking process or command execution claim support."
+    ],
+    "validated_confidence": 0.4
+  },
+  "sigma_compilation": {
+    "compilation_status": "COMPILED",
+    "spec_hash": "ca0cd754fdd2c5ebcf298336496165e3dbede96168d326a3927943a335818841",
+    "rule_hash": "18e33f9fe3ba86edec6c527d75204e59e3d0dbfe96435d5a7ebd25eed34a2d5c",
+    "yaml_content": "title: Controlled Synthetic Alpha Beta Rule\nid: a01f4c60-6b85-5938-a333-07ca79cdb9a1\nstatus: experimental\ndescription: Controlled synthetic verification fixture\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  sel_0:\n    Image: alpha.exe\n  sel_1:\n    CommandLine|contains: beta\n  condition: sel_0 and sel_1\nlevel: informational\n",
+    "issues": [],
+    "schema_validation_status": "PASS",
+    "schema_issues": [],
+    "pysigma_available": true,
+    "pysigma_parse_status": "PASS",
+    "replay_status": "NOT_EVALUATED"
+  }
+}

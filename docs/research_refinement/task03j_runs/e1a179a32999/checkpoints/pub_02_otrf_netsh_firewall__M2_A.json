@@ -1,0 +1,171 @@
+{
+  "manifest_sha256": "e1a179a32999cd3172d61a25a944bdd3342846b79191609a2edba3b7d530f803",
+  "case_id": "pub_02_otrf_netsh_firewall",
+  "config": "M2_A",
+  "request_sha256": "845371ba3fca980c8c493d6e26efc99bac0546ba3af9ede606096441e072f1f4",
+  "canonical_registry_sha256": "dd581b2ae981449cdd9be2ce209645947106296dfcd4e3a8c185e8435d89a827",
+  "alias_map_sha256": "a0cb37fdd80250d4904a1f20a00c91dffedcbac10660c0e034c4195cbf78d1b5",
+  "requirement_bundle_sha256": "d568d12fe154d710f817c98fc4ebebca2a6a12ea2c5fb812edb1a797ea3c2e48",
+  "response_sha256": "9ed2b72dcf17db77855b3524d957633d3658c15aaef1e603460c7941fac1343d",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "methodology_version": "task03j_a_brgdg_v2",
+    "overall_status": "SUCCEEDED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_a_brgdg_v2",
+      "c0_accepted": true,
+      "verified_structural_coverage": true,
+      "verified_evidence_support": true,
+      "original_incident_coverage": "EXTRACTED_HINTS_STRUCTURALLY_COVERED",
+      "generated_objective_consistency": "CONSISTENT",
+      "behavioral_status": "EXTRACTED_REQUIREMENTS_STRUCTURALLY_COVERED",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01",
+        "REQ_02"
+      ],
+      "unresolved_model_requirement_ids": [],
+      "missing_mandatory_requirement_ids": [],
+      "violations": [],
+      "scope_diagnostics": []
+    },
+    "sigma_yaml": "title: Netsh AdvFirewall Port Rule Modification\nid: 6cba92b0-35c6-5c40-a2fd-6086015726a0\nstatus: experimental\ndescription: Detect execution of netsh.exe modifying firewall rules\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  can_4e532b74bb:\n    CommandLine|contains: advfirewall firewall\n  can_847b99b275:\n    Image|endswith: \\netsh.exe\n  condition: can_4e532b74bb and can_847b99b275\nlevel: informational\n",
+    "final_spec_dict": {
+      "ticket_id": "pub_02_otrf_netsh_firewall",
+      "evidence_bundle_id": "task03j_pub_02_otrf_netsh_firewall",
+      "title": "Netsh AdvFirewall Port Rule Modification",
+      "detection_objective": "Detect execution of netsh.exe modifying firewall rules",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "can_847b99b275",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\netsh.exe",
+          "evidence_ids": [
+            "obs-pub02_gen_01",
+            "relationship--07442853-5df4-425b-98cb-be22df646b43"
+          ]
+        },
+        {
+          "selection_id": "can_4e532b74bb",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "advfirewall firewall",
+          "evidence_ids": [
+            "obs-pub02_gen_01",
+            "relationship--07442853-5df4-425b-98cb-be22df646b43"
+          ]
+        }
+      ],
+      "condition": "can_4e532b74bb and can_847b99b275",
+      "evidence_ids": [
+        "obs-pub02_gen_01",
+        "relationship--07442853-5df4-425b-98cb-be22df646b43"
+      ],
+      "validated_confidence": 1.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ],
+      "validation_status": "VERIFIED"
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [],
+    "generated_objective": "Detect execution of netsh.exe modifying firewall rules",
+    "replay": {
+      "sied_v1_metrics": {
+        "total_events": 3,
+        "evaluated_events": 1,
+        "evaluation_coverage": 0.3333333333333333,
+        "status_counts": {
+          "ERROR": 0,
+          "INDETERMINATE": 0,
+          "MATCH": 1,
+          "NO_MATCH": 1,
+          "SKIPPED": 1
+        },
+        "ground_truth_counts": {
+          "ATTACK": 0,
+          "BENIGN": 1,
+          "UNKNOWN": 2
+        },
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "metrics": {
+          "precision": null,
+          "recall": null,
+          "f1_score": null,
+          "false_positive_rate": 0.0,
+          "specificity": 1.0,
+          "accuracy": 1.0,
+          "support_attack": 0,
+          "support_benign": 1,
+          "evaluated_event_count": 1,
+          "skipped_event_count": 1,
+          "errored_event_count": 0,
+          "unknown_label_count": 2
+        },
+        "accounting": {
+          "skipped_events": 1,
+          "indeterminate_events": 0,
+          "errored_events": 0,
+          "unknown_label_events": 2,
+          "determinate_unknown_events": 1
+        },
+        "evaluation_scope": "SPECIFICATION_LEVEL_CONTROLLED_REPLAY",
+        "exact_repeat_recall": "N/A",
+        "unseen_variant_recall": "N/A"
+      },
+      "sied_v1_traces": [
+        {
+          "event_id": "PUB02_EVAL_01",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_847b99b275",
+            "can_4e532b74bb"
+          ],
+          "ground_truth_label": "unknown"
+        },
+        {
+          "event_id": "PUB02_EVAL_02",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "PUB02_EVAL_03",
+          "status": "SKIPPED",
+          "reason": "LOGSOURCE_INCOMPATIBLE",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "unknown"
+        }
+      ],
+      "benign_robustness_metrics": null,
+      "benign_robustness_traces": []
+    }
+  }
+}

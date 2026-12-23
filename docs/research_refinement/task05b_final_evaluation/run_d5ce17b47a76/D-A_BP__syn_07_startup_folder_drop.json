@@ -1,0 +1,233 @@
+{
+  "version": "task05_behavior_preserving_v1_2",
+  "case_id": "syn_07_startup_folder_drop",
+  "representation": {
+    "version": "task05_behavior_preserving_v1_1",
+    "logsource_category": "file_event",
+    "claims": [
+      {
+        "claim_id": "CLM_01",
+        "source_id": "syn_07_startup_folder_drop",
+        "source_span": "Persistence",
+        "normalized_field": null,
+        "authorized_evidence_id": null,
+        "logsource_category": "file_event",
+        "logsource_compatible": true,
+        "requirement_type": "UNOBSERVABLE_INTENT",
+        "boolean_modality": "UNOBSERVABLE",
+        "alternative_group_id": null,
+        "evidence_support_status": "UNOBSERVED_OR_UNSUPPORTED"
+      },
+      {
+        "claim_id": "CLM_02",
+        "source_id": "syn_07_startup_folder_drop",
+        "source_span": "wscript.exe",
+        "normalized_field": "Image",
+        "authorized_evidence_id": "obs-syn07_gen_01",
+        "logsource_category": "file_event",
+        "logsource_compatible": true,
+        "requirement_type": "ALTERNATIVE_BRANCH",
+        "boolean_modality": "ALTERNATIVE_MEMBER",
+        "alternative_group_id": "ALT_01",
+        "evidence_support_status": "OBSERVED_ENTAILED"
+      },
+      {
+        "claim_id": "CLM_03",
+        "source_id": "syn_07_startup_folder_drop",
+        "source_span": "powershell.exe",
+        "normalized_field": "Image",
+        "authorized_evidence_id": "obs-syn07_gen_02",
+        "logsource_category": "file_event",
+        "logsource_compatible": true,
+        "requirement_type": "ALTERNATIVE_BRANCH",
+        "boolean_modality": "ALTERNATIVE_MEMBER",
+        "alternative_group_id": "ALT_01",
+        "evidence_support_status": "OBSERVED_ENTAILED"
+      }
+    ],
+    "alternative_groups": {
+      "ALT_01": {
+        "group_id": "ALT_01",
+        "member_claim_ids": [
+          "CLM_02",
+          "CLM_03"
+        ],
+        "coverage_policy": "ALL_MEMBERS_REQUIRED"
+      }
+    },
+    "reused_v2_requirements": [
+      {
+        "requirement_id": "REQ_01",
+        "role": "TARGET",
+        "source_text_span": "startup",
+        "observed_evidence_refs": [
+          "obs-syn07_gen_01",
+          "obs-syn07_gen_02"
+        ],
+        "expected_telemetry_semantics": "file_event:targetfilename:contains:startup",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Action/behavior keyword present in ticket and entailed in authorized observation.",
+        "alternative_group_id": null
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "candidate_id": "beh_6550089e7b0f",
+      "canonical_predicate_id": "file_event:TargetFilename:contains:\\Start Menu\\Programs\\Startup\\",
+      "logsource_category": "file_event",
+      "field": "TargetFilename",
+      "operator": "contains",
+      "value": "\\Start Menu\\Programs\\Startup\\",
+      "observed_source_ref": "obs-syn07_gen_01",
+      "reference_knowledge_id": "relationship--25d44b9e-3645-4fe7-96b0-3c2c31b90ac0",
+      "provenance_class": "JOINTLY_SUPPORTED",
+      "claim_ids": [],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "obs_75c3b6ff2e",
+      "canonical_predicate_id": "file_event:Image:endswith:\\wscript.exe",
+      "logsource_category": "file_event",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\wscript.exe",
+      "observed_source_ref": "obs-syn07_gen_01",
+      "reference_knowledge_id": null,
+      "provenance_class": "OBSERVED_SUPPORTED",
+      "claim_ids": [
+        "CLM_02"
+      ],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "obs_fbf081785a",
+      "canonical_predicate_id": "file_event:Image:endswith:\\powershell.exe",
+      "logsource_category": "file_event",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\powershell.exe",
+      "observed_source_ref": "obs-syn07_gen_02",
+      "reference_knowledge_id": null,
+      "provenance_class": "OBSERVED_SUPPORTED",
+      "claim_ids": [
+        "CLM_03"
+      ],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "refonly_8c5e7118",
+      "canonical_predicate_id": "file_event:Image:endswith:\\queue.bat",
+      "logsource_category": "file_event",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\queue.bat",
+      "observed_source_ref": null,
+      "reference_knowledge_id": "relationship--daa688cf-80e7-4529-8456-332a7f42fa50",
+      "provenance_class": "REFERENCE_GUIDANCE_SUPPORTED",
+      "claim_ids": [],
+      "admitted": false,
+      "rejection_reason": "REFERENCE_GUIDANCE_WITHOUT_OBSERVED_INCIDENT_FACT"
+    }
+  ],
+  "mappings": [
+    {
+      "claim_id": "CLM_01",
+      "requirement_type": "UNOBSERVABLE_INTENT",
+      "evidence_id": null,
+      "candidate_ids": [],
+      "canonical_predicate_ids": [],
+      "required_boolean_relationship": "UNOBSERVABLE",
+      "support_classification": "UNRESOLVED"
+    },
+    {
+      "claim_id": "CLM_02",
+      "requirement_type": "ALTERNATIVE_BRANCH",
+      "evidence_id": "obs-syn07_gen_01",
+      "candidate_ids": [
+        "obs_75c3b6ff2e"
+      ],
+      "canonical_predicate_ids": [
+        "file_event:Image:endswith:\\wscript.exe"
+      ],
+      "required_boolean_relationship": "ALTERNATIVE_MEMBER",
+      "support_classification": "EXACT_SUPPORT"
+    },
+    {
+      "claim_id": "CLM_03",
+      "requirement_type": "ALTERNATIVE_BRANCH",
+      "evidence_id": "obs-syn07_gen_02",
+      "candidate_ids": [
+        "obs_fbf081785a"
+      ],
+      "canonical_predicate_ids": [
+        "file_event:Image:endswith:\\powershell.exe"
+      ],
+      "required_boolean_relationship": "ALTERNATIVE_MEMBER",
+      "support_classification": "EXACT_SUPPORT"
+    }
+  ],
+  "feasibility": {
+    "feasibility_status": "FULL_BEHAVIORAL_REPRESENTATION_FEASIBLE",
+    "witnesses": [
+      {
+        "branch_id": "BR_01",
+        "evidence_ids": [
+          "obs-syn07_gen_01"
+        ],
+        "candidate_ids": [
+          "obs_75c3b6ff2e"
+        ],
+        "global_claim_ids": [],
+        "branch_local_claim_ids": [],
+        "alt_member_claim_ids": [
+          "CLM_02"
+        ],
+        "satisfiable": true,
+        "satisfiability_errors": []
+      },
+      {
+        "branch_id": "BR_02",
+        "evidence_ids": [
+          "obs-syn07_gen_02"
+        ],
+        "candidate_ids": [
+          "obs_fbf081785a"
+        ],
+        "global_claim_ids": [],
+        "branch_local_claim_ids": [],
+        "alt_member_claim_ids": [
+          "CLM_03"
+        ],
+        "satisfiable": true,
+        "satisfiability_errors": []
+      }
+    ],
+    "missing_global_claims": [],
+    "missing_alt_members": [],
+    "missing_branch_local_claims": [],
+    "unresolved_claims": [],
+    "unresolved_alt_groups": []
+  },
+  "legacy_c0_compatible": "NOT_EVALUATED",
+  "c0_v41_accepted": false,
+  "final_behavioral_status": "INSUFFICIENT_EVIDENCE",
+  "yaml_reconciled": false,
+  "overall_status": "C0_V41_REJECTED",
+  "sigma_yaml": null,
+  "final_spec_dict": null,
+  "normalized_dnf": null,
+  "c0_v41": {
+    "verifier_version": "task05_behavior_preserving_v1_2_c0_v41",
+    "c0_v41_accepted": false,
+    "violations": [
+      "EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED:IMAGE_ONLY_BRANCH"
+    ],
+    "dnf_branch_count": 2,
+    "reference_corroboration_checked": false
+  }
+}

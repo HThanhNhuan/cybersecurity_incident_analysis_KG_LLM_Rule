@@ -1,0 +1,103 @@
+{
+  "metadata": {
+    "generated_at": "2026-09-24T17:26:42.843711+00:00",
+    "pipeline_milestone": "REAL_SOURCE_ADAPTERS_AND_EVIDENCE_EXTRACTION",
+    "workspace_root": "C:\\CT502H\\thesis-cti"
+  },
+  "summary": {
+    "total_evidence_records": 11581,
+    "total_relationships": 22340,
+    "total_skipped_candidates": 771,
+    "sources": {
+      "cti_realm_reports": 737,
+      "cti_realm_benchmark": 392,
+      "mitre_attack": 4820,
+      "digitalside": 5632
+    }
+  },
+  "cti_realm_reports": {
+    "reports_count": 37,
+    "evidence_count": 737,
+    "evidence_by_type": {
+      "indicator:url": 53,
+      "indicator:domain": 153,
+      "indicator:ipv4": 34,
+      "indicator:sha256": 5,
+      "indicator:md5": 3,
+      "indicator:cve": 4,
+      "attack_mapping:technique": 183,
+      "entity:threat_actor": 202,
+      "entity:tool": 19,
+      "entity:malware": 66,
+      "attack_mapping:tactic": 7,
+      "indicator:sha1": 8
+    },
+    "skipped_candidates_count": 771,
+    "skipped_by_reason": {
+      "non_domain_filename": 150,
+      "invalid_tld": 334,
+      "ambiguous_alias_filtered": 264,
+      "unregistered_mitre_tactic_id": 7,
+      "ambiguous_property_access": 10,
+      "unregistered_mitre_technique_id": 6
+    },
+    "span_verification_guarantee": "100% verified (content[span_start:span_end] == raw_value)"
+  },
+  "cti_realm_benchmark": {
+    "evidence_count": 392,
+    "evidence_by_type": {
+      "attack_mapping": 94,
+      "telemetry": 86,
+      "detection": 212
+    },
+    "report_sample_join_isolation": "Strictly verified: 0 speculative report <-> sample joins"
+  },
+  "mitre_attack": {
+    "collection_version": "19.2",
+    "spec_version": "2.1",
+    "attack_spec_version": "3.3.0",
+    "evidence_count": 4820,
+    "relationships_count": 21262,
+    "evidence_by_stix_type": {
+      "campaign": 56,
+      "course-of-action": 268,
+      "intrusion-set": 191,
+      "malware": 733,
+      "tool": 95,
+      "attack-pattern": 858,
+      "x-mitre-tactic": 15,
+      "x-mitre-analytic": 1758,
+      "x-mitre-data-component": 109,
+      "x-mitre-data-source": 38,
+      "x-mitre-detection-strategy": 699
+    },
+    "ta0005_raw_source_name": "Stealth (preserved without rewriting)",
+    "record_hash_basis": "canonical_json (sha256)"
+  },
+  "digitalside_deduplication": {
+    "evidence_count": 5632,
+    "records_by_representation": {
+      "csv": 2254,
+      "misp": 2639,
+      "stix2": 739
+    },
+    "dedup_statistics": {
+      "total_records_evaluated": 5632,
+      "total_records_grouped": 4710,
+      "total_groups_created": 2425,
+      "csv_misp_deterministic_count": 2254,
+      "misp_stix2_strong_count": 102,
+      "csv_stix2_strong_count": 102,
+      "three_way_verified_direct": false,
+      "three_way_transitive_strong_count": 102,
+      "cross_source_candidate_count": 0
+    },
+    "pairwise_findings": {
+      "csv_misp": "DETERMINISTIC linkage via shared attribute/event UUID",
+      "misp_stix2": "STRONG linkage via shared normalized indicator value",
+      "csv_stix2": "STRONG linkage via shared normalized indicator value",
+      "three_way_evaluation": "No verified direct 3-way match found (STIX2 generates independent UUIDs); linkage is transitive (STRONG)"
+    },
+    "non_lossy_guarantee": "Zero records deleted; dedup_group_id assigned to provenance"
+  }
+}

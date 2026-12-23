@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "self_test": {
+    "passed": true,
+    "details": {
+      "nc_raw_db_open": "BLOCKED:B1_R1_PROTECTED_WRITE_BLOCKED: open(mode=ab) -> c:/ct502h/thesis-cti/data/app.db",
+      "nc_sqlite_writable": "BLOCKED:B1_R1_PROTECTED_SQLITE_WRITE_BLOCKED: data/app.db",
+      "nc_outputs_write": "BLOCKED:B1_R1_PROTECTED_WRITE_BLOCKED: io.open(mode=w) -> c:/ct502h/thesis-cti/outputs/kg_v1_runtime/runtime_manifest.json",
+      "nc_external_network": "BLOCKED:B1_R1_EXTERNAL_NETWORK_BLOCKED: ('generativelanguage.googleapis.com', 443)",
+      "disposable_db_accessible": true,
+      "dotenv_suppressed": true
+    }
+  },
+  "blocked_events_recorded": [
+    {
+      "ts": "2026-12-03T04:30:59.927134+00:00",
+      "kind": "PROTECTED_WRITE_BLOCKED",
+      "target": "c:/ct502h/thesis-cti/data/app.db",
+      "detail": "op=open(mode=ab)"
+    },
+    {
+      "ts": "2026-12-03T04:30:59.927134+00:00",
+      "kind": "PROTECTED_SQLITE_WRITE_BLOCKED",
+      "target": "c:/ct502h/thesis-cti/data/app.db",
+      "detail": "sqlite3.connect without mode=ro"
+    },
+    {
+      "ts": "2026-12-03T04:30:59.928134+00:00",
+      "kind": "PROTECTED_WRITE_BLOCKED",
+      "target": "c:/ct502h/thesis-cti/outputs/kg_v1_runtime/runtime_manifest.json",
+      "detail": "op=io.open(mode=w)"
+    },
+    {
+      "ts": "2026-12-03T04:30:59.928134+00:00",
+      "kind": "EXTERNAL_NETWORK_BLOCKED",
+      "target": "('generativelanguage.googleapis.com', 443)",
+      "detail": "socket.create_connection"
+    },
+    {
+      "ts": "2026-12-03T04:30:59.931134+00:00",
+      "kind": "DOTENV_SUPPRESSED",
+      "target": "()",
+      "detail": "load_dotenv neutralized"
+    }
+  ],
+  "protected_matched": "1290/1290"
+}

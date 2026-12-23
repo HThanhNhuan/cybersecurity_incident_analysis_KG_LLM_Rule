@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "generated_at": "2026-10-08T08:38:56.545736+00:00",
+    "detector": "conservative_domain_removal_detector",
+    "total_checked": 374
+  },
+  "total_checked": 374,
+  "possible_valid_domains_count": 0,
+  "detection_criteria": {
+    "valid_fqdn_syntax": "Matches RFC FQDN regex (alphanumeric labels, valid alpha TLD 2-24 chars)",
+    "not_timestamp_like": "Does not match ISO timestamp regex YYYY-MM-DD or have datetime type",
+    "not_structural_filename": "Does not contain underscores/path separators and does not have non-TLD file extension",
+    "not_known_k8s_api_namespace": "Does not end in .k8s.io or .kubernetes.io",
+    "not_clearly_marked_non_domain": "Source metadata does not specify filename, file, attachment, datetime, float, etc."
+  },
+  "records": [],
+  "notes": "0 removed entities met all 5 conservative criteria. Every removed item had explicit upstream non-domain metadata (datetime, filename/file, float) or was a Kubernetes API group namespace. For example, archive file 'chrome-upgrade.zip' syntactically has a valid .zip TLD but is explicitly marked type='filename' and category='Payload delivery' in upstream metadata."
+}

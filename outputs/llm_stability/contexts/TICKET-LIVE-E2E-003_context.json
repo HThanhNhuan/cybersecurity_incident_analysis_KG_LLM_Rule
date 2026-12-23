@@ -1,0 +1,336 @@
+{
+  "ticket_id": "TICKET-LIVE-E2E-003",
+  "generation_architecture": "KG_ASSISTED",
+  "retrieval_mode": "HYBRID_BM25_DENSE_RRF",
+  "kg_mode": "EXECUTED",
+  "kg_contributed_to_fusion": true,
+  "kg_candidate_count": 0,
+  "kg_path_count": 5,
+  "bundle_id": "098e3641-232a-5d9c-a421-74cb7fe567cb",
+  "context_fingerprint": "9d9158321b0a4caf627314efbcc3d7e4e72a3397326a38c00275fd11617c424f",
+  "context": {
+    "ticket": {
+      "ticket_id": "6e4f50e7-5872-547f-b2e9-b6af400df33f",
+      "title": "Ingress Tool Transfer via Certutil URLCache",
+      "description": "Adversary executes certutil.exe with -urlcache and -split flags to download malicious second-stage payload binary from external C2 infrastructure.",
+      "severity": "high",
+      "source": "analyst_manual",
+      "security_indicators": [],
+      "source_context": [],
+      "attack_references": []
+    },
+    "grounded_attacks": [],
+    "grounded_entities": [],
+    "evidence_bundle_summary": {
+      "bundle_id": "098e3641-232a-5d9c-a421-74cb7fe567cb",
+      "supporting_evidence_count": 10,
+      "candidate_origins": {
+        "FLAT": 10,
+        "GRAPH_DISCOVERED": 0,
+        "DUAL": 0
+      }
+    },
+    "evidence_items": [
+      {
+        "evidence_id": "cf32d096-6e25-54b9-8b21-f26d1453197e",
+        "evidence_role": "source_claim",
+        "evidence_type": "EvidenceType.ENTITY",
+        "source": "EvidenceSource.CTI_REALM",
+        "normalized_value": "certutil",
+        "raw_value": "certutil",
+        "context": "ansfer include: - Using built-in utilities like curl, wget, certutil, or PowerShell to download files from external servers - Le",
+        "source_family": "EvidenceSource.CTI_REALM",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.524,
+        "provenance_summary": {
+          "source": "EvidenceSource.CTI_REALM",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "7f93a1e6-18a6-56a0-b20d-bec76e20c537",
+        "evidence_role": "source_claim",
+        "evidence_type": "EvidenceType.ENTITY",
+        "source": "EvidenceSource.CTI_REALM",
+        "normalized_value": "certutil",
+        "raw_value": "certutil",
+        "context": "binary by utilizing the --gpu-launcher argument. Similarly, certutil can download executable files , bypassing typical download",
+        "source_family": "EvidenceSource.CTI_REALM",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.4876,
+        "provenance_summary": {
+          "source": "EvidenceSource.CTI_REALM",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "4918daa9-3e2b-5d04-892c-6ac85140edf2",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.ATTACK_MAPPING",
+        "source": "EvidenceSource.MITRE_ATTACK",
+        "normalized_value": "T1105",
+        "raw_value": "Ingress Tool Transfer",
+        "context": "Adversaries may transfer tools or other files from an external system into a compromised environment. Tools or files may be copied from an external adversary-controlled system to the victim network th",
+        "source_family": "EvidenceSource.MITRE_ATTACK",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.4653,
+        "provenance_summary": {
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "8a4e7f34-da6b-587e-8279-e6c6162201a1",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.DETECTION",
+        "source": "EvidenceSource.MITRE_ATTACK",
+        "normalized_value": "DET0060",
+        "raw_value": "Detect Ingress Tool Transfers via Behavioral Chain",
+        "context": "",
+        "source_family": "EvidenceSource.MITRE_ATTACK",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.4317,
+        "provenance_summary": {
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "bef043fd-01c2-54e5-9430-d39df68e0f5e",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.ENTITY",
+        "source": "EvidenceSource.MITRE_ATTACK",
+        "normalized_value": "S0160",
+        "raw_value": "certutil",
+        "context": "[certutil](https://attack.mitre.org/software/S0160) is a command-line utility that can be used to obtain certificate authority information and configure Certificate Services. (Citation: TechNet Certut",
+        "source_family": "EvidenceSource.MITRE_ATTACK",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.3937,
+        "provenance_summary": {
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.DETECTION",
+        "source": "EvidenceSource.MITRE_ATTACK",
+        "normalized_value": "AN0767",
+        "raw_value": "Analytic 0767",
+        "context": "An adversary leverages built-in tools such as certutil.exe, powershell.exe, or copy.exe to decode, reassemble, or extract hidden malicious content from obfuscated containers or encoded formats. The de",
+        "source_family": "EvidenceSource.MITRE_ATTACK",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.3907,
+        "provenance_summary": {
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "6afc09af-a506-5587-b2ec-3364e9efd9c1",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.ATTACK_MAPPING",
+        "source": "EvidenceSource.MITRE_ATTACK",
+        "normalized_value": "T1570",
+        "raw_value": "Lateral Tool Transfer",
+        "context": "Adversaries may transfer tools or other files between systems in a compromised environment. Once brought into the victim environment (i.e., [Ingress Tool Transfer](https://attack.mitre.org/techniques/",
+        "source_family": "EvidenceSource.MITRE_ATTACK",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.374,
+        "provenance_summary": {
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "b1e23f07-327a-5443-95ea-19a097b970f0",
+        "evidence_role": "source_claim",
+        "evidence_type": "EvidenceType.ENTITY",
+        "source": "EvidenceSource.CTI_REALM",
+        "normalized_value": "certutil",
+        "raw_value": "certutil",
+        "context": "etwork shares, then use copy to move files, and finally use certutil to encode and exfiltrate data. Our ShrinkLocker research is",
+        "source_family": "EvidenceSource.CTI_REALM",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.3433,
+        "provenance_summary": {
+          "source": "EvidenceSource.CTI_REALM",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "99b1a5d3-80fa-51f4-b712-832d7ebe1e1f",
+        "evidence_role": "source_claim",
+        "evidence_type": "EvidenceType.ATTACK_MAPPING",
+        "source": "EvidenceSource.CTI_REALM",
+        "normalized_value": "T1105",
+        "raw_value": "T1105",
+        "context": "Ingress Tool Transfer MITRE ATT&CK T1105 Ingress Tool Transfer is a technique adversaries use to tra",
+        "source_family": "EvidenceSource.CTI_REALM",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.3345,
+        "provenance_summary": {
+          "source": "EvidenceSource.CTI_REALM",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "a43f4496-a022-5c48-8722-63c2288502ec",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.DETECTION",
+        "source": "EvidenceSource.MITRE_ATTACK",
+        "normalized_value": "AN0222",
+        "raw_value": "Analytic 0222",
+        "context": "Adversary exploits containerized app via ingress or service. Chain: (1) suspicious request in ingress/app logs \u2192 (2) container process spawns a shell/exec/sidecar (kubectl exec/docker exec) \u2192 (3) egre",
+        "source_family": "EvidenceSource.MITRE_ATTACK",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.324,
+        "provenance_summary": {
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      }
+    ],
+    "detection_context": {
+      "attack_techniques": [
+        "T1105",
+        "T1570"
+      ],
+      "attack_technique_names": {
+        "T1105": "Ingress Tool Transfer"
+      },
+      "attack_tactics": [],
+      "detection_strategies": [],
+      "analytics": [],
+      "required_log_sources": [
+        "process_creation"
+      ],
+      "required_fields": [
+        "Image",
+        "CommandLine"
+      ],
+      "observable_types": [],
+      "platforms": [],
+      "supporting_evidence_ids": [
+        "cf32d096-6e25-54b9-8b21-f26d1453197e",
+        "7f93a1e6-18a6-56a0-b20d-bec76e20c537",
+        "4918daa9-3e2b-5d04-892c-6ac85140edf2",
+        "8a4e7f34-da6b-587e-8279-e6c6162201a1",
+        "bef043fd-01c2-54e5-9430-d39df68e0f5e",
+        "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+        "6afc09af-a506-5587-b2ec-3364e9efd9c1",
+        "b1e23f07-327a-5443-95ea-19a097b970f0",
+        "99b1a5d3-80fa-51f4-b712-832d7ebe1e1f",
+        "a43f4496-a022-5c48-8722-63c2288502ec"
+      ],
+      "attack_technique_support": {
+        "T1105": [
+          "4918daa9-3e2b-5d04-892c-6ac85140edf2",
+          "99b1a5d3-80fa-51f4-b712-832d7ebe1e1f"
+        ],
+        "T1570": [
+          "6afc09af-a506-5587-b2ec-3364e9efd9c1"
+        ]
+      },
+      "attack_tactic_support": {},
+      "detection_strategy_support": {},
+      "analytic_support": {},
+      "log_source_support": {}
+    },
+    "generation_constraints": [
+      "Cite ONLY evidence IDs that exist in 'evidence_items'.",
+      "Assert log sources supported by 'detection_context' or declared ticket context.",
+      "Do NOT invent new MITRE ATT&CK technique IDs not present in 'grounded_attacks' or 'detection_context'.",
+      "Do NOT treat 'source_context' observables (e.g. reporting URLs or blog domains) as malicious detection criteria.",
+      "Every selection condition must cite at least one valid evidence_id.",
+      "Filters are optional; if no evidence supports an exclusion filter, return an empty filters list.",
+      "Output must strictly adhere to the LLMDetectionSpecificationDraft JSON schema."
+    ],
+    "context_provenance": {
+      "assembled_at": "2026-11-14T03:14:24.209879+00:00",
+      "assembler_version": "1.1",
+      "ticket_id": "6e4f50e7-5872-547f-b2e9-b6af400df33f",
+      "evidence_bundle_id": "098e3641-232a-5d9c-a421-74cb7fe567cb",
+      "total_context_evidence_items": 10,
+      "anti_leakage_audit_passed": true,
+      "context_truncation_diagnostics": {
+        "ticket_title_truncated": false,
+        "ticket_description_truncated": false,
+        "security_indicators_truncated_count": 0,
+        "source_context_truncated_count": 0,
+        "attack_references_truncated_count": 0,
+        "total_observables_truncated_count": 0,
+        "grounded_attacks_truncated_count": 0,
+        "grounded_entities_truncated_count": 0,
+        "evidence_items_truncated_count": 0,
+        "evidence_raw_chars_truncated_count": 0,
+        "evidence_context_chars_truncated_count": 0,
+        "final_context_chars_truncated": false,
+        "final_context_chars": 10464
+      },
+      "generation_architecture": "KG_ASSISTED",
+      "retrieval_mode": "HYBRID_BM25_DENSE_RRF",
+      "kg_mode": "EXECUTED",
+      "kg_contributed_to_fusion": true,
+      "kg_candidate_count": 0,
+      "kg_path_count": 5,
+      "bundle_id": "098e3641-232a-5d9c-a421-74cb7fe567cb"
+    },
+    "context_truncation_diagnostics": {
+      "ticket_title_truncated": false,
+      "ticket_description_truncated": false,
+      "security_indicators_truncated_count": 0,
+      "source_context_truncated_count": 0,
+      "attack_references_truncated_count": 0,
+      "total_observables_truncated_count": 0,
+      "grounded_attacks_truncated_count": 0,
+      "grounded_entities_truncated_count": 0,
+      "evidence_items_truncated_count": 0,
+      "evidence_raw_chars_truncated_count": 0,
+      "evidence_context_chars_truncated_count": 0,
+      "final_context_chars_truncated": false,
+      "final_context_chars": 10464
+    }
+  }
+}

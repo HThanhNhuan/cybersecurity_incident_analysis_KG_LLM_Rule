@@ -1,0 +1,349 @@
+{
+  "cell": {
+    "case_id": "syn_05_wmic_shadowcopy_delete",
+    "case_role": "POSITIVE_CASE",
+    "config": "M3",
+    "response_origin": "NEW_LIVE_REQUEST",
+    "request_sha256": "04194b67a077919c1893ce35ad1c3f99076008904a01058d0d8bf273d34a1235",
+    "overall_status": "SUCCEEDED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": false,
+    "objective_screening_status": "CONSISTENT",
+    "narrative_audit_status": "AUDITED",
+    "c0_v2_accepted": true,
+    "canonicalization_status": "CANONICALIZED_AND_REVALIDATED",
+    "validator_status": "VERIFIED",
+    "compilation_status": "COMPILED",
+    "pysigma_status": "VALID",
+    "orig_predicate_count": 4,
+    "orig_branch_count": 2,
+    "canonical_predicate_count": 2,
+    "canonical_branch_count": 1,
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_22bd6cdbe954",
+        "observation_id": "obs-syn05_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "Shadowcopy Delete",
+        "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_27816d6c1b44",
+        "observation_id": "obs-syn05_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\WMIC.exe",
+        "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_0a2026df6cb8",
+        "observation_id": "obs-syn05_gen_02",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "Shadowcopy Delete",
+        "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_152b7860f4b5",
+        "observation_id": "obs-syn05_gen_02",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\WMIC.exe",
+        "reference_knowledge_id": "relationship--a0419eb3-f257-4b1a-8577-600b7105e318",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_selected_details": [],
+      "graph_supported_compiled_count": 0,
+      "graph_supported_compiled_details": []
+    },
+    "llm_cited_graph_evidence_ids": [
+      "analytic:AN1031",
+      "analytic:AN0933"
+    ],
+    "prompt_eval_tokens": 3489,
+    "output_tokens": 1591,
+    "done_reason": "stop",
+    "retrieval_seconds": 0.078,
+    "inference_latency_seconds": 222.797,
+    "errors": [],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "WMIC.exe",
+            "/nointeractive"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "WMIC.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "WMIC.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "claim_reconciliation": {
+      "adapter_version": "task03_claim_reconciliation_v2",
+      "status": "CONSISTENT",
+      "fallback_to_detection_objective": false,
+      "original_required_claims": [
+        "C01",
+        "C02",
+        "C07",
+        "C08"
+      ],
+      "original_contextual_notes": [
+        "WMIC.exe is a legitimate Windows utility that can be abused to delete Volume Shadow Copies (VSS). Multiple ransomware families (e.g., LockBit, Avaddon, Wizard Spider, WannaCry, BlackCat) have documented use of the command `wmic.exe shadowcopy delete` to remove shadow copies, thereby hindering forensic recovery.",
+        "The ATT&CK technique T1485 (Data Destruction) includes VSS deletion as a sub-technique, and the ATT&CK procedure references for LockBit, Avaddon, and others confirm this behavior.",
+        "Analytic 1031 (AN1031) and Analytic 0933 (AN0933) specifically monitor WMIC usage with arguments that delete shadow copies, providing a ready-made detection baseline."
+      ],
+      "resolved_alias_claims": [
+        {
+          "alias": "C01",
+          "candidate_id": "beh_22bd6cdbe954",
+          "typed_claim": "CommandLine contains Shadowcopy Delete",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "Shadowcopy Delete",
+          "observation_id": "obs-syn05_gen_01",
+          "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT"
+        },
+        {
+          "alias": "C02",
+          "candidate_id": "beh_27816d6c1b44",
+          "typed_claim": "Image endswith \\WMIC.exe",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\WMIC.exe",
+          "observation_id": "obs-syn05_gen_01",
+          "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT"
+        },
+        {
+          "alias": "C07",
+          "candidate_id": "beh_0a2026df6cb8",
+          "typed_claim": "CommandLine contains Shadowcopy Delete",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "Shadowcopy Delete",
+          "observation_id": "obs-syn05_gen_02",
+          "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT"
+        },
+        {
+          "alias": "C08",
+          "candidate_id": "beh_152b7860f4b5",
+          "typed_claim": "Image endswith \\WMIC.exe",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\WMIC.exe",
+          "observation_id": "obs-syn05_gen_02",
+          "reference_knowledge_id": "relationship--a0419eb3-f257-4b1a-8577-600b7105e318",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT"
+        }
+      ],
+      "rejected_alias_claims": [],
+      "free_text_claims": [],
+      "unresolved_required_claims": [],
+      "free_text_and_contextual_audit": {
+        "required_detection_claims": [],
+        "contextual_notes": [
+          "WMIC.exe is a legitimate Windows utility that can be abused to delete Volume Shadow Copies (VSS). Multiple ransomware families (e.g., LockBit, Avaddon, Wizard Spider, WannaCry, BlackCat) have documented use of the command `wmic.exe shadowcopy delete` to remove shadow copies, thereby hindering forensic recovery.",
+          "The ATT&CK technique T1485 (Data Destruction) includes VSS deletion as a sub-technique, and the ATT&CK procedure references for LockBit, Avaddon, and others confirm this behavior.",
+          "Analytic 1031 (AN1031) and Analytic 0933 (AN0933) specifically monitor WMIC usage with arguments that delete shadow copies, providing a ready-made detection baseline."
+        ],
+        "unverified_claims": [
+          {
+            "claim": "WMIC.exe is a legitimate Windows utility that can be abused to delete Volume Shadow Copies (VSS). Multiple ransomware families (e.g., LockBit, Avaddon, Wizard Spider, WannaCry, BlackCat) have documented use of the command `wmic.exe shadowcopy delete` to remove shadow copies, thereby hindering forensic recovery.",
+            "role": "contextual_note",
+            "status": "UNVERIFIED_CLAIM"
+          },
+          {
+            "claim": "The ATT&CK technique T1485 (Data Destruction) includes VSS deletion as a sub-technique, and the ATT&CK procedure references for LockBit, Avaddon, and others confirm this behavior.",
+            "role": "contextual_note",
+            "status": "UNVERIFIED_CLAIM"
+          },
+          {
+            "claim": "Analytic 1031 (AN1031) and Analytic 0933 (AN0933) specifically monitor WMIC usage with arguments that delete shadow copies, providing a ready-made detection baseline.",
+            "role": "contextual_note",
+            "status": "UNVERIFIED_CLAIM"
+          }
+        ],
+        "unresolved_required_claims": [],
+        "claim_results": [],
+        "unsupported_required_claims": [],
+        "partial_branch_claims": [],
+        "objective_logic_consistent": false,
+        "status": "PENDING_REVIEW",
+        "blocks_compilation": true
+      },
+      "detection_objective_audit": {
+        "required_detection_claims": [
+          "Detect the execution of WMIC.exe with arguments that delete Volume Shadow Copies (shadowcopy delete)."
+        ],
+        "contextual_notes": [],
+        "unverified_claims": [],
+        "unresolved_required_claims": [],
+        "claim_results": [
+          {
+            "token": "WMIC.exe",
+            "claim": "Detect the execution of WMIC.exe with arguments that delete Volume Shadow Copies (shadowcopy delete).",
+            "status": "SUPPORTED_ALL_BRANCHES",
+            "branch_coverage": "2/2"
+          }
+        ],
+        "unsupported_required_claims": [],
+        "partial_branch_claims": [],
+        "objective_logic_consistent": true,
+        "status": "CONSISTENT",
+        "blocks_compilation": false
+      }
+    }
+  },
+  "replay": {
+    "sied_v1_metrics": {
+      "total_events": 5,
+      "evaluated_events": 4,
+      "evaluation_coverage": 0.8,
+      "status_counts": {
+        "ERROR": 0,
+        "INDETERMINATE": 1,
+        "MATCH": 2,
+        "NO_MATCH": 2,
+        "SKIPPED": 0
+      },
+      "ground_truth_counts": {
+        "ATTACK": 2,
+        "BENIGN": 2,
+        "UNKNOWN": 1
+      },
+      "confusion_matrix": {
+        "tp": 2,
+        "fp": 0,
+        "tn": 2,
+        "fn": 0
+      },
+      "metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "accuracy": 1.0,
+        "support_attack": 2,
+        "support_benign": 2,
+        "evaluated_event_count": 4,
+        "skipped_event_count": 1,
+        "errored_event_count": 0,
+        "unknown_label_count": 1
+      },
+      "accounting": {
+        "skipped_events": 0,
+        "indeterminate_events": 1,
+        "errored_events": 0,
+        "unknown_label_events": 1,
+        "determinate_unknown_events": 0
+      },
+      "evaluation_scope": "SPECIFICATION_LEVEL_CONTROLLED_REPLAY",
+      "exact_repeat_recall": "1/1",
+      "unseen_variant_recall": "1/1"
+    },
+    "sied_v1_traces": [
+      {
+        "event_id": "SYN05_EVAL_01",
+        "status": "MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [
+          "can_48607d0ee0",
+          "can_b154864db5"
+        ],
+        "ground_truth_label": "attack"
+      },
+      {
+        "event_id": "SYN05_EVAL_02",
+        "status": "MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [
+          "can_48607d0ee0",
+          "can_b154864db5"
+        ],
+        "ground_truth_label": "attack"
+      },
+      {
+        "event_id": "SYN05_EVAL_03",
+        "status": "NO_MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [
+          "can_b154864db5"
+        ],
+        "ground_truth_label": "benign"
+      },
+      {
+        "event_id": "SYN05_EVAL_04",
+        "status": "NO_MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [],
+        "ground_truth_label": "benign"
+      },
+      {
+        "event_id": "SYN05_EVAL_05",
+        "status": "INDETERMINATE",
+        "reason": "INSUFFICIENT_TELEMETRY",
+        "missing_fields": [
+          "CommandLine"
+        ],
+        "matched_selections": [
+          "can_b154864db5"
+        ],
+        "ground_truth_label": "unknown"
+      }
+    ],
+    "benign_robustness_metrics": null,
+    "benign_robustness_traces": []
+  }
+}

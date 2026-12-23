@@ -1,0 +1,146 @@
+{
+  "manifest_sha256": "372838bbf4437d1975347ad9f59b395e126c7fd40be1edab058aea1150dcd54d",
+  "case_id": "pub_01_otrf_bitsadmin_download",
+  "config": "M2_B",
+  "request_sha256": "42d29865ebdb56ad4663b725c43e2a2830aac616a686b4bc6d5998136cd1f404",
+  "canonical_registry_sha256": "b63c16534e369fbb6ab905df2e9f1b40d7191660ad4395324646846aa10c67c3",
+  "alias_map_sha256": "bcf0ee0da7b37a4f2d721e01380e10268b86c9a6108c80bdf258d94ebe9e10de",
+  "response_sha256": "7324aa359a5c373df0aef2156a358fa9317fc1ba87cacceb689f0bcfa69189b3",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "methodology_version": "task03h_recovery_v1",
+    "overall_status": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+    "failure_category": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "objective_screening_status": "PENDING_REVIEW",
+    "normalization_events": [],
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "NOT_RUN",
+    "pysigma_status": "NOT_RUN",
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_c08e9e1ae3e4",
+        "observation_id": "obs-pub01_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\bitsadmin.exe",
+        "reference_knowledge_id": "relationship--98e2f79a-e394-4d26-a82e-a15c235d28dd",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_5ee13671cbd1",
+        "observation_id": "obs-pub01_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "Download",
+        "reference_knowledge_id": "entity:attack_technique:T1197",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_c6a6f38a886c",
+        "observation_id": "obs-pub01_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "transfer",
+        "reference_knowledge_id": "relationship--98e2f79a-e394-4d26-a82e-a15c235d28dd",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_selected_details": [],
+      "graph_supported_compiled_count": 0,
+      "graph_supported_compiled_details": []
+    },
+    "sigma_yaml": null,
+    "final_spec_dict": null,
+    "errors": [
+      "C01:PARTIAL_DNF_BRANCH_ONLY",
+      "C02:PARTIAL_DNF_BRANCH_ONLY"
+    ],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "bitsadmin.exe",
+            "cmd.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "bitsadmin.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "MISSING_TOKENS",
+          "present_tokens_screened": [
+            "bitsadmin.exe"
+          ],
+          "missing_tokens": [
+            "/target"
+          ],
+          "reason": "Technical token(s) absent from evidence: ['/target']"
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "original_incident_objective": "Observed bitsadmin.exe transfer downloading remote script to Temp.",
+    "generated_objective": "Detect the execution of bitsadmin.exe performing a remote download operation.",
+    "c0_result": {
+      "c0_version": "task03g_recovery_v1",
+      "atomic_support": true,
+      "branch_support": true,
+      "incident_applicable": true,
+      "c0_accepted": true,
+      "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+      "c0_violations": [],
+      "branch_traces": [
+        {
+          "branch_index": 0,
+          "observed_ref": "obs-pub01_gen_01",
+          "selections": [
+            "beh_c08e9e1ae3e4",
+            "beh_5ee13671cbd1"
+          ],
+          "supported": true
+        },
+        {
+          "branch_index": 1,
+          "observed_ref": "obs-pub01_gen_01",
+          "selections": [
+            "beh_c08e9e1ae3e4",
+            "beh_c6a6f38a886c"
+          ],
+          "supported": true
+        }
+      ]
+    }
+  }
+}

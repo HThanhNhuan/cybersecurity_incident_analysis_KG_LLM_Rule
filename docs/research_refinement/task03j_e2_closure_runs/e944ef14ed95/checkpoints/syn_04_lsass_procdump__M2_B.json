@@ -1,0 +1,114 @@
+{
+  "manifest_sha256": "e944ef14ed95d5ad160bedc54444bbaa3ec0d194d227cfe9314616328dc71127",
+  "methodology_version": "task03j_e2_brgdg_v1",
+  "case_id": "syn_04_lsass_procdump",
+  "config": "M2_B",
+  "batch_id": "batch_04",
+  "request_sha256": "932a2cdd29a6dec05c7358d978358013c6492cf3ff26ef515295200975272ad8",
+  "canonical_registry_sha256": "1c85e22744683aeadc31ab9fdf38970363e95f1929cc1ec7d048d141ddb2454c",
+  "alias_map_sha256": "aace407f3581e2fc6a35bbad3595892808b5bfb00b258a474756b49b6ca86423",
+  "requirement_bundle_sha256": "06030597961d19bbcc2755594c958e91ec8bc6405c7e0679466d32fee525e424",
+  "response_sha256": "4e62e0bfaf60d5f053e98bb96e4f2f0a7dfbcff0b4c1fc34e96e427c82422e1a",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "terminal_outcome": "BEHAVIORAL_REJECTION",
+  "result": {
+    "methodology_version": "task03j_e2_brgdg_v1",
+    "overall_status": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "terminal_outcome": "BEHAVIORAL_REJECTION",
+    "failure_category": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_e2_brgdg_v1",
+      "c0_accepted": true,
+      "verified_structural_coverage": false,
+      "verified_evidence_support": false,
+      "original_incident_coverage": "PARTIAL_REDUCED_SCOPE",
+      "generated_objective_consistency": "CONSISTENT",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_PENDING_REVIEW",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01",
+        "REQ_02"
+      ],
+      "parent_path_only_requirement_ids": [],
+      "unresolved_model_requirement_ids": [],
+      "resolved_reference_ids": [
+        "entity:attack_technique:T1003.001",
+        "relationship--02a05d88-504c-4b79-bc55-1174b02e62c2",
+        "relationship--31a8dc85-abb8-4144-9fe8-6d9a71339c0e",
+        "relationship--467d9812-8d19-4fca-a2fd-5a8e1dbb43f7",
+        "relationship--5fd13ed0-28df-4131-a653-0fa5a760ff95",
+        "relationship--60077740-36a0-4fd6-8c07-0694143b722e",
+        "relationship--948eaafc-3440-43f3-b9e4-39eb77197d72",
+        "relationship--9d82c2c5-7d98-40dd-9171-1d605f259064",
+        "relationship--c948f964-e26c-4226-9577-7b78b5bf271f",
+        "relationship--cbbbc655-e5a7-40e9-be62-7f29727b9f0c",
+        "relationship--e27996c5-9aae-4b5f-b84f-e76a29f51a09",
+        "relationship--e40421c6-cf5e-4e99-8259-07dcc1234365",
+        "relationship--e841a3a3-de1f-4ce2-b218-fe99afaa15fa",
+        "strategy:DET0363"
+      ],
+      "violations": [
+        "INVALID_REQUIREMENT_COVERAGE_ALIASES:REQ_02:['C04', 'C08']"
+      ],
+      "scope_diagnostics": []
+    },
+    "sigma_yaml": null,
+    "final_spec_dict": {
+      "ticket_id": "syn_04_lsass_procdump",
+      "evidence_bundle_id": "task03je2_syn_04_lsass_procdump",
+      "title": "LSASS Memory Dump via ProcDump",
+      "detection_objective": "Detect procdump.exe used to dump lsass.exe memory",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "beh_90960b57caf2",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "lsass.exe",
+          "evidence_ids": [
+            "obs-syn04_gen_01",
+            "entity:attack_technique:T1003.001"
+          ]
+        },
+        {
+          "selection_id": "beh_cfee9577ee26",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\procdump.exe",
+          "evidence_ids": [
+            "obs-syn04_gen_01",
+            "entity:attack_technique:T1003.001"
+          ]
+        }
+      ],
+      "condition": "(beh_90960b57caf2 and beh_cfee9577ee26)",
+      "evidence_ids": [
+        "entity:attack_technique:T1003.001",
+        "obs-syn04_gen_01"
+      ],
+      "validated_confidence": 0.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ]
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [
+      "INVALID_REQUIREMENT_COVERAGE_ALIASES:REQ_02:['C04', 'C08']"
+    ],
+    "generated_objective": "Detect procdump.exe used to dump lsass.exe memory"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "spec_version": "1.0",
+  "ticket_id": "TICKET-LLM-002",
+  "evidence_bundle_id": "BUNDLE-LLM-002",
+  "title": "Scheduled Task Creation via Schtasks",
+  "detection_objective": "Detects creation of scheduled tasks using schtasks utility for persistence.",
+  "attack_techniques": [
+    {
+      "attack_id": "T1053.005",
+      "technique_name": "Scheduled Task",
+      "subtechnique": true,
+      "parent_technique_id": "T1053",
+      "evidence_ids": [
+        "ev_sch_001"
+      ],
+      "revoked": false,
+      "deprecated": false
+    }
+  ],
+  "log_source": {
+    "category": "process_creation",
+    "product": "windows",
+    "service": "sysmon",
+    "dataset": null,
+    "source_evidence_ids": [
+      "ev_sch_001"
+    ]
+  },
+  "required_fields": [
+    "Image",
+    "CommandLine"
+  ],
+  "selection_conditions": [
+    {
+      "selection_id": "sel_schtasks",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "schtasks.exe",
+      "evidence_ids": [
+        "ev_sch_001"
+      ],
+      "rationale": "Matches schtasks executable binary."
+    },
+    {
+      "selection_id": "sel_create_flag",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/create",
+      "evidence_ids": [
+        "ev_sch_001"
+      ],
+      "rationale": "Matches scheduled task creation command line argument."
+    }
+  ],
+  "filters": [],
+  "condition": "sel_schtasks and sel_create_flag",
+  "rationale": "Evidence ev_sch_001 grounds T1053.005 task creation telemetry.",
+  "evidence_ids": [
+    "ev_sch_001"
+  ],
+  "confidence": 0.92,
+  "model_confidence": null,
+  "validated_confidence": 0.92,
+  "limitations": [
+    "Legitimate software installers also create scheduled tasks."
+  ],
+  "validation_status": "VERIFIED",
+  "validation_messages": [],
+  "generated_at": "2026-10-15T08:30:00Z"
+}

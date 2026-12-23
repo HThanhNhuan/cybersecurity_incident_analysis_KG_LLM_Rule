@@ -1,0 +1,138 @@
+{
+  "config": "D-G",
+  "source_e2_config": "M3",
+  "case_id": "syn_04_lsass_procdump",
+  "case_role": "POSITIVE_CASE",
+  "logsource_category": "process_creation",
+  "decision_origin": "task04a_deterministic_v1",
+  "deterministic_selection_latency_s": 0.0,
+  "end_to_end_latency_s": 0.022349,
+  "decision": {
+    "abstain": false,
+    "identified_requirements": [],
+    "requirement_to_candidate_mappings": [],
+    "selected_aliases": [
+      "C05",
+      "C04"
+    ],
+    "predicate_groups": [
+      [
+        "C05",
+        "C04"
+      ]
+    ],
+    "global_required_claims": [
+      "C05",
+      "C04"
+    ],
+    "branch_local_required_claims": [],
+    "alternative_claim_groups": [],
+    "requirement_coverage_claims": [
+      {
+        "requirement_id": "REQ_01",
+        "candidate_aliases": [
+          "C05"
+        ]
+      },
+      {
+        "requirement_id": "REQ_02",
+        "candidate_aliases": [
+          "C04"
+        ]
+      }
+    ],
+    "unsupported_or_unresolved_requirements": [],
+    "reduced_scope_explicit": false,
+    "detection_objective": "Detect process_creation activity matching procdump.exe and lsass.exe.",
+    "evidence_utilization_and_graph_citations": {
+      "graph_evidence_aliases": [],
+      "reference_utilization_summary": "",
+      "graph_evidence_used": false
+    },
+    "abstention_or_partial_scope_reason": ""
+  },
+  "decision_json": "{\n  \"abstain\": false,\n  \"identified_requirements\": [],\n  \"requirement_to_candidate_mappings\": [],\n  \"selected_aliases\": [\n    \"C05\",\n    \"C04\"\n  ],\n  \"predicate_groups\": [\n    [\n      \"C05\",\n      \"C04\"\n    ]\n  ],\n  \"global_required_claims\": [\n    \"C05\",\n    \"C04\"\n  ],\n  \"branch_local_required_claims\": [],\n  \"alternative_claim_groups\": [],\n  \"requirement_coverage_claims\": [\n    {\n      \"requirement_id\": \"REQ_01\",\n      \"candidate_aliases\": [\n        \"C05\"\n      ]\n    },\n    {\n      \"requirement_id\": \"REQ_02\",\n      \"candidate_aliases\": [\n        \"C04\"\n      ]\n    }\n  ],\n  \"unsupported_or_unresolved_requirements\": [],\n  \"reduced_scope_explicit\": false,\n  \"detection_objective\": \"Detect process_creation activity matching procdump.exe and lsass.exe.\",\n  \"evidence_utilization_and_graph_citations\": {\n    \"graph_evidence_aliases\": [],\n    \"reference_utilization_summary\": \"\",\n    \"graph_evidence_used\": false\n  },\n  \"abstention_or_partial_scope_reason\": \"\"\n}",
+  "downstream_eval": {
+    "methodology_version": "task03j_e2_brgdg_v1",
+    "overall_status": "SUCCEEDED",
+    "terminal_outcome": "COMPILED_STRUCTURALLY_COVERED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_e2_brgdg_v1",
+      "c0_accepted": true,
+      "verified_structural_coverage": true,
+      "verified_evidence_support": true,
+      "original_incident_coverage": "EXTRACTED_HINTS_STRUCTURALLY_COVERED",
+      "generated_objective_consistency": "CONSISTENT",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_VERIFIED_COMPLETE",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01",
+        "REQ_02"
+      ],
+      "parent_path_only_requirement_ids": [],
+      "unresolved_model_requirement_ids": [],
+      "resolved_reference_ids": [],
+      "violations": [],
+      "scope_diagnostics": []
+    },
+    "final_spec_dict": {
+      "ticket_id": "syn_04_lsass_procdump",
+      "evidence_bundle_id": "task03je2_syn_04_lsass_procdump",
+      "title": "LSASS Memory Dump via ProcDump",
+      "detection_objective": "Detect process_creation activity matching procdump.exe and lsass.exe.",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "can_0648f89643",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\procdump.exe",
+          "evidence_ids": [
+            "obs-syn04_gen_01",
+            "entity:attack_technique:T1003.001"
+          ]
+        },
+        {
+          "selection_id": "can_674cab23c4",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "lsass.exe",
+          "evidence_ids": [
+            "obs-syn04_gen_01",
+            "entity:attack_technique:T1003.001"
+          ]
+        }
+      ],
+      "condition": "can_0648f89643 and can_674cab23c4",
+      "evidence_ids": [
+        "entity:attack_technique:T1003.001",
+        "obs-syn04_gen_01"
+      ],
+      "validated_confidence": 1.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ],
+      "validation_status": "VERIFIED"
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [],
+    "generated_objective": "Detect process_creation activity matching procdump.exe and lsass.exe."
+  },
+  "frozen_yaml_path": "docs\\research_refinement\\task04a_deterministic_baseline\\frozen_decisions\\D-G__syn_04_lsass_procdump.yml",
+  "frozen_yaml_sha256": "b54c4e29dc1ed0480193cc20f02cc99d78859570b3870594aa407c8fcc81eecb"
+}

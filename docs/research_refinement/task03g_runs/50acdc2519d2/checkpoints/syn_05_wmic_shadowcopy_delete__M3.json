@@ -1,0 +1,159 @@
+{
+  "manifest_sha256": "50acdc2519d2e20f057d692b70d6aade1555ba0e2d2d77390fc1217b20f7ac50",
+  "case_id": "syn_05_wmic_shadowcopy_delete",
+  "config": "M3",
+  "request_sha256": "0b879caaf1769fc00095b044289c929cbb06c4f07d5e66c1c93a331244c4a1ce",
+  "canonical_registry_sha256": "ec5f3ace63384a1d84a48119bea1a4dea6a6efef11d3cc0559f7af811ea4db62",
+  "alias_map_sha256": "505e2ab6be34bb4a03110a83c5b623f44f704eeee969e6e3014197bfd30c9e9a",
+  "response_sha256": "1a95ee532e167f1d9a1bed8771b154e76f6552bc32ecbd04b84253b91ba770f0",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "overall_status": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+    "failure_category": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "objective_screening_status": "PENDING_REVIEW",
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "NOT_RUN",
+    "pysigma_status": "NOT_RUN",
+    "orig_predicate_count": 4,
+    "orig_branch_count": 2,
+    "canonical_predicate_count": 0,
+    "canonical_branch_count": 0,
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_22bd6cdbe954",
+        "observation_id": "obs-syn05_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "Shadowcopy Delete",
+        "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_27816d6c1b44",
+        "observation_id": "obs-syn05_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\WMIC.exe",
+        "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "BOTH"
+      },
+      {
+        "candidate_id": "beh_0a2026df6cb8",
+        "observation_id": "obs-syn05_gen_02",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "Shadowcopy Delete",
+        "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_4b32df856d66",
+        "observation_id": "obs-syn05_gen_02",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\WMIC.exe",
+        "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "BOTH"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_selected_details": [],
+      "graph_supported_compiled_count": 0,
+      "graph_supported_compiled_details": []
+    },
+    "llm_cited_graph_evidence_ids": [
+      "analytic:AN0933"
+    ],
+    "sigma_yaml": null,
+    "final_spec_dict": null,
+    "errors": [
+      "CommandLine contains 'Shadowcopy Delete'"
+    ],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "WMIC.exe",
+            "/nointeractive"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "WMIC.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "WMIC.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "original_incident_objective": "Inert synthetic scenario: wmic.exe deleting Volume Shadow Copies.",
+    "generated_objective": "Detect execution of WMIC.exe with a command that deletes volume shadow copies.",
+    "c0_result": {
+      "c0_version": "task03g_recovery_v1",
+      "atomic_support": true,
+      "branch_support": true,
+      "incident_applicable": true,
+      "c0_accepted": true,
+      "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+      "c0_violations": [],
+      "branch_traces": [
+        {
+          "branch_index": 0,
+          "observed_ref": "obs-syn05_gen_01",
+          "selections": [
+            "beh_22bd6cdbe954",
+            "beh_27816d6c1b44"
+          ],
+          "supported": true
+        },
+        {
+          "branch_index": 1,
+          "observed_ref": "obs-syn05_gen_02",
+          "selections": [
+            "beh_0a2026df6cb8",
+            "beh_4b32df856d66"
+          ],
+          "supported": true
+        }
+      ]
+    }
+  }
+}

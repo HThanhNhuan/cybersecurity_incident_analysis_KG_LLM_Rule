@@ -1,0 +1,15 @@
+title: GATE2 pub_05_splunk_schtasks M3
+id: 729dc136-0148-5579-9858-e37499acc34c
+status: experimental
+description: Observed schtasks.exe /Create configuring scheduled task persistence.
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  beh_0a1f19bf148d:
+    CommandLine|contains: /sc
+  beh_e95b9789e8d8:
+    Image|endswith: \schtasks.exe
+  condition: beh_e95b9789e8d8 and beh_0a1f19bf148d
+level: informational

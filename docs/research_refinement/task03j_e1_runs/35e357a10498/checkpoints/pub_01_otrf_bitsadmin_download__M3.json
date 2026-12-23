@@ -1,0 +1,181 @@
+{
+  "manifest_sha256": "35e357a10498987c76c7b72d06663d09777abaf5628bae6ee43b541c30bdc571",
+  "methodology_version": "task03j_e1_brgdg_v1",
+  "case_id": "pub_01_otrf_bitsadmin_download",
+  "config": "M3",
+  "batch_id": "batch_01",
+  "request_sha256": "a5d6ea8f096fca94b489aaa66f6a077d33693d346e041867a475c93359bfe52c",
+  "canonical_registry_sha256": "bc055272e0ea9db7b66b57a9f2e3be02c7fc565f5b5138248af78f91286aa98f",
+  "alias_map_sha256": "424e4b4cd289d8d70687af3df51c0d10b3b1709c4e9144b8a74b16a2d3f4fb4b",
+  "requirement_bundle_sha256": "1aacb7b607e5ff7daf9f413e681d78da17c156e384396886c4794f09122cb61a",
+  "response_sha256": "c8f5dde63a08801e48265108d6813514fb8c19f1167c2b64e3515c2893fc5a29",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "terminal_outcome": "COMPILED_STRUCTURALLY_COVERED",
+  "result": {
+    "methodology_version": "task03j_e1_brgdg_v1",
+    "overall_status": "SUCCEEDED",
+    "terminal_outcome": "COMPILED_STRUCTURALLY_COVERED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_e1_brgdg_v1",
+      "c0_accepted": true,
+      "verified_structural_coverage": true,
+      "verified_evidence_support": true,
+      "original_incident_coverage": "EXTRACTED_HINTS_STRUCTURALLY_COVERED",
+      "generated_objective_consistency": "CONSISTENT",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_VERIFIED_COMPLETE",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01",
+        "REQ_02"
+      ],
+      "parent_path_only_requirement_ids": [],
+      "unresolved_model_requirement_ids": [],
+      "resolved_reference_ids": [
+        "62eb3783-59ec-531f-a7f3-407c82a1afbe",
+        "analytic:AN0274",
+        "entity:attack_technique:T1197",
+        "relationship--2140f26b-a8ec-4a7e-9903-7df7ea5a1abb",
+        "relationship--338c0224-eb50-4027-925a-637ee765b187",
+        "relationship--95415ffd-265d-448f-bb39-73c7721d5c42",
+        "relationship--9edfa8b5-2e9f-4022-93b2-fd819156fe95"
+      ],
+      "violations": [],
+      "scope_diagnostics": []
+    },
+    "sigma_yaml": "title: BITSAdmin Remote File Transfer Execution\nid: 44e599bb-d7fd-5e3d-bc1b-ceb9a6c7d866\nstatus: experimental\ndescription: Detect bitsadmin.exe execution with command line containing transfer\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  can_b78fde6c5f:\n    CommandLine|contains: transfer\n  can_be75247d75:\n    Image|endswith: \\bitsadmin.exe\n  condition: can_b78fde6c5f and can_be75247d75\nlevel: informational\n",
+    "final_spec_dict": {
+      "ticket_id": "pub_01_otrf_bitsadmin_download",
+      "evidence_bundle_id": "task03je1_pub_01_otrf_bitsadmin_download",
+      "title": "BITSAdmin Remote File Transfer Execution",
+      "detection_objective": "Detect bitsadmin.exe execution with command line containing transfer",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "can_be75247d75",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\bitsadmin.exe",
+          "evidence_ids": [
+            "obs-pub01_gen_01",
+            "relationship--98e2f79a-e394-4d26-a82e-a15c235d28dd"
+          ]
+        },
+        {
+          "selection_id": "can_b78fde6c5f",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "transfer",
+          "evidence_ids": [
+            "obs-pub01_gen_01",
+            "relationship--98e2f79a-e394-4d26-a82e-a15c235d28dd"
+          ]
+        }
+      ],
+      "condition": "can_b78fde6c5f and can_be75247d75",
+      "evidence_ids": [
+        "obs-pub01_gen_01",
+        "relationship--98e2f79a-e394-4d26-a82e-a15c235d28dd"
+      ],
+      "validated_confidence": 1.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ],
+      "validation_status": "VERIFIED"
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [],
+    "generated_objective": "Detect bitsadmin.exe execution with command line containing transfer",
+    "replay": {
+      "sied_v1_metrics": {
+        "total_events": 3,
+        "evaluated_events": 1,
+        "evaluation_coverage": 0.3333333333333333,
+        "status_counts": {
+          "ERROR": 0,
+          "INDETERMINATE": 0,
+          "MATCH": 0,
+          "NO_MATCH": 1,
+          "SKIPPED": 2
+        },
+        "ground_truth_counts": {
+          "ATTACK": 0,
+          "BENIGN": 1,
+          "UNKNOWN": 2
+        },
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "metrics": {
+          "precision": null,
+          "recall": null,
+          "f1_score": null,
+          "false_positive_rate": 0.0,
+          "specificity": 1.0,
+          "accuracy": 1.0,
+          "support_attack": 0,
+          "support_benign": 1,
+          "evaluated_event_count": 1,
+          "skipped_event_count": 2,
+          "errored_event_count": 0,
+          "unknown_label_count": 2
+        },
+        "accounting": {
+          "skipped_events": 2,
+          "indeterminate_events": 0,
+          "errored_events": 0,
+          "unknown_label_events": 2,
+          "determinate_unknown_events": 0
+        },
+        "evaluation_scope": "SPECIFICATION_LEVEL_CONTROLLED_REPLAY",
+        "exact_repeat_recall": "N/A",
+        "unseen_variant_recall": "N/A"
+      },
+      "sied_v1_traces": [
+        {
+          "event_id": "PUB01_EVAL_01",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "PUB01_EVAL_02",
+          "status": "SKIPPED",
+          "reason": "LOGSOURCE_INCOMPATIBLE",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "unknown"
+        },
+        {
+          "event_id": "PUB01_EVAL_03",
+          "status": "SKIPPED",
+          "reason": "LOGSOURCE_INCOMPATIBLE",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "unknown"
+        }
+      ],
+      "benign_robustness_metrics": null,
+      "benign_robustness_traces": []
+    }
+  }
+}

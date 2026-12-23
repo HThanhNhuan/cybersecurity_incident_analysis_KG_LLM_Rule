@@ -1,0 +1,67 @@
+{
+  "rule_id": "f8e70299-37c4-51c7-b2bd-706858d449f4",
+  "case_id": "case_03_c2_network_connection",
+  "title": "Suspicious Outbound Network Connection to C2 IP",
+  "logsource": {
+    "category": "network_connection",
+    "product": "windows",
+    "service": "sysmon",
+    "dataset": null,
+    "source_evidence_ids": [
+      "ev_ip_002"
+    ]
+  },
+  "predicates": [
+    {
+      "selection_id": "sel_dst_ip",
+      "field": "DestinationIp",
+      "operator": "equals",
+      "expected_value": "198.51.100.25",
+      "case_sensitive": false,
+      "evidence_ids": [
+        "ev_ip_002"
+      ],
+      "rationale": "Matches grounded C2 observable IP address."
+    },
+    {
+      "selection_id": "sel_dst_port",
+      "field": "DestinationPort",
+      "operator": "equals",
+      "expected_value": 443,
+      "case_sensitive": false,
+      "evidence_ids": [
+        "ev_ip_002"
+      ],
+      "rationale": "Matches HTTPS egress port."
+    }
+  ],
+  "condition": {
+    "condition_raw": "sel_dst_ip and sel_dst_port",
+    "ast_node": {
+      "node_type": "and",
+      "identifier": null,
+      "children": [
+        {
+          "node_type": "identifier",
+          "identifier": "sel_dst_ip",
+          "children": []
+        },
+        {
+          "node_type": "identifier",
+          "identifier": "sel_dst_port",
+          "children": []
+        }
+      ]
+    },
+    "required_selection_ids": [
+      "sel_dst_ip",
+      "sel_dst_port"
+    ]
+  },
+  "provenance_refs": {
+    "rule1_manifest": "outputs/rule_generation/examples/case_03_c2_network_connection/compilation_manifest.json",
+    "rule2_validation": "outputs/rule_validation/summary.json",
+    "rule3_translation": "outputs/rule_backend/cases/case_03_c2_network_connection/splunk_translation.json",
+    "detection_specification": "outputs/rule_generation/examples/case_03_c2_network_connection/detection_specification.json"
+  }
+}

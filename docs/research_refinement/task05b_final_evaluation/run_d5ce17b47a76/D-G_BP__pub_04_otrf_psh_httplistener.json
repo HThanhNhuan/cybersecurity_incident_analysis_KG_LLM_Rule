@@ -1,0 +1,160 @@
+{
+  "version": "task05_behavior_preserving_v1_2",
+  "case_id": "pub_04_otrf_psh_httplistener",
+  "representation": {
+    "version": "task05_behavior_preserving_v1_1",
+    "logsource_category": "dns_query",
+    "claims": [
+      {
+        "claim_id": "CLM_01",
+        "source_id": "pub_04_otrf_psh_httplistener",
+        "source_span": "powershell.exe",
+        "normalized_field": "Image",
+        "authorized_evidence_id": "obs-pub04_gen_01",
+        "logsource_category": "dns_query",
+        "logsource_compatible": true,
+        "requirement_type": "ACTOR",
+        "boolean_modality": "GLOBAL_REQUIRED",
+        "alternative_group_id": null,
+        "evidence_support_status": "OBSERVED_ENTAILED"
+      }
+    ],
+    "alternative_groups": {},
+    "reused_v2_requirements": [
+      {
+        "requirement_id": "REQ_01",
+        "role": "ACTOR",
+        "source_text_span": "powershell.exe",
+        "observed_evidence_refs": [
+          "obs-pub04_gen_01"
+        ],
+        "expected_telemetry_semantics": "dns_query:Image:endswith_or_contains:powershell.exe",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Entailed by authorized observation facts.",
+        "alternative_group_id": null
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "candidate_id": "obs_87998175f6",
+      "canonical_predicate_id": "dns_query:Image:endswith:\\powershell.exe",
+      "logsource_category": "dns_query",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\powershell.exe",
+      "observed_source_ref": "obs-pub04_gen_01",
+      "reference_knowledge_id": null,
+      "provenance_class": "OBSERVED_SUPPORTED",
+      "claim_ids": [
+        "CLM_01"
+      ],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "refonly_e3a5cf10",
+      "canonical_predicate_id": "dns_query:Image:endswith:\\python.exe",
+      "logsource_category": "dns_query",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\python.exe",
+      "observed_source_ref": null,
+      "reference_knowledge_id": "analytic:AN1121",
+      "provenance_class": "REFERENCE_GUIDANCE_SUPPORTED",
+      "claim_ids": [],
+      "admitted": false,
+      "rejection_reason": "REFERENCE_GUIDANCE_WITHOUT_OBSERVED_INCIDENT_FACT"
+    }
+  ],
+  "mappings": [
+    {
+      "claim_id": "CLM_01",
+      "requirement_type": "ACTOR",
+      "evidence_id": "obs-pub04_gen_01",
+      "candidate_ids": [
+        "obs_87998175f6"
+      ],
+      "canonical_predicate_ids": [
+        "dns_query:Image:endswith:\\powershell.exe"
+      ],
+      "required_boolean_relationship": "GLOBAL_REQUIRED",
+      "support_classification": "EXACT_SUPPORT"
+    }
+  ],
+  "feasibility": {
+    "feasibility_status": "FULL_BEHAVIORAL_REPRESENTATION_FEASIBLE",
+    "witnesses": [
+      {
+        "branch_id": "BR_01",
+        "evidence_ids": [
+          "obs-pub04_gen_01"
+        ],
+        "candidate_ids": [
+          "obs_87998175f6"
+        ],
+        "global_claim_ids": [
+          "CLM_01"
+        ],
+        "branch_local_claim_ids": [],
+        "alt_member_claim_ids": [],
+        "satisfiable": true,
+        "satisfiability_errors": []
+      }
+    ],
+    "missing_global_claims": [],
+    "missing_alt_members": [],
+    "missing_branch_local_claims": [],
+    "unresolved_claims": [],
+    "unresolved_alt_groups": []
+  },
+  "legacy_c0_compatible": "NOT_EVALUATED",
+  "c0_v41_accepted": true,
+  "final_behavioral_status": "FULL_REPRESENTED_CLAIM_COVERAGE",
+  "yaml_reconciled": true,
+  "overall_status": "SUCCEEDED_FULL_REPRESENTED",
+  "sigma_yaml": "title: PowerShell HTTP Listener DNS Query\nid: 46b2e22c-5e4d-5353-a8a0-3a52fa779c88\nstatus: experimental\ndescription: Detect dns_query claims (1 predicates, 1 branch(es)).\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: dns_query\n  product: windows\ndetection:\n  obs_87998175f6:\n    Image|endswith: \\powershell.exe\n  condition: obs_87998175f6\nlevel: informational\n",
+  "final_spec_dict": {
+    "ticket_id": "pub_04_otrf_psh_httplistener",
+    "evidence_bundle_id": "task05a1f_pub_04_otrf_psh_httplistener",
+    "title": "PowerShell HTTP Listener DNS Query",
+    "detection_objective": "Detect dns_query claims (1 predicates, 1 branch(es)).",
+    "rationale": "Verified observation-consistent branches (1).",
+    "log_source": {
+      "category": "dns_query",
+      "product": "windows"
+    },
+    "selection_conditions": [
+      {
+        "selection_id": "obs_87998175f6",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\powershell.exe",
+        "evidence_ids": [
+          "obs-pub04_gen_01"
+        ]
+      }
+    ],
+    "condition": "obs_87998175f6",
+    "validation_status": "VERIFIED"
+  },
+  "normalized_dnf": "dns_query|image|endswith|\\powershell.exe",
+  "c0_v41": {
+    "verifier_version": "task05_behavior_preserving_v1_2_c0_v41",
+    "c0_v41_accepted": true,
+    "violations": [],
+    "dnf_branch_count": 1,
+    "reference_corroboration_checked": false
+  },
+  "final_behavioral_verification": {
+    "final_behavioral_status": "FULL_REPRESENTED_CLAIM_COVERAGE",
+    "covered_claim_ids": [
+      "CLM_01"
+    ],
+    "missing_essential_claims": [],
+    "unresolved_essential_claims": [],
+    "omitted_v2_requirements": [],
+    "extraction_completeness_established": false
+  }
+}

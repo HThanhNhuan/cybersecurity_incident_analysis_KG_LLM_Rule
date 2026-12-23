@@ -1,0 +1,156 @@
+{
+  "manifest_sha256": "372838bbf4437d1975347ad9f59b395e126c7fd40be1edab058aea1150dcd54d",
+  "case_id": "syn_01_certutil_decode",
+  "config": "M2_B",
+  "request_sha256": "e17187c4c586cbd0ef99fd909a7ea6823dfad70b369bc2a8b1a573780d761fa1",
+  "canonical_registry_sha256": "2703bebfafdcc113eb5dd6da71c3f338d52156fe0801c1a3ce6961b26961e32e",
+  "alias_map_sha256": "77d1a4c75d9d3e19d1e5dc6cbdd691bc26f8e883f144fa9918f3c256ddc41370",
+  "response_sha256": "b467a1ddabca1a84fc5dcdcaa9f16854b403290392a4828ea2d2e472ed3e3eb3",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "methodology_version": "task03h_recovery_v1",
+    "overall_status": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+    "failure_category": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "objective_screening_status": "PENDING_REVIEW",
+    "normalization_events": [],
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "NOT_RUN",
+    "pysigma_status": "NOT_RUN",
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_a4b78424b965",
+        "observation_id": "obs-syn01_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\certutil.exe",
+        "reference_knowledge_id": "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_2c33360de8ac",
+        "observation_id": "obs-syn01_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-decode",
+        "reference_knowledge_id": "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_caa283164dd7",
+        "observation_id": "obs-syn01_gen_02",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\certutil.exe",
+        "reference_knowledge_id": "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_771426688a02",
+        "observation_id": "obs-syn01_gen_02",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-decode",
+        "reference_knowledge_id": "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_selected_details": [],
+      "graph_supported_compiled_count": 0,
+      "graph_supported_compiled_details": []
+    },
+    "sigma_yaml": null,
+    "final_spec_dict": null,
+    "errors": [
+      "-encoded"
+    ],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "certutil.exe",
+            "-decode"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "certutil.exe",
+            "-encoded"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "certutil.exe",
+            "-decode"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "original_incident_objective": "Inert synthetic scenario: certutil.exe used to decode an encoded payload on disk.",
+    "generated_objective": "Detect the use of certutil.exe to decode Base64-encoded files on disk.",
+    "c0_result": {
+      "c0_version": "task03g_recovery_v1",
+      "atomic_support": true,
+      "branch_support": true,
+      "incident_applicable": true,
+      "c0_accepted": true,
+      "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+      "c0_violations": [],
+      "branch_traces": [
+        {
+          "branch_index": 0,
+          "observed_ref": "obs-syn01_gen_01",
+          "selections": [
+            "beh_a4b78424b965",
+            "beh_2c33360de8ac"
+          ],
+          "supported": true
+        },
+        {
+          "branch_index": 1,
+          "observed_ref": "obs-syn01_gen_02",
+          "selections": [
+            "beh_caa283164dd7",
+            "beh_771426688a02"
+          ],
+          "supported": true
+        }
+      ]
+    }
+  }
+}

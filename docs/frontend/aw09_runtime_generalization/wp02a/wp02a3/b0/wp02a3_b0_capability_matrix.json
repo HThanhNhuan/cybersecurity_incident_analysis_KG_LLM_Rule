@@ -1,0 +1,161 @@
+{
+  "artifact_id": "WP02A3_B0_CAPABILITY_MATRIX",
+  "generated_from": "direct source code inspection and isolated pySigma/Splunk/dataset checks",
+  "environment_versions": {
+    "pySigma": "1.5.1",
+    "pySigma-backend-splunk": "2.1.0",
+    "jsonschema": "4.26.0",
+    "PyYAML": "6.0.3"
+  },
+  "dataset_telemetry_on_disk": {
+    "cti_realm_kusto_data": {
+      "deviceprocessevents.jsonl": {
+        "lines": 75989,
+        "action_types_sampled": [
+          "ProcessCreated"
+        ]
+      },
+      "devicefileevents.jsonl": {
+        "lines": 83318,
+        "action_types_sampled": [
+          "FileCreated",
+          "FileModified",
+          "FileRenamed",
+          "FileDeleted"
+        ]
+      },
+      "non_endpoint_cloud_tables": [
+        "aadserviceprincipalsigninlogs.jsonl",
+        "aksaudit.jsonl",
+        "aksauditadmin.jsonl",
+        "auditlogs.jsonl",
+        "azureactivity.jsonl",
+        "azurediagnostics.jsonl",
+        "microsoftgraphactivitylogs.jsonl",
+        "officeactivity.jsonl",
+        "signinlogs.jsonl",
+        "storageboblogs.jsonl"
+      ],
+      "missing_kusto_tables": [
+        "deviceregistryevents.jsonl",
+        "devicenetworkevents.jsonl"
+      ]
+    },
+    "controlled_splunk_parity": {
+      "datasets/app44d_splunk_parity/controlled_events.jsonl": {
+        "lines": 45,
+        "event_ids": [
+          1,
+          3
+        ]
+      }
+    },
+    "case_04_prospective_eval": {
+      "outputs/experiments/case_04_prospective_eval/benchmark_v2/labeled_events.jsonl": {
+        "lines": 12,
+        "normalized_fields": [
+          "CommandLine",
+          "GrantedAccess",
+          "Image",
+          "SourceImage",
+          "TargetImage"
+        ]
+      }
+    }
+  },
+  "categories": {
+    "process_creation": {
+      "st1_extraction_normalization": "PARTIAL_DEFECT (binary names ending in .exe/.bat/.ps1/.dll extracted as domain and rejected as structural filenames)",
+      "st2_enrichment": "SUPPORTED (via RuntimeEvidenceIndex, excludes benchmark_ground_truth)",
+      "stage6_fusion": "SUPPORTED",
+      "stage7_grounding_adapter": "SUPPORTED (fields=['Image', 'CommandLine'], log_sources=['process_creation']; exclusive if-branch drops secondary categories; platforms=[] and compatible_services=[])",
+      "prompt_builder": "MISLEADING_SERVICE_EXAMPLE ('service': '<sysmon | powershell | ...>')",
+      "validator_c1_c10": "SUPPORTED (process fields restricted to commandline/image/parentimage/processname; rejects service='sysmon'/'powershell' under C8 unless in required_log_sources or evidence source; EXISTS allowed)",
+      "sigma_compiler": "SUPPORTED_WITH_OPERATOR_GAP (EQUALS, CONTAINS, STARTSWITH, ENDSWITH, REGEX, IN supported; EXISTS rejected UNSUPPORTED_OPERATOR)",
+      "external_sigma_validator": "PASS (windows and linux generic category)",
+      "splunk_backend": {
+        "none": "PASS",
+        "sysmon": "PASS (EventID=1)",
+        "splunk_windows": "PASS",
+        "splunk_cim": "PASS (Processes.*)"
+      },
+      "replay_field_normalization": "SUPPORTED (mde_process_thesis_v1 via DeviceProcessEvents)",
+      "offline_evaluation": "FROZEN_CASES_ONLY (case_01, case_02; custom rules GROUND_TRUTH_UNAVAILABLE)"
+    },
+    "network_connection": {
+      "st1_extraction_normalization": "SUPPORTED_FOR_IP_PORT_URL (weak for raw domain vs filename collision)",
+      "stage7_grounding_adapter": "ELIF_SHADOWED (fields=['DestinationIp', 'DestinationPort'], log_sources=['network_connection']; skipped whenever process heuristic also triggers)",
+      "validator_c1_c10": "PARTIAL (generic category accepted if in required_log_sources; only destinationip/sourceip/destinationhostname/destinationport have dedicated network claim-support branch)",
+      "sigma_compiler": "SUPPORTED_WITH_OPERATOR_GAP",
+      "external_sigma_validator": "PASS",
+      "splunk_backend": {
+        "none": "PASS",
+        "sysmon": "PASS (EventID=3)",
+        "splunk_windows": "PASS",
+        "splunk_cim": "UNSUPPORTED"
+      },
+      "replay_field_normalization": "UNSUPPORTED_MDE_MAPPER (ReplayWorkflowService expects network JSONL/normalized fixtures; no MDE DeviceNetworkEvents normalizer; no device_network JSONL in CTI-REALM kusto_data)",
+      "offline_evaluation": "FROZEN_CASE_03_ONLY"
+    },
+    "file_event": {
+      "st1_extraction_normalization": "DEFECTIVE (.dll/.exe/.txt rejected as domain; .hta/.lnk accepted falsely as domain; bare file paths without extensions not typed as file_path)",
+      "stage7_grounding_adapter": "MISSING (falls back to empty schema or misclassifies .hta/.lnk as network_connection)",
+      "validator_c1_c10": "BLOCKED_UPSTREAM (C5/C8 reject file fields e.g. TargetFilename unless GroundingContractAdapter provides file_event schema; no dedicated C10 file-path claim matcher beyond token overlap)",
+      "sigma_compiler": "SUPPORTED_SYNTAX (vendor-neutral compilation works if spec passes C1-C10)",
+      "external_sigma_validator": "PASS",
+      "splunk_backend": {
+        "none": "PASS",
+        "sysmon": "PASS (EventID=11)",
+        "splunk_windows": "PASS",
+        "splunk_cim": "PASS (Filesystem.*)"
+      },
+      "replay_field_normalization": "MISSING (ReplayWorkflowService else-branch defaults filename to deviceprocessevents.jsonl; app44d_mde_mapping has no MDE DeviceFileEvents normalizer despite 83,318 DeviceFileEvents rows on disk)",
+      "offline_evaluation": "GROUND_TRUTH_UNAVAILABLE"
+    },
+    "registry_event": {
+      "st1_extraction_normalization": "MISSING (no registry_key / registry_value extractor in ObservableExtractor; HKLM\\...\\Run returns 0 candidates)",
+      "stage7_grounding_adapter": "MISSING (empty required_log_sources / required_fields -> APPLICATION_INTEGRATION_BLOCKER)",
+      "validator_c1_c10": "BLOCKED_UPSTREAM (no schema contract; generic token fallback only)",
+      "sigma_compiler": "SUPPORTED_SYNTAX",
+      "external_sigma_validator": "PASS",
+      "splunk_backend": {
+        "none": "PASS",
+        "sysmon": "PASS (EventID IN (12, 13, 14))",
+        "splunk_windows": "PASS",
+        "splunk_cim": "PASS (Registry.*)"
+      },
+      "replay_field_normalization": "MISSING (defaults to deviceprocessevents.jsonl; no MDE DeviceRegistryEvents data on disk)",
+      "offline_evaluation": "GROUND_TRUTH_UNAVAILABLE"
+    },
+    "dns_query": {
+      "st1_extraction_normalization": "COLLISION_WITH_NETWORK (domains trigger generic network_connection rather than dns_query; filename tokens with non-listed extensions collide)",
+      "stage7_grounding_adapter": "MISSING (maps domains to network_connection DestinationIp/DestinationPort instead of dns_query QueryName)",
+      "validator_c1_c10": "BLOCKED_UPSTREAM (no dns_query contract)",
+      "sigma_compiler": "SUPPORTED_SYNTAX",
+      "external_sigma_validator": "PASS",
+      "splunk_backend": {
+        "none": "PASS",
+        "sysmon": "PASS (EventID=22)",
+        "splunk_windows": "PASS",
+        "splunk_cim": "UNSUPPORTED"
+      },
+      "replay_field_normalization": "MISSING",
+      "offline_evaluation": "GROUND_TRUTH_UNAVAILABLE"
+    },
+    "process_access": {
+      "st1_extraction_normalization": "MISSING_OR_COLLISION (lsass.exe rejected as domain; GrantedAccess / SourceImage / TargetImage not extracted)",
+      "stage7_grounding_adapter": "MISSING (empty schema -> APPLICATION_INTEGRATION_BLOCKER)",
+      "validator_c1_c10": "PARTIAL_BLOCKED (no TargetImage/SourceImage/GrantedAccess contract in adapter; C10 has dedicated checks only for commandline/image/parentimage/processname)",
+      "sigma_compiler": "SUPPORTED_SYNTAX",
+      "external_sigma_validator": "PASS",
+      "splunk_backend": {
+        "none": "PASS",
+        "sysmon": "PASS (EventID=10)",
+        "splunk_windows": "PASS",
+        "splunk_cim": "UNSUPPORTED"
+      },
+      "replay_field_normalization": "PRE_NORMALIZED_CASE04_ONLY (case_04 benchmark_v2 JSONL uses pre-normalized SourceImage/TargetImage/GrantedAccess; ReplayWorkflowService file fallback still points to deviceprocessevents.jsonl)",
+      "offline_evaluation": "CASE_04_EXPERIMENT_ONLY (runtime EvaluationWorkflowService returns GROUND_TRUTH_UNAVAILABLE)"
+    }
+  }
+}

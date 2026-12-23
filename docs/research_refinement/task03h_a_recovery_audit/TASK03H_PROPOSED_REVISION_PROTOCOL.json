@@ -1,0 +1,46 @@
+{
+  "protocol_version": "task03h_b_bounded_revision_v1",
+  "configuration_independent": true,
+  "applies_equally_to_configs": [
+    "M2_A",
+    "M3",
+    "M2_B"
+  ],
+  "eligible_failure_categories": [
+    "C0_REJECTED (with downstream_compilation_eligible == True)",
+    "OBJECTIVE_CONSISTENCY_PENDING_REVIEW (with downstream_compilation_eligible == True)",
+    "ABSTAINED (with downstream_compilation_eligible == True)"
+  ],
+  "ineligible_failure_categories": [
+    "DETERMINISTIC_PREFLIGHT_ABSTENTION (EMPTY_REGISTRY / UNSUPPORTED_SEMANTICS)",
+    "Any cell with downstream_compilation_eligible == False (e.g. GENUINE_EVIDENCE_INSUFFICIENCY)"
+  ],
+  "max_revision_attempts": 1,
+  "preserve_first_pass_baseline": true,
+  "additional_inference_budget_after_p11": 5,
+  "eligible_cells_after_p11": [
+    "pub_06_otrf_registry_run_key__M2_B",
+    "pub_07_splunk_encoded_powershell__M2_A",
+    "syn_04_lsass_procdump__M2_B",
+    "syn_07_startup_folder_drop__M2_A",
+    "syn_07_startup_folder_drop__M3"
+  ],
+  "stopping_conditions": [
+    "REVISED_SPEC_SUCCEEDS_ALL_14_STAGES",
+    "REVISED_DECISION_ABSTAINS",
+    "MAX_REVISION_ATTEMPTS_REACHED (1)"
+  ],
+  "verification_feedback_schema": {
+    "required_fields": [
+      "case_id",
+      "config",
+      "original_status",
+      "revision_eligible",
+      "eligibility_reason",
+      "invalid_branches",
+      "compatible_grounded_options"
+    ],
+    "forbids_evaluation_event_access": true,
+    "forbids_witness_substitution": true
+  }
+}

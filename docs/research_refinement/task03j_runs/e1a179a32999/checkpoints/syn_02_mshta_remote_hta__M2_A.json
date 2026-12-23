@@ -1,0 +1,55 @@
+{
+  "manifest_sha256": "e1a179a32999cd3172d61a25a944bdd3342846b79191609a2edba3b7d530f803",
+  "case_id": "syn_02_mshta_remote_hta",
+  "config": "M2_A",
+  "request_sha256": "88ca0ab7ed7038cb8b39fad779b9bf7ffb22db4ee194b558ee42048c3c5a1e85",
+  "canonical_registry_sha256": "33cc3f9f5c31e943d352d3a1926ce110028b5a715d48579fa2b723e46f9ea6e1",
+  "alias_map_sha256": "c3718ced424cfcc11e54dfd0bfd4d3212ee05539447bc0079bb88c3134cb3b97",
+  "requirement_bundle_sha256": "6df798c985835d58738c3b27ab249f399fb9aa31a60536ab45c23b64ea203dd7",
+  "response_sha256": "aa06371ca1fd217076a8d6dbcc68c97eae76ba2f8e53a3f7d112551ffff3c434",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "methodology_version": "task03j_a_brgdg_v2",
+    "overall_status": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "failure_category": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_a_brgdg_v2",
+      "c0_accepted": true,
+      "verified_structural_coverage": false,
+      "verified_evidence_support": true,
+      "original_incident_coverage": "EXPLICIT_PARTIAL_SCOPE_DETECTOR",
+      "generated_objective_consistency": "CONSISTENT",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_PENDING_REVIEW",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01"
+      ],
+      "unresolved_model_requirement_ids": [
+        "REQ_02"
+      ],
+      "missing_mandatory_requirement_ids": [],
+      "violations": [
+        "INVALID_MODEL_REFERENCE_ID:REQ_01",
+        "INVALID_REQUIREMENT_COVERAGE_ALIASES:REQ_02:[]"
+      ],
+      "scope_diagnostics": [
+        "MODEL_REQUIREMENT_UNRESOLVED:REQ_02",
+        "UNRESOLVED_REQUIREMENT_PRESENT:REQ_02:Inert synthetic scenario: mshta.exe fetching and executing a remote HTA script.",
+        "DECLARED_UNSUPPORTED_SCOPE:['REQ_02']"
+      ]
+    },
+    "sigma_yaml": null,
+    "final_spec_dict": null,
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [
+      "INVALID_MODEL_REFERENCE_ID:REQ_01",
+      "INVALID_REQUIREMENT_COVERAGE_ALIASES:REQ_02:[]"
+    ],
+    "generated_objective": "Detect execution of mshta.exe with a command line containing .hta"
+  }
+}

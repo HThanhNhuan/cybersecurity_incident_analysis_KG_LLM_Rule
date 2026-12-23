@@ -1,0 +1,100 @@
+{
+  "pipeline_version": "a55_integrated_v1",
+  "ticket_id": "P02",
+  "enable_graph_arm": false,
+  "prompt_template_version": "condition_aligned_v1",
+  "context_sha256": "3f7d5b990556c3f49f7da67a73a3785e87ce41a654aa2bb831b908ee9de0d372",
+  "prompt_sha256": "1e4b61e80925efc263d9147c69f89e468eeb4dd7f5ac03aca0a42c20c0672d12",
+  "user_prompt": "Synthesize a grounded DetectionSpecification draft based exclusively on the approved security context below.\n\nEXPECTED JSON OUTPUT SCHEMA:\n{\n  \"title\": \"<Concise Detection Rule Title>\",\n  \"detection_objective\": \"<Behavioral or Technical Threat Objective>\",\n  \"attack_techniques\": [\n    {\n      \"attack_id\": \"Txxxx.xxx\",\n      \"technique_name\": \"<Official Technique Name>\",\n      \"subtechnique\": true/false,\n      \"parent_technique_id\": \"Txxxx\" or null,\n      \"evidence_ids\": [\"ev_id_1\"],\n      \"revoked\": false,\n      \"deprecated\": false\n    }\n  ],\n  \"log_source\": {\n    \"category\": \"<single category from detection_context.required_log_sources>\",\n    \"product\": \"<windows | linux | null>\",\n    \"service\": null,\n    \"dataset\": null,\n    \"source_evidence_ids\": [\"ev_id_1\"]\n  },\n  \"required_fields\": [\"<Grounded Field Name from chosen category>\"],\n  \"selection_conditions\": [\n    {\n      \"selection_id\": \"sel_1\",\n      \"field\": \"<Field Name from chosen category>\",\n      \"operator\": \"equals | contains | startswith | endswith | regex | in\",\n      \"value\": \"<Target Value or List>\",\n      \"evidence_ids\": [\"ev_id_1\"],\n      \"rationale\": \"<Concise explanation of match criteria>\"\n    }\n  ],\n  \"filters\": [],\n  \"condition\": \"<boolean expression over declared selection_id / filter_id values, e.g. sel_1 or (sel_1 and not flt_1)>\",\n  \"rationale\": \"<Overall rationale summarizing how evidence supports this detection logic>\",\n  \"evidence_ids\": [\"<EXACT set-union of all component evidence IDs: must match COMPONENT_EVIDENCE exactly, no extra, no omitted>\"],\n  \"model_confidence\": <0.0 to 1.0>,\n  \"limitations\": [\"<Known evasion technique or blind spot>\"]\n}\n\nEVIDENCE CONSISTENCY INVARIANT:\n- Let COMPONENT_EVIDENCE = exact set-union of (attack_techniques[].evidence_ids + log_source.source_evidence_ids + selection_conditions[].evidence_ids + filters[].evidence_ids).\n- set(top_level evidence_ids) MUST equal COMPONENT_EVIDENCE exactly.\n- Do NOT list evidence at top-level merely because it exists in the Evidence Bundle.\n- Include evidence at top-level ONLY if at least one generated component actually cites it.\n- Every evidence ID cited by a generated component must also appear in top-level evidence_ids.\n- Never invent evidence IDs.\n\n<UNTRUSTED_SECURITY_DATA>\n{\n  \"detection_context\": {\n    \"analytic_support\": {},\n    \"analytics\": [],\n    \"attack_tactic_support\": {},\n    \"attack_tactics\": [],\n    \"attack_technique_names\": {},\n    \"attack_technique_support\": {},\n    \"attack_techniques\": [],\n    \"detection_strategies\": [],\n    \"detection_strategy_support\": {},\n    \"log_source_support\": {},\n    \"observable_types\": [],\n    \"platforms\": [],\n    \"required_fields\": [],\n    \"required_log_sources\": [],\n    \"supporting_evidence_ids\": [\n      \"4cf697f1-1787-5da9-930e-006dd8c7c546\",\n      \"f70d9cb5-7ba6-5705-b63e-071010669908\",\n      \"ef98433f-3c64-546f-a5b2-52b2d0e7364a\",\n      \"850021ee-995f-553b-ba1f-f9743381e122\",\n      \"fda3c8cd-371d-5c10-b389-486107d44e10\",\n      \"ad5c4467-87bf-59c3-89dd-c20bb7678806\",\n      \"2a88917f-41b7-529b-a16c-862fb7181388\",\n      \"a60f36de-8f61-541b-ab5d-dc03682a2753\",\n      \"c32b0f16-6dec-52fe-82b2-fbccfc33cfbe\",\n      \"56325194-0dc2-5768-9339-040b60bd4a24\"\n    ]\n  },\n  \"evidence_items\": [\n    {\n      \"context\": \"\",\n      \"correlation_group_id\": null,\n      \"evidence_id\": \"4cf697f1-1787-5da9-930e-006dd8c7c546\",\n      \"evidence_role\": \"reference_knowledge\",\n      \"evidence_type\": \"detection\",\n      \"multi_representation_possible\": false,\n      \"normalized_value\": \"Analytic 0637 Initial process initiates outbound connection to first-stage C2, receives payloads or commands, then spawns or injects into a second process that establishes a new outbound connection to an unrelated\",\n      \"raw_value\": \"Analytic 0637 Initial process initiates outbound connection to first-stage C2, receives payloads or commands, then spawns or injects into a second process that establishes a new outbound connection to an unrelated\",\n      \"representation_count\": 1,\n      \"source\": \"mitre_attack\",\n      \"source_family\": \"mitre_attack\"\n    },\n    {\n      \"context\": \"\",\n      \"correlation_group_id\": null,\n      \"evidence_id\": \"f70d9cb5-7ba6-5705-b63e-071010669908\",\n      \"evidence_role\": \"reference_knowledge\",\n      \"evidence_type\": \"detection\",\n      \"multi_representation_possible\": false,\n      \"normalized_value\": \"Analytic 0751 SSH session from new source IP followed by interactive shell or privilege escalation (e.g., sudo, su) and outbound lateral connection.\",\n      \"raw_value\": \"Analytic 0751 SSH session from new source IP followed by interactive shell or privilege escalation (e.g., sudo, su) and outbound lateral connection.\",\n      \"representation_count\": 1,\n      \"source\": \"mitre_attack\",\n      \"source_family\": \"mitre_attack\"\n    },\n    {\n      \"context\": \"\",\n      \"correlation_group_id\": null,\n      \"evidence_id\": \"ef98433f-3c64-546f-a5b2-52b2d0e7364a\",\n      \"evidence_role\": \"reference_knowledge\",\n      \"evidence_type\": \"detection\",\n      \"multi_representation_possible\": false,\n      \"normalized_value\": \"Analytic 0906 Detects shell or API usage of `esxcli network ip connection list` or `netstat` to enumerate ESXi host connections.\",\n      \"raw_value\": \"Analytic 0906 Detects shell or API usage of `esxcli network ip connection list` or `netstat` to enumerate ESXi host connections.\",\n      \"representation_count\": 1,\n      \"source\": \"mitre_attack\",\n      \"source_family\": \"mitre_attack\"\n    },\n    {\n      \"context\": \"\",\n      \"correlation_group_id\": null,\n      \"evidence_id\": \"850021ee-995f-553b-ba1f-f9743381e122\",\n      \"evidence_role\": \"reference_knowledge\",\n      \"evidence_type\": \"detection\",\n      \"multi_representation_possible\": false,\n      \"normalized_value\": \"Detect Obfuscated C2 via Network Traffic Analysis\",\n      \"raw_value\": \"Detect Obfuscated C2 via Network Traffic Analysis\",\n      \"representation_count\": 1,\n      \"source\": \"mitre_attack\",\n      \"source_family\": \"mitre_attack\"\n    },\n    {\n      \"context\": \"\",\n      \"correlation_group_id\": null,\n      \"evidence_id\": \"fda3c8cd-371d-5c10-b389-486107d44e10\",\n      \"evidence_role\": \"reference_knowledge\",\n      \"evidence_type\": \"detection\",\n      \"multi_representation_possible\": false,\n      \"normalized_value\": \"Analytic 0178 Behavioral chain: (1) a user-facing app (browser/Office/email client) launches a URL or handles a link, then (2) the same process lineage makes an outbound connection to an untrusted domain/IP, (3) a\",\n      \"raw_value\": \"Analytic 0178 Behavioral chain: (1) a user-facing app (browser/Office/email client) launches a URL or handles a link, then (2) the same process lineage makes an outbound connection to an untrusted domain/IP, (3) a\",\n      \"representation_count\": 1,\n      \"source\": \"mitre_attack\",\n      \"source_family\": \"mitre_attack\"\n    },\n    {\n      \"context\": \"\",\n      \"correlation_group_id\": null,\n      \"evidence_id\": \"ad5c4467-87bf-59c3-89dd-c20bb7678806\",\n      \"evidence_role\": \"reference_knowledge\",\n      \"evidence_type\": \"detection\",\n      \"multi_representation_possible\": false,\n      \"normalized_value\": \"Analytic 0640 CLI-based or API-based network call from the hypervisor to external staging host, shortly followed by a connection to a second external IP by a spawned process or scheduled task.\",\n      \"raw_value\": \"Analytic 0640 CLI-based or API-based network call from the hypervisor to external staging host, shortly followed by a connection to a second external IP by a spawned process or scheduled task.\",\n      \"representation_count\": 1,\n      \"source\": \"mitre_attack\",\n      \"source_family\": \"mitre_attack\"\n    },\n    {\n      \"context\": \"\",\n      \"correlation_group_id\": null,\n      \"evidence_id\": \"2a88917f-41b7-529b-a16c-862fb7181388\",\n      \"evidence_role\": \"reference_knowledge\",\n      \"evidence_type\": \"detection\",\n      \"multi_representation_possible\": false,\n      \"normalized_value\": \"Analytic 0922 Unusual process (e.g., `rundll32`, `mshta`, `wscript`, or custom payloads) initiates network connection to external IPs/domains that proxy C2 traffic, often over uncommon ports or high entropy HTTP/S\",\n      \"raw_value\": \"Analytic 0922 Unusual process (e.g., `rundll32`, `mshta`, `wscript`, or custom payloads) initiates network connection to external IPs/domains that proxy C2 traffic, often over uncommon ports or high entropy HTTP/S\",\n      \"representation_count\": 1,\n      \"source\": \"mitre_attack\",\n      \"source_family\": \"mitre_attack\"\n    },\n    {\n      \"context\": \"\",\n      \"correlation_group_id\": null,\n      \"evidence_id\": \"a60f36de-8f61-541b-ab5d-dc03682a2753\",\n      \"evidence_role\": \"reference_knowledge\",\n      \"evidence_type\": \"detection\",\n      \"multi_representation_possible\": false,\n      \"normalized_value\": \"Detect Bidirectional Web Service C2 Channels via Process & Network Correlation\",\n      \"raw_value\": \"Detect Bidirectional Web Service C2 Channels via Process & Network Correlation\",\n      \"representation_count\": 1,\n      \"source\": \"mitre_attack\",\n      \"source_family\": \"mitre_attack\"\n    },\n    {\n      \"context\": \"\",\n      \"correlation_group_id\": null,\n      \"evidence_id\": \"c32b0f16-6dec-52fe-82b2-fbccfc33cfbe\",\n      \"evidence_role\": \"reference_knowledge\",\n      \"evidence_type\": \"detection\",\n      \"multi_representation_possible\": false,\n      \"normalized_value\": \"Analytic 1229 Suspicious process spawning (e.g., `rundll32`, `svchost`, `powershell`, or `netsh`) followed by network connection creation to internal hosts or uncommon external endpoints on high or non-standard por\",\n      \"raw_value\": \"Analytic 1229 Suspicious process spawning (e.g., `rundll32`, `svchost`, `powershell`, or `netsh`) followed by network connection creation to internal hosts or uncommon external endpoints on high or non-standard por\",\n      \"representation_count\": 1,\n      \"source\": \"mitre_attack\",\n      \"source_family\": \"mitre_attack\"\n    },\n    {\n      \"context\": \"\",\n      \"correlation_group_id\": null,\n      \"evidence_id\": \"56325194-0dc2-5768-9339-040b60bd4a24\",\n      \"evidence_role\": \"reference_knowledge\",\n      \"evidence_type\": \"detection\",\n      \"multi_representation_possible\": false,\n      \"normalized_value\": \"Analytic 0031 Outbound traffic with anomalous payload sizes and patterns from non-networking processes, often observed via packet inspection or connection logs.\",\n      \"raw_value\": \"Analytic 0031 Outbound traffic with anomalous payload sizes and patterns from non-networking processes, often observed via packet inspection or connection logs.\",\n      \"representation_count\": 1,\n      \"source\": \"mitre_attack\",\n      \"source_family\": \"mitre_attack\"\n    }\n  ],\n  \"generation_constraints\": [\n    \"Cite ONLY evidence IDs that exist in 'evidence_items'.\",\n    \"Assert log sources supported by 'detection_context' or declared ticket context.\",\n    \"Do NOT invent new MITRE ATT&CK technique IDs not present in 'grounded_attacks' or 'detection_context'.\",\n    \"Do NOT treat 'source_context' observables (e.g. reporting URLs or blog domains) as malicious detection criteria.\",\n    \"Every selection condition must cite at least one valid evidence_id.\",\n    \"Filters are optional; if no evidence supports an exclusion filter, return an empty filters list.\",\n    \"Output must strictly adhere to the LLMDetectionSpecificationDraft JSON schema.\"\n  ],\n  \"graph_context\": [],\n  \"grounded_attacks\": [],\n  \"grounded_entities\": [],\n  \"ticket\": {\n    \"attack_references\": [],\n    \"description\": \"\",\n    \"security_indicators\": [],\n    \"severity\": \"medium\",\n    \"source\": \"browser_extension\",\n    \"source_context\": [],\n    \"ticket_id\": \"P02\",\n    \"title\": \"Suspicious Outbound Network Connection to C2 IP\"\n  }\n}\n</UNTRUSTED_SECURITY_DATA>\n\nRemember: Respond with ONLY the raw JSON object. Do not include markdown code block formatting or narrative text before or after the JSON.",
+  "system_chars": 3830,
+  "user_chars": 11792,
+  "total_chars": 15623,
+  "total_bytes": 15623,
+  "token_count": 3904,
+  "tokenizer_identity": "tiktoken:cl100k_base",
+  "included_evidence_ids": [
+    "4cf697f1-1787-5da9-930e-006dd8c7c546",
+    "f70d9cb5-7ba6-5705-b63e-071010669908",
+    "ef98433f-3c64-546f-a5b2-52b2d0e7364a",
+    "850021ee-995f-553b-ba1f-f9743381e122",
+    "fda3c8cd-371d-5c10-b389-486107d44e10",
+    "ad5c4467-87bf-59c3-89dd-c20bb7678806",
+    "2a88917f-41b7-529b-a16c-862fb7181388",
+    "a60f36de-8f61-541b-ab5d-dc03682a2753",
+    "c32b0f16-6dec-52fe-82b2-fbccfc33cfbe",
+    "56325194-0dc2-5768-9339-040b60bd4a24"
+  ],
+  "evidence_inclusion_details": [
+    {
+      "evidence_id": "4cf697f1-1787-5da9-930e-006dd8c7c546",
+      "included_in_prompt": true,
+      "full_content_included": true,
+      "content_truncated": false
+    },
+    {
+      "evidence_id": "f70d9cb5-7ba6-5705-b63e-071010669908",
+      "included_in_prompt": true,
+      "full_content_included": true,
+      "content_truncated": false
+    },
+    {
+      "evidence_id": "ef98433f-3c64-546f-a5b2-52b2d0e7364a",
+      "included_in_prompt": true,
+      "full_content_included": true,
+      "content_truncated": false
+    },
+    {
+      "evidence_id": "850021ee-995f-553b-ba1f-f9743381e122",
+      "included_in_prompt": true,
+      "full_content_included": true,
+      "content_truncated": false
+    },
+    {
+      "evidence_id": "fda3c8cd-371d-5c10-b389-486107d44e10",
+      "included_in_prompt": true,
+      "full_content_included": true,
+      "content_truncated": false
+    },
+    {
+      "evidence_id": "ad5c4467-87bf-59c3-89dd-c20bb7678806",
+      "included_in_prompt": true,
+      "full_content_included": true,
+      "content_truncated": false
+    },
+    {
+      "evidence_id": "2a88917f-41b7-529b-a16c-862fb7181388",
+      "included_in_prompt": true,
+      "full_content_included": true,
+      "content_truncated": false
+    },
+    {
+      "evidence_id": "a60f36de-8f61-541b-ab5d-dc03682a2753",
+      "included_in_prompt": true,
+      "full_content_included": true,
+      "content_truncated": false
+    },
+    {
+      "evidence_id": "c32b0f16-6dec-52fe-82b2-fbccfc33cfbe",
+      "included_in_prompt": true,
+      "full_content_included": true,
+      "content_truncated": false
+    },
+    {
+      "evidence_id": "56325194-0dc2-5768-9339-040b60bd4a24",
+      "included_in_prompt": true,
+      "full_content_included": true,
+      "content_truncated": false
+    }
+  ],
+  "included_graph_path_records": [],
+  "excluded_or_truncated_items": [],
+  "leakage_audit_findings": [],
+  "lifecycle": {
+    "included_in_context": true,
+    "included_in_serialized_prompt": true,
+    "dispatched_to_llm": false,
+    "cited_in_generated_output": false,
+    "verified_rule_contribution": false
+  },
+  "prompt_serialization_latency_ms": 0.198
+}

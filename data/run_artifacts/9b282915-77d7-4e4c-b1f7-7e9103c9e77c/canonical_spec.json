@@ -1,0 +1,48 @@
+{
+  "ticket_id": "DEMO-LIVE-03",
+  "evidence_bundle_id": "e2app_9b282915",
+  "title": "PowerShell Hidden Window Execution",
+  "detection_objective": "Detect execution of PowerShell with hidden window flag",
+  "log_source": {
+    "category": "process_creation",
+    "product": "windows"
+  },
+  "required_fields": [
+    "CommandLine",
+    "Image"
+  ],
+  "selection_conditions": [
+    {
+      "selection_id": "can_537c93bf6f",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "-WindowStyle",
+      "evidence_ids": [
+        "OBS-01",
+        "17b40ce1-c289-57b8-aeff-e7caf1090b2e"
+      ]
+    },
+    {
+      "selection_id": "can_0015702332",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\powershell.exe",
+      "evidence_ids": [
+        "OBS-01",
+        "17b40ce1-c289-57b8-aeff-e7caf1090b2e"
+      ]
+    }
+  ],
+  "condition": "can_0015702332 and can_537c93bf6f",
+  "evidence_ids": [
+    "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+    "OBS-01"
+  ],
+  "validated_confidence": 1.0,
+  "attack_techniques": [],
+  "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+  "limitations": [
+    "Requires researcher review and held-out validation."
+  ],
+  "validation_status": "VERIFIED"
+}

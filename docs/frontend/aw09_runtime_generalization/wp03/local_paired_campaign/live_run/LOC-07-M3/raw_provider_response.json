@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 143.187,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-07-M3\\raw_ollama_http_response.json",
+  "raw_content": "{\"title\":\"Detect Binary Padding in Process Command Lines\",\"detection_objective\":\"Identify potential binary padding techniques used during process execution without a visible binary file\",\"log_source\":{\"category\":\"process\",\"product\":null,\"service\":null,\"dataset\":null,\"source_evidence_ids\":[\"286b813e-77c0-571f-b413-04980f3d786b\"]},\"rationale\":\"Binary padding is a known obfuscation technique that modifies the on\u2011disk representation of a binary without altering its functionality. The presence of unexpected or anomalous command lines during process creation, coupled with the absence of a visible executable, raises suspicion that the payload may have been modified using binary padding. This rule flags such events to surface potential stealthy execution attempts.\",\"required_fields\":[\"command_line\"],\"selection_conditions\":[{\"selection_id\":\"sel_1\",\"field\":\"command_line\",\"value\":\"something\",\"evidence_ids\":[\"286b813e-77c0-571f-b413-04980f3d786b\"],\"operator\":\"contains\",\"rationale\":\"Match any command line containing the anomalous value 'something'\"}],\"filters\":[],\"condition\":\"sel_1\",\"model_confidence\":0.7,\"limitations\":[\"Encrypted or packed command lines may bypass the simple contains check, and legitimate tools may occasionally generate similar anomalous entries, leading to potential false positives.\" ]}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 2097,
+  "eval_count": 1468,
+  "load_duration_ns": 3097800,
+  "prompt_eval_duration_ns": 235143000,
+  "eval_duration_ns": 142891574000,
+  "total_duration_ns": 143181093000,
+  "generation_tokens_per_second": 10.2735
+}

@@ -1,0 +1,22 @@
+# FINAL06E-R4 — Scientific Invariance Report
+
+- **Live LLM Dispatches:** `0`
+- **New Generation, Evaluation, Replay, or Projection Records:** `0`
+- **Database (`data/app_ollama_smoke.db`) Pre/Post Snapshot (Identical):**
+  - `security_tickets`: `10`
+  - `generation_runs`: `12`
+  - `sigma_rules`: `8`
+  - `validation_runs`: `8`
+  - `evaluation_runs`: `8`
+  - `replay_runs`: `8`
+- **Frozen Fingerprint Verification (Expected vs Actual):**
+  - **Frozen E2 Execution Manifest** (`docs/research_refinement/task03j_e2_execution_closure/TASK03J_E2_CLOSURE_EXECUTION_MANIFEST.json`):
+    - Expected: `e944ef14ed95d5ad160bedc54444bbaa3ec0d194d227cfe9314616328dc71127`
+    - Actual: `e944ef14ed95d5ad160bedc54444bbaa3ec0d194d227cfe9314616328dc71127` (`MATCH: True`)
+  - **Run 003 Sigma YAML** (`dba23720-bc8b-4679-bfb4-e5905f314087`):
+    - Expected: `9da71c40e5b997af8e5751e0969826b9e51c0efbc57c94e5b9041c9d9ca0d944`
+    - Actual: `9da71c40e5b997af8e5751e0969826b9e51c0efbc57c94e5b9041c9d9ca0d944` (`MATCH: True`)
+  - **Run 003 `evaluation_result.json`** (`outputs/application_evaluations/b16c392e-b54a-4709-ba1e-cdbce02d89d9/evaluation_result.json`):
+    - Expected: `41b2b8fd384a1455537e41a29d82d85c7fc91273484eba2070d2507e8e07c4bb`
+    - Actual: `41b2b8fd384a1455537e41a29d82d85c7fc91273484eba2070d2507e8e07c4bb` (`MATCH: True`)
+- **Preserved Frozen Modules:** `APP-4.4D`, `APP-4.4C-SUP V1–V3`, `Task05B`, `ISS-009`, and `Task05C` (`DEFERRED`).

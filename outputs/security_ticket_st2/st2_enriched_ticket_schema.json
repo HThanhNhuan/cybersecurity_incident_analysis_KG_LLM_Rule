@@ -1,0 +1,1648 @@
+{
+  "$defs": {
+    "AttackGrounding": {
+      "description": "Deterministic MITRE ATT&CK reference grounding for explicit technique identifiers.",
+      "properties": {
+        "attack_id": {
+          "description": "Literal ATT&CK ID (e.g. T1059.001).",
+          "title": "Attack Id",
+          "type": "string"
+        },
+        "technique_name": {
+          "description": "Official technique name from STIX reference.",
+          "title": "Technique Name",
+          "type": "string"
+        },
+        "is_subtechnique": {
+          "description": "True if ID contains a subtechnique dot notation.",
+          "title": "Is Subtechnique",
+          "type": "boolean"
+        },
+        "parent_technique_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Parent technique ID if subtechnique.",
+          "title": "Parent Technique Id"
+        },
+        "tactics": {
+          "description": "Kill chain phases / tactics associated with technique.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Tactics",
+          "type": "array"
+        },
+        "platforms": {
+          "description": "Target platforms (e.g. Windows, Linux).",
+          "items": {
+            "type": "string"
+          },
+          "title": "Platforms",
+          "type": "array"
+        },
+        "reference_source": {
+          "default": "enterprise-attack-stix",
+          "description": "Knowledge source.",
+          "title": "Reference Source",
+          "type": "string"
+        },
+        "revoked": {
+          "default": false,
+          "description": "Whether technique has been revoked in MITRE ATT&CK.",
+          "title": "Revoked",
+          "type": "boolean"
+        },
+        "deprecated": {
+          "default": false,
+          "description": "Whether technique has been deprecated in MITRE ATT&CK.",
+          "title": "Deprecated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "attack_id",
+        "technique_name",
+        "is_subtechnique"
+      ],
+      "title": "AttackGrounding",
+      "type": "object"
+    },
+    "BrowserTelemetry": {
+      "properties": {
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "page_title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page Title"
+        },
+        "page_context": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page Context"
+        },
+        "referrer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Referrer"
+        },
+        "user_agent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Agent"
+        }
+      },
+      "title": "BrowserTelemetry",
+      "type": "object"
+    },
+    "CTIMatch": {
+      "properties": {
+        "report_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Report Id"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "feed_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Feed Name"
+        },
+        "similarity_score": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Similarity Score"
+        },
+        "matched_indicators": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Matched Indicators",
+          "type": "array"
+        }
+      },
+      "title": "CTIMatch",
+      "type": "object"
+    },
+    "DetectionRule": {
+      "properties": {
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "format": {
+          "$ref": "#/$defs/RuleFormat"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "content": {
+          "title": "Content",
+          "type": "string"
+        },
+        "logsource": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Logsource"
+        },
+        "is_valid": {
+          "default": false,
+          "title": "Is Valid",
+          "type": "boolean"
+        },
+        "validation_errors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Validation Errors",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rule_id",
+        "format",
+        "title",
+        "content"
+      ],
+      "title": "DetectionRule",
+      "type": "object"
+    },
+    "EnrichmentProvenance": {
+      "description": "Provenance tracking record capturing the runtime grounding context.",
+      "properties": {
+        "enriched_at": {
+          "description": "Timestamp of enrichment.",
+          "format": "date-time",
+          "title": "Enriched At",
+          "type": "string"
+        },
+        "enricher_version": {
+          "default": "1.0",
+          "description": "Enrichment engine version.",
+          "title": "Enricher Version",
+          "type": "string"
+        },
+        "config_hash": {
+          "description": "SHA-256 hash of enrichment configuration.",
+          "title": "Config Hash",
+          "type": "string"
+        },
+        "allow_strong_grounding": {
+          "default": false,
+          "description": "Whether STRONG tier entity grounding was enabled.",
+          "title": "Allow Strong Grounding",
+          "type": "boolean"
+        },
+        "runtime_evidence_records_indexed": {
+          "default": 0,
+          "description": "Count of safe evidence records indexed.",
+          "title": "Runtime Evidence Records Indexed",
+          "type": "integer"
+        },
+        "canonical_entities_indexed": {
+          "default": 0,
+          "description": "Count of canonical entities indexed.",
+          "title": "Canonical Entities Indexed",
+          "type": "integer"
+        },
+        "attack_objects_indexed": {
+          "default": 0,
+          "description": "Count of ATT&CK reference objects indexed.",
+          "title": "Attack Objects Indexed",
+          "type": "integer"
+        },
+        "runtime_unsafe_matches_rejected": {
+          "default": 0,
+          "description": "Count of benchmark ground truth matches rejected.",
+          "title": "Runtime Unsafe Matches Rejected",
+          "type": "integer"
+        },
+        "evidence_catalog_sha256": {
+          "default": "",
+          "description": "SHA-256 hash of the evidence catalog file or fixture.",
+          "title": "Evidence Catalog Sha256",
+          "type": "string"
+        },
+        "canonical_entities_sha256": {
+          "default": "",
+          "description": "SHA-256 hash of the canonical entities file or fixture.",
+          "title": "Canonical Entities Sha256",
+          "type": "string"
+        },
+        "attack_stix_sha256": {
+          "default": "",
+          "description": "SHA-256 hash of the ATT&CK STIX 2.1 dataset file or fixture.",
+          "title": "Attack Stix Sha256",
+          "type": "string"
+        },
+        "attack_dataset_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ATT&CK collection version/revision if available.",
+          "title": "Attack Dataset Revision"
+        },
+        "runtime_sources_used": {
+          "description": "Authentic CTI and reference sources indexed.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Runtime Sources Used",
+          "type": "array"
+        }
+      },
+      "required": [
+        "config_hash"
+      ],
+      "title": "EnrichmentProvenance",
+      "type": "object"
+    },
+    "EnrichmentQualityReport": {
+      "description": "Quality diagnostic report produced during ticket enrichment.",
+      "properties": {
+        "total_observables": {
+          "default": 0,
+          "description": "Total unique observables on ticket.",
+          "title": "Total Observables",
+          "type": "integer"
+        },
+        "eligible_grounding_observables": {
+          "default": 0,
+          "description": "Observables eligible for threat/evidence grounding (excludes SOURCE_CONTEXT).",
+          "title": "Eligible Grounding Observables",
+          "type": "integer"
+        },
+        "grounded_eligible_observables": {
+          "default": 0,
+          "description": "Eligible observables successfully grounded.",
+          "title": "Grounded Eligible Observables",
+          "type": "integer"
+        },
+        "eligible_grounding_coverage": {
+          "default": 0.0,
+          "description": "Ratio of grounded eligible observables to total eligible observables.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Eligible Grounding Coverage",
+          "type": "number"
+        },
+        "attack_reference_count": {
+          "default": 0,
+          "description": "Count of ATT&CK reference observables.",
+          "title": "Attack Reference Count",
+          "type": "integer"
+        },
+        "grounded_attack_reference_count": {
+          "default": 0,
+          "description": "Count of successfully grounded ATT&CK references.",
+          "title": "Grounded Attack Reference Count",
+          "type": "integer"
+        },
+        "grounded_observable_count": {
+          "default": 0,
+          "description": "Observables with at least one evidence or entity grounding.",
+          "title": "Grounded Observable Count",
+          "type": "integer"
+        },
+        "grounded_evidence_count": {
+          "default": 0,
+          "description": "Total evidence references attached.",
+          "title": "Grounded Evidence Count",
+          "type": "integer"
+        },
+        "grounded_entity_count": {
+          "default": 0,
+          "description": "Total canonical entities attached.",
+          "title": "Grounded Entity Count",
+          "type": "integer"
+        },
+        "grounded_attack_count": {
+          "default": 0,
+          "description": "Total ATT&CK reference groundings attached.",
+          "title": "Grounded Attack Count",
+          "type": "integer"
+        },
+        "observable_grounding_coverage": {
+          "default": 0.0,
+          "description": "Ratio of grounded observables to total observables.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Observable Grounding Coverage",
+          "type": "number"
+        },
+        "evidence_grounding_coverage": {
+          "default": 0.0,
+          "description": "Ratio of observables grounded to evidence.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Evidence Grounding Coverage",
+          "type": "number"
+        },
+        "warnings": {
+          "description": "Diagnostic warnings.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "errors": {
+          "description": "Encountered errors.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Errors",
+          "type": "array"
+        }
+      },
+      "title": "EnrichmentQualityReport",
+      "type": "object"
+    },
+    "GraphReasoningPath": {
+      "properties": {
+        "start_node": {
+          "title": "Start Node",
+          "type": "string"
+        },
+        "end_node": {
+          "title": "End Node",
+          "type": "string"
+        },
+        "path": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Path",
+          "type": "array"
+        },
+        "path_weight": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path Weight"
+        }
+      },
+      "required": [
+        "start_node",
+        "end_node"
+      ],
+      "title": "GraphReasoningPath",
+      "type": "object"
+    },
+    "GroundedEntity": {
+      "description": "Grounded canonical entity resolved from the offline knowledge graph / canonical entity index.",
+      "properties": {
+        "observable_value": {
+          "description": "Normalized observable value.",
+          "title": "Observable Value",
+          "type": "string"
+        },
+        "observable_type": {
+          "description": "Observable type.",
+          "title": "Observable Type",
+          "type": "string"
+        },
+        "canonical_entity_id": {
+          "description": "Canonical entity identifier (e.g. ipv4:1.2.3.4, threat_actor:TeamTNT).",
+          "title": "Canonical Entity Id",
+          "type": "string"
+        },
+        "entity_type": {
+          "description": "Entity type.",
+          "title": "Entity Type",
+          "type": "string"
+        },
+        "canonical_value": {
+          "description": "Canonical entity primary value.",
+          "title": "Canonical Value",
+          "type": "string"
+        },
+        "display_name": {
+          "description": "Human-readable display name.",
+          "title": "Display Name",
+          "type": "string"
+        },
+        "match_strength": {
+          "description": "DETERMINISTIC or STRONG.",
+          "title": "Match Strength",
+          "type": "string"
+        },
+        "supporting_evidence_ids": {
+          "description": "Legacy field: Evidence IDs supporting this canonical entity.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Supporting Evidence Ids",
+          "type": "array"
+        },
+        "entity_resolution_supporting_evidence_ids": {
+          "description": "Evidence IDs supporting this canonical entity in offline Entity Resolution.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Entity Resolution Supporting Evidence Ids",
+          "type": "array"
+        },
+        "legacy_display_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Legacy display name if overridden by authoritative ATT&CK STIX grounding.",
+          "title": "Legacy Display Name"
+        },
+        "legacy_aliases": {
+          "description": "Legacy aliases from canonical entity index.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Legacy Aliases",
+          "type": "array"
+        }
+      },
+      "required": [
+        "observable_value",
+        "observable_type",
+        "canonical_entity_id",
+        "entity_type",
+        "canonical_value",
+        "display_name",
+        "match_strength"
+      ],
+      "title": "GroundedEntity",
+      "type": "object"
+    },
+    "GroundedEvidenceReference": {
+      "description": "Reference to an authentic runtime-safe evidence record matching an observable.",
+      "properties": {
+        "observable_value": {
+          "description": "Normalized observable value that matched.",
+          "title": "Observable Value",
+          "type": "string"
+        },
+        "observable_type": {
+          "description": "Observable type (ipv4, domain, sha256, etc.).",
+          "title": "Observable Type",
+          "type": "string"
+        },
+        "evidence_id": {
+          "description": "UUID/ID of the matched evidence record.",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "evidence_role": {
+          "description": "Role of evidence (observation, source_claim, reference_knowledge).",
+          "title": "Evidence Role",
+          "type": "string"
+        },
+        "match_type": {
+          "description": "Match category: exact_normalized_value, exact_raw_value, etc.",
+          "title": "Match Type",
+          "type": "string"
+        },
+        "source_collection": {
+          "description": "Source collection name (e.g. cti_realm_reports, digitalside).",
+          "title": "Source Collection",
+          "type": "string"
+        },
+        "source_family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Broad source collection family (e.g. digitalside, cti_realm, mitre_attack).",
+          "title": "Source Family"
+        },
+        "correlation_group_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Diagnostic correlation group ID (e.g. shared indicator or feed attribute).",
+          "title": "Correlation Group Id"
+        },
+        "representation_count": {
+          "default": 1,
+          "description": "Number of multi-format representations observed for this evidence item in ST-2.",
+          "title": "Representation Count",
+          "type": "integer"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "description": "Diagnostic metadata for matched evidence.",
+          "title": "Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "observable_value",
+        "observable_type",
+        "evidence_id",
+        "evidence_role",
+        "match_type",
+        "source_collection"
+      ],
+      "title": "GroundedEvidenceReference",
+      "type": "object"
+    },
+    "IOCItem": {
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/IOCType"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "extraction_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Extraction Source"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "IOCItem",
+      "type": "object"
+    },
+    "IOCType": {
+      "enum": [
+        "ipv4",
+        "ipv6",
+        "domain",
+        "url",
+        "md5",
+        "sha1",
+        "sha256",
+        "cve",
+        "attack_technique_id",
+        "email",
+        "other"
+      ],
+      "title": "IOCType",
+      "type": "string"
+    },
+    "IngestionProvenance": {
+      "description": "Provenance tracking record capturing the raw ingestion context.",
+      "properties": {
+        "ingestion_source": {
+          "description": "Origin source identifier.",
+          "title": "Ingestion Source",
+          "type": "string"
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Canonical source URL if present.",
+          "title": "Source Url"
+        },
+        "captured_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Timestamp of alert capture or ticket creation if provided by source.",
+          "title": "Captured At"
+        },
+        "ingested_at": {
+          "description": "Timestamp of backend ingestion processing.",
+          "format": "date-time",
+          "title": "Ingested At",
+          "type": "string"
+        },
+        "parser_version": {
+          "default": "1.0",
+          "description": "Parser version.",
+          "title": "Parser Version",
+          "type": "string"
+        },
+        "normalization_version": {
+          "default": "1.0",
+          "description": "Normalization service version.",
+          "title": "Normalization Version",
+          "type": "string"
+        },
+        "raw_content_hash": {
+          "description": "SHA-256 hash of raw input content.",
+          "title": "Raw Content Hash",
+          "type": "string"
+        },
+        "submitted_observable_count": {
+          "default": 0,
+          "description": "Count of submitted observables.",
+          "title": "Submitted Observable Count",
+          "type": "integer"
+        },
+        "extracted_observable_count": {
+          "default": 0,
+          "description": "Count of raw extracted observables.",
+          "title": "Extracted Observable Count",
+          "type": "integer"
+        },
+        "observable_candidates_total": {
+          "default": 0,
+          "description": "Total observable candidates extracted before budget.",
+          "title": "Observable Candidates Total",
+          "type": "integer"
+        },
+        "observable_candidates_processed": {
+          "default": 0,
+          "description": "Observable candidates processed within budget.",
+          "title": "Observable Candidates Processed",
+          "type": "integer"
+        },
+        "observable_candidates_truncated": {
+          "default": 0,
+          "description": "Observable candidates truncated due to budget limit.",
+          "title": "Observable Candidates Truncated",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ingestion_source",
+        "raw_content_hash"
+      ],
+      "title": "IngestionProvenance",
+      "type": "object"
+    },
+    "LLMClaim": {
+      "properties": {
+        "claim_id": {
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "claim_type": {
+          "title": "Claim Type",
+          "type": "string"
+        },
+        "subject": {
+          "title": "Subject",
+          "type": "string"
+        },
+        "relation": {
+          "title": "Relation",
+          "type": "string"
+        },
+        "object": {
+          "title": "Object",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "evidence_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Source"
+        }
+      },
+      "required": [
+        "claim_id",
+        "claim_type",
+        "subject",
+        "relation",
+        "object"
+      ],
+      "title": "LLMClaim",
+      "type": "object"
+    },
+    "MITREMapping": {
+      "properties": {
+        "technique_id": {
+          "title": "Technique Id",
+          "type": "string"
+        },
+        "technique_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Technique Name"
+        },
+        "tactic_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tactic Id"
+        },
+        "tactic_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tactic Name"
+        },
+        "stix_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stix Id"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        }
+      },
+      "required": [
+        "technique_id"
+      ],
+      "title": "MITREMapping",
+      "type": "object"
+    },
+    "NetworkScope": {
+      "description": "Network address scope categorization for IP observables.",
+      "enum": [
+        "public",
+        "private",
+        "loopback",
+        "link_local",
+        "reserved",
+        "documentation",
+        "other"
+      ],
+      "title": "NetworkScope",
+      "type": "string"
+    },
+    "NormalizedObservable": {
+      "description": "Deterministic, validated, and provenance-preserving security observable.",
+      "properties": {
+        "type": {
+          "description": "Observable type: ipv4, ipv6, domain, url, md5, sha1, sha256, cve, attack_technique_id, email.",
+          "title": "Type",
+          "type": "string"
+        },
+        "raw_value": {
+          "description": "Original raw representation before normalization.",
+          "title": "Raw Value",
+          "type": "string"
+        },
+        "normalized_value": {
+          "description": "Canonical refanged representation.",
+          "title": "Normalized Value",
+          "type": "string"
+        },
+        "extraction_source": {
+          "description": "Origin channel or aggregated extraction sources.",
+          "title": "Extraction Source",
+          "type": "string"
+        },
+        "char_span": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Primary character span if extracted from text.",
+          "title": "Char Span"
+        },
+        "confidence": {
+          "default": 1.0,
+          "description": "Extraction and validation confidence.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "validation_status": {
+          "$ref": "#/$defs/ValidationStatus",
+          "default": "valid",
+          "description": "Validation status: valid or invalid."
+        },
+        "normalization_actions": {
+          "description": "Defensive refanging and normalization operations applied.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Normalization Actions",
+          "type": "array"
+        },
+        "network_scope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NetworkScope"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Network scope if observable is an IP address."
+        },
+        "role": {
+          "$ref": "#/$defs/ObservableRole",
+          "default": "INDICATOR",
+          "description": "Semantic role: INDICATOR, DERIVED_INDICATOR, SOURCE_CONTEXT, ATTACK_REFERENCE."
+        },
+        "occurrences": {
+          "description": "All recorded source occurrences for provenance.",
+          "items": {
+            "$ref": "#/$defs/ObservableOccurrence"
+          },
+          "title": "Occurrences",
+          "type": "array"
+        },
+        "tags": {
+          "description": "Aggregated security tags.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "raw_value",
+        "normalized_value",
+        "extraction_source"
+      ],
+      "title": "NormalizedObservable",
+      "type": "object"
+    },
+    "ObservableOccurrence": {
+      "description": "Single provenance occurrence of an observable within raw ticket inputs.",
+      "properties": {
+        "source": {
+          "description": "Extraction origin: raw_text, source_url, analyst_note, or submitted.",
+          "title": "Source",
+          "type": "string"
+        },
+        "raw_value": {
+          "description": "Original verbatim text prior to normalization.",
+          "title": "Raw Value",
+          "type": "string"
+        },
+        "char_span": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Character offset (start, end) if text-extracted.",
+          "title": "Char Span"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        }
+      },
+      "required": [
+        "source",
+        "raw_value"
+      ],
+      "title": "ObservableOccurrence",
+      "type": "object"
+    },
+    "ObservableRole": {
+      "description": "Semantic role of an observable in security analysis.",
+      "enum": [
+        "INDICATOR",
+        "DERIVED_INDICATOR",
+        "SOURCE_CONTEXT",
+        "ATTACK_REFERENCE"
+      ],
+      "title": "ObservableRole",
+      "type": "string"
+    },
+    "QualityStatus": {
+      "description": "Overall outcome of the ticket quality evaluation.",
+      "enum": [
+        "PASS",
+        "PASS_WITH_WARNINGS",
+        "REJECT"
+      ],
+      "title": "QualityStatus",
+      "type": "string"
+    },
+    "RuleFormat": {
+      "enum": [
+        "sigma",
+        "kql"
+      ],
+      "title": "RuleFormat",
+      "type": "string"
+    },
+    "ThreatVerdict": {
+      "enum": [
+        "benign",
+        "suspicious",
+        "malicious",
+        "unknown"
+      ],
+      "title": "ThreatVerdict",
+      "type": "string"
+    },
+    "TicketQualityReport": {
+      "description": "Quality diagnostic report produced by TicketQualityGate.",
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/QualityStatus",
+          "description": "Quality gate decision: PASS, PASS_WITH_WARNINGS, or REJECT."
+        },
+        "quality_score": {
+          "description": "Overall composite diagnostic quality score.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Quality Score",
+          "type": "number"
+        },
+        "completeness_score": {
+          "description": "Input completeness score.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Completeness Score",
+          "type": "number"
+        },
+        "observable_validity_score": {
+          "description": "Ratio of valid observables to candidate observables.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Observable Validity Score",
+          "type": "number"
+        },
+        "content_signal_score": {
+          "description": "Diagnostic narrative signal score.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Content Signal Score",
+          "type": "number"
+        },
+        "provenance_completeness": {
+          "description": "Provenance completeness score.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Provenance Completeness",
+          "type": "number"
+        },
+        "valid_observable_count": {
+          "default": 0,
+          "description": "Number of valid unique observables.",
+          "title": "Valid Observable Count",
+          "type": "integer"
+        },
+        "invalid_observable_count": {
+          "default": 0,
+          "description": "Number of malformed/rejected observables.",
+          "title": "Invalid Observable Count",
+          "type": "integer"
+        },
+        "duplicate_observable_count": {
+          "default": 0,
+          "description": "Number of duplicate occurrences collapsed.",
+          "title": "Duplicate Observable Count",
+          "type": "integer"
+        },
+        "observable_candidates_truncated": {
+          "default": 0,
+          "description": "Observable candidates truncated due to budget limit.",
+          "title": "Observable Candidates Truncated",
+          "type": "integer"
+        },
+        "warnings": {
+          "description": "Non-fatal quality warnings.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "errors": {
+          "description": "Fatal quality errors causing rejection.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Errors",
+          "type": "array"
+        },
+        "rejected_observables": {
+          "description": "Diagnostic records of rejected candidate observables.",
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Rejected Observables",
+          "type": "array"
+        },
+        "quality_gate_passed": {
+          "description": "True if status in (PASS, PASS_WITH_WARNINGS); False if REJECT.",
+          "title": "Quality Gate Passed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status",
+        "quality_score",
+        "completeness_score",
+        "observable_validity_score",
+        "content_signal_score",
+        "provenance_completeness",
+        "quality_gate_passed"
+      ],
+      "title": "TicketQualityReport",
+      "type": "object"
+    },
+    "TicketSeverity": {
+      "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "title": "TicketSeverity",
+      "type": "string"
+    },
+    "ValidationStatus": {
+      "description": "Validation outcome for an individual extracted observable.",
+      "enum": [
+        "valid",
+        "invalid"
+      ],
+      "title": "ValidationStatus",
+      "type": "string"
+    },
+    "VerificationResult": {
+      "properties": {
+        "claim_id": {
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "support_score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Support Score",
+          "type": "number"
+        },
+        "status": {
+          "$ref": "#/$defs/VerificationStatus"
+        },
+        "verifier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verifier"
+        },
+        "explanation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Explanation"
+        }
+      },
+      "required": [
+        "claim_id",
+        "support_score",
+        "status"
+      ],
+      "title": "VerificationResult",
+      "type": "object"
+    },
+    "VerificationStatus": {
+      "enum": [
+        "supported",
+        "refuted",
+        "conflicting",
+        "unverifiable"
+      ],
+      "title": "VerificationStatus",
+      "type": "string"
+    }
+  },
+  "description": "Enriched, runtime-safe SecurityTicket with grounded evidence, entities, and ATT&CK references.\n\nInherits from NormalizedSecurityTicket to preserve all ST-1 fields while establishing\npre-retrieval grounding contracts.",
+  "properties": {
+    "ticket_id": {
+      "title": "Ticket Id",
+      "type": "string"
+    },
+    "ingestion_source": {
+      "default": "browser_extension",
+      "title": "Ingestion Source",
+      "type": "string"
+    },
+    "created_at": {
+      "description": "Historical alias retained for backward compatibility.",
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "telemetry": {
+      "$ref": "#/$defs/BrowserTelemetry"
+    },
+    "iocs": {
+      "items": {
+        "$ref": "#/$defs/IOCItem"
+      },
+      "title": "Iocs",
+      "type": "array"
+    },
+    "cti_matches": {
+      "items": {
+        "$ref": "#/$defs/CTIMatch"
+      },
+      "title": "Cti Matches",
+      "type": "array"
+    },
+    "mitre_mapping": {
+      "items": {
+        "$ref": "#/$defs/MITREMapping"
+      },
+      "title": "Mitre Mapping",
+      "type": "array"
+    },
+    "evidence_scores": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Evidence Scores",
+      "type": "object"
+    },
+    "llm_claims": {
+      "items": {
+        "$ref": "#/$defs/LLMClaim"
+      },
+      "title": "Llm Claims",
+      "type": "array"
+    },
+    "verification_results": {
+      "items": {
+        "$ref": "#/$defs/VerificationResult"
+      },
+      "title": "Verification Results",
+      "type": "array"
+    },
+    "graph_reasoning_score": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Graph Reasoning Score"
+    },
+    "reasoning_paths": {
+      "items": {
+        "$ref": "#/$defs/GraphReasoningPath"
+      },
+      "title": "Reasoning Paths",
+      "type": "array"
+    },
+    "final_confidence": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Final Confidence"
+    },
+    "verdict": {
+      "$ref": "#/$defs/ThreatVerdict",
+      "default": "unknown"
+    },
+    "severity": {
+      "$ref": "#/$defs/TicketSeverity",
+      "default": "info"
+    },
+    "generated_rules": {
+      "items": {
+        "$ref": "#/$defs/DetectionRule"
+      },
+      "title": "Generated Rules",
+      "type": "array"
+    },
+    "recommendation": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Recommendation"
+    },
+    "title": {
+      "default": "",
+      "description": "Sanitized ticket headline or page title.",
+      "title": "Title",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "description": "Sanitized security narrative context.",
+      "title": "Description",
+      "type": "string"
+    },
+    "source_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Normalized source URL.",
+      "title": "Source Url"
+    },
+    "source_domain": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Derived source FQDN domain.",
+      "title": "Source Domain"
+    },
+    "analyst_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Sanitized analyst notes.",
+      "title": "Analyst Note"
+    },
+    "captured_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Source/event capture timestamp if provided by upstream source.",
+      "title": "Captured At"
+    },
+    "ingested_at": {
+      "description": "Timestamp of backend ingestion processing.",
+      "format": "date-time",
+      "title": "Ingested At",
+      "type": "string"
+    },
+    "observables": {
+      "description": "Validated, deduplicated observables.",
+      "items": {
+        "$ref": "#/$defs/NormalizedObservable"
+      },
+      "title": "Observables",
+      "type": "array"
+    },
+    "quality": {
+      "$ref": "#/$defs/TicketQualityReport",
+      "description": "Diagnostic quality report from TicketQualityGate."
+    },
+    "ingestion_provenance": {
+      "$ref": "#/$defs/IngestionProvenance",
+      "description": "Ingestion provenance record."
+    },
+    "normalization_metadata": {
+      "additionalProperties": true,
+      "description": "Metadata including content trust tags and counters.",
+      "title": "Normalization Metadata",
+      "type": "object"
+    },
+    "grounded_evidence": {
+      "description": "Grounded runtime-safe evidence records.",
+      "items": {
+        "$ref": "#/$defs/GroundedEvidenceReference"
+      },
+      "title": "Grounded Evidence",
+      "type": "array"
+    },
+    "grounded_entities": {
+      "description": "Grounded canonical entities.",
+      "items": {
+        "$ref": "#/$defs/GroundedEntity"
+      },
+      "title": "Grounded Entities",
+      "type": "array"
+    },
+    "grounded_attacks": {
+      "description": "Grounded ATT&CK reference objects.",
+      "items": {
+        "$ref": "#/$defs/AttackGrounding"
+      },
+      "title": "Grounded Attacks",
+      "type": "array"
+    },
+    "enrichment_provenance": {
+      "$ref": "#/$defs/EnrichmentProvenance",
+      "description": "Enrichment provenance record."
+    },
+    "enrichment_quality": {
+      "$ref": "#/$defs/EnrichmentQualityReport",
+      "description": "Enrichment diagnostic quality report."
+    },
+    "enrichment_hash": {
+      "default": "",
+      "description": "Deterministic SHA-256 content hash excluding volatile timestamps.",
+      "title": "Enrichment Hash",
+      "type": "string"
+    }
+  },
+  "required": [
+    "ticket_id",
+    "quality",
+    "ingestion_provenance",
+    "enrichment_provenance",
+    "enrichment_quality"
+  ],
+  "title": "EnrichedSecurityTicket",
+  "type": "object"
+}

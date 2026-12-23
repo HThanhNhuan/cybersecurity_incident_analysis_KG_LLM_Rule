@@ -1,0 +1,129 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "844f9bfcbf183a12bfd5330c3844515200d924942ad0f830bb463c73d03fa712",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'command_line' incompatible with 'process_creation'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['6ab82a41-2d3a-5423-8e16-4b50f18f622d']).",
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "attempted_repairs": [
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "command_line"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "6ab82a41-2d3a-5423-8e16-4b50f18f622d"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "rejected_repairs": [],
+  "rolled_back_repairs": [],
+  "repairs": [
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "command_line"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "6ab82a41-2d3a-5423-8e16-4b50f18f622d"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "62d059b6c0f0f6ca815ba781c65c2a6f386d440fcb4af0995dd08107206a86c7",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'command_line' incompatible with 'process_creation'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ],
+    "incident_applicable": false
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-LLM-001",
+    "evidence_bundle_id": "67bb31075a211fcbd4bf4919eb93b602",
+    "title": "Detect Base64 Encoded Shell Commands via Pipe",
+    "detection_objective": "Identify execution of base64 encoded commands piped into a Unix shell to evade monitoring.",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "process_creation",
+      "product": "linux",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "6ab82a41-2d3a-5423-8e16-4b50f18f622d"
+      ]
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "command_line",
+        "operator": "regex",
+        "value": "base64\\s+\\w.*\\|\\s*(bash|sh|zsh)",
+        "evidence_ids": [
+          "6ab82a41-2d3a-5423-8e16-4b50f18f622d"
+        ],
+        "rationale": "Matches command lines that include a base64 decoding operation piped into a Unix shell."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1",
+    "rationale": "The detection focuses on Linux processes that receive base64 encoded input piped into a shell, a common obfuscation technique used to bypass command\u2011line monitoring.",
+    "evidence_ids": [
+      "6ab82a41-2d3a-5423-8e16-4b50f18f622d"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.8,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "Adversaries may use alternative encodings or non\u2011base64 obfuscation to avoid detection."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

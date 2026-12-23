@@ -1,0 +1,189 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "0c3eea203b7988691b1dfc56eb3f1ffb0784542f2c0340988417adccc641fe69",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'process.name' incompatible with 'process_creation'."
+      },
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_2",
+        "reason": "Field 'process.command_line' incompatible with 'process_creation'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "attempted_repairs": [
+    {
+      "type": "DROP_UNKNOWN_FIELD_COMPONENT",
+      "target": "sel_1",
+      "before": "process.name equals rundll32.exe",
+      "after": null,
+      "basis": "field not in authoritative required_fields",
+      "condition_before": "sel_1 and sel_2",
+      "condition_after": "sel_2",
+      "weakens_detection": true
+    },
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "process.name",
+        "process.command_line"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    }
+  ],
+  "rejected_repairs": [],
+  "rolled_back_repairs": [
+    {
+      "type": "DROP_UNKNOWN_FIELD_COMPONENT",
+      "target": "sel_1",
+      "before": "process.name equals rundll32.exe",
+      "after": null,
+      "basis": "field not in authoritative required_fields",
+      "condition_before": "sel_1 and sel_2",
+      "condition_after": "sel_2",
+      "weakens_detection": true
+    },
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "process.name",
+        "process.command_line"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "ROLLBACK_SEMANTIC_PRESERVATION_GUARD",
+      "target": "selection_conditions/filters/citations",
+      "basis": "partial predicate deletion, broadening, or lexical citation reassignment blocked"
+    }
+  ],
+  "repairs": [],
+  "post_revision": {
+    "draft_sha256": "0c3eea203b7988691b1dfc56eb3f1ffb0784542f2c0340988417adccc641fe69",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'process.name' incompatible with 'process_creation'."
+      },
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_2",
+        "reason": "Field 'process.command_line' incompatible with 'process_creation'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ],
+    "incident_applicable": false
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-RC1-GEN-001",
+    "evidence_bundle_id": "a47d2798dd620defc2ea3f86c7266dc2",
+    "title": "Detect Rundll32 Abuse with /s Argument",
+    "detection_objective": "Detect adversary execution of rundll32.exe with suspicious /s argument for proxy execution",
+    "attack_techniques": [
+      {
+        "attack_id": "T1218.011",
+        "technique_name": "Rundll32",
+        "subtechnique": true,
+        "parent_technique_id": "T1218",
+        "evidence_ids": [
+          "831e4f66-5f84-553f-a5ce-b09e9a4aeded",
+          "1250fdec-1917-5b7c-9a94-3111b627a8bc",
+          "cae807a6-7457-5936-9991-a8b7dbea3b72"
+        ],
+        "revoked": false,
+        "deprecated": false
+      },
+      {
+        "attack_id": "T1129",
+        "technique_name": "Shared Modules",
+        "subtechnique": false,
+        "parent_technique_id": null,
+        "evidence_ids": [
+          "831e4f66-5f84-553f-a5ce-b09e9a4aeded"
+        ],
+        "revoked": false,
+        "deprecated": false
+      }
+    ],
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "831e4f66-5f84-553f-a5ce-b09e9a4aeded",
+        "1250fdec-1917-5b7c-9a94-3111b627a8bc",
+        "cae807a6-7457-5936-9991-a8b7dbea3b72"
+      ]
+    },
+    "required_fields": [
+      "process.name",
+      "process.command_line"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "process.name",
+        "operator": "equals",
+        "value": "rundll32.exe",
+        "evidence_ids": [
+          "831e4f66-5f84-553f-a5ce-b09e9a4aeded"
+        ],
+        "rationale": "Identify rundll32 process execution"
+      },
+      {
+        "selection_id": "sel_2",
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "/s malicious.dll",
+        "evidence_ids": [
+          "1250fdec-1917-5b7c-9a94-3111b627a8bc"
+        ],
+        "rationale": "Detect suspicious /s argument indicating proxy execution"
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1 and sel_2",
+    "rationale": "Rundll32 is a known proxy execution technique (T1218.011). The presence of the /s argument with a DLL indicates an attempt to execute code via rundll32, as documented in ATT&CK. Combining the process name and command line filters yields a focused detection for this adversary behavior.",
+    "evidence_ids": [
+      "831e4f66-5f84-553f-a5ce-b09e9a4aeded",
+      "1250fdec-1917-5b7c-9a94-3111b627a8bc",
+      "cae807a6-7457-5936-9991-a8b7dbea3b72"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.85,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "Adversaries may overwrite the command line in process memory (Process Argument Spoofing) to evade detection."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

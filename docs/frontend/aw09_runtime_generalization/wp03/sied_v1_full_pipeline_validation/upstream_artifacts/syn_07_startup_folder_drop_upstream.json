@@ -1,0 +1,354 @@
+{
+  "case_id": "syn_07_startup_folder_drop",
+  "st1": {
+    "ticket_id": "b5cfa25b-61d7-59b6-83de-cd8e9721e4e2",
+    "ingestion_source": "alert_replay",
+    "created_at": "2026-12-06T07:03:42.881587Z",
+    "telemetry": {
+      "url": null,
+      "domain": null,
+      "page_title": "Startup Folder Persistence File Drop",
+      "page_context": "Inert synthetic scenario: script engine dropping payload into Windows Startup folder.\nSysmon file_event observed Image = \"C:\\Windows\\System32\\wscript.exe\" and TargetFilename = \"C:\\Users\\alice\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\updater.vbs\"\nSysmon file_event observed Image = \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" and TargetFilename = \"C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\sync.bat\"",
+      "referrer": null,
+      "user_agent": null
+    },
+    "iocs": [
+      {
+        "type": "other",
+        "value": "C:\\Windows\\System32\\wscript.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "C:\\Users\\alice\\AppData\\Roaming\\Microsoft\\Windows\\Start",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "C:\\ProgramData\\Microsoft\\Windows\\Start",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "updater.vbs",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": [
+          "strict_file_extension"
+        ]
+      },
+      {
+        "type": "other",
+        "value": "sync.bat",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": [
+          "strict_file_extension"
+        ]
+      }
+    ],
+    "cti_matches": [],
+    "mitre_mapping": [],
+    "evidence_scores": {},
+    "llm_claims": [],
+    "verification_results": [],
+    "graph_reasoning_score": null,
+    "reasoning_paths": [],
+    "final_confidence": null,
+    "verdict": "unknown",
+    "severity": "info",
+    "generated_rules": [],
+    "recommendation": null,
+    "title": "Startup Folder Persistence File Drop",
+    "description": "Inert synthetic scenario: script engine dropping payload into Windows Startup folder.\nSysmon file_event observed Image = \"C:\\Windows\\System32\\wscript.exe\" and TargetFilename = \"C:\\Users\\alice\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\updater.vbs\"\nSysmon file_event observed Image = \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" and TargetFilename = \"C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\sync.bat\"",
+    "source_url": null,
+    "source_domain": null,
+    "analyst_note": "",
+    "captured_at": null,
+    "ingested_at": "2026-12-06T07:03:42.881587Z",
+    "observables": [
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Windows\\System32\\wscript.exe",
+        "normalized_value": "C:\\Windows\\System32\\wscript.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          122,
+          153
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Windows\\System32\\wscript.exe",
+            "char_span": [
+              122,
+              153
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Users\\alice\\AppData\\Roaming\\Microsoft\\Windows\\Start",
+        "normalized_value": "C:\\Users\\alice\\AppData\\Roaming\\Microsoft\\Windows\\Start",
+        "extraction_source": "raw_text",
+        "char_span": [
+          177,
+          231
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Users\\alice\\AppData\\Roaming\\Microsoft\\Windows\\Start",
+            "char_span": [
+              177,
+              231
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "normalized_value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          303,
+          360
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "char_span": [
+              303,
+              360
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "file_path",
+        "raw_value": "C:\\ProgramData\\Microsoft\\Windows\\Start",
+        "normalized_value": "C:\\ProgramData\\Microsoft\\Windows\\Start",
+        "extraction_source": "raw_text",
+        "char_span": [
+          384,
+          422
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\ProgramData\\Microsoft\\Windows\\Start",
+            "char_span": [
+              384,
+              422
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "executable_name",
+        "raw_value": "updater.vbs",
+        "normalized_value": "updater.vbs",
+        "extraction_source": "raw_text",
+        "char_span": [
+          254,
+          265
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "updater.vbs",
+            "char_span": [
+              254,
+              265
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": [
+          "strict_file_extension"
+        ]
+      },
+      {
+        "type": "executable_name",
+        "raw_value": "sync.bat",
+        "normalized_value": "sync.bat",
+        "extraction_source": "raw_text",
+        "char_span": [
+          445,
+          453
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "sync.bat",
+            "char_span": [
+              445,
+              453
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": [
+          "strict_file_extension"
+        ]
+      }
+    ],
+    "quality": {
+      "status": "PASS",
+      "quality_score": 0.9175,
+      "completeness_score": 0.85,
+      "observable_validity_score": 1.0,
+      "content_signal_score": 1.0,
+      "provenance_completeness": 0.7,
+      "valid_observable_count": 6,
+      "invalid_observable_count": 0,
+      "duplicate_observable_count": 0,
+      "observable_candidates_truncated": 0,
+      "pre_extraction_truncation_count": 0,
+      "warnings": [],
+      "errors": [],
+      "rejected_observables": [],
+      "quality_gate_passed": true
+    },
+    "ingestion_provenance": {
+      "ingestion_source": "alert_replay",
+      "source_url": null,
+      "captured_at": null,
+      "ingested_at": "2026-12-06T07:03:42.881587Z",
+      "parser_version": "1.0",
+      "normalization_version": "1.0",
+      "raw_content_hash": "09e2d5ba3786a59a55030835843dfbd52fb17f268a5680b13f9e292737034477",
+      "submitted_observable_count": 0,
+      "extracted_observable_count": 6,
+      "observable_candidates_total": 6,
+      "observable_candidates_processed": 6,
+      "observable_candidates_truncated": 0,
+      "raw_text_extraction_truncated": false,
+      "analyst_note_extraction_truncated": false,
+      "submitted_observables_truncated": 0,
+      "pre_extraction_truncation_count": 0
+    },
+    "normalization_metadata": {
+      "content_trust": "untrusted_external_text",
+      "config_hash": "4114635f40fd637f57afb9d22fef34f3604b905298c2c8c835bad944aca11463",
+      "duplicate_observables_collapsed": 0,
+      "rejected_observables_count": 0,
+      "refanged_observables_count": 0,
+      "normalized_observables_with_actions_count": 6,
+      "observable_candidates_total": 6,
+      "observable_candidates_processed": 6,
+      "observable_candidates_truncated": 0,
+      "raw_text_extraction_truncated": false,
+      "analyst_note_extraction_truncated": false,
+      "submitted_observables_truncated": 0,
+      "pre_extraction_truncation_count": 0
+    }
+  },
+  "st2_summary": {
+    "grounded_evidence": 0,
+    "grounded_entities": 0,
+    "grounded_attacks": 0
+  },
+  "retrieval_rrf_ids": [
+    "eb1dc8cc-094f-562b-a5b5-6fae6be0061d",
+    "3846bbe5-6af6-53c2-968c-f230bd8b23bd",
+    "6d2c0450-d497-503a-a708-8fc1fc4e9caa",
+    "6178bf1a-4932-5e68-a4c1-bedc11290a08",
+    "62b11496-4dc8-5eba-ab12-5d800c49bc1e",
+    "d223ddb8-1f16-584d-9944-768c2f07251a",
+    "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8",
+    "dea18e59-fc39-5724-ab16-ff9750ba662a",
+    "dae00438-dcc7-5105-b04d-0698bc72e959",
+    "d49d27d1-4210-53da-a105-2e7bf6d6db8f"
+  ],
+  "fusion_m2_ids": [
+    "eb1dc8cc-094f-562b-a5b5-6fae6be0061d",
+    "3846bbe5-6af6-53c2-968c-f230bd8b23bd",
+    "6d2c0450-d497-503a-a708-8fc1fc4e9caa",
+    "6178bf1a-4932-5e68-a4c1-bedc11290a08",
+    "62b11496-4dc8-5eba-ab12-5d800c49bc1e",
+    "d223ddb8-1f16-584d-9944-768c2f07251a",
+    "dea18e59-fc39-5724-ab16-ff9750ba662a",
+    "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8",
+    "dae00438-dcc7-5105-b04d-0698bc72e959",
+    "d49d27d1-4210-53da-a105-2e7bf6d6db8f"
+  ],
+  "fusion_m3_ids": [
+    "eb1dc8cc-094f-562b-a5b5-6fae6be0061d",
+    "3846bbe5-6af6-53c2-968c-f230bd8b23bd",
+    "6d2c0450-d497-503a-a708-8fc1fc4e9caa",
+    "6178bf1a-4932-5e68-a4c1-bedc11290a08",
+    "62b11496-4dc8-5eba-ab12-5d800c49bc1e",
+    "d223ddb8-1f16-584d-9944-768c2f07251a",
+    "dea18e59-fc39-5724-ab16-ff9750ba662a",
+    "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8",
+    "dae00438-dcc7-5105-b04d-0698bc72e959",
+    "d49d27d1-4210-53da-a105-2e7bf6d6db8f"
+  ]
+}

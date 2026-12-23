@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 228.599,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-08-M2\\raw_ollama_http_response.json",
+  "raw_content": "{\n  \"title\": \"Outbound Connection to Suspicious IP on Port 4444\",\n  \"detection_objective\": \"Identify network connections initiated by a host to an external IP address that may indicate command-and-control activity.\",\n  \"log_source\": {\n    \"category\": \"network_connection\",\n    \"product\": null,\n    \"service\": null,\n    \"dataset\": null,\n    \"source_evidence_ids\": [\n      \"2e22fbb4-e417-5c05-b396-b9c65d2d6283\"\n    ]\n  },\n  \"rationale\": \"The ticket describes an outbound connection to 192.168.1.50:4444. Evidence 2e22fbb4 describes the telemetry for network connection creation, and evidence 4cf697f1 captures an analytic that flags outbound C2 connections. By detecting the specific IP and port, the rule can flag potential C2 activity.\",\n  \"required_fields\": [\n    \"destination.ip\",\n    \"destination.port\"\n  ],\n  \"selection_conditions\": [\n    {\n      \"selection_id\": \"sel_1\",\n      \"field\": \"destination.ip\",\n      \"value\": \"192.168.1.50\",\n      \"evidence_ids\": [\n        \"2e22fbb4-e417-5c05-b396-b9c65d2d6283\"\n      ],\n      \"operator\": \"equals\",\n      \"rationale\": \"Matches the destination IP reported in the ticket.\"\n    },\n    {\n      \"selection_id\": \"sel_2\",\n      \"field\": \"destination.port\",\n      \"value\": \"4444\",\n      \"evidence_ids\": [\n        \"2e22fbb4-e417-5c05-b396-b9c65d2d6283\"\n      ],\n      \"operator\": \"equals\",\n      \"rationale\": \"Matches the destination port reported in the ticket.\"\n    }\n  ],\n  \"filters\": [],\n  \"condition\": \"sel_1 and sel_2\",\n  \"model_confidence\": 0.8,\n  \"limitations\": [\n    \"Detection relies solely on network connection telemetry; absence of process context may cause missed lateral movement or execution-based C2 channels.\"\n  ]\n}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 3220,
+  "eval_count": 2062,
+  "load_duration_ns": 3883300,
+  "prompt_eval_duration_ns": 268204000,
+  "eval_duration_ns": 228270223000,
+  "total_duration_ns": 228576851500,
+  "generation_tokens_per_second": 9.0332
+}

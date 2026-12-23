@@ -1,0 +1,203 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "7c872e90e75eb47b0da691aa23d82e18b521486048ce63e963e0466a0af9ce67",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'dest_ip' incompatible with ''."
+      },
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_2",
+        "reason": "Field 'payload' incompatible with ''."
+      },
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_3",
+        "reason": "Field 'connection_signature' incompatible with ''."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['4cf697f1-1787-5da9-930e-006dd8c7c546', '56325194-0dc2-5768-9339-040b60bd4a24', '850021ee-995f-553b-ba1f-f9743381e122']).",
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Log source missing identifying telemetry fields (category, product, service, or dataset).",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "attempted_repairs": [
+    {
+      "type": "DROP_UNKNOWN_FIELD_COMPONENT",
+      "target": "sel_1",
+      "before": "dest_ip equals 198.51.100.42",
+      "after": null,
+      "basis": "field not in authoritative required_fields",
+      "condition_before": "sel_1 or sel_2 or sel_3",
+      "condition_after": "sel_2 or sel_3",
+      "weakens_detection": true
+    },
+    {
+      "type": "DROP_UNKNOWN_FIELD_COMPONENT",
+      "target": "sel_2",
+      "before": "payload regex .*",
+      "after": null,
+      "basis": "field not in authoritative required_fields",
+      "condition_before": "sel_2 or sel_3",
+      "condition_after": "sel_3",
+      "weakens_detection": true
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "850021ee-995f-553b-ba1f-f9743381e122",
+        "4cf697f1-1787-5da9-930e-006dd8c7c546",
+        "56325194-0dc2-5768-9339-040b60bd4a24"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "rejected_repairs": [],
+  "rolled_back_repairs": [
+    {
+      "type": "DROP_UNKNOWN_FIELD_COMPONENT",
+      "target": "sel_1",
+      "before": "dest_ip equals 198.51.100.42",
+      "after": null,
+      "basis": "field not in authoritative required_fields",
+      "condition_before": "sel_1 or sel_2 or sel_3",
+      "condition_after": "sel_2 or sel_3",
+      "weakens_detection": true
+    },
+    {
+      "type": "DROP_UNKNOWN_FIELD_COMPONENT",
+      "target": "sel_2",
+      "before": "payload regex .*",
+      "after": null,
+      "basis": "field not in authoritative required_fields",
+      "condition_before": "sel_2 or sel_3",
+      "condition_after": "sel_3",
+      "weakens_detection": true
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "850021ee-995f-553b-ba1f-f9743381e122",
+        "4cf697f1-1787-5da9-930e-006dd8c7c546",
+        "56325194-0dc2-5768-9339-040b60bd4a24"
+      ],
+      "basis": "set union of component citations"
+    },
+    {
+      "type": "ROLLBACK_SEMANTIC_PRESERVATION_GUARD",
+      "target": "selection_conditions/filters/citations",
+      "basis": "partial predicate deletion, broadening, or lexical citation reassignment blocked"
+    }
+  ],
+  "repairs": [],
+  "post_revision": {
+    "draft_sha256": "7c872e90e75eb47b0da691aa23d82e18b521486048ce63e963e0466a0af9ce67",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'dest_ip' incompatible with ''."
+      },
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_2",
+        "reason": "Field 'payload' incompatible with ''."
+      },
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_3",
+        "reason": "Field 'connection_signature' incompatible with ''."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['4cf697f1-1787-5da9-930e-006dd8c7c546', '56325194-0dc2-5768-9339-040b60bd4a24', '850021ee-995f-553b-ba1f-f9743381e122']).",
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Log source missing identifying telemetry fields (category, product, service, or dataset).",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ],
+    "incident_applicable": false
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-LIVE-NET-001",
+    "evidence_bundle_id": "0b43dc8bc42879be294f4fec1a03ca1a",
+    "title": "Outbound C2 Connection Detection",
+    "detection_objective": "Detect anomalous outbound C2 traffic",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "",
+      "product": null,
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "4cf697f1-1787-5da9-930e-006dd8c7c546",
+        "56325194-0dc2-5768-9339-040b60bd4a24",
+        "850021ee-995f-553b-ba1f-f9743381e122"
+      ]
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "dest_ip",
+        "operator": "equals",
+        "value": "198.51.100.42",
+        "evidence_ids": [
+          "4cf697f1-1787-5da9-930e-006dd8c7c546"
+        ],
+        "rationale": "Outbound connection to known C2 IP"
+      },
+      {
+        "selection_id": "sel_2",
+        "field": "payload",
+        "operator": "regex",
+        "value": ".*",
+        "evidence_ids": [
+          "56325194-0dc2-5768-9339-040b60bd4a24"
+        ],
+        "rationale": "Anomalous payload sizes and patterns from non-networking processes"
+      },
+      {
+        "selection_id": "sel_3",
+        "field": "connection_signature",
+        "operator": "contains",
+        "value": "obfuscated",
+        "evidence_ids": [
+          "850021ee-995f-553b-ba1f-f9743381e122"
+        ],
+        "rationale": "Obfuscated C2 traffic detected"
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1 or sel_2 or sel_3",
+    "rationale": "Rule triggers when any of the evidence-based conditions for outbound C2 traffic are met.",
+    "evidence_ids": [],
+    "confidence": 0.0,
+    "model_confidence": 0.8,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May miss C2 traffic that uses standard ports or non-obfuscated traffic"
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

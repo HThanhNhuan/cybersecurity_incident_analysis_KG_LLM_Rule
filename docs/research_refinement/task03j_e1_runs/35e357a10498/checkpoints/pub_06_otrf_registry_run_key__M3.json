@@ -1,0 +1,120 @@
+{
+  "manifest_sha256": "35e357a10498987c76c7b72d06663d09777abaf5628bae6ee43b541c30bdc571",
+  "methodology_version": "task03j_e1_brgdg_v1",
+  "case_id": "pub_06_otrf_registry_run_key",
+  "config": "M3",
+  "batch_id": "batch_01",
+  "request_sha256": "33e211a4ad8274a5611d152e4129db1fee581395b5b64d1e7242cab0420efa96",
+  "canonical_registry_sha256": "39d73d075a41d6da4ea6b9f07e8cfeafce0c72941b78f787512573d2f8de3781",
+  "alias_map_sha256": "a2027c2539d5b110ef8b3cddfe12747f24bdae896e08e8e8261212f8a94d5800",
+  "requirement_bundle_sha256": "43b9145ba720bd8472f60ffeaa0c777354412bd911f75359f7154ab2301dc377",
+  "response_sha256": "3b2f597fe03c249a9ddd32d5e6c1950ecad08fde51cb3a9ac15e7afec7f613e0",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "terminal_outcome": "BEHAVIORAL_REJECTION",
+  "result": {
+    "methodology_version": "task03j_e1_brgdg_v1",
+    "overall_status": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "terminal_outcome": "BEHAVIORAL_REJECTION",
+    "failure_category": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_e1_brgdg_v1",
+      "c0_accepted": true,
+      "verified_structural_coverage": false,
+      "verified_evidence_support": false,
+      "original_incident_coverage": "PARTIAL_REDUCED_SCOPE",
+      "generated_objective_consistency": "CONSISTENT",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_PENDING_REVIEW",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01"
+      ],
+      "parent_path_only_requirement_ids": [
+        "REQ_02"
+      ],
+      "unresolved_model_requirement_ids": [
+        "REQ_02"
+      ],
+      "resolved_reference_ids": [
+        "relationship--04558d61-aa04-46b5-a65f-921011ac9621",
+        "relationship--0500bac5-bc50-4529-ae5f-b4e1a85fa7d7",
+        "relationship--1215a807-77b4-465e-9c82-c4f023e668da",
+        "relationship--384c75e4-04e7-4ff8-9da6-0c8a03cb7a61",
+        "relationship--6809f70c-63a2-415d-8c64-66784fd80caf",
+        "relationship--6cc7fc62-740a-47c4-988c-bdd9c5880c3f",
+        "relationship--75b383eb-5483-4c44-a721-ee1cffa6edb7",
+        "relationship--82826722-4278-438e-a8d0-5bd9fd117b2b",
+        "relationship--a307922f-1cd2-4f95-aaa4-dcd40a8fcaab",
+        "relationship--bad90106-a150-4d76-b39f-f35aab4ac766",
+        "relationship--cb3117b7-3679-424d-bfb4-b28699cbba02",
+        "relationship--df05fecd-1eee-4139-8090-794a3310b478"
+      ],
+      "violations": [
+        "MISSING_MODEL_GLOBAL_REQUIREMENT:REQ_02"
+      ],
+      "scope_diagnostics": [
+        "EXPLICIT_UNSUPPORTED_REQUIREMENT_EMPTY_CLAIM:REQ_02",
+        "MODEL_REQUIREMENT_UNRESOLVED:REQ_02",
+        "PARENT_PATH_REDUCED_SCOPE:REQ_02:HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater"
+      ]
+    },
+    "sigma_yaml": null,
+    "final_spec_dict": {
+      "ticket_id": "pub_06_otrf_registry_run_key",
+      "evidence_bundle_id": "task03je1_pub_06_otrf_registry_run_key",
+      "title": "Registry Run Key Persistence via PowerShell",
+      "detection_objective": "Detect registry event where powershell.exe writes to HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "log_source": {
+        "category": "registry_event",
+        "product": "windows"
+      },
+      "required_fields": [
+        "Image",
+        "TargetObject"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "beh_7c764b508c32",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\powershell.exe",
+          "evidence_ids": [
+            "obs-pub06_gen_01",
+            "relationship--82826722-4278-438e-a8d0-5bd9fd117b2b"
+          ]
+        },
+        {
+          "selection_id": "beh_a5d4d3e2824a",
+          "field": "TargetObject",
+          "operator": "contains",
+          "value": "\\CurrentVersion\\Run",
+          "evidence_ids": [
+            "obs-pub06_gen_01",
+            "relationship--384c75e4-04e7-4ff8-9da6-0c8a03cb7a61"
+          ]
+        }
+      ],
+      "condition": "(beh_7c764b508c32 and beh_a5d4d3e2824a)",
+      "evidence_ids": [
+        "obs-pub06_gen_01",
+        "relationship--384c75e4-04e7-4ff8-9da6-0c8a03cb7a61",
+        "relationship--82826722-4278-438e-a8d0-5bd9fd117b2b"
+      ],
+      "validated_confidence": 0.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ]
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [
+      "MISSING_MODEL_GLOBAL_REQUIREMENT:REQ_02"
+    ],
+    "generated_objective": "Detect registry event where powershell.exe writes to HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
+  }
+}

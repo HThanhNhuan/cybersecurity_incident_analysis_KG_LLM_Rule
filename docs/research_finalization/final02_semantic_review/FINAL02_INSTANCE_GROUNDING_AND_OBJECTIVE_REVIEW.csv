@@ -1,0 +1,58 @@
+config,case_id,group_id,c0_accepted,generated_objective_consistency,detection_objective_text,compiled_predicate_count,observed_evidence_citations,reference_evidence_citations,ungrounded_evidence_ids,instance_evidence_grounding,instance_objective_consistency,sel_flat_only,sel_both,comp_flat_only,comp_both,researcher_acceptance
+D-A,pub_01_otrf_bitsadmin_download,G01,True,CONSISTENT,Detect process_creation activity matching bitsadmin.exe and transfer.,2,2,2,NONE,SATISFIED,SATISFIED,2,0,2,0,PENDING_RESEARCHER_REVIEW
+D-G,pub_01_otrf_bitsadmin_download,G01,True,CONSISTENT,Detect process_creation activity matching bitsadmin.exe and transfer.,2,2,2,NONE,SATISFIED,SATISFIED,1,1,1,1,PENDING_RESEARCHER_REVIEW
+D-A,pub_02_otrf_netsh_firewall,G02,True,CONSISTENT,Detect process_creation activity matching netsh.exe and advfirewall firewall.,2,2,2,NONE,SATISFIED,SATISFIED,2,0,2,0,PENDING_RESEARCHER_REVIEW
+D-G,pub_02_otrf_netsh_firewall,G02,True,CONSISTENT,Detect process_creation activity matching netsh.exe and advfirewall firewall.,2,2,2,NONE,SATISFIED,SATISFIED,1,1,1,1,PENDING_RESEARCHER_REVIEW
+D-A,pub_03_otrf_esentutl_sam_copy,G04,True,CONSISTENT,Detect process_creation activity matching esentutl.exe and /d.,2,2,2,NONE,SATISFIED,SATISFIED,2,0,2,0,PENDING_RESEARCHER_REVIEW
+D-G,pub_03_otrf_esentutl_sam_copy,G04,True,CONSISTENT,Detect process_creation activity matching esentutl.exe and /d.,2,2,2,NONE,SATISFIED,SATISFIED,2,0,2,0,PENDING_RESEARCHER_REVIEW
+D-A,pub_05_splunk_schtasks,G06,True,CONSISTENT,Detect process_creation activity matching schtasks.exe and /create.,2,2,2,NONE,SATISFIED,SATISFIED,2,0,2,0,PENDING_RESEARCHER_REVIEW
+D-G,pub_05_splunk_schtasks,G06,True,CONSISTENT,Detect process_creation activity matching schtasks.exe and /create.,2,2,2,NONE,SATISFIED,SATISFIED,2,0,2,0,PENDING_RESEARCHER_REVIEW
+D-A,pub_06_otrf_registry_run_key,G07,True,CONSISTENT,Detect registry_event activity matching powershell.exe and \CurrentVersion\Run.,2,2,2,NONE,SATISFIED,SATISFIED,2,0,2,0,PENDING_RESEARCHER_REVIEW
+D-G,pub_06_otrf_registry_run_key,G07,True,CONSISTENT,Detect registry_event activity matching powershell.exe and \CurrentVersion\Run.,2,2,2,NONE,SATISFIED,SATISFIED,1,1,1,1,PENDING_RESEARCHER_REVIEW
+D-A,pub_07_splunk_encoded_powershell,G08,True,CONSISTENT,Detect process_creation activity matching powershell.exe and -exec and -enc and exec bypass.,4,4,4,NONE,SATISFIED,SATISFIED,4,0,4,0,PENDING_RESEARCHER_REVIEW
+D-G,pub_07_splunk_encoded_powershell,G08,True,CONSISTENT,Detect process_creation activity matching powershell.exe and -exec and -enc and exec bypass.,4,4,4,NONE,SATISFIED,SATISFIED,3,1,3,1,PENDING_RESEARCHER_REVIEW
+D-A,pub_08_splunk_rundll32_temp_dll,G09,True,CONSISTENT,Detect process_creation activity matching rundll32.exe and .dll.,2,2,2,NONE,SATISFIED,SATISFIED,2,0,2,0,PENDING_RESEARCHER_REVIEW
+D-G,pub_08_splunk_rundll32_temp_dll,G09,True,CONSISTENT,Detect process_creation activity matching rundll32.exe and .dll.,2,2,2,NONE,SATISFIED,SATISFIED,1,1,1,1,PENDING_RESEARCHER_REVIEW
+D-A,syn_01_certutil_decode,G10,True,CONSISTENT,Detect process_creation activity matching certutil.exe and -decode.,4,4,4,NONE,SATISFIED,SATISFIED,4,0,4,0,PENDING_RESEARCHER_REVIEW
+D-G,syn_01_certutil_decode,G10,True,CONSISTENT,Detect process_creation activity matching certutil.exe and -decode.,4,4,4,NONE,SATISFIED,SATISFIED,2,2,2,2,PENDING_RESEARCHER_REVIEW
+D-A,syn_02_mshta_remote_hta,G11,True,CONSISTENT,Detect process_creation activity matching mshta.exe and .hta.,4,4,4,NONE,SATISFIED,SATISFIED,4,0,4,0,PENDING_RESEARCHER_REVIEW
+D-G,syn_02_mshta_remote_hta,G11,True,CONSISTENT,Detect process_creation activity matching mshta.exe and .hta.,4,4,4,NONE,SATISFIED,SATISFIED,2,2,2,2,PENDING_RESEARCHER_REVIEW
+D-A,syn_03_regsvr32_squiblydoo,G12,True,CONSISTENT,Detect process_creation activity matching regsvr32.exe and .dll.,4,4,4,NONE,SATISFIED,SATISFIED,4,0,4,0,PENDING_RESEARCHER_REVIEW
+D-G,syn_03_regsvr32_squiblydoo,G12,True,CONSISTENT,Detect process_creation activity matching regsvr32.exe and .dll.,4,4,4,NONE,SATISFIED,SATISFIED,4,0,4,0,PENDING_RESEARCHER_REVIEW
+D-A,syn_04_lsass_procdump,G13,True,CONSISTENT,Detect process_creation activity matching procdump.exe and lsass.exe.,2,2,2,NONE,SATISFIED,SATISFIED,2,0,2,0,PENDING_RESEARCHER_REVIEW
+D-G,syn_04_lsass_procdump,G13,True,CONSISTENT,Detect process_creation activity matching procdump.exe and lsass.exe.,2,2,2,NONE,SATISFIED,SATISFIED,1,1,1,1,PENDING_RESEARCHER_REVIEW
+D-A,syn_05_wmic_shadowcopy_delete,G14,True,CONSISTENT,Detect process_creation activity matching WMIC.exe and Shadowcopy Delete.,4,4,4,NONE,SATISFIED,SATISFIED,4,0,4,0,PENDING_RESEARCHER_REVIEW
+D-G,syn_05_wmic_shadowcopy_delete,G14,True,CONSISTENT,Detect process_creation activity matching WMIC.exe and Shadowcopy Delete.,4,4,4,NONE,SATISFIED,SATISFIED,2,2,2,2,PENDING_RESEARCHER_REVIEW
+M2_A,pub_01_otrf_bitsadmin_download,G01,True,CONSISTENT,Detect execution of bitsadmin.exe with command line containing transfer,2,2,2,NONE,SATISFIED,SATISFIED,2,0,2,0,PENDING_RESEARCHER_REVIEW
+M3,pub_01_otrf_bitsadmin_download,G01,True,CONSISTENT,Detect bitsadmin.exe execution with command line containing transfer,2,2,2,NONE,SATISFIED,SATISFIED,1,1,1,1,PENDING_RESEARCHER_REVIEW
+M2_B,pub_01_otrf_bitsadmin_download,G01,True,CONSISTENT,Detect execution of bitsadmin.exe with command line containing transfer,2,2,2,NONE,SATISFIED,SATISFIED,2,0,2,0,PENDING_RESEARCHER_REVIEW
+M2_A,pub_02_otrf_netsh_firewall,G03,True,CONSISTENT,Detect execution of netsh.exe with command line containing firewall,4,4,4,NONE,SATISFIED,SATISFIED,4,0,4,0,PENDING_RESEARCHER_REVIEW
+M3,pub_02_otrf_netsh_firewall,G03,True,CONSISTENT,Detect execution of netsh.exe with commandline containing firewall,4,4,4,NONE,SATISFIED,SATISFIED,2,2,2,2,PENDING_RESEARCHER_REVIEW
+M2_B,pub_02_otrf_netsh_firewall,G03,True,CONSISTENT,Detect execution of netsh.exe with command line containing firewall,4,4,4,NONE,SATISFIED,SATISFIED,4,0,4,0,PENDING_RESEARCHER_REVIEW
+M3,pub_03_otrf_esentutl_sam_copy,G05,True,CONSISTENT,Detect execution of esentutl.exe with /d or /y command-line arguments.,3,3,3,NONE,SATISFIED,SATISFIED,3,0,3,0,PENDING_RESEARCHER_REVIEW
+M2_A,pub_05_splunk_schtasks,G06,True,CONSISTENT,Detect schtasks.exe process creation with /Create flag indicating scheduled task creation.,2,2,2,NONE,SATISFIED,SATISFIED,2,0,2,0,PENDING_RESEARCHER_REVIEW
+M3,pub_05_splunk_schtasks,G06,True,CONSISTENT,Detect creation of scheduled tasks via schtasks.exe with the /Create flag in the command line,2,2,2,NONE,SATISFIED,SATISFIED,2,0,2,0,PENDING_RESEARCHER_REVIEW
+M2_B,pub_05_splunk_schtasks,G06,True,CONSISTENT,Detect schtasks.exe process creation with /Create flag indicating scheduled task creation,2,2,2,NONE,SATISFIED,SATISFIED,2,0,2,0,PENDING_RESEARCHER_REVIEW
+M2_A,pub_06_otrf_registry_run_key,G07,True,CONSISTENT,Detect registry events where PowerShell sets a Run key under HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run,2,2,2,NONE,SATISFIED,SATISFIED,2,0,2,0,PENDING_RESEARCHER_REVIEW
+M3,pub_06_otrf_registry_run_key,G07,True,CONSISTENT,Detect registry event where powershell.exe writes to HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run,2,2,2,NONE,SATISFIED,SATISFIED,1,1,1,1,PENDING_RESEARCHER_REVIEW
+M2_B,pub_06_otrf_registry_run_key,G07,True,CONSISTENT,Detect PowerShell execution that writes to HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run (any value).,2,2,2,NONE,SATISFIED,SATISFIED,2,0,2,0,PENDING_RESEARCHER_REVIEW
+M2_A,pub_07_splunk_encoded_powershell,G08,True,CONSISTENT,Detect execution of powershell.exe with -Exec bypass -enc arguments.,4,4,4,NONE,SATISFIED,SATISFIED,4,0,4,0,PENDING_RESEARCHER_REVIEW
+M3,pub_07_splunk_encoded_powershell,G08,True,CONSISTENT,Detect PowerShell execution with -Exec bypass and -enc flags.,4,4,4,NONE,SATISFIED,SATISFIED,3,1,3,1,PENDING_RESEARCHER_REVIEW
+M2_B,pub_07_splunk_encoded_powershell,G08,True,CONSISTENT,"Detect process creation of powershell.exe with command line containing -Exec, -enc, and bypass flags.",4,4,4,NONE,SATISFIED,SATISFIED,4,0,4,0,PENDING_RESEARCHER_REVIEW
+M3,pub_08_splunk_rundll32_temp_dll,G09,True,CONSISTENT,Detect rundll32.exe processes that load DLLs via command line,2,2,2,NONE,SATISFIED,SATISFIED,1,1,1,1,PENDING_RESEARCHER_REVIEW
+M2_B,pub_08_splunk_rundll32_temp_dll,G09,True,CONSISTENT,Detect rundll32.exe processes that load DLLs via command line,2,2,2,NONE,SATISFIED,SATISFIED,2,0,2,0,PENDING_RESEARCHER_REVIEW
+M2_A,syn_01_certutil_decode,G10,True,CONSISTENT,Detect process creation events where certutil.exe is executed with a command line containing '-decode'.,4,4,4,NONE,SATISFIED,SATISFIED,4,0,4,0,PENDING_RESEARCHER_REVIEW
+M3,syn_01_certutil_decode,G10,True,CONSISTENT,Detect execution of certutil.exe with -decode argument,2,2,2,NONE,SATISFIED,SATISFIED,1,1,1,1,PENDING_RESEARCHER_REVIEW
+M3,syn_02_mshta_remote_hta,G11,True,CONSISTENT,Detect execution of mshta.exe with a command line containing a remote .hta URL.,4,4,4,NONE,SATISFIED,SATISFIED,2,2,2,2,PENDING_RESEARCHER_REVIEW
+M2_B,syn_02_mshta_remote_hta,G11,True,CONSISTENT,Detect execution of mshta.exe with a command line containing .hta,4,4,4,NONE,SATISFIED,SATISFIED,4,0,4,0,PENDING_RESEARCHER_REVIEW
+M2_A,syn_03_regsvr32_squiblydoo,G12,True,CONSISTENT,Detect regsvr32.exe executions that load DLLs via command line arguments.,4,4,4,NONE,SATISFIED,SATISFIED,4,0,4,0,PENDING_RESEARCHER_REVIEW
+M3,syn_03_regsvr32_squiblydoo,G12,True,CONSISTENT,Detect regsvr32.exe executions that load DLLs via command line arguments.,4,4,4,NONE,SATISFIED,SATISFIED,4,0,4,0,PENDING_RESEARCHER_REVIEW
+M2_B,syn_03_regsvr32_squiblydoo,G12,True,CONSISTENT,Detect regsvr32.exe executions that load DLLs via command line arguments.,4,4,4,NONE,SATISFIED,SATISFIED,4,0,4,0,PENDING_RESEARCHER_REVIEW
+M2_A,syn_04_lsass_procdump,G13,True,CONSISTENT,Detect execution of procdump.exe targeting lsass.exe to dump credentials.,2,2,2,NONE,SATISFIED,SATISFIED,2,0,2,0,PENDING_RESEARCHER_REVIEW
+M3,syn_04_lsass_procdump,G13,True,CONSISTENT,Detect execution of procdump.exe targeting lsass.exe for credential dumping.,2,2,2,NONE,SATISFIED,SATISFIED,1,1,1,1,PENDING_RESEARCHER_REVIEW
+M2_A,syn_05_wmic_shadowcopy_delete,G14,True,CONSISTENT,"Detect wmic.exe process creation with command line containing ""shadowcopy"".",4,4,4,NONE,SATISFIED,SATISFIED,4,0,4,0,PENDING_RESEARCHER_REVIEW
+M3,syn_05_wmic_shadowcopy_delete,G14,True,CONSISTENT,Detects wmic.exe process creation with command line containing 'Shadowcopy Delete',2,2,2,NONE,SATISFIED,SATISFIED,1,1,1,1,PENDING_RESEARCHER_REVIEW
+M2_B,syn_05_wmic_shadowcopy_delete,G14,True,CONSISTENT,"Detect wmic.exe execution with command line containing ""Shadowcopy Delete"" indicating shadow copy deletion.",2,2,2,NONE,SATISFIED,SATISFIED,2,0,2,0,PENDING_RESEARCHER_REVIEW
+M2_A,syn_07_startup_folder_drop,G15,True,CONSISTENT,Detect PowerShell execution that creates a file in the Windows Startup folder.,2,2,2,NONE,SATISFIED,SATISFIED,2,0,2,0,PENDING_RESEARCHER_REVIEW
+M3,syn_07_startup_folder_drop,G15,True,CONSISTENT,Detect file drop into Windows Startup folder by a process.,2,2,2,NONE,SATISFIED,SATISFIED,1,1,1,1,PENDING_RESEARCHER_REVIEW
+M2_B,syn_07_startup_folder_drop,G15,True,CONSISTENT,Detect PowerShell execution that creates a file in the Windows Startup folder.,2,2,2,NONE,SATISFIED,SATISFIED,2,0,2,0,PENDING_RESEARCHER_REVIEW

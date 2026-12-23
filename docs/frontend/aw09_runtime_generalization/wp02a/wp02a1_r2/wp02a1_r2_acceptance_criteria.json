@@ -1,0 +1,124 @@
+{
+  "acceptance_criteria": [
+    {
+      "id": "AC-R2-01",
+      "criterion": "Local loopback execution cannot become verified external LLM evidence.",
+      "status": "PASS",
+      "evidence": [
+        "test_r1_02_simulated_actual_httpx_loopback_transport_classification (execution_origin=SIMULATED_LOCAL_ENDPOINT, external_execution_verified=False, actual_external_dispatch_count=0, external_response_count=0, transport_dispatch_count=1, scientific_eligibility=INELIGIBLE_LOCAL_LOOPBACK)",
+        "test_r2_01_openai_loopback_custom_and_synthetic_endpoints_ineligible",
+        "test_r2_01_workflow_loopback_remains_ineligible_and_non_verified"
+      ]
+    },
+    {
+      "id": "AC-R2-02",
+      "criterion": "Mocked, synthetic and unverified custom endpoints remain scientifically ineligible.",
+      "status": "PASS",
+      "evidence": [
+        "classify_endpoint_target",
+        "assess_httpx_transport_origin",
+        "assess_openai_transport_origin",
+        "test_r2_01_openai_loopback_custom_and_synthetic_endpoints_ineligible"
+      ]
+    },
+    {
+      "id": "AC-R2-03",
+      "criterion": "Actual external vendor execution remains NOT_EXECUTED.",
+      "status": "PASS",
+      "evidence": [
+        "Global non-localhost socket blocker enforced across all pytest runs",
+        "actual_external_llm_calls=0"
+      ]
+    },
+    {
+      "id": "AC-R2-04",
+      "criterion": "Trusted external provider identity is based on explicit implementation identity.",
+      "status": "PASS",
+      "evidence": [
+        "resolve_provider_identity exact class object identity (`is`)",
+        "test_r2_02_exact_class_identity_blocks_module_name_and_subclass_spoofing"
+      ]
+    },
+    {
+      "id": "AC-R2-05",
+      "criterion": "Direct injection and override paths enforce applicable configuration consistency.",
+      "status": "PASS",
+      "evidence": [
+        "LLMRuntimeFactory._validate_injected_provider",
+        "test_r2_02_direct_injection_and_override_enforce_vendor_model_live_and_conflicts",
+        "test_r1_01_direct_injection_cannot_bypass_external_strict_in_workflow"
+      ]
+    },
+    {
+      "id": "AC-R2-06",
+      "criterion": "Missing, null and invalid provenance metadata cannot become verified evidence.",
+      "status": "PASS",
+      "evidence": [
+        "normalize_external_execution_verified",
+        "LLMDraftTrace._reject_lax_bool_coercion",
+        "test_r2_03_missing_null_false_true_and_invalid_provenance_semantics",
+        "test_r2_03_and_r2_04_missing_null_invalid_and_historical_boundary",
+        "wp02a1Readiness.spec.ts (5/5 PASS)"
+      ]
+    },
+    {
+      "id": "AC-R2-07",
+      "criterion": "Historical inference remains explicitly distinguishable from verified identity.",
+      "status": "PASS",
+      "evidence": [
+        "ResearchTraceBuilder._build_llm_draft_trace (HISTORICAL_CLASS_NAME_INFERENCE / HISTORICAL_INFERRED_UNVERIFIED)",
+        "test_r2_03_and_r2_04_missing_null_invalid_and_historical_boundary"
+      ]
+    },
+    {
+      "id": "AC-R2-08",
+      "criterion": "Per-call error isolation and redaction regressions remain passing.",
+      "status": "PASS",
+      "evidence": [
+        "test_r1_05_reused_exception_instance_and_concurrent_failure_isolation",
+        "test_r1_05_reused_secret_exception_isolated_and_redacted_end_to_end",
+        "test_sequential_stale_metadata_negative_control"
+      ]
+    },
+    {
+      "id": "AC-R2-09",
+      "criterion": "Protected database and historical outputs remain unchanged throughout verification.",
+      "status": "PASS",
+      "evidence": [
+        "wp02a1_r2_protected_before.json vs wp02a1_r2_protected_after.json (389 protected files, 0 modified, 0 added, 0 removed)",
+        "r2_isolated_runner.py (violations=0 across all 3 pytest suites)",
+        "data/app.db sha256=a2d15ee03f3a1ead7a6b876c90f1ebf6085893cd2ad5c7f250ea871ba994d3f5 unchanged"
+      ]
+    },
+    {
+      "id": "AC-R2-10",
+      "criterion": "Relevant targeted regressions and official frontend build pass.",
+      "status": "PASS",
+      "evidence": [
+        "wp02a1_r2_pytest_results.xml (31/31 PASS)",
+        "wp02a1_r2_regression_core.xml (68/68 PASS)",
+        "wp02a1_r2_regression_env_isolated.xml (59/59 PASS)",
+        "wp02a1_r2_vitest_results.json (88/88 PASS across 13 suites)",
+        "frontend npm run build (PASS in 7.04s, C03 71/72 + 1/1 PASS)"
+      ]
+    },
+    {
+      "id": "AC-R2-11",
+      "criterion": "Regression classifications are supported by evidence or explicitly marked unverified.",
+      "status": "PASS",
+      "evidence": [
+        "AW09_WP02A1_R2_REGRESSION_AND_INTEGRITY_REPORT.md explicitly scopes executed isolated suites and marks unexecuted historical root/eval sweeps and tests/experiments/ as unverified rather than claiming zero unverified regressions"
+      ]
+    },
+    {
+      "id": "AC-R2-12",
+      "criterion": "Zero external LLM calls, zero unauthorized changes and zero historical backfills.",
+      "status": "PASS",
+      "evidence": [
+        "actual_external_llm_calls=0",
+        "wp02a1_r2_diff_audit.json (14 authorized modified, 2 authorized new, 0 unexpected modified, 0 unexpected new, 0 missing)",
+        "AW09_WP02A1_R1_REVIEW.zip and ThesisTemplate (2).docx SHA-256 unchanged"
+      ]
+    }
+  ]
+}

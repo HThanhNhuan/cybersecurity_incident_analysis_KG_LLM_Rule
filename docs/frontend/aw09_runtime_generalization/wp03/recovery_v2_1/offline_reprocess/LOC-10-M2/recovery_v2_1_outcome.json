@@ -1,0 +1,136 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "9a6fa0414c470623dba491d2ee9ec047bc61794bc3c1c73a958a36ae51e2c3f2",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'process_name' incompatible with 'process_creation'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['451a3fa4-13c6-5d40-838c-126f4f98d9e3', 'a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e', 'c965d170-8a8d-52a0-b693-c577b625a4c1']).",
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "attempted_repairs": [
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "process_name"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "451a3fa4-13c6-5d40-838c-126f4f98d9e3",
+        "c965d170-8a8d-52a0-b693-c577b625a4c1",
+        "a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "rejected_repairs": [],
+  "rolled_back_repairs": [],
+  "repairs": [
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "process_name"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "451a3fa4-13c6-5d40-838c-126f4f98d9e3",
+        "c965d170-8a8d-52a0-b693-c577b625a4c1",
+        "a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "4c31728f9775d2c4f5cb821799dfbf065ccff7379b205c32f683248b66853c30",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'process_name' incompatible with 'process_creation'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ],
+    "incident_applicable": false
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-ST2-002",
+    "evidence_bundle_id": "0521b72c6ef08adf1e3fd34d964abc35",
+    "title": "Detect Scheduled Task Creation via schtasks.exe",
+    "detection_objective": "Identify adversary persistence established through creation of scheduled tasks on Windows systems",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e"
+      ]
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "process_name",
+        "operator": "equals",
+        "value": "schtasks.exe",
+        "evidence_ids": [
+          "451a3fa4-13c6-5d40-838c-126f4f98d9e3",
+          "c965d170-8a8d-52a0-b693-c577b625a4c1"
+        ],
+        "rationale": "Matches the execution of the Windows scheduling utility used to create tasks"
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1",
+    "rationale": "Adversaries often use schtasks.exe to create scheduled tasks for persistence or scheduled execution. Monitoring process creation events for schtasks.exe and verifying task creation commands can surface malicious activity.",
+    "evidence_ids": [
+      "451a3fa4-13c6-5d40-838c-126f4f98d9e3",
+      "c965d170-8a8d-52a0-b693-c577b625a4c1",
+      "a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.85,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "Adversaries may employ alternative task scheduling utilities such as at, PowerShell, or registry-based persistence, which are not covered by this rule."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

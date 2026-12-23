@@ -1,0 +1,168 @@
+{
+  "manifest_sha256": "e1a179a32999cd3172d61a25a944bdd3342846b79191609a2edba3b7d530f803",
+  "case_id": "pub_01_otrf_bitsadmin_download",
+  "config": "M2_B",
+  "request_sha256": "5f2c8b4e50731861ff7e80395767354033d992153960d23c61c1f62a81ee94ce",
+  "canonical_registry_sha256": "b63c16534e369fbb6ab905df2e9f1b40d7191660ad4395324646846aa10c67c3",
+  "alias_map_sha256": "6f76e37489bb35dafc5330bd754db95053fcb2861fea112b7726f2615ec402ef",
+  "requirement_bundle_sha256": "f2c6bbd4f9db23a48e75efe2373ffd9e830481e5429293eabd7c28bda822544b",
+  "response_sha256": "19e91ab80986b2b507d11f981de36331be362d8958211af52c22ecc027105d2a",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "methodology_version": "task03j_a_brgdg_v2",
+    "overall_status": "SUCCEEDED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_a_brgdg_v2",
+      "c0_accepted": true,
+      "verified_structural_coverage": true,
+      "verified_evidence_support": true,
+      "original_incident_coverage": "EXTRACTED_HINTS_STRUCTURALLY_COVERED",
+      "generated_objective_consistency": "CONSISTENT",
+      "behavioral_status": "EXTRACTED_REQUIREMENTS_STRUCTURALLY_COVERED",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01",
+        "REQ_02"
+      ],
+      "unresolved_model_requirement_ids": [],
+      "missing_mandatory_requirement_ids": [],
+      "violations": [],
+      "scope_diagnostics": []
+    },
+    "sigma_yaml": "title: BITSAdmin Remote File Transfer Execution\nid: c6567f28-f61b-5d12-b9c8-7a0f81943dbe\nstatus: experimental\ndescription: Detect execution of bitsadmin.exe with a transfer command line.\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  can_b78fde6c5f:\n    CommandLine|contains: transfer\n  can_be75247d75:\n    Image|endswith: \\bitsadmin.exe\n  condition: can_b78fde6c5f and can_be75247d75\nlevel: informational\n",
+    "final_spec_dict": {
+      "ticket_id": "pub_01_otrf_bitsadmin_download",
+      "evidence_bundle_id": "task03j_pub_01_otrf_bitsadmin_download",
+      "title": "BITSAdmin Remote File Transfer Execution",
+      "detection_objective": "Detect execution of bitsadmin.exe with a transfer command line.",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "can_b78fde6c5f",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "transfer",
+          "evidence_ids": [
+            "obs-pub01_gen_01",
+            "relationship--98e2f79a-e394-4d26-a82e-a15c235d28dd"
+          ]
+        },
+        {
+          "selection_id": "can_be75247d75",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\bitsadmin.exe",
+          "evidence_ids": [
+            "obs-pub01_gen_01",
+            "relationship--98e2f79a-e394-4d26-a82e-a15c235d28dd"
+          ]
+        }
+      ],
+      "condition": "can_b78fde6c5f and can_be75247d75",
+      "evidence_ids": [
+        "obs-pub01_gen_01",
+        "relationship--98e2f79a-e394-4d26-a82e-a15c235d28dd"
+      ],
+      "validated_confidence": 1.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ],
+      "validation_status": "VERIFIED"
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [],
+    "generated_objective": "Detect execution of bitsadmin.exe with a transfer command line.",
+    "replay": {
+      "sied_v1_metrics": {
+        "total_events": 3,
+        "evaluated_events": 1,
+        "evaluation_coverage": 0.3333333333333333,
+        "status_counts": {
+          "ERROR": 0,
+          "INDETERMINATE": 0,
+          "MATCH": 0,
+          "NO_MATCH": 1,
+          "SKIPPED": 2
+        },
+        "ground_truth_counts": {
+          "ATTACK": 0,
+          "BENIGN": 1,
+          "UNKNOWN": 2
+        },
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "metrics": {
+          "precision": null,
+          "recall": null,
+          "f1_score": null,
+          "false_positive_rate": 0.0,
+          "specificity": 1.0,
+          "accuracy": 1.0,
+          "support_attack": 0,
+          "support_benign": 1,
+          "evaluated_event_count": 1,
+          "skipped_event_count": 2,
+          "errored_event_count": 0,
+          "unknown_label_count": 2
+        },
+        "accounting": {
+          "skipped_events": 2,
+          "indeterminate_events": 0,
+          "errored_events": 0,
+          "unknown_label_events": 2,
+          "determinate_unknown_events": 0
+        },
+        "evaluation_scope": "SPECIFICATION_LEVEL_CONTROLLED_REPLAY",
+        "exact_repeat_recall": "N/A",
+        "unseen_variant_recall": "N/A"
+      },
+      "sied_v1_traces": [
+        {
+          "event_id": "PUB01_EVAL_01",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "PUB01_EVAL_02",
+          "status": "SKIPPED",
+          "reason": "LOGSOURCE_INCOMPATIBLE",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "unknown"
+        },
+        {
+          "event_id": "PUB01_EVAL_03",
+          "status": "SKIPPED",
+          "reason": "LOGSOURCE_INCOMPATIBLE",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "unknown"
+        }
+      ],
+      "benign_robustness_metrics": null,
+      "benign_robustness_traces": []
+    }
+  }
+}

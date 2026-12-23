@@ -1,0 +1,15 @@
+# FINAL-05D-R4 Benchmark Case Modal Visualization Report
+
+## 1. Modified Files
+- `frontend/src/components/cases/BenchmarkCaseDetailModal.vue` — Complete research visualization & presentation redesign across all 5 tabs.
+- `frontend/src/views/AuthoritativeCasesView.vue` — Removed projection-triggering `Open` buttons from Benchmark Library table and card views; kept `View Details` as the primary read-only inspection action.
+- `backend/application/seed/frozen_e2_replay_loader.py` — Reconciled `get_m3_case_detail()` digests (`request_payload_sha256`, `response_sha256`, `canonical_registry_sha256`, `alias_map_sha256`, `requirement_bundle_sha256`, `checkpoint_sha256`), added structured `artifacts[]` & `selected_candidate_ids[]`, and preserved list/dict `requirement_to_candidate_support`.
+- `backend/api/schemas/cases.py` & `frontend/src/types/cases.ts` — Added `artifacts`, `selected_candidate_ids`, and flexible `requirement_to_candidate_support` typing.
+- `frontend/src/__tests__/final05dR4BenchmarkVisualization.spec.ts`, `final05dR3BenchmarkModal.spec.ts`, `final05dR2BenchmarkLibrary.spec.ts`, `tests/integration/test_final05d_r3_frozen_e2_detail.py` — Updated and added regression tests.
+
+## 2. Five-Tab Research Presentation Architecture
+1. **Overview (*What happened in the incident?*):** Incident summary, logsource/role metadata, structured `observed_facts` cards with `Parent process → Observed process` diagram (strictly labeled as observed telemetry) and copyable command lines for `process_creation`, and schema-appropriate cards for `dns_query` / other logsources. Raw JSON collapsed under `Technical Details`.
+2. **Evidence & Grounding (*Which recorded evidence and behavioral requirements supported the generation?*):** Evidence KPI strip (distinguishing verified `0` citations from missing response), request-to-evidence Graph Evidence membership cards, searchable Reference Guidance registry, Behavioral Requirement cards, Candidate Registry table with copyable IDs and selection state, and Requirement-to-Candidate Mapping.
+3. **Rule & Verification (*What detection logic was produced, how was it verified, and what limitations remain?*):** Boolean detection logic flow (`AND`/`OR` + predicate cards + exact condition), Historical Model & Verification scorecard, Provisional Semantic Assessment, and light-theme Sigma YAML `CodeViewer` (or abstention reason).
+4. **Evaluation (*Which events were classified correctly, incorrectly, skipped or indeterminate?*):** Population & Determinate Coverage strip, labeled 2×2 Confusion Matrix (suppressed for `NON_DETERMINATE_ONLY`), denominator-gated Precision/Recall/F1/FPR (`N/A` on zero denominators), SIED event ledger table, and evidence-grounded interpretation.
+5. **Artifacts & Reproducibility (*Which authoritative artifacts support the recorded research outcome?*):** Authoritative Artifact Registry table with integrity statuses (`VERIFIED_SHA256`, `NOT_APPLICABLE_PREFLIGHT_ABSTENTION`), copyable digests, inline inspection for loaded artifacts, and cohort limitations separated from case provenance.

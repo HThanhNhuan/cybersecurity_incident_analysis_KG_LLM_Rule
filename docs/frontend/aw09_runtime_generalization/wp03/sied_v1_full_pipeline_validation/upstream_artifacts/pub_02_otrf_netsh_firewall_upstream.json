@@ -1,0 +1,278 @@
+{
+  "case_id": "pub_02_otrf_netsh_firewall",
+  "st1": {
+    "ticket_id": "3ebff6d6-e1e7-59d9-a5c8-125a280ed489",
+    "ingestion_source": "alert_replay",
+    "created_at": "2026-12-06T07:03:42.045467Z",
+    "telemetry": {
+      "url": null,
+      "domain": null,
+      "page_title": "Netsh AdvFirewall Port Rule Modification",
+      "page_context": "Observed netsh.exe modifying Windows Defender Firewall rules for port 450.\nSysmon process_creation observed Image = \"C:\\Windows\\System32\\netsh.exe\" and CommandLine = \"netsh advfirewall firewall add rule name=\\\"atomic testing\\\" action=allow dir=in protocol=TCP localport=450\" and ParentImage = \"C:\\Windows\\System32\\cmd.exe\"",
+      "referrer": null,
+      "user_agent": null
+    },
+    "iocs": [
+      {
+        "type": "other",
+        "value": "C:\\Windows\\System32\\netsh.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "C:\\Windows\\System32\\cmd.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "netsh  advfirewall firewall add rule name=\\",
+        "extraction_source": "raw_text",
+        "confidence": 0.95,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "netsh.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": [
+          "strict_file_extension"
+        ]
+      }
+    ],
+    "cti_matches": [],
+    "mitre_mapping": [],
+    "evidence_scores": {},
+    "llm_claims": [],
+    "verification_results": [],
+    "graph_reasoning_score": null,
+    "reasoning_paths": [],
+    "final_confidence": null,
+    "verdict": "unknown",
+    "severity": "info",
+    "generated_rules": [],
+    "recommendation": null,
+    "title": "Netsh AdvFirewall Port Rule Modification",
+    "description": "Observed netsh.exe modifying Windows Defender Firewall rules for port 450.\nSysmon process_creation observed Image = \"C:\\Windows\\System32\\netsh.exe\" and CommandLine = \"netsh advfirewall firewall add rule name=\\\"atomic testing\\\" action=allow dir=in protocol=TCP localport=450\" and ParentImage = \"C:\\Windows\\System32\\cmd.exe\"",
+    "source_url": null,
+    "source_domain": null,
+    "analyst_note": "",
+    "captured_at": null,
+    "ingested_at": "2026-12-06T07:03:42.045467Z",
+    "observables": [
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Windows\\System32\\netsh.exe",
+        "normalized_value": "C:\\Windows\\System32\\netsh.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          117,
+          146
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Windows\\System32\\netsh.exe",
+            "char_span": [
+              117,
+              146
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Windows\\System32\\cmd.exe",
+        "normalized_value": "C:\\Windows\\System32\\cmd.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          295,
+          322
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Windows\\System32\\cmd.exe",
+            "char_span": [
+              295,
+              322
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "command_line",
+        "raw_value": "netsh  advfirewall firewall add rule name=\\",
+        "normalized_value": "netsh  advfirewall firewall add rule name=\\",
+        "extraction_source": "raw_text",
+        "char_span": [
+          167,
+          210
+        ],
+        "confidence": 0.95,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "netsh  advfirewall firewall add rule name=\\",
+            "char_span": [
+              167,
+              210
+            ],
+            "confidence": 0.95
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "executable_name",
+        "raw_value": "netsh.exe",
+        "normalized_value": "netsh.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          9,
+          18
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "netsh.exe",
+            "char_span": [
+              9,
+              18
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": [
+          "strict_file_extension"
+        ]
+      }
+    ],
+    "quality": {
+      "status": "PASS",
+      "quality_score": 0.9175,
+      "completeness_score": 0.85,
+      "observable_validity_score": 1.0,
+      "content_signal_score": 1.0,
+      "provenance_completeness": 0.7,
+      "valid_observable_count": 4,
+      "invalid_observable_count": 0,
+      "duplicate_observable_count": 0,
+      "observable_candidates_truncated": 0,
+      "pre_extraction_truncation_count": 0,
+      "warnings": [],
+      "errors": [],
+      "rejected_observables": [],
+      "quality_gate_passed": true
+    },
+    "ingestion_provenance": {
+      "ingestion_source": "alert_replay",
+      "source_url": null,
+      "captured_at": null,
+      "ingested_at": "2026-12-06T07:03:42.045467Z",
+      "parser_version": "1.0",
+      "normalization_version": "1.0",
+      "raw_content_hash": "54e7e3536529aa688288ddf4e114d30ab53aab04e6748646a3e48dd09c98af21",
+      "submitted_observable_count": 0,
+      "extracted_observable_count": 4,
+      "observable_candidates_total": 4,
+      "observable_candidates_processed": 4,
+      "observable_candidates_truncated": 0,
+      "raw_text_extraction_truncated": false,
+      "analyst_note_extraction_truncated": false,
+      "submitted_observables_truncated": 0,
+      "pre_extraction_truncation_count": 0
+    },
+    "normalization_metadata": {
+      "content_trust": "untrusted_external_text",
+      "config_hash": "4114635f40fd637f57afb9d22fef34f3604b905298c2c8c835bad944aca11463",
+      "duplicate_observables_collapsed": 0,
+      "rejected_observables_count": 0,
+      "refanged_observables_count": 0,
+      "normalized_observables_with_actions_count": 4,
+      "observable_candidates_total": 4,
+      "observable_candidates_processed": 4,
+      "observable_candidates_truncated": 0,
+      "raw_text_extraction_truncated": false,
+      "analyst_note_extraction_truncated": false,
+      "submitted_observables_truncated": 0,
+      "pre_extraction_truncation_count": 0
+    }
+  },
+  "st2_summary": {
+    "grounded_evidence": 0,
+    "grounded_entities": 0,
+    "grounded_attacks": 0
+  },
+  "retrieval_rrf_ids": [
+    "1dee7aab-5248-5dbc-bdd5-7f52b8efa288",
+    "bc52119f-b65f-5e6e-822d-d8b56eb5b0d1",
+    "e62fdee3-fb95-5952-b8ae-221a288dfb07",
+    "641f9ba6-d57e-5266-b776-d3d099101440",
+    "ac615410-d09e-5d0d-8af3-aff654855ed9",
+    "4fb740d1-0da8-56d6-9dcf-ec9b2c71aae6",
+    "6128a1fa-0983-5a7d-85b3-148df2371b7d",
+    "9023dd24-15d1-50ea-9725-11ef4bd0789f",
+    "1e7d08cc-6b5c-5abd-ac1b-d647c83736d4",
+    "6432c98c-6202-5c06-b7ef-f839f5e63935"
+  ],
+  "fusion_m2_ids": [
+    "1dee7aab-5248-5dbc-bdd5-7f52b8efa288",
+    "bc52119f-b65f-5e6e-822d-d8b56eb5b0d1",
+    "9023dd24-15d1-50ea-9725-11ef4bd0789f",
+    "e62fdee3-fb95-5952-b8ae-221a288dfb07",
+    "641f9ba6-d57e-5266-b776-d3d099101440",
+    "ac615410-d09e-5d0d-8af3-aff654855ed9",
+    "4fb740d1-0da8-56d6-9dcf-ec9b2c71aae6",
+    "6128a1fa-0983-5a7d-85b3-148df2371b7d",
+    "1e7d08cc-6b5c-5abd-ac1b-d647c83736d4",
+    "6432c98c-6202-5c06-b7ef-f839f5e63935"
+  ],
+  "fusion_m3_ids": [
+    "1dee7aab-5248-5dbc-bdd5-7f52b8efa288",
+    "bc52119f-b65f-5e6e-822d-d8b56eb5b0d1",
+    "9023dd24-15d1-50ea-9725-11ef4bd0789f",
+    "e62fdee3-fb95-5952-b8ae-221a288dfb07",
+    "641f9ba6-d57e-5266-b776-d3d099101440",
+    "ac615410-d09e-5d0d-8af3-aff654855ed9",
+    "4fb740d1-0da8-56d6-9dcf-ec9b2c71aae6",
+    "6128a1fa-0983-5a7d-85b3-148df2371b7d",
+    "1e7d08cc-6b5c-5abd-ac1b-d647c83736d4",
+    "6432c98c-6202-5c06-b7ef-f839f5e63935"
+  ]
+}

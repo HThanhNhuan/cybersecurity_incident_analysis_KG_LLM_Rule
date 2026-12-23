@@ -1,0 +1,597 @@
+﻿ M backend/api/dependencies.py
+ M backend/api/main.py
+ M backend/api/routes/__init__.py
+ M backend/api/routes/generation.py
+ M backend/api/routes/rules.py
+ M backend/api/routes/system.py
+ M backend/api/schemas/generation.py
+ M backend/api/schemas/system.py
+ M backend/application/dto/generation_dto.py
+ M backend/application/integration/controlled_demo_llm_provider.py
+ M backend/application/integration/grounding_contract_adapter.py
+ M backend/application/integration/llm_runtime_factory.py
+ M backend/application/integration/research_runtime_factory.py
+ M backend/application/integration/retrieval_runtime_loader.py
+ M backend/application/integration/runtime_graph_loader.py
+ M backend/application/research_trace/trace_builder.py
+ M backend/application/research_trace/trace_models.py
+ M backend/application/services/generation_workflow_service.py
+ M backend/application/services/replay_workflow_service.py
+ M backend/detection_spec/context_assembler.py
+ M backend/detection_spec/context_models.py
+ M backend/detection_spec/detection_spec_models.py
+ M backend/detection_spec/detection_spec_service.py
+ M backend/detection_spec/detection_spec_validator.py
+ M backend/detection_spec/draft_revision.py
+ M backend/detection_spec/gemini_provider.py
+ M backend/detection_spec/llm_provider.py
+ M backend/detection_spec/openai_provider.py
+ M backend/detection_spec/prompt_builder.py
+ M backend/fusion/evidence_fusion_service.py
+ M backend/fusion/fusion_config.py
+ M backend/graph/expansion/graph_expansion_service.py
+ M backend/graph/expansion/traversal_policy.py
+ M backend/rule_generation/sigma_compiler.py
+ M backend/rule_generation/sigma_models.py
+ M backend/rule_validation/external_sigma_validator.py
+ M backend/rule_validation/sigma_validation_models.py
+ M backend/services/hybrid_retrieval_service.py
+ M backend/services/normalization_service.py
+ M backend/tickets/observable_extractor.py
+ M backend/tickets/observable_normalizer.py
+ M frontend/package.json
+ M frontend/src/__tests__/activity.spec.ts
+ M frontend/src/__tests__/app3Batch2.spec.ts
+ M frontend/src/__tests__/app42Batch1.spec.ts
+ M frontend/src/__tests__/app42Batch1a.spec.ts
+ M frontend/src/__tests__/app42Batch2.spec.ts
+ M frontend/src/__tests__/app43Batch1Shell.spec.ts
+ M frontend/src/__tests__/app43Batch2Workspace.spec.ts
+ M frontend/src/__tests__/cases.spec.ts
+ M frontend/src/__tests__/dashboard.spec.ts
+ M frontend/src/__tests__/evaluationWorkbench.spec.ts
+ M frontend/src/__tests__/generationRuns.spec.ts
+ M frontend/src/__tests__/helpers/lineageFixtures.ts
+ M frontend/src/__tests__/pipelineStepper.spec.ts
+ M frontend/src/__tests__/research.spec.ts
+ M frontend/src/__tests__/sidebar.spec.ts
+ M frontend/src/__tests__/systemStatus.spec.ts
+ M frontend/src/__tests__/systemStore.spec.ts
+ M frontend/src/__tests__/tickets.spec.ts
+ M frontend/src/__tests__/visualStructure.spec.ts
+ M frontend/src/__tests__/webhooks.spec.ts
+ M frontend/src/api/client.ts
+ M frontend/src/components/common/DataTable.vue
+ M frontend/src/components/common/EmptyState.vue
+ M frontend/src/components/common/ErrorPanel.vue
+ M frontend/src/components/common/IconButton.vue
+ M frontend/src/components/common/LoadingSkeleton.vue
+ M frontend/src/components/common/MetricCard.vue
+ M frontend/src/components/common/PageHero.vue
+ M frontend/src/components/common/PanelCard.vue
+ M frontend/src/components/common/PrimaryButton.vue
+ M frontend/src/components/common/SecondaryButton.vue
+ M frontend/src/components/common/StatusBadge.vue
+ M frontend/src/components/evaluation/ConfusionMatrix.vue
+ M frontend/src/components/layout/AppHeader.vue
+ M frontend/src/components/layout/AppSidebar.vue
+ M frontend/src/components/pipeline/PipelineStepper.vue
+ M frontend/src/components/research/NoKgVsKgComparison.vue
+ M frontend/src/components/workspace/InvestigationSelector.vue
+ M frontend/src/components/workspace/Phase1Intake.vue
+ M frontend/src/components/workspace/Phase2Intelligence.vue
+ M frontend/src/components/workspace/Phase3Proposal.vue
+ M frontend/src/components/workspace/Phase4Verification.vue
+ M frontend/src/components/workspace/Phase5Evaluation.vue
+ M frontend/src/components/workspace/PhaseExplanation.vue
+ M frontend/src/components/workspace/TechnicalAuditDrawer.vue
+ M frontend/src/components/workspace/WorkspaceHeader.vue
+ M frontend/src/components/workspace/WorkspacePhaseNav.vue
+ M frontend/src/layouts/AppLayout.vue
+ M frontend/src/router/index.ts
+ M frontend/src/services/index.ts
+ M frontend/src/stores/activity.ts
+ M frontend/src/stores/system.ts
+ M frontend/src/styles/global.css
+ M frontend/src/styles/story-first.css
+ M frontend/src/styles/tokens.css
+ M frontend/src/types/generation.ts
+ M frontend/src/types/index.ts
+ M frontend/src/types/system.ts
+ M frontend/src/types/tickets.ts
+ M frontend/src/utils/statusMapping.ts
+ M frontend/src/views/ActivityFeedView.vue
+ M frontend/src/views/AnalysisWorkspaceView.vue
+ M frontend/src/views/AuthoritativeCasesView.vue
+ M frontend/src/views/DashboardView.vue
+ M frontend/src/views/EvaluationView.vue
+ M frontend/src/views/GenerationRunDetailView.vue
+ M frontend/src/views/GenerationRunsView.vue
+ M frontend/src/views/ResearchTraceDetailView.vue
+ M frontend/src/views/RuleDetailView.vue
+ M frontend/src/views/RulesCatalogView.vue
+ M frontend/src/views/SystemStatusView.vue
+ M frontend/src/views/TicketsView.vue
+ M frontend/src/views/WebhooksView.vue
+ M frontend/vite.config.ts
+ M tests/test_detection_specification.py
+?? ALL_!/
+?? APP5_2_FULL_E2E_WORKFLOW.md
+?? APP5_3_RESEARCH_RUNTIME_ACTIVATION.md
+?? AW_01_V06/
+?? AW_01_V06_full_user_prompt.md
+?? AW_01_V06_user_prompt.txt
+?? AW_02_AW_03_V07/
+?? AW_02_V06/
+?? AW_03_V08/
+?? AW_04_V01/
+?? AW_05_V01/
+?? AW_05_V02/
+?? AW_06_V01/
+?? AW_06_V02/
+?? KG_3_1_REVIEW_FINAL.zip
+?? Modelfile-opencode
+?? SigmaGen_AW01_Design/
+?? SigmaGen_Dashboard_Charts/
+?? SigmaGen_ST_V05_Design/
+?? UIII1.zip
+?? UIII1/
+?? UIUX_COMPONENT_SOURCE_INVENTORY.md
+?? UIUX_PHASE2_AUDIT_REPORT.md
+?? UIUX_REDESIGN_CONSTRAINTS_AND_REUSE_PLAN.md
+?? UIUX_ROUTE_COMPONENT_DEPENDENCY_MAP.md
+?? app.db
+?? app3-1.zip
+?? app3/
+?? app44c_backup/
+?? app44c_integration_result.txt
+?? app44c_review.patch
+?? app44c_sup_v3_freeze_package/
+?? app_5_4_prompt.txt
+?? app_demo.db
+?? attempt_live_generation.py
+?? audit_mutations.py
+?? aw05_v01_audit_correction_01.zip
+?? aw05_v01_correction_01_review.zip
+?? aw05_v01_correction_02_review.zip
+?? aw05_v01_correction_03_review.zip
+?? aw05_v01_correction_04_review.zip
+?? aw05_v01_data_availability_audit.zip
+?? aw05_v01_implementation_review.zip
+?? aw05_v02_final_acceptance_verification.zip
+?? aw05_v02_final_manual_acceptance_patch.zip
+?? aw05_v02_final_scientific_semantics_closure.zip
+?? aw05_v02_final_scientific_visual_correction.zip
+?? aw05_v02_reconciliation.zip
+?? aw05_v02_scientific_content_audit.zip
+?? aw05_v02_scientific_explainability_implementation.zip
+?? aw06_backend_evidence_engineering.zip
+?? aw06_final_acceptance_resolution_review.zip
+?? aw06_v01_prototype.zip
+?? aw07_production_implementation_review.zip
+?? aw07_production_readiness_review.zip
+?? aw07_v01.zip
+?? aw07_v02.zip
+?? aw07_v02_c01_final_micro_patch.zip
+?? aw07_v02_correction01.zip
+?? aw08_c01_acceptance_hardening.zip
+?? aw08_c01_final_evidence_patch.zip
+?? aw08_c01_final_targeted_closure.zip
+?? aw08_design_correction01.zip
+?? backend/api/routes/evidence.py
+?? backend/api/schemas/evidence.py
+?? backend/api/schemas/phase4.py
+?? backend/app.db
+?? backend/application/services/evidence_resolution_service.py
+?? backend/application/services/phase4_evidence_service.py
+?? backend/detection_spec/groq_provider.py
+?? backend/detection_spec/prompt_exposure_verifier.py
+?? backend/detection_spec/provider_telemetry.py
+?? backend/rule_evaluation/app44d_metrics_adapter.py
+?? backend/rule_execution/app44d_mde_mapping.py
+?? backend/rule_execution/app44d_pipeline.py
+?? backend/rule_execution/app44d_raw_spec_guard.py
+?? backend/rule_execution/app44d_replay_adapter.py
+?? backend/rule_execution/app44d_rule_preflight.py
+?? backend/rule_execution/tristate_evaluator.py
+?? capture_current_screens.cjs
+?? capture_metric_cards.cjs
+?? cases_1440x900.png
+?? cases_disconnected_1440x900.png
+?? cases_full_1440x1600.png
+?? check_app5_3_deltas.py
+?? check_artifacts.py
+?? "check_db - Copy.py"
+?? check_db.py
+?? check_fixtures.py
+?? check_new_research_trace.py
+?? check_refs.py
+?? check_steps.py
+?? clean_stray.py
+?? create_live_ticket.py
+?? create_ticket_e2e_002.py
+?? create_ticket_e2e_003.py
+?? current_prompt.txt
+?? current_prompt_full.txt
+?? dashboard_1440x900.png
+?? data/
+?? db_investigation/
+?? db_snapshot.py
+?? "docs (2).zip"
+?? "docs (3).zip"
+?? docs.zip
+?? docsall.zip
+?? evaluation_eval_available_1440x900.png
+?? evaluation_eval_available_full_1440x1600.png
+?? evaluation_eval_unavailable_1440x900.png
+?? evaluation_eval_unavailable_full_1440x1600.png
+?? evaluation_no_rule_1440x900.png
+?? evaluation_replay_1440x900.png
+?? execute_case01_evaluation.py
+?? execute_case01_replay.py
+?? execute_case02_replay.py
+?? execute_case03_replay.py
+?? execute_demo_final.py
+?? execute_e2e_004.py
+?? execute_e2e_005.py
+?? execute_generation_e2e_003.py
+?? execute_live_generation.py
+?? experiments/
+?? freeze_app44c_sup_v3.py
+?? frontend/.vitest/
+?? frontend/src/__tests__/app44c_phase4_production.spec.ts
+?? frontend/src/__tests__/appPrimitives.spec.ts
+?? frontend/src/__tests__/aw02Aw03V07Correction.spec.ts
+?? frontend/src/__tests__/aw03V08Phase1Intake.spec.ts
+?? frontend/src/__tests__/aw04V01Phase2Intelligence.spec.ts
+?? frontend/src/__tests__/aw05V01Phase3Proposal.spec.ts
+?? frontend/src/__tests__/aw05V02Phase3Proposal.spec.ts
+?? frontend/src/__tests__/aw07ProductionWorkbench.spec.ts
+?? frontend/src/__tests__/aw08C03Research.spec.ts
+?? frontend/src/__tests__/canonicalStages.spec.ts
+?? frontend/src/__tests__/crossViewConsistency.spec.ts
+?? frontend/src/__tests__/detectionWorkflow.spec.ts
+?? frontend/src/__tests__/documentationConsistency.spec.ts
+?? frontend/src/__tests__/e52EvidenceSync.spec.ts
+?? frontend/src/__tests__/evaluationGate.spec.ts
+?? frontend/src/__tests__/evidenceContract.spec.ts
+?? frontend/src/__tests__/frozenResearch.spec.ts
+?? frontend/src/__tests__/generationOutcomesChart.spec.ts
+?? frontend/src/__tests__/helpers/routerHelper.ts
+?? frontend/src/__tests__/kgUplift.spec.ts
+?? frontend/src/__tests__/networkGuard.spec.ts
+?? frontend/src/__tests__/phase4Batch1DashboardWorkspace.spec.ts
+?? frontend/src/__tests__/setup/
+?? frontend/src/__tests__/technicalDrawer.spec.ts
+?? frontend/src/__tests__/verificationLevels.spec.ts
+?? frontend/src/__tests__/workspace.spec.ts
+?? frontend/src/__tests__/wp02a1Readiness.spec.ts
+?? frontend/src/components/cases/
+?? frontend/src/components/common/AppButton.vue
+?? frontend/src/components/common/AppDialog.vue
+?? frontend/src/components/common/AppTabs.vue
+?? frontend/src/components/common/TechnicalDrawer.vue
+?? frontend/src/components/dashboard/
+?? frontend/src/components/evaluation/CapabilityAuditDrawer.vue
+?? frontend/src/components/evaluation/TabBehavioralRobustness.vue
+?? frontend/src/components/evaluation/TabEvaluationScorecard.vue
+?? frontend/src/components/evaluation/TabMethodologyLimitations.vue
+?? frontend/src/components/evaluation/TabReplayExecution.vue
+?? frontend/src/components/research/aw08/
+?? frontend/src/components/tickets/
+?? frontend/src/components/workspace/intelligence/
+?? frontend/src/components/workspace/landing/
+?? frontend/src/composables/
+?? frontend/src/data/
+?? frontend/src/services/evidenceService.ts
+?? frontend/src/services/phase4Service.ts
+?? frontend/src/services/researchEvidenceService.ts
+?? frontend/src/styles/dashboard-b04-overrides.css
+?? frontend/src/types/aw08Research.ts
+?? frontend/src/types/evidence.ts
+?? frontend/src/types/frozenResearch.ts
+?? frontend/src/types/phase4.ts
+?? frontend/src/utils/aw08Formatting.ts
+?? frontend/src/utils/canonicalStages.ts
+?? frontend/src/utils/evaluationGate.ts
+?? frontend/src/utils/graphTopology.ts
+?? frontend/src/utils/inspect_d4.py
+?? frontend/src/utils/inspect_d5.py
+?? frontend/src/utils/inspect_revision.py
+?? frontend/src/utils/inspect_specs.py
+?? frontend/src/utils/inspect_stage4.py
+?? frontend/src/utils/inspect_wp0.py
+?? frontend/src/utils/kgUpliftPolicy.ts
+?? frontend/src/utils/pathParsing.ts
+?? frontend/src/utils/phase3Semantics.ts
+?? frontend/src/utils/redaction.ts
+?? frontend/src/utils/replayAccounting.ts
+?? frontend/src/utils/scientificSemantics.ts
+?? frontend/src/utils/test_api_speed.py
+?? frontend/src/utils/test_evidence_resolver.py
+?? frontend/src/utils/verify_aw05_v02_screenshots.cjs
+?? frontend/src/utils/verify_prospective_instrumentation.py
+?? frontend/src/views/DashboardView.backup.vue
+?? frontend/src/views/DashboardView_Reference_V05.vue
+?? frontend/src/views/ResearchExperiment.vue
+?? frontend/src/views/dashboard-reference-v05.css
+?? generation_run_detail_1440x900.png
+?? generation_run_detail_full_1440x1800.png
+?? generation_run_disconnected_1440x900.png
+?? generation_runs_landing_1440x900.png
+?? git_changes.patch
+?? git_diff_stat.txt
+?? git_status.txt
+?? inspect_security_ticket.py
+?? inspect_step_details.py
+?? list_tickets.py
+?? opencode.json
+?? outputs/app4_rehearsal_results.json
+?? outputs/app4_rehearsal_screenshots/
+?? outputs/behavioral_robustness/
+?? outputs/current_ui/
+?? outputs/experiments/
+?? outputs/grounding_evaluation/
+?? outputs/kg_eval_1/
+?? outputs/kg_v1/
+?? outputs/llm_stability/
+?? outputs/llm_stability_gemini_final/
+?? outputs/llm_stability_gemini_smoke/
+?? outputs/llm_stability_smoke/
+?? outputs/offline_docs_verified.png
+?? outputs/recovery_llm_off_run_id.txt
+?? outputs/restored_ui_screenshots/
+?? outputs/security_ticket_st2/manual_ticket_inspection.txt
+?? probe_a0_a1.py
+?? probe_mobile_viewport.cjs
+?? prompt_text.txt
+?? read_prompt.py
+?? research_ablation_1440x900.png
+?? research_ablation_form_1440x900.png
+?? research_landing_1440x900.png
+?? research_trace_detail_1440x900.png
+?? research_trace_detail_full_1440x1800.png
+?? research_trace_error_1440x900.png
+?? retry_ablation.py
+?? review_export/
+?? review_export_final/
+?? rule_detail_1440x900.png
+?? rule_detail_disconnected_1440x900.png
+?? rule_detail_full_1440x1800.png
+?? rules_catalog_1440x900.png
+?? run_server.py
+?? scratch_chk5.py
+?? scratch_chk9.py
+?? scripts/DashboardView.vue
+?? scripts/app44a_acceptance_generator.py
+?? scripts/apply_c01_micro_patch.py
+?? scripts/audit_classes.cjs
+?? scripts/audit_deep_db.py
+?? scripts/audit_observables.py
+?? scripts/audit_phase1_deep.py
+?? scripts/audit_qg_variants.py
+?? scripts/audit_st_database.py
+?? scripts/build_aw06_v02_data.py
+?? scripts/build_aw07_production_readiness.py
+?? scripts/capture_app43_audit_screens.cjs
+?? scripts/capture_aw02_pre_design_screenshots.cjs
+?? scripts/capture_post_correction_manifest.py
+?? scripts/capture_post_manifest.py
+?? scripts/capture_pre_correction_manifest.py
+?? scripts/capture_pre_manifest.py
+?? scripts/capture_run_d2_screenshot.cjs
+?? scripts/debug_390.cjs
+?? scripts/debug_cdp.cjs
+?? scripts/demo_acceptance_generator.py
+?? scripts/evaluate_grounding_quality.py
+?? scripts/export_aw05_v02_scientific_data.py
+?? scripts/finalize_aw05_v01_correction_03.py
+?? scripts/gen_app44d_frozen_snapshot.py
+?? scripts/gen_aw03_v08_docs.py
+?? scripts/gen_aw05_v01_correction_docs.py
+?? scripts/gen_aw05_v01_reports.py
+?? scripts/gen_aw08_research_bundle.py
+?? scripts/generate_final_docs.py
+?? scripts/generate_provenance_ledger_and_manifest.py
+?? scripts/generate_record_provenance.py
+?? scripts/inspect_bundles.cjs
+?? scripts/inspect_bundles_detail.py
+?? scripts/inspect_bundles_keys.cjs
+?? scripts/inspect_case02_matches.py
+?? scripts/inspect_computed_styles.cjs
+?? scripts/inspect_d4.py
+?? scripts/inspect_d5.py
+?? scripts/inspect_db_runs.py
+?? scripts/inspect_gate_tests.py
+?? scripts/inspect_prototype_bundles.py
+?? scripts/inspect_prototype_html_app.py
+?? scripts/inspect_prototype_scenarios.py
+?? scripts/inspect_qg_provenance.py
+?? scripts/inspect_revision.py
+?? scripts/inspect_runb_db.py
+?? scripts/inspect_rund5_db.py
+?? scripts/inspect_rund5_steps.py
+?? scripts/inspect_runtime_styles.cjs
+?? scripts/inspect_specs.py
+?? scripts/inspect_stage4.py
+?? scripts/inspect_wp0.py
+?? scripts/package_aw05_v01_correction_review.py
+?? scripts/package_aw05_v01_review.py
+?? scripts/package_aw07_bundle.py
+?? scripts/package_aw07_readiness.py
+?? scripts/package_deliverables.py
+?? scripts/query_audit_runs.py
+?? scripts/recompute_gemini_stability_summary.py
+?? scripts/reconcile_and_verify_all_16.py
+?? scripts/reconcile_scientific_experiments.py
+?? scripts/rehearse_app4_demo.cjs
+?? scripts/run_app44b_paired_ablation.py
+?? scripts/run_app44c_llm_validator_evaluation.py
+?? scripts/run_app44c_sup_policy_experiment.py
+?? scripts/run_app44c_sup_policy_experiment.py.bak
+?? scripts/run_app44d_controlled_experiment.py
+?? scripts/run_app44d_mde_unlabeled.py
+?? scripts/run_app44d_splunk_parity.py
+?? scripts/run_app44d_splunk_parity_verified.py
+?? scripts/run_behavioral_robustness_experiment.py
+?? scripts/run_llm_stability_experiment.py
+?? scripts/run_no_kg_ablation_experiment.py
+?? scripts/run_prospective_eval_case04.py
+?? scripts/run_targeted_tests.py
+?? scripts/smoke_test_browser.cjs
+?? scripts/test_api_speed.py
+?? scripts/test_asgi_direct.py
+?? scripts/test_client_direct.py
+?? scripts/test_evidence_resolver.py
+?? scripts/test_generator.py
+?? scripts/validate_app44d_dataset.py
+?? scripts/validator_app44c_baseline_frozen.py
+?? scripts/verify_app43_batch1_browser.cjs
+?? scripts/verify_app43_batch1a_browser.cjs
+?? scripts/verify_app43_batch2_browser.cjs
+?? scripts/verify_app43_batch2c_e2e.cjs
+?? scripts/verify_app43_demo_acceptance.cjs
+?? scripts/verify_app44a_scientific_completeness.cjs
+?? scripts/verify_app44b_kg_ablation.cjs
+?? scripts/verify_app44c_phase3_phase4_acceptance.cjs
+?? scripts/verify_aw01_v05_visual.cjs
+?? scripts/verify_aw01_v06_visual.cjs
+?? scripts/verify_aw02_aw03_v07_correction_visual.cjs
+?? scripts/verify_aw02_aw03_v07_visual.cjs
+?? scripts/verify_aw02_v06_visual.cjs
+?? scripts/verify_aw03_v08_correction_visual.cjs
+?? scripts/verify_aw03_v08_visual.cjs
+?? scripts/verify_aw04_phase2_screenshots.cjs
+?? scripts/verify_aw04_v01_browser.cjs
+?? scripts/verify_aw04_v01_correction.cjs
+?? scripts/verify_aw04_v01_final_correction_02.cjs
+?? scripts/verify_aw05_v01_browser.cjs
+?? scripts/verify_aw05_v01_correction_03.cjs
+?? scripts/verify_aw05_v01_correction_04.cjs
+?? scripts/verify_aw05_v02_assertions.cjs
+?? scripts/verify_aw05_v02_screenshots.cjs
+?? scripts/verify_aw06_production_browser.cjs
+?? scripts/verify_aw06_v01_prototype.cjs
+?? scripts/verify_aw06_v02_browser.cjs
+?? scripts/verify_aw07_production_browser.cjs
+?? scripts/verify_aw07_v01_browser.cjs
+?? scripts/verify_aw07_v02_browser.cjs
+?? scripts/verify_aw07_v02_correction01_browser.cjs
+?? scripts/verify_dashboard_visual_redesign.cjs
+?? scripts/verify_global_theme_v05.cjs
+?? scripts/verify_invariants.py
+?? scripts/verify_phase4_batch1_browser.cjs
+?? scripts/verify_prospective_instrumentation.py
+?? scripts/verify_slash_enc.py
+?? scripts/verify_st_v05_corr02_visual.cjs
+?? scripts/verify_st_v05_correction_visual.cjs
+?? scripts/verify_st_v05_visual.cjs
+?? seed_mock_tickets.py
+?? sprint2_implementation_export.zip
+?? start_backend_research.ps1
+?? test_ablation.py
+?? test_backend_spawn.cjs
+?? test_c4_probe.py
+?? test_controlled_demo_llm_provider.py
+?? test_full_generation_flow.py
+?? test_lifespan.py
+?? test_mp.py
+?? test_negative_live_e2e.py
+?? test_network_negative_live_e2e.py
+?? test_port.cjs
+?? test_provider_draft.py
+?? test_runtime_load.py
+?? test_uvicorn.cjs
+?? test_uvicorn_health.ps1
+?? test_vite.cjs
+?? test_vite_req.cjs
+?? tests/KG_EVAL_PROTOCOL.md
+?? tests/THESIS_IMPLEMENTATION_LOG.md
+?? tests/api/test_api_inprocess_regression.py
+?? tests/api/test_api_phase4_evidence.py
+?? tests/api/test_app2_stability_regression.py
+?? tests/api/test_evidence_routes.py
+?? tests/experiments/
+?? tests/graph_schema.py
+?? tests/graph_validator.py
+?? tests/integration/test_app2_stability_regression.py
+?? tests/integration/test_fresh_ticket_workflow.py
+?? tests/integration/test_generation_workflow_no_kg_regression.py
+?? tests/integration/test_llm_draft_persistence.py
+?? tests/integration/test_stage8_provenance_and_field_grounding.py
+?? tests/integration/test_wp02a1_r1_integration.py
+?? tests/integration/test_wp02a1_r2_integration.py
+?? tests/integration/test_wp02a1_workflow_and_api_provenance.py
+?? tests/integration/test_wp02a2_lineage_and_attribution.py
+?? tests/integration/test_wp02a3_e2e_multi_category_offline.py
+?? tests/test_app44b_scientific_validity.py
+?? tests/test_app44c_llm_validator_explainability.py
+?? tests/test_app44c_sup_citation_reassignment.py
+?? tests/test_app44c_sup_grounding_regressions.py
+?? tests/test_app44c_sup_negation_grounding.py
+?? tests/test_app44c_sup_revision_safety.py
+?? tests/test_app44d_boolean_semantics.py
+?? tests/test_app44d_mde_mapping.py
+?? tests/test_app44d_metrics_adapter.py
+?? tests/test_app44d_pipeline.py
+?? tests/test_app44d_raw_spec_guard.py
+?? tests/test_app44d_real_predicates.py
+?? tests/test_app44d_replay_adapter.py
+?? tests/test_app44d_rule_preflight.py
+?? tests/test_app44d_spec_sigma_consistency.py
+?? tests/test_app44d_tristate_semantics.py
+?? tests/test_behavioral_robustness_evaluator.py
+?? tests/test_exp_b_hardened_runner.py
+?? tests/test_gemini_stability_integration.py
+?? tests/test_grounding_quality_evaluator.py
+?? tests/test_llm_stability_evaluator.py
+?? tests/test_validate_app44d_dataset.py
+?? tests/test_wp2_instrumentation.py
+?? tests/unit/test_aw07_production_contract.py
+?? tests/unit/test_aw07_v02_c01_focused_provenance.py
+?? tests/unit/test_phase4_confidence_micro_patch.py
+?? tests/unit/test_wp02a1_provider_selection_and_capabilities.py
+?? tests/unit/test_wp02a1_provider_telemetry.py
+?? tests/unit/test_wp02a1_r1_corrections.py
+?? tests/unit/test_wp02a1_r2_provenance.py
+?? tests/unit/test_wp02a2_kg_fusion_and_context.py
+?? tests/unit/test_wp02a2_prompt_exposure_verifier.py
+?? tests/unit/test_wp02a3_grounding_and_observables.py
+?? tests/unit/test_wp02a3_runtime_safe_projection.py
+?? tests/unit/test_wp02a4_b0_preflight.py
+?? tests/unit/test_wp02a4_b1_groq_and_transport.py
+?? tests/unit/test_wp02a4_b1_preflight_closures.py
+?? tests/unit/test_wp02a4_b1_r1_corrections.py
+?? tests/unit/test_wp02a4_b2_preflight.py
+?? tests/unit/test_wp02a4_b2_preflight_r1.py
+?? tickets_1440x900.png
+?? verify_app5_2_browser.cjs
+?? verify_app5_3_browser.cjs
+?? verify_app5_4_browser.cjs
+?? verify_artifact_panels_browser.cjs
+?? verify_case01_run.py
+?? verify_fresh_ticket_live_browser.cjs
+?? verify_live_browser.cjs
+?? verify_persistence.py
+?? verify_pipeline_scroll_browser.cjs
+?? verify_research_trace.py
+?? verify_restored_ui_and_capture.cjs
+?? zip1.zip
+?? zip1/
+?? zip2.zip
+?? zip2/
+?? zip3.6.zip
+?? zip3.7.zip
+?? zip3.7/
+?? zip3/
+?? zip4.1B/
+?? zip4.1B1.zip
+?? zip4.1B2.zip
+?? zip4.1B2/
+?? zip4.3/
+?? zip4.3B1.zip
+?? zip5.zip
+?? zip5/
+?? zipUI1.zip
+?? zipUI1/
+?? zipUI2.zip

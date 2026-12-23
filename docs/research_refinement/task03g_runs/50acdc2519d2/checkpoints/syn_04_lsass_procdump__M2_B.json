@@ -1,0 +1,155 @@
+{
+  "manifest_sha256": "50acdc2519d2e20f057d692b70d6aade1555ba0e2d2d77390fc1217b20f7ac50",
+  "case_id": "syn_04_lsass_procdump",
+  "config": "M2_B",
+  "request_sha256": "3079ffbd9bb0aa30e292692eab1c80f633e664cba9768d5fa8759be06938f379",
+  "canonical_registry_sha256": "8e179c1bef46455c37e9ae6f187b0e4a4c207ef48dfd0a3d91ca917d2ded1ad3",
+  "alias_map_sha256": "965885d137dec6aebcbc6c299f295ae7916da60e7b57e2d30c87aeed3fdeca12",
+  "response_sha256": "5c07789668554301cd2729f9a844ced362308e29cec964f2a2f13e8814f6e955",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "overall_status": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+    "failure_category": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "objective_screening_status": "PENDING_REVIEW",
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "NOT_RUN",
+    "pysigma_status": "NOT_RUN",
+    "orig_predicate_count": 4,
+    "orig_branch_count": 1,
+    "canonical_predicate_count": 0,
+    "canonical_branch_count": 0,
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_cfee9577ee26",
+        "observation_id": "obs-syn04_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\procdump.exe",
+        "reference_knowledge_id": "entity:attack_technique:T1003.001",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_818b28d98899",
+        "observation_id": "obs-syn04_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-ma",
+        "reference_knowledge_id": "entity:attack_technique:T1003.001",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_d62665e472ad",
+        "observation_id": "obs-syn04_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": ".dmp",
+        "reference_knowledge_id": "entity:attack_technique:T1003.001",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_84382376b6d8",
+        "observation_id": "obs-syn04_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "lsass.dmp",
+        "reference_knowledge_id": "entity:attack_technique:T1003.001",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_selected_details": [],
+      "graph_supported_compiled_count": 0,
+      "graph_supported_compiled_details": []
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "sigma_yaml": null,
+    "final_spec_dict": null,
+    "errors": [
+      "lsass.exe"
+    ],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "procdump.exe",
+            "procdump64.exe",
+            "-ma",
+            ".dmp"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "lsass.exe",
+            ".dmp"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "procdump.exe",
+            "lsass.exe",
+            ".dmp"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "original_incident_objective": "Inert synthetic scenario: procdump.exe targeting lsass.exe to dump credentials.",
+    "generated_objective": "Detect the execution of Procdump targeting lsass.exe with a full memory dump to a .dmp file.",
+    "c0_result": {
+      "c0_version": "task03g_recovery_v1",
+      "atomic_support": true,
+      "branch_support": true,
+      "incident_applicable": true,
+      "c0_accepted": true,
+      "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+      "c0_violations": [],
+      "branch_traces": [
+        {
+          "branch_index": 0,
+          "observed_ref": "obs-syn04_gen_01",
+          "selections": [
+            "beh_cfee9577ee26",
+            "beh_818b28d98899",
+            "beh_d62665e472ad",
+            "beh_84382376b6d8"
+          ],
+          "supported": true
+        }
+      ]
+    }
+  }
+}

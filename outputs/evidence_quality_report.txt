@@ -1,0 +1,106 @@
+================================================================================
+EVIDENCE EXTRACTION QUALITY EVALUATION REPORT
+================================================================================
+
+Generated At: 2026-09-24T17:40:33.244152+00:00
+Milestone:    EVIDENCE_EXTRACTION_QUALITY_EVALUATION
+
+1. MANUAL ANNOTATION METRICS & GROUND-TRUTH STATUS
+--------------------------------------------------
+  - status                        : evaluated
+  - total_samples                 : 45
+  - labeled_count                 : 45
+  - extraction_accuracy           : 45/45 = 1.0
+  - type_accuracy                 : 25/45 = 0.5556
+  - normalization_accuracy        : 45/45 = 1.0
+  - entity_reference_accuracy     : 24/40 = 0.6
+  - provenance_accuracy           : 30/30 = 1.0
+  - semantic_evidence_precision   : 25/45 = 0.5556
+  - extraction_recall             : not available (requires exhaustive corpus ground truth)
+  - extraction_f1                 : not available (recall unavailable)
+
+2. OCCURRENCE VS. UNIQUE COUNTS
+--------------------------------------------------
+  - Total Evidence Occurrences:        11,581
+  - Unique Normalized Values:          7,798
+  - Unique Canonical Entities:         3,717
+
+By Source Breakdown:
+  - cti_realm                : occurrences=1,129, unique_vals=544, unique_entities=319
+  - digitalside              : occurrences=5,632, unique_vals=2,738, unique_entities=1,530
+  - mitre_attack             : occurrences=4,820, unique_vals=4,596, unique_entities=1,948
+
+By Evidence Type Breakdown:
+  - attack_mapping           : occurrences=1,142, unique_vals=864, unique_entities=864
+  - detection                : occurrences=2,669, unique_vals=2,669, unique_entities=0
+  - entity                   : occurrences=1,645, unique_vals=1,480, unique_entities=1,212
+  - indicator                : occurrences=5,792, unique_vals=2,755, unique_entities=1,647
+  - source_context           : occurrences=100, unique_vals=100, unique_entities=0
+  - telemetry                : occurrences=233, unique_vals=160, unique_entities=0
+
+3. FALSE POSITIVE & DUAL-USE CONTEXT AUDIT
+--------------------------------------------------
+  - Benign Documentation Domains Flagged: 74
+  - Dual-Use Administrative Tools Flagged: 10
+  - Ambiguous Aliases Successfully Filtered: 264
+
+Top Suppressed Ambiguous Tokens in Narrative Prose:
+    * 'at': 222 times
+    * 'expand': 15 times
+    * 'page': 7 times
+    * 'net': 5 times
+    * 'cmd': 4 times
+    * 'route': 3 times
+    * 'play': 2 times
+    * 'empire': 2 times
+    * 'silence': 1 times
+    * 'cuba': 1 times
+    * 'ps1': 1 times
+    * 'ftp': 1 times
+
+4. MITRE ATT&CK MATRIX CROSS-REFERENCE AUDIT
+--------------------------------------------------
+  - Total Candidates Not in Enterprise Matrix: 13
+  - Matched in Mobile ATT&CK Matrix:           5 (['T1453'])
+  - Matched in ICS ATT&CK Matrix:              0
+  - Unmatched Candidates (Kubernetes Matrix / Actor IDs): 8 (['TA9018', 'TA9029', 'TA9019', 'TA2541', 'TA9006', 'TA9008', 'T1453.002'])
+
+5. BENCHMARK EVIDENCE ROLE AUDIT
+--------------------------------------------------
+  - Total Benchmark Records: 392
+    * Role 'benchmark_ground_truth': 218
+    * Role 'reference_knowledge': 162
+    * Role 'observation': 12
+  - Speculative Report <-> Sample Joins: 0 (Strict isolation maintained)
+
+6. RELATIONSHIP BREAKDOWN & PROVENANCE AUDIT
+--------------------------------------------------
+  - Total Structured Relationships: 22,340
+  - By Source:
+    * mitre_attack: 21,262
+    * digitalside: 1,078
+  - By Relation Provenance Type:
+    * source_structured: 22,340
+  - INFERRED Relationships Created: 0 (Rule enforced: zero inferred links)
+================================================================================
+================================================================================
+EXHAUSTIVE CTI HUMAN GROUND-TRUTH EVALUATION
+================================================================================
+
+Dataset: 9 Stratified CTI Reports (outputs/cti_annotation_subset.json)
+Method: Complete human ground-truth span annotation of all indicators, entities, ATT&CK codes.
+
+Micro Precision (Occurrences):  324/466 = 69.53%
+Micro Recall (Occurrences):     324/358 = 90.50%
+Micro F1-Score:                 78.64%
+
+Macro Precision (Unweighted):   68.60%
+Macro Recall (Unweighted):      84.21%
+Macro F1-Score:                 74.87%
+
+Performance by High-Level Group:
+  * ioc_types           : P=7.4%, R=100.0%, F1=13.8% (TP=11, FP=138, FN=0)
+  * threat_entity_types : P=97.4%, R=87.6%, F1=92.2% (TP=148, FP=4, FN=21)
+  * mitre_attack_types  : P=100.0%, R=92.7%, F1=96.2% (TP=165, FP=0, FN=13)
+
+================================================================================

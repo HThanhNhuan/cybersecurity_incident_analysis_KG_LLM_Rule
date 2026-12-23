@@ -1,0 +1,111 @@
+{
+  "manifest_sha256": "50acdc2519d2e20f057d692b70d6aade1555ba0e2d2d77390fc1217b20f7ac50",
+  "case_id": "pub_06_otrf_registry_run_key",
+  "config": "M2_B",
+  "request_sha256": "5c566a3f65971f881b2a3613ce2fda17f3ddd032f76dbe11e1102640a0051263",
+  "canonical_registry_sha256": "66341d1a9a121be4ee03af2ee71def0a9cd03155571c7787a8402d973d2b93e5",
+  "alias_map_sha256": "068ad750fc24cb954186fbff8a3dd012606cae57deaa5e6ce06d2633ec8edc9f",
+  "response_sha256": "badc2857bdc00e08b9abce186b7a46aeaf34279ee449c220a252607501d09992",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "overall_status": "C0_REJECTED",
+    "failure_category": "C0_REJECTED",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": false,
+    "objective_screening_status": "NOT_RUN",
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "NOT_RUN",
+    "pysigma_status": "NOT_RUN",
+    "orig_predicate_count": 1,
+    "orig_branch_count": 1,
+    "canonical_predicate_count": 0,
+    "canonical_branch_count": 0,
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_a5d4d3e2824a",
+        "observation_id": "obs-pub06_gen_01",
+        "field": "TargetObject",
+        "operator": "contains",
+        "value": "\\CurrentVersion\\Run",
+        "reference_knowledge_id": "relationship--384c75e4-04e7-4ff8-9da6-0c8a03cb7a61",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_selected_details": [],
+      "graph_supported_compiled_count": 0,
+      "graph_supported_compiled_details": []
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "sigma_yaml": null,
+    "final_spec_dict": null,
+    "errors": [
+      "{'code': 'EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED', 'branch_index': 0, 'unsatisfied_requirements': ['MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION']}"
+    ],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "NO_TECHNICAL_TOKENS",
+          "present_tokens_screened": [],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "NO_TECHNICAL_TOKENS",
+          "present_tokens_screened": [],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "NO_TECHNICAL_TOKENS",
+          "present_tokens_screened": [],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "original_incident_objective": "Observed powershell.exe setting HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater.",
+    "generated_objective": "Detect the creation or modification of a registry Run key by PowerShell to establish persistence.",
+    "c0_result": {
+      "c0_version": "task03g_recovery_v1",
+      "atomic_support": true,
+      "branch_support": false,
+      "incident_applicable": false,
+      "c0_accepted": false,
+      "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+      "c0_violations": [
+        {
+          "code": "EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED",
+          "branch_index": 0,
+          "unsatisfied_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        }
+      ],
+      "branch_traces": [
+        {
+          "branch_index": 0,
+          "supported": false
+        }
+      ]
+    }
+  }
+}

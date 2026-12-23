@@ -1,0 +1,103 @@
+{
+  "replay_plan_id": "WP03_GROUNDED_SELECTION_V1_REPLAY_PLAN",
+  "source_dataset_path": "datasets/app44d_splunk_parity/controlled_events.jsonl",
+  "source_dataset_sha256": "ec82618a0757b0fff88ed2b014f45930e7ae4fe12f658d74be3edaa9680442c7",
+  "case_id": "case_01_powershell_encoded",
+  "excluded_source_observation_ids": [
+    "SGD212_001"
+  ],
+  "replay_permitted_only_if": "live_rule_status == VERIFIED_AND_COMPILED",
+  "counts": {
+    "total_replay_events": 14,
+    "determinate_positive": 2,
+    "determinate_negative": 3,
+    "indeterminate_or_non_standard": 9
+  },
+  "events": [
+    {
+      "event_uid": "SGD212_002",
+      "original_test_category": "POSITIVE",
+      "original_scenario": "both_match_repeat",
+      "replay_classification": "DETERMINATE_POSITIVE"
+    },
+    {
+      "event_uid": "SGD212_003",
+      "original_test_category": "POSITIVE",
+      "original_scenario": "both_match_variant",
+      "replay_classification": "DETERMINATE_POSITIVE"
+    },
+    {
+      "event_uid": "SGD212_004",
+      "original_test_category": "NEGATIVE",
+      "original_scenario": "first_false",
+      "replay_classification": "DETERMINATE_NEGATIVE"
+    },
+    {
+      "event_uid": "SGD212_005",
+      "original_test_category": "NEGATIVE",
+      "original_scenario": "second_false",
+      "replay_classification": "DETERMINATE_NEGATIVE"
+    },
+    {
+      "event_uid": "SGD212_006",
+      "original_test_category": "NEGATIVE",
+      "original_scenario": "both_false",
+      "replay_classification": "DETERMINATE_NEGATIVE"
+    },
+    {
+      "event_uid": "SGD212_007",
+      "original_test_category": "MISSING_FIELD",
+      "original_scenario": "first_missing",
+      "replay_classification": "INDETERMINATE_OR_NON_STANDARD"
+    },
+    {
+      "event_uid": "SGD212_008",
+      "original_test_category": "MISSING_FIELD",
+      "original_scenario": "second_missing",
+      "replay_classification": "INDETERMINATE_OR_NON_STANDARD"
+    },
+    {
+      "event_uid": "SGD212_009",
+      "original_test_category": "BOUNDARY",
+      "original_scenario": "first_empty",
+      "replay_classification": "INDETERMINATE_OR_NON_STANDARD"
+    },
+    {
+      "event_uid": "SGD212_010",
+      "original_test_category": "BOUNDARY",
+      "original_scenario": "second_empty",
+      "replay_classification": "INDETERMINATE_OR_NON_STANDARD"
+    },
+    {
+      "event_uid": "SGD212_011",
+      "original_test_category": "BOUNDARY",
+      "original_scenario": "both_missing",
+      "replay_classification": "INDETERMINATE_OR_NON_STANDARD"
+    },
+    {
+      "event_uid": "SGD212_012",
+      "original_test_category": "WRONG_LOGSOURCE",
+      "original_scenario": "wrong_event_id",
+      "replay_classification": "INDETERMINATE_OR_NON_STANDARD"
+    },
+    {
+      "event_uid": "SGD212_013",
+      "original_test_category": "WRONG_LOGSOURCE",
+      "original_scenario": "wrong_event_id_negative",
+      "replay_classification": "INDETERMINATE_OR_NON_STANDARD"
+    },
+    {
+      "event_uid": "SGD212_014",
+      "original_test_category": "TYPE_SEMANTICS",
+      "original_scenario": "first_null",
+      "replay_classification": "INDETERMINATE_OR_NON_STANDARD"
+    },
+    {
+      "event_uid": "SGD212_015",
+      "original_test_category": "TYPE_SEMANTICS",
+      "original_scenario": "second_null",
+      "replay_classification": "INDETERMINATE_OR_NON_STANDARD"
+    }
+  ],
+  "replay_manifest_sha256": "a965b128294dad56bc1152a7dedee2f14cbd384fd5b363f6794f125e6214e361"
+}

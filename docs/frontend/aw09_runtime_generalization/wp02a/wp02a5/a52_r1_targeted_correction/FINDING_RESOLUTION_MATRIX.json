@@ -1,0 +1,66 @@
+{
+  "work_package": "AW09-WP02A.5-A5.2-R1",
+  "linker_version": "a52_r1_behavioral_linker_v1",
+  "findings": [
+    {
+      "finding_id": "F01",
+      "title": "Observation Span Segmentation & Exact Character Offsets",
+      "status": "RESOLVED",
+      "evidence_file": "OBSERVATION_SPAN_VERIFICATION.json",
+      "tests": [
+        "test_12_f01_dotted_identifiers_whitespace_newlines_and_exact_offsets"
+      ]
+    },
+    {
+      "finding_id": "F02",
+      "title": "EXACT_NAME_OR_ALIAS Execution vs Inventory/Mention Distinction & Provenance Tiers",
+      "status": "RESOLVED",
+      "evidence_file": "BEHAVIORAL_ACCEPTANCE_AND_CONFLICT_TRACE.json",
+      "tests": [
+        "test_10_tool_name_alias_matching",
+        "test_13_f02_entity_mention_vs_observed_execution_and_generic_tool"
+      ]
+    },
+    {
+      "finding_id": "F03",
+      "title": "Authoritative STIX Provenance & Active-Object Reconciliation on All ATT&CK Candidates",
+      "status": "RESOLVED",
+      "evidence_file": "AUTHORITATIVE_IDENTITY_PROVENANCE_VERIFICATION.json",
+      "tests": [
+        "test_08_revoked_or_deprecated_attack_id_rejected",
+        "test_14_f03_authoritative_stix_provenance_on_all_attack_candidates"
+      ]
+    },
+    {
+      "finding_id": "F04",
+      "title": "Contextual Acceptance Separation (Platform, Action, Target, Telemetry=UNKNOWN)",
+      "status": "RESOLVED",
+      "evidence_file": "BEHAVIORAL_ACCEPTANCE_AND_CONFLICT_TRACE.json",
+      "tests": [
+        "test_03_natural_language_behavioral_description_without_attack_id_traverses_v2",
+        "test_15_f04_platform_incompatibility_and_unknown_telemetry"
+      ]
+    },
+    {
+      "finding_id": "F05",
+      "title": "Cross-Span Contradiction Abstention, IOC Span Grounding, Enriched Ticket ID Check & Recursive Leak Scan",
+      "status": "RESOLVED",
+      "evidence_file": "BEHAVIORAL_ACCEPTANCE_AND_CONFLICT_TRACE.json",
+      "tests": [
+        "test_16_f05_cross_span_contradiction_and_negated_distinct_positive",
+        "test_17_f05_ioc_grounding_and_mismatched_enriched_ticket_id",
+        "test_18_f05_nested_prohibited_evaluation_key_rejected"
+      ]
+    },
+    {
+      "finding_id": "F06",
+      "title": "Seed Resolution Separation & Bounded KG V2 Evidence Path Lineage",
+      "status": "RESOLVED",
+      "evidence_file": "KG_V2_RESOLVED_SEED_AND_EVIDENCE_PATH_LINEAGE.json",
+      "tests": [
+        "test_19_f06_resolved_vs_missing_seeds_and_verified_evidence_paths",
+        "test_20_f06_empty_or_abstained_traversal_reason"
+      ]
+    }
+  ]
+}

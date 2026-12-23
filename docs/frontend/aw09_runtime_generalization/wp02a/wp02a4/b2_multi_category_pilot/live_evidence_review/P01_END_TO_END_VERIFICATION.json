@@ -1,0 +1,231 @@
+{
+  "persisted_ticket": {
+    "ticket_id": "TICKET-LIVE-E2E-005",
+    "ticket_uuid": "tk-p01-ticket-live-e2e-005",
+    "raw_hash": "990a16bb73a505606a030ca08edfaa95c6d162bc41ad8cc379aed8a454bee23c"
+  },
+  "persisted_generation_run": {
+    "id": "07968210-10dd-4528-ad11-f439c7a67935",
+    "status": "COMPLETED",
+    "current_stage": "RULE_READY",
+    "error_code": null
+  },
+  "persisted_stages": [
+    "CREATED",
+    "TICKET_INGESTED",
+    "ENRICHMENT_COMPLETED",
+    "RETRIEVAL_COMPLETED",
+    "KG_COMPLETED",
+    "FUSION_COMPLETED",
+    "CONTEXT_BUILT",
+    "DRAFT_GENERATED",
+    "SPEC_VERIFIED",
+    "RULE_COMPILED",
+    "RULE_VALIDATED",
+    "RULE_READY"
+  ],
+  "persisted_specification": {
+    "id": "9e711e9c-a081-427d-9db4-8bb1b687f4f0",
+    "validation_status": "VERIFIED",
+    "validated_confidence": 1.0,
+    "spec_hash": "bfc59646e3bb696c85b6a65237cee94174b378de17afc70e057db28d2c98fb38",
+    "condition": "sel_image and sel_nop and sel_hidden"
+  },
+  "persisted_provider_telemetry": {
+    "invocation_id": "23ea5ded-53e6-466d-9924-2252d7e9c1b0",
+    "provider_attempt_id": "NOT_RECORDED (Schema records attempt_number=1 without a separate attempt UUID)",
+    "attempt_outcomes": [
+      {
+        "attempt_number": 1,
+        "outcome": "SUCCEEDED",
+        "execution_origin": "ACTUAL_EXTERNAL_TRANSPORT",
+        "transport_dispatched": true,
+        "endpoint_classification": "OFFICIAL_VENDOR_ENDPOINT",
+        "http_status": 200,
+        "provider_request_id": "req_01m904g0e3eadtnv65mcn0z6n0",
+        "retry_after_seconds": null,
+        "applied_backoff_seconds": null,
+        "elapsed_ms": 4661,
+        "sanitized_error_code": null,
+        "sanitized_error_message": null,
+        "provider_error_type": null,
+        "provider_error_code": null,
+        "provider_error_param": null,
+        "diagnostic_availability_status": null
+      }
+    ],
+    "provider_request_id": "req_01m904g0e3eadtnv65mcn0z6n0",
+    "effective_endpoint": "https://api.groq.com/openai/v1",
+    "actual_request_url": "https://api.groq.com/openai/v1/chat/completions",
+    "transport_kind": "GENUINE_OPENAI_SDK_TRANSPORT",
+    "vendor_execution_provenance": "VENDOR_RESPONSE_CORROBORATED",
+    "http_status": 200,
+    "requested_model": "openai/gpt-oss-20b",
+    "runtime_model": "openai/gpt-oss-20b",
+    "model_mismatch": false,
+    "request_fingerprint_sha256": "1a401f6936e128285a917993c92bc27b56d697b5120179d9f83acc0dd077760f",
+    "external_execution_verified": true,
+    "prompt_tokens": 5786,
+    "completion_tokens": 2632,
+    "total_tokens": 8418
+  },
+  "runner_summary_fingerprints": {
+    "expected": "1a401f6936e128285a917993c92bc27b56d697b5120179d9f83acc0dd077760f",
+    "observed": "1a401f6936e128285a917993c92bc27b56d697b5120179d9f83acc0dd077760f",
+    "persisted": "1a401f6936e128285a917993c92bc27b56d697b5120179d9f83acc0dd077760f",
+    "all_three_match": true
+  },
+  "json_and_pydantic_validation": {
+    "draft_present_in_step": true,
+    "parsed_response_ok": true
+  },
+  "constraints_c1_to_c10": [
+    {
+      "constraint_id": "C1_ANTI_LEAKAGE",
+      "name": "Anti-Leakage & Forbidden Metadata Gate",
+      "status": "PASS",
+      "reason": "No forbidden evaluation metadata detected.",
+      "evaluated_component_ids": [
+        "spec.metadata"
+      ],
+      "evaluated_evidence_ids": []
+    },
+    {
+      "constraint_id": "C2_IDENTITY_BINDING",
+      "name": "Ticket & Evidence Bundle Identity Binding",
+      "status": "PASS",
+      "reason": "Ticket and evidence bundle identities bind strictly to context.",
+      "evaluated_component_ids": [
+        "spec.ticket_id",
+        "spec.evidence_bundle_id"
+      ],
+      "evaluated_evidence_ids": []
+    },
+    {
+      "constraint_id": "C3_EVIDENCE_ID_REFERENTIAL",
+      "name": "Evidence ID Referential Integrity",
+      "status": "PASS",
+      "reason": "All cited evidence IDs resolve in authoritative bundle.",
+      "evaluated_component_ids": [
+        "sel_image",
+        "sel_nop",
+        "sel_hidden"
+      ],
+      "evaluated_evidence_ids": [
+        "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+        "112171c3-76e6-523c-a544-986c28b45f0d",
+        "17b40ce1-c289-57b8-aeff-e7caf1090b2e"
+      ]
+    },
+    {
+      "constraint_id": "C4_EVIDENCE_SET_UNION_INVARIANT",
+      "name": "Top-Level vs Component Evidence Set-Union Invariant",
+      "status": "PASS",
+      "reason": "Top-level evidence IDs exactly match component citation union.",
+      "evaluated_component_ids": [
+        "spec.evidence_ids",
+        "sel_image",
+        "sel_nop",
+        "sel_hidden"
+      ],
+      "evaluated_evidence_ids": [
+        "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+        "112171c3-76e6-523c-a544-986c28b45f0d",
+        "17b40ce1-c289-57b8-aeff-e7caf1090b2e"
+      ]
+    },
+    {
+      "constraint_id": "C5_TELEMETRY_FIELD_WHITELIST",
+      "name": "Authoritative Telemetry Field Whitelist",
+      "status": "PASS",
+      "reason": "All condition fields exist in authoritative schema whitelist.",
+      "evaluated_component_ids": [
+        "Image",
+        "CommandLine",
+        "Image",
+        "CommandLine",
+        "CommandLine"
+      ],
+      "evaluated_evidence_ids": []
+    },
+    {
+      "constraint_id": "C6_CONDITION_SYNTAX_AND_NON_CONTRADICTION",
+      "name": "Condition Expression Syntax & Non-Contradiction Gate",
+      "status": "PASS",
+      "reason": "Condition boolean syntax is valid and non-contradictory.",
+      "evaluated_component_ids": [
+        "spec.condition",
+        "sel_image",
+        "sel_nop",
+        "sel_hidden"
+      ],
+      "evaluated_evidence_ids": []
+    },
+    {
+      "constraint_id": "C7_ATTACK_STIX_AUTHORITY",
+      "name": "MITRE ATT&CK STIX 2.1 Grounding & Authority",
+      "status": "PASS",
+      "reason": "ATT&CK techniques grounded in authoritative threat context.",
+      "evaluated_component_ids": [],
+      "evaluated_evidence_ids": [],
+      "failure_type": null
+    },
+    {
+      "constraint_id": "C8_LOGSOURCE_GROUNDING",
+      "name": "LogSource Category/Product/Service Grounding",
+      "status": "PASS",
+      "reason": "Log source is grounded in authoritative context.",
+      "evaluated_component_ids": [
+        "spec.log_source"
+      ],
+      "evaluated_evidence_ids": [
+        "112171c3-76e6-523c-a544-986c28b45f0d"
+      ]
+    },
+    {
+      "constraint_id": "C9_OPERATOR_VALUE_SEMANTICS",
+      "name": "Operator & Value Type/Wildcard Semantics",
+      "status": "PASS",
+      "reason": "Operator and value types conform to semantic rules.",
+      "evaluated_component_ids": [
+        "sel_image",
+        "sel_nop",
+        "sel_hidden"
+      ],
+      "evaluated_evidence_ids": []
+    },
+    {
+      "constraint_id": "C10_EVIDENCE_CONTENT_CLAIM_SUPPORT",
+      "name": "Field-Level Evidence Content & Indicator Claim Support",
+      "status": "PASS",
+      "reason": "Evidence claims and indicators directly support condition values.",
+      "evaluated_component_ids": [
+        "sel_image",
+        "sel_nop",
+        "sel_hidden"
+      ],
+      "evaluated_evidence_ids": [
+        "112171c3-76e6-523c-a544-986c28b45f0d",
+        "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+        "17b40ce1-c289-57b8-aeff-e7caf1090b2e"
+      ]
+    }
+  ],
+  "deterministic_revision_attempts_count": 0,
+  "persisted_sigma_compilation": {
+    "rule_id": "2155fea5-2568-47d7-bc4f-b60901b10325",
+    "logical_rule_id": "LR-MC-P01",
+    "version": 1,
+    "status": "ACTIVE",
+    "artifact_sha256": "5a10e3f7148c6b769cb870a32c1b0ef6253047c68a688c2e2554fa438f5d8b41",
+    "exported_yaml_sha256": "5a10e3f7148c6b769cb870a32c1b0ef6253047c68a688c2e2554fa438f5d8b41",
+    "sha256_matches_artifact": true
+  },
+  "persisted_sigma_conformance": {
+    "conformance_status": "CONFORMANCE_VERIFIED",
+    "pysigma_valid": 1,
+    "schema_valid": 1,
+    "issues": "[]"
+  },
+  "scientific_cohort_eligible": false
+}

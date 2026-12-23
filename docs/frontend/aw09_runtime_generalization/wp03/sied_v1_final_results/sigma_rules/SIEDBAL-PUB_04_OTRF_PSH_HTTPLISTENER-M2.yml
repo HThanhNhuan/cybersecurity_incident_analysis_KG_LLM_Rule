@@ -1,0 +1,15 @@
+title: PowerShell HTTP Listener DNS Query
+id: c5477591-8a4f-5f6c-bb6f-58afb32a3ce1
+status: experimental
+description: Detect PowerShell invoking a DNS query during HTTP listener setup.
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  pred_b14cdc36cc13:
+    Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+  pred_c9a25be56b58:
+    QueryName: WORKSTATION5
+  condition: pred_b14cdc36cc13 and pred_c9a25be56b58
+level: informational

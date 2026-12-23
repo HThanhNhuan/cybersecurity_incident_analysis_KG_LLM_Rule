@@ -1,0 +1,449 @@
+{
+  "case_id": "syn_01_certutil_decode",
+  "st1": {
+    "ticket_id": "fa2a2750-0e42-5b23-9849-a7df41f465f8",
+    "ingestion_source": "alert_replay",
+    "created_at": "2026-12-06T07:03:42.518461Z",
+    "telemetry": {
+      "url": null,
+      "domain": null,
+      "page_title": "Certutil Base64 Payload Decoding",
+      "page_context": "Inert synthetic scenario: certutil.exe used to decode an encoded payload on disk.\nSysmon process_creation observed Image = \"C:\\Windows\\System32\\certutil.exe\" and CommandLine = \"certutil.exe -decode C:\\Temp\\payload.b64 C:\\Temp\\payload.bin\"\nSysmon process_creation observed Image = \"C:\\Windows\\System32\\certutil.exe\" and CommandLine = \"certutil.exe -decode C:\\Users\\Public\\stage.txt C:\\Users\\Public\\stage.dll\"",
+      "referrer": null,
+      "user_agent": null
+    },
+    "iocs": [
+      {
+        "type": "other",
+        "value": "C:\\Windows\\System32\\certutil.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "C:\\Temp\\payload.b64",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "C:\\Temp\\payload.bin",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "C:\\Users\\Public\\stage.txt",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "C:\\Users\\Public\\stage.dll",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "certutil.exe -decode C:\\Temp\\payload.b64 C:\\Temp\\payload.bin",
+        "extraction_source": "raw_text",
+        "confidence": 0.95,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "certutil.exe -decode C:\\Users\\Public\\stage.txt C:\\Users\\Public\\stage.dll",
+        "extraction_source": "raw_text",
+        "confidence": 0.95,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "certutil.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": [
+          "strict_file_extension"
+        ]
+      }
+    ],
+    "cti_matches": [],
+    "mitre_mapping": [],
+    "evidence_scores": {},
+    "llm_claims": [],
+    "verification_results": [],
+    "graph_reasoning_score": null,
+    "reasoning_paths": [],
+    "final_confidence": null,
+    "verdict": "unknown",
+    "severity": "info",
+    "generated_rules": [],
+    "recommendation": null,
+    "title": "Certutil Base64 Payload Decoding",
+    "description": "Inert synthetic scenario: certutil.exe used to decode an encoded payload on disk.\nSysmon process_creation observed Image = \"C:\\Windows\\System32\\certutil.exe\" and CommandLine = \"certutil.exe -decode C:\\Temp\\payload.b64 C:\\Temp\\payload.bin\"\nSysmon process_creation observed Image = \"C:\\Windows\\System32\\certutil.exe\" and CommandLine = \"certutil.exe -decode C:\\Users\\Public\\stage.txt C:\\Users\\Public\\stage.dll\"",
+    "source_url": null,
+    "source_domain": null,
+    "analyst_note": "",
+    "captured_at": null,
+    "ingested_at": "2026-12-06T07:03:42.518461Z",
+    "observables": [
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Windows\\System32\\certutil.exe",
+        "normalized_value": "C:\\Windows\\System32\\certutil.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          124,
+          156
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Windows\\System32\\certutil.exe",
+            "char_span": [
+              124,
+              156
+            ],
+            "confidence": 1.0
+          },
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Windows\\System32\\certutil.exe",
+            "char_span": [
+              281,
+              313
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Temp\\payload.b64",
+        "normalized_value": "C:\\Temp\\payload.b64",
+        "extraction_source": "raw_text",
+        "char_span": [
+          198,
+          217
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Temp\\payload.b64",
+            "char_span": [
+              198,
+              217
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Temp\\payload.bin",
+        "normalized_value": "C:\\Temp\\payload.bin",
+        "extraction_source": "raw_text",
+        "char_span": [
+          218,
+          237
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Temp\\payload.bin",
+            "char_span": [
+              218,
+              237
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Users\\Public\\stage.txt",
+        "normalized_value": "C:\\Users\\Public\\stage.txt",
+        "extraction_source": "raw_text",
+        "char_span": [
+          355,
+          380
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Users\\Public\\stage.txt",
+            "char_span": [
+              355,
+              380
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Users\\Public\\stage.dll",
+        "normalized_value": "C:\\Users\\Public\\stage.dll",
+        "extraction_source": "raw_text",
+        "char_span": [
+          381,
+          406
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Users\\Public\\stage.dll",
+            "char_span": [
+              381,
+              406
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "command_line",
+        "raw_value": "certutil.exe -decode C:\\Temp\\payload.b64 C:\\Temp\\payload.bin",
+        "normalized_value": "certutil.exe -decode C:\\Temp\\payload.b64 C:\\Temp\\payload.bin",
+        "extraction_source": "raw_text",
+        "char_span": [
+          177,
+          237
+        ],
+        "confidence": 0.95,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "certutil.exe -decode C:\\Temp\\payload.b64 C:\\Temp\\payload.bin",
+            "char_span": [
+              177,
+              237
+            ],
+            "confidence": 0.95
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "command_line",
+        "raw_value": "certutil.exe -decode C:\\Users\\Public\\stage.txt C:\\Users\\Public\\stage.dll",
+        "normalized_value": "certutil.exe -decode C:\\Users\\Public\\stage.txt C:\\Users\\Public\\stage.dll",
+        "extraction_source": "raw_text",
+        "char_span": [
+          334,
+          406
+        ],
+        "confidence": 0.95,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "certutil.exe -decode C:\\Users\\Public\\stage.txt C:\\Users\\Public\\stage.dll",
+            "char_span": [
+              334,
+              406
+            ],
+            "confidence": 0.95
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "executable_name",
+        "raw_value": "certutil.exe",
+        "normalized_value": "certutil.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          26,
+          38
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "certutil.exe",
+            "char_span": [
+              26,
+              38
+            ],
+            "confidence": 1.0
+          },
+          {
+            "source": "raw_text",
+            "raw_value": "certutil.exe",
+            "char_span": [
+              177,
+              189
+            ],
+            "confidence": 1.0
+          },
+          {
+            "source": "raw_text",
+            "raw_value": "certutil.exe",
+            "char_span": [
+              334,
+              346
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": [
+          "strict_file_extension"
+        ]
+      }
+    ],
+    "quality": {
+      "status": "PASS",
+      "quality_score": 0.9175,
+      "completeness_score": 0.85,
+      "observable_validity_score": 1.0,
+      "content_signal_score": 1.0,
+      "provenance_completeness": 0.7,
+      "valid_observable_count": 8,
+      "invalid_observable_count": 0,
+      "duplicate_observable_count": 3,
+      "observable_candidates_truncated": 0,
+      "pre_extraction_truncation_count": 0,
+      "warnings": [],
+      "errors": [],
+      "rejected_observables": [],
+      "quality_gate_passed": true
+    },
+    "ingestion_provenance": {
+      "ingestion_source": "alert_replay",
+      "source_url": null,
+      "captured_at": null,
+      "ingested_at": "2026-12-06T07:03:42.518461Z",
+      "parser_version": "1.0",
+      "normalization_version": "1.0",
+      "raw_content_hash": "1303aa8552a2a5d8feb43a10b0abee8204f85ad7180650c83b4d35baec5253ce",
+      "submitted_observable_count": 0,
+      "extracted_observable_count": 11,
+      "observable_candidates_total": 11,
+      "observable_candidates_processed": 11,
+      "observable_candidates_truncated": 0,
+      "raw_text_extraction_truncated": false,
+      "analyst_note_extraction_truncated": false,
+      "submitted_observables_truncated": 0,
+      "pre_extraction_truncation_count": 0
+    },
+    "normalization_metadata": {
+      "content_trust": "untrusted_external_text",
+      "config_hash": "4114635f40fd637f57afb9d22fef34f3604b905298c2c8c835bad944aca11463",
+      "duplicate_observables_collapsed": 3,
+      "rejected_observables_count": 0,
+      "refanged_observables_count": 0,
+      "normalized_observables_with_actions_count": 8,
+      "observable_candidates_total": 11,
+      "observable_candidates_processed": 11,
+      "observable_candidates_truncated": 0,
+      "raw_text_extraction_truncated": false,
+      "analyst_note_extraction_truncated": false,
+      "submitted_observables_truncated": 0,
+      "pre_extraction_truncation_count": 0
+    }
+  },
+  "st2_summary": {
+    "grounded_evidence": 0,
+    "grounded_entities": 0,
+    "grounded_attacks": 0
+  },
+  "retrieval_rrf_ids": [
+    "7f93a1e6-18a6-56a0-b20d-bec76e20c537",
+    "bef043fd-01c2-54e5-9430-d39df68e0f5e",
+    "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+    "cf32d096-6e25-54b9-8b21-f26d1453197e",
+    "eec8eef1-5cea-5124-b5dd-6ab57aa5bdf2",
+    "b1e23f07-327a-5443-95ea-19a097b970f0",
+    "12c55039-5e67-59d1-a1db-0138fc235169",
+    "2b2c0e55-48cd-5393-ab38-f3064a876327",
+    "8ed35446-87db-561a-b380-c35b8d114a01",
+    "6ab82a41-2d3a-5423-8e16-4b50f18f622d"
+  ],
+  "fusion_m2_ids": [
+    "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+    "7f93a1e6-18a6-56a0-b20d-bec76e20c537",
+    "bef043fd-01c2-54e5-9430-d39df68e0f5e",
+    "cf32d096-6e25-54b9-8b21-f26d1453197e",
+    "eec8eef1-5cea-5124-b5dd-6ab57aa5bdf2",
+    "b1e23f07-327a-5443-95ea-19a097b970f0",
+    "12c55039-5e67-59d1-a1db-0138fc235169",
+    "2b2c0e55-48cd-5393-ab38-f3064a876327",
+    "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+    "8ed35446-87db-561a-b380-c35b8d114a01"
+  ],
+  "fusion_m3_ids": [
+    "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+    "7f93a1e6-18a6-56a0-b20d-bec76e20c537",
+    "bef043fd-01c2-54e5-9430-d39df68e0f5e",
+    "cf32d096-6e25-54b9-8b21-f26d1453197e",
+    "eec8eef1-5cea-5124-b5dd-6ab57aa5bdf2",
+    "b1e23f07-327a-5443-95ea-19a097b970f0",
+    "12c55039-5e67-59d1-a1db-0138fc235169",
+    "2b2c0e55-48cd-5393-ab38-f3064a876327",
+    "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+    "8ed35446-87db-561a-b380-c35b8d114a01"
+  ]
+}

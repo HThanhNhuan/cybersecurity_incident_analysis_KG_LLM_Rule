@@ -1,0 +1,81 @@
+{
+  "work_package": "AW09-WP02A.4-B2",
+  "reconciliation_type": "APPEND_ONLY_EVIDENCE_RECONCILIATION",
+  "new_execution_or_dispatch": false,
+  "selected_slot": "P02",
+  "source_ticket_id": "TICKET-DS-003",
+  "continuation_run_id": "cont_P02_20261204T102953Z_29a271",
+  "generation_run_id": "7cedcb74-cd57-4a48-b8e7-b9a97ef267b2",
+  "invocation_id": "e4de6b1b-c6fb-4630-a1bc-008cd4261a93",
+  "provider_request_id": "req_01m909n0ayejm9ca054nakhkax",
+  "immutable_artifact_references": {
+    "continuation_p02_result_json": {
+      "path": "docs/frontend/aw09_runtime_generalization/wp02a/wp02a4/b2_multi_category_pilot/continuation/continuation_runs/run_20261204T102953Z_P02_376748/CONTINUATION_P02_RESULT.json",
+      "bytes": 28587,
+      "sha256": "887b351fc9834e642d70f45e7a44d1875535d14868a08478ab91c6d8c4ba17cd"
+    },
+    "continuation_p02_staging_db": {
+      "path": "C:\\Users\\Legion\\AppData\\Local\\Temp\\wp02a4_b2_cont_P02_hfs3jxvu\\continuation_P02.db",
+      "bytes": 434176,
+      "sha256": "e7b6a716b68559c7a9c736e8555b2118fd17f840d25f7a0637e12f30cb2160d4"
+    },
+    "continuation_budget_ledger": {
+      "path": "docs/frontend/aw09_runtime_generalization/wp02a/wp02a4/b2_multi_category_pilot/continuation/continuation_budget_ledger.json",
+      "bytes": 1041,
+      "sha256": "b1bbd696fe4fd4da5a6bb226f418c345538c2bc5000cfa1420d2be6f666396b0"
+    }
+  },
+  "original_runner_outcome": {
+    "classification": "FAILED_VERIFICATION_INCOMPLETE",
+    "exit_code": 1
+  },
+  "reconciled_operational_outcome": {
+    "classification": "COMPLETED_RULE_READY",
+    "recommended_exit_code": 0,
+    "reconciliation_basis": "Corrected offline _classify_outcome() contract matching canonical backend telemetry (VENDOR_RESPONSE_CORROBORATED, ACTUAL_EXTERNAL_TRANSPORT, OFFICIAL_VENDOR_ENDPOINT, external_execution_verified=True, provider_trusted_external=True, provider_vendor='groq')."
+  },
+  "classification_defect_reason": "run_quota_aware_continuation.py:_classify_outcome() checked vendor_execution_provenance == 'REAL_GROQ_EXTERNAL_API', which does not exist in backend/detection_spec/provider_telemetry.py; assess_groq_transport_origin() emits 'VENDOR_RESPONSE_CORROBORATED'.",
+  "persisted_statuses": {
+    "generation_status": "COMPLETED",
+    "current_stage": "RULE_READY",
+    "detection_specification_status": "VERIFIED",
+    "sigma_compilation_status": "COMPILED",
+    "sigma_conformance_status": "CONFORMANCE_VERIFIED"
+  },
+  "rule_artifact": {
+    "rule_id": "305e6d80-4240-4b45-b283-a660b7d41f76",
+    "artifact_sha256": "3b004114abcd1ffb1e00a5b16e6165a2f5690a015dc363bb800b23b7bd28a277"
+  },
+  "actual_external_execution_provenance": {
+    "http_status": 200,
+    "external_execution_verified": true,
+    "vendor_execution_provenance": "VENDOR_RESPONSE_CORROBORATED",
+    "execution_origin": "ACTUAL_EXTERNAL_TRANSPORT",
+    "endpoint_classification": "OFFICIAL_VENDOR_ENDPOINT",
+    "provider_trusted_external": true,
+    "provider_vendor": "groq",
+    "requested_model": "openai/gpt-oss-20b",
+    "runtime_model": "openai/gpt-oss-20b",
+    "actual_provider_attempt_id": "NOT_RECORDED",
+    "attempt_number": 1,
+    "token_usage": {
+      "prompt_tokens": 5565,
+      "completion_tokens": 2092,
+      "total_tokens": 7657
+    }
+  },
+  "budget_and_dispatch_counts": {
+    "continuation_reservations": 1,
+    "actual_external_dispatches": 1,
+    "mock_dispatches": 0,
+    "continuation_budget_used": 1,
+    "continuation_budget_remaining": 4
+  },
+  "scientific_and_semantic_caveats": {
+    "scientific_cohort_eligible": false,
+    "detection_specificity": "OVERBROAD / LOW_SPECIFICITY",
+    "value_grounding_concern": "UNRESOLVED",
+    "empirical_detection_effectiveness": "NOT_EVALUATED",
+    "actual_kg_contribution": "ZERO"
+  }
+}

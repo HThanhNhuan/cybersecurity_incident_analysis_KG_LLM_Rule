@@ -1,0 +1,189 @@
+{
+  "manifest_sha256": "e1a179a32999cd3172d61a25a944bdd3342846b79191609a2edba3b7d530f803",
+  "case_id": "syn_04_lsass_procdump",
+  "config": "M2_B",
+  "request_sha256": "0e77b6dde8de60fa61481c356fc1a66c94f4c3a259df5498f558a47b5a97ad1d",
+  "canonical_registry_sha256": "1c85e22744683aeadc31ab9fdf38970363e95f1929cc1ec7d048d141ddb2454c",
+  "alias_map_sha256": "b22ea03fc6e29f163f5557d623f9969f85149696ddc3cb7e7c486df3c7c5aded",
+  "requirement_bundle_sha256": "a6cb285086667583cb651cb72d85f4d14467dd6c88a8eb920cfe29689e03a1b0",
+  "response_sha256": "a876e7f374329b19b0cf52609b00e813fe0eca48a58256ffeceec5702624c687",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "methodology_version": "task03j_a_brgdg_v2",
+    "overall_status": "SUCCEEDED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_a_brgdg_v2",
+      "c0_accepted": true,
+      "verified_structural_coverage": true,
+      "verified_evidence_support": true,
+      "original_incident_coverage": "EXTRACTED_HINTS_STRUCTURALLY_COVERED",
+      "generated_objective_consistency": "CONSISTENT",
+      "behavioral_status": "EXTRACTED_REQUIREMENTS_STRUCTURALLY_COVERED",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01",
+        "REQ_02"
+      ],
+      "unresolved_model_requirement_ids": [],
+      "missing_mandatory_requirement_ids": [],
+      "violations": [],
+      "scope_diagnostics": []
+    },
+    "sigma_yaml": "title: LSASS Memory Dump via ProcDump\nid: 4789fad9-8842-529d-a9c4-a1452c138411\nstatus: experimental\ndescription: Detect procdump.exe execution targeting lsass.exe for credential dumping.\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  can_0648f89643:\n    Image|endswith: \\procdump.exe\n  can_674cab23c4:\n    CommandLine|contains: lsass.exe\n  condition: can_0648f89643 and can_674cab23c4\nlevel: informational\n",
+    "final_spec_dict": {
+      "ticket_id": "syn_04_lsass_procdump",
+      "evidence_bundle_id": "task03j_syn_04_lsass_procdump",
+      "title": "LSASS Memory Dump via ProcDump",
+      "detection_objective": "Detect procdump.exe execution targeting lsass.exe for credential dumping.",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "can_0648f89643",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\procdump.exe",
+          "evidence_ids": [
+            "obs-syn04_gen_01",
+            "entity:attack_technique:T1003.001"
+          ]
+        },
+        {
+          "selection_id": "can_674cab23c4",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "lsass.exe",
+          "evidence_ids": [
+            "obs-syn04_gen_01",
+            "entity:attack_technique:T1003.001"
+          ]
+        }
+      ],
+      "condition": "can_0648f89643 and can_674cab23c4",
+      "evidence_ids": [
+        "entity:attack_technique:T1003.001",
+        "obs-syn04_gen_01"
+      ],
+      "validated_confidence": 1.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ],
+      "validation_status": "VERIFIED"
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [],
+    "generated_objective": "Detect procdump.exe execution targeting lsass.exe for credential dumping.",
+    "replay": {
+      "sied_v1_metrics": {
+        "total_events": 5,
+        "evaluated_events": 4,
+        "evaluation_coverage": 0.8,
+        "status_counts": {
+          "ERROR": 0,
+          "INDETERMINATE": 0,
+          "MATCH": 1,
+          "NO_MATCH": 3,
+          "SKIPPED": 1
+        },
+        "ground_truth_counts": {
+          "ATTACK": 2,
+          "BENIGN": 2,
+          "UNKNOWN": 1
+        },
+        "confusion_matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 2,
+          "fn": 1
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1_score": 0.666667,
+          "false_positive_rate": 0.0,
+          "specificity": 1.0,
+          "accuracy": 0.75,
+          "support_attack": 2,
+          "support_benign": 2,
+          "evaluated_event_count": 4,
+          "skipped_event_count": 1,
+          "errored_event_count": 0,
+          "unknown_label_count": 1
+        },
+        "accounting": {
+          "skipped_events": 1,
+          "indeterminate_events": 0,
+          "errored_events": 0,
+          "unknown_label_events": 1,
+          "determinate_unknown_events": 0
+        },
+        "evaluation_scope": "SPECIFICATION_LEVEL_CONTROLLED_REPLAY",
+        "exact_repeat_recall": "1/1",
+        "unseen_variant_recall": "0/1"
+      },
+      "sied_v1_traces": [
+        {
+          "event_id": "SYN04_EVAL_01",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_0648f89643",
+            "can_674cab23c4"
+          ],
+          "ground_truth_label": "attack"
+        },
+        {
+          "event_id": "SYN04_EVAL_02",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "attack"
+        },
+        {
+          "event_id": "SYN04_EVAL_03",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_0648f89643"
+          ],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "SYN04_EVAL_04",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "SYN04_EVAL_05",
+          "status": "SKIPPED",
+          "reason": "LOGSOURCE_INCOMPATIBLE",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "unknown"
+        }
+      ],
+      "benign_robustness_metrics": null,
+      "benign_robustness_traces": []
+    }
+  }
+}

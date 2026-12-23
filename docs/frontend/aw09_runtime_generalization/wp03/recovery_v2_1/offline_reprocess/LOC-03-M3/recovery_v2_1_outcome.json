@@ -1,0 +1,131 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "a61efb5c395c1a497b544a66e18088f163051e139cd9f95790bb765aae5cf5ec",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'dest_domain' incompatible with 'firewall'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['014af587-7bc3-5f2d-89e5-201d8aece41d', '861550a8-29d2-5a45-b1b1-e6fa2fb89bbb']).",
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "attempted_repairs": [
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "dest_domain"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "014af587-7bc3-5f2d-89e5-201d8aece41d",
+        "861550a8-29d2-5a45-b1b1-e6fa2fb89bbb"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "rejected_repairs": [],
+  "rolled_back_repairs": [],
+  "repairs": [
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "dest_domain"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "014af587-7bc3-5f2d-89e5-201d8aece41d",
+        "861550a8-29d2-5a45-b1b1-e6fa2fb89bbb"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "7bfbdf31abe999714352f5967c198b6ec3539c9ccc8ee00d6aff8df9b86cb09a",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'dest_domain' incompatible with 'firewall'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ],
+    "incident_applicable": false
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TKT-8839",
+    "evidence_bundle_id": "b3565c0c14fba4c8c032abe043c09bee",
+    "title": "Detect Proxy C2 Traffic via Unusual Outbound TLS to Rare Domain",
+    "detection_objective": "Detect outbound TLS connections to newly registered domains indicative of proxy C2 usage",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "firewall",
+      "product": null,
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": []
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "dest_domain",
+        "operator": "contains",
+        "value": "c2-update-service.top",
+        "evidence_ids": [
+          "014af587-7bc3-5f2d-89e5-201d8aece41d",
+          "861550a8-29d2-5a45-b1b1-e6fa2fb89bbb"
+        ],
+        "rationale": "Matches the rare domain flagged in the ticket, indicating a potential proxy-based C2 channel."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1",
+    "rationale": "Detection leverages evidence of proxy infrastructure setup and anomalous outbound TLS traffic to a newly registered domain, aligning with MITRE ATT&CK T1090 (Connection Proxy). The rule triggers on domain names matching the flagged domain in the ticket, providing early indication of potential proxy-based C2 communication.",
+    "evidence_ids": [
+      "014af587-7bc3-5f2d-89e5-201d8aece41d",
+      "861550a8-29d2-5a45-b1b1-e6fa2fb89bbb"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.85,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May generate false positives for legitimate traffic to newly registered domains; may miss low-volume or encrypted traffic using legitimate TLS connections."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

@@ -1,0 +1,38 @@
+{
+  "milestone": "FINAL07C",
+  "verification_database": "data/app_final07c_verify.db",
+  "production_database_untouched": "data/app_ollama_smoke.db",
+  "production_database_sha256": "b5df85f1c22efe6c907d4dd706e01ad71b8642f8081b68ac9282c7cdeacaf1d5",
+  "isolated_artifacts_root": "data/run_artifacts_final07c",
+  "methodology": "task03j_e2_brgdg_v1",
+  "provider_config": {
+    "provider_mode": "ollama",
+    "endpoint": "http://127.0.0.1:11434",
+    "model": "gpt-oss:20b",
+    "pinned_model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "temperature": 0.0,
+    "num_gpu": 0,
+    "num_ctx": 16384,
+    "num_predict": 6144,
+    "http_timeout_seconds": 1800.0
+  },
+  "environment_flags": {
+    "CONTROLLED_LLM_ENABLED": "false",
+    "OPENAI_LIVE_ENABLED": "false",
+    "WEBHOOKS_ENABLED": "false",
+    "OLLAMA_LIVE_ENABLED_GROUPS_A_B": "false",
+    "OLLAMA_LIVE_ENABLED_POS_01": "true"
+  },
+  "dispatch_budget": {
+    "max_authorized_dispatches": 1,
+    "enforced_at": "OllamaE2SelectionProvider.select",
+    "actual_dispatches": 1,
+    "actual_target": "TKT-FINAL07C-POS-01"
+  },
+  "retrieval_corpus": {
+    "indexed_flat_catalog": "outputs/retrieval_v1/evidence_catalog_cache.json",
+    "indexed_flat_catalog_records": 11539,
+    "runtime_kg_nodes": "outputs/kg_v2_runtime/runtime_nodes.jsonl"
+  }
+}

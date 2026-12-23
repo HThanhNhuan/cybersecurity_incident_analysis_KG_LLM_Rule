@@ -1,0 +1,83 @@
+[
+  {
+    "baseline_id": "BASELINE_A_MINIMAL_IOC",
+    "baseline_name": "Minimal IOC / Unscoped Keyword Match",
+    "description": "Searches for literal '-enc' flag anywhere in command line without process image scoping.",
+    "status": "EVALUATED",
+    "metrics": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "false_positive_rate": 0.0,
+      "specificity": 1.0,
+      "accuracy": 1.0,
+      "support_attack": 3,
+      "support_benign": 3,
+      "evaluated_event_count": 6,
+      "skipped_event_count": 0,
+      "errored_event_count": 0,
+      "unknown_label_count": 0
+    },
+    "confusion_matrix": {
+      "tp": 3,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0
+    },
+    "comparison_notes": "Matches encoded PowerShell but vulnerable to false positives on non-PowerShell tools containing '-enc'."
+  },
+  {
+    "baseline_id": "BASELINE_B_UNGROUNDED_TICKET",
+    "baseline_name": "Ungrounded Ticket Observable Rule",
+    "description": "Rule restricted to literal ticket observables (powershell.exe + specific IP 198.51.100.25) without behavioral generalization.",
+    "status": "EVALUATED",
+    "metrics": {
+      "precision": null,
+      "recall": 0.0,
+      "f1_score": null,
+      "false_positive_rate": 0.0,
+      "specificity": 1.0,
+      "accuracy": 0.5,
+      "support_attack": 3,
+      "support_benign": 3,
+      "evaluated_event_count": 6,
+      "skipped_event_count": 0,
+      "errored_event_count": 0,
+      "unknown_label_count": 0
+    },
+    "confusion_matrix": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 3,
+      "fn": 3
+    },
+    "comparison_notes": "High precision on exact IOC replay, but severely degrades Recall (misses encoded PowerShell without the exact IP)."
+  },
+  {
+    "baseline_id": "BASELINE_C_SIGMAHQ",
+    "baseline_name": "SigmaHQ Reference Heuristic (3b6ab547)",
+    "description": "Locally reconstructed heuristic approximating SigmaHQ community rule proc_creation_win_powershell_encoded_cmd.yml (ID: 3b6ab547-8ec2-4991-bc76-ee6615ae70bc).",
+    "status": "SIGMAHQ_INSPIRED_REFERENCE_HEURISTIC",
+    "metrics": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "false_positive_rate": 0.0,
+      "specificity": 1.0,
+      "accuracy": 1.0,
+      "support_attack": 3,
+      "support_benign": 3,
+      "evaluated_event_count": 6,
+      "skipped_event_count": 0,
+      "errored_event_count": 0,
+      "unknown_label_count": 0
+    },
+    "confusion_matrix": {
+      "tp": 3,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0
+    },
+    "comparison_notes": "Community benchmark heuristic shows high precision and recall on canonical command-line invocations."
+  }
+]

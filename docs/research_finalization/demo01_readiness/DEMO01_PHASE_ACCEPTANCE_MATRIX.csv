@@ -1,0 +1,8 @@
+phase,ui_area,before_demo01,after_demo01,verified_source,status
+Phase 1,Quality Gate & Scores,"PASS; numeric scores NOT_RECORDED","PASS; numeric scores labeled NOT_APPLICABLE (Frozen E2)",app_ollama_smoke.db + Phase1Intake.vue,PASS
+Phase 2,Retrieval & KG Explorer,"14 candidates; GRAPH_REFERENCES_ONLY_NO_PERSISTED_PATHS","14 candidates; GRAPH_REFERENCES_ONLY_NO_PERSISTED_PATHS (no fabricated edges)",generation_steps[RETRIEVAL_COMPLETED/KG_COMPLETED],PASS
+Phase 2,Context & Abstention Banner,"0/10 context slots — preflight abstained before LLM","Effective request loaded (2 graph entries); abstention banner suppressed on SUCCEEDED",e2-investigation API + Phase2Intelligence.vue,PASS
+Phase 3,E2 Evidence & Dispatch,"NOT_RECORDED (obs, reqs, cands, model, dispatch)","1 obs, 2 reqs, 8 cands, MIGRATED_FROM_E1_BATCH_01, gpt-oss:20b, spec VERIFIED",e2-investigation API + closure JSONs,PASS
+Phase 4,E2 Verification Summary,"NOT_EXECUTED / NO_RULE_GENERATED","c0=PASSED, behavioral=BEHAVIORAL_COVERAGE_VERIFIED_COMPLETE, rule=COMPILED (5d9219d5...)",e2-investigation API + Phase4Verification.vue,PASS
+Phase 4,Physical Storage Badge,DISALLOWED_STORAGE_ROOT,FROZEN_RESEARCH_CHECKPOINT (inline YAML SHA-256 VERIFIED_MATCH),rule-integrity API + Phase4Verification.vue,PASS
+Phase 5,Primary & Benign Evaluation,"TP=1, TN=2, FP=0, FN=0 (benign omitted)","Primary TP=1, TN=2, FP=0, FN=0 + Separate Benign Robustness FP=2, TN=2 (50.0% FPR)",e2-investigation API + Phase5Evaluation.vue,PASS

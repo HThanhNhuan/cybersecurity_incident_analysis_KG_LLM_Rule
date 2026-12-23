@@ -1,0 +1,238 @@
+{
+  "metadata": {
+    "audited_at": "2026-10-09T05:27:23.144676+00:00",
+    "report_file": "C:\\CT502H\\thesis-cti\\outputs\\retrieval_v1_1\\retrieval_v1_1_report.md",
+    "milestone": "RETRIEVAL_V1_1_REPORT_CONSISTENCY_AUDIT"
+  },
+  "overall_status": "FAIL",
+  "checks": {
+    "eval_query_identifiers_present": {
+      "passed": true,
+      "expected_count": 10,
+      "missing_ids": []
+    },
+    "quoted_query_texts": {
+      "passed": false,
+      "queries": {
+        "EVAL-Q01": {
+          "passed": false,
+          "expected_query_text": "194.120.116.148 outbound network traffic suspected C2 server ip-dst"
+        },
+        "EVAL-Q02": {
+          "passed": false,
+          "expected_query_text": "69eda3598d6c05afec8d70ace706ffa3920d261309cacf52da2679a72971868f sha256 linux arm5 binary"
+        },
+        "EVAL-Q03": {
+          "passed": false,
+          "expected_query_text": "web.johnmccrea.com suspicious domain resolution dns request"
+        },
+        "EVAL-Q06": {
+          "passed": false,
+          "expected_query_text": "Mimikatz S0002 credential dumping lsass memory access Sekurlsa"
+        },
+        "EVAL-Q08": {
+          "passed": false,
+          "expected_query_text": "secrets-store-csi-driver helm repo kubernetes vault token secret provider"
+        },
+        "EVAL-Q09": {
+          "passed": false,
+          "expected_query_text": "http://194.120.116.148/bins/arm5 ca93506ec6906b5f283b176d252e7be3 arm5 download staging"
+        }
+      }
+    },
+    "aggregate_ablation_metrics": {
+      "passed": true,
+      "ablations": {
+        "Ablation_A_BM25": {
+          "passed": true,
+          "expected": {
+            "p_at_5": "0.3000",
+            "r_at_10": "0.8000",
+            "mrr": "0.7800",
+            "ndcg_at_10": "0.7201"
+          },
+          "matches": {
+            "p_at_5": true,
+            "r_at_10": true,
+            "mrr": true,
+            "ndcg_at_10": true
+          }
+        },
+        "Ablation_B_Dense": {
+          "passed": true,
+          "expected": {
+            "p_at_5": "0.1400",
+            "r_at_10": "0.4000",
+            "mrr": "0.4500",
+            "ndcg_at_10": "0.3758"
+          },
+          "matches": {
+            "p_at_5": true,
+            "r_at_10": true,
+            "mrr": true,
+            "ndcg_at_10": true
+          }
+        },
+        "Ablation_C_Exact_BM25": {
+          "passed": true,
+          "expected": {
+            "p_at_5": "0.4000",
+            "r_at_10": "0.9000",
+            "mrr": "0.9500",
+            "ndcg_at_10": "0.8826"
+          },
+          "matches": {
+            "p_at_5": true,
+            "r_at_10": true,
+            "mrr": true,
+            "ndcg_at_10": true
+          }
+        },
+        "Ablation_D_Exact_Dense": {
+          "passed": true,
+          "expected": {
+            "p_at_5": "0.3400",
+            "r_at_10": "0.8000",
+            "mrr": "0.8500",
+            "ndcg_at_10": "0.7728"
+          },
+          "matches": {
+            "p_at_5": true,
+            "r_at_10": true,
+            "mrr": true,
+            "ndcg_at_10": true
+          }
+        },
+        "Ablation_E_Hybrid_RRF": {
+          "passed": true,
+          "expected": {
+            "p_at_5": "0.4000",
+            "r_at_10": "0.8500",
+            "mrr": "0.8750",
+            "ndcg_at_10": "0.8207"
+          },
+          "matches": {
+            "p_at_5": true,
+            "r_at_10": true,
+            "mrr": true,
+            "ndcg_at_10": true
+          }
+        },
+        "Ablation_F_Query_Aware_Weighted": {
+          "passed": true,
+          "expected": {
+            "p_at_5": "0.4000",
+            "r_at_10": "0.9000",
+            "mrr": "0.9500",
+            "ndcg_at_10": "0.8819"
+          },
+          "matches": {
+            "p_at_5": true,
+            "r_at_10": true,
+            "mrr": true,
+            "ndcg_at_10": true
+          }
+        }
+      }
+    },
+    "performance_deltas": {
+      "passed": true,
+      "deltas": {
+        "Ablation_F_vs_Ablation_E": {
+          "passed": true,
+          "delta_mrr": "+0.0750",
+          "delta_r_at_10": "+0.0500",
+          "delta_ndcg_at_10": "+0.0612"
+        }
+      }
+    },
+    "source_coverage": {
+      "passed": true,
+      "expected": {
+        "digitalside": 50.0,
+        "cti_realm": 40.0,
+        "mitre_attack": 70.0
+      },
+      "checks": {
+        "digitalside": true,
+        "cti_realm": true,
+        "mitre_attack": true
+      }
+    },
+    "method_contribution": {
+      "passed": true,
+      "expected": {
+        "exact_match": 16.8,
+        "bm25": 55.5,
+        "dense": 27.7
+      },
+      "checks": {
+        "exact_match": true,
+        "bm25": true,
+        "dense": true
+      }
+    },
+    "case_studies_traceability": {
+      "passed": false,
+      "cases": {
+        "EVAL-Q03": {
+          "passed": false,
+          "ticket_id_present": false,
+          "query_id_present": true,
+          "query_text_present": false,
+          "target_evidence_ids_present": false,
+          "expected_ticket_id": "TICKET-EVAL-003",
+          "expected_target_ids": [
+            "8f32b609-5720-5fea-abc2-c20ce3e1d5ee",
+            "2552487d-7dbc-5f95-9be8-41926ae27301",
+            "fdef0121-b941-56ae-a830-5b21457e4bf4",
+            "44816a5f-b589-5554-be47-26a8b58d7fd2"
+          ]
+        },
+        "EVAL-Q06": {
+          "passed": false,
+          "ticket_id_present": false,
+          "query_id_present": true,
+          "query_text_present": false,
+          "target_evidence_ids_present": false,
+          "expected_ticket_id": "TICKET-EVAL-006",
+          "expected_target_ids": [
+            "55efacab-f33d-5aa9-8b41-f569e68f9b37",
+            "a8ce82bf-5ea1-5012-b9dd-7ce05107d7a7"
+          ]
+        },
+        "EVAL-Q08": {
+          "passed": false,
+          "ticket_id_present": false,
+          "query_id_present": true,
+          "query_text_present": false,
+          "target_evidence_ids_present": false,
+          "expected_ticket_id": "TICKET-EVAL-008",
+          "expected_target_ids": [
+            "9d878f60-ffe6-5997-9d86-17b9fe3a089e",
+            "b3f716c4-a7e9-5508-b074-d9ef84174163"
+          ]
+        },
+        "EVAL-Q09": {
+          "passed": false,
+          "ticket_id_present": false,
+          "query_id_present": true,
+          "query_text_present": false,
+          "target_evidence_ids_present": false,
+          "expected_ticket_id": "TICKET-EVAL-009",
+          "expected_target_ids": [
+            "c9f2a342-fae6-5ce4-8e34-8f4c0b091228",
+            "37e1e93e-c019-51c2-8482-ac83166fbe46"
+          ]
+        }
+      }
+    },
+    "holdout_set_audit": {
+      "passed": true,
+      "holdout_count": 10,
+      "holdout_count_ok": true,
+      "all_target_evidence_ids_null": true,
+      "no_id_overlap_with_dev": true
+    }
+  }
+}

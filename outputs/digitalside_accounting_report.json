@@ -1,0 +1,90 @@
+{
+  "conservation_flow_by_type": {
+    "csv_attribute": {
+      "raw_processed": 2254,
+      "eligible": 2254,
+      "candidates": 2254,
+      "evidence_produced": 2254,
+      "skipped": 0,
+      "unsupported": 0
+    },
+    "misp_event": {
+      "raw_processed": 100,
+      "eligible": 100,
+      "candidates": 100,
+      "evidence_produced": 100,
+      "skipped": 0,
+      "unsupported": 0
+    },
+    "misp_attribute": {
+      "raw_processed": 790,
+      "eligible": 790,
+      "candidates": 790,
+      "evidence_produced": 790,
+      "skipped": 0,
+      "unsupported": 0
+    },
+    "misp_object": {
+      "raw_processed": 285,
+      "eligible": 285,
+      "candidates": 285,
+      "evidence_produced": 285,
+      "skipped": 0,
+      "unsupported": 0
+    },
+    "misp_object_attribute": {
+      "raw_processed": 1464,
+      "eligible": 1464,
+      "candidates": 1464,
+      "evidence_produced": 1464,
+      "skipped": 0,
+      "unsupported": 0
+    },
+    "stix2_indicator": {
+      "raw_processed": 539,
+      "eligible": 539,
+      "candidates": 539,
+      "evidence_produced": 539,
+      "skipped": 0,
+      "unsupported": 0
+    },
+    "stix2_malware": {
+      "raw_processed": 100,
+      "eligible": 100,
+      "candidates": 100,
+      "evidence_produced": 100,
+      "skipped": 0,
+      "unsupported": 0
+    },
+    "stix2_file": {
+      "raw_processed": 100,
+      "eligible": 100,
+      "candidates": 100,
+      "evidence_produced": 100,
+      "skipped": 0,
+      "unsupported": 0
+    },
+    "stix2_relationship": {
+      "raw_processed": 1078,
+      "eligible": 1078,
+      "candidates": 1078,
+      "evidence_produced": 1078,
+      "skipped": 0,
+      "unsupported": 0
+    },
+    "stix2_structural_wrapper": {
+      "raw_processed": 400,
+      "eligible": 0,
+      "candidates": 0,
+      "evidence_produced": 0,
+      "skipped": 400,
+      "unsupported": 400
+    }
+  },
+  "reasons_for_raw_vs_evidence_count_divergence": [
+    "1. STIX 2.1 structural envelopes: Bundle wrappers (identity, marking-definition, report, observed-data) carry metadata and author attribution rather than atomic threat indicators.",
+    "2. STIX 2.1 relationships: STIX relationships are preserved in the relationship catalog (EvidenceRelationship) rather than UnifiedEvidenceRecord indicator rows.",
+    "3. MISP container objects: misp_event and misp_object serve as contextual aggregation envelopes for child attributes rather than standalone discrete indicators.",
+    "4. Cross-representation deduplication: While raw observation rows stream independently from CSV, MISP, and STIX2 feeds, they reflect identical underlying malware sample distributions."
+  ]
+}

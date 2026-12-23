@@ -1,0 +1,14 @@
+# SIGMAGEN — Task 02: Minimal Implementation Plan
+
+**Status:** Read-only investigation & plan (no Task 03 execution; zero source modifications).
+
+---
+
+## Summary Improvement Matrix
+
+| Issue | Actual evidence | Root cause | Proposed improvement | Required test | Expected scientific contribution |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **1. Noisy ST-2 V2 lexical seeding** | `SYN06` seeded `powershell.exe` → `T1482`, `T1217`, `T1036.001`, expanding `4/4` off-topic KG strategies (`DET0031`, `DET0007`, `DET0124`, `DET0013`). | `enrich_st2_v2` matches generic dual-use binaries (`powershell.exe`, `cmd.exe`) lexically across all analytics regardless of `logsource_category`. | Filter ST-2 V2 analytic/strategy associations by `logsource_category` / `telemetry_source` compatibility (`dns_query` vs `process_creation`). | `SYN06` M3 ST-2 V2 no longer seeds process-only/browser/signature strategies onto `dns_query` events. | Eliminates off-topic KG expansion noise caused by dual-use tool names. |
+| **2. Title-only KG strategy nodes** | `PUB05` `DET0441` and `SYN01` `DET0275` are title-only; `0` predicates selected from KG. | `retrieve_with_kg_m3` stops at `strategy` nodes (`max_kg_expand=4`) without following `HAS_ANALYTIC` to `analytic` behavioral text. | Prioritize `HAS_ANALYTIC` leaf `analytic` nodes (with full STIX descriptions & `log_sources`) over bare `detection_strategy` titles during KG expansion. | `PUB05`/`SYN01` M3 KG expansion surfaces `analytic` nodes (`AN0258`, `AN0767`) with logsource/behavioral context. | Supplies actionable detection guidance from KG rather than bare strategy titles. |
+| **3. English hyphen token noise & DNS/DGA gap** | `SYN06` `_extract_reference_tokens` extracted `-based` (`AN1124`) and `-chain` (`DET0124`); `0` `QueryName` candidates. | Regex `(?:--?[A-Za-z0-9_]{2,})` matches English hyphenated words and lacks structural DNS/DGA behavioral operators. | Exclude English prose hyphenated suffixes (`-based`, `-chain`, `-level`, `-driven`); document structural DNS/DGA operators as out-of-scope for literal `GSEL V2` (retain abstention). | `_extract_reference_tokens("DNS-based behavior-chain")` returns `[]`; `SYN06` retains clean abstention without bogus rejections. | Prevents prose-hyphen noise while preserving honest fail-closed abstention on unsupported DGA domains. |
+| **4. M2 vs M3 retrieval-budget confounding** | M2=`12` flat (`46` cands in `PUB05`) vs M3=`8` flat + `4` KG (`33` cands). | Truncating M3's flat `top_k` to `8` confounds KG effect with flat-rank loss (`9`–`12`). | Use equal flat baseline (`top_k=10` flat for both M2 and M3) with additive KG expansion (`+up to 4`) and explicit predicate-attribution tracking. | Paired retrieval test asserts `M3.flat[:10] == M2.flat[:10]` and logs KG-exclusive predicate attribution separately. | Enables unbiased causal attribution of KG expansion beyond flat hybrid retrieval. |

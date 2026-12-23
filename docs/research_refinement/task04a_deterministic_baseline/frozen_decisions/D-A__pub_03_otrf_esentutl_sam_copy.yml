@@ -1,0 +1,15 @@
+title: Esentutl VSS SAM Hive Copy
+id: ed1065e0-46f9-59d9-9011-4b27f8942d0d
+status: experimental
+description: Detect process_creation activity matching esentutl.exe and /d.
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  can_2a7e6f425f:
+    CommandLine|contains: /d
+  can_55a1c466b8:
+    Image|endswith: \esentutl.exe
+  condition: can_2a7e6f425f and can_55a1c466b8
+level: informational

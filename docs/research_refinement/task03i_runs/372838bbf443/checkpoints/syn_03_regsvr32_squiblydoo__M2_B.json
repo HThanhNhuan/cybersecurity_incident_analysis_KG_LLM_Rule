@@ -1,0 +1,380 @@
+{
+  "manifest_sha256": "372838bbf4437d1975347ad9f59b395e126c7fd40be1edab058aea1150dcd54d",
+  "case_id": "syn_03_regsvr32_squiblydoo",
+  "config": "M2_B",
+  "request_sha256": "79be1712624d95dce5c20557545c9b478e203dcb08e049f190c862ce9e9116f2",
+  "canonical_registry_sha256": "9b9423f3f4d4f6d93341d9c27d0267a0d89cbd27c5b6d3fbac940523018620d4",
+  "alias_map_sha256": "5d00aca5144595596c1a78a139b06fb5972b35d82be0332f0a2f2ce4d02f4197",
+  "response_sha256": "567b24ddd8308d62d922fca79465293120310a1ffa36be6f7834fcc48a30ceab",
+  "inference_source": "REUSED_IDENTICAL_BATCH_RESPONSE",
+  "result": {
+    "methodology_version": "task03h_recovery_v1",
+    "overall_status": "SUCCEEDED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "objective_screening_status": "CONSISTENT",
+    "normalization_events": [],
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "CANONICALIZED_AND_REVALIDATED",
+    "validator_status": "VERIFIED",
+    "compilation_status": "COMPILED",
+    "pysigma_status": "VALID",
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_07cb0151b55d",
+        "observation_id": "obs-syn03_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\regsvr32.exe",
+        "reference_knowledge_id": "analytic:AN0785",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_df828b00a57e",
+        "observation_id": "obs-syn03_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/i",
+        "reference_knowledge_id": "analytic:AN0785",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_8bd66bda3f17",
+        "observation_id": "obs-syn03_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": ".sct",
+        "reference_knowledge_id": "relationship--6246955e-05ae-4bd8-8ac7-c02447634486",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_faeb1afd99db",
+        "observation_id": "obs-syn03_gen_02",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\regsvr32.exe",
+        "reference_knowledge_id": "analytic:AN0785",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_8265bb93f1ab",
+        "observation_id": "obs-syn03_gen_02",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/i",
+        "reference_knowledge_id": "analytic:AN0785",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_a0c84f8d61df",
+        "observation_id": "obs-syn03_gen_02",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": ".sct",
+        "reference_knowledge_id": "relationship--6246955e-05ae-4bd8-8ac7-c02447634486",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_selected_details": [],
+      "graph_supported_compiled_count": 0,
+      "graph_supported_compiled_details": []
+    },
+    "sigma_yaml": "title: Regsvr32 Scriptlet Proxy Execution\nid: ded8dd8a-5933-5eb9-ba9b-dad49d311f5b\nstatus: experimental\ndescription: Detect executions of regsvr32.exe that load scriptlets (.sct) or DLLs\n  from remote URLs via the /i switch.\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  can_35600b710f:\n    Image|endswith: \\regsvr32.exe\n  can_363bbc2bc0:\n    CommandLine|contains: /i\n  can_53fe598b51:\n    CommandLine|contains: /i\n  can_62556c9af3:\n    CommandLine|contains: .sct\n  can_6f06afea7a:\n    CommandLine|contains: .sct\n  can_d6996b1432:\n    Image|endswith: \\regsvr32.exe\n  condition: (can_53fe598b51 and can_62556c9af3 and can_d6996b1432) or (can_35600b710f\n    and can_363bbc2bc0 and can_6f06afea7a)\nlevel: informational\n",
+    "final_spec_dict": {
+      "ticket_id": "syn_03_regsvr32_squiblydoo",
+      "evidence_bundle_id": "task03h_syn_03_regsvr32_squiblydoo",
+      "title": "Regsvr32 Scriptlet Proxy Execution",
+      "detection_objective": "Detect executions of regsvr32.exe that load scriptlets (.sct) or DLLs from remote URLs via the /i switch.",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "can_d6996b1432",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\regsvr32.exe",
+          "evidence_ids": [
+            "obs-syn03_gen_01",
+            "analytic:AN0785"
+          ]
+        },
+        {
+          "selection_id": "can_53fe598b51",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/i",
+          "evidence_ids": [
+            "obs-syn03_gen_01",
+            "analytic:AN0785"
+          ]
+        },
+        {
+          "selection_id": "can_62556c9af3",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": ".sct",
+          "evidence_ids": [
+            "obs-syn03_gen_01",
+            "relationship--6246955e-05ae-4bd8-8ac7-c02447634486"
+          ]
+        },
+        {
+          "selection_id": "can_35600b710f",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\regsvr32.exe",
+          "evidence_ids": [
+            "obs-syn03_gen_02",
+            "analytic:AN0785"
+          ]
+        },
+        {
+          "selection_id": "can_363bbc2bc0",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/i",
+          "evidence_ids": [
+            "obs-syn03_gen_02",
+            "analytic:AN0785"
+          ]
+        },
+        {
+          "selection_id": "can_6f06afea7a",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": ".sct",
+          "evidence_ids": [
+            "obs-syn03_gen_02",
+            "relationship--6246955e-05ae-4bd8-8ac7-c02447634486"
+          ]
+        }
+      ],
+      "condition": "(can_53fe598b51 and can_62556c9af3 and can_d6996b1432) or (can_35600b710f and can_363bbc2bc0 and can_6f06afea7a)",
+      "evidence_ids": [
+        "analytic:AN0785",
+        "obs-syn03_gen_01",
+        "obs-syn03_gen_02",
+        "relationship--6246955e-05ae-4bd8-8ac7-c02447634486"
+      ],
+      "validated_confidence": 1.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ],
+      "validation_status": "VERIFIED"
+    },
+    "errors": [],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "regsvr32.exe",
+            ".sct",
+            "scrobj.dll"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "regsvr32.exe",
+            ".sct"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "NO_TECHNICAL_TOKENS",
+          "present_tokens_screened": [],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "original_incident_objective": "Inert synthetic scenario: regsvr32.exe loading remote scriptlet via scrobj.dll.",
+    "generated_objective": "Detect executions of regsvr32.exe that load scriptlets (.sct) or DLLs from remote URLs via the /i switch.",
+    "c0_result": {
+      "c0_version": "task03g_recovery_v1",
+      "atomic_support": true,
+      "branch_support": true,
+      "incident_applicable": true,
+      "c0_accepted": true,
+      "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+      "c0_violations": [],
+      "branch_traces": [
+        {
+          "branch_index": 0,
+          "observed_ref": "obs-syn03_gen_01",
+          "selections": [
+            "beh_07cb0151b55d",
+            "beh_df828b00a57e",
+            "beh_8bd66bda3f17"
+          ],
+          "supported": true
+        },
+        {
+          "branch_index": 1,
+          "observed_ref": "obs-syn03_gen_02",
+          "selections": [
+            "beh_faeb1afd99db",
+            "beh_8265bb93f1ab",
+            "beh_a0c84f8d61df"
+          ],
+          "supported": true
+        }
+      ]
+    },
+    "replay": {
+      "sied_v1_metrics": {
+        "total_events": 5,
+        "evaluated_events": 4,
+        "evaluation_coverage": 0.8,
+        "status_counts": {
+          "ERROR": 0,
+          "INDETERMINATE": 0,
+          "MATCH": 2,
+          "NO_MATCH": 3,
+          "SKIPPED": 0
+        },
+        "ground_truth_counts": {
+          "ATTACK": 2,
+          "BENIGN": 2,
+          "UNKNOWN": 1
+        },
+        "confusion_matrix": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 2,
+          "fn": 0
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "false_positive_rate": 0.0,
+          "specificity": 1.0,
+          "accuracy": 1.0,
+          "support_attack": 2,
+          "support_benign": 2,
+          "evaluated_event_count": 4,
+          "skipped_event_count": 0,
+          "errored_event_count": 0,
+          "unknown_label_count": 1
+        },
+        "accounting": {
+          "skipped_events": 0,
+          "indeterminate_events": 0,
+          "errored_events": 0,
+          "unknown_label_events": 1,
+          "determinate_unknown_events": 1
+        },
+        "evaluation_scope": "SPECIFICATION_LEVEL_CONTROLLED_REPLAY",
+        "exact_repeat_recall": "1/1",
+        "unseen_variant_recall": "1/1"
+      },
+      "sied_v1_traces": [
+        {
+          "event_id": "SYN03_EVAL_01",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_d6996b1432",
+            "can_53fe598b51",
+            "can_62556c9af3",
+            "can_35600b710f",
+            "can_363bbc2bc0",
+            "can_6f06afea7a"
+          ],
+          "ground_truth_label": "attack"
+        },
+        {
+          "event_id": "SYN03_EVAL_02",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_d6996b1432",
+            "can_53fe598b51",
+            "can_62556c9af3",
+            "can_35600b710f",
+            "can_363bbc2bc0",
+            "can_6f06afea7a"
+          ],
+          "ground_truth_label": "attack"
+        },
+        {
+          "event_id": "SYN03_EVAL_03",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_d6996b1432",
+            "can_35600b710f"
+          ],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "SYN03_EVAL_04",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_53fe598b51",
+            "can_363bbc2bc0"
+          ],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "SYN03_EVAL_05",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [
+            "Image"
+          ],
+          "matched_selections": [],
+          "ground_truth_label": "unknown"
+        }
+      ],
+      "benign_robustness_metrics": null,
+      "benign_robustness_traces": []
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "b565feda4b6ab9720e17b23741a03235202a0b4a68d4aa15dc4cb09238e9f275",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'command_line' incompatible with 'process_creation'."
+      },
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_2",
+        "reason": "Field 'command_line' incompatible with 'process_creation'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['7f93a1e6-18a6-56a0-b20d-bec76e20c537', 'b430b7ef-04f1-583e-8e51-f2edeac620fc']).",
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "repairs": [
+    {
+      "type": "CANONICALIZE_FIELD_ALIAS",
+      "target": "sel_1",
+      "before": "command_line",
+      "after": "CommandLine",
+      "basis": "semantically equivalent Sigma field in category 'process_creation'"
+    },
+    {
+      "type": "CANONICALIZE_FIELD_ALIAS",
+      "target": "sel_2",
+      "before": "command_line",
+      "after": "CommandLine",
+      "basis": "semantically equivalent Sigma field in category 'process_creation'"
+    },
+    {
+      "type": "CANONICALIZE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "command_line"
+      ],
+      "after": [
+        "CommandLine"
+      ],
+      "basis": "canonical Sigma fields for 'process_creation'"
+    },
+    {
+      "type": "DROP_UNKNOWN_FIELD_COMPONENT",
+      "target": "sel_1",
+      "before": "CommandLine contains certutil.exe",
+      "after": null,
+      "basis": "field not in authoritative required_fields",
+      "condition_before": "sel_1 and sel_2",
+      "condition_after": "sel_2",
+      "weakens_detection": true
+    },
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "CommandLine"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "7f93a1e6-18a6-56a0-b20d-bec76e20c537",
+        "b430b7ef-04f1-583e-8e51-f2edeac620fc"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "7590703abfb2e198d86351b8b63ce0f75de34d002fc37781a5122ccf6e52db06",
+    "c0_accepted": false,
+    "c0_status": "UNSUPPORTED",
+    "c0_violations": [
+      {
+        "code": "NO_ATOMIC_PREDICATE_SUPPORT",
+        "selection_id": "sel_2",
+        "reason": "No atomic 'CommandLine contains -urlcache' predicate in cited evidence."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source.",
+      "Claim support mismatch: selector 'sel_2' for process field 'CommandLine' cites evidence ['7f93a1e6-18a6-56a0-b20d-bec76e20c537'] lacking process or command execution claim support."
+    ]
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-DEMO-FINAL-001",
+    "evidence_bundle_id": "b8ae3e012dcd9e49fa0e0df63cc15a6a",
+    "title": "Detect Certutil Argument Spoofing for Remote Payload Download",
+    "detection_objective": "Identify adversary use of certutil with spoofed command-line arguments to download remote payloads via Windows Remote Management.",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "b430b7ef-04f1-583e-8e51-f2edeac620fc"
+      ]
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_2",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-urlcache",
+        "evidence_ids": [
+          "7f93a1e6-18a6-56a0-b20d-bec76e20c537"
+        ],
+        "rationale": "Detects usage of the -urlcache flag which can be used to download payloads."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_2",
+    "rationale": "An adversary executed certutil.exe with arguments that may be spoofed to hide download activity. The rule combines evidence of valid account usage over WinRM, process argument spoofing techniques, and a concrete certutil invocation with suspicious parameters.",
+    "evidence_ids": [
+      "7f93a1e6-18a6-56a0-b20d-bec76e20c537",
+      "b430b7ef-04f1-583e-8e51-f2edeac620fc"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.85,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "Adversaries may modify PPID or further obfuscate arguments to evade detection.",
+      "If the arguments are removed entirely from the command line, the rule will not trigger."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

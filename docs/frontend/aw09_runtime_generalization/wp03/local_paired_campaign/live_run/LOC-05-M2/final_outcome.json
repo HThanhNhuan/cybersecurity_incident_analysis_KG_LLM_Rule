@@ -1,0 +1,148 @@
+{
+  "event_type": "FINAL_OUTCOME",
+  "campaign_id": "WP03_LOCAL_GPTOSS20B_PAIRED_M2_VS_M3_V1",
+  "campaign_manifest_sha256": "77492e6c2ac0be0f9e9413bbf62e41e231bbfce2cf4dd7b051d9b430da3bb6c8",
+  "local_request_id": "LOC-05-M2",
+  "source_planned_request_id": "REQ-R1-06-M2",
+  "case_id": "TKT-8837",
+  "arm": "M2",
+  "status": "VERIFICATION_REJECTED",
+  "done": true,
+  "done_reason": "stop",
+  "raw_detection_spec_candidate": {
+    "spec_version": "1.0",
+    "ticket_id": "TKT-8837",
+    "evidence_bundle_id": "b1cf2a05d7345721cf9de4e8c8e5a1a6",
+    "title": "Detect Exfiltration to Cloud Storage via Mega.nz Upload",
+    "detection_objective": "Identify potential data exfiltration to cloud storage services by monitoring browser uploads to known cloud storage domains.",
+    "attack_techniques": [
+      {
+        "attack_id": "T1537",
+        "technique_name": "Exfiltration to Cloud Storage",
+        "subtechnique": false,
+        "parent_technique_id": null,
+        "evidence_ids": [
+          "4cf520ad-56e4-5def-82f7-9d2fda981ee2",
+          "dbe99238-72ab-5e66-93df-69a4725c0a74",
+          "0bab5184-826d-510a-a089-e36769305bab"
+        ],
+        "revoked": false,
+        "deprecated": false
+      }
+    ],
+    "log_source": {
+      "category": "browser_extension",
+      "product": null,
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "0bab5184-826d-510a-a089-e36769305bab"
+      ]
+    },
+    "required_fields": [
+      "url"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "url",
+        "operator": "contains",
+        "value": "mega.nz",
+        "evidence_ids": [
+          "4cf520ad-56e4-5def-82f7-9d2fda981ee2",
+          "dbe99238-72ab-5e66-93df-69a4725c0a74"
+        ],
+        "rationale": "Detects uploads to the Mega.nz cloud storage domain."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1",
+    "rationale": "Combines MITRE ATT&CK mapping for exfiltration to cloud storage with telemetry of cloud storage access and detection strategy for exfiltration, focusing on uploads to Mega.nz from a browser.",
+    "evidence_ids": [
+      "4cf520ad-56e4-5def-82f7-9d2fda981ee2",
+      "dbe99238-72ab-5e66-93df-69a4725c0a74",
+      "0bab5184-826d-510a-a089-e36769305bab"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.8,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "Evasion via obfuscated URLs or encrypted traffic may evade detection."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "verification_result": {
+    "identity_binding_ok": true,
+    "gate_passed": false,
+    "compiler_invoked": false,
+    "c0_verification": {
+      "contract_version": "a55_c0_v1",
+      "accepted": false,
+      "verified": false,
+      "status": "INCOMPATIBLE_SCHEMA",
+      "violations": [
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_1",
+          "reason": "Field 'url' incompatible with 'browser_extension'."
+        }
+      ],
+      "verified_selections": [],
+      "selection_results": [
+        {
+          "selection_id": "sel_1",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'url' incompatible with 'browser_extension'."
+        }
+      ],
+      "filter_results": [],
+      "condition_validation": {
+        "valid": true,
+        "error": null
+      },
+      "incident_applicable": false
+    },
+    "spec_validator": {
+      "status": "NEEDS_REVISION",
+      "messages": [
+        "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+        "Unsupported ATT&CK technique ID 'T1537': not grounded in ticket or evidence bundle.",
+        "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+      ],
+      "validated_confidence": 0.4
+    },
+    "sigma_compilation": null
+  },
+  "verified_system_output": null,
+  "compiler_invoked": false,
+  "replay_effectiveness": "NOT_EVALUATED",
+  "telemetry": {
+    "http_status": 200,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "runner": "llamacpp",
+    "observed_context_allocation": 16384,
+    "observed_vram_allocation": 0,
+    "done": true,
+    "done_reason": "stop",
+    "prompt_tokens": 3759,
+    "generated_tokens": 2517,
+    "load_duration_ns": 4172700,
+    "prompt_evaluation_duration_ns": 74490155000,
+    "generation_duration_ns": 277933146000,
+    "total_duration_ns": 352503362800,
+    "generation_tokens_per_second": 9.0561,
+    "wall_clock_seconds": 352.518,
+    "effective_decoding_config": {
+      "num_gpu": 0,
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "temperature": "NOT_AVAILABLE",
+      "reasoning_effort": "NOT_AVAILABLE"
+    }
+  },
+  "timestamp_utc": "2026-12-05T11:35:46.820721+00:00"
+}

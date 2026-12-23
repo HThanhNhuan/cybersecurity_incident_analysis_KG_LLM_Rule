@@ -1,0 +1,162 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "798a3054acd9806d1c92b08c713639eff7c3b0b48e6138616ee80c08ba5395c8",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'destination_port' incompatible with 'network_traffic'."
+      },
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_2",
+        "reason": "Field 'destination_hostname' incompatible with 'network_traffic'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['47865812-60d6-5a56-ba31-abacc6db1c75', '4c10d88e-68d5-5495-bae5-2cab74da3403', '8b7be3ba-567d-5dc7-8ef0-423ce87dbc22']).",
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "repairs": [
+    {
+      "type": "CANONICALIZE_LOGSOURCE_ALIAS",
+      "target": "log_source.category",
+      "before": "network_traffic",
+      "after": "network_connection",
+      "basis": "deterministic Sigma logsource alias map"
+    },
+    {
+      "type": "CANONICALIZE_FIELD_ALIAS",
+      "target": "sel_1",
+      "before": "destination_port",
+      "after": "DestinationPort",
+      "basis": "semantically equivalent Sigma field in category 'network_connection'"
+    },
+    {
+      "type": "CANONICALIZE_FIELD_ALIAS",
+      "target": "sel_2",
+      "before": "destination_hostname",
+      "after": "DestinationHostname",
+      "basis": "semantically equivalent Sigma field in category 'network_connection'"
+    },
+    {
+      "type": "CANONICALIZE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "destination_port",
+        "destination_hostname"
+      ],
+      "after": [
+        "DestinationPort",
+        "DestinationHostname"
+      ],
+      "basis": "canonical Sigma fields for 'network_connection'"
+    },
+    {
+      "type": "DROP_UNKNOWN_FIELD_COMPONENT",
+      "target": "sel_1",
+      "before": "DestinationPort equals 8443",
+      "after": null,
+      "basis": "field not in authoritative required_fields",
+      "condition_before": "sel_1 and sel_2",
+      "condition_after": "sel_2",
+      "weakens_detection": true
+    },
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "DestinationPort",
+        "DestinationHostname"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "8b7be3ba-567d-5dc7-8ef0-423ce87dbc22",
+        "4c10d88e-68d5-5495-bae5-2cab74da3403",
+        "47865812-60d6-5a56-ba31-abacc6db1c75"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "01746cc207531960c14106489a223eb9f19df7c71efdcf6d832eef77a4234ced",
+    "c0_accepted": false,
+    "c0_status": "UNSUPPORTED",
+    "c0_violations": [
+      {
+        "code": "NO_ATOMIC_PREDICATE_SUPPORT",
+        "selection_id": "sel_2",
+        "reason": "No atomic 'DestinationHostname contains c2-update-service.top' predicate in cited evidence."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TKT-8839",
+    "evidence_bundle_id": "a1d7528b74257f8bac02e0762f6d8686",
+    "title": "Detect Suspicious TLS Outbound Traffic to Rare Domain on Non-Standard Port",
+    "detection_objective": "Identify encrypted outbound connections to newly registered domains using uncommon ports and high data volumes, indicative of potential C2 activity.",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "network_connection",
+      "product": null,
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "4c10d88e-68d5-5495-bae5-2cab74da3403",
+        "8b7be3ba-567d-5dc7-8ef0-423ce87dbc22",
+        "47865812-60d6-5a56-ba31-abacc6db1c75"
+      ]
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_2",
+        "field": "DestinationHostname",
+        "operator": "contains",
+        "value": "c2-update-service.top",
+        "evidence_ids": [
+          "8b7be3ba-567d-5dc7-8ef0-423ce87dbc22"
+        ],
+        "rationale": "Domain matches the newly registered C2 domain noted in the ticket."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_2",
+    "rationale": "The rule targets outbound TLS traffic on a non\u2011standard port (8443) directed at a newly registered domain, leveraging evidence of TLS tunnels, domain fronting, and high volume encrypted connections. Combining port and domain filters reduces noise while aligning with known C2 behaviors.",
+    "evidence_ids": [
+      "8b7be3ba-567d-5dc7-8ef0-423ce87dbc22",
+      "4c10d88e-68d5-5495-bae5-2cab74da3403",
+      "47865812-60d6-5a56-ba31-abacc6db1c75"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.85,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "False negatives may occur if attackers use standard HTTPS port 443 or legitimate high\u2011volume traffic; domain fronting may use different TLS SNI patterns not covered here."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

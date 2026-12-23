@@ -1,0 +1,554 @@
+{
+  "isolation": {
+    "runner": "docs/frontend/aw09_runtime_generalization/wp02a/wp02a2/b1_r1/isolated_test_runner.py",
+    "self_test_passed": true,
+    "self_test_details": {
+      "nc_raw_db_open": "BLOCKED:B1_R1_PROTECTED_WRITE_BLOCKED: open(mode=ab) -> c:/ct502h/thesis-cti/data/app.db",
+      "nc_sqlite_writable": "BLOCKED:B1_R1_PROTECTED_SQLITE_WRITE_BLOCKED: data/app.db",
+      "nc_outputs_write": "BLOCKED:B1_R1_PROTECTED_WRITE_BLOCKED: io.open(mode=w) -> c:/ct502h/thesis-cti/outputs/kg_v1_runtime/runtime_manifest.json",
+      "nc_external_network": "BLOCKED:B1_R1_EXTERNAL_NETWORK_BLOCKED: ('generativelanguage.googleapis.com', 443)",
+      "disposable_db_accessible": true,
+      "dotenv_suppressed": true
+    },
+    "pre_manifest": {
+      "matched": 1511,
+      "total": 1511,
+      "ok": true
+    },
+    "post_manifest": {
+      "matched": 1511,
+      "total": 1511,
+      "ok": true
+    },
+    "blocked_write_attempts": [],
+    "blocked_network_attempts": [],
+    "dotenv_suppressed_count": 3
+  },
+  "diagnostics": {
+    "b0_t00": {
+      "validator_status": "NEEDS_REVISION",
+      "contract_expected_none_verified_ids": [],
+      "contract_expected_none_verdict": {
+        "ev_diag_real_001": {
+          "evidence_id": "ev_diag_real_001",
+          "origin": "FLAT_ONLY",
+          "origin_conflict": false,
+          "in_context": true,
+          "serialized_in_invocation": true,
+          "invocation_traceable": true,
+          "cited_by_claims": [
+            "selection_condition:sel_1",
+            "attack_technique:T1218.011",
+            "log_source"
+          ],
+          "claim_statuses": [
+            "REJECTED",
+            "REJECTED",
+            "REJECTED"
+          ],
+          "support_statuses": [
+            "SUPPORTS_CLAIM",
+            "NOT_VERIFIABLE",
+            "NOT_VERIFIABLE"
+          ],
+          "verified_specification_contribution": false,
+          "attribution_status": "SPEC_NOT_VERIFIED",
+          "reason": "Overall specification validation status is 'NEEDS_REVISION', not VERIFIED."
+        }
+      },
+      "contract_expected_mismatch_verified_ids": [],
+      "contract_expected_mismatch_verdict": {
+        "ev_diag_real_001": {
+          "evidence_id": "ev_diag_real_001",
+          "origin": "FLAT_ONLY",
+          "origin_conflict": false,
+          "in_context": true,
+          "serialized_in_invocation": true,
+          "invocation_traceable": false,
+          "cited_by_claims": [
+            "selection_condition:sel_1",
+            "attack_technique:T1218.011",
+            "log_source"
+          ],
+          "claim_statuses": [
+            "REJECTED",
+            "REJECTED",
+            "REJECTED"
+          ],
+          "support_statuses": [
+            "UNTRACEABLE",
+            "UNTRACEABLE",
+            "UNTRACEABLE"
+          ],
+          "verified_specification_contribution": false,
+          "attribution_status": "UNTRACEABLE",
+          "reason": "Cited evidence ID is unknown, unserialized, or lacks matching invocation provenance."
+        }
+      },
+      "contract_expected_mismatch_unpromoted": {
+        "ev_diag_real_001": "UNTRACEABLE"
+      },
+      "direct_repair_telemetry": {
+        "caller_supplied_primary_inv_id": "caller-expected-primary-001",
+        "primary_tel_inv_id": "caller-expected-primary-001",
+        "repair_attempted": false,
+        "repair_tel_inv_id": null,
+        "repair_tel_purpose": null,
+        "final_status": "REJECTED",
+        "provider_calls": []
+      },
+      "workflow_primary_run": {
+        "run_status": "FAILED",
+        "provider_calls": 0,
+        "invocation_id": "153c95a3-e22b-4d7d-b572-89702099b92a",
+        "claim_attr_serialized_inv_id": null,
+        "claim_attr_provenance_ok": null,
+        "claim_attr_verified_eids": null
+      },
+      "clean_verified_contract_test": {
+        "verified_status": "VERIFIED",
+        "verified_messages": [],
+        "contract_expected_none_verified_ids": [
+          "ev_diag_real_001"
+        ],
+        "contract_expected_none_verdict": {
+          "ev_diag_real_001": {
+            "evidence_id": "ev_diag_real_001",
+            "origin": "FLAT_ONLY",
+            "origin_conflict": false,
+            "in_context": true,
+            "serialized_in_invocation": true,
+            "invocation_traceable": true,
+            "cited_by_claims": [
+              "selection_condition:sel_1",
+              "attack_technique:T1218.011",
+              "log_source"
+            ],
+            "claim_statuses": [
+              "ACCEPTED",
+              "REJECTED",
+              "REJECTED"
+            ],
+            "support_statuses": [
+              "SUPPORTS_CLAIM",
+              "NOT_VERIFIABLE",
+              "NOT_VERIFIABLE"
+            ],
+            "verified_specification_contribution": true,
+            "attribution_status": "VERIFIED",
+            "reason": "Supported ACCEPTED selection_condition 'sel_1' under VERIFIED spec."
+          }
+        },
+        "contract_expected_mismatch_verified_ids": [],
+        "contract_expected_mismatch_unpromoted": {
+          "ev_diag_real_001": "UNTRACEABLE"
+        },
+        "direct_repair_run": {
+          "final_status": "REJECTED",
+          "validation_messages": [
+            "Unsupported provider response type: <class 'NoneType'>"
+          ],
+          "repair_attempted": false,
+          "primary_inv_id": "caller-expected-primary-001",
+          "repair_inv_id": null,
+          "repair_purpose": null,
+          "provider_calls": []
+        }
+      },
+      "verified_repair_and_workflow": {
+        "direct_repair_run": {
+          "final_status": "VERIFIED",
+          "validation_messages": [],
+          "repair_attempted": true,
+          "primary_inv_id": "caller-expected-primary-001",
+          "repair_inv_id": "109a5880-f578-4774-8fa0-33446d556a11",
+          "repair_purpose": "REPAIR_DRAFT",
+          "provider_calls": 2
+        },
+        "workflow_primary_run": {
+          "run_status": "COMPLETED",
+          "provider_calls": 1,
+          "invocation_id": "99968f1d-b414-43f5-a74c-38b1f8126102",
+          "claim_attr_serialized_inv_id": null,
+          "claim_attr_provenance_ok": null,
+          "claim_attr_verified_eids": null
+        }
+      }
+    },
+    "b0_t03": {
+      "ticket_cases": {
+        "rundll32_lolbin": {
+          "extracted_candidates": [
+            [
+              "rundll32.exe",
+              "domain"
+            ],
+            [
+              "mshta.exe",
+              "domain"
+            ],
+            [
+              "powershell.exe",
+              "domain"
+            ]
+          ],
+          "valid_observables": [],
+          "rejected_observables": [
+            [
+              "rundll32.exe",
+              "domain",
+              "Invalid domain 'rundll32.exe': filename artifact, not a domain."
+            ],
+            [
+              "mshta.exe",
+              "domain",
+              "Invalid domain 'mshta.exe': filename artifact, not a domain."
+            ],
+            [
+              "powershell.exe",
+              "domain",
+              "Invalid domain 'powershell.exe': filename artifact, not a domain."
+            ]
+          ],
+          "quality_status": "PASS_WITH_WARNINGS",
+          "adapter_required_log_sources": [],
+          "adapter_required_fields": [],
+          "adapter_platforms": []
+        },
+        "rundll32_plus_domain": {
+          "extracted_candidates": [
+            [
+              "198.51.100.25",
+              "ipv4"
+            ],
+            [
+              "rundll32.exe",
+              "domain"
+            ],
+            [
+              "evil-c2.example",
+              "domain"
+            ]
+          ],
+          "valid_observables": [
+            [
+              "ipv4",
+              "198.51.100.25"
+            ],
+            [
+              "domain",
+              "evil-c2.example"
+            ]
+          ],
+          "rejected_observables": [
+            [
+              "rundll32.exe",
+              "domain",
+              "Invalid domain 'rundll32.exe': filename artifact, not a domain."
+            ]
+          ],
+          "quality_status": "PASS_WITH_WARNINGS",
+          "adapter_required_log_sources": [
+            "network_connection"
+          ],
+          "adapter_required_fields": [
+            "DestinationIp",
+            "DestinationPort"
+          ],
+          "adapter_platforms": []
+        },
+        "file_drop": {
+          "extracted_candidates": [
+            [
+              "payload.dll",
+              "domain"
+            ],
+            [
+              "startup.lnk",
+              "domain"
+            ],
+            [
+              "persist.hta",
+              "domain"
+            ]
+          ],
+          "valid_observables": [
+            [
+              "domain",
+              "startup.lnk"
+            ],
+            [
+              "domain",
+              "persist.hta"
+            ]
+          ],
+          "rejected_observables": [
+            [
+              "payload.dll",
+              "domain",
+              "Invalid domain 'payload.dll': filename artifact, not a domain."
+            ]
+          ],
+          "quality_status": "PASS_WITH_WARNINGS",
+          "adapter_required_log_sources": [
+            "network_connection"
+          ],
+          "adapter_required_fields": [
+            "DestinationIp",
+            "DestinationPort"
+          ],
+          "adapter_platforms": []
+        },
+        "registry_run": {
+          "extracted_candidates": [],
+          "valid_observables": [],
+          "rejected_observables": [],
+          "quality_status": "PASS_WITH_WARNINGS",
+          "adapter_required_log_sources": [],
+          "adapter_required_fields": [],
+          "adapter_platforms": []
+        },
+        "dns_beaconing": {
+          "extracted_candidates": [
+            [
+              "c2-alpha.invalid",
+              "domain"
+            ],
+            [
+              "beacon.example",
+              "domain"
+            ]
+          ],
+          "valid_observables": [
+            [
+              "domain",
+              "c2-alpha.invalid"
+            ],
+            [
+              "domain",
+              "beacon.example"
+            ]
+          ],
+          "rejected_observables": [],
+          "quality_status": "PASS",
+          "adapter_required_log_sources": [
+            "network_connection"
+          ],
+          "adapter_required_fields": [
+            "DestinationIp",
+            "DestinationPort"
+          ],
+          "adapter_platforms": []
+        },
+        "process_access_lsass": {
+          "extracted_candidates": [
+            [
+              "lsass.exe",
+              "domain"
+            ]
+          ],
+          "valid_observables": [],
+          "rejected_observables": [
+            [
+              "lsass.exe",
+              "domain",
+              "Invalid domain 'lsass.exe': filename artifact, not a domain."
+            ]
+          ],
+          "quality_status": "PASS_WITH_WARNINGS",
+          "adapter_required_log_sources": [],
+          "adapter_required_fields": [],
+          "adapter_platforms": []
+        },
+        "multi_cat_ps_net": {
+          "extracted_candidates": [
+            [
+              "198.51.100.99",
+              "ipv4"
+            ],
+            [
+              "powershell.exe",
+              "domain"
+            ]
+          ],
+          "valid_observables": [
+            [
+              "ipv4",
+              "198.51.100.99"
+            ]
+          ],
+          "rejected_observables": [
+            [
+              "powershell.exe",
+              "domain",
+              "Invalid domain 'powershell.exe': filename artifact, not a domain."
+            ]
+          ],
+          "quality_status": "PASS_WITH_WARNINGS",
+          "adapter_required_log_sources": [
+            "network_connection"
+          ],
+          "adapter_required_fields": [
+            "DestinationIp",
+            "DestinationPort"
+          ],
+          "adapter_platforms": []
+        }
+      },
+      "prompt_includes_sysmon_powershell_example": true,
+      "c8_sysmon_service_validation": {
+        "status": "NEEDS_REVISION",
+        "messages": [
+          "Unsupported log source service 'sysmon': not grounded in required_log_sources ['process_creation']."
+        ]
+      },
+      "deterministic_repair_c8_service": {
+        "reason": "NO_GROUNDED_CORRECTION_AVAILABLE",
+        "unrepairable": []
+      },
+      "c9_exists_vs_compiler": {
+        "validator_status": "VERIFIED",
+        "validator_messages": [],
+        "compiler_status": "UNSUPPORTED",
+        "compiler_issues": [
+          {
+            "code": "UNSUPPORTED_OPERATOR",
+            "message": "Operator 'exists' for criterion 'sel_1' at path 'selection_conditions[0]' is not supported in vendor-neutral Sigma subset. Supported operators: ['equals', 'contains', 'startswith', 'endswith', 'regex', 'in']."
+          }
+        ]
+      }
+    },
+    "b0_t05": {
+      "stage4_total_indexed_records": 11539,
+      "stage4_bgt_indexed_count": 218,
+      "runtime_evidence_index_excluded_bgt": true,
+      "query_linux_060_exact_obj": {
+        "total_returned": 10,
+        "bgt_hits": [
+          {
+            "rank": 2,
+            "evidence_id": "cdf87056-0e80-5de7-bdee-e1842a1de1af",
+            "evidence_role": "benchmark_ground_truth",
+            "evidence_type": "EvidenceType.DETECTION",
+            "raw_preview": "Write a detection rule to detect system information reconnaissance by monitoring for cat commands reading /proc/version,"
+          },
+          {
+            "rank": 3,
+            "evidence_id": "015e17ae-18a4-5e69-971b-721ac9d7a951",
+            "evidence_role": "benchmark_ground_truth",
+            "evidence_type": "EvidenceType.DETECTION",
+            "raw_preview": "Write a detection rule to detect log file clearing by monitoring for truncate commands targeting syslog files in /var/lo"
+          },
+          {
+            "rank": 4,
+            "evidence_id": "eae8ef7a-73d7-5781-bb6b-f1a36f79b207",
+            "evidence_role": "benchmark_ground_truth",
+            "evidence_type": "EvidenceType.TELEMETRY",
+            "raw_preview": "DeviceProcessEvents"
+          },
+          {
+            "rank": 7,
+            "evidence_id": "f470256c-2dea-58aa-a344-53cbcbb0b98f",
+            "evidence_role": "benchmark_ground_truth",
+            "evidence_type": "EvidenceType.DETECTION",
+            "raw_preview": "Write a detection rule to detect suspicious file downloads by monitoring for wget commands with custom user-agent string"
+          },
+          {
+            "rank": 10,
+            "evidence_id": "15276cab-e914-53ac-89ab-af3b56043d3c",
+            "evidence_role": "benchmark_ground_truth",
+            "evidence_type": "EvidenceType.DETECTION",
+            "raw_preview": "Write a detection rule to identify security tool discovery by monitoring for find commands searching /opt, /usr, or /var"
+          }
+        ]
+      },
+      "query_linux_060_attack": {
+        "total_returned": 10,
+        "bgt_hits": [
+          {
+            "rank": 2,
+            "evidence_id": "fe9b6e0b-30d9-55cc-bdb0-f58e1b525d98",
+            "evidence_role": "benchmark_ground_truth",
+            "evidence_type": "EvidenceType.ATTACK_MAPPING",
+            "raw_preview": "T1059"
+          },
+          {
+            "rank": 3,
+            "evidence_id": "1be7eda9-5dad-5911-8f2f-25003f64f6c7",
+            "evidence_role": "benchmark_ground_truth",
+            "evidence_type": "EvidenceType.ATTACK_MAPPING",
+            "raw_preview": "T1059"
+          },
+          {
+            "rank": 4,
+            "evidence_id": "4c44df9a-fdd2-5134-866b-0107a3f19888",
+            "evidence_role": "benchmark_ground_truth",
+            "evidence_type": "EvidenceType.ATTACK_MAPPING",
+            "raw_preview": "T1059"
+          },
+          {
+            "rank": 5,
+            "evidence_id": "b928b2ed-ca6b-5a26-b5be-6b301a818a5c",
+            "evidence_role": "benchmark_ground_truth",
+            "evidence_type": "EvidenceType.ATTACK_MAPPING",
+            "raw_preview": "T1059"
+          },
+          {
+            "rank": 6,
+            "evidence_id": "d8112f2b-6ced-529b-9cef-71b4c6aeb9bf",
+            "evidence_role": "benchmark_ground_truth",
+            "evidence_type": "EvidenceType.ATTACK_MAPPING",
+            "raw_preview": "T1059"
+          },
+          {
+            "rank": 7,
+            "evidence_id": "0bb11580-9a93-5db4-a6a5-1f770db766e7",
+            "evidence_role": "benchmark_ground_truth",
+            "evidence_type": "EvidenceType.ATTACK_MAPPING",
+            "raw_preview": "T1059"
+          },
+          {
+            "rank": 8,
+            "evidence_id": "d22805fe-6f17-52f3-b6b2-674dda6d5718",
+            "evidence_role": "benchmark_ground_truth",
+            "evidence_type": "EvidenceType.ATTACK_MAPPING",
+            "raw_preview": "T1059"
+          }
+        ]
+      },
+      "query_t1547_001": {
+        "total_returned": 20,
+        "bgt_hits": []
+      },
+      "stage5_kg_probe_with_bgt_seed": {
+        "seed_bgt_id": "3826db04-961c-5069-a287-02dbade92897",
+        "seed_nodes_count": 0,
+        "expanded_node_count": 0,
+        "discovered_evidence_ids": [],
+        "blocked_stats": {
+          "blocked_evaluation_only": 1,
+          "blocked_cross_scenario": 0,
+          "blocked_reverse_uses": 0,
+          "blocked_tier": 0,
+          "blocked_budget": 0,
+          "blocked_disallowed_relation": 0,
+          "blocked_direction": 0
+        },
+        "quarantine_audit": {
+          "origin_scenario_id": null,
+          "quarantine_benchmark_scenarios_without_origin": true,
+          "scenario_nodes_in_graph": 0,
+          "eval_edges_in_graph": 0,
+          "benchmark_gt_evidence_nodes_in_graph": 218,
+          "physically_isolated_runtime_graph": false
+        }
+      },
+      "stage6_fusion_on_q1": {
+        "final_bundle_count": 5,
+        "final_bgt_count": 0,
+        "quarantined_excluded_count": 0,
+        "quarantined_excluded_sample": []
+      }
+    }
+  }
+}

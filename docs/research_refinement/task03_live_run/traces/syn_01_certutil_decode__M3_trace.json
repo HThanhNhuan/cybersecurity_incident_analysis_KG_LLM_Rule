@@ -1,0 +1,402 @@
+{
+  "response": {
+    "transport_status": "OK",
+    "inference_latency_seconds": 150.047,
+    "prompt_eval_count": 2966,
+    "eval_count": 1190,
+    "done_reason": "stop",
+    "content": "{\n  \"abstain\": false,\n  \"contextual_notes\": [\n    \"The observed process creations involve the Windows utility certutil.exe invoked with the -decode flag to transform Base64\u2011encoded files into binary payloads.  This technique is widely documented as a post\u2011exploitation staging method used by multiple threat groups (e.g., APT28, FIN13, Emotet, and others).  While certutil is a legitimate system tool, its -decode operation is a strong indicator of malicious payload delivery when combined with the presence of a non\u2011standard source file (e.g., .b64, .txt, or staged DLL).\"\n  ],\n  \"detection_objective\": \"Detect the execution of certutil.exe with the -decode argument in order to identify potential Base64 payload decoding activity.\",\n  \"graph_evidence_aliases\": [\n    \"G02\"\n  ],\n  \"graph_evidence_used\": true,\n  \"graph_evidence_utilization\": \"G02 (AN0831) explicitly correlates certutil usage with decoding or archiving operations, providing a validated analytic that can be leveraged to confirm the detection.\",\n  \"incident_analysis_summary\": \"Two process creation events were captured on a Windows host.  In both cases certutil.exe was launched with the -decode flag to transform a Base64\u2011encoded file into a binary artifact.  This activity matches known adversary behavior for staging malicious payloads.\",\n  \"limitations_or_abstention\": \"The detection may generate false positives when certutil is used legitimately for certificate management or when benign scripts employ -decode.  Additional context such as the file path, file hash, or surrounding activity (e.g., download, execution) should be considered to reduce noise.\",\n  \"predicate_groups\": [\n    [\n      \"C01\",\n      \"C03\"\n    ],\n    [\n      \"C05\",\n      \"C07\"\n    ]\n  ],\n  \"rationale\": \"The candidate predicates provide a conjunctive match of the command line containing '-decode' and the image ending with '\\\\certutil.exe'.  Two disjunctive groups cover the two distinct observations.  This minimal DNF satisfies the requirement that each group contains ANDed predicates and that at least one group is present.\",\n  \"reference_knowledge_utilization\": \"The detection is supported by multiple ATT&CK procedure references: APT28 (rank\u202f1), FIN13 (rank\u202f2), Emotet (rank\u202f3), and the analytic AN0767 (rank\u202f5).  Additional corroboration comes from the analytic AN0831 (rank\u202f14) which explicitly mentions certutil in decoding contexts.\",\n  \"required_detection_claims\": [\n    \"CommandLine contains '-decode'\",\n    \"Image endswith '\\\\\\\\certutil.exe'\"\n  ]\n}",
+    "raw_response": {
+      "model": "gpt-oss:20b",
+      "created_at": "2026-12-06T17:11:33.6092356Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"abstain\": false,\n  \"contextual_notes\": [\n    \"The observed process creations involve the Windows utility certutil.exe invoked with the -decode flag to transform Base64\u2011encoded files into binary payloads.  This technique is widely documented as a post\u2011exploitation staging method used by multiple threat groups (e.g., APT28, FIN13, Emotet, and others).  While certutil is a legitimate system tool, its -decode operation is a strong indicator of malicious payload delivery when combined with the presence of a non\u2011standard source file (e.g., .b64, .txt, or staged DLL).\"\n  ],\n  \"detection_objective\": \"Detect the execution of certutil.exe with the -decode argument in order to identify potential Base64 payload decoding activity.\",\n  \"graph_evidence_aliases\": [\n    \"G02\"\n  ],\n  \"graph_evidence_used\": true,\n  \"graph_evidence_utilization\": \"G02 (AN0831) explicitly correlates certutil usage with decoding or archiving operations, providing a validated analytic that can be leveraged to confirm the detection.\",\n  \"incident_analysis_summary\": \"Two process creation events were captured on a Windows host.  In both cases certutil.exe was launched with the -decode flag to transform a Base64\u2011encoded file into a binary artifact.  This activity matches known adversary behavior for staging malicious payloads.\",\n  \"limitations_or_abstention\": \"The detection may generate false positives when certutil is used legitimately for certificate management or when benign scripts employ -decode.  Additional context such as the file path, file hash, or surrounding activity (e.g., download, execution) should be considered to reduce noise.\",\n  \"predicate_groups\": [\n    [\n      \"C01\",\n      \"C03\"\n    ],\n    [\n      \"C05\",\n      \"C07\"\n    ]\n  ],\n  \"rationale\": \"The candidate predicates provide a conjunctive match of the command line containing '-decode' and the image ending with '\\\\certutil.exe'.  Two disjunctive groups cover the two distinct observations.  This minimal DNF satisfies the requirement that each group contains ANDed predicates and that at least one group is present.\",\n  \"reference_knowledge_utilization\": \"The detection is supported by multiple ATT&CK procedure references: APT28 (rank\u202f1), FIN13 (rank\u202f2), Emotet (rank\u202f3), and the analytic AN0767 (rank\u202f5).  Additional corroboration comes from the analytic AN0831 (rank\u202f14) which explicitly mentions certutil in decoding contexts.\",\n  \"required_detection_claims\": [\n    \"CommandLine contains '-decode'\",\n    \"Image endswith '\\\\\\\\certutil.exe'\"\n  ]\n}",
+        "thinking": "We need to produce JSON with required fields. Candidate_registry has 8 entries. We need to produce predicate_groups as DNF over candidate aliases. We need to detect certutil -decode usage. We need detection objective: detect usage of certutil.exe with -decode flag. Required detection claims: must pair image and command. So we need to combine C03/C04 with C01/C02 for first observation, and C07/C08 with C05/C06 for second. We can produce two groups: (C01 AND C03) OR (C05 AND C07). But we need to ensure each group has AND within group. So group1: C01 AND C03. group2: C05 AND C07. We could also include C02 and C04 duplicates but not needed. Use minimal. So predicate_groups: [[\"C01\",\"C03\"], [\"C05\",\"C07\"]]. required_detection_claims: list of executable conditions: \"CommandLine contains -decode\" and \"Image endswith \\\\certutil.exe\". But we need to list only the conditions required by selected predicate_groups. So we need to list the two conditions: \"CommandLine contains -decode\" and \"Image endswith \\\\certutil.exe\". But we might need to specify that they must be in same observation. But we can just list the two conditions. Provide contextual_notes: mention that certutil -decode is used by adversaries to decode base64 payloads. Provide reference_knowledge_utilization: maybe list the reference_guidance IDs? We can list the ranks 1,2,5,6,8,9,10,11. But we need to list the references used. We can include the IDs of reference_guidance that support detection. Provide graph evidence used: we have G02 referencing certutil. So graph_evidence_used=true, graph_evidence_aliases=[\"G02\"]. graph_evidence_utilization: maybe mention that G02 supports detection of certutil usage. Provide rationale: we used candidate predicates that match command line and image. Provide limitations: may miss other decoders, false positives if benign usage. abstain=false.\n\nWe need to include all 12 fields: incident_analysis_summary, detection_objective, required_detection_claims, contextual_notes, predicate_groups, reference_knowledge_utilization, graph_evidence_used, graph_evidence_aliases, graph_evidence_utilization, rationale, limitations_or_abstention, abstain.\n\nLet's craft incident_analysis_summary: summarizing the scenario: certutil used to decode base64 payload. Provide detection objective: detect certutil -decode usage. Provide required_detection_claims: list of conditions. Provide contextual_notes: background. Provide predicate_groups: as above. Provide reference_knowledge_utilization: list of reference ids or titles. Provide graph evidence used: true, alias G02. Provide graph_evidence_utilization: description. Provide rationale: explanation. Provide limitations: false positives, benign usage. Provide abstain: false.\n\nLet's produce JSON."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 150034079100,
+      "load_duration": 2599100,
+      "prompt_eval_count": 2966,
+      "prompt_eval_cached_count": 1537,
+      "prompt_eval_duration": 28042730000,
+      "eval_count": 1190,
+      "eval_duration": 121912168000
+    }
+  },
+  "pipeline": {
+    "overall_status": "SUCCEEDED",
+    "decision_valid": true,
+    "abstained": false,
+    "failure_category": null,
+    "materialization_status": "MATERIALIZED",
+    "c0_v2_accepted": true,
+    "objective_screening_status": "CONSISTENT",
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "CANONICALIZED_AND_REVALIDATED",
+    "validator_status": "VERIFIED",
+    "compilation_status": "COMPILED",
+    "pysigma_status": "VALID",
+    "orig_predicate_count": 4,
+    "orig_branch_count": 2,
+    "canonical_predicate_count": 2,
+    "canonical_branch_count": 1,
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_2c33360de8ac",
+        "observation_id": "obs-syn01_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-decode",
+        "reference_knowledge_id": "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_5046bd4240ed",
+        "observation_id": "obs-syn01_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\certutil.exe",
+        "reference_knowledge_id": "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_771426688a02",
+        "observation_id": "obs-syn01_gen_02",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-decode",
+        "reference_knowledge_id": "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_30cccf24a391",
+        "observation_id": "obs-syn01_gen_02",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\certutil.exe",
+        "reference_knowledge_id": "analytic:AN0767",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_supported_selected_predicates": 0,
+    "graph_supported_compiled_predicates": 0,
+    "observation_witnesses": [
+      "obs-syn01_gen_01",
+      "obs-syn01_gen_02"
+    ],
+    "sigma_yaml": "title: Certutil Base64 Payload Decoding\nid: 55a882d8-86c1-555d-9613-157b51e5009a\nstatus: experimental\ndescription: Detect the execution of certutil.exe with the -decode argument in order\n  to identify potential Base64 payload decoding activity.\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  can_7281b7be8b:\n    Image|endswith: \\certutil.exe\n  can_f330cf3a78:\n    CommandLine|contains: -decode\n  condition: can_7281b7be8b and can_f330cf3a78\nlevel: informational\n",
+    "final_spec_dict": {
+      "ticket_id": "syn_01_certutil_decode",
+      "evidence_bundle_id": "task03_syn_01_certutil_decode",
+      "title": "Certutil Base64 Payload Decoding",
+      "detection_objective": "Detect the execution of certutil.exe with the -decode argument in order to identify potential Base64 payload decoding activity.",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "can_f330cf3a78",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-decode",
+          "evidence_ids": [
+            "obs-syn01_gen_01",
+            "obs-syn01_gen_02",
+            "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17"
+          ]
+        },
+        {
+          "selection_id": "can_7281b7be8b",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\certutil.exe",
+          "evidence_ids": [
+            "analytic:AN0767",
+            "obs-syn01_gen_01",
+            "obs-syn01_gen_02",
+            "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b"
+          ]
+        }
+      ],
+      "condition": "can_7281b7be8b and can_f330cf3a78",
+      "evidence_ids": [
+        "analytic:AN0767",
+        "obs-syn01_gen_01",
+        "obs-syn01_gen_02",
+        "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+        "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b"
+      ],
+      "validated_confidence": 1.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ],
+      "validation_status": "VERIFIED"
+    },
+    "errors": [],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "certutil.exe",
+            "-decode"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "certutil.exe",
+            "-decode"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "-decode",
+            "certutil.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "llm_decision": {
+      "incident_analysis_summary": "Two process creation events were captured on a Windows host.  In both cases certutil.exe was launched with the -decode flag to transform a Base64\u2011encoded file into a binary artifact.  This activity matches known adversary behavior for staging malicious payloads.",
+      "detection_objective": "Detect the execution of certutil.exe with the -decode argument in order to identify potential Base64 payload decoding activity.",
+      "required_detection_claims": [
+        "CommandLine contains '-decode'",
+        "Image endswith '\\\\certutil.exe'"
+      ],
+      "contextual_notes": [
+        "The observed process creations involve the Windows utility certutil.exe invoked with the -decode flag to transform Base64\u2011encoded files into binary payloads.  This technique is widely documented as a post\u2011exploitation staging method used by multiple threat groups (e.g., APT28, FIN13, Emotet, and others).  While certutil is a legitimate system tool, its -decode operation is a strong indicator of malicious payload delivery when combined with the presence of a non\u2011standard source file (e.g., .b64, .txt, or staged DLL)."
+      ],
+      "predicate_groups": [
+        [
+          "C01",
+          "C03"
+        ],
+        [
+          "C05",
+          "C07"
+        ]
+      ],
+      "reference_knowledge_utilization": "The detection is supported by multiple ATT&CK procedure references: APT28 (rank\u202f1), FIN13 (rank\u202f2), Emotet (rank\u202f3), and the analytic AN0767 (rank\u202f5).  Additional corroboration comes from the analytic AN0831 (rank\u202f14) which explicitly mentions certutil in decoding contexts.",
+      "graph_evidence_used": true,
+      "graph_evidence_aliases": [
+        "G02"
+      ],
+      "graph_evidence_utilization": "G02 (AN0831) explicitly correlates certutil usage with decoding or archiving operations, providing a validated analytic that can be leveraged to confirm the detection.",
+      "rationale": "The candidate predicates provide a conjunctive match of the command line containing '-decode' and the image ending with '\\certutil.exe'.  Two disjunctive groups cover the two distinct observations.  This minimal DNF satisfies the requirement that each group contains ANDed predicates and that at least one group is present.",
+      "limitations_or_abstention": "The detection may generate false positives when certutil is used legitimately for certificate management or when benign scripts employ -decode.  Additional context such as the file path, file hash, or surrounding activity (e.g., download, execution) should be considered to reduce noise.",
+      "abstain": false
+    },
+    "llm_cited_graph_evidence_ids": [
+      "analytic:AN0831"
+    ],
+    "c0_v2_result": {
+      "c0_version": "c0_v2_hardened",
+      "atomic_support": true,
+      "branch_support": true,
+      "incident_applicable": true,
+      "c0_accepted": true,
+      "c0_status": "SUPPORTED",
+      "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+      "human_confirmation_required": false,
+      "c0_violations": [],
+      "branch_traces": [
+        {
+          "branch_index": 0,
+          "observed_ref": "obs-syn01_gen_01",
+          "selections": [
+            "beh_2c33360de8ac",
+            "beh_5046bd4240ed"
+          ],
+          "supported": true
+        },
+        {
+          "branch_index": 1,
+          "observed_ref": "obs-syn01_gen_02",
+          "selections": [
+            "beh_771426688a02",
+            "beh_30cccf24a391"
+          ],
+          "supported": true
+        }
+      ]
+    },
+    "objective_screening": {
+      "required_detection_claims": [
+        "CommandLine contains '-decode'",
+        "Image endswith '\\\\certutil.exe'"
+      ],
+      "contextual_notes": [
+        "The observed process creations involve the Windows utility certutil.exe invoked with the -decode flag to transform Base64\u2011encoded files into binary payloads.  This technique is widely documented as a post\u2011exploitation staging method used by multiple threat groups (e.g., APT28, FIN13, Emotet, and others).  While certutil is a legitimate system tool, its -decode operation is a strong indicator of malicious payload delivery when combined with the presence of a non\u2011standard source file (e.g., .b64, .txt, or staged DLL)."
+      ],
+      "unverified_claims": [
+        {
+          "claim": "The observed process creations involve the Windows utility certutil.exe invoked with the -decode flag to transform Base64\u2011encoded files into binary payloads.  This technique is widely documented as a post\u2011exploitation staging method used by multiple threat groups (e.g., APT28, FIN13, Emotet, and others).  While certutil is a legitimate system tool, its -decode operation is a strong indicator of malicious payload delivery when combined with the presence of a non\u2011standard source file (e.g., .b64, .txt, or staged DLL).",
+          "role": "contextual_note",
+          "status": "UNVERIFIED_CLAIM"
+        }
+      ],
+      "unresolved_required_claims": [],
+      "claim_results": [
+        {
+          "token": "-decode",
+          "claim": "CommandLine contains '-decode'",
+          "status": "SUPPORTED_ALL_BRANCHES",
+          "branch_coverage": "2/2"
+        },
+        {
+          "token": "certutil.exe",
+          "claim": "Image endswith '\\\\certutil.exe'",
+          "status": "SUPPORTED_ALL_BRANCHES",
+          "branch_coverage": "2/2"
+        }
+      ],
+      "unsupported_required_claims": [],
+      "partial_branch_claims": [],
+      "objective_logic_consistent": true,
+      "status": "CONSISTENT",
+      "blocks_compilation": false
+    },
+    "canonicalization": {
+      "status": "CANONICALIZED_AND_REVALIDATED",
+      "c0_original": {
+        "c0_version": "c0_v2_hardened",
+        "atomic_support": true,
+        "branch_support": true,
+        "incident_applicable": true,
+        "c0_accepted": true,
+        "c0_status": "SUPPORTED",
+        "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+        "human_confirmation_required": false,
+        "c0_violations": [],
+        "branch_traces": [
+          {
+            "branch_index": 0,
+            "observed_ref": "obs-syn01_gen_01",
+            "selections": [
+              "beh_2c33360de8ac",
+              "beh_5046bd4240ed"
+            ],
+            "supported": true
+          },
+          {
+            "branch_index": 1,
+            "observed_ref": "obs-syn01_gen_02",
+            "selections": [
+              "beh_771426688a02",
+              "beh_30cccf24a391"
+            ],
+            "supported": true
+          }
+        ]
+      },
+      "original_predicate_count": 4,
+      "canonical_predicate_count": 2,
+      "original_branch_count": 2,
+      "canonical_branch_count": 1,
+      "equivalence_verified": true,
+      "revalidated": true,
+      "validator_status": "VERIFIED",
+      "validator_messages": [],
+      "predicate_provenance_map": {
+        "can_f330cf3a78": {
+          "canonical_key": [
+            "process_creation",
+            "commandline",
+            "contains",
+            "-decode"
+          ],
+          "original_selection_ids": [
+            "beh_2c33360de8ac",
+            "beh_771426688a02"
+          ],
+          "original_evidence_ids": [
+            "obs-syn01_gen_01",
+            "obs-syn01_gen_02",
+            "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17"
+          ]
+        },
+        "can_7281b7be8b": {
+          "canonical_key": [
+            "process_creation",
+            "image",
+            "endswith",
+            "\\certutil.exe"
+          ],
+          "original_selection_ids": [
+            "beh_5046bd4240ed",
+            "beh_30cccf24a391"
+          ],
+          "original_evidence_ids": [
+            "analytic:AN0767",
+            "obs-syn01_gen_01",
+            "obs-syn01_gen_02",
+            "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b"
+          ]
+        }
+      },
+      "branch_provenance_map": [
+        {
+          "canonical_branch_index": 0,
+          "canonical_selections": [
+            "can_7281b7be8b",
+            "can_f330cf3a78"
+          ],
+          "original_branch_witnesses": [
+            {
+              "original_branch_index": 0,
+              "original_selections": [
+                "beh_2c33360de8ac",
+                "beh_5046bd4240ed"
+              ],
+              "observed_ref": "obs-syn01_gen_01"
+            },
+            {
+              "original_branch_index": 1,
+              "original_selections": [
+                "beh_771426688a02",
+                "beh_30cccf24a391"
+              ],
+              "observed_ref": "obs-syn01_gen_02"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

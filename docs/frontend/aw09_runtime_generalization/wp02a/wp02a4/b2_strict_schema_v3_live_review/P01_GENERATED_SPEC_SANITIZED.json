@@ -1,0 +1,190 @@
+{
+  "generation_run_id": "29280990-997a-4756-85dd-c22045df030b",
+  "detection_specification_id": "NOT_RECORDED",
+  "generated_spec": {
+    "title": "Detect PowerShell Executed with -nop and Hidden Window",
+    "detection_objective": "Identify PowerShell instances launched with no profile (-nop) and hidden window (-w hidden) to bypass execution policy and reduce visibility",
+    "attack_techniques": [
+      {
+        "attack_id": "T1059.001",
+        "technique_name": "PowerShell",
+        "subtechnique": true,
+        "parent_technique_id": "T1059",
+        "evidence_ids": [
+          "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+          "112171c3-76e6-523c-a544-986c28b45f0d",
+          "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+          "90e61e9a-f240-53ad-82e7-21f7e5e12ebe"
+        ],
+        "revoked": false,
+        "deprecated": false
+      }
+    ],
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+        "112171c3-76e6-523c-a544-986c28b45f0d",
+        "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+        "90e61e9a-f240-53ad-82e7-21f7e5e12ebe"
+      ]
+    },
+    "required_fields": [
+      "Image",
+      "CommandLine"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_image",
+        "field": "Image",
+        "operator": "equals",
+        "value": "powershell.exe",
+        "evidence_ids": [
+          "112171c3-76e6-523c-a544-986c28b45f0d"
+        ],
+        "rationale": "Detects the PowerShell executable"
+      },
+      {
+        "selection_id": "sel_nop",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-nop",
+        "evidence_ids": [
+          "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+          "90e61e9a-f240-53ad-82e7-21f7e5e12ebe"
+        ],
+        "rationale": "Indicates bypass of execution policy"
+      },
+      {
+        "selection_id": "sel_whidden",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-w hidden",
+        "evidence_ids": [
+          "17b40ce1-c289-57b8-aeff-e7caf1090b2e"
+        ],
+        "rationale": "Indicates hidden window to reduce visibility"
+      }
+    ],
+    "filters": [],
+    "condition": "selection",
+    "rationale": "Evidence shows that PowerShell can be abused with -nop to skip policy and -w hidden to conceal execution. By monitoring process creation events for the PowerShell binary with these command-line flags, we can identify stealthy execution attempts.",
+    "evidence_ids": [
+      "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+      "112171c3-76e6-523c-a544-986c28b45f0d",
+      "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+      "90e61e9a-f240-53ad-82e7-21f7e5e12ebe"
+    ],
+    "model_confidence": 0.8,
+    "limitations": [
+      "Attackers may use encoded commands or alternative shells (cmd, wscript) that skip these flags, leading to missed detections"
+    ]
+  },
+  "draft_step_keys": [
+    "active_invocation_id",
+    "active_invocation_source",
+    "actual_external_dispatch_count",
+    "attempt_count",
+    "attempt_outcomes",
+    "citation_status",
+    "cited_evidence_ids_by_origin",
+    "completion_tokens",
+    "context_fingerprint",
+    "context_selected_evidence_ids",
+    "correction_mechanism_taxonomy",
+    "dispatch_status",
+    "draft",
+    "draft_artifact_type",
+    "draft_attack_technique_ids",
+    "draft_condition_grounding",
+    "draft_evidence_ids",
+    "draft_generated",
+    "draft_schema_version",
+    "draft_sha256",
+    "draft_status",
+    "draft_title",
+    "effective_endpoint",
+    "endpoint_classification",
+    "envelope_verification_status",
+    "error_category",
+    "estimated_tokens_char_div_4",
+    "evidence_lineage",
+    "execution_origin",
+    "execution_status",
+    "expected_repair_invocation_id",
+    "external_execution_status",
+    "external_execution_verified",
+    "external_response_count",
+    "field_decisions",
+    "fingerprint_scope",
+    "graph_triple_lineage",
+    "http_status",
+    "invocation_id",
+    "invocation_purpose",
+    "kg_prompt_injection_status",
+    "kg_triples_injected_count",
+    "model_identifier",
+    "objective_summary_origin",
+    "persisted_system_prompt_text",
+    "persisted_user_prompt_text",
+    "primary_raw_provider_output_captured",
+    "prompt_capture_status",
+    "prompt_construction_status",
+    "prompt_evidence_body_included_ids",
+    "prompt_exposure_verification",
+    "prompt_fingerprint_type",
+    "prompt_injected_evidence_ids",
+    "prompt_payload_note",
+    "prompt_serialization_status",
+    "prompt_serialized_sha256",
+    "prompt_text_sha256",
+    "prompt_tokens",
+    "provider_class",
+    "provider_completed_at_utc",
+    "provider_identity_source",
+    "provider_latency_ms",
+    "provider_mode",
+    "provider_request_id",
+    "provider_started_at_utc",
+    "provider_telemetry",
+    "provider_trusted_external",
+    "provider_vendor",
+    "raw_provider_response_captured",
+    "raw_repair_output_captured",
+    "repair_attempted",
+    "repair_outcome",
+    "repair_prompt_exposure_verification",
+    "repair_prompt_serialization_status",
+    "repair_provider_telemetry",
+    "request_fingerprint_sha256",
+    "requested_model",
+    "retry_reasons",
+    "runtime_model",
+    "sanitized_error_code",
+    "sanitized_error_message",
+    "scientific_eligibility",
+    "single_turn_repair_policy",
+    "system_prompt_char_count",
+    "system_prompt_sha256",
+    "system_prompt_utf8_byte_count",
+    "timeout_seconds",
+    "title",
+    "total_tokens",
+    "transport_dispatch_count",
+    "transport_kind",
+    "transport_response_count",
+    "ui_derived_concise_objective",
+    "unknown_cited_evidence_ids",
+    "unverified_notice",
+    "user_prompt_char_count",
+    "user_prompt_sha256",
+    "user_prompt_utf8_byte_count",
+    "validated_confidence",
+    "validation_messages",
+    "validation_status",
+    "vendor_execution_provenance"
+  ]
+}

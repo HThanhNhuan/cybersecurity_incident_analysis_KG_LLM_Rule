@@ -1,0 +1,578 @@
+/* V05 SPACE OPTIMIZATION — Independent two-column layout & Research-Integration Grid */
+.dashboard-independent-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(320px, 1fr);
+  gap: 16px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+}
+.dashboard-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.dashboard-column-left {
+  min-width: 0;
+}
+.dashboard-column-right {
+  min-width: 0;
+}
+
+/* Glass panel base overrides inside optimized sections */
+.dashboard-independent-columns .glass-panel,
+.outcomes-panel {
+  min-width: 0;
+  margin: 0;
+}
+.dashboard-independent-columns .glass-panel {
+  padding: 16px 17px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 19px;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: 0 10px 28px rgba(24, 52, 109, 0.12);
+}
+
+.dashboard-independent-columns .panel-header {
+  margin-bottom: 11px;
+  gap: 8px;
+}
+.dashboard-independent-columns .panel-title {
+  font-size: 16px;
+  font-weight: 850;
+  color: #0b1d43;
+}
+
+/* Benchmark cases compact subcards */
+.dashboard-independent-columns .benchmark-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+.dashboard-independent-columns .benchmark-subcard {
+  padding: 12px 13px;
+  min-height: 0;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  border-radius: 14px;
+}
+.dashboard-independent-columns .case-item-title {
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 800;
+}
+.dashboard-independent-columns .case-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.dashboard-independent-columns .case-scope-tag {
+  font-size: 10px;
+}
+.dashboard-independent-columns .investigate-link-btn {
+  width: 100%;
+  justify-content: center;
+  min-height: 40px;
+}
+.dashboard-independent-columns .subcard-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+/* Pipeline Architecture inside right column */
+.dashboard-independent-columns .pipeline-overview-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  gap: 12px;
+  align-items: center;
+}
+.dashboard-independent-columns .pipeline-phases-container {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.dashboard-independent-columns .pipeline-phase-block {
+  min-height: 0;
+  padding: 8px 10px;
+  gap: 4px;
+  border-radius: 10px;
+  border-top-width: 3px;
+  box-shadow: none;
+}
+.dashboard-independent-columns .phase-block-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.dashboard-independent-columns .phase-block-title {
+  font-size: 12px;
+  font-weight: 750;
+  color: #0b1d43;
+  line-height: 1.25;
+}
+.dashboard-independent-columns .phase-num-badge {
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dashboard-independent-columns .phase-substeps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+}
+.dashboard-independent-columns .pipe-step-row {
+  font-size: 10.5px;
+  gap: 4px;
+  line-height: 1.25;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+}
+.dashboard-independent-columns .stage-num {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+.dashboard-independent-columns .spec-gate-pill {
+  padding: 3px 6px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.dashboard-independent-columns .donut-chart-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 2px;
+  gap: 6px;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+}
+.dashboard-independent-columns .donut-svg-box {
+  width: 96px;
+  height: 96px;
+}
+.dashboard-independent-columns .donut-legend {
+  font-size: 9.5px;
+  line-height: 1.35;
+  text-align: center;
+}
+.dashboard-independent-columns .donut-card-title {
+  font-size: 11.5px;
+  text-align: center;
+}
+
+/* Capabilities inside right column */
+.dashboard-independent-columns .capabilities-grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.dashboard-independent-columns .capability-subcard {
+  padding: 10px;
+  min-width: 0;
+}
+.dashboard-independent-columns .cap-name {
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.dashboard-independent-columns .cap-status-text {
+  font-size: 10.5px;
+  overflow-wrap: anywhere;
+}
+
+/* Webhook Journal in right column (TASK 04) */
+.dashboard-independent-columns .journal-body-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.dashboard-independent-columns .events-list {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dashboard-independent-columns .event-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.dashboard-independent-columns .event-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  flex: 1 1 auto;
+}
+.dashboard-independent-columns .event-status-tag {
+  font-size: 9.5px;
+  padding: 1px 5px;
+  flex-shrink: 0;
+}
+.dashboard-independent-columns .event-name {
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  max-width: 140px;
+}
+.dashboard-independent-columns .event-time {
+  font-size: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: #64748b;
+}
+.dashboard-independent-columns .journal-info-card {
+  padding: 8px 10px;
+  min-width: 0;
+  border-radius: 10px;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  display: flex;
+  align-items: flex-start;
+}
+.dashboard-independent-columns .journal-info-text {
+  font-size: 10.5px;
+  line-height: 1.35;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  margin: 0;
+}
+
+/* Recent Runs Table in Left Column */
+.dashboard-independent-columns .runs-panel {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.dashboard-independent-columns .runs-display-wrapper {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.dashboard-independent-columns .glass-table-container {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(37, 99, 235, 0.35) rgba(226, 232, 240, 0.6);
+}
+.dashboard-independent-columns .glass-table-container::-webkit-scrollbar {
+  height: 6px;
+}
+.dashboard-independent-columns .glass-table-container::-webkit-scrollbar-thumb {
+  background: rgba(37, 99, 235, 0.35);
+  border-radius: 4px;
+}
+.dashboard-independent-columns .glass-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: auto;
+}
+.dashboard-independent-columns .glass-table th,
+.dashboard-independent-columns .glass-table td {
+  padding: 6px 4px !important;
+  font-size: 10.5px !important;
+  white-space: nowrap;
+}
+.dashboard-independent-columns .glass-table td .sf-title-cell {
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
+}
+.dashboard-independent-columns .glass-table .ticket-id-cell {
+  font-weight: 750;
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  border-radius: 5px;
+  padding: 2px 4px !important;
+  font-size: 10px !important;
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-block;
+}
+.dashboard-independent-columns .glass-table .arch-tag,
+.dashboard-independent-columns .glass-table .stage-tag {
+  font-size: 9px !important;
+  padding: 1px 3px !important;
+}
+.dashboard-independent-columns .glass-table .status-name {
+  font-size: 9.5px;
+}
+.dashboard-independent-columns .glass-table .action-view-link {
+  padding: 2px 5px;
+  font-size: 10px;
+}
+
+/* Research Benchmark */
+.benchmark-panel .benchmark-body-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.benchmark-panel .benchmark-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.benchmark-panel .sci-metric-box {
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.benchmark-panel .sci-value {
+  font-size: 20px;
+  font-weight: 850;
+}
+.benchmark-panel .sci-label {
+  font-size: 10.5px;
+  color: #475569;
+}
+.benchmark-panel .benchmark-provenance-list {
+  font-size: 11.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.benchmark-panel .prov-conformance {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.08);
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+.activity-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.activity-total-pill {
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(37, 99, 235, 0.1);
+  color: #1d4ed8;
+  font-weight: 700;
+}
+.integrations-caps-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.integration-cap-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 9px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(226, 232, 240, 0.7);
+  border-radius: 8px;
+  gap: 6px;
+}
+.cap-row-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1e293b;
+}
+.cap-row-pill {
+  font-size: 9.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+.cap-row-pill.pill-ok {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+}
+.cap-row-pill.pill-neutral {
+  background: rgba(100, 116, 139, 0.1);
+  color: #475569;
+}
+.cap-row-pill.pill-warn {
+  background: rgba(245, 158, 11, 0.12);
+  color: #b45309;
+}
+.integrations-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.integration-activity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 6px;
+  font-size: 10.5px;
+}
+.activity-row-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+}
+.activity-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.activity-status-dot.dot-delivered { background-color: #10b981; }
+.activity-status-dot.dot-failed { background-color: #ef4444; }
+.activity-status-dot.dot-pending { background-color: #f59e0b; }
+.activity-event-type {
+  font-size: 10.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 130px;
+}
+.activity-row-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.activity-status-label {
+  font-size: 9.5px;
+  color: #64748b;
+}
+.activity-time-text {
+  font-size: 9.5px;
+}
+
+.table-scroll-affordance {display:none;}
+.kpi-scope-disclaimer {margin-top:4px; font-size:10.5px; color:#475569;}
+.kpi-glass-grid { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; width:100%; align-items:stretch; }
+.kpi-glass-grid > .kpi, .kpi-glass-grid > .kpi-cases { min-height:98px !important; height:100%; padding:12px 14px; border-radius:18px; background:rgba(255,255,255,0.88); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.95); box-shadow:0 6px 20px rgba(24,48,91,0.07); display:flex; align-items:center; }
+.kpi-glass-grid > .kpi::before, .kpi-glass-grid > .kpi-cases::before { display:none !important; }
+
+/* Responsive Media Queries (Task 06) */
+@media (max-width: 1350px) and (min-width: 1081px) {
+  .dashboard-independent-columns {
+    grid-template-columns: minmax(0, 1.85fr) minmax(280px, 1fr);
+  }
+  .dashboard-independent-columns .glass-table th,
+  .dashboard-independent-columns .glass-table td {
+    padding: 6px 3px !important;
+    font-size: 10px !important;
+  }
+  .dashboard-independent-columns .glass-table .ticket-id-cell {
+    max-width: 65px !important;
+    font-size: 9.5px !important;
+    padding: 1px 3px !important;
+  }
+  .dashboard-independent-columns .glass-table .arch-tag,
+  .dashboard-independent-columns .glass-table .stage-tag {
+    font-size: 8.5px !important;
+    padding: 1px 2px !important;
+  }
+}
+@media (max-width: 1080px) {
+  .dashboard-independent-columns {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .dashboard-column {
+    display: contents;
+  }
+  /* Stacking order according to TASK 06 */
+  .cases-panel { order: 1; }
+  .pipeline-panel { order: 2; }
+  .capabilities-panel { order: 3; }
+  .journal-panel { order: 4; }
+  .runs-panel {
+    order: 5;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  .runs-panel .runs-display-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  .runs-panel .glass-table-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow-x: auto !important;
+  }
+  .benchmark-panel {
+    order: 6;
+  }
+  .dashboard-independent-columns .pipeline-overview-body {
+    grid-template-columns: minmax(0, 1fr) 150px;
+  }
+}
+@media (max-width: 1080px) and (min-width: 651px) {
+  .dashboard-independent-columns .glass-table {
+    min-width: 760px !important;
+    width: 760px !important;
+  }
+  .table-scroll-affordance {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    font-size: 10.5px;
+    color: #64748b;
+    margin-bottom: 6px;
+    gap: 4px;
+  }
+}
+@media (max-width: 650px) {
+  .dashboard-independent-columns .benchmark-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-independent-columns .pipeline-overview-body {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-independent-columns .donut-chart-wrapper {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+  .benchmark-panel .benchmark-metrics-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

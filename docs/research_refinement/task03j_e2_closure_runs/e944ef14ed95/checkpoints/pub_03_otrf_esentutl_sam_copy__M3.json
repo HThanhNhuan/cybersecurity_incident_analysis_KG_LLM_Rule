@@ -1,0 +1,179 @@
+{
+  "manifest_sha256": "e944ef14ed95d5ad160bedc54444bbaa3ec0d194d227cfe9314616328dc71127",
+  "methodology_version": "task03j_e2_brgdg_v1",
+  "migrated_from_e1_manifest_sha256": "35e357a10498987c76c7b72d06663d09777abaf5628bae6ee43b541c30bdc571",
+  "case_id": "pub_03_otrf_esentutl_sam_copy",
+  "config": "M3",
+  "batch_id": "batch_01",
+  "request_sha256": "5ea9feeb0e75e84aeabed14160d7ad402dea6f02c8b0945a88acf159cbee1170",
+  "canonical_registry_sha256": "b555f11ec575709d7492cbb38824cd402dc6cafa7e858d985e36ab8aecfea98c",
+  "alias_map_sha256": "12aebc3b51ac7b8c3960e41024b85ceb54b65f69f520e6f3863d1c2a35350f80",
+  "requirement_bundle_sha256": "66de0a71e8b0d1c7a8662a727a99970e6c582a05cdf8039b07ab65ed4d322444",
+  "response_sha256": "05eeade7b29aac4ebfc6fbc77ae8fcae01bf044e17e85136691127c83837c489",
+  "inference_source": "MIGRATED_FROM_E1_BATCH_01",
+  "terminal_outcome": "COMPILED_PARTIAL_SCOPE",
+  "result": {
+    "methodology_version": "task03j_e2_brgdg_v1",
+    "overall_status": "SUCCEEDED",
+    "terminal_outcome": "COMPILED_PARTIAL_SCOPE",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_e2_brgdg_v1",
+      "c0_accepted": true,
+      "verified_structural_coverage": true,
+      "verified_evidence_support": true,
+      "original_incident_coverage": "PARTIAL_REDUCED_SCOPE",
+      "generated_objective_consistency": "CONSISTENT",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_VERIFIED_REDUCED_SCOPE",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01"
+      ],
+      "parent_path_only_requirement_ids": [],
+      "unresolved_model_requirement_ids": [],
+      "resolved_reference_ids": [
+        "c39be668-f97d-50c2-ab3e-02d36bc627d6",
+        "relationship--4faa4943-e54e-420d-a391-350ef629e766"
+      ],
+      "violations": [],
+      "scope_diagnostics": []
+    },
+    "sigma_yaml": "title: Esentutl VSS SAM Hive Copy\nid: 42f92e56-d839-5089-a4a4-7f63ba3aea99\nstatus: experimental\ndescription: Detect execution of esentutl.exe with /d or /y command-line arguments.\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  can_2a7e6f425f:\n    CommandLine|contains: /d\n  can_55a1c466b8:\n    Image|endswith: \\esentutl.exe\n  can_bb2acf2a42:\n    CommandLine|contains: /y\n  condition: (can_2a7e6f425f and can_55a1c466b8) or (can_55a1c466b8 and can_bb2acf2a42)\nlevel: informational\n",
+    "final_spec_dict": {
+      "ticket_id": "pub_03_otrf_esentutl_sam_copy",
+      "evidence_bundle_id": "task03je2_pub_03_otrf_esentutl_sam_copy",
+      "title": "Esentutl VSS SAM Hive Copy",
+      "detection_objective": "Detect execution of esentutl.exe with /d or /y command-line arguments.",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "can_55a1c466b8",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\esentutl.exe",
+          "evidence_ids": [
+            "obs-pub03_gen_01",
+            "relationship--4faa4943-e54e-420d-a391-350ef629e766"
+          ]
+        },
+        {
+          "selection_id": "can_2a7e6f425f",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/d",
+          "evidence_ids": [
+            "obs-pub03_gen_01",
+            "relationship--7e26e90e-79b1-45ab-94dd-ea7b35cffbf8"
+          ]
+        },
+        {
+          "selection_id": "can_bb2acf2a42",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/y",
+          "evidence_ids": [
+            "obs-pub03_gen_01",
+            "relationship--7e26e90e-79b1-45ab-94dd-ea7b35cffbf8"
+          ]
+        }
+      ],
+      "condition": "(can_2a7e6f425f and can_55a1c466b8) or (can_55a1c466b8 and can_bb2acf2a42)",
+      "evidence_ids": [
+        "obs-pub03_gen_01",
+        "relationship--4faa4943-e54e-420d-a391-350ef629e766",
+        "relationship--7e26e90e-79b1-45ab-94dd-ea7b35cffbf8"
+      ],
+      "validated_confidence": 1.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ],
+      "validation_status": "VERIFIED"
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [],
+    "generated_objective": "Detect execution of esentutl.exe with /d or /y command-line arguments.",
+    "replay": {
+      "sied_v1_metrics": {
+        "total_events": 2,
+        "evaluated_events": 0,
+        "evaluation_coverage": 0.0,
+        "status_counts": {
+          "ERROR": 0,
+          "INDETERMINATE": 0,
+          "MATCH": 0,
+          "NO_MATCH": 0,
+          "SKIPPED": 2
+        },
+        "ground_truth_counts": {
+          "ATTACK": 0,
+          "BENIGN": 0,
+          "UNKNOWN": 2
+        },
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "metrics": {
+          "precision": null,
+          "recall": null,
+          "f1_score": null,
+          "false_positive_rate": null,
+          "specificity": null,
+          "accuracy": null,
+          "support_attack": 0,
+          "support_benign": 0,
+          "evaluated_event_count": 0,
+          "skipped_event_count": 2,
+          "errored_event_count": 0,
+          "unknown_label_count": 2
+        },
+        "accounting": {
+          "skipped_events": 2,
+          "indeterminate_events": 0,
+          "errored_events": 0,
+          "unknown_label_events": 2,
+          "determinate_unknown_events": 0
+        },
+        "evaluation_scope": "SPECIFICATION_LEVEL_CONTROLLED_REPLAY",
+        "exact_repeat_recall": "N/A",
+        "unseen_variant_recall": "N/A"
+      },
+      "sied_v1_traces": [
+        {
+          "event_id": "PUB03_EVAL_01",
+          "status": "SKIPPED",
+          "reason": "LOGSOURCE_INCOMPATIBLE",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "unknown"
+        },
+        {
+          "event_id": "PUB03_EVAL_02",
+          "status": "SKIPPED",
+          "reason": "LOGSOURCE_INCOMPATIBLE",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "unknown"
+        }
+      ],
+      "benign_robustness_metrics": null,
+      "benign_robustness_traces": []
+    }
+  }
+}

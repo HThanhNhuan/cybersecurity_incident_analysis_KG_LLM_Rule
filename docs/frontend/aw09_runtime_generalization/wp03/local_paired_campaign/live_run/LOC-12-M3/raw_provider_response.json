@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 391.792,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-12-M3\\raw_ollama_http_response.json",
+  "raw_content": "{\"title\":\"Scheduled Task Creation via Schtasks Command Line\",\"detection_objective\":\"Detect adversary use of schtasks.exe to create a scheduled task for persistence\",\"log_source\":{\"category\":\"process_creation\",\"product\":\"windows\",\"service\":null,\"dataset\":null,\"source_evidence_ids\":[\"a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e\",\"451a3fa4-13c6-5d40-838c-126f4f98d9e3\"]},\"rationale\":\"The rule monitors process creation events for schtasks.exe executions with the /create flag, indicating a new scheduled task creation which is a common persistence technique.\",\"required_fields\":[\"command_line\"],\"selection_conditions\":[{\"selection_id\":\"sel_1\",\"field\":\"command_line\",\"value\":\"schtasks.exe\",\"evidence_ids\":[\"451a3fa4-13c6-5d40-838c-126f4f98d9e3\"],\"operator\":\"contains\",\"rationale\":\"Identifies the scheduled task creation utility.\"},{\"selection_id\":\"sel_2\",\"field\":\"command_line\",\"value\":\"/create\",\"evidence_ids\":[\"451a3fa4-13c6-5d40-838c-126f4f98d9e3\"],\"operator\":\"contains\",\"rationale\":\"Indicates the creation operation of a scheduled task.\"}],\"filters\":[],\"condition\":\"sel_1 and sel_2\",\"model_confidence\":0.8,\"limitations\":[\"Adversaries may obfuscate the command line or use PowerShell to create scheduled tasks, which would evade this detection.\" ]}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 4636,
+  "eval_count": 2737,
+  "load_duration_ns": 4033600,
+  "prompt_eval_duration_ns": 73433742000,
+  "eval_duration_ns": 318211559000,
+  "total_duration_ns": 391776699300,
+  "generation_tokens_per_second": 8.6012
+}

@@ -1,0 +1,1506 @@
+{
+  "metadata": {
+    "milestone": "RETRIEVAL_HOLDOUT_EVALUATION",
+    "annotated_file": "outputs/retrieval_v1_1/pilot_retrieval_holdout_annotated.json",
+    "evaluated_at": "2026-10-09T05:03:02.468050+00:00",
+    "total_queries": 10
+  },
+  "ablations": {
+    "Ablation_A_BM25": {
+      "mode": "bm25",
+      "total_queries": 10,
+      "mean_p_at_5": 0.34,
+      "mean_r_at_5": 0.675,
+      "mean_r_at_10": 0.75,
+      "mean_mrr": 0.7422,
+      "mean_ndcg_at_10": 0.7197,
+      "source_coverage_pct": {
+        "digitalside": 40.0,
+        "cti_realm": 50.0,
+        "mitre_attack": 100.0
+      },
+      "method_contribution_pct": {
+        "exact_match": 0.0,
+        "bm25": 100.0,
+        "dense": 0.0
+      },
+      "queries": [
+        {
+          "p_at_5": 0.8,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 4,
+          "hits_top_10": 4,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 4,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "HOLDOUT-Q01",
+          "ticket_id": "TICKET-HOLD-001",
+          "query_type": "ioc_ipv4",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.8,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 4,
+          "hits_top_10": 4,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 4,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "HOLDOUT-Q02",
+          "ticket_id": "TICKET-HOLD-002",
+          "query_type": "ioc_domain",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "HOLDOUT-Q03",
+          "ticket_id": "TICKET-HOLD-003",
+          "query_type": "ioc_sha256",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.0,
+          "r_at_5": 0.0,
+          "r_at_10": 0.3333,
+          "mrr": 0.1111,
+          "ndcg_at_10": 0.1413,
+          "hits_top_5": 0,
+          "hits_top_10": 1,
+          "first_relevant_rank": 9,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "HOLDOUT-Q04",
+          "ticket_id": "TICKET-HOLD-004",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.0833,
+          "r_at_10": 0.1667,
+          "mrr": 0.2,
+          "ndcg_at_10": 0.1488,
+          "hits_top_5": 1,
+          "hits_top_10": 2,
+          "first_relevant_rank": 5,
+          "ground_truth_count": 12,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "HOLDOUT-Q05",
+          "ticket_id": "TICKET-HOLD-005",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "HOLDOUT-Q06",
+          "ticket_id": "TICKET-HOLD-006",
+          "query_type": "threat_actor",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "HOLDOUT-Q07",
+          "ticket_id": "TICKET-HOLD-007",
+          "query_type": "threat_campaign",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 0.6667,
+          "r_at_10": 0.6667,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.7654,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "HOLDOUT-Q08",
+          "ticket_id": "TICKET-HOLD-008",
+          "query_type": "cloud_k8s_scenario",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "HOLDOUT-Q09",
+          "ticket_id": "TICKET-HOLD-009",
+          "query_type": "mixed_alert",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.0,
+          "r_at_5": 0.0,
+          "r_at_10": 0.3333,
+          "mrr": 0.1111,
+          "ndcg_at_10": 0.1413,
+          "hits_top_5": 0,
+          "hits_top_10": 1,
+          "first_relevant_rank": 9,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "HOLDOUT-Q10",
+          "ticket_id": "TICKET-HOLD-010",
+          "query_type": "narrative_semantic",
+          "retrieved_count": 10
+        }
+      ]
+    },
+    "Ablation_B_Dense": {
+      "mode": "dense",
+      "total_queries": 10,
+      "mean_p_at_5": 0.26,
+      "mean_r_at_5": 0.4167,
+      "mean_r_at_10": 0.6167,
+      "mean_mrr": 0.5754,
+      "mean_ndcg_at_10": 0.5065,
+      "source_coverage_pct": {
+        "digitalside": 40.0,
+        "cti_realm": 40.0,
+        "mitre_attack": 60.0
+      },
+      "method_contribution_pct": {
+        "exact_match": 0.0,
+        "bm25": 0.0,
+        "dense": 100.0
+      },
+      "queries": [
+        {
+          "p_at_5": 0.0,
+          "r_at_5": 0.0,
+          "r_at_10": 0.5,
+          "mrr": 0.1111,
+          "ndcg_at_10": 0.2304,
+          "hits_top_5": 0,
+          "hits_top_10": 2,
+          "first_relevant_rank": 9,
+          "ground_truth_count": 4,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "HOLDOUT-Q01",
+          "ticket_id": "TICKET-HOLD-001",
+          "query_type": "ioc_ipv4",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.8,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 4,
+          "hits_top_10": 4,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 4,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "HOLDOUT-Q02",
+          "ticket_id": "TICKET-HOLD-002",
+          "query_type": "ioc_domain",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.0,
+          "r_at_5": 0.0,
+          "r_at_10": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_10": 0.0,
+          "hits_top_5": 0,
+          "hits_top_10": 0,
+          "first_relevant_rank": null,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "HOLDOUT-Q03",
+          "ticket_id": "TICKET-HOLD-003",
+          "query_type": "ioc_sha256",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.6,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.9469,
+          "hits_top_5": 3,
+          "hits_top_10": 3,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "HOLDOUT-Q04",
+          "ticket_id": "TICKET-HOLD-004",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 0.1667,
+          "r_at_10": 0.3333,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.4409,
+          "hits_top_5": 2,
+          "hits_top_10": 4,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 12,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "HOLDOUT-Q05",
+          "ticket_id": "TICKET-HOLD-005",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "HOLDOUT-Q06",
+          "ticket_id": "TICKET-HOLD-006",
+          "query_type": "threat_actor",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.0,
+          "r_at_5": 0.0,
+          "r_at_10": 1.0,
+          "mrr": 0.1429,
+          "ndcg_at_10": 0.3333,
+          "hits_top_5": 0,
+          "hits_top_10": 1,
+          "first_relevant_rank": 7,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "HOLDOUT-Q07",
+          "ticket_id": "TICKET-HOLD-007",
+          "query_type": "threat_campaign",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.3333,
+          "r_at_10": 0.6667,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.6364,
+          "hits_top_5": 1,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "HOLDOUT-Q08",
+          "ticket_id": "TICKET-HOLD-008",
+          "query_type": "cloud_k8s_scenario",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.0,
+          "r_at_5": 0.0,
+          "r_at_10": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_10": 0.0,
+          "hits_top_5": 0,
+          "hits_top_10": 0,
+          "first_relevant_rank": null,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "HOLDOUT-Q09",
+          "ticket_id": "TICKET-HOLD-009",
+          "query_type": "mixed_alert",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 0.6667,
+          "r_at_10": 0.6667,
+          "mrr": 0.5,
+          "ndcg_at_10": 0.4776,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 2,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "HOLDOUT-Q10",
+          "ticket_id": "TICKET-HOLD-010",
+          "query_type": "narrative_semantic",
+          "retrieved_count": 10
+        }
+      ]
+    },
+    "Ablation_C_Exact_BM25": {
+      "mode": "exact_bm25",
+      "total_queries": 10,
+      "mean_p_at_5": 0.34,
+      "mean_r_at_5": 0.675,
+      "mean_r_at_10": 0.7167,
+      "mean_mrr": 0.8311,
+      "mean_ndcg_at_10": 0.7229,
+      "source_coverage_pct": {
+        "digitalside": 40.0,
+        "cti_realm": 50.0,
+        "mitre_attack": 100.0
+      },
+      "method_contribution_pct": {
+        "exact_match": 31.3,
+        "bm25": 68.7,
+        "dense": 0.0
+      },
+      "queries": [
+        {
+          "p_at_5": 0.8,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 4,
+          "hits_top_10": 4,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 4,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 4,
+            "bm25": 10
+          },
+          "query_id": "HOLDOUT-Q01",
+          "ticket_id": "TICKET-HOLD-001",
+          "query_type": "ioc_ipv4",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.8,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 4,
+          "hits_top_10": 4,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 4,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 4,
+            "bm25": 10
+          },
+          "query_id": "HOLDOUT-Q02",
+          "ticket_id": "TICKET-HOLD-002",
+          "query_type": "ioc_domain",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 2,
+            "bm25": 10
+          },
+          "query_id": "HOLDOUT-Q03",
+          "ticket_id": "TICKET-HOLD-003",
+          "query_type": "ioc_sha256",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.0,
+          "r_at_5": 0.0,
+          "r_at_10": 0.3333,
+          "mrr": 0.1111,
+          "ndcg_at_10": 0.1413,
+          "hits_top_5": 0,
+          "hits_top_10": 1,
+          "first_relevant_rank": 9,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 10,
+            "bm25": 10
+          },
+          "query_id": "HOLDOUT-Q04",
+          "ticket_id": "TICKET-HOLD-004",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.0833,
+          "r_at_10": 0.1667,
+          "mrr": 0.2,
+          "ndcg_at_10": 0.1488,
+          "hits_top_5": 1,
+          "hits_top_10": 2,
+          "first_relevant_rank": 5,
+          "ground_truth_count": 12,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 8,
+            "bm25": 10
+          },
+          "query_id": "HOLDOUT-Q05",
+          "ticket_id": "TICKET-HOLD-005",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "HOLDOUT-Q06",
+          "ticket_id": "TICKET-HOLD-006",
+          "query_type": "threat_actor",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "HOLDOUT-Q07",
+          "ticket_id": "TICKET-HOLD-007",
+          "query_type": "threat_campaign",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.3333,
+          "r_at_10": 0.3333,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.4693,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 10
+          },
+          "query_id": "HOLDOUT-Q08",
+          "ticket_id": "TICKET-HOLD-008",
+          "query_type": "cloud_k8s_scenario",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 2,
+            "bm25": 10
+          },
+          "query_id": "HOLDOUT-Q09",
+          "ticket_id": "TICKET-HOLD-009",
+          "query_type": "mixed_alert",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.3333,
+          "r_at_10": 0.3333,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.4693,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 1,
+            "bm25": 10
+          },
+          "query_id": "HOLDOUT-Q10",
+          "ticket_id": "TICKET-HOLD-010",
+          "query_type": "narrative_semantic",
+          "retrieved_count": 10
+        }
+      ]
+    },
+    "Ablation_D_Exact_Dense": {
+      "mode": "exact_dense",
+      "total_queries": 10,
+      "mean_p_at_5": 0.36,
+      "mean_r_at_5": 0.6417,
+      "mean_r_at_10": 0.75,
+      "mean_mrr": 0.9143,
+      "mean_ndcg_at_10": 0.7209,
+      "source_coverage_pct": {
+        "digitalside": 40.0,
+        "cti_realm": 40.0,
+        "mitre_attack": 70.0
+      },
+      "method_contribution_pct": {
+        "exact_match": 32.5,
+        "bm25": 0.0,
+        "dense": 67.5
+      },
+      "queries": [
+        {
+          "p_at_5": 0.8,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 4,
+          "hits_top_10": 4,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 4,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 4,
+            "dense": 10
+          },
+          "query_id": "HOLDOUT-Q01",
+          "ticket_id": "TICKET-HOLD-001",
+          "query_type": "ioc_ipv4",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.8,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 4,
+          "hits_top_10": 4,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 4,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 4,
+            "dense": 10
+          },
+          "query_id": "HOLDOUT-Q02",
+          "ticket_id": "TICKET-HOLD-002",
+          "query_type": "ioc_domain",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 2,
+            "dense": 8
+          },
+          "query_id": "HOLDOUT-Q03",
+          "ticket_id": "TICKET-HOLD-003",
+          "query_type": "ioc_sha256",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.3333,
+          "r_at_10": 0.3333,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.4693,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 10,
+            "dense": 9
+          },
+          "query_id": "HOLDOUT-Q04",
+          "ticket_id": "TICKET-HOLD-004",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.0833,
+          "r_at_10": 0.1667,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.2863,
+          "hits_top_5": 1,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 12,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 8,
+            "dense": 8
+          },
+          "query_id": "HOLDOUT-Q05",
+          "ticket_id": "TICKET-HOLD-005",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "HOLDOUT-Q06",
+          "ticket_id": "TICKET-HOLD-006",
+          "query_type": "threat_actor",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.0,
+          "r_at_5": 0.0,
+          "r_at_10": 1.0,
+          "mrr": 0.1429,
+          "ndcg_at_10": 0.3333,
+          "hits_top_5": 0,
+          "hits_top_10": 1,
+          "first_relevant_rank": 7,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "HOLDOUT-Q07",
+          "ticket_id": "TICKET-HOLD-007",
+          "query_type": "threat_campaign",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.3333,
+          "r_at_10": 0.3333,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.4693,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 10,
+            "dense": 2
+          },
+          "query_id": "HOLDOUT-Q08",
+          "ticket_id": "TICKET-HOLD-008",
+          "query_type": "cloud_k8s_scenario",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 2,
+            "dense": 8
+          },
+          "query_id": "HOLDOUT-Q09",
+          "ticket_id": "TICKET-HOLD-009",
+          "query_type": "mixed_alert",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 0.6667,
+          "r_at_10": 0.6667,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.6508,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 1,
+            "dense": 10
+          },
+          "query_id": "HOLDOUT-Q10",
+          "ticket_id": "TICKET-HOLD-010",
+          "query_type": "narrative_semantic",
+          "retrieved_count": 10
+        }
+      ]
+    },
+    "Ablation_E_Hybrid_RRF": {
+      "mode": "hybrid_rrf",
+      "total_queries": 10,
+      "mean_p_at_5": 0.36,
+      "mean_r_at_5": 0.7083,
+      "mean_r_at_10": 0.75,
+      "mean_mrr": 0.9333,
+      "mean_ndcg_at_10": 0.7723,
+      "source_coverage_pct": {
+        "digitalside": 40.0,
+        "cti_realm": 50.0,
+        "mitre_attack": 90.0
+      },
+      "method_contribution_pct": {
+        "exact_match": 21.9,
+        "bm25": 38.0,
+        "dense": 40.1
+      },
+      "queries": [
+        {
+          "p_at_5": 0.8,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 4,
+          "hits_top_10": 4,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 4,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 4,
+            "bm25": 6,
+            "dense": 9
+          },
+          "query_id": "HOLDOUT-Q01",
+          "ticket_id": "TICKET-HOLD-001",
+          "query_type": "ioc_ipv4",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.8,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 4,
+          "hits_top_10": 4,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 4,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 4,
+            "bm25": 10,
+            "dense": 10
+          },
+          "query_id": "HOLDOUT-Q02",
+          "ticket_id": "TICKET-HOLD-002",
+          "query_type": "ioc_domain",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 2,
+            "bm25": 5,
+            "dense": 5
+          },
+          "query_id": "HOLDOUT-Q03",
+          "ticket_id": "TICKET-HOLD-003",
+          "query_type": "ioc_sha256",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.3333,
+          "r_at_10": 0.3333,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.4693,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 10,
+            "bm25": 10,
+            "dense": 9
+          },
+          "query_id": "HOLDOUT-Q04",
+          "ticket_id": "TICKET-HOLD-004",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.0833,
+          "r_at_10": 0.1667,
+          "mrr": 0.3333,
+          "ndcg_at_10": 0.1737,
+          "hits_top_5": 1,
+          "hits_top_10": 2,
+          "first_relevant_rank": 3,
+          "ground_truth_count": 12,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 8,
+            "bm25": 10,
+            "dense": 8
+          },
+          "query_id": "HOLDOUT-Q05",
+          "ticket_id": "TICKET-HOLD-005",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 9,
+            "dense": 10
+          },
+          "query_id": "HOLDOUT-Q06",
+          "ticket_id": "TICKET-HOLD-006",
+          "query_type": "threat_actor",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 6,
+            "dense": 7
+          },
+          "query_id": "HOLDOUT-Q07",
+          "ticket_id": "TICKET-HOLD-007",
+          "query_type": "threat_campaign",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.3333,
+          "r_at_10": 0.3333,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.4693,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 10,
+            "dense": 2
+          },
+          "query_id": "HOLDOUT-Q08",
+          "ticket_id": "TICKET-HOLD-008",
+          "query_type": "cloud_k8s_scenario",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 2,
+            "bm25": 5,
+            "dense": 5
+          },
+          "query_id": "HOLDOUT-Q09",
+          "ticket_id": "TICKET-HOLD-009",
+          "query_type": "mixed_alert",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.3333,
+          "r_at_10": 0.6667,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.6105,
+          "hits_top_5": 1,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 1,
+            "bm25": 10,
+            "dense": 10
+          },
+          "query_id": "HOLDOUT-Q10",
+          "ticket_id": "TICKET-HOLD-010",
+          "query_type": "narrative_semantic",
+          "retrieved_count": 10
+        }
+      ]
+    },
+    "Ablation_F_Query_Aware_Weighted": {
+      "mode": "query_aware_weighted",
+      "total_queries": 10,
+      "mean_p_at_5": 0.34,
+      "mean_r_at_5": 0.675,
+      "mean_r_at_10": 0.7167,
+      "mean_mrr": 0.8361,
+      "mean_ndcg_at_10": 0.7238,
+      "source_coverage_pct": {
+        "digitalside": 40.0,
+        "cti_realm": 40.0,
+        "mitre_attack": 100.0
+      },
+      "method_contribution_pct": {
+        "exact_match": 22.4,
+        "bm25": 49.2,
+        "dense": 28.4
+      },
+      "queries": [
+        {
+          "p_at_5": 0.8,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 4,
+          "hits_top_10": 4,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 4,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 4,
+            "bm25": 10,
+            "dense": 5
+          },
+          "query_id": "HOLDOUT-Q01",
+          "ticket_id": "TICKET-HOLD-001",
+          "query_type": "ioc_ipv4",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.8,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 4,
+          "hits_top_10": 4,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 4,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 4,
+            "bm25": 10,
+            "dense": 8
+          },
+          "query_id": "HOLDOUT-Q02",
+          "ticket_id": "TICKET-HOLD-002",
+          "query_type": "ioc_domain",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 2,
+            "bm25": 10
+          },
+          "query_id": "HOLDOUT-Q03",
+          "ticket_id": "TICKET-HOLD-003",
+          "query_type": "ioc_sha256",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.0,
+          "r_at_5": 0.0,
+          "r_at_10": 0.3333,
+          "mrr": 0.1111,
+          "ndcg_at_10": 0.1413,
+          "hits_top_5": 0,
+          "hits_top_10": 1,
+          "first_relevant_rank": 9,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 10,
+            "bm25": 10,
+            "dense": 9
+          },
+          "query_id": "HOLDOUT-Q04",
+          "ticket_id": "TICKET-HOLD-004",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.0833,
+          "r_at_10": 0.1667,
+          "mrr": 0.25,
+          "ndcg_at_10": 0.1584,
+          "hits_top_5": 1,
+          "hits_top_10": 2,
+          "first_relevant_rank": 4,
+          "ground_truth_count": 12,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 8,
+            "bm25": 10,
+            "dense": 8
+          },
+          "query_id": "HOLDOUT-Q05",
+          "ticket_id": "TICKET-HOLD-005",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10,
+            "dense": 8
+          },
+          "query_id": "HOLDOUT-Q06",
+          "ticket_id": "TICKET-HOLD-006",
+          "query_type": "threat_actor",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10,
+            "dense": 3
+          },
+          "query_id": "HOLDOUT-Q07",
+          "ticket_id": "TICKET-HOLD-007",
+          "query_type": "threat_campaign",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.3333,
+          "r_at_10": 0.3333,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.4693,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 10,
+            "dense": 2
+          },
+          "query_id": "HOLDOUT-Q08",
+          "ticket_id": "TICKET-HOLD-008",
+          "query_type": "cloud_k8s_scenario",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 2,
+            "bm25": 10
+          },
+          "query_id": "HOLDOUT-Q09",
+          "ticket_id": "TICKET-HOLD-009",
+          "query_type": "mixed_alert",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.3333,
+          "r_at_10": 0.3333,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.4693,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 1,
+            "bm25": 10,
+            "dense": 9
+          },
+          "query_id": "HOLDOUT-Q10",
+          "ticket_id": "TICKET-HOLD-010",
+          "query_type": "narrative_semantic",
+          "retrieved_count": 10
+        }
+      ]
+    }
+  },
+  "deltas": {
+    "Ablation_F_vs_Ablation_E_Hybrid_RRF": {
+      "aggregate_deltas": {
+        "delta_mean_p_at_5": -0.02,
+        "delta_mean_r_at_5": -0.0333,
+        "delta_mean_r_at_10": -0.0333,
+        "delta_mean_mrr": -0.0972,
+        "delta_mean_ndcg_at_10": -0.0485
+      }
+    },
+    "Ablation_F_vs_Ablation_C_Exact_BM25": {
+      "aggregate_deltas": {
+        "delta_mean_p_at_5": 0.0,
+        "delta_mean_r_at_5": 0.0,
+        "delta_mean_r_at_10": 0.0,
+        "delta_mean_mrr": 0.005,
+        "delta_mean_ndcg_at_10": 0.0009
+      }
+    }
+  }
+}

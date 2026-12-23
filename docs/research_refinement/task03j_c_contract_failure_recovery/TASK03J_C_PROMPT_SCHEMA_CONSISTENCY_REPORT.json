@@ -1,0 +1,37 @@
+{
+  "task": "TASK03J_C_PROMPT_SCHEMA_CONSISTENCY_REPORT",
+  "additional_llm_inference_executed": 0,
+  "task03jb_frozen_mismatch": {
+    "system_prompt_source": "scripts/run_task03_experiment.py::SYSTEM_PROMPT (legacy Task 03/03I)",
+    "format_schema_source": "BrgdgSelectionDecision.model_json_schema() (no top-level required list)",
+    "top_level_required_in_frozen_requests": null
+  },
+  "task03jc_corrected_contract": {
+    "system_prompt_source": "backend/services/task03j_a_brgdg.py::TASK03J_BRGDG_SYSTEM_PROMPT",
+    "format_schema_source": "backend/services/task03j_a_brgdg.py::build_brgdg_response_schema()",
+    "top_level_required_fields": [
+      "abstain",
+      "identified_requirements",
+      "requirement_to_candidate_mappings",
+      "selected_aliases",
+      "predicate_groups",
+      "global_required_claims",
+      "branch_local_required_claims",
+      "alternative_claim_groups",
+      "requirement_coverage_claims",
+      "unsupported_or_unresolved_requirements",
+      "reduced_scope_explicit",
+      "detection_objective",
+      "evidence_utilization_and_graph_citations",
+      "abstention_or_partial_scope_reason"
+    ],
+    "all_48_corrected_requests_validated": true,
+    "corrected_manifest_sha256": "40e8763ba75cbca78e38223032af21e21fbc33827039a112b2acaedc893750a0",
+    "planned_new_live_requests": 37,
+    "planned_reused_identical_batch": 2,
+    "planned_deterministic_preflight_abstentions": 9,
+    "min_buffered_tokens": 3790,
+    "max_buffered_tokens": 6917,
+    "all_budget_safe": true
+  }
+}

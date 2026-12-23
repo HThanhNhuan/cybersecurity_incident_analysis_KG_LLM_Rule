@@ -1,0 +1,72 @@
+{
+  "additionalProperties": false,
+  "description": "Strict 10-field required schema with zero silent defaults.",
+  "properties": {
+    "incident_analysis_summary": {
+      "minLength": 1,
+      "title": "Incident Analysis Summary",
+      "type": "string"
+    },
+    "detection_objective": {
+      "minLength": 1,
+      "title": "Detection Objective",
+      "type": "string"
+    },
+    "selected_candidate_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Selected Candidate Ids",
+      "type": "array"
+    },
+    "boolean_condition": {
+      "title": "Boolean Condition",
+      "type": "string"
+    },
+    "supporting_evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Supporting Evidence Ids",
+      "type": "array"
+    },
+    "reference_knowledge_utilization": {
+      "minLength": 1,
+      "title": "Reference Knowledge Utilization",
+      "type": "string"
+    },
+    "graph_evidence_utilization": {
+      "minLength": 1,
+      "title": "Graph Evidence Utilization",
+      "type": "string"
+    },
+    "rationale": {
+      "minLength": 1,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "limitations_or_abstention": {
+      "minLength": 1,
+      "title": "Limitations Or Abstention",
+      "type": "string"
+    },
+    "abstain": {
+      "title": "Abstain",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "incident_analysis_summary",
+    "detection_objective",
+    "selected_candidate_ids",
+    "boolean_condition",
+    "supporting_evidence_ids",
+    "reference_knowledge_utilization",
+    "graph_evidence_utilization",
+    "rationale",
+    "limitations_or_abstention",
+    "abstain"
+  ],
+  "title": "Gate3V2LLMSelectionOutput",
+  "type": "object"
+}

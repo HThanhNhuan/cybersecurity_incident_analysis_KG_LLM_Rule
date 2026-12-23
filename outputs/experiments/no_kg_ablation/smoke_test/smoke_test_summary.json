@@ -1,0 +1,65 @@
+{
+  "overall_verdict": "OFFLINE HARNESS PASS",
+  "checks": [
+    {
+      "check_number": 1,
+      "check_name": "No live provider calls occur",
+      "status": "PASS",
+      "details": "Provider executed in offline mock mode (CONTROLLED_TEST_PROVIDER), calls=1."
+    },
+    {
+      "check_number": 2,
+      "check_name": "A0 loads KG path and A1 disables graph traversal",
+      "status": "PASS",
+      "details": "Arm A0 status=ACTIVE, Arm A1 status=DISABLED."
+    },
+    {
+      "check_number": 3,
+      "check_name": "Same ticket and flat retrieval candidates",
+      "status": "PASS",
+      "details": "Ticket=TICKET-SMOKE-PS-001, candidate count=50, identical across arms."
+    },
+    {
+      "check_number": 4,
+      "check_name": "A1 zero graph candidates and zero triples",
+      "status": "PASS",
+      "details": "Arm A1 graph_discovered_candidates=0, graph_edges=0."
+    },
+    {
+      "check_number": 5,
+      "check_name": "No-KG Fusion ranking follows corrected protocol",
+      "status": "PASS",
+      "details": "Top-10 candidates selected, all scores <= 0.75, origin=FLAT."
+    },
+    {
+      "check_number": 6,
+      "check_name": "Both arms use same validator and compiler",
+      "status": "PASS",
+      "details": "Validator SHA-256=f3e60d7a07cb, Compiler SHA-256=e4842516b308."
+    },
+    {
+      "check_number": 7,
+      "check_name": "Unverified draft cannot proceed to compilation",
+      "status": "PASS",
+      "details": "Injected ungrounded draft produced validator=NEEDS_REVISION -> compiler=BLOCKED."
+    },
+    {
+      "check_number": 8,
+      "check_name": "Failure paths recorded correctly",
+      "status": "PASS",
+      "details": "Permanent HTTP 429 correctly categorized in diagnostics log without blind retry masking."
+    },
+    {
+      "check_number": 9,
+      "check_name": "Timeout handling and retries work",
+      "status": "PASS",
+      "details": "Transient failure logged diagnostic, retried with backoff, and recovered successfully to valid rule yield."
+    },
+    {
+      "check_number": 10,
+      "check_name": "No frozen artifacts or production DB modified",
+      "status": "PASS",
+      "details": "Production DB hash identical (463d9adb4032), historical ablation files (4) 100% unchanged."
+    }
+  ]
+}

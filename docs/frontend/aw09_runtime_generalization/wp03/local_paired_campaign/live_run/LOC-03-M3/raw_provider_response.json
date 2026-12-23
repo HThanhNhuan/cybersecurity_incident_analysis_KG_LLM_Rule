@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 339.322,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-03-M3\\raw_ollama_http_response.json",
+  "raw_content": "{\n  \"title\": \"Detect Proxy C2 Traffic via Unusual Outbound TLS to Rare Domain\",\n  \"detection_objective\": \"Detect outbound TLS connections to newly registered domains indicative of proxy C2 usage\",\n  \"log_source\": {\n    \"category\": \"firewall\",\n    \"product\": null,\n    \"service\": null,\n    \"dataset\": null,\n    \"source_evidence_ids\": []\n  },\n  \"rationale\": \"Detection leverages evidence of proxy infrastructure setup and anomalous outbound TLS traffic to a newly registered domain, aligning with MITRE ATT&CK T1090 (Connection Proxy). The rule triggers on domain names matching the flagged domain in the ticket, providing early indication of potential proxy-based C2 communication.\",\n  \"required_fields\": [\n    \"dest_domain\"\n  ],\n  \"selection_conditions\": [\n    {\n      \"selection_id\": \"sel_1\",\n      \"field\": \"dest_domain\",\n      \"value\": \"c2-update-service.top\",\n      \"evidence_ids\": [\n        \"014af587-7bc3-5f2d-89e5-201d8aece41d\",\n        \"861550a8-29d2-5a45-b1b1-e6fa2fb89bbb\"\n      ],\n      \"operator\": \"contains\",\n      \"rationale\": \"Matches the rare domain flagged in the ticket, indicating a potential proxy-based C2 channel.\"\n    }\n  ],\n  \"filters\": [],\n  \"condition\": \"sel_1\",\n  \"model_confidence\": 0.85,\n  \"limitations\": [\n    \"May generate false positives for legitimate traffic to newly registered domains; may miss low-volume or encrypted traffic using legitimate TLS connections.\"\n  ]\n}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 4297,
+  "eval_count": 2194,
+  "load_duration_ns": 16979346000,
+  "prompt_eval_duration_ns": 75437896000,
+  "eval_duration_ns": 246695758000,
+  "total_duration_ns": 339277063100,
+  "generation_tokens_per_second": 8.8935
+}

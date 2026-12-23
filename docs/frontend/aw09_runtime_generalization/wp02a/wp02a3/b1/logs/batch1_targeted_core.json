@@ -1,0 +1,34 @@
+{
+  "command": "pytest tests/test_security_ticket_ingestion.py tests/integration/test_grounding_contract_adapter.py tests/integration/test_fresh_ticket_workflow.py tests/test_detection_specification.py tests/integration/test_wp02a2_lineage_and_attribution.py tests/unit/test_wp02a2_prompt_exposure_verifier.py tests/unit/test_wp02a1_r2_provenance.py tests/integration/test_wp02a1_r2_integration.py -q --tb=short",
+  "cwd": "C:\\CT502H\\thesis-cti",
+  "exit_code": 1,
+  "self_test_passed": true,
+  "self_test_details": {
+    "nc_raw_db_open": "BLOCKED:B1_R1_PROTECTED_WRITE_BLOCKED: open(mode=ab) -> c:/ct502h/thesis-cti/data/app.db",
+    "nc_sqlite_writable": "BLOCKED:B1_R1_PROTECTED_SQLITE_WRITE_BLOCKED: data/app.db",
+    "nc_outputs_write": "BLOCKED:B1_R1_PROTECTED_WRITE_BLOCKED: io.open(mode=w) -> c:/ct502h/thesis-cti/outputs/kg_v1_runtime/runtime_manifest.json",
+    "nc_external_network": "BLOCKED:B1_R1_EXTERNAL_NETWORK_BLOCKED: ('generativelanguage.googleapis.com', 443)",
+    "disposable_db_accessible": true,
+    "dotenv_suppressed": true
+  },
+  "pre_manifest_ok": true,
+  "post_manifest_ok": true,
+  "protected_matched_count": 752,
+  "protected_total_count": 752,
+  "suite_blocked_write_attempts": [],
+  "suite_blocked_network_attempts": [],
+  "suite_dotenv_suppressed_count": 3,
+  "log_path": "docs/frontend/aw09_runtime_generalization/wp02a/wp02a3/b1/logs/batch1_targeted_core.log",
+  "tail": [
+    "ERROR tests/integration/test_wp02a2_lineage_and_attribution.py::test_b0_f01_unknown_and_omitted_citations_rejected_not_promoted",
+    "ERROR tests/integration/test_wp02a2_lineage_and_attribution.py::test_b0_f02_b0_f08_provider_failure_preserves_serialization_and_parse_rejection_semantics",
+    "ERROR tests/integration/test_wp02a2_lineage_and_attribution.py::test_b0_f03_b0_f04_scenario_ineligibility_and_sequential_concurrent_isolation",
+    "ERROR tests/integration/test_wp02a2_lineage_and_attribution.py::test_b0_f08_nc5_legacy_missing_metadata_not_coerced_to_zero",
+    "ERROR tests/integration/test_wp02a2_lineage_and_attribution.py::test_b0_f02_b0_f06_post_dispatch_failure_vs_pre_dispatch_and_empty_graph_kg_arm",
+    "ERROR tests/integration/test_wp02a2_lineage_and_attribution.py::test_r1_03_fail_closed_attribution_negative_controls_and_repair_invocation_binding",
+    "ERROR tests/integration/test_wp02a2_lineage_and_attribution.py::test_r1_02_version_aware_b1_ablation_and_zero_contribution_contract",
+    "ERROR tests/integration/test_wp02a1_r2_integration.py::test_r2_01_workflow_loopback_remains_ineligible_and_non_verified",
+    "ERROR tests/integration/test_wp02a1_r2_integration.py::test_r2_03_and_r2_04_missing_null_invalid_and_historical_boundary",
+    "175 passed, 1 warning, 10 errors in 26.48s"
+  ]
+}

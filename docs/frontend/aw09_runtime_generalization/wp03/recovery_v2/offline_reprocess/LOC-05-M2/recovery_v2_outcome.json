@@ -1,0 +1,109 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "c78cfadd48f78de9c4d2d58e4433897858e301a1a4d70a900ca63a7d8bf0f4c6",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'url' incompatible with 'browser_extension'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Unsupported ATT&CK technique ID 'T1537': not grounded in ticket or evidence bundle.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "repairs": [
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "url"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "DROP_UNGROUNDED_ATTACK_TECHNIQUE",
+      "target": "attack_techniques",
+      "before": [
+        "T1537"
+      ],
+      "after": [],
+      "basis": "attack_id not in authoritative grounding"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "6a3fc956497d68fe49fa2c2aac387fc356e16fe8bfef06652e79b03e3fe2c15c",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'url' incompatible with 'browser_extension'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TKT-8837",
+    "evidence_bundle_id": "b1cf2a05d7345721cf9de4e8c8e5a1a6",
+    "title": "Detect Exfiltration to Cloud Storage via Mega.nz Upload",
+    "detection_objective": "Identify potential data exfiltration to cloud storage services by monitoring browser uploads to known cloud storage domains.",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "browser_extension",
+      "product": null,
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "0bab5184-826d-510a-a089-e36769305bab"
+      ]
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "url",
+        "operator": "contains",
+        "value": "mega.nz",
+        "evidence_ids": [
+          "4cf520ad-56e4-5def-82f7-9d2fda981ee2",
+          "dbe99238-72ab-5e66-93df-69a4725c0a74"
+        ],
+        "rationale": "Detects uploads to the Mega.nz cloud storage domain."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1",
+    "rationale": "Combines MITRE ATT&CK mapping for exfiltration to cloud storage with telemetry of cloud storage access and detection strategy for exfiltration, focusing on uploads to Mega.nz from a browser.",
+    "evidence_ids": [
+      "4cf520ad-56e4-5def-82f7-9d2fda981ee2",
+      "dbe99238-72ab-5e66-93df-69a4725c0a74",
+      "0bab5184-826d-510a-a089-e36769305bab"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.8,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "Evasion via obfuscated URLs or encrypted traffic may evade detection."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

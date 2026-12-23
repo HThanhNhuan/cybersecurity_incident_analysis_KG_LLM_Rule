@@ -1,0 +1,78 @@
+{
+  "manifest_sha256": "0ab1cf1e54923ef200153a0164b784d162475fd4b68ed33067ae36db8b55375f",
+  "case_id": "syn_04_lsass_procdump",
+  "config": "M2_B",
+  "task03h_action": "BOUNDED_REVISION_LIVE_REQUEST",
+  "source_category": "REVISED_LIVE_RESPONSE",
+  "feedback_sha256": "4a7f78f8ef6f30e2418ce7de0fb41028c4fdee795e3db13fc8de9565a20a2a35",
+  "revision_request_sha256": "d6b7f18d6d3d12cb070f242fa090cd49f91f470e70d40411e6c9b2cce3d450d5",
+  "revised_response_sha256": "c921fd47523f14eac2f48048713c0be1d64581b2d8bac5b7ec343df386686ab9",
+  "result": {
+    "methodology_version": "task03h_recovery_v1",
+    "overall_status": "ABSTAINED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": true,
+    "materialization_status": "ABSTAINED",
+    "c0_accepted": false,
+    "objective_screening_status": "NOT_RUN",
+    "normalization_events": [],
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "ABSTAINED",
+    "pysigma_status": "NOT_RUN",
+    "selected_predicates": [],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_compiled_count": 0
+    },
+    "sigma_yaml": null,
+    "final_spec_dict": null,
+    "errors": [],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": true,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "-ma",
+            ".dmp",
+            "lsass.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "lsass.exe",
+            ".dmp"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "lsass.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "original_incident_objective": "Inert synthetic scenario: procdump.exe targeting lsass.exe to dump credentials.",
+    "generated_objective": "Detect the execution of Procdump targeting lsass.exe with a full memory dump to a .dmp file."
+  }
+}

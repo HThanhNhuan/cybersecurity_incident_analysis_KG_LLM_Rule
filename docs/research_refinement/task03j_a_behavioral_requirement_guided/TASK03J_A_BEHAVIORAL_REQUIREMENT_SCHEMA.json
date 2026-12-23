@@ -1,0 +1,241 @@
+{
+  "schema_version": "task03j_a_brgdg_v1",
+  "behavioral_requirement_bundle_schema": {
+    "$defs": {
+      "AlternativeGroup": {
+        "properties": {
+          "group_id": {
+            "title": "Group Id",
+            "type": "string"
+          },
+          "semantic_intent": {
+            "title": "Semantic Intent",
+            "type": "string"
+          },
+          "member_requirement_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Member Requirement Ids",
+            "type": "array"
+          },
+          "justification": {
+            "title": "Justification",
+            "type": "string"
+          }
+        },
+        "required": [
+          "group_id",
+          "semantic_intent",
+          "member_requirement_ids",
+          "justification"
+        ],
+        "title": "AlternativeGroup",
+        "type": "object"
+      },
+      "BehavioralRequirement": {
+        "properties": {
+          "requirement_id": {
+            "title": "Requirement Id",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "ACTOR",
+              "ACTION",
+              "TARGET",
+              "CONTEXT",
+              "TELEMETRY_CONSTRAINT"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "source_text_span": {
+            "title": "Source Text Span",
+            "type": "string"
+          },
+          "observed_evidence_refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Observed Evidence Refs",
+            "type": "array"
+          },
+          "expected_telemetry_semantics": {
+            "title": "Expected Telemetry Semantics",
+            "type": "string"
+          },
+          "modality": {
+            "enum": [
+              "GLOBAL_REQUIRED",
+              "BRANCH_LOCAL_REQUIRED",
+              "ALTERNATIVE_GROUP_MEMBER",
+              "OPTIONAL",
+              "UNRESOLVED"
+            ],
+            "title": "Modality",
+            "type": "string"
+          },
+          "uncertainty_status": {
+            "enum": [
+              "EXPLICIT",
+              "INFERRED",
+              "UNCERTAIN"
+            ],
+            "title": "Uncertainty Status",
+            "type": "string"
+          },
+          "explanation_and_limitations": {
+            "title": "Explanation And Limitations",
+            "type": "string"
+          },
+          "alternative_group_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Alternative Group Id"
+          }
+        },
+        "required": [
+          "requirement_id",
+          "role",
+          "source_text_span",
+          "expected_telemetry_semantics",
+          "modality",
+          "uncertainty_status",
+          "explanation_and_limitations"
+        ],
+        "title": "BehavioralRequirement",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "schema_version": {
+        "default": "task03j_a_brgdg_v1",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "logsource_category": {
+        "title": "Logsource Category",
+        "type": "string"
+      },
+      "original_incident_objective": {
+        "title": "Original Incident Objective",
+        "type": "string"
+      },
+      "requirements": {
+        "items": {
+          "$ref": "#/$defs/BehavioralRequirement"
+        },
+        "title": "Requirements",
+        "type": "array"
+      },
+      "alternative_groups": {
+        "items": {
+          "$ref": "#/$defs/AlternativeGroup"
+        },
+        "title": "Alternative Groups",
+        "type": "array"
+      },
+      "extraction_limitations": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Extraction Limitations",
+        "type": "array"
+      }
+    },
+    "required": [
+      "logsource_category",
+      "original_incident_objective"
+    ],
+    "title": "BehavioralRequirementBundle",
+    "type": "object"
+  },
+  "brgdg_selection_decision_schema": {
+    "properties": {
+      "abstain": {
+        "default": false,
+        "title": "Abstain",
+        "type": "boolean"
+      },
+      "selected_aliases": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Selected Aliases",
+        "type": "array"
+      },
+      "predicate_groups": {
+        "items": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": "Predicate Groups",
+        "type": "array"
+      },
+      "global_required_claims": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Global Required Claims",
+        "type": "array"
+      },
+      "branch_local_required_claims": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Branch Local Required Claims",
+        "type": "array"
+      },
+      "alternative_claim_groups": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "Alternative Claim Groups",
+        "type": "array"
+      },
+      "requirement_coverage_claims": {
+        "items": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "title": "Requirement Coverage Claims",
+        "type": "array"
+      },
+      "unsupported_or_unresolved_requirements": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Unsupported Or Unresolved Requirements",
+        "type": "array"
+      },
+      "detection_objective": {
+        "default": "",
+        "title": "Detection Objective",
+        "type": "string"
+      },
+      "evidence_utilization_and_graph_citations": {
+        "additionalProperties": true,
+        "title": "Evidence Utilization And Graph Citations",
+        "type": "object"
+      },
+      "abstention_or_partial_scope_reason": {
+        "default": "",
+        "title": "Abstention Or Partial Scope Reason",
+        "type": "string"
+      }
+    },
+    "title": "BrgdgSelectionDecision",
+    "type": "object"
+  }
+}

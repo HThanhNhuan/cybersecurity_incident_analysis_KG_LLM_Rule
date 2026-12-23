@@ -1,0 +1,131 @@
+{
+  "event_type": "FINAL_OUTCOME",
+  "campaign_id": "WP03_LOCAL_GPTOSS20B_PAIRED_M2_VS_M3_V1",
+  "campaign_manifest_sha256": "77492e6c2ac0be0f9e9413bbf62e41e231bbfce2cf4dd7b051d9b430da3bb6c8",
+  "local_request_id": "LOC-09-M2",
+  "source_planned_request_id": "REQ-R1-09-M2",
+  "case_id": "TICKET-LLM-001",
+  "arm": "M2",
+  "status": "VERIFICATION_REJECTED",
+  "done": true,
+  "done_reason": "stop",
+  "raw_detection_spec_candidate": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-LLM-001",
+    "evidence_bundle_id": "61056637720d13dd084aec29440f56c3",
+    "title": "Detect Base64-Encoded PowerShell Commands via Process Command Line",
+    "detection_objective": "Identify obfuscated PowerShell executions that employ base64-encoded command strings",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "process",
+      "product": "linux",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": []
+    },
+    "required_fields": [
+      "CommandLine"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "base64",
+        "evidence_ids": [
+          "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+          "771dda62-c1bf-543f-ab12-a252b8ef2f59"
+        ],
+        "rationale": "Both evidence items describe detection of base64 usage in command lines, indicating obfuscated execution."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1",
+    "rationale": "The rule looks for process command lines containing base64 patterns, a common technique for obfuscating PowerShell scripts. Evidence supports this pattern across Linux and macOS terminal contexts.",
+    "evidence_ids": [
+      "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+      "771dda62-c1bf-543f-ab12-a252b8ef2f59"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.8,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May generate false positives for legitimate base64 usage in command lines; does not detect other obfuscation methods such as compression or encryption."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "verification_result": {
+    "identity_binding_ok": true,
+    "gate_passed": false,
+    "compiler_invoked": false,
+    "c0_verification": {
+      "contract_version": "a55_c0_v1",
+      "accepted": false,
+      "verified": false,
+      "status": "INCOMPATIBLE_SCHEMA",
+      "violations": [
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_1",
+          "reason": "Field 'CommandLine' incompatible with 'process'."
+        }
+      ],
+      "verified_selections": [],
+      "selection_results": [
+        {
+          "selection_id": "sel_1",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'CommandLine' incompatible with 'process'."
+        }
+      ],
+      "filter_results": [],
+      "condition_validation": {
+        "valid": true,
+        "error": null
+      },
+      "incident_applicable": false
+    },
+    "spec_validator": {
+      "status": "NEEDS_REVISION",
+      "messages": [
+        "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+        "Absence of authoritative log-source context in evidence bundle prevents verification of log source.",
+        "Claim support mismatch: selector 'sel_1' for process field 'CommandLine' cites evidence ['6ab82a41-2d3a-5423-8e16-4b50f18f622d', '771dda62-c1bf-543f-ab12-a252b8ef2f59'] lacking process or command execution claim support."
+      ],
+      "validated_confidence": 0.4
+    },
+    "sigma_compilation": null
+  },
+  "verified_system_output": null,
+  "compiler_invoked": false,
+  "replay_effectiveness": "NOT_EVALUATED",
+  "telemetry": {
+    "http_status": 200,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "runner": "llamacpp",
+    "observed_context_allocation": 16384,
+    "observed_vram_allocation": 0,
+    "done": true,
+    "done_reason": "stop",
+    "prompt_tokens": 4033,
+    "generated_tokens": 1432,
+    "load_duration_ns": 2212800,
+    "prompt_evaluation_duration_ns": 62198169000,
+    "generation_duration_ns": 161596008000,
+    "total_duration_ns": 223904779900,
+    "generation_tokens_per_second": 8.8616,
+    "wall_clock_seconds": 223.92,
+    "effective_decoding_config": {
+      "num_gpu": 0,
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "temperature": "NOT_AVAILABLE",
+      "reasoning_effort": "NOT_AVAILABLE"
+    }
+  },
+  "timestamp_utc": "2026-12-05T12:12:28.098050+00:00"
+}

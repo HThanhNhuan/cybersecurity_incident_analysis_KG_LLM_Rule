@@ -1,0 +1,67 @@
+{
+  "rule_id": "7483f79b-58bf-55aa-9326-b278000d43d9",
+  "case_id": "case_01_powershell_encoded",
+  "title": "Suspicious Encoded PowerShell Execution",
+  "logsource": {
+    "category": "process_creation",
+    "product": "windows",
+    "service": "sysmon",
+    "dataset": null,
+    "source_evidence_ids": [
+      "ev_ps_001"
+    ]
+  },
+  "predicates": [
+    {
+      "selection_id": "sel_image",
+      "field": "Image",
+      "operator": "endswith",
+      "expected_value": "powershell.exe",
+      "case_sensitive": false,
+      "evidence_ids": [
+        "ev_ps_001"
+      ],
+      "rationale": "Matches PowerShell interpreter process."
+    },
+    {
+      "selection_id": "sel_cmd",
+      "field": "CommandLine",
+      "operator": "contains",
+      "expected_value": "-enc",
+      "case_sensitive": false,
+      "evidence_ids": [
+        "ev_ps_001"
+      ],
+      "rationale": "Matches base64 encoded execution flag."
+    }
+  ],
+  "condition": {
+    "condition_raw": "sel_image and sel_cmd",
+    "ast_node": {
+      "node_type": "and",
+      "identifier": null,
+      "children": [
+        {
+          "node_type": "identifier",
+          "identifier": "sel_image",
+          "children": []
+        },
+        {
+          "node_type": "identifier",
+          "identifier": "sel_cmd",
+          "children": []
+        }
+      ]
+    },
+    "required_selection_ids": [
+      "sel_cmd",
+      "sel_image"
+    ]
+  },
+  "provenance_refs": {
+    "rule1_manifest": "outputs/rule_generation/examples/case_01_powershell_encoded/compilation_manifest.json",
+    "rule2_validation": "outputs/rule_validation/summary.json",
+    "rule3_translation": "outputs/rule_backend/cases/case_01_powershell_encoded/splunk_translation.json",
+    "detection_specification": "outputs/rule_generation/examples/case_01_powershell_encoded/detection_specification.json"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "manifest_sha256": "372838bbf4437d1975347ad9f59b395e126c7fd40be1edab058aea1150dcd54d",
+  "case_id": "pub_07_splunk_encoded_powershell",
+  "config": "M2_B",
+  "request_sha256": "b20129e55fcebb82158a1b891c4131a72f41543a029c54a5b0562634a53d2a3e",
+  "canonical_registry_sha256": "acd466378da901bd8630cb2f5ec18466390b7823445549a55be5092e498cc854",
+  "alias_map_sha256": "3a62f36ec6b70f9e4b01482f41ab25910f46fd3d01775360cdd05cee88621a70",
+  "response_sha256": "41226c96dc0e9095201e47e0de01f5dd2c0bc42159b67a946491c2e5cb0dcecf",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "methodology_version": "task03h_recovery_v1",
+    "overall_status": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+    "failure_category": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "objective_screening_status": "PENDING_REVIEW",
+    "normalization_events": [],
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "NOT_RUN",
+    "pysigma_status": "NOT_RUN",
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_72cb3014eed6",
+        "observation_id": "obs-pub07_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\powershell.exe",
+        "reference_knowledge_id": "relationship--2798da1f-3e11-43d3-b581-2b5e0926feb5",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_0f7039fcd565",
+        "observation_id": "obs-pub07_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-enc",
+        "reference_knowledge_id": "relationship--2798da1f-3e11-43d3-b581-2b5e0926feb5",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_selected_details": [],
+      "graph_supported_compiled_count": 0,
+      "graph_supported_compiled_details": []
+    },
+    "sigma_yaml": null,
+    "final_spec_dict": null,
+    "errors": [
+      "-Exec"
+    ],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "powershell.exe",
+            "cmd.exe",
+            "-Exec",
+            "-enc"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "-Exec"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "MISSING_TOKENS",
+          "present_tokens_screened": [
+            "powershell.exe",
+            "-enc"
+          ],
+          "missing_tokens": [
+            "-observation"
+          ],
+          "reason": "Technical token(s) absent from evidence: ['-observation']"
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "original_incident_objective": "Observed powershell.exe invoked with -Exec bypass -enc base64 command.",
+    "generated_objective": "Detect encoded PowerShell execution with the -Exec bypass flag in Windows process creation events.",
+    "c0_result": {
+      "c0_version": "task03g_recovery_v1",
+      "atomic_support": true,
+      "branch_support": true,
+      "incident_applicable": true,
+      "c0_accepted": true,
+      "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+      "c0_violations": [],
+      "branch_traces": [
+        {
+          "branch_index": 0,
+          "observed_ref": "obs-pub07_gen_01",
+          "selections": [
+            "beh_72cb3014eed6",
+            "beh_0f7039fcd565"
+          ],
+          "supported": true
+        }
+      ]
+    }
+  }
+}

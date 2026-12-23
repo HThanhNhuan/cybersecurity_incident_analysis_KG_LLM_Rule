@@ -1,0 +1,4 @@
+pair,case_id,final01_label,final02_reclassified_label,det_group,llm_group,explanation
+D-A_vs_M2_A,pub_02_otrf_netsh_firewall,ADDITIONAL_SUPPORTED_COVERAGE,REDUNDANCY_AND_BROADENING,G02,G03,"M2_A added 'firewall' and 'firewall add' OR-branches alongside 'advfirewall firewall'. Since 'advfirewall firewall' and 'firewall add' both contain 'firewall', G03 is logically equivalent to (netsh.exe AND 'firewall'), broadening scope rather than adding distinct supported coverage."
+D-G_vs_M3,pub_02_otrf_netsh_firewall,ADDITIONAL_SUPPORTED_COVERAGE,REDUNDANCY_AND_BROADENING,G02,G03,Identical to D-A vs M2_A on PUB02: M3's 3-branch disjunction collapses logically to (netsh.exe AND 'firewall').
+D-G_vs_M3,pub_03_otrf_esentutl_sam_copy,ADDITIONAL_SUPPORTED_COVERAGE,ALTERNATIVE_BRANCH_EXPANSION,G04,G05,"M3 expanded D-G's single (/d) branch into (/d OR /y), both observed in obs-pub03_gen_01; genuine alternative branch expansion, though SAM/VSS target remains omitted in both."

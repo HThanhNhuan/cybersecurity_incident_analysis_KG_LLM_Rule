@@ -1,0 +1,576 @@
+{
+  "summary": {
+    "dataset_id": "SIGMAGEN_SIED_V1",
+    "total_cases": 16,
+    "public_telemetry_case_count": 8,
+    "synthetic_case_count": 8,
+    "generation_eligible_case_count": 15,
+    "replay_eligible_case_count": 15,
+    "abstention_control_case_count": 1,
+    "kg_opportunity_case_count": 15,
+    "total_generation_observations": 22,
+    "exact_repeat_positive_count": 7,
+    "unseen_positive_variant_count": 11,
+    "benign_negative_count": 24,
+    "unknown_event_count": 15,
+    "ground_truth_review_status": "PENDING_RESEARCHER_REVIEW"
+  },
+  "cases": [
+    {
+      "case_id": "pub_01_otrf_bitsadmin_download",
+      "cohort": "PUBLIC_TELEMETRY",
+      "generation_eligible": true,
+      "replay_eligible": true,
+      "abstention_control": false,
+      "ground_truth_review_status": "PENDING_RESEARCHER_REVIEW",
+      "leakage_checks": {
+        "e_gen_e_eval_disjoint": true,
+        "ground_truth_absent_from_ticket_and_generation": true
+      },
+      "evaluability": {
+        "m2_selectable_predicates": 3,
+        "m3_selectable_predicates": 3,
+        "m2_m3_shared_input_verified": true,
+        "kg_opportunity": true,
+        "kg_opportunity_type": "ATTACK_TECHNIQUE_HYDRATION (T1197)",
+        "logsource_compatible": true,
+        "observed_telemetry_available": true,
+        "required_fields": [
+          "Image",
+          "CommandLine"
+        ]
+      },
+      "counts": {
+        "generation_observations": 1,
+        "exact_repeat_positive": 0,
+        "unseen_positive_variant": 0,
+        "benign_negative": 1,
+        "unknown_or_boundary": 2
+      },
+      "limitations": [
+        "Single attack process_creation event in source OTRF capture; 0 unseen positive variants in capture."
+      ]
+    },
+    {
+      "case_id": "pub_02_otrf_netsh_firewall",
+      "cohort": "PUBLIC_TELEMETRY",
+      "generation_eligible": true,
+      "replay_eligible": true,
+      "abstention_control": false,
+      "ground_truth_review_status": "PENDING_RESEARCHER_REVIEW",
+      "leakage_checks": {
+        "e_gen_e_eval_disjoint": true,
+        "ground_truth_absent_from_ticket_and_generation": true
+      },
+      "evaluability": {
+        "m2_selectable_predicates": 3,
+        "m3_selectable_predicates": 3,
+        "m2_m3_shared_input_verified": true,
+        "kg_opportunity": true,
+        "kg_opportunity_type": "ATTACK_TECHNIQUE_HYDRATION (T1562.004)",
+        "logsource_compatible": true,
+        "observed_telemetry_available": true,
+        "required_fields": [
+          "Image",
+          "CommandLine"
+        ]
+      },
+      "counts": {
+        "generation_observations": 1,
+        "exact_repeat_positive": 0,
+        "unseen_positive_variant": 1,
+        "benign_negative": 1,
+        "unknown_or_boundary": 1
+      },
+      "limitations": [
+        "Exact CommandLine grounding on add rule does not generalize to delete rule without behavior-level token abstraction."
+      ]
+    },
+    {
+      "case_id": "pub_03_otrf_esentutl_sam_copy",
+      "cohort": "PUBLIC_TELEMETRY",
+      "generation_eligible": true,
+      "replay_eligible": true,
+      "abstention_control": false,
+      "ground_truth_review_status": "PENDING_RESEARCHER_REVIEW",
+      "leakage_checks": {
+        "e_gen_e_eval_disjoint": true,
+        "ground_truth_absent_from_ticket_and_generation": true
+      },
+      "evaluability": {
+        "m2_selectable_predicates": 3,
+        "m3_selectable_predicates": 3,
+        "m2_m3_shared_input_verified": true,
+        "kg_opportunity": true,
+        "kg_opportunity_type": "ATTACK_TECHNIQUE_HYDRATION (T1003.002)",
+        "logsource_compatible": true,
+        "observed_telemetry_available": true,
+        "required_fields": [
+          "Image",
+          "CommandLine"
+        ]
+      },
+      "counts": {
+        "generation_observations": 1,
+        "exact_repeat_positive": 0,
+        "unseen_positive_variant": 0,
+        "benign_negative": 0,
+        "unknown_or_boundary": 2
+      },
+      "limitations": [
+        "Single EventID=1 event in OTRF capture; 0 same-logsource benign negatives in capture."
+      ]
+    },
+    {
+      "case_id": "pub_04_otrf_psh_httplistener",
+      "cohort": "PUBLIC_TELEMETRY",
+      "generation_eligible": true,
+      "replay_eligible": true,
+      "abstention_control": false,
+      "ground_truth_review_status": "PENDING_RESEARCHER_REVIEW",
+      "leakage_checks": {
+        "e_gen_e_eval_disjoint": true,
+        "ground_truth_absent_from_ticket_and_generation": true
+      },
+      "evaluability": {
+        "m2_selectable_predicates": 2,
+        "m3_selectable_predicates": 2,
+        "m2_m3_shared_input_verified": true,
+        "kg_opportunity": true,
+        "kg_opportunity_type": "ATTACK_TECHNIQUE_HYDRATION (T1059.001)",
+        "logsource_compatible": true,
+        "observed_telemetry_available": true,
+        "required_fields": [
+          "Image",
+          "QueryName"
+        ]
+      },
+      "counts": {
+        "generation_observations": 1,
+        "exact_repeat_positive": 0,
+        "unseen_positive_variant": 0,
+        "benign_negative": 0,
+        "unknown_or_boundary": 2
+      },
+      "limitations": [
+        "Single EventID=22 dns_query event in capture; 0 same-logsource benign DNS negatives in capture."
+      ]
+    },
+    {
+      "case_id": "pub_05_splunk_schtasks",
+      "cohort": "PUBLIC_TELEMETRY",
+      "generation_eligible": true,
+      "replay_eligible": true,
+      "abstention_control": false,
+      "ground_truth_review_status": "PENDING_RESEARCHER_REVIEW",
+      "leakage_checks": {
+        "e_gen_e_eval_disjoint": true,
+        "ground_truth_absent_from_ticket_and_generation": true
+      },
+      "evaluability": {
+        "m2_selectable_predicates": 3,
+        "m3_selectable_predicates": 3,
+        "m2_m3_shared_input_verified": true,
+        "kg_opportunity": true,
+        "kg_opportunity_type": "ATTACK_TECHNIQUE_HYDRATION (T1053.005)",
+        "logsource_compatible": true,
+        "observed_telemetry_available": true,
+        "required_fields": [
+          "Image",
+          "CommandLine"
+        ]
+      },
+      "counts": {
+        "generation_observations": 1,
+        "exact_repeat_positive": 0,
+        "unseen_positive_variant": 1,
+        "benign_negative": 2,
+        "unknown_or_boundary": 0
+      },
+      "limitations": [
+        "Two distinct schtasks.exe /Create variants present in capture; benign negatives are Splunk forwarder helpers."
+      ]
+    },
+    {
+      "case_id": "pub_06_otrf_registry_run_key",
+      "cohort": "PUBLIC_TELEMETRY",
+      "generation_eligible": true,
+      "replay_eligible": true,
+      "abstention_control": false,
+      "ground_truth_review_status": "PENDING_RESEARCHER_REVIEW",
+      "leakage_checks": {
+        "e_gen_e_eval_disjoint": true,
+        "ground_truth_absent_from_ticket_and_generation": true
+      },
+      "evaluability": {
+        "m2_selectable_predicates": 2,
+        "m3_selectable_predicates": 2,
+        "m2_m3_shared_input_verified": true,
+        "kg_opportunity": true,
+        "kg_opportunity_type": "ATTACK_TECHNIQUE_HYDRATION (T1547.001)",
+        "logsource_compatible": true,
+        "observed_telemetry_available": true,
+        "required_fields": [
+          "Image",
+          "TargetObject"
+        ]
+      },
+      "counts": {
+        "generation_observations": 1,
+        "exact_repeat_positive": 0,
+        "unseen_positive_variant": 0,
+        "benign_negative": 2,
+        "unknown_or_boundary": 0
+      },
+      "limitations": [
+        "Single malicious EventID=13 Run key write in capture; 0 unseen positive Run key variants."
+      ]
+    },
+    {
+      "case_id": "pub_07_splunk_encoded_powershell",
+      "cohort": "PUBLIC_TELEMETRY",
+      "generation_eligible": true,
+      "replay_eligible": true,
+      "abstention_control": false,
+      "ground_truth_review_status": "PENDING_RESEARCHER_REVIEW",
+      "leakage_checks": {
+        "e_gen_e_eval_disjoint": true,
+        "ground_truth_absent_from_ticket_and_generation": true
+      },
+      "evaluability": {
+        "m2_selectable_predicates": 3,
+        "m3_selectable_predicates": 3,
+        "m2_m3_shared_input_verified": true,
+        "kg_opportunity": true,
+        "kg_opportunity_type": "ATTACK_TECHNIQUE_HYDRATION (T1059.001)",
+        "logsource_compatible": true,
+        "observed_telemetry_available": true,
+        "required_fields": [
+          "Image",
+          "CommandLine"
+        ]
+      },
+      "counts": {
+        "generation_observations": 1,
+        "exact_repeat_positive": 0,
+        "unseen_positive_variant": 0,
+        "benign_negative": 3,
+        "unknown_or_boundary": 0
+      },
+      "limitations": [
+        "Single encoded PowerShell positive event in Splunk capture; benign negatives are Splunk forwarder helpers."
+      ]
+    },
+    {
+      "case_id": "pub_08_splunk_rundll32_temp_dll",
+      "cohort": "PUBLIC_TELEMETRY",
+      "generation_eligible": true,
+      "replay_eligible": true,
+      "abstention_control": false,
+      "ground_truth_review_status": "PENDING_RESEARCHER_REVIEW",
+      "leakage_checks": {
+        "e_gen_e_eval_disjoint": true,
+        "ground_truth_absent_from_ticket_and_generation": true
+      },
+      "evaluability": {
+        "m2_selectable_predicates": 3,
+        "m3_selectable_predicates": 3,
+        "m2_m3_shared_input_verified": true,
+        "kg_opportunity": true,
+        "kg_opportunity_type": "ATTACK_TECHNIQUE_HYDRATION (T1218.011)",
+        "logsource_compatible": true,
+        "observed_telemetry_available": true,
+        "required_fields": [
+          "Image",
+          "CommandLine"
+        ]
+      },
+      "counts": {
+        "generation_observations": 1,
+        "exact_repeat_positive": 0,
+        "unseen_positive_variant": 1,
+        "benign_negative": 0,
+        "unknown_or_boundary": 0
+      },
+      "limitations": [
+        "Capture contains 2 positive variants only and 0 benign negatives."
+      ]
+    },
+    {
+      "case_id": "syn_01_certutil_decode",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "generation_eligible": true,
+      "replay_eligible": true,
+      "abstention_control": false,
+      "ground_truth_review_status": "PENDING_RESEARCHER_REVIEW",
+      "leakage_checks": {
+        "e_gen_e_eval_disjoint": true,
+        "ground_truth_absent_from_ticket_and_generation": true
+      },
+      "evaluability": {
+        "m2_selectable_predicates": 4,
+        "m3_selectable_predicates": 4,
+        "m2_m3_shared_input_verified": true,
+        "kg_opportunity": true,
+        "kg_opportunity_type": "ATTACK_TECHNIQUE_HYDRATION (T1140)",
+        "logsource_compatible": true,
+        "observed_telemetry_available": true,
+        "required_fields": [
+          "Image",
+          "CommandLine"
+        ]
+      },
+      "counts": {
+        "generation_observations": 2,
+        "exact_repeat_positive": 1,
+        "unseen_positive_variant": 2,
+        "benign_negative": 2,
+        "unknown_or_boundary": 1
+      },
+      "limitations": [
+        "Synthetic controlled telemetry (inert scenarios); requires researcher ground-truth review before live M2/M3 run."
+      ]
+    },
+    {
+      "case_id": "syn_02_mshta_remote_hta",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "generation_eligible": true,
+      "replay_eligible": true,
+      "abstention_control": false,
+      "ground_truth_review_status": "PENDING_RESEARCHER_REVIEW",
+      "leakage_checks": {
+        "e_gen_e_eval_disjoint": true,
+        "ground_truth_absent_from_ticket_and_generation": true
+      },
+      "evaluability": {
+        "m2_selectable_predicates": 4,
+        "m3_selectable_predicates": 4,
+        "m2_m3_shared_input_verified": true,
+        "kg_opportunity": true,
+        "kg_opportunity_type": "ATTACK_TECHNIQUE_HYDRATION (T1218.005)",
+        "logsource_compatible": true,
+        "observed_telemetry_available": true,
+        "required_fields": [
+          "Image",
+          "CommandLine"
+        ]
+      },
+      "counts": {
+        "generation_observations": 2,
+        "exact_repeat_positive": 1,
+        "unseen_positive_variant": 1,
+        "benign_negative": 2,
+        "unknown_or_boundary": 1
+      },
+      "limitations": [
+        "Synthetic controlled telemetry (inert scenarios); requires researcher ground-truth review before live M2/M3 run."
+      ]
+    },
+    {
+      "case_id": "syn_03_regsvr32_squiblydoo",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "generation_eligible": true,
+      "replay_eligible": true,
+      "abstention_control": false,
+      "ground_truth_review_status": "PENDING_RESEARCHER_REVIEW",
+      "leakage_checks": {
+        "e_gen_e_eval_disjoint": true,
+        "ground_truth_absent_from_ticket_and_generation": true
+      },
+      "evaluability": {
+        "m2_selectable_predicates": 4,
+        "m3_selectable_predicates": 4,
+        "m2_m3_shared_input_verified": true,
+        "kg_opportunity": true,
+        "kg_opportunity_type": "ATTACK_TECHNIQUE_HYDRATION (T1218.010)",
+        "logsource_compatible": true,
+        "observed_telemetry_available": true,
+        "required_fields": [
+          "Image",
+          "CommandLine"
+        ]
+      },
+      "counts": {
+        "generation_observations": 2,
+        "exact_repeat_positive": 1,
+        "unseen_positive_variant": 1,
+        "benign_negative": 2,
+        "unknown_or_boundary": 1
+      },
+      "limitations": [
+        "Synthetic controlled telemetry (inert scenarios); requires researcher ground-truth review before live M2/M3 run."
+      ]
+    },
+    {
+      "case_id": "syn_04_lsass_procdump",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "generation_eligible": true,
+      "replay_eligible": true,
+      "abstention_control": false,
+      "ground_truth_review_status": "PENDING_RESEARCHER_REVIEW",
+      "leakage_checks": {
+        "e_gen_e_eval_disjoint": true,
+        "ground_truth_absent_from_ticket_and_generation": true
+      },
+      "evaluability": {
+        "m2_selectable_predicates": 4,
+        "m3_selectable_predicates": 4,
+        "m2_m3_shared_input_verified": true,
+        "kg_opportunity": true,
+        "kg_opportunity_type": "ATTACK_TECHNIQUE_HYDRATION (T1003.001)",
+        "logsource_compatible": true,
+        "observed_telemetry_available": true,
+        "required_fields": [
+          "Image",
+          "CommandLine"
+        ]
+      },
+      "counts": {
+        "generation_observations": 2,
+        "exact_repeat_positive": 1,
+        "unseen_positive_variant": 1,
+        "benign_negative": 2,
+        "unknown_or_boundary": 1
+      },
+      "limitations": [
+        "Synthetic controlled telemetry (inert scenarios); requires researcher ground-truth review before live M2/M3 run."
+      ]
+    },
+    {
+      "case_id": "syn_05_wmic_shadowcopy_delete",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "generation_eligible": true,
+      "replay_eligible": true,
+      "abstention_control": false,
+      "ground_truth_review_status": "PENDING_RESEARCHER_REVIEW",
+      "leakage_checks": {
+        "e_gen_e_eval_disjoint": true,
+        "ground_truth_absent_from_ticket_and_generation": true
+      },
+      "evaluability": {
+        "m2_selectable_predicates": 4,
+        "m3_selectable_predicates": 4,
+        "m2_m3_shared_input_verified": true,
+        "kg_opportunity": true,
+        "kg_opportunity_type": "ATTACK_TECHNIQUE_HYDRATION (T1490)",
+        "logsource_compatible": true,
+        "observed_telemetry_available": true,
+        "required_fields": [
+          "Image",
+          "CommandLine"
+        ]
+      },
+      "counts": {
+        "generation_observations": 2,
+        "exact_repeat_positive": 1,
+        "unseen_positive_variant": 1,
+        "benign_negative": 2,
+        "unknown_or_boundary": 1
+      },
+      "limitations": [
+        "Synthetic controlled telemetry (inert scenarios); requires researcher ground-truth review before live M2/M3 run."
+      ]
+    },
+    {
+      "case_id": "syn_06_dns_dga_beacon",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "generation_eligible": true,
+      "replay_eligible": true,
+      "abstention_control": false,
+      "ground_truth_review_status": "PENDING_RESEARCHER_REVIEW",
+      "leakage_checks": {
+        "e_gen_e_eval_disjoint": true,
+        "ground_truth_absent_from_ticket_and_generation": true
+      },
+      "evaluability": {
+        "m2_selectable_predicates": 4,
+        "m3_selectable_predicates": 4,
+        "m2_m3_shared_input_verified": true,
+        "kg_opportunity": true,
+        "kg_opportunity_type": "ATTACK_TECHNIQUE_HYDRATION (T1071.004)",
+        "logsource_compatible": true,
+        "observed_telemetry_available": true,
+        "required_fields": [
+          "Image",
+          "QueryName"
+        ]
+      },
+      "counts": {
+        "generation_observations": 2,
+        "exact_repeat_positive": 1,
+        "unseen_positive_variant": 1,
+        "benign_negative": 2,
+        "unknown_or_boundary": 1
+      },
+      "limitations": [
+        "Synthetic controlled telemetry (inert scenarios); requires researcher ground-truth review before live M2/M3 run."
+      ]
+    },
+    {
+      "case_id": "syn_07_startup_folder_drop",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "generation_eligible": true,
+      "replay_eligible": true,
+      "abstention_control": false,
+      "ground_truth_review_status": "PENDING_RESEARCHER_REVIEW",
+      "leakage_checks": {
+        "e_gen_e_eval_disjoint": true,
+        "ground_truth_absent_from_ticket_and_generation": true
+      },
+      "evaluability": {
+        "m2_selectable_predicates": 4,
+        "m3_selectable_predicates": 4,
+        "m2_m3_shared_input_verified": true,
+        "kg_opportunity": true,
+        "kg_opportunity_type": "ATTACK_TECHNIQUE_HYDRATION (T1547.001)",
+        "logsource_compatible": true,
+        "observed_telemetry_available": true,
+        "required_fields": [
+          "Image",
+          "TargetFilename"
+        ]
+      },
+      "counts": {
+        "generation_observations": 2,
+        "exact_repeat_positive": 1,
+        "unseen_positive_variant": 1,
+        "benign_negative": 2,
+        "unknown_or_boundary": 1
+      },
+      "limitations": [
+        "Synthetic controlled telemetry (inert scenarios); requires researcher ground-truth review before live M2/M3 run."
+      ]
+    },
+    {
+      "case_id": "syn_08_insufficient_evidence_ctrl",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "generation_eligible": false,
+      "replay_eligible": false,
+      "abstention_control": true,
+      "ground_truth_review_status": "PENDING_RESEARCHER_REVIEW",
+      "leakage_checks": {
+        "e_gen_e_eval_disjoint": true,
+        "ground_truth_absent_from_ticket_and_generation": true
+      },
+      "evaluability": {
+        "m2_selectable_predicates": 0,
+        "m3_selectable_predicates": 0,
+        "m2_m3_shared_input_verified": true,
+        "kg_opportunity": false,
+        "kg_opportunity_type": "NONE_ABSTENTION_CONTROL",
+        "logsource_compatible": false,
+        "observed_telemetry_available": false
+      },
+      "counts": {
+        "generation_observations": 0,
+        "exact_repeat_positive": 0,
+        "unseen_positive_variant": 0,
+        "benign_negative": 1,
+        "unknown_or_boundary": 1
+      },
+      "limitations": [
+        "Insufficient-evidence abstention control: 0 generation observations by design."
+      ]
+    }
+  ]
+}

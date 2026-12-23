@@ -1,0 +1,251 @@
+{
+  "case_id": "pub_06_otrf_registry_run_key",
+  "st1": {
+    "ticket_id": "d29518d9-4194-5234-8f55-b5983186cca5",
+    "ingestion_source": "alert_replay",
+    "created_at": "2026-12-06T07:03:42.282305Z",
+    "telemetry": {
+      "url": null,
+      "domain": null,
+      "page_title": "Registry Run Key Persistence via PowerShell",
+      "page_context": "Observed powershell.exe setting HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater.\nSysmon registry_event observed Image = \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" and TargetObject = \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater\"",
+      "referrer": null,
+      "user_agent": null
+    },
+    "iocs": [
+      {
+        "type": "other",
+        "value": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "powershell.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": [
+          "strict_file_extension"
+        ]
+      }
+    ],
+    "cti_matches": [],
+    "mitre_mapping": [],
+    "evidence_scores": {},
+    "llm_claims": [],
+    "verification_results": [],
+    "graph_reasoning_score": null,
+    "reasoning_paths": [],
+    "final_confidence": null,
+    "verdict": "unknown",
+    "severity": "info",
+    "generated_rules": [],
+    "recommendation": null,
+    "title": "Registry Run Key Persistence via PowerShell",
+    "description": "Observed powershell.exe setting HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater.\nSysmon registry_event observed Image = \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" and TargetObject = \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater\"",
+    "source_url": null,
+    "source_domain": null,
+    "analyst_note": "",
+    "captured_at": null,
+    "ingested_at": "2026-12-06T07:03:42.282305Z",
+    "observables": [
+      {
+        "type": "registry_key",
+        "raw_value": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater",
+        "normalized_value": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater",
+        "extraction_source": "raw_text",
+        "char_span": [
+          32,
+          90
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater",
+            "char_span": [
+              32,
+              90
+            ],
+            "confidence": 1.0
+          },
+          {
+            "source": "raw_text",
+            "raw_value": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater",
+            "char_span": [
+              211,
+              269
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "normalized_value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          132,
+          189
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "char_span": [
+              132,
+              189
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "executable_name",
+        "raw_value": "powershell.exe",
+        "normalized_value": "powershell.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          9,
+          23
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "powershell.exe",
+            "char_span": [
+              9,
+              23
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": [
+          "strict_file_extension"
+        ]
+      }
+    ],
+    "quality": {
+      "status": "PASS",
+      "quality_score": 0.9175,
+      "completeness_score": 0.85,
+      "observable_validity_score": 1.0,
+      "content_signal_score": 1.0,
+      "provenance_completeness": 0.7,
+      "valid_observable_count": 3,
+      "invalid_observable_count": 0,
+      "duplicate_observable_count": 1,
+      "observable_candidates_truncated": 0,
+      "pre_extraction_truncation_count": 0,
+      "warnings": [],
+      "errors": [],
+      "rejected_observables": [],
+      "quality_gate_passed": true
+    },
+    "ingestion_provenance": {
+      "ingestion_source": "alert_replay",
+      "source_url": null,
+      "captured_at": null,
+      "ingested_at": "2026-12-06T07:03:42.282305Z",
+      "parser_version": "1.0",
+      "normalization_version": "1.0",
+      "raw_content_hash": "b570829cc47ca51008630fc3717b1deeea3c4d68e02a1bbd6dfcf571e0735ad3",
+      "submitted_observable_count": 0,
+      "extracted_observable_count": 4,
+      "observable_candidates_total": 4,
+      "observable_candidates_processed": 4,
+      "observable_candidates_truncated": 0,
+      "raw_text_extraction_truncated": false,
+      "analyst_note_extraction_truncated": false,
+      "submitted_observables_truncated": 0,
+      "pre_extraction_truncation_count": 0
+    },
+    "normalization_metadata": {
+      "content_trust": "untrusted_external_text",
+      "config_hash": "4114635f40fd637f57afb9d22fef34f3604b905298c2c8c835bad944aca11463",
+      "duplicate_observables_collapsed": 1,
+      "rejected_observables_count": 0,
+      "refanged_observables_count": 0,
+      "normalized_observables_with_actions_count": 3,
+      "observable_candidates_total": 4,
+      "observable_candidates_processed": 4,
+      "observable_candidates_truncated": 0,
+      "raw_text_extraction_truncated": false,
+      "analyst_note_extraction_truncated": false,
+      "submitted_observables_truncated": 0,
+      "pre_extraction_truncation_count": 0
+    }
+  },
+  "st2_summary": {
+    "grounded_evidence": 0,
+    "grounded_entities": 0,
+    "grounded_attacks": 0
+  },
+  "retrieval_rrf_ids": [
+    "3846bbe5-6af6-53c2-968c-f230bd8b23bd",
+    "6d2c0450-d497-503a-a708-8fc1fc4e9caa",
+    "8abe1d54-382b-5f95-9919-207a168ccdbc",
+    "62b11496-4dc8-5eba-ab12-5d800c49bc1e",
+    "bbdc0a9b-c07b-5b4b-99a1-9c24a7db7535",
+    "eb1dc8cc-094f-562b-a5b5-6fae6be0061d",
+    "676f475f-47b9-583d-aac7-3ea6221e7d2b",
+    "8ee4e024-577c-5369-b2b6-16deb73d9d8a",
+    "d053a3f6-1ef2-5830-b48a-0eb00999fc86",
+    "97dc57c4-3d46-59e9-ae63-5ecd39d982e0"
+  ],
+  "fusion_m2_ids": [
+    "8abe1d54-382b-5f95-9919-207a168ccdbc",
+    "3846bbe5-6af6-53c2-968c-f230bd8b23bd",
+    "6d2c0450-d497-503a-a708-8fc1fc4e9caa",
+    "62b11496-4dc8-5eba-ab12-5d800c49bc1e",
+    "bbdc0a9b-c07b-5b4b-99a1-9c24a7db7535",
+    "8ee4e024-577c-5369-b2b6-16deb73d9d8a",
+    "eb1dc8cc-094f-562b-a5b5-6fae6be0061d",
+    "676f475f-47b9-583d-aac7-3ea6221e7d2b",
+    "d053a3f6-1ef2-5830-b48a-0eb00999fc86",
+    "97dc57c4-3d46-59e9-ae63-5ecd39d982e0"
+  ],
+  "fusion_m3_ids": [
+    "8abe1d54-382b-5f95-9919-207a168ccdbc",
+    "3846bbe5-6af6-53c2-968c-f230bd8b23bd",
+    "6d2c0450-d497-503a-a708-8fc1fc4e9caa",
+    "62b11496-4dc8-5eba-ab12-5d800c49bc1e",
+    "bbdc0a9b-c07b-5b4b-99a1-9c24a7db7535",
+    "8ee4e024-577c-5369-b2b6-16deb73d9d8a",
+    "eb1dc8cc-094f-562b-a5b5-6fae6be0061d",
+    "676f475f-47b9-583d-aac7-3ea6221e7d2b",
+    "d053a3f6-1ef2-5830-b48a-0eb00999fc86",
+    "97dc57c4-3d46-59e9-ae63-5ecd39d982e0"
+  ]
+}

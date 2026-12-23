@@ -1,0 +1,19 @@
+title: Detect Hidden PowerShell Execution with -nop -w hidden Flags
+id: e9473ce7-df70-5bd9-b6fe-de848ee27d1f
+status: experimental
+description: Detect execution of PowerShell with hidden window and no profile flags,
+  indicating potential stealth execution
+author: CTI-Detection-Engineering-Pipeline
+date: '2026-12-04'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  sel_hidden:
+    CommandLine|contains: hidden
+  sel_image:
+    Image|contains: powershell.exe
+  sel_nop:
+    CommandLine|contains: -nop
+  condition: sel_image and sel_nop and sel_hidden
+level: high

@@ -1,0 +1,35 @@
+{
+  "case_id": "pub_04_otrf_psh_httplistener",
+  "cohort": "PUBLIC_TELEMETRY",
+  "generation_eligible": true,
+  "replay_eligible": true,
+  "abstention_control": false,
+  "ground_truth_review_status": "PENDING_RESEARCHER_REVIEW",
+  "leakage_checks": {
+    "e_gen_e_eval_disjoint": true,
+    "ground_truth_absent_from_ticket_and_generation": true
+  },
+  "evaluability": {
+    "m2_selectable_predicates": 2,
+    "m3_selectable_predicates": 2,
+    "m2_m3_shared_input_verified": true,
+    "kg_opportunity": true,
+    "kg_opportunity_type": "ATTACK_TECHNIQUE_HYDRATION (T1059.001)",
+    "logsource_compatible": true,
+    "observed_telemetry_available": true,
+    "required_fields": [
+      "Image",
+      "QueryName"
+    ]
+  },
+  "counts": {
+    "generation_observations": 1,
+    "exact_repeat_positive": 0,
+    "unseen_positive_variant": 0,
+    "benign_negative": 0,
+    "unknown_or_boundary": 2
+  },
+  "limitations": [
+    "Single EventID=22 dns_query event in capture; 0 same-logsource benign DNS negatives in capture."
+  ]
+}

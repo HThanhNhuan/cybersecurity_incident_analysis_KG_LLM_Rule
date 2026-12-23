@@ -1,0 +1,51 @@
+{
+  "manifest_sha256": "e944ef14ed95d5ad160bedc54444bbaa3ec0d194d227cfe9314616328dc71127",
+  "methodology_version": "task03j_e2_brgdg_v1",
+  "request_sha256": "cf697078de08baf3533c949870db26a259afa058bd57b18528baa50ef1fecfa5",
+  "alias_map_sha256": "de558a25a239fb1f1ec9306dc71fed05f4b3005f428e2a10c8272370bacec25d",
+  "origin_key": "pub_02_otrf_netsh_firewall__M2_A",
+  "batch_id": "batch_02",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "runtime_config": {
+    "provider": "ollama_local",
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "tags_endpoint": "http://127.0.0.1:11434/api/tags",
+    "model": "gpt-oss:20b",
+    "pinned_model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "temperature": 0.0,
+    "num_gpu": 0,
+    "num_ctx": 16384,
+    "num_predict": 6144,
+    "http_timeout_seconds": 1800.0,
+    "retries": 0,
+    "fallback": false,
+    "automatic_repair": false
+  },
+  "transport_status": "OK",
+  "inference_latency_seconds": 259.344,
+  "prompt_eval_count": 4862,
+  "eval_count": 1524,
+  "done_reason": "stop",
+  "error": null,
+  "content": "{\"abstain\":false,\"abstention_or_partial_scope_reason\":\"\",\"alternative_claim_groups\":[],\"branch_local_required_claims\":[],\"detection_objective\":\"Detect execution of netsh.exe with command line containing firewall\",\"evidence_utilization_and_graph_citations\":{\"graph_evidence_aliases\":[],\"graph_evidence_used\":false,\"reference_utilization_summary\":\"Utilized references R01, R02, R03, R04 to support image and commandline detection.\"},\"global_required_claims\":[\"C10\"],\"identified_requirements\":[{\"modality\":\"GLOBAL_REQUIRED\",\"requirement_id\":\"REQ_01\",\"role\":\"ACTOR\",\"source_span\":\"netsh.exe\",\"observed_refs\":[\"obs-pub02_gen_01\"],\"reference_ids\":[\"R01\",\"R02\",\"R03\",\"R04\"]},{\"modality\":\"GLOBAL_REQUIRED\",\"requirement_id\":\"REQ_02\",\"role\":\"ACTION\",\"source_span\":\"firewall\",\"observed_refs\":[\"obs-pub02_gen_01\"],\"reference_ids\":[\"R01\",\"R02\",\"R03\",\"R04\"]}],\"predicate_groups\":[[\"C10\",\"C03\"],[\"C10\",\"C05\"],[\"C10\",\"C04\"]],\"reduced_scope_explicit\":false,\"requirement_coverage_claims\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C10\"]},{\"requirement_id\":\"REQ_02\",\"candidate_aliases\":[\"C03\",\"C05\",\"C04\"]}],\"requirement_to_candidate_mappings\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C10\"],\"mapping_rationale\":\"Image endswith netsh.exe\"},{\"requirement_id\":\"REQ_02\",\"candidate_aliases\":[\"C03\",\"C05\",\"C04\"],\"mapping_rationale\":\"CommandLine contains firewall\"}],\"selected_aliases\":[\"C10\",\"C03\",\"C05\",\"C04\"],\"unsupported_or_unresolved_requirements\":[]}",
+  "response_content_sha256": "a5069add6101944a7b46c488c1d3bb664bd2a013e40c05052483e2c5274c431f",
+  "raw_response": {
+    "model": "gpt-oss:20b",
+    "created_at": "2026-12-08T02:11:37.5293389Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"abstain\":false,\"abstention_or_partial_scope_reason\":\"\",\"alternative_claim_groups\":[],\"branch_local_required_claims\":[],\"detection_objective\":\"Detect execution of netsh.exe with command line containing firewall\",\"evidence_utilization_and_graph_citations\":{\"graph_evidence_aliases\":[],\"graph_evidence_used\":false,\"reference_utilization_summary\":\"Utilized references R01, R02, R03, R04 to support image and commandline detection.\"},\"global_required_claims\":[\"C10\"],\"identified_requirements\":[{\"modality\":\"GLOBAL_REQUIRED\",\"requirement_id\":\"REQ_01\",\"role\":\"ACTOR\",\"source_span\":\"netsh.exe\",\"observed_refs\":[\"obs-pub02_gen_01\"],\"reference_ids\":[\"R01\",\"R02\",\"R03\",\"R04\"]},{\"modality\":\"GLOBAL_REQUIRED\",\"requirement_id\":\"REQ_02\",\"role\":\"ACTION\",\"source_span\":\"firewall\",\"observed_refs\":[\"obs-pub02_gen_01\"],\"reference_ids\":[\"R01\",\"R02\",\"R03\",\"R04\"]}],\"predicate_groups\":[[\"C10\",\"C03\"],[\"C10\",\"C05\"],[\"C10\",\"C04\"]],\"reduced_scope_explicit\":false,\"requirement_coverage_claims\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C10\"]},{\"requirement_id\":\"REQ_02\",\"candidate_aliases\":[\"C03\",\"C05\",\"C04\"]}],\"requirement_to_candidate_mappings\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C10\"],\"mapping_rationale\":\"Image endswith netsh.exe\"},{\"requirement_id\":\"REQ_02\",\"candidate_aliases\":[\"C03\",\"C05\",\"C04\"],\"mapping_rationale\":\"CommandLine contains firewall\"}],\"selected_aliases\":[\"C10\",\"C03\",\"C05\",\"C04\"],\"unsupported_or_unresolved_requirements\":[]}",
+      "thinking": "We need to produce JSON with all required fields. We have two requirements: REQ_01 (ACTOR: netsh.exe image endswith) and REQ_02 (ACTION: commandline contains firewall). Both are GLOBAL_REQUIRED. Candidate mapping: REQ_01 -> C10, REQ_02 -> C03, C05, C04. We need to produce predicate_groups: must pair image and commandline within same observation. Observation obs-pub02_gen_01. We need at least one image alias (C10) and one commandline alias from set. So predicate_groups could be [[\"C10\",\"C03\"], [\"C10\",\"C05\"], [\"C10\",\"C04\"]]. But we might also include C01 etc but not needed. We need global_required_claims: C10 and C03/C05/C04? Actually global required claims must hold in every DNF branch. Since we have multiple branches, we need to include C10 as global required. For commandline, we have alternatives; but we can treat them as alternative groups? The requirement is that commandline contains firewall. We have multiple candidate aliases that satisfy. We can use alternative_claim_groups to express that. But requirement_to_candidate_mappings already lists candidates. For predicate_groups, we need to pair image and commandline. We can create one branch with C10 and C03, and alternative group for commandline? But DNF requires each branch is conjunction of predicates. We can have multiple branches each with C10 and one of the commandline candidates. That covers all alternatives. So global_required_claims: C10. Branch_local_required_claims: none. Alternative_claim_groups: maybe not needed because we already enumerated branches. But we could create alternative group for commandline. But spec says alternative_claim_groups only when explicit disjunctive intent is supported. We have explicit alternatives. But we can also just use multiple branches. It's simpler to not use alternative_claim_groups. So alternative_claim_groups empty.\n\nRequirement_coverage_claims: map each requirement to candidate aliases. For REQ_01: C10. For REQ_02: C03, C05, C04. Provide list.\n\nUnsupported_or_unresolved_requirements: none.\n\nReduced_scope_explicit: false because we cover all requirements exactly. We are not narrowing. We are using exact image and commandline. So false.\n\nDetection_objective: \"Detect execution of netsh.exe with command line containing firewall\". Provide concise.\n\nEvidence_utilization_and_graph_citations: graph_evidence_aliases empty, reference_utilization_summary: we used references R01, R02, R03, R04, etc. But we need to summarize. Provide string. graph_evidence_used false.\n\nAbstention_or_partial_scope_reason: empty.\n\nNow fill all fields.\n\nWe need identified_requirements list: each requirement with fields: requirement_id, role, source_span, observed_refs, reference_ids, modality. We have two requirements. source_span: from ticket description? The source_text_span for each is given in deterministic_requirement_hints: \"netsh.exe\" and \"firewall\". Use those. observed_refs: [\"obs-pub02_gen_01\"]. reference_ids: use reference_aliases that support each requirement. For REQ_01, references that mention netsh.exe: R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12. But we can list all? The requirement is supported by many. But we should list relevant ones. We can list R01, R02, R03, R04. For REQ_02, references that mention firewall: R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12. But maybe list R01, R02, R03, R04. Provide minimal.\n\nBut spec: reference_ids: authorized reference aliases (R01, R02, ...) or canonical evidence_ids from reference_guidance. We can list multiple. Provide array.\n\nModality: GLOBAL_REQUIRED.\n\nNow requirement_to_candidate_mappings: list two entries.\n\nselected_aliases: union of all aliases used in predicate_groups: C10, C03, C05, C04. But we might include all three commandline candidates. But we used all three in branches. So selected_aliases: [\"C10\",\"C03\",\"C05\",\"C04\"].\n\npredicate_groups: list of branches: [[\"C10\",\"C03\"], [\"C10\",\"C05\"], [\"C10\",\"C04\"]].\n\nglobal_required_claims: [\"C10\"].\n\nbranch_local_required_claims: none.\n\nalternative_claim_groups: empty.\n\nrequirement_coverage_claims: list two entries: REQ_01 -> [\"C10\"]; REQ_02 -> [\"C03\",\"C05\",\"C04\"].\n\nunsupported_or_unresolved_requirements: empty.\n\nreduced_scope_explicit: false.\n\ndetection_objective: \"Detect execution of netsh.exe with command line containing firewall\".\n\nevidence_utilization_and_graph_citations: graph_evidence_aliases: [], reference_utilization_summary: \"Utilized references R01, R02, R03, R04 to support image and commandline detection.\" graph_evidence_used: false.\n\nabstention_or_partial_scope_reason: \"\".\n\nNow produce JSON. Ensure all fields present."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 259329928800,
+    "load_duration": 3825800,
+    "prompt_eval_count": 4862,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 92024455000,
+    "eval_count": 1524,
+    "eval_duration": 167133683000
+  }
+}

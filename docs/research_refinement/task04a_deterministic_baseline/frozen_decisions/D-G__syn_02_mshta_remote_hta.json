@@ -1,0 +1,157 @@
+{
+  "config": "D-G",
+  "source_e2_config": "M3",
+  "case_id": "syn_02_mshta_remote_hta",
+  "case_role": "POSITIVE_CASE",
+  "logsource_category": "process_creation",
+  "decision_origin": "task04a_deterministic_v1",
+  "deterministic_selection_latency_s": 0.0,
+  "end_to_end_latency_s": 0.022819,
+  "decision": {
+    "abstain": false,
+    "identified_requirements": [],
+    "requirement_to_candidate_mappings": [],
+    "selected_aliases": [
+      "C02",
+      "C01",
+      "C04",
+      "C03"
+    ],
+    "predicate_groups": [
+      [
+        "C02",
+        "C01"
+      ],
+      [
+        "C04",
+        "C03"
+      ]
+    ],
+    "global_required_claims": [],
+    "branch_local_required_claims": [],
+    "alternative_claim_groups": [],
+    "requirement_coverage_claims": [
+      {
+        "requirement_id": "REQ_01",
+        "candidate_aliases": [
+          "C02",
+          "C04"
+        ]
+      }
+    ],
+    "unsupported_or_unresolved_requirements": [],
+    "reduced_scope_explicit": false,
+    "detection_objective": "Detect process_creation activity matching mshta.exe and .hta.",
+    "evidence_utilization_and_graph_citations": {
+      "graph_evidence_aliases": [],
+      "reference_utilization_summary": "",
+      "graph_evidence_used": false
+    },
+    "abstention_or_partial_scope_reason": ""
+  },
+  "decision_json": "{\n  \"abstain\": false,\n  \"identified_requirements\": [],\n  \"requirement_to_candidate_mappings\": [],\n  \"selected_aliases\": [\n    \"C02\",\n    \"C01\",\n    \"C04\",\n    \"C03\"\n  ],\n  \"predicate_groups\": [\n    [\n      \"C02\",\n      \"C01\"\n    ],\n    [\n      \"C04\",\n      \"C03\"\n    ]\n  ],\n  \"global_required_claims\": [],\n  \"branch_local_required_claims\": [],\n  \"alternative_claim_groups\": [],\n  \"requirement_coverage_claims\": [\n    {\n      \"requirement_id\": \"REQ_01\",\n      \"candidate_aliases\": [\n        \"C02\",\n        \"C04\"\n      ]\n    }\n  ],\n  \"unsupported_or_unresolved_requirements\": [],\n  \"reduced_scope_explicit\": false,\n  \"detection_objective\": \"Detect process_creation activity matching mshta.exe and .hta.\",\n  \"evidence_utilization_and_graph_citations\": {\n    \"graph_evidence_aliases\": [],\n    \"reference_utilization_summary\": \"\",\n    \"graph_evidence_used\": false\n  },\n  \"abstention_or_partial_scope_reason\": \"\"\n}",
+  "downstream_eval": {
+    "methodology_version": "task03j_e2_brgdg_v1",
+    "overall_status": "SUCCEEDED",
+    "terminal_outcome": "COMPILED_STRUCTURALLY_COVERED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_e2_brgdg_v1",
+      "c0_accepted": true,
+      "verified_structural_coverage": true,
+      "verified_evidence_support": true,
+      "original_incident_coverage": "EXTRACTED_HINTS_STRUCTURALLY_COVERED",
+      "generated_objective_consistency": "CONSISTENT",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_VERIFIED_COMPLETE",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01"
+      ],
+      "parent_path_only_requirement_ids": [],
+      "unresolved_model_requirement_ids": [],
+      "resolved_reference_ids": [],
+      "violations": [],
+      "scope_diagnostics": []
+    },
+    "final_spec_dict": {
+      "ticket_id": "syn_02_mshta_remote_hta",
+      "evidence_bundle_id": "task03je2_syn_02_mshta_remote_hta",
+      "title": "MSHTA Remote HTA Execution",
+      "detection_objective": "Detect process_creation activity matching mshta.exe and .hta.",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "can_0a7444ab0f",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\mshta.exe",
+          "evidence_ids": [
+            "obs-syn02_gen_01",
+            "relationship--d4e67bb3-dcb2-4427-a48e-d8b4bcc35afa"
+          ]
+        },
+        {
+          "selection_id": "can_a108add753",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": ".hta",
+          "evidence_ids": [
+            "obs-syn02_gen_01",
+            "f0d0aab9-9f2a-5b7f-9109-f7f487344cf9"
+          ]
+        },
+        {
+          "selection_id": "can_e776ea69a6",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\mshta.exe",
+          "evidence_ids": [
+            "obs-syn02_gen_02",
+            "relationship--d4e67bb3-dcb2-4427-a48e-d8b4bcc35afa"
+          ]
+        },
+        {
+          "selection_id": "can_30e00f12b9",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": ".hta",
+          "evidence_ids": [
+            "obs-syn02_gen_02",
+            "f0d0aab9-9f2a-5b7f-9109-f7f487344cf9"
+          ]
+        }
+      ],
+      "condition": "(can_0a7444ab0f and can_a108add753) or (can_30e00f12b9 and can_e776ea69a6)",
+      "evidence_ids": [
+        "f0d0aab9-9f2a-5b7f-9109-f7f487344cf9",
+        "obs-syn02_gen_01",
+        "obs-syn02_gen_02",
+        "relationship--d4e67bb3-dcb2-4427-a48e-d8b4bcc35afa"
+      ],
+      "validated_confidence": 1.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ],
+      "validation_status": "VERIFIED"
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [],
+    "generated_objective": "Detect process_creation activity matching mshta.exe and .hta."
+  },
+  "frozen_yaml_path": "docs\\research_refinement\\task04a_deterministic_baseline\\frozen_decisions\\D-G__syn_02_mshta_remote_hta.yml",
+  "frozen_yaml_sha256": "d89e4c6d26697216f1c9d72a05a49c9b38a03f4570662a8e7cea1ee3d45c0018"
+}

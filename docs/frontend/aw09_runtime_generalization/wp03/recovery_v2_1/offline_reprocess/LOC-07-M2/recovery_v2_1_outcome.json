@@ -1,0 +1,129 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "1a958cd19e32983c7c799e35a47471d7592ff3403c706fe69569a8c398f368a5",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'command_line' incompatible with 'process_creation'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Unsupported ATT&CK technique ID 'T1027.001': not grounded in ticket or evidence bundle.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "attempted_repairs": [
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "command_line"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "DROP_UNGROUNDED_ATTACK_TECHNIQUE",
+      "target": "attack_techniques",
+      "before": [
+        "T1027.001"
+      ],
+      "after": [],
+      "basis": "attack_id not in authoritative grounding"
+    }
+  ],
+  "rejected_repairs": [],
+  "rolled_back_repairs": [],
+  "repairs": [
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "command_line"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "DROP_UNGROUNDED_ATTACK_TECHNIQUE",
+      "target": "attack_techniques",
+      "before": [
+        "T1027.001"
+      ],
+      "after": [],
+      "basis": "attack_id not in authoritative grounding"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "b10ab30258b35a9ca2acd7d6cc875508bc1d6254cc2813897bc08a72bf84d209",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'command_line' incompatible with 'process_creation'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ],
+    "incident_applicable": false
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-LIVE-NEG-001",
+    "evidence_bundle_id": "c0163396407b92f2df93ca6450383d04",
+    "title": "Binary Padding Process Creation Detection",
+    "detection_objective": "Identify processes launched from binaries that have been modified via binary padding to obfuscate malicious code.",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "286b813e-77c0-571f-b413-04980f3d786b"
+      ]
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "command_line",
+        "operator": "contains",
+        "value": "padded",
+        "evidence_ids": [
+          "286b813e-77c0-571f-b413-04980f3d786b"
+        ],
+        "rationale": "Binary padding may alter the binary in a way that the command line includes references to padding operations."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1",
+    "rationale": "Evidence indicates that binary padding is a technique used to obfuscate malware binaries. By detecting processes whose command lines contain indicators of padding, the rule seeks to flag potentially malicious binaries that have been altered in this manner.",
+    "evidence_ids": [
+      "286b813e-77c0-571f-b413-04980f3d786b"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.6,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "Binary padding may not alter the command line, leading to false negatives when the padding is applied without command line indicators."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

@@ -1,0 +1,15 @@
+title: Registry Run Key Persistence via PowerShell
+id: 24b0a2cd-02fc-5431-b5fd-05af69451928
+status: experimental
+description: T1547.001
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: registry_event
+  product: windows
+detection:
+  pred_9f941bb728ba:
+    Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+  pred_af7dd6adc323:
+    TargetObject: HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\Updater
+  condition: pred_9f941bb728ba and pred_af7dd6adc323
+level: informational

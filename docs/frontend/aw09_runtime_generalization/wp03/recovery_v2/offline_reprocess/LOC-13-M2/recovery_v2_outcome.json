@@ -1,0 +1,142 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "e1c1a9662fc878f6af4b0f76e361da540baad30beadf8899d6d749cca80ef3c7",
+    "c0_accepted": false,
+    "c0_status": "UNSUPPORTED",
+    "c0_violations": [
+      {
+        "code": "CITED_EVIDENCE_NOT_ADMITTED",
+        "selection_id": "sel_1",
+        "reason": "Cited evidence missing or not admitted."
+      }
+    ],
+    "spec_validator_status": "REJECTED",
+    "spec_validator_messages": [
+      "Unknown evidence ID '4918daa9' cited in specification: not present in evidence bundle.",
+      "Unknown evidence ID '7f93a1e6' cited in specification: not present in evidence bundle.",
+      "Unknown evidence ID '8a4e7f34' cited in specification: not present in evidence bundle.",
+      "Unknown evidence ID '90e61e9a' cited in specification: not present in evidence bundle.",
+      "Unknown evidence ID '99b1a5d3' cited in specification: not present in evidence bundle.",
+      "Unknown evidence ID 'bef043fd' cited in specification: not present in evidence bundle.",
+      "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['4918daa9', '7f93a1e6', '8a4e7f34', '90e61e9a', '99b1a5d3', 'bef043fd']).",
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source.",
+      "Claim support mismatch: selector 'sel_1' for process field 'CommandLine' cites evidence ['90e61e9a', 'bef043fd', '7f93a1e6'] lacking process or command execution claim support."
+    ]
+  },
+  "repairs": [
+    {
+      "type": "DROP_UNKNOWN_CITATION",
+      "target": "sel_1",
+      "before": [
+        "90e61e9a",
+        "bef043fd",
+        "7f93a1e6"
+      ],
+      "after": [],
+      "basis": "evidence_id absent from context bundle"
+    },
+    {
+      "type": "DROP_UNKNOWN_CITATION",
+      "target": "T1105",
+      "before": [
+        "8a4e7f34",
+        "99b1a5d3",
+        "4918daa9"
+      ],
+      "after": [],
+      "basis": "evidence_id absent from context bundle"
+    },
+    {
+      "type": "DROP_UNKNOWN_CITATION",
+      "target": "log_source",
+      "before": [
+        "90e61e9a",
+        "bef043fd",
+        "7f93a1e6"
+      ],
+      "after": [],
+      "basis": "evidence_id absent from context bundle"
+    },
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "CommandLine"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "75a1fac07b9666d1ae5209fb952c865f8910a08d085018673e2db2a3a278e5b7",
+    "c0_accepted": false,
+    "c0_status": "UNSUPPORTED",
+    "c0_violations": [
+      {
+        "code": "CITED_EVIDENCE_NOT_ADMITTED",
+        "selection_id": "sel_1",
+        "reason": "Cited evidence missing or not admitted."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source.",
+      "Selection condition 'sel_1' lacks supporting evidence citations."
+    ]
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-LIVE-E2E-003",
+    "evidence_bundle_id": "49000cb2198ab070aacec8f22a1b80c7",
+    "title": "Ingress Tool Transfer via Certutil URLCache Detection",
+    "detection_objective": "Detect adversary use of certutil.exe with -urlcache and -split flags to download malicious payloads from external C2 infrastructure",
+    "attack_techniques": [
+      {
+        "attack_id": "T1105",
+        "technique_name": "Ingress Tool Transfer",
+        "subtechnique": false,
+        "parent_technique_id": null,
+        "evidence_ids": [],
+        "revoked": false,
+        "deprecated": false
+      }
+    ],
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": []
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "CommandLine",
+        "operator": "regex",
+        "value": "certutil.*-urlcache.*-split",
+        "evidence_ids": [],
+        "rationale": "Matches certutil executions using the URLCache download mechanism with split data transfer."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1",
+    "rationale": "The rule looks for process creation events on Windows where the command line contains the certutil utility along with the -urlcache and -split options, indicating a potential inbound download of a second\u2011stage payload. This behavior is a direct implementation of MITRE ATT&CK technique T1105 (Ingress Tool Transfer). The selected evidence IDs validate the use of certutil and the specific flags, and the detection aligns with known adversary behavior described in the ticket.",
+    "evidence_ids": [],
+    "confidence": 0.0,
+    "model_confidence": 0.8,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "Adversaries may obfuscate command lines or use alternative download utilities, which would bypass this rule."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

@@ -1,0 +1,128 @@
+{
+  "metadata": {
+    "generated_at": "2026-10-04T18:22:26.321791+00:00",
+    "milestone": "ENTITY_RESOLUTION_AND_CROSS_SOURCE_CORRELATION_V1.1_HARDENING",
+    "evaluator": "EntityResolutionService & CrossSourceCorrelationService",
+    "baseline_hash": "41d86c90387ca3a93ad730f09e3e056125e4edbcfd1d9727cc1505d3767e8601"
+  },
+  "experiment_scope": {
+    "digitalside_file_limit": 100,
+    "digitalside_is_full_corpus": false,
+    "scope_description": "Current experimental evidence catalog utilizing first 100 DigitalSide feed sample files"
+  },
+  "summary_metrics": {
+    "total_evidence_records": 11581,
+    "total_evidence_entity_refs": 6879,
+    "total_canonical_entities": 4195,
+    "merge_operation_count": 2684,
+    "deterministic_merge_operations": 2476,
+    "strong_merge_operations": 208,
+    "correlated_canonical_entity_count": 1875,
+    "resulting_canonical_cluster_count": 1875,
+    "candidate_entity_relation_count": 25369,
+    "unresolved_single_source_count": 2320,
+    "cross_source_entity_agreement_count": 202,
+    "cross_source_entity_agreement_note": "Entity agreement across distinct dataset/source domains. This does not imply source independence.",
+    "representation_duplicate_pair_count": 1614,
+    "representation_duplicate_cluster_count": 1500,
+    "unsupported_ontology_cases": {}
+  },
+  "cross_source_overlap": {
+    "cti_realm_and_mitre_attack": 202,
+    "cti_realm_and_digitalside": 0,
+    "mitre_attack_and_digitalside": 0,
+    "cti_realm_and_mitre_attack_and_digitalside": 0,
+    "cti_mitre_shared_techniques": 80,
+    "cti_mitre_shared_threat_entities": 122
+  },
+  "breakdown_by_strength": {
+    "NONE": 2320,
+    "STRONG": 57,
+    "DETERMINISTIC": 1818
+  },
+  "breakdown_by_entity_type": {
+    "url": 362,
+    "domain": 459,
+    "ipv4": 94,
+    "sha256": 389,
+    "md5": 414,
+    "cve": 3,
+    "attack_technique": 723,
+    "threat_actor": 459,
+    "tool": 95,
+    "malware": 733,
+    "attack_tactic": 15,
+    "sha1": 393,
+    "campaign": 56
+  },
+  "digital_side_accounting": {
+    "csv_misp_deterministic_duplicates": 1614,
+    "misp_stix2_strong_linkages": 63,
+    "csv_stix2_strong_linkages": 63
+  },
+  "candidate_explosion_audit": {
+    "basis_category_distribution": {
+      "multiword_token_overlap": 25350,
+      "version_variant_overlap": 4,
+      "wiper_pattern": 15
+    },
+    "involved_entity_count": 343,
+    "degree_statistics": {
+      "min_degree": 1,
+      "median_degree": 223,
+      "mean_degree": 147.92,
+      "max_degree": 230
+    }
+  },
+  "exemplary_cases": {
+    "correct_merges": [
+      {
+        "case": "Sandworm MITRE Alias Strong Resolution",
+        "description": "CTI entity 'Sandworm' resolved authoritatively to MITRE ATT&CK canonical entity 'Sandworm Team' (G0034) via STIX alias registry",
+        "strength": "STRONG",
+        "basis": "authoritative_mitre_alias"
+      },
+      {
+        "case": "TeamTNT Threat Actor Strong Resolution",
+        "description": "Multiple CTI report occurrences of 'TeamTNT' resolved into a unified canonical threat actor entity",
+        "strength": "STRONG",
+        "basis": "exact_normalized_canonical_name"
+      },
+      {
+        "case": "CVE-2021-25742 Deterministic Merge",
+        "description": "Variant spellings and occurrences of CVE-2021-25742 merged deterministically",
+        "strength": "DETERMINISTIC",
+        "basis": "exact_cve"
+      },
+      {
+        "case": "ATT&CK Technique T1059.001 Deterministic Merge",
+        "description": "Narrative CTI claims merged deterministically with authoritative MITRE reference knowledge",
+        "strength": "DETERMINISTIC",
+        "basis": "exact_attack_external_id"
+      },
+      {
+        "case": "DigitalSide CSV-MISP Deterministic Duplicate",
+        "description": "CSV row and MISP attribute sharing attribute UUID merged deterministically without duplicate counting",
+        "strength": "DETERMINISTIC",
+        "basis": "digitalside_csv_misp_shared_uuid"
+      }
+    ],
+    "deliberately_not_merged": [
+      {
+        "case": "Industroyer vs Industroyer2 Variant Separation",
+        "description": "Separate malware generations kept as distinct CanonicalEntities; linked only as CANDIDATE",
+        "reason": "Different malware variants; auto-merge suppressed"
+      },
+      {
+        "case": "Administrative Tool vs Threat Malware Separation",
+        "description": "Dual-use tool 'curl' kept strictly isolated from any malware references",
+        "reason": "Strict type safety: tool != malware"
+      },
+      {
+        "case": "CaddyWiper vs Awfulshred Wiper Separation",
+        "description": "Related destructive wipers co-occurring in report 32 kept as distinct entities",
+        "reason": "Different malware families; flagged as candidate relationship only"
+      }
+    ]
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "case_id": "case_03_c2_network_connection",
+  "rule_id": "f8e70299-37c4-51c7-b2bd-706858d449f4",
+  "evaluation_status": "PARTIALLY_EVALUATED",
+  "leakage_status": "UNRESOLVED",
+  "confusion_matrix": {
+    "tp": 2,
+    "fp": 0,
+    "tn": 2,
+    "fn": 0
+  },
+  "metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "false_positive_rate": 0.0,
+    "specificity": 1.0,
+    "accuracy": 1.0,
+    "support_attack": 2,
+    "support_benign": 2,
+    "evaluated_event_count": 4,
+    "skipped_event_count": 0,
+    "errored_event_count": 0,
+    "unknown_label_count": 0
+  },
+  "predictions": [
+    {
+      "event_id": "bm_c2_att_01",
+      "predicted_positive": true,
+      "ground_truth_label": "ATTACK",
+      "matched_predicates": [
+        "sel_dst_ip",
+        "sel_dst_port"
+      ],
+      "classification": "TP"
+    },
+    {
+      "event_id": "bm_c2_att_02",
+      "predicted_positive": true,
+      "ground_truth_label": "ATTACK",
+      "matched_predicates": [
+        "sel_dst_ip",
+        "sel_dst_port"
+      ],
+      "classification": "TP"
+    },
+    {
+      "event_id": "bm_c2_ben_01",
+      "predicted_positive": false,
+      "ground_truth_label": "BENIGN",
+      "matched_predicates": [
+        "sel_dst_port"
+      ],
+      "classification": "TN"
+    },
+    {
+      "event_id": "bm_c2_ben_02",
+      "predicted_positive": false,
+      "ground_truth_label": "BENIGN",
+      "matched_predicates": [],
+      "classification": "TN"
+    }
+  ],
+  "baselines": [
+    {
+      "baseline_id": "BASELINE_A_MINIMAL_IOC",
+      "baseline_name": "Direct C2 IP Match",
+      "description": "Matches destination IP 198.51.100.25 without port filtering.",
+      "status": "EVALUATED",
+      "metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "accuracy": 1.0,
+        "support_attack": 2,
+        "support_benign": 2,
+        "evaluated_event_count": 4,
+        "skipped_event_count": 0,
+        "errored_event_count": 0,
+        "unknown_label_count": 0
+      },
+      "confusion_matrix": {
+        "tp": 2,
+        "fp": 0,
+        "tn": 2,
+        "fn": 0
+      },
+      "comparison_notes": "Direct IP matching detects all connections to the C2 address across all ports."
+    },
+    {
+      "baseline_id": "BASELINE_B_UNGROUNDED_TICKET",
+      "baseline_name": "Ticket Endpoint Match (IP:Port)",
+      "description": "Matches destination IP 198.51.100.25 and port 443.",
+      "status": "EVALUATED",
+      "metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "accuracy": 1.0,
+        "support_attack": 2,
+        "support_benign": 2,
+        "evaluated_event_count": 4,
+        "skipped_event_count": 0,
+        "errored_event_count": 0,
+        "unknown_label_count": 0
+      },
+      "confusion_matrix": {
+        "tp": 2,
+        "fp": 0,
+        "tn": 2,
+        "fn": 0
+      },
+      "comparison_notes": "Matches the full pipeline rule exactly for this concrete indicator case."
+    },
+    {
+      "baseline_id": "BASELINE_C_SIGMAHQ",
+      "baseline_name": "SigmaHQ Reference Heuristic",
+      "description": "Static SigmaHQ rule for specific ephemeral adversary C2 IP; community SigmaHQ does not maintain static rules for ephemeral adversary IPs.",
+      "status": "REFERENCE_RULE_NOT_AVAILABLE",
+      "metrics": null,
+      "confusion_matrix": null,
+      "comparison_notes": "SigmaHQ does not maintain static rules for transient adversary IP addresses; dynamic threat feed integration is standard."
+    }
+  ],
+  "ablations": [
+    {
+      "ablation_id": "A0_FULL_SYSTEM",
+      "ablation_name": "Full System Pipeline",
+      "status": "EVALUATED",
+      "delta_precision": 0.0,
+      "delta_recall": 0.0,
+      "delta_f1": 0.0,
+      "notes": "Frozen reference pipeline: Multi-Source CTI + Retrieval + KG Expansion + Evidence Fusion + Grounded Compiler."
+    },
+    {
+      "ablation_id": "A1_NO_KG",
+      "ablation_name": "Ablation: No Knowledge Graph Traversal",
+      "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+      "delta_precision": null,
+      "delta_recall": null,
+      "delta_f1": null,
+      "notes": "Concrete network observable (198.51.100.25:443) originates directly from DigitalSide IOC feed. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+    },
+    {
+      "ablation_id": "A2_NO_EVIDENCE_FUSION",
+      "ablation_name": "Ablation: No Evidence Fusion Layer",
+      "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+      "delta_precision": null,
+      "delta_recall": null,
+      "delta_f1": null,
+      "notes": "Evidence fusion verified IP confidence (1.0). Omitting fusion leaves confidence uncalibrated. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+    },
+    {
+      "ablation_id": "A3_SINGLE_SOURCE_CTI",
+      "ablation_name": "Ablation: Single-Source CTI (MITRE ATT&CK Only)",
+      "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+      "delta_precision": null,
+      "delta_recall": null,
+      "delta_f1": null,
+      "notes": "ATT&CK contains no concrete network IOCs. Omitting DigitalSide would remove the concrete IOC used by the current rule. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+    },
+    {
+      "ablation_id": "A4_NO_MULTISOURCE_ENRICHMENT",
+      "ablation_name": "Ablation: No Multi-Source Enrichment",
+      "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+      "delta_precision": null,
+      "delta_recall": null,
+      "delta_f1": null,
+      "notes": "Single-feed network IOC without secondary threat validation. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+    }
+  ],
+  "source_contributions": [
+    {
+      "selection_id": "sel_ip",
+      "field": "DestinationIp",
+      "operator": "equals",
+      "value": "198.51.100.25",
+      "source_evidence_ids": [
+        "ev_ip_002"
+      ],
+      "source_dataset": "DIGITALSIDE_IOC",
+      "contribution_category": "CONCRETE_IOC",
+      "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+      "survives_ablation": null,
+      "performance_impact": "[Hypothesized / Architectural] Indispensable indicator for network egress detection; cannot be inferred from generic ATT&CK."
+    },
+    {
+      "selection_id": "sel_port",
+      "field": "DestinationPort",
+      "operator": "equals",
+      "value": 443,
+      "source_evidence_ids": [
+        "ev_ip_002"
+      ],
+      "source_dataset": "DIGITALSIDE_IOC",
+      "contribution_category": "CONCRETE_IOC",
+      "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+      "survives_ablation": null,
+      "performance_impact": "[Hypothesized / Architectural] Constrains match to HTTPS egress channel."
+    },
+    {
+      "selection_id": "meta_technique",
+      "field": "attack_id",
+      "operator": "equals",
+      "value": "T1071.001",
+      "source_evidence_ids": [
+        "ev_ip_002"
+      ],
+      "source_dataset": "MITRE_ATTACK",
+      "contribution_category": "TECHNIQUE_METADATA",
+      "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+      "survives_ablation": null,
+      "performance_impact": "[Hypothesized / Architectural] Categorizes traffic as Application Layer Web Protocol C2."
+    }
+  ],
+  "reference_answer_comparison": {
+    "case_id": "case_03_c2_network_connection",
+    "reference_scenario_available": false,
+    "reference_status": "NOT_AVAILABLE",
+    "reference_technique_match": null,
+    "mitre_technique_expected": null,
+    "mitre_technique_generated": "T1071.001",
+    "matched_items": [],
+    "missing_items": [],
+    "expected_item_count": 0,
+    "matched_item_count": 0,
+    "behavioral_predicate_overlap": [],
+    "structured_alignment_score": null,
+    "leakage_boundary_status": "UNRESOLVED",
+    "leakage_boundary_verified": null,
+    "notes": "Case 03 was compiled from DigitalSide IOC feed entry; CTI-REALM benchmark contains no matching network IOC scenario."
+  },
+  "limitations": [
+    "HISTORICAL_LEAKAGE_STATUS_UNRESOLVED: Evaluated for diagnostic benchmarking; semantic exposure cannot be fully ruled out due to incomplete historical generation context.",
+    "Evaluated on controlled network testbed; empirical telemetry devicenetworkevents.jsonl absent from repository cache."
+  ]
+}

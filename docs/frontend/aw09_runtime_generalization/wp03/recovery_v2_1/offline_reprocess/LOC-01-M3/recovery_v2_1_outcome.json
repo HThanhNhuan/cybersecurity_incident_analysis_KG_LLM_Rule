@@ -1,0 +1,221 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "3f08bcd0365609db88c57cf7ca9e56438b6e7a9c2ff0e59d7022f475134a8da5",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'image' incompatible with 'sysmon'."
+      },
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_2",
+        "reason": "Field 'process_command_line' incompatible with 'sysmon'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['2f5be6ef-0ef2-5e94-9db9-ea3243e282c6']).",
+      "Required field 'process_command_line' is not grounded in authoritative context required_fields: ['CommandLine', 'DestinationIp', 'EventID', 'GrantedAccess', 'Image', 'ParentCommandLine', 'ParentImage', 'QueryName', 'SourceIp', 'TargetFilename', 'TargetObject'].",
+      "Selection condition 'sel_2' references unknown telemetry field 'process_command_line'. Allowed fields: ['CommandLine', 'DestinationIp', 'EventID', 'GrantedAccess', 'Image', 'ParentCommandLine', 'ParentImage', 'QueryName', 'SourceIp', 'TargetFilename', 'TargetObject'].",
+      "Unsupported log source category 'sysmon': not grounded in detection context ['dns_query', 'registry_event', 'process_creation', 'network_connection', 'file_event', 'process_access'].",
+      "Claim support mismatch: selector 'sel_1' for process field 'image' cites evidence ['2f5be6ef-0ef2-5e94-9db9-ea3243e282c6'] lacking process or command execution claim support."
+    ]
+  },
+  "attempted_repairs": [
+    {
+      "type": "CANONICALIZE_FIELD_ALIAS",
+      "target": "sel_1",
+      "before": "image",
+      "after": "Image",
+      "basis": "unambiguous Sigma field in context-supported category 'sysmon'"
+    },
+    {
+      "type": "CANONICALIZE_FIELD_ALIAS",
+      "target": "sel_2",
+      "before": "process_command_line",
+      "after": "CommandLine",
+      "basis": "unambiguous Sigma field in context-supported category 'sysmon'"
+    },
+    {
+      "type": "CANONICALIZE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "image",
+        "process_command_line"
+      ],
+      "after": [
+        "Image",
+        "CommandLine"
+      ],
+      "basis": "canonical Sigma fields for 'sysmon'"
+    },
+    {
+      "type": "REASSIGN_CITATION_LEXICAL",
+      "target": "sel_1",
+      "before": [
+        "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6"
+      ],
+      "after": [
+        "e799d6a0-51f4-5035-b308-32afa80cb86c"
+      ],
+      "basis": "predicate value token present in evidence text (independent lexical check)"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "e799d6a0-51f4-5035-b308-32afa80cb86c",
+        "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "rejected_repairs": [],
+  "rolled_back_repairs": [
+    {
+      "type": "REASSIGN_CITATION_LEXICAL",
+      "target": "sel_1",
+      "before": [
+        "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6"
+      ],
+      "after": [
+        "e799d6a0-51f4-5035-b308-32afa80cb86c"
+      ],
+      "basis": "predicate value token present in evidence text (independent lexical check)"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "e799d6a0-51f4-5035-b308-32afa80cb86c",
+        "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6"
+      ],
+      "basis": "set union of component citations"
+    },
+    {
+      "type": "ROLLBACK_SEMANTIC_PRESERVATION_GUARD",
+      "target": "selection_conditions/filters/citations",
+      "basis": "partial predicate deletion, broadening, or lexical citation reassignment blocked"
+    }
+  ],
+  "repairs": [
+    {
+      "type": "CANONICALIZE_FIELD_ALIAS",
+      "target": "sel_1",
+      "before": "image",
+      "after": "Image",
+      "basis": "unambiguous Sigma field in context-supported category 'sysmon'"
+    },
+    {
+      "type": "CANONICALIZE_FIELD_ALIAS",
+      "target": "sel_2",
+      "before": "process_command_line",
+      "after": "CommandLine",
+      "basis": "unambiguous Sigma field in context-supported category 'sysmon'"
+    },
+    {
+      "type": "CANONICALIZE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "image",
+        "process_command_line"
+      ],
+      "after": [
+        "Image",
+        "CommandLine"
+      ],
+      "basis": "canonical Sigma fields for 'sysmon'"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "34474c09f80f84ce7ecdb7b0f016b002d913a830e5196ad867e16b33492235d9",
+    "c0_accepted": false,
+    "c0_status": "UNSUPPORTED",
+    "c0_violations": [
+      {
+        "code": "NO_ATOMIC_PREDICATE_SUPPORT",
+        "selection_id": "sel_1",
+        "reason": "No atomic 'Image equals powershell.exe' predicate in cited evidence."
+      },
+      {
+        "code": "NO_ATOMIC_PREDICATE_SUPPORT",
+        "selection_id": "sel_2",
+        "reason": "No atomic 'CommandLine contains enc' predicate in cited evidence."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['2f5be6ef-0ef2-5e94-9db9-ea3243e282c6']).",
+      "Unsupported log source category 'sysmon': not grounded in detection context ['dns_query', 'registry_event', 'process_creation', 'network_connection', 'file_event', 'process_access'].",
+      "Claim support mismatch: selector 'sel_1' for process field 'Image' cites evidence ['2f5be6ef-0ef2-5e94-9db9-ea3243e282c6'] lacking process or command execution claim support.",
+      "Claim support mismatch: selector 'sel_2' for process field 'CommandLine' cites evidence ['2f5be6ef-0ef2-5e94-9db9-ea3243e282c6'] lacking process or command execution claim support."
+    ],
+    "incident_applicable": false
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TKT-8841",
+    "evidence_bundle_id": "631a96e375ef7b16b913de63231b4704",
+    "title": "Detect Suspicious Encoded PowerShell Process Dumping Credentials",
+    "detection_objective": "Detect potentially malicious credential dumping via encoded PowerShell commands",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "sysmon",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6"
+      ]
+    },
+    "required_fields": [
+      "Image",
+      "CommandLine"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "Image",
+        "operator": "equals",
+        "value": "powershell.exe",
+        "evidence_ids": [
+          "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6"
+        ],
+        "rationale": "Identify PowerShell process executions."
+      },
+      {
+        "selection_id": "sel_2",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "enc ",
+        "evidence_ids": [
+          "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6"
+        ],
+        "rationale": "Detect encoded command lines typical of malicious scripts."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1 and sel_2",
+    "rationale": "Evidence 2f5be6ef-0ef2-5e94-9db9-ea3243e282c6 describes Sysmon detection of suspicious PowerShell execution after credential file access. The ticket reports an encoded PowerShell command attempting to invoke Mimikatz for LSASS dumping, matching the selection criteria. Evidence c2c35ea3-1109-582d-90e7-19bf88bc7cd9 supports the overarching technique T1213.006.",
+    "evidence_ids": [],
+    "confidence": 0.0,
+    "model_confidence": null,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May miss legitimate encoded PowerShell scripts.",
+      "False positives possible from benign PowerShell usage."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

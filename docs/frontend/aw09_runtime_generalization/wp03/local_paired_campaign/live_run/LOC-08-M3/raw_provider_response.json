@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 367.426,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-08-M3\\raw_ollama_http_response.json",
+  "raw_content": "{\"title\":\"Outbound Network Connection Detection\",\"detection_objective\":\"Detect suspicious outbound network connections from a host\",\"log_source\":{\"category\":\"network\",\"product\":null,\"service\":null,\"dataset\":null,\"source_evidence_ids\":[\"4cf697f1-1787-5da9-930e-006dd8c7c546\",\"2e22fbb4-e417-5c05-b396-b9c65d2d6283\"]},\"rationale\":\"A rule that watches for outbound connections to the IP 192.168.1.50 on port 4444 allows operators to quickly spot potentially malicious activity consistent with early-stage C2 communications. The detection leverages evidence describing initial outbound connections to a C2 host and the general behavior of network connection creation.\",\"required_fields\":[\"destination_ip\",\"destination_port\"],\"selection_conditions\":[{\"selection_id\":\"sel_1\",\"field\":\"destination_ip\",\"value\":\"192.168.1.50\",\"evidence_ids\":[\"4cf697f1-1787-5da9-930e-006dd8c7c546\",\"2e22fbb4-e417-5c05-b396-b9c65d2d6283\"],\"operator\":\"equals\",\"rationale\":\"Matches the suspicious destination IP noted in the incident\"}],\"filters\":[],\"condition\":\"sel_1\",\"evidence_ids\":[\"4cf697f1-1787-5da9-930e-006dd8c7c546\",\"2e22fbb4-e417-5c05-b396-b9c65d2d6283\"],\"model_confidence\":0.7,\"limitations\":[\"May generate false positives on legitimate outbound traffic to trusted hosts\"]}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 3220,
+  "eval_count": 2922,
+  "load_duration_ns": 2608900,
+  "prompt_eval_duration_ns": 43510479000,
+  "eval_duration_ns": 323812626000,
+  "total_duration_ns": 367422400700,
+  "generation_tokens_per_second": 9.0237
+}

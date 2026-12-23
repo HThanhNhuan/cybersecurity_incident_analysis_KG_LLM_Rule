@@ -1,0 +1,137 @@
+{
+  "config": "D-G",
+  "source_e2_config": "M3",
+  "case_id": "syn_07_startup_folder_drop",
+  "case_role": "POSITIVE_CASE",
+  "logsource_category": "file_event",
+  "decision_origin": "task04a_deterministic_v1",
+  "deterministic_selection_latency_s": 0.0,
+  "end_to_end_latency_s": 0.001161,
+  "decision": {
+    "abstain": false,
+    "identified_requirements": [],
+    "requirement_to_candidate_mappings": [],
+    "selected_aliases": [
+      "C04",
+      "C02"
+    ],
+    "predicate_groups": [
+      [
+        "C04",
+        "C02"
+      ]
+    ],
+    "global_required_claims": [
+      "C04",
+      "C02"
+    ],
+    "branch_local_required_claims": [],
+    "alternative_claim_groups": [],
+    "requirement_coverage_claims": [
+      {
+        "requirement_id": "REQ_01",
+        "candidate_aliases": [
+          "C04"
+        ]
+      }
+    ],
+    "unsupported_or_unresolved_requirements": [],
+    "reduced_scope_explicit": false,
+    "detection_objective": "Detect file_event activity matching \\Start Menu\\Programs\\Startup\\ and powershell.exe.",
+    "evidence_utilization_and_graph_citations": {
+      "graph_evidence_aliases": [],
+      "reference_utilization_summary": "",
+      "graph_evidence_used": false
+    },
+    "abstention_or_partial_scope_reason": ""
+  },
+  "decision_json": "{\n  \"abstain\": false,\n  \"identified_requirements\": [],\n  \"requirement_to_candidate_mappings\": [],\n  \"selected_aliases\": [\n    \"C04\",\n    \"C02\"\n  ],\n  \"predicate_groups\": [\n    [\n      \"C04\",\n      \"C02\"\n    ]\n  ],\n  \"global_required_claims\": [\n    \"C04\",\n    \"C02\"\n  ],\n  \"branch_local_required_claims\": [],\n  \"alternative_claim_groups\": [],\n  \"requirement_coverage_claims\": [\n    {\n      \"requirement_id\": \"REQ_01\",\n      \"candidate_aliases\": [\n        \"C04\"\n      ]\n    }\n  ],\n  \"unsupported_or_unresolved_requirements\": [],\n  \"reduced_scope_explicit\": false,\n  \"detection_objective\": \"Detect file_event activity matching \\\\Start Menu\\\\Programs\\\\Startup\\\\ and powershell.exe.\",\n  \"evidence_utilization_and_graph_citations\": {\n    \"graph_evidence_aliases\": [],\n    \"reference_utilization_summary\": \"\",\n    \"graph_evidence_used\": false\n  },\n  \"abstention_or_partial_scope_reason\": \"\"\n}",
+  "downstream_eval": {
+    "methodology_version": "task03j_e2_brgdg_v1",
+    "overall_status": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "terminal_outcome": "BEHAVIORAL_REJECTION",
+    "failure_category": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_e2_brgdg_v1",
+      "c0_accepted": true,
+      "verified_structural_coverage": false,
+      "verified_evidence_support": false,
+      "original_incident_coverage": "PARTIAL_REDUCED_SCOPE",
+      "generated_objective_consistency": "UNRESOLVED_OR_OVERCLAIM_DETECTED",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_PENDING_REVIEW",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01"
+      ],
+      "parent_path_only_requirement_ids": [],
+      "unresolved_model_requirement_ids": [],
+      "resolved_reference_ids": [],
+      "violations": [
+        "OBJECTIVE_OVERCLAIM:['\\\\Start Menu\\\\Programs\\\\Startup\\\\ and powershell.exe']"
+      ],
+      "scope_diagnostics": [
+        "OBJECTIVE_CLAIMS_UNSELECTED_OR_PARTIAL_FLAG"
+      ]
+    },
+    "final_spec_dict": {
+      "ticket_id": "syn_07_startup_folder_drop",
+      "evidence_bundle_id": "task03je2_syn_07_startup_folder_drop",
+      "title": "Startup Folder Persistence File Drop",
+      "detection_objective": "Detect file_event activity matching \\Start Menu\\Programs\\Startup\\ and powershell.exe.",
+      "log_source": {
+        "category": "file_event",
+        "product": "windows"
+      },
+      "required_fields": [
+        "Image",
+        "TargetFilename"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "beh_9112e25d1e04",
+          "field": "TargetFilename",
+          "operator": "contains",
+          "value": "\\Start Menu\\Programs\\Startup\\",
+          "evidence_ids": [
+            "obs-syn07_gen_02",
+            "relationship--25d44b9e-3645-4fe7-96b0-3c2c31b90ac0"
+          ]
+        },
+        {
+          "selection_id": "beh_9bb4d6b30048",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\powershell.exe",
+          "evidence_ids": [
+            "obs-syn07_gen_02",
+            "relationship--fe86edf0-d69f-48bc-bdb7-7fd8a8dbcb82"
+          ]
+        }
+      ],
+      "condition": "(beh_9112e25d1e04 and beh_9bb4d6b30048)",
+      "evidence_ids": [
+        "obs-syn07_gen_02",
+        "relationship--25d44b9e-3645-4fe7-96b0-3c2c31b90ac0",
+        "relationship--fe86edf0-d69f-48bc-bdb7-7fd8a8dbcb82"
+      ],
+      "validated_confidence": 0.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ]
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [
+      "OBJECTIVE_OVERCLAIM:['\\\\Start Menu\\\\Programs\\\\Startup\\\\ and powershell.exe']"
+    ],
+    "generated_objective": "Detect file_event activity matching \\Start Menu\\Programs\\Startup\\ and powershell.exe."
+  },
+  "frozen_yaml_path": null,
+  "frozen_yaml_sha256": null
+}

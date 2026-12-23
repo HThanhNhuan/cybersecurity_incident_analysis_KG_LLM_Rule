@@ -1,0 +1,211 @@
+{
+  "cell": {
+    "case_id": "syn_05_wmic_shadowcopy_delete",
+    "case_role": "POSITIVE_CASE",
+    "config": "M2_B",
+    "response_origin": "NEW_LIVE_REQUEST",
+    "request_sha256": "12633cd9187d187ed308dbf948feee97cfe69b7b5530fd3f5a4024b762275b53",
+    "overall_status": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+    "failure_category": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+    "decision_valid": true,
+    "abstained": false,
+    "objective_screening_status": "PENDING_REVIEW",
+    "narrative_audit_status": "AUDITED",
+    "c0_v2_accepted": true,
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "NOT_RUN",
+    "pysigma_status": "NOT_RUN",
+    "orig_predicate_count": 4,
+    "orig_branch_count": 2,
+    "canonical_predicate_count": 0,
+    "canonical_branch_count": 0,
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_22bd6cdbe954",
+        "observation_id": "obs-syn05_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "Shadowcopy Delete",
+        "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_27816d6c1b44",
+        "observation_id": "obs-syn05_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\WMIC.exe",
+        "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_0a2026df6cb8",
+        "observation_id": "obs-syn05_gen_02",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "Shadowcopy Delete",
+        "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_152b7860f4b5",
+        "observation_id": "obs-syn05_gen_02",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\WMIC.exe",
+        "reference_knowledge_id": "relationship--a0419eb3-f257-4b1a-8577-600b7105e318",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_compiled_count": 0
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "prompt_eval_tokens": 3167,
+    "output_tokens": 1687,
+    "done_reason": "stop",
+    "retrieval_seconds": 0.094,
+    "inference_latency_seconds": 222.922,
+    "errors": [
+      "CommandLine contains 'Shadowcopy Delete'"
+    ],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "WMIC.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "WMIC.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "MISSING_TOKENS",
+          "present_tokens_screened": [],
+          "missing_tokens": [
+            "/C02",
+            "/C08"
+          ],
+          "reason": "Technical token(s) absent from evidence: ['/C02', '/C08']"
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "claim_reconciliation": {
+      "adapter_version": "task03_claim_reconciliation_v2",
+      "status": "PENDING_REVIEW",
+      "fallback_to_detection_objective": false,
+      "original_required_claims": [
+        "CommandLine contains 'Shadowcopy Delete'",
+        "Image endswith '\\\\WMIC.exe'"
+      ],
+      "original_contextual_notes": [
+        "WMIC.exe is a legitimate Windows utility that can be abused to delete volume shadow copies, a technique used by many ransomware families (e.g., LockBit, Avaddon, Wizard Spider). Deleting shadow copies removes forensic evidence and is a hallmark of the ATT&CK technique T1490 (Data Destruction: Delete Volume Shadow Copies).",
+        "The detection focuses on the specific command pattern \"Shadowcopy Delete\" combined with the WMIC executable, which is uncommon in legitimate use cases."
+      ],
+      "resolved_alias_claims": [],
+      "rejected_alias_claims": [],
+      "free_text_claims": [
+        "CommandLine contains 'Shadowcopy Delete'",
+        "Image endswith '\\\\WMIC.exe'"
+      ],
+      "unresolved_required_claims": [
+        "CommandLine contains 'Shadowcopy Delete'"
+      ],
+      "free_text_and_contextual_audit": {
+        "required_detection_claims": [
+          "CommandLine contains 'Shadowcopy Delete'",
+          "Image endswith '\\\\WMIC.exe'"
+        ],
+        "contextual_notes": [
+          "WMIC.exe is a legitimate Windows utility that can be abused to delete volume shadow copies, a technique used by many ransomware families (e.g., LockBit, Avaddon, Wizard Spider). Deleting shadow copies removes forensic evidence and is a hallmark of the ATT&CK technique T1490 (Data Destruction: Delete Volume Shadow Copies).",
+          "The detection focuses on the specific command pattern \"Shadowcopy Delete\" combined with the WMIC executable, which is uncommon in legitimate use cases."
+        ],
+        "unverified_claims": [
+          {
+            "claim": "CommandLine contains 'Shadowcopy Delete'",
+            "role": "required_detection_claim",
+            "status": "UNVERIFIED_CLAIM",
+            "reason": "AMBIGUOUS_OR_NO_EXTRACTABLE_TOKENS"
+          },
+          {
+            "claim": "WMIC.exe is a legitimate Windows utility that can be abused to delete volume shadow copies, a technique used by many ransomware families (e.g., LockBit, Avaddon, Wizard Spider). Deleting shadow copies removes forensic evidence and is a hallmark of the ATT&CK technique T1490 (Data Destruction: Delete Volume Shadow Copies).",
+            "role": "contextual_note",
+            "status": "UNVERIFIED_CLAIM"
+          },
+          {
+            "claim": "The detection focuses on the specific command pattern \"Shadowcopy Delete\" combined with the WMIC executable, which is uncommon in legitimate use cases.",
+            "role": "contextual_note",
+            "status": "UNVERIFIED_CLAIM"
+          }
+        ],
+        "unresolved_required_claims": [
+          "CommandLine contains 'Shadowcopy Delete'"
+        ],
+        "claim_results": [
+          {
+            "token": "WMIC.exe",
+            "claim": "Image endswith '\\\\WMIC.exe'",
+            "status": "SUPPORTED_ALL_BRANCHES",
+            "branch_coverage": "2/2"
+          }
+        ],
+        "unsupported_required_claims": [],
+        "partial_branch_claims": [],
+        "objective_logic_consistent": false,
+        "status": "PENDING_REVIEW",
+        "blocks_compilation": true
+      },
+      "detection_objective_audit": {
+        "required_detection_claims": [
+          "Detect execution of WMIC.exe with command arguments that delete volume shadow copies."
+        ],
+        "contextual_notes": [],
+        "unverified_claims": [],
+        "unresolved_required_claims": [],
+        "claim_results": [
+          {
+            "token": "WMIC.exe",
+            "claim": "Detect execution of WMIC.exe with command arguments that delete volume shadow copies.",
+            "status": "SUPPORTED_ALL_BRANCHES",
+            "branch_coverage": "2/2"
+          }
+        ],
+        "unsupported_required_claims": [],
+        "partial_branch_claims": [],
+        "objective_logic_consistent": true,
+        "status": "CONSISTENT",
+        "blocks_compilation": false
+      }
+    }
+  },
+  "replay": null
+}

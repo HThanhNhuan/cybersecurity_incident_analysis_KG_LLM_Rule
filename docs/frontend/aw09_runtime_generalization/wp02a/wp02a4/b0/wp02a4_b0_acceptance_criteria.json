@@ -1,0 +1,70 @@
+{
+  "work_package": "AW09-WP02A.4-B0",
+  "status": "READY_FOR_REVIEW",
+  "external_llm_calls_executed": 0,
+  "preflight_closures": [
+    {
+      "id": "RES-01",
+      "description": "MDE DeviceFileEvents CreationUtcTime remains strictly UNMAPPED (0/20,000 FileCreationTime rows in dataset).",
+      "verified_by": "tests/unit/test_wp02a4_b0_preflight.py::test_res01_mde_device_file_events_creation_utc_time_strictly_unmapped",
+      "status": "PASS"
+    },
+    {
+      "id": "RES-02",
+      "description": "MDE path-joining rejects URL-like, dot segments, and short-alpha unknown extension conflicts while preserving dotted version/GUID directories.",
+      "verified_by": "tests/unit/test_wp02a4_b0_preflight.py::test_res02_mde_path_join_conflict_dot_url_and_versioned_dir_guards",
+      "status": "PASS"
+    },
+    {
+      "id": "RES-03",
+      "description": "Trimmed CommandLine char_span alignment and clause-local negated_observation tagging excluded from positive category triggers.",
+      "verified_by": "tests/unit/test_wp02a4_b0_preflight.py::test_res03_command_line_span_alignment_and_negated_observation_guard",
+      "status": "PASS"
+    },
+    {
+      "id": "RES-04",
+      "description": "Full 8-column 6-category E2E accounting separating NOT_REACHED from TOOL_ERROR (UNSUPPORTED_DATASET).",
+      "verified_by": "tests/unit/test_wp02a4_b0_preflight.py::test_res04_dns_query_reaches_replay_tool_error_when_corroborated",
+      "status": "PASS"
+    },
+    {
+      "id": "RES-05",
+      "description": "Deterministic 2-invocation single-turn repair provenance with primary preserved and DISABLED/REJECTED/FAILED negative controls.",
+      "verified_by": "tests/unit/test_wp02a4_b0_preflight.py::test_res05_deterministic_two_invocation_repair_and_negative_controls",
+      "status": "PASS"
+    }
+  ],
+  "wp02a4_b1_gates": [
+    {
+      "gate_id": "G-01",
+      "title": "GroqProvider fail-closed safety switches and secret redaction",
+      "required": true
+    },
+    {
+      "gate_id": "G-02",
+      "title": "GroqProvider bounded retry (<=1 transient, 0 non-transient) and typed errors",
+      "required": true
+    },
+    {
+      "gate_id": "G-03",
+      "title": "Effective transport, proxy detection, and api.groq.com official host verification",
+      "required": true
+    },
+    {
+      "gate_id": "G-04",
+      "title": "LLMRuntimeFactory strictness with zero silent cross-vendor fallback",
+      "required": true
+    },
+    {
+      "gate_id": "G-05",
+      "title": "Readiness probe (configured_unverified, 0 external calls) and frontend contract",
+      "required": true
+    },
+    {
+      "gate_id": "G-06",
+      "title": "Isolated offline regression suite (196+ tests, 0 failures, 100% protected manifest)",
+      "required": true
+    }
+  ],
+  "pilot_dispatch_cap": 10
+}

@@ -1,0 +1,35 @@
+{
+  "rule_id": "e6eabe28-81a5-5597-b51c-cc81142b3172",
+  "rule_hash": "94f840bce890eca8b0632a6aaed1545132d1451169dba6f2de76201f82de8885",
+  "source_sigma_path": "C:\\CT502H\\thesis-cti\\outputs\\rule_generation\\examples\\case_02_scheduled_task\\sigma_rule.yml",
+  "backend_name": "splunk",
+  "backend_package": "pysigma-backend-splunk",
+  "backend_version": "2.1.0",
+  "processing_pipeline": "sysmon",
+  "conversion_status": "PASS",
+  "generated_query": "Image=\"*schtasks.exe\" CommandLine=\"*/create*\"",
+  "generated_query_sha256": "33325c1fd581137fbc914747308c8b0224b6b570203d14d09a2ee2711e785687",
+  "conversion_errors": [],
+  "conversion_warnings": [],
+  "semantic_predicate_mappings": [
+    {
+      "selection_id": "sel_create_flag",
+      "source_field": "CommandLine",
+      "modifier": "contains",
+      "source_value": "/create",
+      "target_query_fragment": "CommandLine=\"*/create*\"",
+      "status": "PROVEN",
+      "notes": "Exact containment wildcard match in SPL"
+    },
+    {
+      "selection_id": "sel_schtasks",
+      "source_field": "Image",
+      "modifier": "endswith",
+      "source_value": "schtasks.exe",
+      "target_query_fragment": "Image=\"*schtasks.exe\"",
+      "status": "PROVEN",
+      "notes": "Exact suffix wildcard match in SPL"
+    }
+  ],
+  "translated_at": "2026-10-18T03:25:04.576174+00:00"
+}

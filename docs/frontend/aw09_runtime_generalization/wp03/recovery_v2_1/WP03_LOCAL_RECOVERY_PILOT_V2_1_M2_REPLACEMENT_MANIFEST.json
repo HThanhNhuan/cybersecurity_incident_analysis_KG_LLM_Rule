@@ -1,0 +1,70 @@
+{
+  "campaign_id": "WP03_LOCAL_RECOVERY_PILOT_V2_1_M2_REPLACEMENT",
+  "pipeline_version": "recovery_v2_1",
+  "is_replacement_manifest": true,
+  "replacement_for_failed_request_id": "PILOTV21-POS-01-M2",
+  "parent_campaign_id": "WP03_LOCAL_RECOVERY_PILOT_V2_1",
+  "parent_manifest_sha256": "fe157e7946d5b884fb806779726bf3b72f0ec50727ad0548ce45f626d93b29f4",
+  "prompt_version": "grounded_telemetry_v1",
+  "max_authorized_dispatches": 1,
+  "runtime_config": {
+    "provider": "ollama_local",
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "model": "gpt-oss:20b",
+    "pinned_model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "num_gpu": 0,
+    "num_ctx": 16384,
+    "num_predict": 8192,
+    "http_timeout_seconds": 1800.0,
+    "response_format": "LLMDetectionSpecificationDraft.model_json_schema()",
+    "retries": 0,
+    "fallback": false,
+    "repair": false
+  },
+  "state_dir": "docs/frontend/aw09_runtime_generalization/wp03/recovery_v2_1/pilot_v2_1_m2_replacement/campaign_state/WP03_LOCAL_RECOVERY_PILOT_V2_1_M2_REPLACEMENT",
+  "output_dir": "docs/frontend/aw09_runtime_generalization/wp03/recovery_v2_1/pilot_v2_1_m2_replacement/live_run",
+  "requests": [
+    {
+      "local_request_id": "PILOTV21-POS-01-M2-REP01",
+      "source_planned_request_id": "SYNTH-CASE01-M2",
+      "case_id": "CONTROLLED_SYNTHETIC_CASE_01_POWERSHELL",
+      "arm": "M2",
+      "partition": "SYNTHETIC_CONTROLLED_ENGINEERING_DEMO",
+      "source_request_artifact_path": "docs/frontend/aw09_runtime_generalization/wp03/recovery_v2_1/pilot_v2_1_m2_replacement/planned_requests/PILOTV21-POS-01-M2-REP01.json",
+      "canonical_request_sha256": "6c7d9d2a8d3b1aa20f3fbc6a86a46d7d35b7076a43fe56f0871ea7f6f1adfefc",
+      "prompt_sha256": "521bb919cc444355765897bb5ecf9660dabeb2319e71145924d358e000c47c67",
+      "context_sha256": "b74d343defb38facfa33ff50cfebfc3f9593e4ff0019e66d7ba8e3f8c0223669",
+      "input_fingerprint": "1ddd460b550ce667a50644e32dfaa57d98d69c25c325a0f986e9c18305ec01ce",
+      "telemetry_source_type": "SYNTHETIC_CONTROLLED_DATASET_APP44D",
+      "grounding_completeness": {
+        "status": "COMPLETE",
+        "schema_compatible": true,
+        "predicate_supported": true,
+        "incident_applicable": true,
+        "replay_effectiveness": "NOT_EVALUATED",
+        "required_log_sources_count": 6,
+        "required_fields_count": 2,
+        "admitted_atomic_predicates_count": 2,
+        "category_allowed_fields_count": 7,
+        "missing_data_reasons": []
+      },
+      "m2_m3_base_telemetry_key": "ea540d678036dcffbf4174a04c53b6f9269add9524c36f58d2b8cc45b7195748",
+      "token_budget": {
+        "tokenizer": "tiktoken:cl100k_base",
+        "system_prompt_tokens": 938,
+        "user_prompt_tokens": 1562,
+        "response_schema_tokens": 1869,
+        "provider_overhead_tokens": 128,
+        "total_input_tokens": 4497,
+        "num_ctx": 16384,
+        "num_predict": 8192,
+        "remaining_for_generation": 11887,
+        "budget_safe": true
+      },
+      "generation_eligibility": "GENERATION_ELIGIBLE",
+      "replacement_for_failed_request_id": "PILOTV21-POS-01-M2"
+    }
+  ],
+  "campaign_manifest_sha256": "91fc91ed3701f24ffee7c814d0992c7b1507894af242f0fa9a6bc02cac770b9e"
+}

@@ -1,0 +1,75 @@
+{
+  "manifest_sha256": "50acdc2519d2e20f057d692b70d6aade1555ba0e2d2d77390fc1217b20f7ac50",
+  "case_id": "syn_07_startup_folder_drop",
+  "config": "M2_A",
+  "request_sha256": "81e79bd02ea2e4f213b8b0c13ed602e7bec227d11691a02febfa4e7250bb52ee",
+  "canonical_registry_sha256": "a78c0d2607ba5a7c0a96fa8f01bf4c7b94390bc1778e5de361165bc6211ecb83",
+  "alias_map_sha256": "75892d2f463a4f2845e4a6f3b28c74cbdd6eb56c379a9f648cb58fd6f3efd4ff",
+  "response_sha256": "aca89f7b64e23eb5d865e0192a1b5a1c4195a278c8ecb13a921e4d8f2258ea76",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "overall_status": "ABSTAINED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": true,
+    "materialization_status": "ABSTAINED",
+    "c0_accepted": false,
+    "objective_screening_status": "NOT_RUN",
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "ABSTAINED",
+    "pysigma_status": "NOT_RUN",
+    "orig_predicate_count": 0,
+    "orig_branch_count": 0,
+    "canonical_predicate_count": 0,
+    "canonical_branch_count": 0,
+    "selected_predicates": [],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_compiled_count": 0
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "sigma_yaml": null,
+    "final_spec_dict": null,
+    "errors": [],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": true,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "wscript.exe",
+            "powershell.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "NO_TECHNICAL_TOKENS",
+          "present_tokens_screened": [],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "NO_TECHNICAL_TOKENS",
+          "present_tokens_screened": [],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "original_incident_objective": "Inert synthetic scenario: script engine dropping payload into Windows Startup folder.",
+    "generated_objective": "Detect the creation of executable or script files in the Windows Startup folder by a script engine."
+  }
+}

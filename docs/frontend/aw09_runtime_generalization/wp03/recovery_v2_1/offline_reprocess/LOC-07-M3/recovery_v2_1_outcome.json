@@ -1,0 +1,144 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "5e789ccb99ef24542fc45881935af45ff27597c2eb3bcd22950727d4c2ac7e13",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'command_line' incompatible with 'process'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['286b813e-77c0-571f-b413-04980f3d786b']).",
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "attempted_repairs": [
+    {
+      "type": "CANONICALIZE_LOGSOURCE_ALIAS",
+      "target": "log_source.category",
+      "before": "process",
+      "candidate": "process_creation",
+      "reason": "CATEGORY_NOT_SUPPORTED_BY_INCIDENT_CONTEXT"
+    },
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "command_line"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "286b813e-77c0-571f-b413-04980f3d786b"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "rejected_repairs": [
+    {
+      "type": "CANONICALIZE_LOGSOURCE_ALIAS",
+      "target": "log_source.category",
+      "before": "process",
+      "candidate": "process_creation",
+      "reason": "CATEGORY_NOT_SUPPORTED_BY_INCIDENT_CONTEXT"
+    }
+  ],
+  "rolled_back_repairs": [],
+  "repairs": [
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "command_line"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "286b813e-77c0-571f-b413-04980f3d786b"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "2296f5b991ccf1f3b4a93fc86e4eb137f519801cec76bcf6c8eac41d13c0f5b5",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'command_line' incompatible with 'process'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ],
+    "incident_applicable": false
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-LIVE-NEG-001",
+    "evidence_bundle_id": "d0cc8cafc71af726fe3804e2880ef426",
+    "title": "Detect Binary Padding in Process Command Lines",
+    "detection_objective": "Identify potential binary padding techniques used during process execution without a visible binary file",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "process",
+      "product": null,
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "286b813e-77c0-571f-b413-04980f3d786b"
+      ]
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "command_line",
+        "operator": "contains",
+        "value": "something",
+        "evidence_ids": [
+          "286b813e-77c0-571f-b413-04980f3d786b"
+        ],
+        "rationale": "Match any command line containing the anomalous value 'something'"
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1",
+    "rationale": "Binary padding is a known obfuscation technique that modifies the on\u2011disk representation of a binary without altering its functionality. The presence of unexpected or anomalous command lines during process creation, coupled with the absence of a visible executable, raises suspicion that the payload may have been modified using binary padding. This rule flags such events to surface potential stealthy execution attempts.",
+    "evidence_ids": [
+      "286b813e-77c0-571f-b413-04980f3d786b"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.7,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "Encrypted or packed command lines may bypass the simple contains check, and legitimate tools may occasionally generate similar anomalous entries, leading to potential false positives."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

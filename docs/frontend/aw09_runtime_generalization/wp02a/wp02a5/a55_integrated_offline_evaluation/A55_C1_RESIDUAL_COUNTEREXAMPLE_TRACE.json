@@ -1,0 +1,226 @@
+{
+  "source_expression": "process_creation: Image equals alpha.exe AND CommandLine contains beta",
+  "1_replace_and_with_or": {
+    "contract_version": "a55_c0_v1",
+    "accepted": false,
+    "verified": false,
+    "status": "UNSUPPORTED",
+    "violations": [
+      {
+        "code": "CONDITION_SEMANTIC_MISMATCH",
+        "reason": "CONDITION_SEMANTIC_MISMATCH: proposed 'sel_0 or sel_1' is not equivalent to source 'sel_0 and sel_1'."
+      }
+    ],
+    "verified_selections": [
+      {
+        "selection_id": "sel_0",
+        "status": "SUPPORTED",
+        "incident_applicable": true,
+        "reason": "Verified against atomic source predicate and Sigma schema."
+      },
+      {
+        "selection_id": "sel_1",
+        "status": "SUPPORTED",
+        "incident_applicable": true,
+        "reason": "Verified against atomic source predicate and Sigma schema."
+      }
+    ],
+    "selection_results": [
+      {
+        "selection_id": "sel_0",
+        "status": "SUPPORTED",
+        "incident_applicable": true,
+        "reason": "Verified against atomic source predicate and Sigma schema."
+      },
+      {
+        "selection_id": "sel_1",
+        "status": "SUPPORTED",
+        "incident_applicable": true,
+        "reason": "Verified against atomic source predicate and Sigma schema."
+      }
+    ],
+    "filter_results": [],
+    "condition_validation": {
+      "valid": false,
+      "error": "CONDITION_SEMANTIC_MISMATCH: proposed 'sel_0 or sel_1' is not equivalent to source 'sel_0 and sel_1'."
+    },
+    "incident_applicable": false
+  },
+  "2_negate_source_positive": {
+    "contract_version": "a55_c0_v1",
+    "accepted": false,
+    "verified": false,
+    "status": "UNSUPPORTED",
+    "violations": [
+      {
+        "code": "CONDITION_SEMANTIC_MISMATCH",
+        "reason": "CONDITION_SEMANTIC_MISMATCH: proposed 'not sel_0 and sel_1' is not equivalent to source 'sel_0 and sel_1'."
+      }
+    ],
+    "verified_selections": [
+      {
+        "selection_id": "sel_0",
+        "status": "SUPPORTED",
+        "incident_applicable": true,
+        "reason": "Verified against atomic source predicate and Sigma schema."
+      },
+      {
+        "selection_id": "sel_1",
+        "status": "SUPPORTED",
+        "incident_applicable": true,
+        "reason": "Verified against atomic source predicate and Sigma schema."
+      }
+    ],
+    "selection_results": [
+      {
+        "selection_id": "sel_0",
+        "status": "SUPPORTED",
+        "incident_applicable": true,
+        "reason": "Verified against atomic source predicate and Sigma schema."
+      },
+      {
+        "selection_id": "sel_1",
+        "status": "SUPPORTED",
+        "incident_applicable": true,
+        "reason": "Verified against atomic source predicate and Sigma schema."
+      }
+    ],
+    "filter_results": [],
+    "condition_validation": {
+      "valid": false,
+      "error": "CONDITION_SEMANTIC_MISMATCH: proposed 'not sel_0 and sel_1' is not equivalent to source 'sel_0 and sel_1'."
+    },
+    "incident_applicable": false
+  },
+  "3_unsupported_filter": {
+    "contract_version": "a55_c0_v1",
+    "accepted": false,
+    "verified": false,
+    "status": "UNSUPPORTED",
+    "violations": [
+      {
+        "code": "UNSUPPORTED_FILTER",
+        "selection_id": "flt_0",
+        "reason": "Filter 'flt_0' has no source-backed support in cited evidence."
+      }
+    ],
+    "verified_selections": [
+      {
+        "selection_id": "sel_0",
+        "status": "SUPPORTED",
+        "incident_applicable": true,
+        "reason": "Verified against atomic source predicate and Sigma schema."
+      },
+      {
+        "selection_id": "sel_1",
+        "status": "SUPPORTED",
+        "incident_applicable": true,
+        "reason": "Verified against atomic source predicate and Sigma schema."
+      }
+    ],
+    "selection_results": [
+      {
+        "selection_id": "sel_0",
+        "status": "SUPPORTED",
+        "incident_applicable": true,
+        "reason": "Verified against atomic source predicate and Sigma schema."
+      },
+      {
+        "selection_id": "sel_1",
+        "status": "SUPPORTED",
+        "incident_applicable": true,
+        "reason": "Verified against atomic source predicate and Sigma schema."
+      }
+    ],
+    "filter_results": [
+      {
+        "filter_id": "flt_0",
+        "status": "UNSUPPORTED",
+        "reason": "UNGROUNDED_PROPOSED_FILTER_IN_CITED_EVIDENCE"
+      }
+    ],
+    "condition_validation": {
+      "valid": true,
+      "error": null
+    },
+    "incident_applicable": false
+  },
+  "4_schema_process_creation_to_sysmon": {
+    "contract_version": "a55_c0_v1",
+    "accepted": false,
+    "verified": false,
+    "status": "INCOMPATIBLE_SCHEMA",
+    "violations": [
+      {
+        "code": "SOURCE_SCHEMA_MISMATCH",
+        "selection_id": "sel_0",
+        "reason": "Source schema 'process_creation' does not match proposed 'sysmon' without an established mapping."
+      },
+      {
+        "code": "SOURCE_SCHEMA_MISMATCH",
+        "selection_id": "sel_1",
+        "reason": "Source schema 'process_creation' does not match proposed 'sysmon' without an established mapping."
+      }
+    ],
+    "verified_selections": [],
+    "selection_results": [
+      {
+        "selection_id": "sel_0",
+        "status": "INCOMPATIBLE_SCHEMA",
+        "reason": "SOURCE_SCHEMA_MISMATCH"
+      },
+      {
+        "selection_id": "sel_1",
+        "status": "INCOMPATIBLE_SCHEMA",
+        "reason": "SOURCE_SCHEMA_MISMATCH"
+      }
+    ],
+    "filter_results": [],
+    "condition_validation": {
+      "valid": true,
+      "error": null
+    },
+    "incident_applicable": false
+  },
+  "5_valid_equivalent_reordered": {
+    "contract_version": "a55_c0_v1",
+    "accepted": true,
+    "verified": true,
+    "status": "SUPPORTED",
+    "violations": [],
+    "verified_selections": [
+      {
+        "selection_id": "sel_0",
+        "status": "SUPPORTED",
+        "incident_applicable": true,
+        "reason": "Verified against atomic source predicate and Sigma schema."
+      },
+      {
+        "selection_id": "sel_1",
+        "status": "SUPPORTED",
+        "incident_applicable": true,
+        "reason": "Verified against atomic source predicate and Sigma schema."
+      }
+    ],
+    "selection_results": [
+      {
+        "selection_id": "sel_0",
+        "status": "SUPPORTED",
+        "incident_applicable": true,
+        "reason": "Verified against atomic source predicate and Sigma schema."
+      },
+      {
+        "selection_id": "sel_1",
+        "status": "SUPPORTED",
+        "incident_applicable": true,
+        "reason": "Verified against atomic source predicate and Sigma schema."
+      }
+    ],
+    "filter_results": [],
+    "condition_validation": {
+      "valid": true,
+      "error": null
+    },
+    "incident_applicable": true
+  }
+}

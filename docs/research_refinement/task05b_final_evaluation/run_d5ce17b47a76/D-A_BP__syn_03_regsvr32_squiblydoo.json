@@ -1,0 +1,248 @@
+{
+  "version": "task05_behavior_preserving_v1_2",
+  "case_id": "syn_03_regsvr32_squiblydoo",
+  "representation": {
+    "version": "task05_behavior_preserving_v1_1",
+    "logsource_category": "process_creation",
+    "claims": [
+      {
+        "claim_id": "CLM_01",
+        "source_id": "syn_03_regsvr32_squiblydoo",
+        "source_span": "regsvr32.exe",
+        "normalized_field": "Image",
+        "authorized_evidence_id": "obs-syn03_gen_01",
+        "logsource_category": "process_creation",
+        "logsource_compatible": true,
+        "requirement_type": "ACTOR",
+        "boolean_modality": "GLOBAL_REQUIRED",
+        "alternative_group_id": null,
+        "evidence_support_status": "OBSERVED_ENTAILED"
+      },
+      {
+        "claim_id": "CLM_02",
+        "source_id": "syn_03_regsvr32_squiblydoo",
+        "source_span": "scrobj.dll",
+        "normalized_field": "CommandLine",
+        "authorized_evidence_id": "obs-syn03_gen_01",
+        "logsource_category": "process_creation",
+        "logsource_compatible": true,
+        "requirement_type": "ESSENTIAL_TARGET",
+        "boolean_modality": "GLOBAL_REQUIRED",
+        "alternative_group_id": null,
+        "evidence_support_status": "OBSERVED_ENTAILED"
+      }
+    ],
+    "alternative_groups": {},
+    "reused_v2_requirements": [
+      {
+        "requirement_id": "REQ_01",
+        "role": "ACTOR",
+        "source_text_span": "regsvr32.exe",
+        "observed_evidence_refs": [
+          "obs-syn03_gen_01",
+          "obs-syn03_gen_02"
+        ],
+        "expected_telemetry_semantics": "process_creation:Image:endswith_or_contains:regsvr32.exe",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Entailed by authorized observation facts.",
+        "alternative_group_id": null
+      },
+      {
+        "requirement_id": "REQ_02",
+        "role": "TARGET",
+        "source_text_span": ".dll",
+        "observed_evidence_refs": [
+          "obs-syn03_gen_01",
+          "obs-syn03_gen_02"
+        ],
+        "expected_telemetry_semantics": "process_creation:commandline:contains:.dll",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Explicit target path/extension/registry artifact entailed in observations.",
+        "alternative_group_id": null
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "candidate_id": "beh_07cb0151b55d",
+      "canonical_predicate_id": "process_creation:Image:endswith:\\regsvr32.exe",
+      "logsource_category": "process_creation",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\regsvr32.exe",
+      "observed_source_ref": "obs-syn03_gen_01",
+      "reference_knowledge_id": "analytic:AN0785",
+      "provenance_class": "JOINTLY_SUPPORTED",
+      "claim_ids": [
+        "CLM_01"
+      ],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "obs_f715a89528",
+      "canonical_predicate_id": "process_creation:CommandLine:contains:scrobj.dll",
+      "logsource_category": "process_creation",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "scrobj.dll",
+      "observed_source_ref": "obs-syn03_gen_01",
+      "reference_knowledge_id": null,
+      "provenance_class": "OBSERVED_SUPPORTED",
+      "claim_ids": [
+        "CLM_02"
+      ],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "refonly_351244a7",
+      "canonical_predicate_id": "process_creation:Image:endswith:\\cmd.exe",
+      "logsource_category": "process_creation",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\cmd.exe",
+      "observed_source_ref": null,
+      "reference_knowledge_id": "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6",
+      "provenance_class": "REFERENCE_GUIDANCE_SUPPORTED",
+      "claim_ids": [],
+      "admitted": false,
+      "rejection_reason": "REFERENCE_GUIDANCE_WITHOUT_OBSERVED_INCIDENT_FACT"
+    }
+  ],
+  "mappings": [
+    {
+      "claim_id": "CLM_01",
+      "requirement_type": "ACTOR",
+      "evidence_id": "obs-syn03_gen_01",
+      "candidate_ids": [
+        "beh_07cb0151b55d"
+      ],
+      "canonical_predicate_ids": [
+        "process_creation:Image:endswith:\\regsvr32.exe"
+      ],
+      "required_boolean_relationship": "GLOBAL_REQUIRED",
+      "support_classification": "EXACT_SUPPORT"
+    },
+    {
+      "claim_id": "CLM_02",
+      "requirement_type": "ESSENTIAL_TARGET",
+      "evidence_id": "obs-syn03_gen_01",
+      "candidate_ids": [
+        "obs_f715a89528"
+      ],
+      "canonical_predicate_ids": [
+        "process_creation:CommandLine:contains:scrobj.dll"
+      ],
+      "required_boolean_relationship": "GLOBAL_REQUIRED",
+      "support_classification": "EXACT_SUPPORT"
+    }
+  ],
+  "feasibility": {
+    "feasibility_status": "FULL_BEHAVIORAL_REPRESENTATION_FEASIBLE",
+    "witnesses": [
+      {
+        "branch_id": "BR_01",
+        "evidence_ids": [
+          "obs-syn03_gen_01"
+        ],
+        "candidate_ids": [
+          "beh_07cb0151b55d",
+          "obs_f715a89528"
+        ],
+        "global_claim_ids": [
+          "CLM_01",
+          "CLM_02"
+        ],
+        "branch_local_claim_ids": [],
+        "alt_member_claim_ids": [],
+        "satisfiable": true,
+        "satisfiability_errors": []
+      },
+      {
+        "branch_id": "BR_02",
+        "evidence_ids": [
+          "obs-syn03_gen_01"
+        ],
+        "candidate_ids": [
+          "beh_07cb0151b55d",
+          "obs_f715a89528"
+        ],
+        "global_claim_ids": [
+          "CLM_01",
+          "CLM_02"
+        ],
+        "branch_local_claim_ids": [],
+        "alt_member_claim_ids": [],
+        "satisfiable": true,
+        "satisfiability_errors": []
+      }
+    ],
+    "missing_global_claims": [],
+    "missing_alt_members": [],
+    "missing_branch_local_claims": [],
+    "unresolved_claims": [],
+    "unresolved_alt_groups": []
+  },
+  "legacy_c0_compatible": "NOT_EVALUATED",
+  "c0_v41_accepted": true,
+  "final_behavioral_status": "FULL_REPRESENTED_CLAIM_COVERAGE",
+  "yaml_reconciled": true,
+  "overall_status": "SUCCEEDED_FULL_REPRESENTED",
+  "sigma_yaml": "title: Regsvr32 Scriptlet Proxy Execution\nid: dd14d966-fdc6-56c3-b234-5bfb331372ac\nstatus: experimental\ndescription: Detect process_creation claims (2 predicates, 2 branch(es)).\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  beh_07cb0151b55d:\n    Image|endswith: \\regsvr32.exe\n  obs_f715a89528:\n    CommandLine|contains: scrobj.dll\n  condition: (beh_07cb0151b55d and obs_f715a89528) or (beh_07cb0151b55d and obs_f715a89528)\nlevel: informational\n",
+  "final_spec_dict": {
+    "ticket_id": "syn_03_regsvr32_squiblydoo",
+    "evidence_bundle_id": "task05a1f_syn_03_regsvr32_squiblydoo",
+    "title": "Regsvr32 Scriptlet Proxy Execution",
+    "detection_objective": "Detect process_creation claims (2 predicates, 2 branch(es)).",
+    "rationale": "Verified observation-consistent branches (2).",
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows"
+    },
+    "selection_conditions": [
+      {
+        "selection_id": "beh_07cb0151b55d",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\regsvr32.exe",
+        "evidence_ids": [
+          "obs-syn03_gen_01",
+          "analytic:AN0785"
+        ]
+      },
+      {
+        "selection_id": "obs_f715a89528",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "scrobj.dll",
+        "evidence_ids": [
+          "obs-syn03_gen_01"
+        ]
+      }
+    ],
+    "condition": "(beh_07cb0151b55d and obs_f715a89528) or (beh_07cb0151b55d and obs_f715a89528)",
+    "validation_status": "VERIFIED"
+  },
+  "normalized_dnf": "process_creation|commandline|contains|scrobj.dll & process_creation|image|endswith|\\regsvr32.exe",
+  "c0_v41": {
+    "verifier_version": "task05_behavior_preserving_v1_2_c0_v41",
+    "c0_v41_accepted": true,
+    "violations": [],
+    "dnf_branch_count": 2,
+    "reference_corroboration_checked": false
+  },
+  "final_behavioral_verification": {
+    "final_behavioral_status": "FULL_REPRESENTED_CLAIM_COVERAGE",
+    "covered_claim_ids": [
+      "CLM_01",
+      "CLM_02"
+    ],
+    "missing_essential_claims": [],
+    "unresolved_essential_claims": [],
+    "omitted_v2_requirements": [],
+    "extraction_completeness_established": false
+  }
+}

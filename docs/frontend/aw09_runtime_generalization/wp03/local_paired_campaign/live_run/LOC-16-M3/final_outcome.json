@@ -1,0 +1,180 @@
+{
+  "event_type": "FINAL_OUTCOME",
+  "campaign_id": "WP03_LOCAL_GPTOSS20B_PAIRED_M2_VS_M3_V1",
+  "campaign_manifest_sha256": "77492e6c2ac0be0f9e9413bbf62e41e231bbfce2cf4dd7b051d9b430da3bb6c8",
+  "local_request_id": "LOC-16-M3",
+  "source_planned_request_id": "REQ-R1-16-M3",
+  "case_id": "TICKET-RC1-GEN-001",
+  "arm": "M3",
+  "status": "VERIFICATION_REJECTED",
+  "done": true,
+  "done_reason": "stop",
+  "raw_detection_spec_candidate": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-RC1-GEN-001",
+    "evidence_bundle_id": "a47d2798dd620defc2ea3f86c7266dc2",
+    "title": "Detect Rundll32 Abuse with /s Argument",
+    "detection_objective": "Detect adversary execution of rundll32.exe with suspicious /s argument for proxy execution",
+    "attack_techniques": [
+      {
+        "attack_id": "T1218.011",
+        "technique_name": "Rundll32",
+        "subtechnique": true,
+        "parent_technique_id": "T1218",
+        "evidence_ids": [
+          "831e4f66-5f84-553f-a5ce-b09e9a4aeded",
+          "1250fdec-1917-5b7c-9a94-3111b627a8bc",
+          "cae807a6-7457-5936-9991-a8b7dbea3b72"
+        ],
+        "revoked": false,
+        "deprecated": false
+      },
+      {
+        "attack_id": "T1129",
+        "technique_name": "Shared Modules",
+        "subtechnique": false,
+        "parent_technique_id": null,
+        "evidence_ids": [
+          "831e4f66-5f84-553f-a5ce-b09e9a4aeded"
+        ],
+        "revoked": false,
+        "deprecated": false
+      }
+    ],
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "831e4f66-5f84-553f-a5ce-b09e9a4aeded",
+        "1250fdec-1917-5b7c-9a94-3111b627a8bc",
+        "cae807a6-7457-5936-9991-a8b7dbea3b72"
+      ]
+    },
+    "required_fields": [
+      "process.name",
+      "process.command_line"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "process.name",
+        "operator": "equals",
+        "value": "rundll32.exe",
+        "evidence_ids": [
+          "831e4f66-5f84-553f-a5ce-b09e9a4aeded"
+        ],
+        "rationale": "Identify rundll32 process execution"
+      },
+      {
+        "selection_id": "sel_2",
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "/s malicious.dll",
+        "evidence_ids": [
+          "1250fdec-1917-5b7c-9a94-3111b627a8bc"
+        ],
+        "rationale": "Detect suspicious /s argument indicating proxy execution"
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1 and sel_2",
+    "rationale": "Rundll32 is a known proxy execution technique (T1218.011). The presence of the /s argument with a DLL indicates an attempt to execute code via rundll32, as documented in ATT&CK. Combining the process name and command line filters yields a focused detection for this adversary behavior.",
+    "evidence_ids": [
+      "831e4f66-5f84-553f-a5ce-b09e9a4aeded",
+      "1250fdec-1917-5b7c-9a94-3111b627a8bc",
+      "cae807a6-7457-5936-9991-a8b7dbea3b72"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.85,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "Adversaries may overwrite the command line in process memory (Process Argument Spoofing) to evade detection."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "verification_result": {
+    "identity_binding_ok": true,
+    "gate_passed": false,
+    "compiler_invoked": false,
+    "c0_verification": {
+      "contract_version": "a55_c0_v1",
+      "accepted": false,
+      "verified": false,
+      "status": "INCOMPATIBLE_SCHEMA",
+      "violations": [
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_1",
+          "reason": "Field 'process.name' incompatible with 'process_creation'."
+        },
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_2",
+          "reason": "Field 'process.command_line' incompatible with 'process_creation'."
+        }
+      ],
+      "verified_selections": [],
+      "selection_results": [
+        {
+          "selection_id": "sel_1",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'process.name' incompatible with 'process_creation'."
+        },
+        {
+          "selection_id": "sel_2",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'process.command_line' incompatible with 'process_creation'."
+        }
+      ],
+      "filter_results": [],
+      "condition_validation": {
+        "valid": true,
+        "error": null
+      },
+      "incident_applicable": false
+    },
+    "spec_validator": {
+      "status": "NEEDS_REVISION",
+      "messages": [
+        "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+        "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+      ],
+      "validated_confidence": 0.4
+    },
+    "sigma_compilation": null
+  },
+  "verified_system_output": null,
+  "compiler_invoked": false,
+  "replay_effectiveness": "NOT_EVALUATED",
+  "telemetry": {
+    "http_status": 200,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "runner": "llamacpp",
+    "observed_context_allocation": 16384,
+    "observed_vram_allocation": 0,
+    "done": true,
+    "done_reason": "stop",
+    "prompt_tokens": 3688,
+    "generated_tokens": 4882,
+    "load_duration_ns": 2597900,
+    "prompt_evaluation_duration_ns": 51709896000,
+    "generation_duration_ns": 547934797999,
+    "total_duration_ns": 599736386800,
+    "generation_tokens_per_second": 8.9098,
+    "wall_clock_seconds": 599.761,
+    "effective_decoding_config": {
+      "num_gpu": 0,
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "temperature": "NOT_AVAILABLE",
+      "reasoning_effort": "NOT_AVAILABLE"
+    }
+  },
+  "timestamp_utc": "2026-12-05T13:44:47.394492+00:00"
+}

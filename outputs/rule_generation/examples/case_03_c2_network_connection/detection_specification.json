@@ -1,0 +1,70 @@
+{
+  "spec_version": "1.0",
+  "ticket_id": "TICKET-LLM-003",
+  "evidence_bundle_id": "BUNDLE-LLM-003",
+  "title": "Suspicious Outbound Network Connection to C2 IP",
+  "detection_objective": "Detects outbound TCP connection to known threat actor command and control infrastructure.",
+  "attack_techniques": [
+    {
+      "attack_id": "T1071.001",
+      "technique_name": "Web Protocols",
+      "subtechnique": true,
+      "parent_technique_id": "T1071",
+      "evidence_ids": [
+        "ev_ip_002"
+      ],
+      "revoked": false,
+      "deprecated": false
+    }
+  ],
+  "log_source": {
+    "category": "network_connection",
+    "product": "windows",
+    "service": "sysmon",
+    "dataset": null,
+    "source_evidence_ids": [
+      "ev_ip_002"
+    ]
+  },
+  "required_fields": [
+    "DestinationIp",
+    "DestinationPort"
+  ],
+  "selection_conditions": [
+    {
+      "selection_id": "sel_dst_ip",
+      "field": "DestinationIp",
+      "operator": "equals",
+      "value": "198.51.100.25",
+      "evidence_ids": [
+        "ev_ip_002"
+      ],
+      "rationale": "Matches grounded C2 observable IP address."
+    },
+    {
+      "selection_id": "sel_dst_port",
+      "field": "DestinationPort",
+      "operator": "equals",
+      "value": 443,
+      "evidence_ids": [
+        "ev_ip_002"
+      ],
+      "rationale": "Matches HTTPS egress port."
+    }
+  ],
+  "filters": [],
+  "condition": "sel_dst_ip and sel_dst_port",
+  "rationale": "Evidence ev_ip_002 grounds T1071.001 network connection.",
+  "evidence_ids": [
+    "ev_ip_002"
+  ],
+  "confidence": 0.88,
+  "model_confidence": null,
+  "validated_confidence": 0.88,
+  "limitations": [
+    "IP address may be reallocated or sinkholed over time."
+  ],
+  "validation_status": "VERIFIED",
+  "validation_messages": [],
+  "generated_at": "2026-10-15T09:00:00Z"
+}

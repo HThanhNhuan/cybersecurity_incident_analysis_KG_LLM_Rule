@@ -1,0 +1,30 @@
+{
+  "dataset_id": "app_eval_smoke003_hidden_window_v1",
+  "version": "1.0.0",
+  "benchmark_type": "SYNTHETIC_APPLICATION_APPROVED",
+  "leakage_status": "CLEAN",
+  "evaluation_objective": "Detect individual process_creation events where powershell.exe executes with Hidden Window behavior (-WindowStyle Hidden).",
+  "evaluation_unit": "single_process_creation_event",
+  "logsource": {
+    "category": "process_creation",
+    "product": "windows"
+  },
+  "required_fields": [
+    "Image",
+    "CommandLine"
+  ],
+  "telemetry_artifact": "datasets/application_evaluations/app_eval_smoke003_hidden_window_v1/telemetry.jsonl",
+  "telemetry_sha256": "0cb1d6793ea9b24f0359bcc6f613c6adbdafdea1d1dd471b23048118d96ea71c",
+  "ground_truth_artifact": "datasets/application_evaluations/app_eval_smoke003_hidden_window_v1/ground_truth.json",
+  "ground_truth_sha256": "13f37c2bc5e6233823c89a00b81c9a4993920149c88f633080f294fff9813335",
+  "event_counts": {
+    "total": 8,
+    "positive": 2,
+    "negative": 5,
+    "unknown": 1,
+    "determinate": 7
+  },
+  "approved_by": "researcher",
+  "frozen_at": "2026-12-09T00:44:00Z",
+  "scope_disclaimer": "Small 8-event synthetic application evaluation fixture approved for Run 003 downstream verification; not a representative scientific benchmark or production performance estimate."
+}

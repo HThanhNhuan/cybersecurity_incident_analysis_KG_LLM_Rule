@@ -1,0 +1,71 @@
+{
+  "manifest_sha256": "372838bbf4437d1975347ad9f59b395e126c7fd40be1edab058aea1150dcd54d",
+  "case_id": "pub_04_otrf_psh_httplistener",
+  "config": "M2_A",
+  "request_sha256": "f79b2d12917372f5b3debf95927ab4f335274cf6fee7d3e157ecd22959e3420a",
+  "canonical_registry_sha256": "3480d0f66c4eaa32854a35ebd36e3a23b597a6389462409dd503016c21ece5c2",
+  "alias_map_sha256": "9aca42b73b862423ce8470a684c1b0d3d390158232fd3a6430d5b4da6f4698c8",
+  "response_sha256": "cf1c6a971082a2393384fe3010ef85d565f56248193a158e4cd830b945831bfc",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "methodology_version": "task03h_recovery_v1",
+    "overall_status": "ABSTAINED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": true,
+    "materialization_status": "ABSTAINED",
+    "c0_accepted": false,
+    "objective_screening_status": "NOT_RUN",
+    "normalization_events": [],
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "ABSTAINED",
+    "pysigma_status": "NOT_RUN",
+    "selected_predicates": [],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_compiled_count": 0
+    },
+    "sigma_yaml": null,
+    "final_spec_dict": null,
+    "errors": [],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": true,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "NO_TECHNICAL_TOKENS",
+          "present_tokens_screened": [],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "-network"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "NO_TECHNICAL_TOKENS",
+          "present_tokens_screened": [],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "original_incident_objective": "Observed powershell.exe issuing DNS query for WORKSTATION5 during HTTP listener setup.",
+    "generated_objective": "Detect anomalous DNS queries initiated by non-network processes (e.g., PowerShell) during the setup of an HTTP listener, which may indicate malicious activity."
+  }
+}

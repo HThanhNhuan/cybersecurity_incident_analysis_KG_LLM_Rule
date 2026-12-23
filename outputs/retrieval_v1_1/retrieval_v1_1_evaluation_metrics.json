@@ -1,0 +1,1676 @@
+{
+  "metadata": {
+    "evaluated_at": "2026-10-08T10:42:23.263862+00:00",
+    "pilot_eval_set": "C:\\CT502H\\thesis-cti\\outputs\\retrieval_v1\\pilot_retrieval_eval_set.json",
+    "total_queries": 10,
+    "milestone": "RETRIEVAL_V1_1_ERROR_ANALYSIS_FUSION_TUNING",
+    "notes": "Research-grade retrieval baseline across 6 ablation modes including Query-Aware Weighted Fusion with verified ground truth and delta analysis."
+  },
+  "ablations": {
+    "Ablation_A_BM25": {
+      "mode": "bm25",
+      "mean_p_at_5": 0.3,
+      "mean_r_at_5": 0.5889,
+      "mean_r_at_10": 0.8,
+      "mean_mrr": 0.78,
+      "mean_ndcg_at_10": 0.7201,
+      "source_coverage_pct": {
+        "digitalside": 50.0,
+        "cti_realm": 40.0,
+        "mitre_attack": 80.0
+      },
+      "method_contribution_pct": {
+        "exact_match": 0.0,
+        "bm25": 100.0,
+        "dense": 0.0
+      },
+      "per_query_metrics": [
+        {
+          "p_at_5": 1.0,
+          "r_at_5": 0.5556,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 5,
+          "hits_top_10": 9,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 9,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "EVAL-Q01",
+          "ticket_id": "TICKET-EVAL-001",
+          "query_type": "ioc_ipv4",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "EVAL-Q02",
+          "ticket_id": "TICKET-EVAL-002",
+          "query_type": "ioc_sha256",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 0.5,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.9059,
+          "hits_top_5": 2,
+          "hits_top_10": 4,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 4,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "EVAL-Q03",
+          "ticket_id": "TICKET-EVAL-003",
+          "query_type": "ioc_domain",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "EVAL-Q04",
+          "ticket_id": "TICKET-EVAL-004",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.0,
+          "r_at_5": 0.0,
+          "r_at_10": 0.5,
+          "mrr": 0.1,
+          "ndcg_at_10": 0.1772,
+          "hits_top_5": 0,
+          "hits_top_10": 1,
+          "first_relevant_rank": 10,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "EVAL-Q05",
+          "ticket_id": "TICKET-EVAL-005",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.5,
+          "r_at_10": 0.5,
+          "mrr": 0.5,
+          "ndcg_at_10": 0.3869,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 2,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "EVAL-Q06",
+          "ticket_id": "TICKET-EVAL-006",
+          "query_type": "threat_software",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "EVAL-Q07",
+          "ticket_id": "TICKET-EVAL-007",
+          "query_type": "threat_software",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.5,
+          "r_at_10": 0.5,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.6131,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "EVAL-Q08",
+          "ticket_id": "TICKET-EVAL-008",
+          "query_type": "cloud_k8s_scenario",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.5,
+          "r_at_10": 0.5,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.6131,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "EVAL-Q09",
+          "ticket_id": "TICKET-EVAL-009",
+          "query_type": "mixed_alert",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.3333,
+          "r_at_10": 1.0,
+          "mrr": 0.2,
+          "ndcg_at_10": 0.5051,
+          "hits_top_5": 1,
+          "hits_top_10": 3,
+          "first_relevant_rank": 5,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "EVAL-Q10",
+          "ticket_id": "TICKET-EVAL-010",
+          "query_type": "sparse_ticket",
+          "retrieved_count": 10
+        }
+      ]
+    },
+    "Ablation_B_Dense": {
+      "mode": "dense",
+      "mean_p_at_5": 0.14,
+      "mean_r_at_5": 0.4,
+      "mean_r_at_10": 0.4,
+      "mean_mrr": 0.45,
+      "mean_ndcg_at_10": 0.3758,
+      "source_coverage_pct": {
+        "digitalside": 40.0,
+        "cti_realm": 20.0,
+        "mitre_attack": 80.0
+      },
+      "method_contribution_pct": {
+        "exact_match": 0.0,
+        "bm25": 0.0,
+        "dense": 100.0
+      },
+      "per_query_metrics": [
+        {
+          "p_at_5": 0.0,
+          "r_at_5": 0.0,
+          "r_at_10": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_10": 0.0,
+          "hits_top_5": 0,
+          "hits_top_10": 0,
+          "first_relevant_rank": null,
+          "ground_truth_count": 9,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "EVAL-Q01",
+          "ticket_id": "TICKET-EVAL-001",
+          "query_type": "ioc_ipv4",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.0,
+          "r_at_5": 0.0,
+          "r_at_10": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_10": 0.0,
+          "hits_top_5": 0,
+          "hits_top_10": 0,
+          "first_relevant_rank": null,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "EVAL-Q02",
+          "ticket_id": "TICKET-EVAL-002",
+          "query_type": "ioc_sha256",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 0.5,
+          "r_at_10": 0.5,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.6367,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 4,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "EVAL-Q03",
+          "ticket_id": "TICKET-EVAL-003",
+          "query_type": "ioc_domain",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_10": 0.6309,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 2,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "EVAL-Q04",
+          "ticket_id": "TICKET-EVAL-004",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.8772,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "EVAL-Q05",
+          "ticket_id": "TICKET-EVAL-005",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.0,
+          "r_at_5": 0.0,
+          "r_at_10": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_10": 0.0,
+          "hits_top_5": 0,
+          "hits_top_10": 0,
+          "first_relevant_rank": null,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "EVAL-Q06",
+          "ticket_id": "TICKET-EVAL-006",
+          "query_type": "threat_software",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "EVAL-Q07",
+          "ticket_id": "TICKET-EVAL-007",
+          "query_type": "threat_software",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.5,
+          "r_at_10": 0.5,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.6131,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "EVAL-Q08",
+          "ticket_id": "TICKET-EVAL-008",
+          "query_type": "cloud_k8s_scenario",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.0,
+          "r_at_5": 0.0,
+          "r_at_10": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_10": 0.0,
+          "hits_top_5": 0,
+          "hits_top_10": 0,
+          "first_relevant_rank": null,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "EVAL-Q09",
+          "ticket_id": "TICKET-EVAL-009",
+          "query_type": "mixed_alert",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.0,
+          "r_at_5": 0.0,
+          "r_at_10": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_10": 0.0,
+          "hits_top_5": 0,
+          "hits_top_10": 0,
+          "first_relevant_rank": null,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "EVAL-Q10",
+          "ticket_id": "TICKET-EVAL-010",
+          "query_type": "sparse_ticket",
+          "retrieved_count": 10
+        }
+      ]
+    },
+    "Ablation_C_Exact_BM25": {
+      "mode": "exact_bm25",
+      "mean_p_at_5": 0.4,
+      "mean_r_at_5": 0.8056,
+      "mean_r_at_10": 0.9,
+      "mean_mrr": 0.95,
+      "mean_ndcg_at_10": 0.8826,
+      "source_coverage_pct": {
+        "digitalside": 50.0,
+        "cti_realm": 40.0,
+        "mitre_attack": 70.0
+      },
+      "method_contribution_pct": {
+        "exact_match": 22.8,
+        "bm25": 77.2,
+        "dense": 0.0
+      },
+      "per_query_metrics": [
+        {
+          "p_at_5": 1.0,
+          "r_at_5": 0.5556,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 5,
+          "hits_top_10": 9,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 9,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 9,
+            "bm25": 10
+          },
+          "query_id": "EVAL-Q01",
+          "ticket_id": "TICKET-EVAL-001",
+          "query_type": "ioc_ipv4",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 2,
+            "bm25": 10
+          },
+          "query_id": "EVAL-Q02",
+          "ticket_id": "TICKET-EVAL-002",
+          "query_type": "ioc_sha256",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 0.5,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.9059,
+          "hits_top_5": 2,
+          "hits_top_10": 4,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 4,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 2,
+            "bm25": 10
+          },
+          "query_id": "EVAL-Q03",
+          "ticket_id": "TICKET-EVAL-003",
+          "query_type": "ioc_domain",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 1,
+            "bm25": 10
+          },
+          "query_id": "EVAL-Q04",
+          "ticket_id": "TICKET-EVAL-004",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 2,
+            "bm25": 10
+          },
+          "query_id": "EVAL-Q05",
+          "ticket_id": "TICKET-EVAL-005",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.5,
+          "r_at_10": 0.5,
+          "mrr": 0.5,
+          "ndcg_at_10": 0.3869,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 2,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "EVAL-Q06",
+          "ticket_id": "TICKET-EVAL-006",
+          "query_type": "threat_software",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "EVAL-Q07",
+          "ticket_id": "TICKET-EVAL-007",
+          "query_type": "threat_software",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.5,
+          "r_at_10": 0.5,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.6131,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10
+          },
+          "query_id": "EVAL-Q08",
+          "ticket_id": "TICKET-EVAL-008",
+          "query_type": "cloud_k8s_scenario",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.9197,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 4,
+            "bm25": 8
+          },
+          "query_id": "EVAL-Q09",
+          "ticket_id": "TICKET-EVAL-009",
+          "query_type": "mixed_alert",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.6,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 3,
+          "hits_top_10": 3,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.DIGITALSIDE"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 9,
+            "bm25": 10
+          },
+          "query_id": "EVAL-Q10",
+          "ticket_id": "TICKET-EVAL-010",
+          "query_type": "sparse_ticket",
+          "retrieved_count": 10
+        }
+      ]
+    },
+    "Ablation_D_Exact_Dense": {
+      "mode": "exact_dense",
+      "mean_p_at_5": 0.34,
+      "mean_r_at_5": 0.6889,
+      "mean_r_at_10": 0.8,
+      "mean_mrr": 0.85,
+      "mean_ndcg_at_10": 0.7728,
+      "source_coverage_pct": {
+        "digitalside": 50.0,
+        "cti_realm": 20.0,
+        "mitre_attack": 80.0
+      },
+      "method_contribution_pct": {
+        "exact_match": 27.1,
+        "bm25": 0.0,
+        "dense": 72.9
+      },
+      "per_query_metrics": [
+        {
+          "p_at_5": 1.0,
+          "r_at_5": 0.5556,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 5,
+          "hits_top_10": 9,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 9,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 9,
+            "dense": 1
+          },
+          "query_id": "EVAL-Q01",
+          "ticket_id": "TICKET-EVAL-001",
+          "query_type": "ioc_ipv4",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 2,
+            "dense": 8
+          },
+          "query_id": "EVAL-Q02",
+          "ticket_id": "TICKET-EVAL-002",
+          "query_type": "ioc_sha256",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 0.5,
+          "r_at_10": 0.5,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.6367,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 4,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 2,
+            "dense": 10
+          },
+          "query_id": "EVAL-Q03",
+          "ticket_id": "TICKET-EVAL-003",
+          "query_type": "ioc_domain",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 1,
+            "dense": 10
+          },
+          "query_id": "EVAL-Q04",
+          "ticket_id": "TICKET-EVAL-004",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 2,
+            "dense": 10
+          },
+          "query_id": "EVAL-Q05",
+          "ticket_id": "TICKET-EVAL-005",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.0,
+          "r_at_5": 0.0,
+          "r_at_10": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_10": 0.0,
+          "hits_top_5": 0,
+          "hits_top_10": 0,
+          "first_relevant_rank": null,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "EVAL-Q06",
+          "ticket_id": "TICKET-EVAL-006",
+          "query_type": "threat_software",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "EVAL-Q07",
+          "ticket_id": "TICKET-EVAL-007",
+          "query_type": "threat_software",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.5,
+          "r_at_10": 0.5,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.6131,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "dense": 10
+          },
+          "query_id": "EVAL-Q08",
+          "ticket_id": "TICKET-EVAL-008",
+          "query_type": "cloud_k8s_scenario",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_10": 0.6934,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 2,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 4,
+            "dense": 8
+          },
+          "query_id": "EVAL-Q09",
+          "ticket_id": "TICKET-EVAL-009",
+          "query_type": "mixed_alert",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.3333,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.7845,
+          "hits_top_5": 1,
+          "hits_top_10": 3,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 9,
+            "dense": 1
+          },
+          "query_id": "EVAL-Q10",
+          "ticket_id": "TICKET-EVAL-010",
+          "query_type": "sparse_ticket",
+          "retrieved_count": 10
+        }
+      ]
+    },
+    "Ablation_E_Hybrid_RRF": {
+      "mode": "hybrid_rrf",
+      "mean_p_at_5": 0.4,
+      "mean_r_at_5": 0.8056,
+      "mean_r_at_10": 0.85,
+      "mean_mrr": 0.875,
+      "mean_ndcg_at_10": 0.8207,
+      "source_coverage_pct": {
+        "digitalside": 50.0,
+        "cti_realm": 40.0,
+        "mitre_attack": 70.0
+      },
+      "method_contribution_pct": {
+        "exact_match": 16.1,
+        "bm25": 47.2,
+        "dense": 36.7
+      },
+      "per_query_metrics": [
+        {
+          "p_at_5": 1.0,
+          "r_at_5": 0.5556,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 5,
+          "hits_top_10": 9,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 9,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 9,
+            "bm25": 10,
+            "dense": 1
+          },
+          "query_id": "EVAL-Q01",
+          "ticket_id": "TICKET-EVAL-001",
+          "query_type": "ioc_ipv4",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 2,
+            "bm25": 5,
+            "dense": 5
+          },
+          "query_id": "EVAL-Q02",
+          "ticket_id": "TICKET-EVAL-002",
+          "query_type": "ioc_sha256",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 0.5,
+          "r_at_10": 0.5,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.6367,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 4,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 2,
+            "bm25": 7,
+            "dense": 7
+          },
+          "query_id": "EVAL-Q03",
+          "ticket_id": "TICKET-EVAL-003",
+          "query_type": "ioc_domain",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 1,
+            "bm25": 9,
+            "dense": 10
+          },
+          "query_id": "EVAL-Q04",
+          "ticket_id": "TICKET-EVAL-004",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 2,
+            "bm25": 10,
+            "dense": 10
+          },
+          "query_id": "EVAL-Q05",
+          "ticket_id": "TICKET-EVAL-005",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.5,
+          "r_at_10": 0.5,
+          "mrr": 0.25,
+          "ndcg_at_10": 0.2641,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 4,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10,
+            "dense": 10
+          },
+          "query_id": "EVAL-Q06",
+          "ticket_id": "TICKET-EVAL-006",
+          "query_type": "threat_software",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 8,
+            "dense": 7
+          },
+          "query_id": "EVAL-Q07",
+          "ticket_id": "TICKET-EVAL-007",
+          "query_type": "threat_software",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.5,
+          "r_at_10": 0.5,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.6131,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 8,
+            "dense": 8
+          },
+          "query_id": "EVAL-Q08",
+          "ticket_id": "TICKET-EVAL-008",
+          "query_type": "cloud_k8s_scenario",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 0.5,
+          "ndcg_at_10": 0.6934,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 2,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 4,
+            "bm25": 8,
+            "dense": 8
+          },
+          "query_id": "EVAL-Q09",
+          "ticket_id": "TICKET-EVAL-009",
+          "query_type": "mixed_alert",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.6,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 3,
+          "hits_top_10": 3,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.DIGITALSIDE"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 9,
+            "bm25": 10
+          },
+          "query_id": "EVAL-Q10",
+          "ticket_id": "TICKET-EVAL-010",
+          "query_type": "sparse_ticket",
+          "retrieved_count": 10
+        }
+      ]
+    },
+    "Ablation_F_Query_Aware_Weighted": {
+      "mode": "query_aware_weighted",
+      "mean_p_at_5": 0.4,
+      "mean_r_at_5": 0.8056,
+      "mean_r_at_10": 0.9,
+      "mean_mrr": 0.95,
+      "mean_ndcg_at_10": 0.8819,
+      "source_coverage_pct": {
+        "digitalside": 50.0,
+        "cti_realm": 40.0,
+        "mitre_attack": 70.0
+      },
+      "method_contribution_pct": {
+        "exact_match": 16.8,
+        "bm25": 55.5,
+        "dense": 27.7
+      },
+      "per_query_metrics": [
+        {
+          "p_at_5": 1.0,
+          "r_at_5": 0.5556,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 5,
+          "hits_top_10": 9,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 9,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 9,
+            "bm25": 10,
+            "dense": 1
+          },
+          "query_id": "EVAL-Q01",
+          "ticket_id": "TICKET-EVAL-001",
+          "query_type": "ioc_ipv4",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 2,
+            "bm25": 10
+          },
+          "query_id": "EVAL-Q02",
+          "ticket_id": "TICKET-EVAL-002",
+          "query_type": "ioc_sha256",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 0.5,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.8989,
+          "hits_top_5": 2,
+          "hits_top_10": 4,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 4,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 2,
+            "bm25": 10,
+            "dense": 3
+          },
+          "query_id": "EVAL-Q03",
+          "ticket_id": "TICKET-EVAL-003",
+          "query_type": "ioc_domain",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 1,
+            "bm25": 10,
+            "dense": 8
+          },
+          "query_id": "EVAL-Q04",
+          "ticket_id": "TICKET-EVAL-004",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 2,
+            "bm25": 10,
+            "dense": 9
+          },
+          "query_id": "EVAL-Q05",
+          "ticket_id": "TICKET-EVAL-005",
+          "query_type": "attack_subtechnique",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.5,
+          "r_at_10": 0.5,
+          "mrr": 0.5,
+          "ndcg_at_10": 0.3869,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 2,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10,
+            "dense": 8
+          },
+          "query_id": "EVAL-Q06",
+          "ticket_id": "TICKET-EVAL-006",
+          "query_type": "threat_software",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 1,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 10,
+            "dense": 4
+          },
+          "query_id": "EVAL-Q07",
+          "ticket_id": "TICKET-EVAL-007",
+          "query_type": "threat_software",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.2,
+          "r_at_5": 0.5,
+          "r_at_10": 0.5,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.6131,
+          "hits_top_5": 1,
+          "hits_top_10": 1,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.MITRE_ATTACK"
+          ],
+          "retriever_counts_top_10": {
+            "bm25": 8,
+            "dense": 8
+          },
+          "query_id": "EVAL-Q08",
+          "ticket_id": "TICKET-EVAL-008",
+          "query_type": "cloud_k8s_scenario",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.4,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.9197,
+          "hits_top_5": 2,
+          "hits_top_10": 2,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 2,
+          "sources_in_top_10": [
+            "EvidenceSource.DIGITALSIDE"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 4,
+            "bm25": 8,
+            "dense": 7
+          },
+          "query_id": "EVAL-Q09",
+          "ticket_id": "TICKET-EVAL-009",
+          "query_type": "mixed_alert",
+          "retrieved_count": 10
+        },
+        {
+          "p_at_5": 0.6,
+          "r_at_5": 1.0,
+          "r_at_10": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0,
+          "hits_top_5": 3,
+          "hits_top_10": 3,
+          "first_relevant_rank": 1,
+          "ground_truth_count": 3,
+          "sources_in_top_10": [
+            "EvidenceSource.CTI_REALM",
+            "EvidenceSource.DIGITALSIDE"
+          ],
+          "retriever_counts_top_10": {
+            "exact_match": 9,
+            "bm25": 10
+          },
+          "query_id": "EVAL-Q10",
+          "ticket_id": "TICKET-EVAL-010",
+          "query_type": "sparse_ticket",
+          "retrieved_count": 10
+        }
+      ]
+    }
+  },
+  "deltas": {
+    "Ablation_F_vs_Ablation_E_Hybrid_RRF": {
+      "baseline": "Ablation_E_Hybrid_RRF",
+      "aggregate_deltas": {
+        "delta_mean_p_at_5": 0.0,
+        "delta_mean_r_at_5": 0.0,
+        "delta_mean_r_at_10": 0.05,
+        "delta_mean_mrr": 0.075,
+        "delta_mean_ndcg_at_10": 0.0612
+      },
+      "per_query_deltas": [
+        {
+          "query_id": "EVAL-Q01",
+          "ticket_id": "TICKET-EVAL-001",
+          "delta_p_at_5": 0.0,
+          "delta_r_at_5": 0.0,
+          "delta_r_at_10": 0.0,
+          "delta_mrr": 0.0,
+          "delta_ndcg_at_10": 0.0
+        },
+        {
+          "query_id": "EVAL-Q02",
+          "ticket_id": "TICKET-EVAL-002",
+          "delta_p_at_5": 0.0,
+          "delta_r_at_5": 0.0,
+          "delta_r_at_10": 0.0,
+          "delta_mrr": 0.0,
+          "delta_ndcg_at_10": 0.0
+        },
+        {
+          "query_id": "EVAL-Q03",
+          "ticket_id": "TICKET-EVAL-003",
+          "delta_p_at_5": 0.0,
+          "delta_r_at_5": 0.0,
+          "delta_r_at_10": 0.5,
+          "delta_mrr": 0.0,
+          "delta_ndcg_at_10": 0.2622
+        },
+        {
+          "query_id": "EVAL-Q04",
+          "ticket_id": "TICKET-EVAL-004",
+          "delta_p_at_5": 0.0,
+          "delta_r_at_5": 0.0,
+          "delta_r_at_10": 0.0,
+          "delta_mrr": 0.0,
+          "delta_ndcg_at_10": 0.0
+        },
+        {
+          "query_id": "EVAL-Q05",
+          "ticket_id": "TICKET-EVAL-005",
+          "delta_p_at_5": 0.0,
+          "delta_r_at_5": 0.0,
+          "delta_r_at_10": 0.0,
+          "delta_mrr": 0.0,
+          "delta_ndcg_at_10": 0.0
+        },
+        {
+          "query_id": "EVAL-Q06",
+          "ticket_id": "TICKET-EVAL-006",
+          "delta_p_at_5": 0.0,
+          "delta_r_at_5": 0.0,
+          "delta_r_at_10": 0.0,
+          "delta_mrr": 0.25,
+          "delta_ndcg_at_10": 0.1228
+        },
+        {
+          "query_id": "EVAL-Q07",
+          "ticket_id": "TICKET-EVAL-007",
+          "delta_p_at_5": 0.0,
+          "delta_r_at_5": 0.0,
+          "delta_r_at_10": 0.0,
+          "delta_mrr": 0.0,
+          "delta_ndcg_at_10": 0.0
+        },
+        {
+          "query_id": "EVAL-Q08",
+          "ticket_id": "TICKET-EVAL-008",
+          "delta_p_at_5": 0.0,
+          "delta_r_at_5": 0.0,
+          "delta_r_at_10": 0.0,
+          "delta_mrr": 0.0,
+          "delta_ndcg_at_10": 0.0
+        },
+        {
+          "query_id": "EVAL-Q09",
+          "ticket_id": "TICKET-EVAL-009",
+          "delta_p_at_5": 0.0,
+          "delta_r_at_5": 0.0,
+          "delta_r_at_10": 0.0,
+          "delta_mrr": 0.5,
+          "delta_ndcg_at_10": 0.2263
+        },
+        {
+          "query_id": "EVAL-Q10",
+          "ticket_id": "TICKET-EVAL-010",
+          "delta_p_at_5": 0.0,
+          "delta_r_at_5": 0.0,
+          "delta_r_at_10": 0.0,
+          "delta_mrr": 0.0,
+          "delta_ndcg_at_10": 0.0
+        }
+      ]
+    },
+    "Ablation_F_vs_Ablation_C_Exact_BM25": {
+      "baseline": "Ablation_C_Exact_BM25",
+      "aggregate_deltas": {
+        "delta_mean_p_at_5": 0.0,
+        "delta_mean_r_at_5": 0.0,
+        "delta_mean_r_at_10": 0.0,
+        "delta_mean_mrr": 0.0,
+        "delta_mean_ndcg_at_10": -0.0007
+      },
+      "per_query_deltas": [
+        {
+          "query_id": "EVAL-Q01",
+          "ticket_id": "TICKET-EVAL-001",
+          "delta_p_at_5": 0.0,
+          "delta_r_at_5": 0.0,
+          "delta_r_at_10": 0.0,
+          "delta_mrr": 0.0,
+          "delta_ndcg_at_10": 0.0
+        },
+        {
+          "query_id": "EVAL-Q02",
+          "ticket_id": "TICKET-EVAL-002",
+          "delta_p_at_5": 0.0,
+          "delta_r_at_5": 0.0,
+          "delta_r_at_10": 0.0,
+          "delta_mrr": 0.0,
+          "delta_ndcg_at_10": 0.0
+        },
+        {
+          "query_id": "EVAL-Q03",
+          "ticket_id": "TICKET-EVAL-003",
+          "delta_p_at_5": 0.0,
+          "delta_r_at_5": 0.0,
+          "delta_r_at_10": 0.0,
+          "delta_mrr": 0.0,
+          "delta_ndcg_at_10": -0.007
+        },
+        {
+          "query_id": "EVAL-Q04",
+          "ticket_id": "TICKET-EVAL-004",
+          "delta_p_at_5": 0.0,
+          "delta_r_at_5": 0.0,
+          "delta_r_at_10": 0.0,
+          "delta_mrr": 0.0,
+          "delta_ndcg_at_10": 0.0
+        },
+        {
+          "query_id": "EVAL-Q05",
+          "ticket_id": "TICKET-EVAL-005",
+          "delta_p_at_5": 0.0,
+          "delta_r_at_5": 0.0,
+          "delta_r_at_10": 0.0,
+          "delta_mrr": 0.0,
+          "delta_ndcg_at_10": 0.0
+        },
+        {
+          "query_id": "EVAL-Q06",
+          "ticket_id": "TICKET-EVAL-006",
+          "delta_p_at_5": 0.0,
+          "delta_r_at_5": 0.0,
+          "delta_r_at_10": 0.0,
+          "delta_mrr": 0.0,
+          "delta_ndcg_at_10": 0.0
+        },
+        {
+          "query_id": "EVAL-Q07",
+          "ticket_id": "TICKET-EVAL-007",
+          "delta_p_at_5": 0.0,
+          "delta_r_at_5": 0.0,
+          "delta_r_at_10": 0.0,
+          "delta_mrr": 0.0,
+          "delta_ndcg_at_10": 0.0
+        },
+        {
+          "query_id": "EVAL-Q08",
+          "ticket_id": "TICKET-EVAL-008",
+          "delta_p_at_5": 0.0,
+          "delta_r_at_5": 0.0,
+          "delta_r_at_10": 0.0,
+          "delta_mrr": 0.0,
+          "delta_ndcg_at_10": 0.0
+        },
+        {
+          "query_id": "EVAL-Q09",
+          "ticket_id": "TICKET-EVAL-009",
+          "delta_p_at_5": 0.0,
+          "delta_r_at_5": 0.0,
+          "delta_r_at_10": 0.0,
+          "delta_mrr": 0.0,
+          "delta_ndcg_at_10": 0.0
+        },
+        {
+          "query_id": "EVAL-Q10",
+          "ticket_id": "TICKET-EVAL-010",
+          "delta_p_at_5": 0.0,
+          "delta_r_at_5": 0.0,
+          "delta_r_at_10": 0.0,
+          "delta_mrr": 0.0,
+          "delta_ndcg_at_10": 0.0
+        }
+      ]
+    }
+  }
+}

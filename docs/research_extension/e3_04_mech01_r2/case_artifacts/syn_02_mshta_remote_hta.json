@@ -1,0 +1,220 @@
+{
+  "case_id": "syn_02_mshta_remote_hta",
+  "ticket": {
+    "case_id": "syn_02_mshta_remote_hta",
+    "description": "Inert synthetic scenario: mshta.exe fetching and executing a remote HTA script.",
+    "logsource_category": "process_creation",
+    "platform": "windows",
+    "title": "MSHTA Remote HTA Execution"
+  },
+  "raw_m3_provenance_present": false,
+  "inventory": {
+    "case_id": "syn_02_mshta_remote_hta",
+    "clauses": [
+      {
+        "source_clause_id": "SC-01",
+        "source_doc_id": "syn_02_mshta_remote_hta",
+        "char_span": [
+          0,
+          79
+        ],
+        "raw_clause_text": "Inert synthetic scenario: mshta.exe fetching and executing a remote HTA script.",
+        "clause_kind": "OBSERVABLE_BEHAVIOR",
+        "observation_ids": [
+          "obs-syn02_gen_01",
+          "obs-syn02_gen_02"
+        ],
+        "role_hints": [
+          "ACTOR"
+        ],
+        "obligation_tokens": [
+          "mshta.exe"
+        ],
+        "linkage_reason": "Linked to structured observation(s): obs-syn02_gen_01, obs-syn02_gen_02",
+        "authorization_status": "AUTHORIZED_STRUCTURED",
+        "uncertainty_or_negation": false,
+        "core_tier_hint": "CORE_MANDATORY",
+        "required_representation_hint": "ATOMIC_PREDICATE"
+      }
+    ],
+    "inventory_completeness_status": "COMPLETE",
+    "ambiguity_notes": []
+  },
+  "requirements": [
+    {
+      "requirement_id": "REQ_01",
+      "source_clause_id": "SC-01",
+      "role": "ACTOR",
+      "modality": "GLOBAL_REQUIRED",
+      "core_vs_optional_tier": "CORE_MANDATORY",
+      "branch_group_id": null,
+      "alternative_group_id": null,
+      "qualifier_parent_id": null,
+      "required_representation_type": "ATOMIC_PREDICATE",
+      "semantic_target_field": "Image",
+      "source_span": "mshta.exe",
+      "expected_tokens": [],
+      "expected_phrase": null,
+      "observation_bindings": [
+        "obs-syn02_gen_01",
+        "obs-syn02_gen_02"
+      ],
+      "evidence_bindings": [],
+      "extraction_status": "EXTRACTED"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "beh_ad98f4630e49",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\mshta.exe",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "\\mshta.exe"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-syn02_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-syn02_gen_01": "Image"
+      },
+      "supporting_reference_ids": [
+        "relationship--d4e67bb3-dcb2-4427-a48e-d8b4bcc35afa"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_799e9c0b0c57",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\mshta.exe",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "\\mshta.exe"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-syn02_gen_02"
+      ],
+      "observation_field_sources": {
+        "obs-syn02_gen_02": "Image"
+      },
+      "supporting_reference_ids": [
+        "relationship--d4e67bb3-dcb2-4427-a48e-d8b4bcc35afa"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    }
+  ],
+  "selected_candidate_ids": [
+    "beh_ad98f4630e49"
+  ],
+  "verification_result": {
+    "status": "COMPILED",
+    "blocking_reasons": [],
+    "lineage": [
+      {
+        "join_key": "syn_02_mshta_remote_hta__REQ_01",
+        "case_id": "syn_02_mshta_remote_hta",
+        "requirement_id": "REQ_01",
+        "source_clause_id": "SC-01",
+        "source_inventory_state": "PRESENT",
+        "observation_auth_state": "STRUCTURED_AUTHORIZED",
+        "extraction_state": "EXTRACTED",
+        "candidate_representation_state": "EXACT_SEMANTIC_SUPPORT",
+        "compatibility_level": "EXACT_SEMANTIC_SUPPORT",
+        "evidence_support_state": "EVIDENCE_SUPPORTED",
+        "verification_state": "ACCEPTED",
+        "first_loss_boundary": "NONE"
+      }
+    ],
+    "bindings": [
+      {
+        "requirement_id": "REQ_01",
+        "candidate_id": "beh_ad98f4630e49",
+        "branch_index": 0,
+        "satisfied": true,
+        "compatibility_level": "EXACT_SEMANTIC_SUPPORT",
+        "reason": "SEMANTIC_AND_SUBSTANTIVE_EVIDENCE_VERIFIED"
+      }
+    ],
+    "sigma_yaml": "title: MSHTA Remote HTA Execution\nid: 29b4f7bb-035c-5a49-8305-883be12a05ed\nstatus: experimental\ndescription: MSHTA Remote HTA Execution\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  beh_ad98f4630e49:\n    Image|endswith: \\mshta.exe\n  condition: beh_ad98f4630e49\n",
+    "detection_spec": {
+      "spec_version": "1.0",
+      "ticket_id": "syn_02_mshta_remote_hta",
+      "evidence_bundle_id": "mech01_syn_02_mshta_remote_hta",
+      "title": "MSHTA Remote HTA Execution",
+      "detection_objective": "MSHTA Remote HTA Execution",
+      "attack_techniques": [],
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows",
+        "service": null,
+        "dataset": null,
+        "source_evidence_ids": [
+          "relationship--d4e67bb3-dcb2-4427-a48e-d8b4bcc35afa"
+        ]
+      },
+      "required_fields": [
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "beh_ad98f4630e49",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\mshta.exe",
+          "evidence_ids": [
+            "relationship--d4e67bb3-dcb2-4427-a48e-d8b4bcc35afa"
+          ],
+          "rationale": null
+        }
+      ],
+      "filters": [],
+      "condition": "beh_ad98f4630e49",
+      "rationale": "MECH-01 R2 offline verification compilation",
+      "evidence_ids": [
+        "relationship--d4e67bb3-dcb2-4427-a48e-d8b4bcc35afa"
+      ],
+      "confidence": 0.0,
+      "model_confidence": null,
+      "validated_confidence": 0.0,
+      "limitations": [],
+      "validation_status": "VERIFIED",
+      "validation_messages": [],
+      "generated_at": null
+    },
+    "validation_status": "PASS",
+    "audit_v4_outcome": {
+      "global_tokens": [
+        "MSHTA"
+      ],
+      "alternative_token_groups": [],
+      "unresolved_required_claims": [],
+      "unsupported_required_claims": [],
+      "partial_branch_claims": [],
+      "missing_alternative_claims": [],
+      "objective_logic_consistent": true,
+      "status": "CONSISTENT",
+      "blocks_compilation": false
+    },
+    "executed_contracts": [
+      "MECH01_SEMANTIC_BINDING",
+      "MECH01_SUBSTANTIVE_EVIDENCE_SUPPORT",
+      "MECH01_OBSERVATION_AUTHORIZATION",
+      "MECH01_BRANCH_AND_MODALITY_VERIFICATION",
+      "E2_OBJECTIVE_PREDICATE_CONSISTENCY_V4",
+      "DETERMINISTIC_SIGMA_COMPILER",
+      "EXTERNAL_PYSIGMA_VALIDATOR"
+    ],
+    "not_evaluated_contracts": [
+      "E2_LLM_RESPONSE_SCHEMA_C0",
+      "BENCHMARK_REPLAY_EFFECTIVENESS"
+    ]
+  }
+}

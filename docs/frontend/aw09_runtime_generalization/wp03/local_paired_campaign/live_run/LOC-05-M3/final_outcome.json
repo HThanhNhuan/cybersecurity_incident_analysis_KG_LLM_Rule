@@ -1,0 +1,129 @@
+{
+  "event_type": "FINAL_OUTCOME",
+  "campaign_id": "WP03_LOCAL_GPTOSS20B_PAIRED_M2_VS_M3_V1",
+  "campaign_manifest_sha256": "77492e6c2ac0be0f9e9413bbf62e41e231bbfce2cf4dd7b051d9b430da3bb6c8",
+  "local_request_id": "LOC-05-M3",
+  "source_planned_request_id": "REQ-R1-06-M3",
+  "case_id": "TKT-8837",
+  "arm": "M3",
+  "status": "VERIFICATION_REJECTED",
+  "done": true,
+  "done_reason": "stop",
+  "raw_detection_spec_candidate": {
+    "spec_version": "1.0",
+    "ticket_id": "TKT-8837",
+    "evidence_bundle_id": "6ac2215c16842bb973eeb1dd717c6920",
+    "title": "Detect Cloud Storage Access via Mega.nz",
+    "detection_objective": "Identify potential data exfiltration via cloud storage services",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "browser_extension",
+      "product": null,
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "4cf520ad-56e4-5def-82f7-9d2fda981ee2"
+      ]
+    },
+    "required_fields": [
+      "cloud_storage_access"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "cloud_storage_access",
+        "operator": "equals",
+        "value": "true",
+        "evidence_ids": [
+          "05a14184-b789-5029-8547-80402e174b18"
+        ],
+        "rationale": "Detects when the endpoint performs an interaction with a cloud storage service."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1",
+    "rationale": "The rule monitors for interactions with cloud storage services, mapping to MITRE ATT&CK technique T1567.002 (Exfiltration to Cloud Storage). The detection strategy and telemetry evidence support identifying such activity on browser-based uploads, specifically to Mega.nz.",
+    "evidence_ids": [],
+    "confidence": 0.0,
+    "model_confidence": 0.75,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May not detect encrypted or tunneled exfiltration; may generate false positives for legitimate cloud usage."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "verification_result": {
+    "identity_binding_ok": true,
+    "gate_passed": false,
+    "compiler_invoked": false,
+    "c0_verification": {
+      "contract_version": "a55_c0_v1",
+      "accepted": false,
+      "verified": false,
+      "status": "INCOMPATIBLE_SCHEMA",
+      "violations": [
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_1",
+          "reason": "Field 'cloud_storage_access' incompatible with 'browser_extension'."
+        }
+      ],
+      "verified_selections": [],
+      "selection_results": [
+        {
+          "selection_id": "sel_1",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'cloud_storage_access' incompatible with 'browser_extension'."
+        }
+      ],
+      "filter_results": [],
+      "condition_validation": {
+        "valid": true,
+        "error": null
+      },
+      "incident_applicable": false
+    },
+    "spec_validator": {
+      "status": "NEEDS_REVISION",
+      "messages": [
+        "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['05a14184-b789-5029-8547-80402e174b18', '4cf520ad-56e4-5def-82f7-9d2fda981ee2']).",
+        "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+        "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+      ],
+      "validated_confidence": 0.4
+    },
+    "sigma_compilation": null
+  },
+  "verified_system_output": null,
+  "compiler_invoked": false,
+  "replay_effectiveness": "NOT_EVALUATED",
+  "telemetry": {
+    "http_status": 200,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "runner": "llamacpp",
+    "observed_context_allocation": 16384,
+    "observed_vram_allocation": 0,
+    "done": true,
+    "done_reason": "stop",
+    "prompt_tokens": 3998,
+    "generated_tokens": 3056,
+    "load_duration_ns": 2092900,
+    "prompt_evaluation_duration_ns": 79853244000,
+    "generation_duration_ns": 344012611000,
+    "total_duration_ns": 423978823000,
+    "generation_tokens_per_second": 8.8834,
+    "wall_clock_seconds": 424.001,
+    "effective_decoding_config": {
+      "num_gpu": 0,
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "temperature": "NOT_AVAILABLE",
+      "reasoning_effort": "NOT_AVAILABLE"
+    }
+  },
+  "timestamp_utc": "2026-12-05T11:29:53.773504+00:00"
+}

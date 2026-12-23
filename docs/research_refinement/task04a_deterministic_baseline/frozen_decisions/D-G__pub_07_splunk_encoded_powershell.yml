@@ -1,0 +1,20 @@
+title: Encoded PowerShell Execution with Bypass Flag
+id: 23a6d66e-d19e-545d-aab4-b3f5590f6568
+status: experimental
+description: Detect process_creation activity matching powershell.exe and -exec and
+  -enc and exec bypass.
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  can_04f2fd0a54:
+    CommandLine|contains: exec bypass
+  can_96d6577a3e:
+    CommandLine|contains: -exec
+  can_aeb0712a69:
+    Image|endswith: \powershell.exe
+  can_ebeacd30fb:
+    CommandLine|contains: -enc
+  condition: can_04f2fd0a54 and can_96d6577a3e and can_aeb0712a69 and can_ebeacd30fb
+level: informational

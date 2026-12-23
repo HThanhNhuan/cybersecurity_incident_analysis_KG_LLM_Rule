@@ -1,0 +1,15 @@
+title: Controlled Synthetic Alpha Beta Rule
+id: a01f4c60-6b85-5938-a333-07ca79cdb9a1
+status: experimental
+description: Controlled synthetic verification fixture
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  sel_0:
+    Image: alpha.exe
+  sel_1:
+    CommandLine|contains: beta
+  condition: sel_0 and sel_1
+level: informational

@@ -1,0 +1,503 @@
+{
+  "manifest_sha256": "50acdc2519d2e20f057d692b70d6aade1555ba0e2d2d77390fc1217b20f7ac50",
+  "case_id": "syn_05_wmic_shadowcopy_delete",
+  "config": "M2_A",
+  "request_sha256": "f73f28b7ab09333b0dcc77dd8f8587057bd53ade369e9eb41f0464b5f03e9b25",
+  "canonical_registry_sha256": "d0e2217a03148725d227baa3cc29c15f6594a8954708f7ded66e37717de00600",
+  "alias_map_sha256": "026d21920c27104d7c6325096b78513e354715479118779fbcf9433a4aac30ff",
+  "response_sha256": "a5f6747deefd13ca9cb9402ca048e5a96549514d9cea9e53cbba1fc23dea3388",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "overall_status": "SUCCEEDED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "objective_screening_status": "CONSISTENT",
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "CANONICALIZED_AND_REVALIDATED",
+    "validator_status": "VERIFIED",
+    "compilation_status": "COMPILED",
+    "pysigma_status": "VALID",
+    "orig_predicate_count": 4,
+    "orig_branch_count": 2,
+    "canonical_predicate_count": 4,
+    "canonical_branch_count": 2,
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_27816d6c1b44",
+        "observation_id": "obs-syn05_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\WMIC.exe",
+        "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_0d94e60acb2a",
+        "observation_id": "obs-syn05_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "shadowcopy",
+        "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_4b32df856d66",
+        "observation_id": "obs-syn05_gen_02",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\WMIC.exe",
+        "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_9aca2fc02a83",
+        "observation_id": "obs-syn05_gen_02",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "shadowcopy",
+        "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_selected_details": [],
+      "graph_supported_compiled_count": 0,
+      "graph_supported_compiled_details": []
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "sigma_yaml": "title: WMIC Shadow Copy Deletion\nid: 1730c6e6-7968-5670-92b3-581b9b5872c4\nstatus: experimental\ndescription: Detect execution of WMIC.exe with a command line that deletes volume\n  shadow copies.\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  can_072af4dba0:\n    CommandLine|contains: shadowcopy\n  can_83297f9030:\n    Image|endswith: \\WMIC.exe\n  can_a4ca569ca9:\n    Image|endswith: \\WMIC.exe\n  can_b08a3d5b66:\n    CommandLine|contains: shadowcopy\n  condition: (can_072af4dba0 and can_83297f9030) or (can_a4ca569ca9 and can_b08a3d5b66)\nlevel: informational\n",
+    "final_spec_dict": {
+      "ticket_id": "syn_05_wmic_shadowcopy_delete",
+      "evidence_bundle_id": "task03g_syn_05_wmic_shadowcopy_delete",
+      "title": "WMIC Shadow Copy Deletion",
+      "detection_objective": "Detect execution of WMIC.exe with a command line that deletes volume shadow copies.",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "can_83297f9030",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\WMIC.exe",
+          "evidence_ids": [
+            "obs-syn05_gen_01",
+            "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9"
+          ]
+        },
+        {
+          "selection_id": "can_072af4dba0",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "shadowcopy",
+          "evidence_ids": [
+            "obs-syn05_gen_01",
+            "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9"
+          ]
+        },
+        {
+          "selection_id": "can_a4ca569ca9",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\WMIC.exe",
+          "evidence_ids": [
+            "obs-syn05_gen_02",
+            "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9"
+          ]
+        },
+        {
+          "selection_id": "can_b08a3d5b66",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "shadowcopy",
+          "evidence_ids": [
+            "obs-syn05_gen_02",
+            "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9"
+          ]
+        }
+      ],
+      "condition": "(can_072af4dba0 and can_83297f9030) or (can_a4ca569ca9 and can_b08a3d5b66)",
+      "evidence_ids": [
+        "obs-syn05_gen_01",
+        "obs-syn05_gen_02",
+        "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9"
+      ],
+      "validated_confidence": 1.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ],
+      "validation_status": "VERIFIED"
+    },
+    "errors": [],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "MISSING_TOKENS",
+          "present_tokens_screened": [
+            "WMIC.exe"
+          ],
+          "missing_tokens": [
+            "-based"
+          ],
+          "reason": "Technical token(s) absent from evidence: ['-based']"
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "WMIC.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "NO_TECHNICAL_TOKENS",
+          "present_tokens_screened": [],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "original_incident_objective": "Inert synthetic scenario: wmic.exe deleting Volume Shadow Copies.",
+    "generated_objective": "Detect execution of WMIC.exe with a command line that deletes volume shadow copies.",
+    "c0_result": {
+      "c0_version": "task03g_recovery_v1",
+      "atomic_support": true,
+      "branch_support": true,
+      "incident_applicable": true,
+      "c0_accepted": true,
+      "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+      "c0_violations": [],
+      "branch_traces": [
+        {
+          "branch_index": 0,
+          "observed_ref": "obs-syn05_gen_01",
+          "selections": [
+            "beh_27816d6c1b44",
+            "beh_0d94e60acb2a"
+          ],
+          "supported": true
+        },
+        {
+          "branch_index": 1,
+          "observed_ref": "obs-syn05_gen_02",
+          "selections": [
+            "beh_4b32df856d66",
+            "beh_9aca2fc02a83"
+          ],
+          "supported": true
+        }
+      ]
+    },
+    "canonicalization": {
+      "status": "CANONICALIZED_AND_REVALIDATED",
+      "c0_original": {
+        "c0_version": "task03g_recovery_v1",
+        "atomic_support": true,
+        "branch_support": true,
+        "incident_applicable": true,
+        "c0_accepted": true,
+        "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+        "c0_violations": [],
+        "branch_traces": [
+          {
+            "branch_index": 0,
+            "observed_ref": "obs-syn05_gen_01",
+            "selections": [
+              "beh_27816d6c1b44",
+              "beh_0d94e60acb2a"
+            ],
+            "supported": true
+          },
+          {
+            "branch_index": 1,
+            "observed_ref": "obs-syn05_gen_02",
+            "selections": [
+              "beh_4b32df856d66",
+              "beh_9aca2fc02a83"
+            ],
+            "supported": true
+          }
+        ]
+      },
+      "c0_post": {
+        "c0_version": "task03g_recovery_v1",
+        "atomic_support": true,
+        "branch_support": true,
+        "incident_applicable": true,
+        "c0_accepted": true,
+        "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+        "c0_violations": [],
+        "branch_traces": [
+          {
+            "branch_index": 0,
+            "observed_ref": "obs-syn05_gen_01",
+            "selections": [
+              "can_072af4dba0",
+              "can_83297f9030"
+            ],
+            "supported": true
+          },
+          {
+            "branch_index": 1,
+            "observed_ref": "obs-syn05_gen_02",
+            "selections": [
+              "can_a4ca569ca9",
+              "can_b08a3d5b66"
+            ],
+            "supported": true
+          }
+        ]
+      },
+      "validator_messages": [],
+      "original_predicate_count": 4,
+      "canonical_predicate_count": 4,
+      "original_branch_count": 2,
+      "canonical_branch_count": 2,
+      "predicate_provenance_map": {
+        "can_83297f9030": {
+          "canonical_key": [
+            "process_creation",
+            "image",
+            "endswith",
+            "\\wmic.exe",
+            "obs-syn05_gen_01"
+          ],
+          "original_selection_ids": [
+            "beh_27816d6c1b44"
+          ],
+          "original_evidence_ids": [
+            "obs-syn05_gen_01",
+            "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9"
+          ]
+        },
+        "can_072af4dba0": {
+          "canonical_key": [
+            "process_creation",
+            "commandline",
+            "contains",
+            "shadowcopy",
+            "obs-syn05_gen_01"
+          ],
+          "original_selection_ids": [
+            "beh_0d94e60acb2a"
+          ],
+          "original_evidence_ids": [
+            "obs-syn05_gen_01",
+            "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9"
+          ]
+        },
+        "can_a4ca569ca9": {
+          "canonical_key": [
+            "process_creation",
+            "image",
+            "endswith",
+            "\\wmic.exe",
+            "obs-syn05_gen_02"
+          ],
+          "original_selection_ids": [
+            "beh_4b32df856d66"
+          ],
+          "original_evidence_ids": [
+            "obs-syn05_gen_02",
+            "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9"
+          ]
+        },
+        "can_b08a3d5b66": {
+          "canonical_key": [
+            "process_creation",
+            "commandline",
+            "contains",
+            "shadowcopy",
+            "obs-syn05_gen_02"
+          ],
+          "original_selection_ids": [
+            "beh_9aca2fc02a83"
+          ],
+          "original_evidence_ids": [
+            "obs-syn05_gen_02",
+            "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9"
+          ]
+        }
+      },
+      "branch_provenance_map": [
+        {
+          "canonical_branch_index": 0,
+          "canonical_selections": [
+            "can_072af4dba0",
+            "can_83297f9030"
+          ],
+          "original_branch_witnesses": [
+            {
+              "original_branch_index": 0,
+              "original_selections": [
+                "beh_27816d6c1b44",
+                "beh_0d94e60acb2a"
+              ],
+              "observed_ref": "obs-syn05_gen_01"
+            }
+          ]
+        },
+        {
+          "canonical_branch_index": 1,
+          "canonical_selections": [
+            "can_a4ca569ca9",
+            "can_b08a3d5b66"
+          ],
+          "original_branch_witnesses": [
+            {
+              "original_branch_index": 1,
+              "original_selections": [
+                "beh_4b32df856d66",
+                "beh_9aca2fc02a83"
+              ],
+              "observed_ref": "obs-syn05_gen_02"
+            }
+          ]
+        }
+      ],
+      "equivalence_verified": true,
+      "revalidated": true
+    },
+    "replay": {
+      "sied_v1_metrics": {
+        "total_events": 5,
+        "evaluated_events": 4,
+        "evaluation_coverage": 0.8,
+        "status_counts": {
+          "ERROR": 0,
+          "INDETERMINATE": 1,
+          "MATCH": 2,
+          "NO_MATCH": 2,
+          "SKIPPED": 0
+        },
+        "ground_truth_counts": {
+          "ATTACK": 2,
+          "BENIGN": 2,
+          "UNKNOWN": 1
+        },
+        "confusion_matrix": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 2,
+          "fn": 0
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "false_positive_rate": 0.0,
+          "specificity": 1.0,
+          "accuracy": 1.0,
+          "support_attack": 2,
+          "support_benign": 2,
+          "evaluated_event_count": 4,
+          "skipped_event_count": 1,
+          "errored_event_count": 0,
+          "unknown_label_count": 1
+        },
+        "accounting": {
+          "skipped_events": 0,
+          "indeterminate_events": 1,
+          "errored_events": 0,
+          "unknown_label_events": 1,
+          "determinate_unknown_events": 0
+        },
+        "evaluation_scope": "SPECIFICATION_LEVEL_CONTROLLED_REPLAY",
+        "exact_repeat_recall": "1/1",
+        "unseen_variant_recall": "1/1"
+      },
+      "sied_v1_traces": [
+        {
+          "event_id": "SYN05_EVAL_01",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_83297f9030",
+            "can_072af4dba0",
+            "can_a4ca569ca9",
+            "can_b08a3d5b66"
+          ],
+          "ground_truth_label": "attack"
+        },
+        {
+          "event_id": "SYN05_EVAL_02",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_83297f9030",
+            "can_072af4dba0",
+            "can_a4ca569ca9",
+            "can_b08a3d5b66"
+          ],
+          "ground_truth_label": "attack"
+        },
+        {
+          "event_id": "SYN05_EVAL_03",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_83297f9030",
+            "can_a4ca569ca9"
+          ],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "SYN05_EVAL_04",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "SYN05_EVAL_05",
+          "status": "INDETERMINATE",
+          "reason": "INSUFFICIENT_TELEMETRY",
+          "missing_fields": [
+            "CommandLine"
+          ],
+          "matched_selections": [
+            "can_83297f9030",
+            "can_a4ca569ca9"
+          ],
+          "ground_truth_label": "unknown"
+        }
+      ],
+      "benign_robustness_metrics": null,
+      "benign_robustness_traces": []
+    }
+  }
+}

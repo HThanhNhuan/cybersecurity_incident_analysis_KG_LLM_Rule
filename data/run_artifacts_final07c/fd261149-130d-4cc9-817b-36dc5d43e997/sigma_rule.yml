@@ -1,0 +1,15 @@
+title: PowerShell Hidden Window Execution
+id: 929ac244-1ab4-5623-b9b2-ec87935c1416
+status: experimental
+description: Detect execution of powershell.exe with the -WindowStyle flag
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  can_0015702332:
+    Image|endswith: \powershell.exe
+  can_537c93bf6f:
+    CommandLine|contains: -WindowStyle
+  condition: can_0015702332 and can_537c93bf6f
+level: informational

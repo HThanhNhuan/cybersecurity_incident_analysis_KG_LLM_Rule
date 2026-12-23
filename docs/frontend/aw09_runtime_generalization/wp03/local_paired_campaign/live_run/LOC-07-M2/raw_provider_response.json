@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 460.978,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-07-M2\\raw_ollama_http_response.json",
+  "raw_content": "{\n  \"title\": \"Binary Padding Process Creation Detection\",\n  \"detection_objective\": \"Identify processes launched from binaries that have been modified via binary padding to obfuscate malicious code.\",\n  \"log_source\": {\n    \"category\": \"process_creation\",\n    \"product\": \"windows\",\n    \"service\": null,\n    \"dataset\": null,\n    \"source_evidence_ids\": [\n      \"286b813e-77c0-571f-b413-04980f3d786b\"\n    ]\n  },\n  \"rationale\": \"Evidence indicates that binary padding is a technique used to obfuscate malware binaries. By detecting processes whose command lines contain indicators of padding, the rule seeks to flag potentially malicious binaries that have been altered in this manner.\",\n  \"attack_techniques\": [\n    {\n      \"attack_id\": \"T1027.001\",\n      \"technique_name\": \"Binary Padding\",\n      \"subtechnique\": true,\n      \"parent_technique_id\": \"T1027\",\n      \"evidence_ids\": [\n        \"286b813e-77c0-571f-b413-04980f3d786b\"\n      ],\n      \"revoked\": false,\n      \"deprecated\": false\n    }\n  ],\n  \"required_fields\": [\n    \"command_line\"\n  ],\n  \"selection_conditions\": [\n    {\n      \"selection_id\": \"sel_1\",\n      \"field\": \"command_line\",\n      \"value\": \"padded\",\n      \"evidence_ids\": [\n        \"286b813e-77c0-571f-b413-04980f3d786b\"\n      ],\n      \"operator\": \"contains\",\n      \"rationale\": \"Binary padding may alter the binary in a way that the command line includes references to padding operations.\"\n    }\n  ],\n  \"filters\": [],\n  \"condition\": \"sel_1\",\n  \"evidence_ids\": [\n    \"286b813e-77c0-571f-b413-04980f3d786b\"\n  ],\n  \"model_confidence\": 0.6,\n  \"limitations\": [\n    \"Binary padding may not alter the command line, leading to false negatives when the padding is applied without command line indicators.\"\n  ]\n}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 2097,
+  "eval_count": 3951,
+  "load_duration_ns": 15254800,
+  "prompt_eval_duration_ns": 41408168000,
+  "eval_duration_ns": 419421833000,
+  "total_duration_ns": 460957418500,
+  "generation_tokens_per_second": 9.4201
+}

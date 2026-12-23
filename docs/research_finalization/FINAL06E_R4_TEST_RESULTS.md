@@ -1,0 +1,24 @@
+# FINAL06E-R4 — Complete Test Results
+
+- **Backend Pytest (`.venv\Scripts\pytest.exe tests/api/test_api_final06e_reconciliation.py tests/api/test_api_e2_research_summary.py -v`):**
+  - `11 passed` in `0.58s` (0 failed).
+- **TypeScript & Vite Production Build:**
+  - `npx vue-tsc --noEmit`: `TSC_EXIT=0` (0 errors).
+  - `npx vite build`: `BUILD_EXIT=0` (`ISS-009` / `APP-4.4D` and official `npm run build` gate preserved untouched).
+- **Frontend Vitest Combined Total (15 Suites): `15 passed (15)` | `324 passed (324)` | `0 failed`**
+  - `src/__tests__/generationRuns.spec.ts`: `53 passed`
+  - `src/__tests__/dashboard.spec.ts`: `34 passed`
+  - `src/__tests__/tickets.spec.ts`: `42 passed`
+  - `src/__tests__/rules.spec.ts`: `53 passed`
+  - `src/__tests__/evaluationWorkbench.spec.ts`: `78 passed`
+  - `src/tests/final06eR1OperationalUi.spec.ts`: `9 passed` (includes R4 compilation & contradiction tests)
+  - `src/__tests__/final06eOperationalUi.spec.ts`: `3 passed`
+  - `src/__tests__/workspace.spec.ts`: `19 passed`
+  - `src/__tests__/final06cResearchExperiment.spec.ts`: `2 passed`
+  - `src/__tests__/final06bResearchData.spec.ts`: `3 passed`
+  - `src/__tests__/aw08C03Research.spec.ts`: `14 passed`
+  - `src/__tests__/final05dR2BenchmarkLibrary.spec.ts`: `5 passed`
+  - `src/__tests__/final05dR3BenchmarkModal.spec.ts`: `2 passed`
+  - `src/__tests__/final05dR4BenchmarkVisualization.spec.ts`: `1 passed`
+  - `src/__tests__/final05dR5Corrections.spec.ts`: `6 passed`
+- **Live Browser Visual Verification:** `PENDING` (no live browser subagent run executed in `FINAL06E-R4`).

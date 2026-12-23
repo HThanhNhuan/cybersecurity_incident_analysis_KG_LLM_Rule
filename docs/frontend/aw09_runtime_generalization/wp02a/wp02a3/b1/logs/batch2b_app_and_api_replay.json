@@ -1,0 +1,31 @@
+{
+  "command": "pytest tests/test_application_workflows.py tests/api/test_api_replay.py -q --tb=short",
+  "cwd": "C:\\CT502H\\thesis-cti",
+  "exit_code": 0,
+  "self_test_passed": true,
+  "self_test_details": {
+    "nc_raw_db_open": "BLOCKED:B1_R1_PROTECTED_WRITE_BLOCKED: open(mode=ab) -> c:/ct502h/thesis-cti/data/app.db",
+    "nc_sqlite_writable": "BLOCKED:B1_R1_PROTECTED_SQLITE_WRITE_BLOCKED: data/app.db",
+    "nc_outputs_write": "BLOCKED:B1_R1_PROTECTED_WRITE_BLOCKED: io.open(mode=w) -> c:/ct502h/thesis-cti/outputs/kg_v1_runtime/runtime_manifest.json",
+    "nc_external_network": "BLOCKED:B1_R1_EXTERNAL_NETWORK_BLOCKED: ('generativelanguage.googleapis.com', 443)",
+    "disposable_db_accessible": true,
+    "dotenv_suppressed": true
+  },
+  "pre_manifest_ok": true,
+  "post_manifest_ok": true,
+  "protected_matched_count": 752,
+  "protected_total_count": 752,
+  "suite_blocked_write_attempts": [],
+  "suite_blocked_network_attempts": [],
+  "suite_dotenv_suppressed_count": 3,
+  "log_path": "docs/frontend/aw09_runtime_generalization/wp02a/wp02a3/b1/logs/batch2b_app_and_api_replay.log",
+  "tail": [
+    "...........................                                              [100%]",
+    "============================== warnings summary ===============================",
+    ".venv\\Lib\\site-packages\\starlette\\testclient.py:53",
+    "  C:\\CT502H\\thesis-cti\\.venv\\Lib\\site-packages\\starlette\\testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.",
+    "    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "27 passed, 1 warning in 15.86s"
+  ]
+}

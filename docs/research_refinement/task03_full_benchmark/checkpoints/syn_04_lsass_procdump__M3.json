@@ -1,0 +1,106 @@
+{
+  "cell": {
+    "case_id": "syn_04_lsass_procdump",
+    "case_role": "POSITIVE_CASE",
+    "config": "M3",
+    "response_origin": "NEW_LIVE_REQUEST",
+    "request_sha256": "1ca03eb2d823e78017dfc5e6b4c0f341ad92af1c5de5f35ca1ebb0d1aba556e4",
+    "overall_status": "C0_V2_REJECTED",
+    "failure_category": "C0_V2_REJECTED",
+    "decision_valid": true,
+    "abstained": false,
+    "objective_screening_status": "NOT_RUN",
+    "narrative_audit_status": "AUDITED",
+    "c0_v2_accepted": false,
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "NOT_RUN",
+    "pysigma_status": "NOT_RUN",
+    "orig_predicate_count": 2,
+    "orig_branch_count": 1,
+    "canonical_predicate_count": 0,
+    "canonical_branch_count": 0,
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_d9e8507276ee",
+        "observation_id": "obs-syn04_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "LSASS.exe",
+        "reference_knowledge_id": "relationship--e40421c6-cf5e-4e99-8259-07dcc1234365",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "BOTH"
+      },
+      {
+        "candidate_id": "beh_7947c5b6fc50",
+        "observation_id": "obs-syn04_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "lsass.exe",
+        "reference_knowledge_id": "relationship--1c548d89-557e-4c48-9b71-8a761d94e77b",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "BOTH"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_compiled_count": 0
+    },
+    "llm_cited_graph_evidence_ids": [
+      "analytic:AN1030",
+      "analytic:AN0589"
+    ],
+    "prompt_eval_tokens": 3404,
+    "output_tokens": 1801,
+    "done_reason": "stop",
+    "retrieval_seconds": 0.078,
+    "inference_latency_seconds": 213.578,
+    "errors": [
+      "{'code': 'EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED', 'branch_index': 0, 'unsatisfied_requirements': ['MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION']}"
+    ],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "procdump.exe",
+            "procdump64.exe",
+            "lsass.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "lsass.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "lsass.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    }
+  },
+  "replay": null
+}

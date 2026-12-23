@@ -1,0 +1,18 @@
+title: Grounded predicate selection for netsh.exe firewall rule modification
+id: 91326642-e4d6-57e9-9d8b-efadcfaf13e4
+status: experimental
+description: Detect netsh.exe adding a firewall rule for port 450
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  pred_4ce7d85c7bb6:
+    CommandLine: netsh  advfirewall firewall add rule name="atomic testing" action=allow
+      dir=in protocol=TCP localport=450
+  pred_5a5db1e0bc7c:
+    Image: C:\Windows\System32\netsh.exe
+  pred_91f41b8d6ff2:
+    ParentImage: C:\Windows\System32\cmd.exe
+  condition: pred_5a5db1e0bc7c and pred_4ce7d85c7bb6 and pred_91f41b8d6ff2
+level: informational

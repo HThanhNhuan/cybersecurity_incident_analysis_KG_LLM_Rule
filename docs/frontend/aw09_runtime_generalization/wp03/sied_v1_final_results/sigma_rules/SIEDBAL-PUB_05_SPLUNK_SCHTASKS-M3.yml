@@ -1,0 +1,18 @@
+title: Scheduled Task Persistence via schtasks.exe
+id: dc94a251-e0ea-549f-bca6-818a51aeeafd
+status: experimental
+description: Detect the creation of a scheduled task using schtasks.exe
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  pred_01f151a1c737:
+    CommandLine: C:\Windows\System32\schtasks.exe  /Create /F /TN Disk Diag /TR explorer.exe
+      C:\Users\Public\Weber0.js /SC Minute /MO 6
+  pred_dd32e5579baa:
+    ParentImage: C:\Windows\System32\cmd.exe
+  pred_f12bddf6625c:
+    Image: C:\Windows\System32\schtasks.exe
+  condition: pred_f12bddf6625c and pred_01f151a1c737 and pred_dd32e5579baa
+level: informational

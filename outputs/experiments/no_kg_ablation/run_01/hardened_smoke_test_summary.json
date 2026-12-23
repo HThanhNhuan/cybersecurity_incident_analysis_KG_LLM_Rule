@@ -1,0 +1,77 @@
+{
+  "overall_verdict": "HARDENED OFFLINE HARNESS PASS",
+  "checks": [
+    {
+      "check_number": 1,
+      "check_name": "No live provider calls & strict network isolation",
+      "status": "PASS",
+      "details": "Offline mock provider verified (calls=1). Outbound socket connection actively intercepted and blocked."
+    },
+    {
+      "check_number": 2,
+      "check_name": "A0 loads KG path and A1 disables graph traversal",
+      "status": "PASS",
+      "details": "Arm A0 status=ACTIVE, Arm A1 status=DISABLED."
+    },
+    {
+      "check_number": 3,
+      "check_name": "Same ticket and flat retrieval candidates",
+      "status": "PASS",
+      "details": "Ticket=TICKET-SMOKE-PS-001, candidate count=50, identical across arms."
+    },
+    {
+      "check_number": 4,
+      "check_name": "KG Traversal & Serialization Verification",
+      "status": "PASS",
+      "details": "A0: 40 traversed edges vs 0 prompt triples. A1: 0 graph calls, 0 candidates, 0 edges, 0 prompt triples."
+    },
+    {
+      "check_number": 5,
+      "check_name": "Fusion Ranking Invariance Proof",
+      "status": "PASS",
+      "details": "Rank equality confirmed: ordered IDs match 100%, top-10 identical, linear scaling factor exactly 4/3."
+    },
+    {
+      "check_number": 6,
+      "check_name": "Both arms use same validator and compiler",
+      "status": "PASS",
+      "details": "Validator SHA-256=f3e60d7a07cb, Compiler SHA-256=e4842516b308."
+    },
+    {
+      "check_number": 7,
+      "check_name": "Unverified draft cannot proceed to compilation",
+      "status": "PASS",
+      "details": "Injected ungrounded draft produced validator=NEEDS_REVISION -> compiler=BLOCKED."
+    },
+    {
+      "check_number": 8,
+      "check_name": "Failure paths recorded correctly (Permanent HTTP 429)",
+      "status": "PASS",
+      "details": "Permanent HTTP 429 halted immediately without blind retry masking (retry_count=0)."
+    },
+    {
+      "check_number": 9,
+      "check_name": "True Timeout Enforcement & Cooperative Cancellation",
+      "status": "PASS",
+      "details": "Deliberate timeout test: 3 attempts strictly timed out at 0.2s limit with exponential backoff. State mutation locked; yield=0."
+    },
+    {
+      "check_number": 10,
+      "check_name": "Recoverable Transient Failure & Retry Recovery",
+      "status": "PASS",
+      "details": "Transient glitch logged diagnostic, retried with backoff, and recovered successfully to valid rule yield=1."
+    },
+    {
+      "check_number": 11,
+      "check_name": "Workflow Service Defect Regression (graph_service=None)",
+      "status": "PASS",
+      "details": "GenerationWorkflowService executed to completion without UnboundLocalError; rule compiled successfully."
+    },
+    {
+      "check_number": 12,
+      "check_name": "Baseline and Database Integrity Preservation",
+      "status": "PASS",
+      "details": "Production DB hash identical (10555ae76997), historical ablation files (4) 100% unchanged."
+    }
+  ]
+}

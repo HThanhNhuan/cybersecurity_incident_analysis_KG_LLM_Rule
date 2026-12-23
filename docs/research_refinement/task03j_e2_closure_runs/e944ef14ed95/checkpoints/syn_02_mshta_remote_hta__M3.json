@@ -1,0 +1,230 @@
+{
+  "manifest_sha256": "e944ef14ed95d5ad160bedc54444bbaa3ec0d194d227cfe9314616328dc71127",
+  "methodology_version": "task03j_e2_brgdg_v1",
+  "migrated_from_e1_manifest_sha256": "35e357a10498987c76c7b72d06663d09777abaf5628bae6ee43b541c30bdc571",
+  "case_id": "syn_02_mshta_remote_hta",
+  "config": "M3",
+  "batch_id": "batch_01",
+  "request_sha256": "f347a4b1af5804ad517a851acf2f296ffd2fcd050be591656d0d4d4f40a591bb",
+  "canonical_registry_sha256": "1b24d45e661a87f315a7aa20b52da500b2b1a56e0e657334638036762bab4778",
+  "alias_map_sha256": "1ad13b4d765b4fa9699861046e20d384cc0cdfafb14446bead13473b5c08d24d",
+  "requirement_bundle_sha256": "d96d444a3a56f52a791561d8db661e3c4ec085e62073871bc6b1d0c0756fc281",
+  "response_sha256": "a01f34003b8120562753ed9a6e0344f4c6218a6b73e43245379294cdd144389c",
+  "inference_source": "MIGRATED_FROM_E1_BATCH_01",
+  "terminal_outcome": "COMPILED_PARTIAL_SCOPE",
+  "result": {
+    "methodology_version": "task03j_e2_brgdg_v1",
+    "overall_status": "SUCCEEDED",
+    "terminal_outcome": "COMPILED_PARTIAL_SCOPE",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_e2_brgdg_v1",
+      "c0_accepted": true,
+      "verified_structural_coverage": true,
+      "verified_evidence_support": true,
+      "original_incident_coverage": "PARTIAL_REDUCED_SCOPE",
+      "generated_objective_consistency": "CONSISTENT",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_VERIFIED_REDUCED_SCOPE",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01"
+      ],
+      "parent_path_only_requirement_ids": [],
+      "unresolved_model_requirement_ids": [],
+      "resolved_reference_ids": [
+        "analytic:AN0209",
+        "analytic:AN1397",
+        "entity:attack_technique:T1218.005",
+        "relationship--7643698c-2dc4-43ca-9d90-c656962dfecb",
+        "relationship--d4e67bb3-dcb2-4427-a48e-d8b4bcc35afa"
+      ],
+      "violations": [],
+      "scope_diagnostics": []
+    },
+    "sigma_yaml": "title: MSHTA Remote HTA Execution\nid: beec14fb-99f7-5efe-b538-db189ce1d45c\nstatus: experimental\ndescription: Detect execution of mshta.exe with a command line containing a remote\n  .hta URL.\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  can_0a7444ab0f:\n    Image|endswith: \\mshta.exe\n  can_30e00f12b9:\n    CommandLine|contains: .hta\n  can_a108add753:\n    CommandLine|contains: .hta\n  can_e776ea69a6:\n    Image|endswith: \\mshta.exe\n  condition: (can_0a7444ab0f and can_a108add753) or (can_30e00f12b9 and can_e776ea69a6)\nlevel: informational\n",
+    "final_spec_dict": {
+      "ticket_id": "syn_02_mshta_remote_hta",
+      "evidence_bundle_id": "task03je2_syn_02_mshta_remote_hta",
+      "title": "MSHTA Remote HTA Execution",
+      "detection_objective": "Detect execution of mshta.exe with a command line containing a remote .hta URL.",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "can_0a7444ab0f",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\mshta.exe",
+          "evidence_ids": [
+            "obs-syn02_gen_01",
+            "relationship--d4e67bb3-dcb2-4427-a48e-d8b4bcc35afa"
+          ]
+        },
+        {
+          "selection_id": "can_a108add753",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": ".hta",
+          "evidence_ids": [
+            "obs-syn02_gen_01",
+            "f0d0aab9-9f2a-5b7f-9109-f7f487344cf9"
+          ]
+        },
+        {
+          "selection_id": "can_e776ea69a6",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\mshta.exe",
+          "evidence_ids": [
+            "obs-syn02_gen_02",
+            "relationship--d4e67bb3-dcb2-4427-a48e-d8b4bcc35afa"
+          ]
+        },
+        {
+          "selection_id": "can_30e00f12b9",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": ".hta",
+          "evidence_ids": [
+            "obs-syn02_gen_02",
+            "f0d0aab9-9f2a-5b7f-9109-f7f487344cf9"
+          ]
+        }
+      ],
+      "condition": "(can_0a7444ab0f and can_a108add753) or (can_30e00f12b9 and can_e776ea69a6)",
+      "evidence_ids": [
+        "f0d0aab9-9f2a-5b7f-9109-f7f487344cf9",
+        "obs-syn02_gen_01",
+        "obs-syn02_gen_02",
+        "relationship--d4e67bb3-dcb2-4427-a48e-d8b4bcc35afa"
+      ],
+      "validated_confidence": 1.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ],
+      "validation_status": "VERIFIED"
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [],
+    "generated_objective": "Detect execution of mshta.exe with a command line containing a remote .hta URL.",
+    "replay": {
+      "sied_v1_metrics": {
+        "total_events": 5,
+        "evaluated_events": 4,
+        "evaluation_coverage": 0.8,
+        "status_counts": {
+          "ERROR": 0,
+          "INDETERMINATE": 0,
+          "MATCH": 2,
+          "NO_MATCH": 2,
+          "SKIPPED": 1
+        },
+        "ground_truth_counts": {
+          "ATTACK": 2,
+          "BENIGN": 2,
+          "UNKNOWN": 1
+        },
+        "confusion_matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 1
+        },
+        "metrics": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1_score": 0.5,
+          "false_positive_rate": 0.5,
+          "specificity": 0.5,
+          "accuracy": 0.5,
+          "support_attack": 2,
+          "support_benign": 2,
+          "evaluated_event_count": 4,
+          "skipped_event_count": 1,
+          "errored_event_count": 0,
+          "unknown_label_count": 1
+        },
+        "accounting": {
+          "skipped_events": 1,
+          "indeterminate_events": 0,
+          "errored_events": 0,
+          "unknown_label_events": 1,
+          "determinate_unknown_events": 0
+        },
+        "evaluation_scope": "SPECIFICATION_LEVEL_CONTROLLED_REPLAY",
+        "exact_repeat_recall": "1/1",
+        "unseen_variant_recall": "0/1"
+      },
+      "sied_v1_traces": [
+        {
+          "event_id": "SYN02_EVAL_01",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_0a7444ab0f",
+            "can_a108add753",
+            "can_e776ea69a6",
+            "can_30e00f12b9"
+          ],
+          "ground_truth_label": "attack"
+        },
+        {
+          "event_id": "SYN02_EVAL_02",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_0a7444ab0f",
+            "can_e776ea69a6"
+          ],
+          "ground_truth_label": "attack"
+        },
+        {
+          "event_id": "SYN02_EVAL_03",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_0a7444ab0f",
+            "can_a108add753",
+            "can_e776ea69a6",
+            "can_30e00f12b9"
+          ],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "SYN02_EVAL_04",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "SYN02_EVAL_05",
+          "status": "SKIPPED",
+          "reason": "LOGSOURCE_INCOMPATIBLE",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "unknown"
+        }
+      ],
+      "benign_robustness_metrics": null,
+      "benign_robustness_traces": []
+    }
+  }
+}

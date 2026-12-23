@@ -1,0 +1,32 @@
+{
+  "name": "sigmagen-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "verify:research": "python ../scripts/gen_app44d_frozen_snapshot.py --verify-only --evolution-ledger ../docs/research/app44d/APP44D_EVOLUTION_DELTA_LEDGER.json && python ../scripts/gen_aw08_research_bundle.py --verify-only",
+    "verify:aw08": "python ../scripts/gen_aw08_research_bundle.py --verify-only",
+    "verify:historical-freeze": "python ../scripts/gen_app44d_frozen_snapshot.py --verify-only",
+    "generate:frozen-evidence": "python ../scripts/gen_app44d_frozen_snapshot.py",
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "lucide-vue-next": "^0.468.0",
+    "pinia": "^2.3.0",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@vue/test-utils": "^2.5.1",
+    "happy-dom": "^21.0.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^5.1.0",
+    "vue-tsc": "^2.2.0"
+  }
+}

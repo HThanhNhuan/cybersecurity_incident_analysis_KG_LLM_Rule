@@ -1,0 +1,44 @@
+[
+  {
+    "selection_id": "sel_image",
+    "field": "Image",
+    "operator": "endswith",
+    "value": "powershell.exe",
+    "source_evidence_ids": [
+      "ev_ps_001"
+    ],
+    "source_dataset": "CTI_REPORT",
+    "contribution_category": "BEHAVIORAL_PREDICATE",
+    "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+    "survives_ablation": null,
+    "performance_impact": "[Hypothesized / Architectural] Restricts detection to PowerShell process execution, preventing unrelated CLI matches."
+  },
+  {
+    "selection_id": "sel_cmd",
+    "field": "CommandLine",
+    "operator": "contains",
+    "value": "-enc",
+    "source_evidence_ids": [
+      "ev_ps_001"
+    ],
+    "source_dataset": "CTI_REPORT",
+    "contribution_category": "BEHAVIORAL_PREDICATE",
+    "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+    "survives_ablation": null,
+    "performance_impact": "[Hypothesized / Architectural] Differentiates encoded adversarial payloads from standard administrative scripts."
+  },
+  {
+    "selection_id": "meta_technique",
+    "field": "attack_id",
+    "operator": "equals",
+    "value": "T1059.001",
+    "source_evidence_ids": [
+      "ev_ps_001"
+    ],
+    "source_dataset": "MITRE_ATTACK",
+    "contribution_category": "TECHNIQUE_METADATA",
+    "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+    "survives_ablation": null,
+    "performance_impact": "[Hypothesized / Architectural] Provides formal ATT&CK ontology grounding and SOC category classification."
+  }
+]

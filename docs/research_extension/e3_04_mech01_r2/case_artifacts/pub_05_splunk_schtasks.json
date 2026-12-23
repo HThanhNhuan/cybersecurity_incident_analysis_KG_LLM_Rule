@@ -1,0 +1,1508 @@
+{
+  "case_id": "pub_05_splunk_schtasks",
+  "ticket": {
+    "case_id": "pub_05_splunk_schtasks",
+    "description": "Observed schtasks.exe /Create configuring scheduled task persistence.",
+    "logsource_category": "process_creation",
+    "platform": "windows",
+    "title": "Schtasks Persistence Creation Variants"
+  },
+  "raw_m3_provenance_present": false,
+  "inventory": {
+    "case_id": "pub_05_splunk_schtasks",
+    "clauses": [
+      {
+        "source_clause_id": "SC-01",
+        "source_doc_id": "pub_05_splunk_schtasks",
+        "char_span": [
+          0,
+          69
+        ],
+        "raw_clause_text": "Observed schtasks.exe /Create configuring scheduled task persistence.",
+        "clause_kind": "OBSERVABLE_BEHAVIOR",
+        "observation_ids": [
+          "obs-pub05_gen_01"
+        ],
+        "role_hints": [
+          "ACTOR",
+          "ACTION"
+        ],
+        "obligation_tokens": [
+          "schtasks.exe",
+          "/Create configuring"
+        ],
+        "linkage_reason": "Linked to structured observation(s): obs-pub05_gen_01",
+        "authorization_status": "AUTHORIZED_STRUCTURED",
+        "uncertainty_or_negation": false,
+        "core_tier_hint": "CORE_MANDATORY",
+        "required_representation_hint": "ORDERED_PHRASE"
+      }
+    ],
+    "inventory_completeness_status": "COMPLETE",
+    "ambiguity_notes": []
+  },
+  "requirements": [
+    {
+      "requirement_id": "REQ_01",
+      "source_clause_id": "SC-01",
+      "role": "ACTOR",
+      "modality": "GLOBAL_REQUIRED",
+      "core_vs_optional_tier": "CORE_MANDATORY",
+      "branch_group_id": null,
+      "alternative_group_id": null,
+      "qualifier_parent_id": null,
+      "required_representation_type": "ATOMIC_PREDICATE",
+      "semantic_target_field": "Image",
+      "source_span": "schtasks.exe",
+      "expected_tokens": [],
+      "expected_phrase": null,
+      "observation_bindings": [
+        "obs-pub05_gen_01"
+      ],
+      "evidence_bindings": [],
+      "extraction_status": "EXTRACTED"
+    },
+    {
+      "requirement_id": "REQ_02",
+      "source_clause_id": "SC-01",
+      "role": "ACTION",
+      "modality": "GLOBAL_REQUIRED",
+      "core_vs_optional_tier": "CORE_MANDATORY",
+      "branch_group_id": null,
+      "alternative_group_id": null,
+      "qualifier_parent_id": "REQ_01",
+      "required_representation_type": "ORDERED_PHRASE",
+      "semantic_target_field": "CommandLine",
+      "source_span": "/Create",
+      "expected_tokens": [
+        "/Create",
+        "/F"
+      ],
+      "expected_phrase": "/Create /F",
+      "observation_bindings": [
+        "obs-pub05_gen_01"
+      ],
+      "evidence_bindings": [],
+      "extraction_status": "EXTRACTED"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "beh_80247adceb52",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/create",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/create"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_c76b3de9da49",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/sc",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/sc"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_33b9d00c35b6",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/mo",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/mo"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_611de9e9d3bb",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/tn",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/tn"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_7fd2a3dc61b9",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/tr",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/tr"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_720871f0240d",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/Create",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/Create"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_289db4310c3a",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/SC",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/SC"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_80b8a117d1dd",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/TN",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/TN"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_0f411ae0c1eb",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/TR",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/TR"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_a320752d2c56",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/Create",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/Create"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_844133c31d6d",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/TN",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/TN"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_ab8175d7a87a",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/sc",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/sc"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_f0b10db3eb4c",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/MO",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/MO"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_ba50152aaee9",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/TR",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/TR"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_897aa22311f9",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/Create",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/Create"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_2f72fdd279c6",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/SC",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/SC"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_a1a1e8ea3088",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/TN",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/TN"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_a9e39b3990a9",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/TR",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/TR"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_da47f42e2254",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/CREATE",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/CREATE"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_e1e84203f4c1",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/SC",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/SC"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_2a9c9f9e8c2d",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/TN",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/TN"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_2dc1b149e980",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/TR",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/TR"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_82cd4bd3b398",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/Create",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/Create"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_5527c83329c2",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/SC",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/SC"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_d4faa89e3e22",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/TN",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/TN"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_d00a2deeeeb1",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/TR",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/TR"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_95ec11558b83",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/Create",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/Create"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_7a8652d3f11d",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/TN",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/TN"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_e4412e76a6f9",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/SC",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/SC"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_aee9f3beffcb",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/MO",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/MO"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_ab89227da422",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/TR",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/TR"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_f39f8203cdf1",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/Create",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/Create"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--80e20d44-b799-4734-9de3-009f564f3ca0"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_50e79c9831e0",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/SC",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/SC"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--80e20d44-b799-4734-9de3-009f564f3ca0"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_c80617ebb452",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/TN",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/TN"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--80e20d44-b799-4734-9de3-009f564f3ca0"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_153f83cb629a",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/create",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/create"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--0ca1948b-476c-4ff5-a792-f3790250bdc1"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_e4b860b21b3d",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/tn",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/tn"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--0ca1948b-476c-4ff5-a792-f3790250bdc1"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_f92a33ef8a12",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/tr",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/tr"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--0ca1948b-476c-4ff5-a792-f3790250bdc1"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_54366ab0a111",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/sc",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/sc"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--0ca1948b-476c-4ff5-a792-f3790250bdc1"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_0d70159e464c",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/create",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/create"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--8dafeeb9-067e-4118-9d96-ee8875711096"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_31a55a2c469f",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/tn",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/tn"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--8dafeeb9-067e-4118-9d96-ee8875711096"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_79e6475f2a78",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/tr",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/tr"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--8dafeeb9-067e-4118-9d96-ee8875711096"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_91659c5adfa9",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/sc",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/sc"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--8dafeeb9-067e-4118-9d96-ee8875711096"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_d0ef57d2d73b",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/mo",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/mo"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--8dafeeb9-067e-4118-9d96-ee8875711096"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_24d83dbdb1f3",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/create",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/create"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--1ddc8822-55de-4671-8a73-c95d6383016f"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_176458c1a707",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/tn",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/tn"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--1ddc8822-55de-4671-8a73-c95d6383016f"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_2bdf2d6f8d67",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/tr",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/tr"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--1ddc8822-55de-4671-8a73-c95d6383016f"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_ac8d768d748f",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/sc",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/sc"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--1ddc8822-55de-4671-8a73-c95d6383016f"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_16835b0474dc",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/Create",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/Create"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_108c6ca13aaf",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/SC",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/SC"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_97334358e851",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/TN",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/TN"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_406953deb10f",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/TR",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "/TR"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_e95b9789e8d8",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\schtasks.exe",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "\\schtasks.exe"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "Image"
+      },
+      "supporting_reference_ids": [
+        "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "beh_1212c109f9e2",
+      "field": "ParentImage",
+      "operator": "contains",
+      "value": "cmd.exe",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "cmd.exe"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "ParentImage"
+      },
+      "supporting_reference_ids": [
+        "analytic:AN0578"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    },
+    {
+      "candidate_id": "mech01_47e85b058a27",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/Create /F",
+      "representation_type": "ORDERED_PHRASE",
+      "constituent_tokens": [
+        "/Create",
+        "/F"
+      ],
+      "bound_requirement_ids": [
+        "REQ_02"
+      ],
+      "qualifier_parent_id": "REQ_01",
+      "authorized_observation_ids": [
+        "obs-pub05_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub05_gen_01": "CommandLine"
+      },
+      "supporting_reference_ids": [
+        "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+        "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+        "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+        "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+        "relationship--8dafeeb9-067e-4118-9d96-ee8875711096",
+        "relationship--1ddc8822-55de-4671-8a73-c95d6383016f",
+        "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597"
+      ],
+      "evidence_supported": true,
+      "source_origin": "MECH01_ORDERED_PHRASE"
+    }
+  ],
+  "selected_candidate_ids": [
+    "beh_e95b9789e8d8",
+    "mech01_47e85b058a27"
+  ],
+  "verification_result": {
+    "status": "COMPILED",
+    "blocking_reasons": [],
+    "lineage": [
+      {
+        "join_key": "pub_05_splunk_schtasks__REQ_01",
+        "case_id": "pub_05_splunk_schtasks",
+        "requirement_id": "REQ_01",
+        "source_clause_id": "SC-01",
+        "source_inventory_state": "PRESENT",
+        "observation_auth_state": "STRUCTURED_AUTHORIZED",
+        "extraction_state": "EXTRACTED",
+        "candidate_representation_state": "EXACT_SEMANTIC_SUPPORT",
+        "compatibility_level": "EXACT_SEMANTIC_SUPPORT",
+        "evidence_support_state": "EVIDENCE_SUPPORTED",
+        "verification_state": "ACCEPTED",
+        "first_loss_boundary": "NONE"
+      },
+      {
+        "join_key": "pub_05_splunk_schtasks__REQ_02",
+        "case_id": "pub_05_splunk_schtasks",
+        "requirement_id": "REQ_02",
+        "source_clause_id": "SC-01",
+        "source_inventory_state": "PRESENT",
+        "observation_auth_state": "STRUCTURED_AUTHORIZED",
+        "extraction_state": "EXTRACTED",
+        "candidate_representation_state": "EXACT_SEMANTIC_SUPPORT",
+        "compatibility_level": "EXACT_SEMANTIC_SUPPORT",
+        "evidence_support_state": "EVIDENCE_SUPPORTED",
+        "verification_state": "ACCEPTED",
+        "first_loss_boundary": "NONE"
+      }
+    ],
+    "bindings": [
+      {
+        "requirement_id": "REQ_01",
+        "candidate_id": "beh_e95b9789e8d8",
+        "branch_index": 0,
+        "satisfied": true,
+        "compatibility_level": "EXACT_SEMANTIC_SUPPORT",
+        "reason": "SEMANTIC_AND_SUBSTANTIVE_EVIDENCE_VERIFIED"
+      },
+      {
+        "requirement_id": "REQ_02",
+        "candidate_id": "beh_e95b9789e8d8",
+        "branch_index": 0,
+        "satisfied": false,
+        "compatibility_level": "UNSUPPORTED_RELATION",
+        "reason": "ROLE_FIELD_MISMATCH:ACTION:Image"
+      },
+      {
+        "requirement_id": "REQ_02",
+        "candidate_id": "mech01_47e85b058a27",
+        "branch_index": 0,
+        "satisfied": true,
+        "compatibility_level": "EXACT_SEMANTIC_SUPPORT",
+        "reason": "SEMANTIC_AND_SUBSTANTIVE_EVIDENCE_VERIFIED"
+      }
+    ],
+    "sigma_yaml": "title: Schtasks Persistence Creation Variants\nid: 13ed5542-4f56-549f-b8ae-c1953c94b8b5\nstatus: experimental\ndescription: Schtasks Persistence Creation Variants\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  beh_e95b9789e8d8:\n    Image|endswith: \\schtasks.exe\n  mech01_47e85b058a27:\n    CommandLine|contains: /Create /F\n  condition: (beh_e95b9789e8d8 and mech01_47e85b058a27)\n",
+    "detection_spec": {
+      "spec_version": "1.0",
+      "ticket_id": "pub_05_splunk_schtasks",
+      "evidence_bundle_id": "mech01_pub_05_splunk_schtasks",
+      "title": "Schtasks Persistence Creation Variants",
+      "detection_objective": "Schtasks Persistence Creation Variants",
+      "attack_techniques": [],
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows",
+        "service": null,
+        "dataset": null,
+        "source_evidence_ids": [
+          "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+          "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+          "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+          "relationship--8dafeeb9-067e-4118-9d96-ee8875711096",
+          "relationship--1ddc8822-55de-4671-8a73-c95d6383016f",
+          "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597"
+        ]
+      },
+      "required_fields": [
+        "Image",
+        "CommandLine"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "beh_e95b9789e8d8",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\schtasks.exe",
+          "evidence_ids": [
+            "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+          ],
+          "rationale": null
+        },
+        {
+          "selection_id": "mech01_47e85b058a27",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/Create /F",
+          "evidence_ids": [
+            "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+            "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+            "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+            "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+            "relationship--8dafeeb9-067e-4118-9d96-ee8875711096",
+            "relationship--1ddc8822-55de-4671-8a73-c95d6383016f",
+            "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597"
+          ],
+          "rationale": null
+        }
+      ],
+      "filters": [],
+      "condition": "(beh_e95b9789e8d8 and mech01_47e85b058a27)",
+      "rationale": "MECH-01 R2 offline verification compilation",
+      "evidence_ids": [
+        "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+        "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+        "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+        "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+        "relationship--8dafeeb9-067e-4118-9d96-ee8875711096",
+        "relationship--1ddc8822-55de-4671-8a73-c95d6383016f",
+        "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597"
+      ],
+      "confidence": 0.0,
+      "model_confidence": null,
+      "validated_confidence": 0.0,
+      "limitations": [],
+      "validation_status": "VERIFIED",
+      "validation_messages": [],
+      "generated_at": null
+    },
+    "validation_status": "PASS",
+    "audit_v4_outcome": {
+      "global_tokens": [
+        "Schtasks"
+      ],
+      "alternative_token_groups": [],
+      "unresolved_required_claims": [],
+      "unsupported_required_claims": [],
+      "partial_branch_claims": [],
+      "missing_alternative_claims": [],
+      "objective_logic_consistent": true,
+      "status": "CONSISTENT",
+      "blocks_compilation": false
+    },
+    "executed_contracts": [
+      "MECH01_SEMANTIC_BINDING",
+      "MECH01_SUBSTANTIVE_EVIDENCE_SUPPORT",
+      "MECH01_OBSERVATION_AUTHORIZATION",
+      "MECH01_BRANCH_AND_MODALITY_VERIFICATION",
+      "E2_OBJECTIVE_PREDICATE_CONSISTENCY_V4",
+      "DETERMINISTIC_SIGMA_COMPILER",
+      "EXTERNAL_PYSIGMA_VALIDATOR"
+    ],
+    "not_evaluated_contracts": [
+      "E2_LLM_RESPONSE_SCHEMA_C0",
+      "BENCHMARK_REPLAY_EFFECTIVENESS"
+    ]
+  }
+}

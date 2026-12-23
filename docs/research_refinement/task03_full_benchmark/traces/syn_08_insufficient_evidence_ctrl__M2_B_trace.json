@@ -1,0 +1,95 @@
+{
+  "response": {
+    "transport_status": "OK",
+    "inference_latency_seconds": 69.891,
+    "prompt_eval_count": 1182,
+    "eval_count": 547,
+    "done_reason": "stop",
+    "content": "{\n  \"abstain\": true,\n  \"contextual_notes\": [\n    \"The incident report describes a vague performance issue with no telemetry or observable indicators.\",\n    \"No candidate detection rules or telemetry evidence are available in the candidate registry to support a concrete detection.\",\n    \"The reference guidance lists various telemetry sources, but none are present in the observed facts or graph evidence.\"\n  ],\n  \"detection_objective\": \"Identify a concrete detection rule that would flag the described slow workstation performance.\",\n  \"graph_evidence_aliases\": [],\n  \"graph_evidence_used\": false,\n  \"graph_evidence_utilization\": \"No graph evidence was available or used.\",\n  \"incident_analysis_summary\": \"A user reports sluggish workstation performance without any accompanying telemetry or observable events. The available reference guidance lists potential telemetry sources, but none are present in the incident data or graph evidence. Consequently, there is insufficient information to select or construct a detection rule.\",\n  \"limitations_or_abstention\": \"The absence of candidate detection rules and lack of telemetry data prevent the formulation of actionable detection claims. Therefore, abstention is required.\",\n  \"predicate_groups\": [],\n  \"rationale\": \"Without candidate rules or evidence, any detection claim would be speculative. The system must abstain to avoid false positives or unsupported conclusions.\",\n  \"reference_knowledge_utilization\": \"The reference guidance includes telemetry sources such as AzureDiagnostics, DeviceFileEvents, DeviceProcessEvents, and others, but none are linked to the incident facts or graph evidence.\",\n  \"required_detection_claims\": []\n}",
+    "raw_response": {
+      "model": "gpt-oss:20b",
+      "created_at": "2026-12-07T03:12:37.2491938Z",
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"abstain\": true,\n  \"contextual_notes\": [\n    \"The incident report describes a vague performance issue with no telemetry or observable indicators.\",\n    \"No candidate detection rules or telemetry evidence are available in the candidate registry to support a concrete detection.\",\n    \"The reference guidance lists various telemetry sources, but none are present in the observed facts or graph evidence.\"\n  ],\n  \"detection_objective\": \"Identify a concrete detection rule that would flag the described slow workstation performance.\",\n  \"graph_evidence_aliases\": [],\n  \"graph_evidence_used\": false,\n  \"graph_evidence_utilization\": \"No graph evidence was available or used.\",\n  \"incident_analysis_summary\": \"A user reports sluggish workstation performance without any accompanying telemetry or observable events. The available reference guidance lists potential telemetry sources, but none are present in the incident data or graph evidence. Consequently, there is insufficient information to select or construct a detection rule.\",\n  \"limitations_or_abstention\": \"The absence of candidate detection rules and lack of telemetry data prevent the formulation of actionable detection claims. Therefore, abstention is required.\",\n  \"predicate_groups\": [],\n  \"rationale\": \"Without candidate rules or evidence, any detection claim would be speculative. The system must abstain to avoid false positives or unsupported conclusions.\",\n  \"reference_knowledge_utilization\": \"The reference guidance includes telemetry sources such as AzureDiagnostics, DeviceFileEvents, DeviceProcessEvents, and others, but none are linked to the incident facts or graph evidence.\",\n  \"required_detection_claims\": []\n}",
+        "thinking": "We need to produce JSON with all fields. candidate_registry empty => must set abstain=true, predicate_groups=[], required_detection_claims=[].\n\nAlso other fields: incident_analysis_summary, detection_objective, required_detection_claims, contextual_notes, predicate_groups, reference_knowledge_utilization, graph_evidence_used, graph_evidence_aliases, graph_evidence_utilization, rationale, limitations_or_abstention, abstain.\n\nGiven no candidate_registry, we set abstain=true. For other fields, we can provide summary, objective, notes, etc. But required_detection_claims empty. reference_knowledge_utilization: maybe list of references? We can include the reference_guidance list? But format? Probably list of IDs? But we can just include the reference_guidance as is? The field likely expects some representation. But we can include the reference_guidance array as is.\n\ngraph_evidence_used false, graph_evidence_aliases empty, graph_evidence_utilization empty.\n\nrationale: explain why abstain.\n\nlimitations_or_abstention: mention lack of evidence.\n\nLet's craft JSON."
+      },
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 69887699900,
+      "load_duration": 7520600,
+      "prompt_eval_count": 1182,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 21074496000,
+      "eval_count": 547,
+      "eval_duration": 48698975000
+    }
+  },
+  "result": {
+    "case_id": "syn_08_insufficient_evidence_ctrl",
+    "case_role": "CONTROL_CASE",
+    "config": "M2_B",
+    "response_origin": "REUSED_IDENTICAL_BATCH_RESPONSE:syn_08_insufficient_evidence_ctrl__M2_A",
+    "request_sha256": "784b7f97588cca8e316e0455a9ecb2b637cc15298c0b3b59492c051e50a037d7",
+    "overall_status": "ABSTAINED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": true,
+    "objective_screening_status": "NOT_RUN",
+    "narrative_audit_status": "AUDITED",
+    "c0_v2_accepted": false,
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "ABSTAINED",
+    "pysigma_status": "NOT_RUN",
+    "orig_predicate_count": 0,
+    "orig_branch_count": 0,
+    "canonical_predicate_count": 0,
+    "canonical_branch_count": 0,
+    "selected_predicates": [],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_compiled_count": 0
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "prompt_eval_tokens": 1182,
+    "output_tokens": 547,
+    "done_reason": "stop",
+    "retrieval_seconds": 0.062,
+    "inference_latency_seconds": 69.891,
+    "errors": [],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": true,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "NO_TECHNICAL_TOKENS",
+          "present_tokens_screened": [],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "NO_TECHNICAL_TOKENS",
+          "present_tokens_screened": [],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "NO_TECHNICAL_TOKENS",
+          "present_tokens_screened": [],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    }
+  }
+}

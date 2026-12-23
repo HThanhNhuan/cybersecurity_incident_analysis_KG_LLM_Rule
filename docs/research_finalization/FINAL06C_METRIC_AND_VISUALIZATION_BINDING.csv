@@ -1,0 +1,15 @@
+tab,component,visualization,api_field,population,denominator,integrity_handling
+tab01,E2OverviewTab.vue,Experimental Design Diagram,cohort_summary,E2 16-case cohort,80 cells (32 det + 48 LLM),Verified via _validate_cohort_and_matrix
+tab01,E2OverviewTab.vue,Positive Compilation Bar Chart,comparative_configs[].compiled_positive,15 Positive Cases,15,Shows N/A if null
+tab02,E2KnowledgeGraphTab.vue,Predicate Provenance Stacked Bar,kg_contribution.provenance_by_config,Compiled predicate occurrences,comp_flat_only + comp_both + comp_graph_only,Config-selectable
+tab02,E2KnowledgeGraphTab.vue,Paired Comparison Tables,kg_contribution.paired_kg_comparisons / paired_llm_comparisons,Paired 16-case cohorts,both_succeeded / cases_compared,Shows N/A if missing
+tab03,E2LlmGroundingTab.vue,E2 Closure Inference Accounting,llm_closure_accounting,48 LLM cells / 37 unique responses,48 cells,Distinguishes E1 migrated vs E2 new
+tab03,E2LlmGroundingTab.vue,Frozen Mechanism Walkthrough,caseService.getFrozenE2Detail,Frozen M3 case detail,Read-only,Never calls openFrozenE2
+tab04,E2BaselinesAblationTab.vue,Interactive 8-Metric Bar Chart,comparative_configs[],SIED Determinate or Positive Cohort,Metric-specific denominator,Explicit population label + N/A
+tab04,E2BaselinesAblationTab.vue,16x5 Case x Config Matrix,case_config_matrix,80 unique cells,16 cases x 5 configs,Read-only cell inspector
+tab04,E2BaselinesAblationTab.vue,Supplementary BP-EGDG v1.2,supplementary_bp_egdg,Task05B Supplementary,15 cases / 22 determinate / 17 attack,Isolated from primary E2
+tab05,E2RuleEvaluationTab.vue,M3 Aligned Dimensions,m3_highlights + comparative_configs,15 Positive Cases,15,Aligned bars (not sequential funnel)
+tab05,E2RuleEvaluationTab.vue,SIED Confusion Matrix & Metrics,comparative_configs[],SIED Determinate Events,Config-specific determinate count,Config-selectable defaulting to M3
+tab05,E2RuleEvaluationTab.vue,Separate Benign Robustness Table,benign_robustness.by_config,Separate benign robustness fixture,8 (D-A/D-G/M2_A/M3) or 4 (M2_B) or 10 (BP-EGDG),Explicitly separated from SIED FPR
+tab06,E2ReproducibilityTab.vue,Artifact Registry Table,artifact_integrity.artifact_registry,13 primary & supplementary artifacts,N/A,VERIFIED_SHA256 vs DIGEST_COMPUTED_ONLY
+tab06,E2ReproducibilityTab.vue,Metric-to-Source Traceability,metric_provenance,All primary visualizations,Metric-specific,Searchable + actual artifact status

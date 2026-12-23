@@ -1,0 +1,1284 @@
+{
+  "metadata": {
+    "purpose": "Manual annotation template for evaluating extraction quality without model heuristics",
+    "total_samples": 45,
+    "instructions": "Reviewers must fill boolean fields under manual_labels (true/false) and provide notes. Leave null if unreviewed."
+  },
+  "samples": [
+    {
+      "evidence_id": "037e46c8-8990-5e93-ad9b-6eb024184a49",
+      "source": "cti_realm",
+      "raw_context": "sing the following commands: helm repo add external-secrets https://charts.external-secrets.io  helm install external-secrets \\   external-secrets/externa",
+      "extracted_value": "https://charts.external-secrets.io",
+      "evidence_role": "source_claim",
+      "evidence_type": "indicator",
+      "normalized_value": "https://charts.external-secrets.io",
+      "canonical_entity_id": "https://charts.external-secrets.io",
+      "provenance_summary": {
+        "source_file": "reports.jsonl",
+        "source_collection": "cti_realm_reports",
+        "span": [
+          7524,
+          7558
+        ],
+        "record_hash_basis": "raw_jsonl_line"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": false,
+        "correct_normalization": true,
+        "correct_entity_reference": false,
+        "provenance_correct": null,
+        "false_positive_category": "package_repository_reference",
+        "semantic_relevance": "documentation_reference",
+        "notes": "String extraction is correct, but the surrounding context does not support treating it as a malicious threat indicator."
+      },
+      "missed_evidence": [],
+      "missed_entity": [],
+      "missed_indicator": [],
+      "missed_attack_mapping": []
+    },
+    {
+      "evidence_id": "4ceb888a-d3bf-5270-a22d-e0e44ee2808d",
+      "source": "cti_realm",
+      "raw_context": "# points to a secret that contains a vault token         # https://www.vaultproject.io/docs/auth/token         tokenSecretRef:           name: 'vault-token'",
+      "extracted_value": "https://www.vaultproject.io/docs/auth/token",
+      "evidence_role": "source_claim",
+      "evidence_type": "indicator",
+      "normalized_value": "https://www.vaultproject.io/docs/auth/token",
+      "canonical_entity_id": "https://www.vaultproject.io/docs/auth/token",
+      "provenance_summary": {
+        "source_file": "reports.jsonl",
+        "source_collection": "cti_realm_reports",
+        "span": [
+          8792,
+          8835
+        ],
+        "record_hash_basis": "raw_jsonl_line"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": false,
+        "correct_normalization": true,
+        "correct_entity_reference": false,
+        "provenance_correct": null,
+        "false_positive_category": "documentation_reference",
+        "semantic_relevance": "documentation_reference",
+        "notes": "String extraction is correct, but the surrounding context does not support treating it as a malicious threat indicator."
+      },
+      "missed_evidence": [],
+      "missed_entity": [],
+      "missed_indicator": [],
+      "missed_attack_mapping": []
+    },
+    {
+      "evidence_id": "9d878f60-ffe6-5997-9d86-17b9fe3a089e",
+      "source": "cti_realm",
+      "raw_context": "following commands: helm repo add secrets-store-csi-driver https://kubernetes-sigs.github.io/secrets-store-csi-driver/charts  helm install csi-secrets-store \\     secrets-store-csi-dri",
+      "extracted_value": "https://kubernetes-sigs.github.io/secrets-store-csi-driver/charts",
+      "evidence_role": "source_claim",
+      "evidence_type": "indicator",
+      "normalized_value": "https://kubernetes-sigs.github.io/secrets-store-csi-driver/charts",
+      "canonical_entity_id": "https://kubernetes-sigs.github.io/secrets-store-csi-driver/charts",
+      "provenance_summary": {
+        "source_file": "reports.jsonl",
+        "source_collection": "cti_realm_reports",
+        "span": [
+          13879,
+          13944
+        ],
+        "record_hash_basis": "raw_jsonl_line"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": false,
+        "correct_normalization": true,
+        "correct_entity_reference": false,
+        "provenance_correct": null,
+        "false_positive_category": "package_repository_reference",
+        "semantic_relevance": "documentation_reference",
+        "notes": "String extraction is correct, but the surrounding context does not support treating it as a malicious threat indicator."
+      },
+      "missed_evidence": [],
+      "missed_entity": [],
+      "missed_indicator": [],
+      "missed_attack_mapping": []
+    },
+    {
+      "evidence_id": "b3f716c4-a7e9-5508-b074-d9ef84174163",
+      "source": "cti_realm",
+      "raw_context": "be installed using the following command: kubectl apply -f https://raw.githubusercontent.com/GoogleCloudPlatform/secrets-store-csi-driver-provider-gcp/main/deploy/provider-gcp-plugin.yaml Create a Secret First, you need to setup a workload identit",
+      "extracted_value": "https://raw.githubusercontent.com/GoogleCloudPlatform/secrets-store-csi-driver-provider-gcp/main/deploy/provider-gcp-plugin.yaml",
+      "evidence_role": "source_claim",
+      "evidence_type": "indicator",
+      "normalized_value": "https://raw.githubusercontent.com/GoogleCloudPlatform/secrets-store-csi-driver-provider-gcp/main/deploy/provider-gcp-plugin.yaml",
+      "canonical_entity_id": "https://raw.githubusercontent.com/GoogleCloudPlatform/secrets-store-csi-driver-provider-gcp/main/deploy/provider-gcp-plugin.yaml",
+      "provenance_summary": {
+        "source_file": "reports.jsonl",
+        "source_collection": "cti_realm_reports",
+        "span": [
+          14347,
+          14475
+        ],
+        "record_hash_basis": "raw_jsonl_line"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": false,
+        "correct_normalization": true,
+        "correct_entity_reference": false,
+        "provenance_correct": null,
+        "false_positive_category": "software_artifact_reference",
+        "semantic_relevance": "contextual_entity",
+        "notes": "String extraction is correct, but the surrounding context does not support treating it as a malicious threat indicator."
+      },
+      "missed_evidence": [],
+      "missed_entity": [],
+      "missed_indicator": [],
+      "missed_attack_mapping": []
+    },
+    {
+      "evidence_id": "89682b6e-3c51-53b5-a19c-b8cf80e3d25e",
+      "source": "cti_realm",
+      "raw_context": ", like the one below; # my-sealed-secret.yaml  apiVersion: bitnami.com/v1alpha1 kind: SealedSecret metadata:   creationTimestamp:",
+      "extracted_value": "bitnami.com",
+      "evidence_role": "source_claim",
+      "evidence_type": "indicator",
+      "normalized_value": "bitnami.com",
+      "canonical_entity_id": "bitnami.com",
+      "provenance_summary": {
+        "source_file": "reports.jsonl",
+        "source_collection": "cti_realm_reports",
+        "span": [
+          5030,
+          5041
+        ],
+        "record_hash_basis": "raw_jsonl_line"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": false,
+        "correct_normalization": true,
+        "correct_entity_reference": false,
+        "provenance_correct": null,
+        "false_positive_category": "software_namespace",
+        "semantic_relevance": "contextual_entity",
+        "notes": "String extraction is correct, but the surrounding context does not support treating it as a malicious threat indicator."
+      },
+      "missed_evidence": [],
+      "missed_entity": [],
+      "missed_indicator": [],
+      "missed_attack_mapping": []
+    },
+    {
+      "evidence_id": "ace517c1-ca64-54b9-9d23-cbfa44edcd30",
+      "source": "cti_realm",
+      "raw_context": "nection details to Vault. # vault-backend.yaml  apiVersion: external-secrets.io/v1beta1 kind: SecretStore metadata:   name: vault-backend s",
+      "extracted_value": "external-secrets.io",
+      "evidence_role": "source_claim",
+      "evidence_type": "indicator",
+      "normalized_value": "external-secrets.io",
+      "canonical_entity_id": "external-secrets.io",
+      "provenance_summary": {
+        "source_file": "reports.jsonl",
+        "source_collection": "cti_realm_reports",
+        "span": [
+          8480,
+          8499
+        ],
+        "record_hash_basis": "raw_jsonl_line"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": false,
+        "correct_normalization": true,
+        "correct_entity_reference": false,
+        "provenance_correct": null,
+        "false_positive_category": "software_namespace",
+        "semantic_relevance": "contextual_entity",
+        "notes": "String extraction is correct, but the surrounding context does not support treating it as a malicious threat indicator."
+      },
+      "missed_evidence": [],
+      "missed_entity": [],
+      "missed_indicator": [],
+      "missed_attack_mapping": []
+    },
+    {
+      "evidence_id": "0ae3ffcf-5709-59d2-a78c-8feec1cceac7",
+      "source": "cti_realm",
+      "raw_context": "to be fetched from Vault. # vault-secret.yaml  apiVersion: external-secrets.io/v1beta1 kind: ExternalSecret metadata:   name: vault-exampl",
+      "extracted_value": "external-secrets.io",
+      "evidence_role": "source_claim",
+      "evidence_type": "indicator",
+      "normalized_value": "external-secrets.io",
+      "canonical_entity_id": "external-secrets.io",
+      "provenance_summary": {
+        "source_file": "reports.jsonl",
+        "source_collection": "cti_realm_reports",
+        "span": [
+          9520,
+          9539
+        ],
+        "record_hash_basis": "raw_jsonl_line"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": false,
+        "correct_normalization": true,
+        "correct_entity_reference": false,
+        "provenance_correct": null,
+        "false_positive_category": "software_namespace",
+        "semantic_relevance": "contextual_entity",
+        "notes": "String extraction is correct, but the surrounding context does not support treating it as a malicious threat indicator."
+      },
+      "missed_evidence": [],
+      "missed_entity": [],
+      "missed_indicator": [],
+      "missed_attack_mapping": []
+    },
+    {
+      "evidence_id": "f9c610c2-30cb-5e36-be35-ded7e7330253",
+      "source": "cti_realm",
+      "raw_context": "nc Namespace:    default Labels:       <none> Annotations:  reconcile.external-secrets.io/data-hash: ...  Type:  Opaque  Data ==== secret-from-vault:",
+      "extracted_value": "reconcile.external-secrets.io",
+      "evidence_role": "source_claim",
+      "evidence_type": "indicator",
+      "normalized_value": "reconcile.external-secrets.io",
+      "canonical_entity_id": "reconcile.external-secrets.io",
+      "provenance_summary": {
+        "source_file": "reports.jsonl",
+        "source_collection": "cti_realm_reports",
+        "span": [
+          10303,
+          10332
+        ],
+        "record_hash_basis": "raw_jsonl_line"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": false,
+        "correct_normalization": true,
+        "correct_entity_reference": false,
+        "provenance_correct": null,
+        "false_positive_category": "software_annotation_namespace",
+        "semantic_relevance": "contextual_entity",
+        "notes": "String extraction is correct, but the surrounding context does not support treating it as a malicious threat indicator."
+      },
+      "missed_evidence": [],
+      "missed_entity": [],
+      "missed_indicator": [],
+      "missed_attack_mapping": []
+    },
+    {
+      "evidence_id": "c77c0633-0070-5186-9cbc-b5921308c694",
+      "source": "cti_realm",
+      "raw_context": "efault/mypodserviceaccount]\" \\     gke-workload@$PROJECT_ID.iam.gserviceaccount.com Now let's create a secret that this service account can acc",
+      "extracted_value": "iam.gserviceaccount.com",
+      "evidence_role": "source_claim",
+      "evidence_type": "indicator",
+      "normalized_value": "iam.gserviceaccount.com",
+      "canonical_entity_id": "iam.gserviceaccount.com",
+      "provenance_summary": {
+        "source_file": "reports.jsonl",
+        "source_collection": "cti_realm_reports",
+        "span": [
+          14921,
+          14944
+        ],
+        "record_hash_basis": "raw_jsonl_line"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": false,
+        "correct_normalization": true,
+        "correct_entity_reference": false,
+        "provenance_correct": null,
+        "false_positive_category": "cloud_identity_namespace",
+        "semantic_relevance": "contextual_entity",
+        "notes": "String extraction is correct, but the surrounding context does not support treating it as a malicious threat indicator."
+      },
+      "missed_evidence": [],
+      "missed_entity": [],
+      "missed_indicator": [],
+      "missed_attack_mapping": []
+    },
+    {
+      "evidence_id": "796fcb8e-166d-5431-9ca7-072b560a0ea5",
+      "source": "cti_realm",
+      "raw_context": "cret \\     --member=serviceAccount:gke-workload@$PROJECT_ID.iam.gserviceaccount.com \\     --role=roles/secretmanager.secretAccessor Now you can",
+      "extracted_value": "iam.gserviceaccount.com",
+      "evidence_role": "source_claim",
+      "evidence_type": "indicator",
+      "normalized_value": "iam.gserviceaccount.com",
+      "canonical_entity_id": "iam.gserviceaccount.com",
+      "provenance_summary": {
+        "source_file": "reports.jsonl",
+        "source_collection": "cti_realm_reports",
+        "span": [
+          15356,
+          15379
+        ],
+        "record_hash_basis": "raw_jsonl_line"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": false,
+        "correct_normalization": true,
+        "correct_entity_reference": false,
+        "provenance_correct": null,
+        "false_positive_category": "cloud_identity_namespace",
+        "semantic_relevance": "contextual_entity",
+        "notes": "String extraction is correct, but the surrounding context does not support treating it as a malicious threat indicator."
+      },
+      "missed_evidence": [],
+      "missed_entity": [],
+      "missed_indicator": [],
+      "missed_attack_mapping": []
+    },
+    {
+      "evidence_id": "c1c9cf1e-3daf-5a9d-8518-1afccd3c645b",
+      "source": "cti_realm",
+      "raw_context": "r GCP project ID. # secret-provider-class.yaml  apiVersion: secrets-store.csi.x-k8s.io/v1 kind: SecretProviderClass metadata:   name: app-secrets",
+      "extracted_value": "secrets-store.csi.x-k8s.io",
+      "evidence_role": "source_claim",
+      "evidence_type": "indicator",
+      "normalized_value": "secrets-store.csi.x-k8s.io",
+      "canonical_entity_id": "secrets-store.csi.x-k8s.io",
+      "provenance_summary": {
+        "source_file": "reports.jsonl",
+        "source_collection": "cti_realm_reports",
+        "span": [
+          15626,
+          15652
+        ],
+        "record_hash_basis": "raw_jsonl_line"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": false,
+        "correct_normalization": true,
+        "correct_entity_reference": false,
+        "provenance_correct": null,
+        "false_positive_category": "kubernetes_api_namespace",
+        "semantic_relevance": "contextual_entity",
+        "notes": "String extraction is correct, but the surrounding context does not support treating it as a malicious threat indicator."
+      },
+      "missed_evidence": [],
+      "missed_entity": [],
+      "missed_indicator": [],
+      "missed_attack_mapping": []
+    },
+    {
+      "evidence_id": "0758a27a-42c7-57b4-95d4-62e20d6e2891",
+      "source": "cti_realm",
+      "raw_context": "mypodserviceaccount   namespace: default   annotations:     iam.gke.io/gcp-service-account: gke-workload@$PROJECT_ID.iam.gservicea",
+      "extracted_value": "iam.gke.io",
+      "evidence_role": "source_claim",
+      "evidence_type": "indicator",
+      "normalized_value": "iam.gke.io",
+      "canonical_entity_id": "iam.gke.io",
+      "provenance_summary": {
+        "source_file": "reports.jsonl",
+        "source_collection": "cti_realm_reports",
+        "span": [
+          16277,
+          16287
+        ],
+        "record_hash_basis": "raw_jsonl_line"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": false,
+        "correct_normalization": true,
+        "correct_entity_reference": false,
+        "provenance_correct": null,
+        "false_positive_category": "cloud_annotation_namespace",
+        "semantic_relevance": "contextual_entity",
+        "notes": "String extraction is correct, but the surrounding context does not support treating it as a malicious threat indicator."
+      },
+      "missed_evidence": [],
+      "missed_entity": [],
+      "missed_indicator": [],
+      "missed_attack_mapping": []
+    },
+    {
+      "evidence_id": "11faa980-c824-5bb5-88a0-dd55c17f3ae1",
+      "source": "cti_realm",
+      "raw_context": "iam.gke.io/gcp-service-account: gke-workload@$PROJECT_ID.iam.gserviceaccount.com --- apiVersion: v1 kind: Pod metadata:   name: mypod   name",
+      "extracted_value": "iam.gserviceaccount.com",
+      "evidence_role": "source_claim",
+      "evidence_type": "indicator",
+      "normalized_value": "iam.gserviceaccount.com",
+      "canonical_entity_id": "iam.gserviceaccount.com",
+      "provenance_summary": {
+        "source_file": "reports.jsonl",
+        "source_collection": "cti_realm_reports",
+        "span": [
+          16334,
+          16357
+        ],
+        "record_hash_basis": "raw_jsonl_line"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": false,
+        "correct_normalization": true,
+        "correct_entity_reference": false,
+        "provenance_correct": null,
+        "false_positive_category": "cloud_identity_namespace",
+        "semantic_relevance": "contextual_entity",
+        "notes": "String extraction is correct, but the surrounding context does not support treating it as a malicious threat indicator."
+      },
+      "missed_evidence": [],
+      "missed_entity": [],
+      "missed_indicator": [],
+      "missed_attack_mapping": []
+    },
+    {
+      "evidence_id": "b6c72511-4fc5-58b7-b4df-062b27f10184",
+      "source": "cti_realm",
+      "raw_context": "AccountName: mypodserviceaccount   containers:     - image: gcr.io/google.com/cloudsdktool/cloud-sdk:slim       imagePullPolic",
+      "extracted_value": "gcr.io",
+      "evidence_role": "source_claim",
+      "evidence_type": "indicator",
+      "normalized_value": "gcr.io",
+      "canonical_entity_id": "gcr.io",
+      "provenance_summary": {
+        "source_file": "reports.jsonl",
+        "source_collection": "cti_realm_reports",
+        "span": [
+          16507,
+          16513
+        ],
+        "record_hash_basis": "raw_jsonl_line"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": false,
+        "correct_normalization": true,
+        "correct_entity_reference": false,
+        "provenance_correct": null,
+        "false_positive_category": "container_registry_reference",
+        "semantic_relevance": "benign_infrastructure",
+        "notes": "String extraction is correct, but the surrounding context does not support treating it as a malicious threat indicator."
+      },
+      "missed_evidence": [],
+      "missed_entity": [],
+      "missed_indicator": [],
+      "missed_attack_mapping": []
+    },
+    {
+      "evidence_id": "d6190e3f-184c-5765-8979-b5de6ff59540",
+      "source": "cti_realm",
+      "raw_context": "Name: mypodserviceaccount   containers:     - image: gcr.io/google.com/cloudsdktool/cloud-sdk:slim       imagePullPolicy: IfNotPre",
+      "extracted_value": "google.com",
+      "evidence_role": "source_claim",
+      "evidence_type": "indicator",
+      "normalized_value": "google.com",
+      "canonical_entity_id": "google.com",
+      "provenance_summary": {
+        "source_file": "reports.jsonl",
+        "source_collection": "cti_realm_reports",
+        "span": [
+          16514,
+          16524
+        ],
+        "record_hash_basis": "raw_jsonl_line"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": false,
+        "correct_normalization": true,
+        "correct_entity_reference": false,
+        "provenance_correct": null,
+        "false_positive_category": "vendor_domain_context",
+        "semantic_relevance": "benign_infrastructure",
+        "notes": "String extraction is correct, but the surrounding context does not support treating it as a malicious threat indicator."
+      },
+      "missed_evidence": [],
+      "missed_entity": [],
+      "missed_indicator": [],
+      "missed_attack_mapping": []
+    },
+    {
+      "evidence_id": "9689dbde-d74c-5f04-97f9-865e1e4bcbc7",
+      "source": "mitre_attack",
+      "raw_context": "[Operation Dream Job](https://attack.mitre.org/campaigns/C0022) was a cyber espionage operation likely conducted by [Lazarus Group](https://attack.mitre.org/groups/G0032) that targeted the defense, ae",
+      "extracted_value": "Operation Dream Job",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "entity",
+      "normalized_value": "C0022",
+      "canonical_entity_id": "campaign:operation dream job",
+      "provenance_summary": {
+        "source_file": "enterprise-attack.json",
+        "source_collection": "enterprise_attack_stix",
+        "stix_id": "campaign--0257b35b-93ef-4a70-80dd-ad5258e6045b",
+        "matrix": "enterprise"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "authoritative_reference_entity",
+        "notes": "Verified against the corresponding MITRE ATT&CK STIX object; campaign name, external ID, entity type, canonical reference, and provenance are consistent."
+      }
+    },
+    {
+      "evidence_id": "2bb6a221-5350-581f-abf1-8c4ee4f80cf8",
+      "source": "mitre_attack",
+      "raw_context": "[KV Botnet Activity](https://attack.mitre.org/campaigns/C0035) consisted of exploitation of primarily “end-of-life” small office-home office (SOHO) equipment from manufacturers such as Cisco, NETGEAR,",
+      "extracted_value": "KV Botnet Activity",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "entity",
+      "normalized_value": "C0035",
+      "canonical_entity_id": "campaign:kv botnet activity",
+      "provenance_summary": {
+        "source_file": "enterprise-attack.json",
+        "source_collection": "enterprise_attack_stix",
+        "stix_id": "campaign--0c259854-4044-4f6c-ac49-118d484b3e3b",
+        "matrix": "enterprise"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "authoritative_reference_entity",
+        "notes": "Verified against the corresponding MITRE ATT&CK STIX object; campaign name, external ID, entity type, canonical reference, and provenance are consistent."
+      }
+    },
+    {
+      "evidence_id": "71809d56-2605-5bae-9a2f-8f74f9007329",
+      "source": "mitre_attack",
+      "raw_context": "[FrostyGoop Incident](https://attack.mitre.org/campaigns/C0041) took place in January 2024 against a municipal district heating company in Ukraine. Following initial access via likely exploitation of ",
+      "extracted_value": "FrostyGoop Incident",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "entity",
+      "normalized_value": "C0041",
+      "canonical_entity_id": "campaign:frostygoop incident",
+      "provenance_summary": {
+        "source_file": "enterprise-attack.json",
+        "source_collection": "enterprise_attack_stix",
+        "stix_id": "campaign--1169ff24-b35f-4d8d-8cf3-643a2834227f",
+        "matrix": "enterprise"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "authoritative_reference_entity",
+        "notes": "Verified against the corresponding MITRE ATT&CK STIX object; campaign name, external ID, entity type, canonical reference, and provenance are consistent."
+      }
+    },
+    {
+      "evidence_id": "9f5c0ce9-3f10-5296-8917-41aca0dca0cc",
+      "source": "mitre_attack",
+      "raw_context": "The [SharePoint ToolShell Exploitation](https://attack.mitre.org/campaigns/C0058) campaign was conducted in July 2025 and encompassed the first waves of exploitation against incompletely patched spoof",
+      "extracted_value": "SharePoint ToolShell Exploitation",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "entity",
+      "normalized_value": "C0058",
+      "canonical_entity_id": "campaign:sharepoint toolshell exploitation",
+      "provenance_summary": {
+        "source_file": "enterprise-attack.json",
+        "source_collection": "enterprise_attack_stix",
+        "stix_id": "campaign--1a0576df-df21-4775-843e-844d8a58a94b",
+        "matrix": "enterprise"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "authoritative_reference_entity",
+        "notes": "Verified against the corresponding MITRE ATT&CK STIX object; campaign name, external ID, entity type, canonical reference, and provenance are consistent."
+      }
+    },
+    {
+      "evidence_id": "29cb71dc-0037-5ca5-93da-b0985bac6ec6",
+      "source": "mitre_attack",
+      "raw_context": "[Frankenstein](https://attack.mitre.org/campaigns/C0001) was described by security researchers as a highly-targeted campaign conducted by moderately sophisticated and highly resourceful threat actors ",
+      "extracted_value": "Frankenstein",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "entity",
+      "normalized_value": "C0001",
+      "canonical_entity_id": "campaign:frankenstein",
+      "provenance_summary": {
+        "source_file": "enterprise-attack.json",
+        "source_collection": "enterprise_attack_stix",
+        "stix_id": "campaign--26d9ebae-de59-427f-ae9a-349456bae4b1",
+        "matrix": "enterprise"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "authoritative_reference_entity",
+        "notes": "Verified against the corresponding MITRE ATT&CK STIX object; campaign name, external ID, entity type, canonical reference, and provenance are consistent."
+      }
+    },
+    {
+      "evidence_id": "08604ea9-576d-512c-bb21-5d0ec40cf5a3",
+      "source": "mitre_attack",
+      "raw_context": "[RedDelta Modified PlugX Infection Chain Operations](https://attack.mitre.org/campaigns/C0047) was executed by [Mustang Panda](https://attack.mitre.org/groups/G0129) from mid-2023 through the end of 2",
+      "extracted_value": "RedDelta Modified PlugX Infection Chain Operations",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "entity",
+      "normalized_value": "C0047",
+      "canonical_entity_id": "campaign:reddelta modified plugx infection chain operations",
+      "provenance_summary": {
+        "source_file": "enterprise-attack.json",
+        "source_collection": "enterprise_attack_stix",
+        "stix_id": "campaign--276671b5-5425-48db-ad65-c8c2564a969b",
+        "matrix": "enterprise"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "authoritative_reference_entity",
+        "notes": "Verified against the corresponding MITRE ATT&CK STIX object; campaign name, external ID, entity type, canonical reference, and provenance are consistent."
+      }
+    },
+    {
+      "evidence_id": "fd3b38c1-45b8-5dee-88a1-d074f2b5c14f",
+      "source": "mitre_attack",
+      "raw_context": "The [RedPenguin](https://attack.mitre.org/campaigns/C0056) project was launched by Juniper in July 2024 to investigate reported malware infections of Juniper MX Series routers. [RedPenguin](https://at",
+      "extracted_value": "RedPenguin",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "entity",
+      "normalized_value": "C0056",
+      "canonical_entity_id": "campaign:redpenguin",
+      "provenance_summary": {
+        "source_file": "enterprise-attack.json",
+        "source_collection": "enterprise_attack_stix",
+        "stix_id": "campaign--35879bf3-0a21-4cc1-9e42-6de917a22501",
+        "matrix": "enterprise"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "authoritative_reference_entity",
+        "notes": "Verified against the corresponding MITRE ATT&CK STIX object; campaign name, external ID, entity type, canonical reference, and provenance are consistent."
+      }
+    },
+    {
+      "evidence_id": "a4e6514c-8943-54a2-913f-90ec8f653180",
+      "source": "mitre_attack",
+      "raw_context": "[Operation Sharpshooter](https://attack.mitre.org/campaigns/C0013) was a global cyber espionage campaign that targeted nuclear, defense, government, energy, and financial companies, with many located ",
+      "extracted_value": "Operation Sharpshooter",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "entity",
+      "normalized_value": "C0013",
+      "canonical_entity_id": "campaign:operation sharpshooter",
+      "provenance_summary": {
+        "source_file": "enterprise-attack.json",
+        "source_collection": "enterprise_attack_stix",
+        "stix_id": "campaign--37764c78-2a99-46d1-a7ea-6454b9bf93a0",
+        "matrix": "enterprise"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "authoritative_reference_entity",
+        "notes": "Verified against the corresponding MITRE ATT&CK STIX object; campaign name, external ID, entity type, canonical reference, and provenance are consistent."
+      }
+    },
+    {
+      "evidence_id": "473936c7-37ff-5e1d-b80e-04c9d87497be",
+      "source": "mitre_attack",
+      "raw_context": "[Operation Honeybee](https://attack.mitre.org/campaigns/C0006) was a campaign that targeted humanitarian aid and inter-Korean affairs organizations from at least late 2017 through early 2018. [Operati",
+      "extracted_value": "Operation Honeybee",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "entity",
+      "normalized_value": "C0006",
+      "canonical_entity_id": "campaign:operation honeybee",
+      "provenance_summary": {
+        "source_file": "enterprise-attack.json",
+        "source_collection": "enterprise_attack_stix",
+        "stix_id": "campaign--4553292d-12c6-4a93-934d-12160370d4e0",
+        "matrix": "enterprise"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "authoritative_reference_entity",
+        "notes": "Verified against the corresponding MITRE ATT&CK STIX object; campaign name, external ID, entity type, canonical reference, and provenance are consistent."
+      }
+    },
+    {
+      "evidence_id": "ab614369-555a-5443-b41a-585df0ff0072",
+      "source": "mitre_attack",
+      "raw_context": "[Operation MidnightEclipse](https://attack.mitre.org/campaigns/C0048) was a campaign conducted in March and April 2024 that involved initial exploit of zero-day vulnerability CVE-2024-3400, a critical",
+      "extracted_value": "Operation MidnightEclipse",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "entity",
+      "normalized_value": "C0048",
+      "canonical_entity_id": "campaign:operation midnighteclipse",
+      "provenance_summary": {
+        "source_file": "enterprise-attack.json",
+        "source_collection": "enterprise_attack_stix",
+        "stix_id": "campaign--455b011a-2510-49ab-a96f-2f84d6a80189",
+        "matrix": "enterprise"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "authoritative_reference_entity",
+        "notes": "Verified against the corresponding MITRE ATT&CK STIX object; campaign name, external ID, entity type, canonical reference, and provenance are consistent."
+      }
+    },
+    {
+      "evidence_id": "6bc8240d-92a7-5fa2-8eec-ccde2dc64739",
+      "source": "mitre_attack",
+      "raw_context": "[Triton Safety Instrumented System Attack](https://attack.mitre.org/campaigns/C0030) was a campaign employed by [TEMP.Veles](https://attack.mitre.org/groups/G0088) which leveraged the [Triton](https:/",
+      "extracted_value": "Triton Safety Instrumented System Attack",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "entity",
+      "normalized_value": "C0030",
+      "canonical_entity_id": "campaign:triton safety instrumented system attack",
+      "provenance_summary": {
+        "source_file": "enterprise-attack.json",
+        "source_collection": "enterprise_attack_stix",
+        "stix_id": "campaign--45a98f02-852f-49b2-94c0-c63207bebbbf",
+        "matrix": "enterprise"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "authoritative_reference_entity",
+        "notes": "Verified against the corresponding MITRE ATT&CK STIX object; campaign name, external ID, entity type, canonical reference, and provenance are consistent."
+      }
+    },
+    {
+      "evidence_id": "6ec6b6d8-f759-5027-a92e-82b70b75e5dc",
+      "source": "mitre_attack",
+      "raw_context": "[Operation Dust Storm](https://attack.mitre.org/campaigns/C0016) was a long-standing persistent cyber espionage campaign that targeted multiple industries in Japan, South Korea, the United States, Eur",
+      "extracted_value": "Operation Dust Storm",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "entity",
+      "normalized_value": "C0016",
+      "canonical_entity_id": "campaign:operation dust storm",
+      "provenance_summary": {
+        "source_file": "enterprise-attack.json",
+        "source_collection": "enterprise_attack_stix",
+        "stix_id": "campaign--4603cf2f-06d0-4970-9c5d-5071b08c817f",
+        "matrix": "enterprise"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "authoritative_reference_entity",
+        "notes": "Verified against the corresponding MITRE ATT&CK STIX object; campaign name, external ID, entity type, canonical reference, and provenance are consistent."
+      }
+    },
+    {
+      "evidence_id": "03a53711-54f8-5789-a5a2-e8d5e3773b2b",
+      "source": "mitre_attack",
+      "raw_context": "[2015 Ukraine Electric Power Attack](https://attack.mitre.org/campaigns/C0028) was a [Sandworm Team](https://attack.mitre.org/groups/G0034) campaign during which they used [BlackEnergy](https://attack",
+      "extracted_value": "2015 Ukraine Electric Power Attack",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "entity",
+      "normalized_value": "C0028",
+      "canonical_entity_id": "campaign:2015 ukraine electric power attack",
+      "provenance_summary": {
+        "source_file": "enterprise-attack.json",
+        "source_collection": "enterprise_attack_stix",
+        "stix_id": "campaign--46421788-b6e1-4256-b351-f8beffd1afba",
+        "matrix": "enterprise"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "authoritative_reference_entity",
+        "notes": "Verified against the corresponding MITRE ATT&CK STIX object; campaign name, external ID, entity type, canonical reference, and provenance are consistent."
+      }
+    },
+    {
+      "evidence_id": "fd42a8fc-6555-5cd7-ab90-08b0e15cb5ad",
+      "source": "mitre_attack",
+      "raw_context": "[Indian Critical Infrastructure Intrusions](https://attack.mitre.org/campaigns/C0043) is a sequence of intrusions from 2021 through early 2022 linked to People’s Republic of China (PRC) threat actors,",
+      "extracted_value": "Indian Critical Infrastructure Intrusions",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "entity",
+      "normalized_value": "C0043",
+      "canonical_entity_id": "campaign:indian critical infrastructure intrusions",
+      "provenance_summary": {
+        "source_file": "enterprise-attack.json",
+        "source_collection": "enterprise_attack_stix",
+        "stix_id": "campaign--4b7f9839-4822-4c19-8a1f-70bb61ba97e1",
+        "matrix": "enterprise"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "authoritative_reference_entity",
+        "notes": "Verified against the corresponding MITRE ATT&CK STIX object; campaign name, external ID, entity type, canonical reference, and provenance are consistent."
+      }
+    },
+    {
+      "evidence_id": "6b39ef59-bf28-572e-bf84-1fad3e19278d",
+      "source": "mitre_attack",
+      "raw_context": "[Operation Spalax](https://attack.mitre.org/campaigns/C0005) was a campaign that primarily targeted Colombian government organizations and private companies, particularly those associated with the ene",
+      "extracted_value": "Operation Spalax",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "entity",
+      "normalized_value": "C0005",
+      "canonical_entity_id": "campaign:operation spalax",
+      "provenance_summary": {
+        "source_file": "enterprise-attack.json",
+        "source_collection": "enterprise_attack_stix",
+        "stix_id": "campaign--4c840263-bbda-440d-a22b-674679ddebf1",
+        "matrix": "enterprise"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "authoritative_reference_entity",
+        "notes": "Verified against the corresponding MITRE ATT&CK STIX object; campaign name, external ID, entity type, canonical reference, and provenance are consistent."
+      }
+    },
+    {
+      "evidence_id": "9d25400b-3140-5588-a9ae-cb6045cfc74c",
+      "source": "digitalside",
+      "raw_context": "DigitalSide OSINT (csv) type=filename",
+      "extracted_value": "arm5",
+      "evidence_role": "observation",
+      "evidence_type": "indicator",
+      "normalized_value": "arm5",
+      "canonical_entity_id": null,
+      "provenance_summary": {
+        "source_file": "00441ff1-ea21-4e5c-b95d-0a4473ecbba9.csv",
+        "representation_type": "csv",
+        "dedup_group_id": "ds_det_c40bc773-e79c-4519-8f84-1e72aabf8bb1",
+        "dedup_strength": "deterministic"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": false,
+        "correct_normalization": true,
+        "correct_entity_reference": null,
+        "provenance_correct": true,
+        "false_positive_category": "filename_misclassified_as_indicator",
+        "semantic_relevance": "observable_attribute",
+        "notes": "Filename extracted from CSV row; misclassified as indicator when it is an observable file attribute (to_ids=0 in source)."
+      }
+    },
+    {
+      "evidence_id": "37e1e93e-c019-51c2-8482-ac83166fbe46",
+      "source": "digitalside",
+      "raw_context": "DigitalSide OSINT (csv) type=md5",
+      "extracted_value": "ca93506ec6906b5f283b176d252e7be3",
+      "evidence_role": "observation",
+      "evidence_type": "indicator",
+      "normalized_value": "ca93506ec6906b5f283b176d252e7be3",
+      "canonical_entity_id": "hash:md5:ca93506ec6906b5f283b176d252e7be3",
+      "provenance_summary": {
+        "source_file": "00441ff1-ea21-4e5c-b95d-0a4473ecbba9.csv",
+        "representation_type": "csv",
+        "dedup_group_id": "ds_det_cf136c2b-e11e-4445-92a0-01a8235bc9fe",
+        "dedup_strength": "deterministic"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "threat_indicator",
+        "notes": "MD5 hash verified from CSV feed; valid threat indicator with to_ids=1 and correct canonical entity reference."
+      }
+    },
+    {
+      "evidence_id": "446a0b6a-0845-5b33-b60d-a2bf7b787936",
+      "source": "digitalside",
+      "raw_context": "DigitalSide OSINT (csv) type=sha1",
+      "extracted_value": "dc2a03f83f4c73e10a21c292ef8828973eaa6b49",
+      "evidence_role": "observation",
+      "evidence_type": "indicator",
+      "normalized_value": "dc2a03f83f4c73e10a21c292ef8828973eaa6b49",
+      "canonical_entity_id": "hash:sha1:dc2a03f83f4c73e10a21c292ef8828973eaa6b49",
+      "provenance_summary": {
+        "source_file": "00441ff1-ea21-4e5c-b95d-0a4473ecbba9.csv",
+        "representation_type": "csv",
+        "dedup_group_id": "ds_det_b08392d4-8603-4e95-8dbc-f93753a5c5c2",
+        "dedup_strength": "deterministic"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "threat_indicator",
+        "notes": "SHA1 hash verified from CSV feed; valid threat indicator with to_ids=1 and correct canonical entity reference."
+      }
+    },
+    {
+      "evidence_id": "192574e1-9028-5fcc-b8c3-e8039d50a6b9",
+      "source": "digitalside",
+      "raw_context": "DigitalSide OSINT (csv) type=sha256",
+      "extracted_value": "69eda3598d6c05afec8d70ace706ffa3920d261309cacf52da2679a72971868f",
+      "evidence_role": "observation",
+      "evidence_type": "indicator",
+      "normalized_value": "69eda3598d6c05afec8d70ace706ffa3920d261309cacf52da2679a72971868f",
+      "canonical_entity_id": "hash:sha256:69eda3598d6c05afec8d70ace706ffa3920d261309cacf52da2679a72971868f",
+      "provenance_summary": {
+        "source_file": "00441ff1-ea21-4e5c-b95d-0a4473ecbba9.csv",
+        "representation_type": "csv",
+        "dedup_group_id": "ds_det_ce095e86-df66-4f8a-9ea4-23755a6f9cfb",
+        "dedup_strength": "deterministic"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "threat_indicator",
+        "notes": "SHA256 hash verified from CSV feed; valid threat indicator with to_ids=1 and correct canonical entity reference."
+      }
+    },
+    {
+      "evidence_id": "7398668b-f9a3-5487-a06b-fc84827189c7",
+      "source": "digitalside",
+      "raw_context": "DigitalSide OSINT (csv) type=mime-type",
+      "extracted_value": "application/x-executable",
+      "evidence_role": "observation",
+      "evidence_type": "indicator",
+      "normalized_value": "application/x-executable",
+      "canonical_entity_id": null,
+      "provenance_summary": {
+        "source_file": "00441ff1-ea21-4e5c-b95d-0a4473ecbba9.csv",
+        "representation_type": "csv",
+        "dedup_group_id": "ds_det_a6c2cba7-f6f6-45b8-a768-0d961d11b7ba",
+        "dedup_strength": "deterministic"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": false,
+        "correct_normalization": true,
+        "correct_entity_reference": null,
+        "provenance_correct": true,
+        "false_positive_category": "mime_type_misclassified_as_indicator",
+        "semantic_relevance": "observable_attribute",
+        "notes": "MIME type extracted from CSV row; misclassified as indicator when it is an observable metadata attribute (to_ids=0 in source)."
+      }
+    },
+    {
+      "evidence_id": "697b94e7-a968-5ef3-bf0b-e91115d6b766",
+      "source": "digitalside",
+      "raw_context": "DigitalSide Malware report: MD5: ca93506ec6906b5f283b176d252e7be3",
+      "extracted_value": "DigitalSide Malware report: MD5: ca93506ec6906b5f283b176d252e7be3",
+      "evidence_role": "observation",
+      "evidence_type": "source_context",
+      "normalized_value": "DigitalSide Malware report: MD5: ca93506ec6906b5f283b176d252e7be3",
+      "canonical_entity_id": null,
+      "provenance_summary": {
+        "source_file": "00441ff1-ea21-4e5c-b95d-0a4473ecbba9.json",
+        "representation_type": "misp",
+        "dedup_group_id": "misp_event_00441ff1-ea21-4e5c-b95d-0a4473ecbba9",
+        "dedup_strength": "deterministic"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": null,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "source_context",
+        "notes": "Verified against MISP Event.info field; correctly extracted and classified as source_context."
+      }
+    },
+    {
+      "evidence_id": "809e1f00-eec4-577e-8ded-dfdebecdb463",
+      "source": "digitalside",
+      "raw_context": "DigitalSide OSINT (misp) type=filename",
+      "extracted_value": "arm5",
+      "evidence_role": "observation",
+      "evidence_type": "indicator",
+      "normalized_value": "arm5",
+      "canonical_entity_id": null,
+      "provenance_summary": {
+        "source_file": "00441ff1-ea21-4e5c-b95d-0a4473ecbba9.json",
+        "representation_type": "misp",
+        "dedup_group_id": "ds_det_c40bc773-e79c-4519-8f84-1e72aabf8bb1",
+        "dedup_strength": "deterministic"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": false,
+        "correct_normalization": true,
+        "correct_entity_reference": null,
+        "provenance_correct": true,
+        "false_positive_category": "filename_misclassified_as_indicator",
+        "semantic_relevance": "observable_attribute",
+        "notes": "Filename extracted from MISP attribute; misclassified as indicator when it is an observable file attribute (to_ids=false in source)."
+      }
+    },
+    {
+      "evidence_id": "ea7a99f2-57f2-583a-ac28-7fb2017edb65",
+      "source": "digitalside",
+      "raw_context": "DigitalSide OSINT (misp) type=md5",
+      "extracted_value": "ca93506ec6906b5f283b176d252e7be3",
+      "evidence_role": "observation",
+      "evidence_type": "indicator",
+      "normalized_value": "ca93506ec6906b5f283b176d252e7be3",
+      "canonical_entity_id": "hash:md5:ca93506ec6906b5f283b176d252e7be3",
+      "provenance_summary": {
+        "source_file": "00441ff1-ea21-4e5c-b95d-0a4473ecbba9.json",
+        "representation_type": "misp",
+        "dedup_group_id": "ds_det_cf136c2b-e11e-4445-92a0-01a8235bc9fe",
+        "dedup_strength": "deterministic"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "threat_indicator",
+        "notes": "MD5 hash verified from MISP feed; valid threat indicator with to_ids=true and correct canonical entity reference."
+      }
+    },
+    {
+      "evidence_id": "adee7ce9-03db-5ae8-990d-c3c00283885b",
+      "source": "digitalside",
+      "raw_context": "DigitalSide OSINT (misp) type=sha1",
+      "extracted_value": "dc2a03f83f4c73e10a21c292ef8828973eaa6b49",
+      "evidence_role": "observation",
+      "evidence_type": "indicator",
+      "normalized_value": "dc2a03f83f4c73e10a21c292ef8828973eaa6b49",
+      "canonical_entity_id": "hash:sha1:dc2a03f83f4c73e10a21c292ef8828973eaa6b49",
+      "provenance_summary": {
+        "source_file": "00441ff1-ea21-4e5c-b95d-0a4473ecbba9.json",
+        "representation_type": "misp",
+        "dedup_group_id": "ds_det_b08392d4-8603-4e95-8dbc-f93753a5c5c2",
+        "dedup_strength": "deterministic"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "threat_indicator",
+        "notes": "SHA1 hash verified from MISP feed; valid threat indicator with to_ids=true and correct canonical entity reference."
+      }
+    },
+    {
+      "evidence_id": "25d77a75-5574-5c56-8fb3-23ffccfde28d",
+      "source": "digitalside",
+      "raw_context": "DigitalSide OSINT (misp) type=sha256",
+      "extracted_value": "69eda3598d6c05afec8d70ace706ffa3920d261309cacf52da2679a72971868f",
+      "evidence_role": "observation",
+      "evidence_type": "indicator",
+      "normalized_value": "69eda3598d6c05afec8d70ace706ffa3920d261309cacf52da2679a72971868f",
+      "canonical_entity_id": "hash:sha256:69eda3598d6c05afec8d70ace706ffa3920d261309cacf52da2679a72971868f",
+      "provenance_summary": {
+        "source_file": "00441ff1-ea21-4e5c-b95d-0a4473ecbba9.json",
+        "representation_type": "misp",
+        "dedup_group_id": "ds_det_ce095e86-df66-4f8a-9ea4-23755a6f9cfb",
+        "dedup_strength": "deterministic"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "threat_indicator",
+        "notes": "SHA256 hash verified from MISP feed; valid threat indicator with to_ids=true and correct canonical entity reference."
+      }
+    },
+    {
+      "evidence_id": "ab109d89-2f90-5b85-ae2d-c124ac234db1",
+      "source": "digitalside",
+      "raw_context": "DigitalSide OSINT (stix2) type=entity",
+      "extracted_value": "malware--a9a3782d-de5b-4e10-b1c0-2f8295f6e16b",
+      "evidence_role": "observation",
+      "evidence_type": "indicator",
+      "normalized_value": "malware--a9a3782d-de5b-4e10-b1c0-2f8295f6e16b",
+      "canonical_entity_id": null,
+      "provenance_summary": {
+        "source_file": "007cc72f39b8261fda0d3ca9054f46bc.json",
+        "representation_type": "stix2",
+        "dedup_group_id": null,
+        "dedup_strength": "none"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": false,
+        "correct_normalization": true,
+        "correct_entity_reference": false,
+        "provenance_correct": true,
+        "false_positive_category": "stix_malware_object_misclassified_as_indicator",
+        "semantic_relevance": "malware_entity",
+        "notes": "STIX 2.1 malware SDO misclassified as indicator; raw STIX ID used as indicator identity without canonical entity resolution."
+      }
+    },
+    {
+      "evidence_id": "a0901f8d-0359-5509-b75e-1b7b4c6190b7",
+      "source": "digitalside",
+      "raw_context": "DigitalSide OSINT (stix2) type=entity",
+      "extracted_value": "testme.exe",
+      "evidence_role": "observation",
+      "evidence_type": "indicator",
+      "normalized_value": "testme.exe",
+      "canonical_entity_id": null,
+      "provenance_summary": {
+        "source_file": "007cc72f39b8261fda0d3ca9054f46bc.json",
+        "representation_type": "stix2",
+        "dedup_group_id": null,
+        "dedup_strength": "none"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": false,
+        "correct_normalization": true,
+        "correct_entity_reference": null,
+        "provenance_correct": true,
+        "false_positive_category": "stix_file_object_misclassified_as_indicator",
+        "semantic_relevance": "file_entity",
+        "notes": "STIX 2.1 file SDO (testme.exe) misclassified as indicator instead of file entity / observable attribute."
+      }
+    },
+    {
+      "evidence_id": "085abca1-2a04-5e1f-84f2-7947e9c98b3b",
+      "source": "digitalside",
+      "raw_context": "DigitalSide OSINT (stix2) type=md5",
+      "extracted_value": "007cc72f39b8261fda0d3ca9054f46bc",
+      "evidence_role": "observation",
+      "evidence_type": "indicator",
+      "normalized_value": "007cc72f39b8261fda0d3ca9054f46bc",
+      "canonical_entity_id": "hash:md5:007cc72f39b8261fda0d3ca9054f46bc",
+      "provenance_summary": {
+        "source_file": "007cc72f39b8261fda0d3ca9054f46bc.json",
+        "representation_type": "stix2",
+        "dedup_group_id": null,
+        "dedup_strength": "none"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "threat_indicator",
+        "notes": "Verified against STIX 2.1 indicator object pattern; valid MD5 threat indicator with correct canonical reference."
+      }
+    },
+    {
+      "evidence_id": "008264de-cd5e-5c7d-8233-891b431a14a0",
+      "source": "digitalside",
+      "raw_context": "DigitalSide OSINT (stix2) type=sha1",
+      "extracted_value": "7a2d2aaa860bced45ebdaa41eba3412c715d27fd",
+      "evidence_role": "observation",
+      "evidence_type": "indicator",
+      "normalized_value": "7a2d2aaa860bced45ebdaa41eba3412c715d27fd",
+      "canonical_entity_id": "hash:sha1:7a2d2aaa860bced45ebdaa41eba3412c715d27fd",
+      "provenance_summary": {
+        "source_file": "007cc72f39b8261fda0d3ca9054f46bc.json",
+        "representation_type": "stix2",
+        "dedup_group_id": null,
+        "dedup_strength": "none"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "threat_indicator",
+        "notes": "Verified against STIX 2.1 indicator object pattern; valid SHA1 threat indicator with correct canonical reference."
+      }
+    },
+    {
+      "evidence_id": "606ad228-4eff-5576-ac61-fa00c00fcb79",
+      "source": "digitalside",
+      "raw_context": "DigitalSide OSINT (stix2) type=sha256",
+      "extracted_value": "b10f27a30807f8c7e6cd91d168b092a03768882b77b2122e5598f01a5c04c0c7",
+      "evidence_role": "observation",
+      "evidence_type": "indicator",
+      "normalized_value": "b10f27a30807f8c7e6cd91d168b092a03768882b77b2122e5598f01a5c04c0c7",
+      "canonical_entity_id": "hash:sha256:b10f27a30807f8c7e6cd91d168b092a03768882b77b2122e5598f01a5c04c0c7",
+      "provenance_summary": {
+        "source_file": "007cc72f39b8261fda0d3ca9054f46bc.json",
+        "representation_type": "stix2",
+        "dedup_group_id": null,
+        "dedup_strength": "none"
+      },
+      "manual_labels": {
+        "correct_extraction": true,
+        "correct_type": true,
+        "correct_normalization": true,
+        "correct_entity_reference": true,
+        "provenance_correct": true,
+        "false_positive_category": null,
+        "semantic_relevance": "threat_indicator",
+        "notes": "Verified against STIX 2.1 indicator object pattern; valid SHA256 threat indicator with correct canonical reference."
+      }
+    }
+  ]
+}

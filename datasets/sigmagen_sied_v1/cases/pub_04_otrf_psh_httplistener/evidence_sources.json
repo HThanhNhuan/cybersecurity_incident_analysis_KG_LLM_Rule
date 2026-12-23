@@ -1,0 +1,140 @@
+{
+  "case_id": "pub_04_otrf_psh_httplistener",
+  "source_metadata": {
+    "source_name": "otrf_security_datasets",
+    "repo": "OTRF/Security-Datasets",
+    "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+    "license": "MIT",
+    "file": "psh_powershell_httplistener.zip"
+  },
+  "generation_observations": [
+    {
+      "event_uid": "PUB04_GEN_01",
+      "original_record": {
+        "@timestamp": "2020-11-02T04:13:03.806Z",
+        "TimeCreated": "2020-11-02T04:13:03.806Z",
+        "QueryName": "WORKSTATION5",
+        "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+        "UtcTime": "2020-11-02 09:12:57.391",
+        "ProcessGuid": "{39e4a257-cd82-5f9f-f949-000000000700}",
+        "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "Level": "4",
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Task": "22",
+        "RuleName": "-",
+        "QueryStatus": "0",
+        "SourceName": "Microsoft-Windows-Sysmon",
+        "Hostname": "WORKSTATION5",
+        "QueryResults": "fe80::90e:17af:263c:5209;::ffff:192.168.2.5;",
+        "ProcessId": "10668",
+        "EventID": 22,
+        "Keywords": "0x8000000000000000",
+        "Message": "Dns query:\r\nRuleName: -\r\nUtcTime: 2020-11-02 09:12:57.391\r\nProcessGuid: {39e4a257-cd82-5f9f-f949-000000000700}\r\nProcessId: 10668\r\nQueryName: WORKSTATION5\r\nQueryStatus: 0\r\nQueryResults: fe80::90e:17af:263c:5209;::ffff:192.168.2.5;\r\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "_raw_index": 82
+      },
+      "normalized_record": {
+        "event_uid": "PUB04_GEN_01",
+        "logsource_category": "dns_query",
+        "platform": "windows",
+        "EventID": 22,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "QueryName": "WORKSTATION5",
+        "UtcTime": "2020-11-02 09:12:57.391"
+      },
+      "sigmagen_observation_record": {
+        "evidence_id": "tel-sied-pub04_gen_01",
+        "source": "otrf_security_datasets",
+        "source_record_id": "PUB04_GEN_01",
+        "evidence_role": "observation",
+        "evidence_type": "indicator",
+        "origin": "FLAT_ONLY",
+        "canonical_text": "Sysmon dns_query observed Image = \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" and QueryName = \"WORKSTATION5\"",
+        "raw_value": "Sysmon dns_query observed Image = \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" and QueryName = \"WORKSTATION5\"",
+        "provenance": {
+          "case_id": "pub_04_otrf_psh_httplistener",
+          "event_uid": "PUB04_GEN_01",
+          "source_name": "otrf_security_datasets",
+          "repo": "OTRF/Security-Datasets",
+          "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+          "license": "MIT",
+          "file": "psh_powershell_httplistener.zip"
+        }
+      }
+    }
+  ],
+  "evaluation_records_provenance": [
+    {
+      "event_uid": "PUB04_EVAL_01",
+      "original_record": {
+        "@timestamp": "2020-11-02T04:12:58.165Z",
+        "TimeCreated": "2020-11-02T04:12:58.165Z",
+        "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+        "UtcTime": "2020-11-02 09:12:58.164",
+        "ProcessGuid": "{39e4a257-f1b3-5f8b-a700-000000000700}",
+        "Image": "C:\\windows\\Explorer.EXE",
+        "Level": "4",
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Task": "13",
+        "RuleName": "-",
+        "SourceName": "Microsoft-Windows-Sysmon",
+        "Hostname": "WORKSTATION5",
+        "Details": "Binary Data",
+        "ProcessId": "1072",
+        "EventType": "SetValue",
+        "EventID": 13,
+        "Keywords": "0x8000000000000000",
+        "TargetObject": "HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\\Count\\{1NP14R77-02R7-4R5Q-O744-2RO1NR5198O7}\\JvaqbjfCbjreFuryy\\i1.0\\cbjrefuryy.rkr",
+        "Message": "Registry value set:\r\nRuleName: -\r\nEventType: SetValue\r\nUtcTime: 2020-11-02 09:12:58.164\r\nProcessGuid: {39e4a257-f1b3-5f8b-a700-000000000700}\r\nProcessId: 1072\r\nImage: C:\\windows\\Explorer.EXE\r\nTargetObject: HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\\Count\\{1NP14R77-02R7-4R5Q-O744-2RO1NR5198O7}\\JvaqbjfCbjreFuryy\\i1.0\\cbjrefuryy.rkr\r\nDetails: Binary Data",
+        "_raw_index": 8
+      },
+      "normalized_record": {
+        "event_uid": "PUB04_EVAL_01",
+        "logsource_category": "registry_event",
+        "platform": "windows",
+        "EventID": 13,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\windows\\Explorer.EXE",
+        "TargetObject": "HKU\\S-1-5-21-3940915590-64593676-1414006259-500\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist\\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\\Count\\{1NP14R77-02R7-4R5Q-O744-2RO1NR5198O7}\\JvaqbjfCbjreFuryy\\i1.0\\cbjrefuryy.rkr",
+        "Details": "Binary Data",
+        "UtcTime": "2020-11-02 09:12:58.164"
+      }
+    },
+    {
+      "event_uid": "PUB04_EVAL_02",
+      "original_record": {
+        "@timestamp": "2020-11-02T04:13:00.018Z",
+        "TimeCreated": "2020-11-02T04:13:00.018Z",
+        "ProviderGuid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+        "UtcTime": "2020-11-02 09:13:00.008",
+        "ProcessGuid": "{39e4a257-f137-5f8b-4c00-000000000700}",
+        "Image": "C:\\windows\\System32\\svchost.exe",
+        "Level": "4",
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Task": "13",
+        "RuleName": "-",
+        "SourceName": "Microsoft-Windows-Sysmon",
+        "Hostname": "WORKSTATION5",
+        "Details": "QWORD (0x01d6b0f8-0x5c400ebe)",
+        "ProcessId": "3172",
+        "EventType": "SetValue",
+        "EventID": 13,
+        "Keywords": "0x8000000000000000",
+        "TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime",
+        "Message": "Registry value set:\r\nRuleName: -\r\nEventType: SetValue\r\nUtcTime: 2020-11-02 09:13:00.008\r\nProcessGuid: {39e4a257-f137-5f8b-4c00-000000000700}\r\nProcessId: 3172\r\nImage: C:\\windows\\System32\\svchost.exe\r\nTargetObject: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime\r\nDetails: QWORD (0x01d6b0f8-0x5c400ebe)",
+        "_raw_index": 31
+      },
+      "normalized_record": {
+        "event_uid": "PUB04_EVAL_02",
+        "logsource_category": "registry_event",
+        "platform": "windows",
+        "EventID": 13,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Image": "C:\\windows\\System32\\svchost.exe",
+        "TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\VFUProvider\\StartTime",
+        "Details": "QWORD (0x01d6b0f8-0x5c400ebe)",
+        "UtcTime": "2020-11-02 09:13:00.008"
+      }
+    }
+  ]
+}

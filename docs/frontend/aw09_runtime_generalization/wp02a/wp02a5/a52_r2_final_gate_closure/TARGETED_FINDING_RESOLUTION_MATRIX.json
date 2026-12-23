@@ -1,0 +1,59 @@
+{
+  "work_package": "AW09-WP02A.5-A5.2-R2",
+  "linker_version": "a52_r2_behavioral_linker_v1",
+  "thresholds_preserved": {
+    "accept_threshold": 0.24,
+    "ambiguity_margin": 0.04
+  },
+  "findings": [
+    {
+      "finding_id": "R2-F01",
+      "title": "Observation Boundary Correctness (Numeric-Ending Sentences & Raw-Text Field Provenance)",
+      "status": "RESOLVED",
+      "evidence_file": "OBSERVATION_AND_CONTEXT_REGRESSION.json",
+      "tests": [
+        "test_12_f01_dotted_identifiers_whitespace_newlines_and_exact_offsets",
+        "test_21_r2_f01_numeric_sentence_boundary_and_raw_text_field_label"
+      ]
+    },
+    {
+      "finding_id": "R2-F02",
+      "title": "Contextual Acceptance Enforcement (Action-Object Guard, Reference-Only Preservation, Telemetry=UNKNOWN)",
+      "status": "RESOLVED",
+      "evidence_file": "OBSERVATION_AND_CONTEXT_REGRESSION.json",
+      "tests": [
+        "test_22_r2_f02_analyst_search_documentation_and_reference_only_rejected"
+      ]
+    },
+    {
+      "finding_id": "R2-F03",
+      "title": "Close Observable Seed Acceptance Bypass (Unified Eligibility Gate)",
+      "status": "RESOLVED",
+      "evidence_file": "OBSERVABLE_SEED_ELIGIBILITY_TRACE.json",
+      "tests": [
+        "test_23_r2_f03_observable_seed_bypass_closed_with_matching_graph_evidence",
+        "test_24_r2_f03_enriched_ticket_prohibited_key_fails_closed"
+      ]
+    },
+    {
+      "finding_id": "R2-F04",
+      "title": "Actual Traversal Evidence Path Reconciliation vs Independent Graph Reachability",
+      "status": "RESOLVED",
+      "evidence_file": "ACTUAL_TRAVERSAL_LINEAGE_RECONCILIATION.json",
+      "tests": [
+        "test_25_r2_f04_actual_traversal_reconciliation_all_records_verified",
+        "test_26_r2_f04_missing_seeds_multiple_seeds_observable_only_and_excluded_reachable"
+      ]
+    },
+    {
+      "finding_id": "F03-PRESERVED",
+      "title": "Authoritative STIX Provenance & Source Record Hash Verification",
+      "status": "VERIFIED",
+      "evidence_file": "OBSERVATION_AND_CONTEXT_REGRESSION.json",
+      "tests": [
+        "test_14_f03_authoritative_stix_provenance_on_all_attack_candidates",
+        "test_27_f03_recompute_and_compare_stix_record_hash"
+      ]
+    }
+  ]
+}

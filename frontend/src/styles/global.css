@@ -1,0 +1,175 @@
+/* SIGMAGEN Global Styles — THEME V05 LIGHT GLASSMORPHISM */
+@import './tokens.css';
+@import './reset.css';
+@import './story-first.css';
+
+/* Global Background Canvas (Canonical V05 Sky -> Lavender -> Glacier) */
+html, body {
+  background: var(--color-canvas, #F0F3FC);
+  color: var(--color-text-primary, #303F69);
+}
+
+.cyber-canvas-bg,
+.cyber-grid-overlay {
+  display: none;
+}
+
+/* Custom Light Glass Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.50);
+  border-radius: var(--radius-xs);
+  transition: background var(--transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.80);
+}
+
+/* Accessible Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--accent-primary, #2563EB);
+  outline-offset: 2px;
+}
+
+/* Selection */
+::selection {
+  background: rgba(37, 99, 235, 0.20);
+  color: var(--text-primary);
+}
+
+/* Standard Typography */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary, #0B1D43);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 18px;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+
+p {
+  color: var(--text-secondary, #475569);
+}
+
+/* Monospace Utilities */
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-dim {
+  color: var(--text-muted);
+}
+
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-bright {
+  color: var(--text-primary);
+}
+
+.text-cyan {
+  color: var(--accent-primary);
+}
+
+.text-violet {
+  color: var(--accent-primary);
+}
+
+.text-teal {
+  color: var(--status-success);
+}
+
+/* Opaque Card Helpers (Azure Lavender Light) */
+.glass-panel {
+  background: var(--color-surface, #FFFFFF);
+  border: 1px solid var(--color-border, #DCE3F5);
+  border-radius: var(--radius-lg, 12px);
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+.glass-panel-secondary {
+  background: var(--color-surface-subtle, #F5F7FD);
+  border: 1px solid var(--color-border, #DCE3F5);
+  border-radius: var(--radius-md, 8px);
+}
+
+/* Subtle Pulse Keyframes */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.65; transform: scale(0.96); }
+}
+
+.pulse-indicator {
+  animation: pulse-subtle 2.2s infinite ease-in-out;
+}
+
+/* Common Hero Badges & Utility Components */
+.hero-icon-pill {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: rgba(14, 165, 233, 0.08);
+  border: 1px solid rgba(14, 165, 233, 0.28);
+  color: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-badge-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.hero-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: 11px;
+}
+
+.badge-label {
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.badge-value {
+  color: var(--text-primary);
+  font-weight: 600;
+}

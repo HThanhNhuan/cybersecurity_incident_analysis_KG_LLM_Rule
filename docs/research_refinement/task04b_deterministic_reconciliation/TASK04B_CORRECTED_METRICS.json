@@ -1,0 +1,132 @@
+{
+  "task": "TASK04B",
+  "additional_llm_inference_executed": 0,
+  "input_and_freeze_integrity": {
+    "task04a_zip_testzip": null,
+    "task04a_zip_frozen_decisions_count": 32,
+    "task04a_zip_compiled_yaml_count": 24,
+    "task04a_decision_hash_mismatches": [],
+    "task04a_yaml_hash_mismatches": [],
+    "task04a_source_hash_mismatches": [],
+    "dataset_hash_mismatches": [],
+    "e2_input_parity_mismatches": [],
+    "all_integrity_checks_passed": true
+  },
+  "sied_v1_reconciliation": {
+    "by_config": {
+      "D-A": {
+        "ledger_breakdown": {
+          "EVALUATED": 32,
+          "NO_RULE_AVAILABLE": 12,
+          "SKIPPED": 8,
+          "UNKNOWN_LABEL": 2,
+          "NEGATIVE_CONTROL": 2,
+          "INDETERMINATE": 1,
+          "ERROR": 0,
+          "MISSING_TRACE": 0,
+          "TOTAL": 57
+        },
+        "determinate_evaluated": 32,
+        "tp": 11,
+        "fp": 2,
+        "tn": 17,
+        "fn": 2,
+        "conditional_precision": 0.846154,
+        "conditional_recall": 0.846154,
+        "conditional_f1": 0.846154,
+        "conditional_fpr": 0.105263,
+        "end_to_end_attack_recall": 0.647059,
+        "positive_attack_events_total": 17
+      },
+      "D-G": {
+        "ledger_breakdown": {
+          "EVALUATED": 32,
+          "NO_RULE_AVAILABLE": 12,
+          "SKIPPED": 8,
+          "UNKNOWN_LABEL": 2,
+          "NEGATIVE_CONTROL": 2,
+          "INDETERMINATE": 1,
+          "ERROR": 0,
+          "MISSING_TRACE": 0,
+          "TOTAL": 57
+        },
+        "determinate_evaluated": 32,
+        "tp": 11,
+        "fp": 2,
+        "tn": 17,
+        "fn": 2,
+        "conditional_precision": 0.846154,
+        "conditional_recall": 0.846154,
+        "conditional_f1": 0.846154,
+        "conditional_fpr": 0.105263,
+        "end_to_end_attack_recall": 0.647059,
+        "positive_attack_events_total": 17
+      }
+    },
+    "overall": {
+      "total_ledger_rows": 114,
+      "determinate_evaluated": 64,
+      "tp": 22,
+      "fp": 4,
+      "tn": 34,
+      "fn": 4,
+      "conditional_precision": 0.846154,
+      "conditional_recall": 0.846154,
+      "conditional_f1": 0.846154,
+      "conditional_fpr": 0.105263,
+      "end_to_end_attack_recall": 0.647059,
+      "positive_attack_events_total": 34
+    }
+  },
+  "benign_robustness_reconciliation": {
+    "by_config": {
+      "D-A": {
+        "fp": 3,
+        "tn": 5,
+        "evaluated": 8,
+        "fpr": 0.375
+      },
+      "D-G": {
+        "fp": 3,
+        "tn": 5,
+        "evaluated": 8,
+        "fpr": 0.375
+      }
+    },
+    "combined": {
+      "fp": 6,
+      "tn": 10,
+      "evaluated": 16,
+      "fpr": 0.375
+    }
+  },
+  "kg_provenance_reconciliation": {
+    "D-A": {
+      "selected_predicates": 36,
+      "compiled_predicates": 34,
+      "equivalence_counts": {
+        "BOTH_UNCOMPILED_OR_ABSTAINED": 4,
+        "EQUIVALENT_RULE_DIFFERENT_PROVENANCE": 8,
+        "IDENTICAL_RULE_SEMANTICS_SAME_PROVENANCE": 4
+      }
+    },
+    "D-G": {
+      "selected_predicates": 36,
+      "compiled_predicates": 34,
+      "equivalence_counts": {
+        "BOTH_UNCOMPILED_OR_ABSTAINED": 4,
+        "EQUIVALENT_RULE_DIFFERENT_PROVENANCE": 8,
+        "IDENTICAL_RULE_SEMANTICS_SAME_PROVENANCE": 4
+      }
+    }
+  },
+  "timing_note": {
+    "metric_name": "selection_plus_downstream_verification_and_compilation_latency_s",
+    "exclusions": [
+      "upstream_retrieval",
+      "candidate_construction",
+      "sied_replay"
+    ],
+    "timer_resolution_note": "task04a_deterministic_selector.py used time.monotonic() (coarse Windows clock resolution), producing 0.0 on sub-millisecond runs."
+  }
+}

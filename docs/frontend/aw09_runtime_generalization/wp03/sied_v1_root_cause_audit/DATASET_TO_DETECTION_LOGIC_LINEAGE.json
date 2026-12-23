@@ -1,0 +1,56 @@
+{
+  "knowledge_sources": [
+    {
+      "source": "SIED V1 Observed Telemetry (E_gen in generation_events.jsonl)",
+      "incident_interpretation": true,
+      "technique_references": false,
+      "evidence_relationships": false,
+      "logsource_guidance": true,
+      "detection_field_guidance": true,
+      "detection_predicate_candidates": true,
+      "condition_composition": true,
+      "verification": true,
+      "final_executable_detection_logic": true,
+      "discarded_or_excluded": "Only exact Field=Value equals predicates extracted; sub-token behavioral patterns discarded."
+    },
+    {
+      "source": "Scenario ATT&CK Prior (ref-prior-{atk_id})",
+      "incident_interpretation": true,
+      "technique_references": true,
+      "evidence_relationships": false,
+      "logsource_guidance": false,
+      "detection_field_guidance": false,
+      "detection_predicate_candidates": false,
+      "condition_composition": false,
+      "verification": false,
+      "final_executable_detection_logic": false,
+      "discarded_or_excluded": "Narrative/context only; excluded from selectable_predicate_ids and not cited by gpt-oss:20b."
+    },
+    {
+      "source": "Native KG Runtime (outputs/kg_v2_runtime: canonical_entity + STIX edges)",
+      "incident_interpretation": true,
+      "technique_references": true,
+      "evidence_relationships": true,
+      "logsource_guidance": false,
+      "detection_field_guidance": false,
+      "detection_predicate_candidates": false,
+      "condition_composition": false,
+      "verification": false,
+      "final_executable_detection_logic": false,
+      "discarded_or_excluded": "1,758 analytic, 697 detection_strategy, and 116 telemetry_source nodes exist in outputs/kg_v2_runtime but were NOT queried or exposed as detection guidance."
+    },
+    {
+      "source": "Offline Threat-Intel Feeds (datasets/Threat-Intel/*)",
+      "incident_interpretation": false,
+      "technique_references": false,
+      "evidence_relationships": false,
+      "logsource_guidance": false,
+      "detection_field_guidance": false,
+      "detection_predicate_candidates": false,
+      "condition_composition": false,
+      "verification": false,
+      "final_executable_detection_logic": false,
+      "discarded_or_excluded": "Not consumed in SIED V1 balanced campaign."
+    }
+  ]
+}

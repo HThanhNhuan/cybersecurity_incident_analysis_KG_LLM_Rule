@@ -1,0 +1,728 @@
+"""Gate 3: Single-Case Live LLM Validation Runner for PUB05 (M2 vs M3).
+
+Defaults to --mode dry-run (zero LLM requests). Live execution requires:
+  --mode execute --authorize-live-pair --expected-manifest-sha256 <sha256>
+and enforces:
+  - Persistent dispatch ledger (max 2 requests across restarts, 0 retries)
+  - Actual Ollama model digest verification against pinned digest
+  - Frozen dry-run manifest & prompt SHA-256 verification (never overwrites dry-run artifacts)
+  - Runtime context budget safety with +/-15% proxy tokenizer margin
+  - Immediate request + raw response persistence before parsing
+  - Strict candidate/condition/citation consistency validation (no auto-repair)
+  - Reconciled evidence_bundle_id between DetectionSpecification and DetectionGenerationContext
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import time
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Set, Tuple
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from backend.detection_spec.context_models import (
+    ContextEvidenceItem,
+    ContextTicketSummary,
+    DetectionGenerationContext,
+)
+from backend.detection_spec.detection_spec_models import DetectionSpecification, ValidationStatus
+from backend.detection_spec.detection_spec_validator import DetectionSpecValidator
+from backend.detection_spec.gsel_v2 import (
+    ALLOWED_LOGSOURCE_FIELDS,
+    build_gsel_v2_behavioral_bundle,
+    count_unique_normalized_predicates,
+    materialize_gsel_v2_candidates,
+)
+from backend.detection_spec.typed_predicate_grounding_c0_v2 import verify_gsel_v2_spec_with_c0_v2
+from backend.rule_evaluation.app44d_metrics_adapter import aggregate_replay_traces
+from backend.rule_execution.app44d_pipeline import replay_events
+from backend.rule_execution.execution_models import (
+    ConditionASTNode,
+    ConditionNodeType,
+    ExecutableCondition,
+    ExecutablePredicate,
+    ExecutableRule,
+    PredicateOperator,
+)
+from backend.rule_execution.predicate_evaluator import ConditionSyntaxError, parse_condition
+from backend.rule_generation.sigma_compiler import DeterministicSigmaCompiler
+from backend.rule_generation.sigma_models import SigmaCompilationStatus
+from backend.rule_validation.pysigma_adapter import PySigmaAdapter
+from backend.services.shared_retrieval_v2 import SharedDetectionRetrieverV2, fuse_v2_research
+from backend.tickets.enrichment.st2_v2 import enrich_st2_v2
+from backend.tickets.st1_v2 import ingest_st1_v2
+
+ROOT = Path(r"c:\CT502H\thesis-cti")
+CASE_ID = "pub_05_splunk_schtasks"
+CASES_DIR = ROOT / "datasets/sigmagen_sied_v1/cases"
+BAL_DIR = ROOT / "docs/frontend/aw09_runtime_generalization/wp03/sied_v1_balanced_eval"
+KG_DIR = ROOT / "outputs/kg_v2_runtime"
+GATE2_DIR = ROOT / "docs/frontend/aw09_runtime_generalization/wp03/sied_v1_gate2_three_case"
+CAT_PATH = GATE2_DIR / "shared_detection_catalog_v2_gate2.json"
+OUT_DIR = ROOT / "docs/frontend/aw09_runtime_generalization/wp03/sied_v1_gate3_pub05_live"
+
+RUNTIME_CONFIG: Dict[str, Any] = {
+    "provider": "ollama_local",
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "tags_endpoint": "http://127.0.0.1:11434/api/tags",
+    "model": "gpt-oss:20b",
+    "pinned_model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "num_gpu": 0,
+    "num_ctx": 16384,
+    "num_predict": 8192,
+    "http_timeout_seconds": 1800.0,
+    "max_planned_requests": 2,
+    "retries": 0,
+    "fallback": False,
+    "automatic_repair": False,
+}
+
+SYSTEM_PROMPT = (
+    "You are a grounded Sigma detection engineering assistant. "
+    "You MUST select predicates ONLY from the provided GSEL V2 Behavioral Candidate Registry using their exact candidate_id values. "
+    "You MUST NOT invent new fields, values, operators, or evidence IDs. "
+    "If the provided observed facts and reference knowledge are insufficient to construct a sound, specific detection rule, set abstain=true and leave selected_candidate_ids empty. "
+    "Return valid JSON matching the exact schema."
+)
+
+
+class Gate3LLMSelectionOutput(BaseModel):
+    """Strict schema required from gpt-oss:20b for Gate 3."""
+    model_config = ConfigDict(extra="forbid")
+
+    incident_analysis_summary: str = Field(..., min_length=1)
+    detection_objective: str = Field(..., min_length=1)
+    selected_candidate_ids: List[str] = Field(default_factory=list)
+    boolean_condition: str = Field(default="")
+    supporting_evidence_ids: List[str] = Field(default_factory=list)
+    reference_knowledge_utilization: str = Field(..., min_length=1)
+    graph_evidence_utilization: str = Field(..., min_length=1)
+    rationale: str = Field(..., min_length=1)
+    limitations_or_abstention: str = Field(..., min_length=1)
+    abstain: bool = Field(default=False)
+
+
+class _EvalEvent:
+    def __init__(self, event_id: str, label: str, case_id: str, fields: Dict[str, Any]):
+        self.benchmark_event_id = event_id
+        self.ground_truth_label = label
+        self.target_case_ids = [case_id]
+        self.normalized_fields = fields
+
+
+def _logsource_getter(ev: _EvalEvent) -> Dict[str, Any]:
+    return {"category": ev.normalized_fields.get("logsource_category", "unknown"), "product": ev.normalized_fields.get("platform", "windows")}
+
+
+def _sha256_bytes(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def _sha256_file(p: Path) -> str:
+    return _sha256_bytes(p.read_bytes())
+
+
+def _utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _estimate_tokens(text: str) -> Dict[str, Any]:
+    try:
+        import tiktoken
+        enc = tiktoken.get_encoding("cl100k_base")
+        return {
+            "tokenizer": "tiktoken:cl100k_base (proxy_for_gpt_oss_20b)",
+            "uncertainty_note": "Proxy BPE tokenizer; +/-15% safety margin enforced at runtime.",
+            "tokens": len(enc.encode(text)),
+        }
+    except Exception:
+        return {
+            "tokenizer": "char_div_4_approx",
+            "uncertainty_note": "Character heuristic; +/-15% safety margin enforced at runtime.",
+            "tokens": max(1, len(text) // 4),
+        }
+
+
+def enforce_context_budget(system_prompt: str, user_prompt: str, schema_dict: Dict[str, Any], *, num_ctx: int, num_predict: int) -> Dict[str, Any]:
+    """Enforce runtime context budget with +/-15% proxy tokenizer safety margin."""
+    sys_tok = _estimate_tokens(system_prompt)
+    usr_tok = _estimate_tokens(user_prompt)
+    schema_tok = _estimate_tokens(json.dumps(schema_dict))
+    raw_in = sys_tok["tokens"] + usr_tok["tokens"] + schema_tok["tokens"] + 128
+    buffered_in = int(raw_in * 1.15)
+    budget_safe = (buffered_in + num_predict) <= num_ctx
+    info = {
+        "tokenizer": usr_tok["tokenizer"],
+        "uncertainty_note": usr_tok["uncertainty_note"],
+        "system_tokens": sys_tok["tokens"],
+        "user_tokens": usr_tok["tokens"],
+        "schema_and_message_overhead_tokens": schema_tok["tokens"] + 128,
+        "raw_estimated_input_tokens": raw_in,
+        "buffered_input_tokens_1_15x": buffered_in,
+        "num_ctx": num_ctx,
+        "num_predict": num_predict,
+        "remaining_for_generation_buffered": num_ctx - buffered_in,
+        "budget_safe": budget_safe,
+    }
+    if not budget_safe:
+        raise RuntimeError(f"Context budget exceeded: buffered_in={buffered_in} + num_predict={num_predict} > num_ctx={num_ctx}")
+    return info
+
+
+def extract_supporting_span(canonical_text: str, terms: List[str], *, max_chars: int = 360) -> str:
+    """Return snippet centered on the actual supporting span rather than blind [:320] truncation."""
+    txt = str(canonical_text or "")
+    if len(txt) <= max_chars:
+        return txt
+    low = txt.lower()
+    hit_pos = None
+    for t in terms:
+        t_clean = str(t or "").lstrip("\\/").lower().strip()
+        if t_clean:
+            pos = low.find(t_clean)
+            if pos >= 0:
+                hit_pos = pos
+                break
+    if hit_pos is None:
+        return txt[:max_chars] + "..."
+    start = max(0, hit_pos - 120)
+    end = min(len(txt), start + max_chars)
+    prefix = "..." if start > 0 else ""
+    suffix = "..." if end < len(txt) else ""
+    return prefix + txt[start:end] + suffix
+
+
+def _collect_ast_identifiers(node: ConditionASTNode) -> List[str]:
+    if node.node_type == ConditionNodeType.IDENTIFIER:
+        return [node.identifier] if node.identifier else []
+    out: List[str] = []
+    for c in (node.children or []):
+        out.extend(_collect_ast_identifiers(c))
+    return out
+
+
+def validate_llm_selection_consistency(
+    *,
+    llm_out: Gate3LLMSelectionOutput,
+    admitted_candidate_ids: Set[str],
+    admitted_evidence_ids: Set[str],
+) -> List[str]:
+    """Validate selected candidate IDs, Boolean condition identifiers, and citations without auto-repair."""
+    errors: List[str] = []
+    if llm_out.abstain:
+        if llm_out.selected_candidate_ids:
+            errors.append("ABSTAIN_WITH_NONEMPTY_SELECTED_CANDIDATE_IDS")
+        return errors
+
+    if not llm_out.selected_candidate_ids:
+        errors.append("EMPTY_SELECTED_CANDIDATE_IDS_WITHOUT_ABSTAIN")
+        return errors
+
+    if len(llm_out.selected_candidate_ids) != len(set(llm_out.selected_candidate_ids)):
+        errors.append("DUPLICATE_SELECTED_CANDIDATE_IDS")
+
+    unknown_cids = sorted(set(llm_out.selected_candidate_ids) - admitted_candidate_ids)
+    if unknown_cids:
+        errors.append(f"UNKNOWN_SELECTED_CANDIDATE_IDS: {unknown_cids}")
+
+    try:
+        ast = parse_condition(llm_out.boolean_condition)
+        cond_ids = set(_collect_ast_identifiers(ast))
+        sel_set = set(llm_out.selected_candidate_ids)
+        if cond_ids != sel_set:
+            errors.append(f"CONDITION_IDENTIFIER_MISMATCH: cond={sorted(cond_ids)} selected={sorted(sel_set)}")
+    except ConditionSyntaxError as exc:
+        errors.append(f"INVALID_BOOLEAN_CONDITION_SYNTAX: {exc}")
+
+    unknown_eids = sorted(set(llm_out.supporting_evidence_ids) - admitted_evidence_ids)
+    if unknown_eids:
+        errors.append(f"UNKNOWN_SUPPORTING_EVIDENCE_IDS: {unknown_eids}")
+
+    return errors
+
+
+def _build_validator_context(*, arm: str, ticket: Dict[str, Any], fus: Dict[str, Any]) -> DetectionGenerationContext:
+    ls_cat = ticket["logsource_category"]
+    allowed_fields = sorted(ALLOWED_LOGSOURCE_FIELDS.get(ls_cat, set()))
+    ev_items: List[ContextEvidenceItem] = []
+    for obs in fus["observed_facts"]:
+        nf = obs.get("normalized_fields") or {}
+        ev_items.append(
+            ContextEvidenceItem(
+                evidence_id=obs["evidence_id"],
+                evidence_role="observation",
+                evidence_type="observation",
+                source="structured_telemetry",
+                normalized_value=str(nf.get("CommandLine") or nf.get("Image") or ""),
+                raw_value=json.dumps(nf, ensure_ascii=False)[:480],
+                context=f"logsource={obs.get('logsource_category')} fields={list(nf.keys())}",
+                candidate_origin="OBSERVED",
+            )
+        )
+    for ref in fus["reference_guidance"]:
+        ev_items.append(
+            ContextEvidenceItem(
+                evidence_id=ref["evidence_id"],
+                evidence_role="reference_knowledge",
+                evidence_type=ref["record_kind"],
+                source=ref.get("source") or "shared_catalog_v2",
+                normalized_value=str(ref.get("canonical_text") or "")[:480],
+                raw_value=str(ref.get("canonical_text") or "")[:480],
+                context=f"origin={ref.get('retrieval_origin')}",
+                candidate_origin="GRAPH_DISCOVERED" if ref.get("retrieval_origin") == "GRAPH_DISCOVERED" else "FLAT",
+            )
+        )
+    return DetectionGenerationContext(
+        ticket=ContextTicketSummary(ticket_id=CASE_ID, title=ticket["title"], description=ticket["description"], source="alert_replay"),
+        evidence_bundle_summary={"evidence_bundle_id": f"gate3-{CASE_ID}-{arm}"},
+        evidence_items=ev_items,
+        detection_context={
+            "required_log_sources": [ls_cat],
+            "platforms": ["windows"],
+            "required_fields": allowed_fields,
+            "category_allowed_fields": {ls_cat: allowed_fields},
+        },
+    )
+
+
+def _serialize_user_prompt(
+    *,
+    arm: str,
+    ticket: Dict[str, Any],
+    fus: Dict[str, Any],
+    gb: Any,
+    gpaths: List[Dict[str, Any]],
+) -> str:
+    terms_by_ref: Dict[str, List[str]] = {}
+    for h in gb.behavioral_hypotheses:
+        terms_by_ref.setdefault(h.reference_knowledge_id, []).append(h.value)
+
+    payload = {
+        "arm": arm,
+        "security_ticket": {
+            "case_id": ticket["case_id"],
+            "title": ticket["title"],
+            "description": ticket["description"],
+            "platform": ticket["platform"],
+            "logsource_category": ticket["logsource_category"],
+        },
+        "observed_facts": fus["observed_facts"],
+        "reference_guidance": [
+            {
+                "evidence_id": r["evidence_id"],
+                "record_kind": r["record_kind"],
+                "retrieval_origin": r["retrieval_origin"],
+                "supporting_span": extract_supporting_span(
+                    r["canonical_text"],
+                    terms_by_ref.get(r["evidence_id"], ["schtasks", "/create"]),
+                    max_chars=260,
+                ),
+            }
+            for r in fus["reference_guidance"]
+        ],
+        "graph_paths": gpaths if arm == "M3" else [],
+        "schema_constraints": gb.schema_constraints,
+        "candidate_registry": [
+            {
+                "candidate_id": h.candidate_id,
+                "field": h.field,
+                "operator": h.operator,
+                "value": h.value,
+                "obs_ref": h.observed_source_ref,
+                "ref_id": h.reference_knowledge_id,
+                "support": h.support_strength,
+            }
+            for h in gb.behavioral_hypotheses
+        ],
+        "instructions": (
+            "Select the minimal sound subset of candidate_ids from candidate_registry and combine them into boolean_condition "
+            "(e.g., '<id1> and <id2>') pairing Image with a CommandLine/target predicate in the same observation. Cite only IDs from observed_facts or reference_guidance."
+        ),
+    }
+    return json.dumps(payload, ensure_ascii=False)
+
+
+class PersistentDispatchLedger:
+    """File-backed dispatch ledger enforcing max=2 requests across process restarts with zero retries."""
+
+    def __init__(self, ledger_path: Path, *, max_requests: int = 2) -> None:
+        self.ledger_path = ledger_path
+        self.max_requests = max_requests
+
+    def read_entries(self) -> List[Dict[str, Any]]:
+        if not self.ledger_path.exists():
+            return []
+        return [json.loads(l) for l in self.ledger_path.read_text(encoding="utf-8").splitlines() if l.strip()]
+
+    def reserved_or_completed_count(self) -> int:
+        return sum(1 for e in self.read_entries() if e.get("event") == "RESERVED")
+
+    def has_arm_dispatch(self, arm: str) -> bool:
+        return any(e.get("arm") == arm and e.get("event") == "RESERVED" for e in self.read_entries())
+
+    def reserve(self, *, arm: str, request_sha256: str) -> None:
+        if self.has_arm_dispatch(arm):
+            raise RuntimeError(f"Arm '{arm}' already has a dispatch record in ledger; automatic retry is forbidden.")
+        if self.reserved_or_completed_count() >= self.max_requests:
+            raise RuntimeError(f"Dispatch budget exhausted: {self.reserved_or_completed_count()} >= {self.max_requests}.")
+        self.ledger_path.parent.mkdir(parents=True, exist_ok=True)
+        with self.ledger_path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"ts": _utc_now(), "event": "RESERVED", "arm": arm, "request_sha256": request_sha256}) + "\n")
+
+    def finalize(self, *, arm: str, status: str, detail: Optional[str] = None) -> None:
+        with self.ledger_path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"ts": _utc_now(), "event": status, "arm": arm, "detail": detail}) + "\n")
+
+
+def verify_ollama_model_digest(*, tags_endpoint: str, model: str, pinned_digest: str) -> str:
+    """Require exact full Ollama model digest equality (bypassing system HTTP proxy)."""
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    with opener.open(tags_endpoint, timeout=10) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    for m in data.get("models", []):
+        if m.get("name") == model:
+            actual = str(m.get("digest") or "")
+            if actual == pinned_digest:
+                return actual
+            raise RuntimeError(f"Exact model digest mismatch for '{model}': actual='{actual}' != pinned='{pinned_digest}'")
+    raise RuntimeError(f"Model '{model}' not found in local Ollama tags at {tags_endpoint}")
+
+
+def process_arm_downstream(
+    *,
+    arm: str,
+    ticket: Dict[str, Any],
+    fus: Dict[str, Any],
+    gb: Any,
+    content_str: str,
+    eval_evs: List[_EvalEvent],
+    out_dir: Path,
+) -> Dict[str, Any]:
+    """Parse, validate, materialize, verify, compile, and replay one arm safely without auto-repair."""
+    try:
+        parsed_llm = Gate3LLMSelectionOutput.model_validate_json(content_str)
+    except Exception as exc:
+        return {"status": "SCHEMA_VALIDATION_FAILED", "schema_error": str(exc), "validator_status": "NOT_RUN", "sigma_status": "NOT_RUN", "pysigma_valid": None, "diagnostic_replay": None}
+
+    admitted_cids = {h.candidate_id for h in gb.behavioral_hypotheses}
+    admitted_eids = {o["evidence_id"] for o in fus["observed_facts"]} | {r["evidence_id"] for r in fus["reference_guidance"]}
+    consistency_errors = validate_llm_selection_consistency(
+        llm_out=parsed_llm,
+        admitted_candidate_ids=admitted_cids,
+        admitted_evidence_ids=admitted_eids,
+    )
+    if consistency_errors:
+        return {
+            "status": "SELECTION_CONSISTENCY_FAILED",
+            "consistency_errors": consistency_errors,
+            "llm_output": parsed_llm.model_dump(),
+            "validator_status": "NOT_RUN",
+            "sigma_status": "NOT_RUN",
+            "pysigma_valid": None,
+            "diagnostic_replay": None,
+        }
+
+    if parsed_llm.abstain:
+        return {
+            "status": "LLM_ABSTAINED",
+            "llm_output": parsed_llm.model_dump(),
+            "validator_status": "NOT_RUN",
+            "sigma_status": "NOT_RUN",
+            "pysigma_valid": None,
+            "diagnostic_replay": None,
+        }
+
+    mat = materialize_gsel_v2_candidates(
+        ticket_id=CASE_ID,
+        evidence_bundle_id=f"gate3-{CASE_ID}-{arm}",
+        title=f"GATE3 LIVE {CASE_ID} {arm}",
+        detection_objective=parsed_llm.detection_objective,
+        logsource_category=ticket["logsource_category"],
+        selected_candidate_ids=parsed_llm.selected_candidate_ids,
+        condition=parsed_llm.boolean_condition,
+        gsel_bundle=gb,
+    )
+    if not mat["spec_dict"]:
+        return {"status": mat["status"], "llm_output": parsed_llm.model_dump(), "materialization": mat, "validator_status": "NOT_RUN", "sigma_status": "NOT_RUN", "pysigma_valid": None, "diagnostic_replay": None}
+
+    c0 = verify_gsel_v2_spec_with_c0_v2(ticket=ticket, spec_dict=mat["spec_dict"], gsel_bundle=gb)
+    if not c0["c0_accepted"]:
+        return {"status": "C0_V2_REJECTED", "llm_output": parsed_llm.model_dump(), "materialization": mat, "c0_v2": c0, "validator_status": "NOT_RUN", "sigma_status": "NOT_RUN", "pysigma_valid": None, "diagnostic_replay": None}
+
+    spec_obj = DetectionSpecification.model_validate(mat["spec_dict"])
+    ctx = _build_validator_context(arm=arm, ticket=ticket, fus=fus)
+    v_st, val_msgs, val_conf, _ = DetectionSpecValidator().validate_detailed(spec_obj, ctx)
+    spec_obj.validation_status = v_st
+    spec_obj.validation_messages = val_msgs
+    spec_obj.validated_confidence = val_conf
+    if v_st != ValidationStatus.VERIFIED:
+        return {"status": "VALIDATOR_NOT_VERIFIED", "llm_output": parsed_llm.model_dump(), "materialization": mat, "c0_v2": c0, "validator_status": v_st.value, "validator_uncalibrated_score": val_conf, "validator_messages": val_msgs, "sigma_status": "NOT_RUN", "pysigma_valid": None, "diagnostic_replay": None}
+
+    comp = DeterministicSigmaCompiler().compile(spec_obj, ctx)
+    if comp.status != SigmaCompilationStatus.COMPILED or not comp.yaml_rule:
+        return {"status": "SIGMA_COMPILATION_FAILED", "llm_output": parsed_llm.model_dump(), "materialization": mat, "c0_v2": c0, "validator_status": v_st.value, "validator_uncalibrated_score": val_conf, "sigma_status": comp.status.value, "pysigma_valid": None, "diagnostic_replay": None}
+
+    ps = PySigmaAdapter().analyze_yaml(comp.yaml_rule)
+    ps_valid = len(ps.errors) == 0
+    replay_out = None
+    if ps_valid:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / f"GATE3_{arm}_RULE.yml").write_text(comp.yaml_rule, encoding="utf-8")
+        preds = [
+            ExecutablePredicate(
+                selection_id=s["selection_id"],
+                field=s["field"],
+                operator=PredicateOperator(s["operator"]),
+                expected_value=s["value"],
+                evidence_ids=list(s["evidence_ids"]),
+            )
+            for s in mat["spec_dict"]["selection_conditions"]
+        ]
+        er = ExecutableRule(
+            rule_id=f"gate3-{CASE_ID}-{arm}",
+            case_id=CASE_ID,
+            title=spec_obj.title,
+            logsource=mat["spec_dict"]["log_source"],
+            predicates=preds,
+            condition=ExecutableCondition(
+                condition_raw=mat["spec_dict"]["condition"],
+                ast_node=parse_condition(mat["spec_dict"]["condition"]),
+                required_selection_ids=[p.selection_id for p in preds],
+            ),
+        )
+        traces = replay_events(er, eval_evs, _logsource_getter)
+        agg = aggregate_replay_traces(traces)
+        replay_out = {"confusion_matrix": agg["confusion_matrix"], "traces": traces}
+
+    return {
+        "status": "SUCCEEDED" if ps_valid else "PYSIGMA_FAILED",
+        "llm_output": parsed_llm.model_dump(),
+        "materialization": mat,
+        "c0_v2": c0,
+        "validator_status": v_st.value,
+        "validator_uncalibrated_score": val_conf,
+        "validator_messages": val_msgs,
+        "sigma_status": comp.status.value,
+        "pysigma_valid": ps_valid,
+        "pysigma_errors": ps.errors,
+        "diagnostic_replay": replay_out,
+    }
+
+
+def _call_ollama_once(request_body: Dict[str, Any]) -> Dict[str, Any]:
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    req = urllib.request.Request(
+        RUNTIME_CONFIG["endpoint"],
+        data=json.dumps(request_body).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    t0 = time.monotonic()
+    with opener.open(req, timeout=RUNTIME_CONFIG["http_timeout_seconds"]) as resp:
+        raw = json.loads(resp.read().decode("utf-8"))
+    return {"raw_response": raw, "elapsed_seconds": round(time.monotonic() - t0, 3)}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--mode", choices=["dry-run", "execute"], default="dry-run")
+    parser.add_argument("--authorize-live-pair", action="store_true")
+    parser.add_argument("--expected-manifest-sha256", default="")
+    args = parser.parse_args()
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    manifest_path = OUT_DIR / "GATE3_CONFIGURATION_MANIFEST.json"
+
+    cdir = CASES_DIR / CASE_ID
+    ticket = json.loads((cdir / "security_ticket.json").read_text(encoding="utf-8"))
+    gen_evs = [json.loads(l) for l in (cdir / "generation_events.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    ev_src = json.loads((cdir / "evidence_sources.json").read_text(encoding="utf-8"))
+    raw_text = "\n".join(o["sigmagen_observation_record"]["canonical_text"] for o in ev_src["generation_observations"])
+
+    s1 = ingest_st1_v2(ticket_id=CASE_ID, title=ticket["title"], description=ticket["description"], raw_text=raw_text, structured_events=gen_evs)
+    s2_m3 = enrich_st2_v2(s1, canonical_entities_path=ROOT / "outputs/canonical_entities.json", kg_nodes_path=KG_DIR / "runtime_nodes.jsonl", kg_edges_path=KG_DIR / "runtime_edges.jsonl")
+
+    retriever = SharedDetectionRetrieverV2(CAT_PATH, KG_DIR / "runtime_edges.jsonl")
+    q = f"{ticket['title']} {ticket['description']} " + " ".join(
+        f"{o.normalized_fields.get('Image', '')} {o.normalized_fields.get('CommandLine', '')}"
+        for o in s1.structured_observations
+    )
+    flat_m2 = retriever.retrieve_flat_m2_hybrid(q, top_k=12, require_real_dense=True)
+    flat_m3, kg_m3, paths_m3 = retriever.retrieve_with_kg_m3(q, s2_m3, top_k=8, max_kg_expand=4, use_hybrid_rrf=True, require_real_dense=True)
+
+    arms_prep: Dict[str, Any] = {}
+    reg_summary: Dict[str, Any] = {}
+    for arm, fus, gpaths in (
+        ("M2", fuse_v2_research(st1_out=s1, flat_results=flat_m2, max_reference_guidance=12), []),
+        ("M3", fuse_v2_research(st1_out=s1, flat_results=flat_m3, kg_results=kg_m3, graph_paths=paths_m3, max_reference_guidance=12), paths_m3),
+    ):
+        gb = build_gsel_v2_behavioral_bundle(
+            logsource_category=ticket["logsource_category"],
+            detection_objective=ticket["description"],
+            observed_records=fus["observed_facts"],
+            reference_records=fus["reference_guidance"],
+        )
+        user_prompt = _serialize_user_prompt(arm=arm, ticket=ticket, fus=fus, gb=gb, gpaths=gpaths)
+        tok_info = enforce_context_budget(
+            SYSTEM_PROMPT,
+            user_prompt,
+            Gate3LLMSelectionOutput.model_json_schema(),
+            num_ctx=RUNTIME_CONFIG["num_ctx"],
+            num_predict=RUNTIME_CONFIG["num_predict"],
+        )
+        full_prompt_text = f"=== SYSTEM ===\n{SYSTEM_PROMPT}\n\n=== USER ===\n{user_prompt}"
+        if args.mode == "dry-run":
+            (OUT_DIR / f"GATE3_{arm}_PROMPT.txt").write_text(full_prompt_text, encoding="utf-8", newline="\n")
+
+        arms_prep[arm] = {"fus": fus, "gb": gb, "user_prompt": user_prompt, "full_prompt_text": full_prompt_text}
+        reg_summary[arm] = {
+            "candidate_records": len(gb.behavioral_hypotheses),
+            "unique_normalized_predicates": count_unique_normalized_predicates(gb.behavioral_hypotheses),
+            "unverified_semantic_count": len(gb.unverified_semantic_hypotheses),
+            "prompt_sha256": _sha256_bytes(full_prompt_text.encode("utf-8")),
+            "token_estimate": tok_info,
+        }
+
+    if args.mode == "dry-run":
+        (OUT_DIR / "GATE3_CANDIDATE_REGISTRY_SUMMARY.json").write_text(json.dumps(reg_summary, indent=2), encoding="utf-8")
+        manifest = {
+            "gate": "GATE_3_SINGLE_CASE_LIVE_LLM_PUB05",
+            "mode_run": "dry-run",
+            "live_authorization": "NOT_GRANTED_DRY_RUN",
+            "case_id": CASE_ID,
+            "runtime_config": RUNTIME_CONFIG,
+            "gate2_manifest_sha256": _sha256_file(GATE2_DIR / "GATE2_CONFIGURATION_MANIFEST.json"),
+            "catalog_sha256": _sha256_file(CAT_PATH),
+            "script_sha256": _sha256_file(Path(__file__)),
+            "arms_summary": reg_summary,
+        }
+        manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+        print("GATE3_DRY_RUN_OK", json.dumps({"manifest_sha256": _sha256_file(manifest_path), "arms_summary": reg_summary}, indent=2))
+        return
+
+    # Live execution pre-dispatch gates (never overwrites frozen dry-run manifest or prompts)
+    if not args.authorize_live_pair:
+        raise SystemExit("Refusing live execution without --authorize-live-pair.")
+    if not manifest_path.exists():
+        raise SystemExit("Frozen dry-run manifest missing; run --mode dry-run first.")
+    actual_manifest_sha = _sha256_file(manifest_path)
+    if not args.expected_manifest_sha256 or actual_manifest_sha != args.expected_manifest_sha256:
+        raise SystemExit(f"Manifest SHA-256 mismatch: actual={actual_manifest_sha} != expected={args.expected_manifest_sha256}")
+
+    frozen_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if frozen_manifest.get("script_sha256") != _sha256_file(Path(__file__)):
+        raise SystemExit("Current script_sha256 does not match frozen manifest.")
+    if frozen_manifest.get("catalog_sha256") != _sha256_file(CAT_PATH):
+        raise SystemExit("Current catalog_sha256 does not match frozen manifest.")
+    if frozen_manifest.get("gate2_manifest_sha256") != _sha256_file(GATE2_DIR / "GATE2_CONFIGURATION_MANIFEST.json"):
+        raise SystemExit("Current gate2_manifest_sha256 does not match frozen manifest.")
+    if frozen_manifest.get("runtime_config") != RUNTIME_CONFIG:
+        raise SystemExit("Current RUNTIME_CONFIG does not match frozen manifest.")
+
+    for arm in ("M2", "M3"):
+        pfile = OUT_DIR / f"GATE3_{arm}_PROMPT.txt"
+        expected_p_sha = frozen_manifest["arms_summary"][arm]["prompt_sha256"]
+        disk_lf_sha = _sha256_bytes(pfile.read_bytes().replace(b"\r\n", b"\n")) if pfile.exists() else ""
+        if not pfile.exists() or (_sha256_file(pfile) != expected_p_sha and disk_lf_sha != expected_p_sha):
+            raise SystemExit(f"Frozen prompt mismatch on disk for {arm}.")
+        if reg_summary[arm]["prompt_sha256"] != expected_p_sha:
+            raise SystemExit(f"Regenerated prompt hash mismatch for {arm}; aborting.")
+
+    verify_ollama_model_digest(
+        tags_endpoint=RUNTIME_CONFIG["tags_endpoint"],
+        model=RUNTIME_CONFIG["model"],
+        pinned_digest=RUNTIME_CONFIG["pinned_model_digest"],
+    )
+
+    live_dir = OUT_DIR / "live_run"
+    live_dir.mkdir(parents=True, exist_ok=True)
+    lock_path = live_dir / "GATE3_RUNNER.lock"
+    try:
+        lock_fd = os.open(str(lock_path), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        os.write(lock_fd, f"pid={os.getpid()} ts={_utc_now()}\n".encode("utf-8"))
+        os.close(lock_fd)
+    except FileExistsError:
+        raise SystemExit(f"Another Gate 3 runner process is active or lock remains at {lock_path}.")
+
+    try:
+        ledger = PersistentDispatchLedger(live_dir / "GATE3_DISPATCH_LEDGER.jsonl", max_requests=RUNTIME_CONFIG["max_planned_requests"])
+        if ledger.read_entries():
+            raise SystemExit(f"Existing dispatch reservations found in {ledger.ledger_path}; refusing fresh run.")
+
+        approved_gt = json.loads((BAL_DIR / "SIED_V1_FINALIZED_GROUND_TRUTH_APPROVED.json").read_text(encoding="utf-8"))
+        gt_events = {e["event_uid"]: e for c in approved_gt["cases"] if c["case_id"] == CASE_ID for e in c["events"]}
+        eval_lines = [json.loads(l) for l in (cdir / "evaluation_events.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+        eval_evs = [_EvalEvent(e["event_uid"], gt_events[e["event_uid"]]["final_label"], CASE_ID, e) for e in eval_lines]
+
+        live_results: Dict[str, Any] = {}
+        for arm in ("M2", "M3"):
+            req_body = {
+                "model": RUNTIME_CONFIG["model"],
+                "stream": False,
+                "format": Gate3LLMSelectionOutput.model_json_schema(),
+                "options": {
+                    "num_ctx": RUNTIME_CONFIG["num_ctx"],
+                    "num_predict": RUNTIME_CONFIG["num_predict"],
+                    "num_gpu": RUNTIME_CONFIG["num_gpu"],
+                },
+                "messages": [
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": arms_prep[arm]["user_prompt"]},
+                ],
+            }
+            req_bytes = json.dumps(req_body, indent=2, ensure_ascii=False).encode("utf-8")
+            req_sha = _sha256_bytes(req_bytes)
+            (live_dir / f"{arm}_request.json").write_bytes(req_bytes)
+
+            ledger.reserve(arm=arm, request_sha256=req_sha)
+            try:
+                call_res = _call_ollama_once(req_body)
+            except Exception as exc:
+                (live_dir / f"{arm}_dispatch_error.json").write_text(json.dumps({"arm": arm, "error": str(exc)}, indent=2), encoding="utf-8")
+                ledger.finalize(arm=arm, status="FAILED_UNCERTAIN", detail=str(exc))
+                live_results[arm] = {"status": "DISPATCH_ERROR", "error": str(exc)}
+                continue
+
+            # Persist raw provider response IMMEDIATELY before parsing or downstream processing
+            (live_dir / f"{arm}_raw_response.json").write_text(json.dumps(call_res, indent=2, ensure_ascii=False), encoding="utf-8")
+            ledger.finalize(arm=arm, status="COMPLETED")
+
+            raw_resp = call_res["raw_response"]
+            content_str = ((raw_resp.get("message") or {}).get("content") or "").strip()
+            try:
+                downstream = process_arm_downstream(
+                    arm=arm,
+                    ticket=ticket,
+                    fus=arms_prep[arm]["fus"],
+                    gb=arms_prep[arm]["gb"],
+                    content_str=content_str,
+                    eval_evs=eval_evs,
+                    out_dir=live_dir,
+                )
+            except Exception as exc:
+                downstream = {"status": "DOWNSTREAM_EXCEPTION", "error": str(exc)}
+
+            live_results[arm] = {
+                "elapsed_seconds": call_res["elapsed_seconds"],
+                "prompt_eval_count": raw_resp.get("prompt_eval_count"),
+                "eval_count": raw_resp.get("eval_count"),
+                **downstream,
+            }
+            (live_dir / f"{arm}_result.json").write_text(json.dumps(live_results[arm], indent=2), encoding="utf-8")
+
+        (live_dir / "GATE3_LIVE_RESULTS.json").write_text(json.dumps(live_results, indent=2), encoding="utf-8")
+        print("GATE3_LIVE_OK", json.dumps({k: v.get("status") for k, v in live_results.items()}, indent=2))
+    finally:
+        lock_path.unlink(missing_ok=True)
+
+
+if __name__ == "__main__":
+    main()

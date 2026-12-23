@@ -1,0 +1,201 @@
+{
+  "manifest_sha256": "e1a179a32999cd3172d61a25a944bdd3342846b79191609a2edba3b7d530f803",
+  "case_id": "syn_05_wmic_shadowcopy_delete",
+  "config": "M2_B",
+  "request_sha256": "c47ff2ca04909ec37982ff332aed859bdff175a8794e7c56da58d5c890a7fe98",
+  "canonical_registry_sha256": "d0e2217a03148725d227baa3cc29c15f6594a8954708f7ded66e37717de00600",
+  "alias_map_sha256": "317fddc9cd01404f10bf1f7221de74d4ecaa9eab70d837bfa4e345d29865c9b9",
+  "requirement_bundle_sha256": "2eec275295710c79bcccab59c3183cad210f65ffa6881ad83a5bbfefcf7cc8ca",
+  "response_sha256": "0ad57cb9da7701a0ab84d9f3f3d3c1fb4ca754350720ddd77f27fceb13f4f1c1",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "methodology_version": "task03j_a_brgdg_v2",
+    "overall_status": "SUCCEEDED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_a_brgdg_v2",
+      "c0_accepted": true,
+      "verified_structural_coverage": true,
+      "verified_evidence_support": true,
+      "original_incident_coverage": "EXPLICIT_PARTIAL_SCOPE_DETECTOR",
+      "generated_objective_consistency": "CONSISTENT",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_PENDING_REVIEW",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01"
+      ],
+      "unresolved_model_requirement_ids": [
+        "REQ_02"
+      ],
+      "missing_mandatory_requirement_ids": [],
+      "violations": [],
+      "scope_diagnostics": [
+        "MODEL_REQUIREMENT_UNRESOLVED:REQ_02",
+        "UNRESOLVED_REQUIREMENT_PRESENT:REQ_02:Inert synthetic scenario: wmic.exe deleting Volume Shadow Copies.",
+        "DECLARED_UNSUPPORTED_SCOPE:['REQ_02']"
+      ]
+    },
+    "sigma_yaml": "title: WMIC Shadow Copy Deletion\nid: 3b9bbb53-f33e-5878-bae2-c2bdda7e2baf\nstatus: experimental\ndescription: Detect wmic.exe process creation with command line containing 'shadowcopy\n  delete'.\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  can_83297f9030:\n    Image|endswith: \\WMIC.exe\n  can_d9938cf275:\n    CommandLine|contains: Shadowcopy Delete\n  condition: can_83297f9030 and can_d9938cf275\nlevel: informational\n",
+    "final_spec_dict": {
+      "ticket_id": "syn_05_wmic_shadowcopy_delete",
+      "evidence_bundle_id": "task03j_syn_05_wmic_shadowcopy_delete",
+      "title": "WMIC Shadow Copy Deletion",
+      "detection_objective": "Detect wmic.exe process creation with command line containing 'shadowcopy delete'.",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "can_83297f9030",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\WMIC.exe",
+          "evidence_ids": [
+            "obs-syn05_gen_01",
+            "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9"
+          ]
+        },
+        {
+          "selection_id": "can_d9938cf275",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "Shadowcopy Delete",
+          "evidence_ids": [
+            "obs-syn05_gen_01",
+            "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9"
+          ]
+        }
+      ],
+      "condition": "can_83297f9030 and can_d9938cf275",
+      "evidence_ids": [
+        "obs-syn05_gen_01",
+        "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9"
+      ],
+      "validated_confidence": 1.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ],
+      "validation_status": "VERIFIED"
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [],
+    "generated_objective": "Detect wmic.exe process creation with command line containing 'shadowcopy delete'.",
+    "replay": {
+      "sied_v1_metrics": {
+        "total_events": 5,
+        "evaluated_events": 4,
+        "evaluation_coverage": 0.8,
+        "status_counts": {
+          "ERROR": 0,
+          "INDETERMINATE": 1,
+          "MATCH": 2,
+          "NO_MATCH": 2,
+          "SKIPPED": 0
+        },
+        "ground_truth_counts": {
+          "ATTACK": 2,
+          "BENIGN": 2,
+          "UNKNOWN": 1
+        },
+        "confusion_matrix": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 2,
+          "fn": 0
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "false_positive_rate": 0.0,
+          "specificity": 1.0,
+          "accuracy": 1.0,
+          "support_attack": 2,
+          "support_benign": 2,
+          "evaluated_event_count": 4,
+          "skipped_event_count": 1,
+          "errored_event_count": 0,
+          "unknown_label_count": 1
+        },
+        "accounting": {
+          "skipped_events": 0,
+          "indeterminate_events": 1,
+          "errored_events": 0,
+          "unknown_label_events": 1,
+          "determinate_unknown_events": 0
+        },
+        "evaluation_scope": "SPECIFICATION_LEVEL_CONTROLLED_REPLAY",
+        "exact_repeat_recall": "1/1",
+        "unseen_variant_recall": "1/1"
+      },
+      "sied_v1_traces": [
+        {
+          "event_id": "SYN05_EVAL_01",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_83297f9030",
+            "can_d9938cf275"
+          ],
+          "ground_truth_label": "attack"
+        },
+        {
+          "event_id": "SYN05_EVAL_02",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_83297f9030",
+            "can_d9938cf275"
+          ],
+          "ground_truth_label": "attack"
+        },
+        {
+          "event_id": "SYN05_EVAL_03",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_83297f9030"
+          ],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "SYN05_EVAL_04",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "SYN05_EVAL_05",
+          "status": "INDETERMINATE",
+          "reason": "INSUFFICIENT_TELEMETRY",
+          "missing_fields": [
+            "CommandLine"
+          ],
+          "matched_selections": [
+            "can_83297f9030"
+          ],
+          "ground_truth_label": "unknown"
+        }
+      ],
+      "benign_robustness_metrics": null,
+      "benign_robustness_traces": []
+    }
+  }
+}

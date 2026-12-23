@@ -1,0 +1,147 @@
+{
+  "manifest_sha256": "372838bbf4437d1975347ad9f59b395e126c7fd40be1edab058aea1150dcd54d",
+  "case_id": "syn_07_startup_folder_drop",
+  "config": "M2_A",
+  "request_sha256": "60f945f870b48d0452b294cdb60b1e140e0bf19a8eec779d871e22e74e6ddee4",
+  "canonical_registry_sha256": "a78c0d2607ba5a7c0a96fa8f01bf4c7b94390bc1778e5de361165bc6211ecb83",
+  "alias_map_sha256": "75892d2f463a4f2845e4a6f3b28c74cbdd6eb56c379a9f648cb58fd6f3efd4ff",
+  "response_sha256": "060f4bc1abdf401cb7dd16ced45bd2baa46f7e1973164bbbabfa9b84b7cb35bc",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "methodology_version": "task03h_recovery_v1",
+    "overall_status": "C0_REJECTED",
+    "failure_category": "C0_REJECTED",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": false,
+    "objective_screening_status": "NOT_RUN",
+    "normalization_events": [],
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "NOT_RUN",
+    "pysigma_status": "NOT_RUN",
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_9bb4d6b30048",
+        "observation_id": "obs-syn07_gen_02",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\powershell.exe",
+        "reference_knowledge_id": "relationship--fe86edf0-d69f-48bc-bdb7-7fd8a8dbcb82",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_9112e25d1e04",
+        "observation_id": "obs-syn07_gen_02",
+        "field": "TargetFilename",
+        "operator": "contains",
+        "value": "\\Start Menu\\Programs\\Startup\\",
+        "reference_knowledge_id": "relationship--25d44b9e-3645-4fe7-96b0-3c2c31b90ac0",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_cddca88942c4",
+        "observation_id": "obs-syn07_gen_02",
+        "field": "TargetFilename",
+        "operator": "contains",
+        "value": ".bat",
+        "reference_knowledge_id": "relationship--e84ffff2-59d1-4655-8fbe-b97bbf8e2f9f",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_selected_details": [],
+      "graph_supported_compiled_count": 0,
+      "graph_supported_compiled_details": []
+    },
+    "sigma_yaml": null,
+    "final_spec_dict": null,
+    "errors": [
+      "{'code': 'OBJECTIVE_COMPATIBILITY_PENDING_REVIEW'}"
+    ],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "wscript.exe",
+            ".vbs",
+            "powershell.exe",
+            ".bat"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "NO_TECHNICAL_TOKENS",
+          "present_tokens_screened": [],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "-syn07_gen_02"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "original_incident_objective": "Inert synthetic scenario: script engine dropping payload into Windows Startup folder.",
+    "generated_objective": "Detect persistence attempts that involve dropping executable or script files into the Windows Startup folder.",
+    "c0_result": {
+      "c0_version": "task03g_recovery_v1",
+      "atomic_support": true,
+      "branch_support": true,
+      "incident_applicable": false,
+      "c0_accepted": false,
+      "objective_compatibility_status": "PENDING_REVIEW",
+      "c0_violations": [
+        {
+          "code": "OBJECTIVE_COMPATIBILITY_PENDING_REVIEW"
+        }
+      ],
+      "branch_traces": [
+        {
+          "branch_index": 0,
+          "observed_ref": "obs-syn07_gen_02",
+          "selections": [
+            "beh_9bb4d6b30048",
+            "beh_9112e25d1e04"
+          ],
+          "supported": true
+        },
+        {
+          "branch_index": 1,
+          "observed_ref": "obs-syn07_gen_02",
+          "selections": [
+            "beh_9bb4d6b30048",
+            "beh_cddca88942c4"
+          ],
+          "supported": true
+        }
+      ]
+    }
+  }
+}

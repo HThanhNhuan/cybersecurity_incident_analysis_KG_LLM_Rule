@@ -1,0 +1,153 @@
+{
+  "event_type": "FINAL_OUTCOME",
+  "campaign_id": "WP03_LOCAL_GPTOSS20B_PAIRED_M2_VS_M3_V1",
+  "campaign_manifest_sha256": "77492e6c2ac0be0f9e9413bbf62e41e231bbfce2cf4dd7b051d9b430da3bb6c8",
+  "local_request_id": "LOC-16-M2",
+  "source_planned_request_id": "REQ-R1-16-M2",
+  "case_id": "TICKET-RC1-GEN-001",
+  "arm": "M2",
+  "status": "VERIFICATION_REJECTED",
+  "done": true,
+  "done_reason": "stop",
+  "raw_detection_spec_candidate": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-RC1-GEN-001",
+    "evidence_bundle_id": "640d9687cecc3f4d97fc34f89d37e9ef",
+    "title": "Detect Rundll32 Proxy Execution via /s Argument",
+    "detection_objective": "Identify adversary execution of rundll32.exe with a /s argument to load malicious DLLs, indicating proxy execution abuse.",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "831e4f66-5f84-553f-a5ce-b09e9a4aeded",
+        "1250fdec-1917-5b7c-9a94-3111b627a8bc"
+      ]
+    },
+    "required_fields": [
+      "process_name",
+      "command_line"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "process_name",
+        "operator": "equals",
+        "value": "rundll32.exe",
+        "evidence_ids": [
+          "831e4f66-5f84-553f-a5ce-b09e9a4aeded"
+        ],
+        "rationale": "Process name must be rundll32.exe to match the proxy execution tool."
+      },
+      {
+        "selection_id": "sel_2",
+        "field": "command_line",
+        "operator": "contains",
+        "value": "/s malicious.dll",
+        "evidence_ids": [
+          "831e4f66-5f84-553f-a5ce-b09e9a4aeded",
+          "b430b7ef-04f1-583e-8e51-f2edeac620fc"
+        ],
+        "rationale": "Command line must include the /s flag with a DLL path, indicating proxy execution of the DLL."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1 and sel_2",
+    "rationale": "The rule monitors process creation events on Windows, specifically looking for rundll32.exe invoked with the /s flag pointing to a DLL. This pattern is a known proxy execution technique used by adversaries to evade security controls. Evidence from MITRE ATT&CK confirms rundll32 as a proxy execution vector (T1129) and process argument spoofing detection strategies.",
+    "evidence_ids": [],
+    "confidence": 0.0,
+    "model_confidence": 0.85,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "Adversaries may vary the /s flag or DLL name to avoid detection.",
+      "Processes may be launched from alternate shells that do not emit standard process_creation telemetry."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "verification_result": {
+    "identity_binding_ok": true,
+    "gate_passed": false,
+    "compiler_invoked": false,
+    "c0_verification": {
+      "contract_version": "a55_c0_v1",
+      "accepted": false,
+      "verified": false,
+      "status": "INCOMPATIBLE_SCHEMA",
+      "violations": [
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_1",
+          "reason": "Field 'process_name' incompatible with 'process_creation'."
+        },
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_2",
+          "reason": "Field 'command_line' incompatible with 'process_creation'."
+        }
+      ],
+      "verified_selections": [],
+      "selection_results": [
+        {
+          "selection_id": "sel_1",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'process_name' incompatible with 'process_creation'."
+        },
+        {
+          "selection_id": "sel_2",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'command_line' incompatible with 'process_creation'."
+        }
+      ],
+      "filter_results": [],
+      "condition_validation": {
+        "valid": true,
+        "error": null
+      },
+      "incident_applicable": false
+    },
+    "spec_validator": {
+      "status": "NEEDS_REVISION",
+      "messages": [
+        "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['1250fdec-1917-5b7c-9a94-3111b627a8bc', '831e4f66-5f84-553f-a5ce-b09e9a4aeded', 'b430b7ef-04f1-583e-8e51-f2edeac620fc']).",
+        "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+        "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+      ],
+      "validated_confidence": 0.4
+    },
+    "sigma_compilation": null
+  },
+  "verified_system_output": null,
+  "compiler_invoked": false,
+  "replay_effectiveness": "NOT_EVALUATED",
+  "telemetry": {
+    "http_status": 200,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "runner": "llamacpp",
+    "observed_context_allocation": 16384,
+    "observed_vram_allocation": 0,
+    "done": true,
+    "done_reason": "stop",
+    "prompt_tokens": 3181,
+    "generated_tokens": 3516,
+    "load_duration_ns": 2183300,
+    "prompt_evaluation_duration_ns": 42451957000,
+    "generation_duration_ns": 371156907000,
+    "total_duration_ns": 413691136800,
+    "generation_tokens_per_second": 9.4731,
+    "wall_clock_seconds": 413.699,
+    "effective_decoding_config": {
+      "num_gpu": 0,
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "temperature": "NOT_AVAILABLE",
+      "reasoning_effort": "NOT_AVAILABLE"
+    }
+  },
+  "timestamp_utc": "2026-12-05T13:51:41.647247+00:00"
+}

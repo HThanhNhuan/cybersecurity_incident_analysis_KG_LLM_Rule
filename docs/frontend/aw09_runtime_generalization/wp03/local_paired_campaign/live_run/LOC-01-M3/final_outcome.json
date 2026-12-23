@@ -1,0 +1,152 @@
+{
+  "event_type": "FINAL_OUTCOME",
+  "campaign_id": "WP03_LOCAL_GPTOSS20B_PAIRED_M2_VS_M3_V1",
+  "campaign_manifest_sha256": "77492e6c2ac0be0f9e9413bbf62e41e231bbfce2cf4dd7b051d9b430da3bb6c8",
+  "local_request_id": "LOC-01-M3",
+  "source_planned_request_id": "REQ-R1-02-M3",
+  "case_id": "TKT-8841",
+  "arm": "M3",
+  "status": "VERIFICATION_REJECTED",
+  "done": true,
+  "done_reason": "stop",
+  "raw_detection_spec_candidate": {
+    "spec_version": "1.0",
+    "ticket_id": "TKT-8841",
+    "evidence_bundle_id": "631a96e375ef7b16b913de63231b4704",
+    "title": "Detect Suspicious Encoded PowerShell Process Dumping Credentials",
+    "detection_objective": "Detect potentially malicious credential dumping via encoded PowerShell commands",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "sysmon",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6"
+      ]
+    },
+    "required_fields": [
+      "image",
+      "process_command_line"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "image",
+        "operator": "equals",
+        "value": "powershell.exe",
+        "evidence_ids": [
+          "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6"
+        ],
+        "rationale": "Identify PowerShell process executions."
+      },
+      {
+        "selection_id": "sel_2",
+        "field": "process_command_line",
+        "operator": "contains",
+        "value": "enc ",
+        "evidence_ids": [
+          "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6"
+        ],
+        "rationale": "Detect encoded command lines typical of malicious scripts."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1 and sel_2",
+    "rationale": "Evidence 2f5be6ef-0ef2-5e94-9db9-ea3243e282c6 describes Sysmon detection of suspicious PowerShell execution after credential file access. The ticket reports an encoded PowerShell command attempting to invoke Mimikatz for LSASS dumping, matching the selection criteria. Evidence c2c35ea3-1109-582d-90e7-19bf88bc7cd9 supports the overarching technique T1213.006.",
+    "evidence_ids": [],
+    "confidence": 0.0,
+    "model_confidence": null,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May miss legitimate encoded PowerShell scripts.",
+      "False positives possible from benign PowerShell usage."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "verification_result": {
+    "identity_binding_ok": true,
+    "gate_passed": false,
+    "compiler_invoked": false,
+    "c0_verification": {
+      "contract_version": "a55_c0_v1",
+      "accepted": false,
+      "verified": false,
+      "status": "INCOMPATIBLE_SCHEMA",
+      "violations": [
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_1",
+          "reason": "Field 'image' incompatible with 'sysmon'."
+        },
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_2",
+          "reason": "Field 'process_command_line' incompatible with 'sysmon'."
+        }
+      ],
+      "verified_selections": [],
+      "selection_results": [
+        {
+          "selection_id": "sel_1",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'image' incompatible with 'sysmon'."
+        },
+        {
+          "selection_id": "sel_2",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'process_command_line' incompatible with 'sysmon'."
+        }
+      ],
+      "filter_results": [],
+      "condition_validation": {
+        "valid": true,
+        "error": null
+      },
+      "incident_applicable": false
+    },
+    "spec_validator": {
+      "status": "NEEDS_REVISION",
+      "messages": [
+        "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['2f5be6ef-0ef2-5e94-9db9-ea3243e282c6']).",
+        "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+        "Absence of authoritative log-source context in evidence bundle prevents verification of log source.",
+        "Claim support mismatch: selector 'sel_1' for process field 'image' cites evidence ['2f5be6ef-0ef2-5e94-9db9-ea3243e282c6'] lacking process or command execution claim support."
+      ],
+      "validated_confidence": 0.4
+    },
+    "sigma_compilation": null
+  },
+  "verified_system_output": null,
+  "compiler_invoked": false,
+  "replay_effectiveness": "NOT_EVALUATED",
+  "telemetry": {
+    "http_status": 200,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "runner": "llamacpp",
+    "observed_context_allocation": 16384,
+    "observed_vram_allocation": 0,
+    "done": true,
+    "done_reason": "stop",
+    "prompt_tokens": 4086,
+    "generated_tokens": 2572,
+    "load_duration_ns": 26686145700,
+    "prompt_evaluation_duration_ns": 72286231000,
+    "generation_duration_ns": 287356432000,
+    "total_duration_ns": 386531974500,
+    "generation_tokens_per_second": 8.9506,
+    "wall_clock_seconds": 386.6,
+    "effective_decoding_config": {
+      "num_gpu": 0,
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "temperature": "NOT_AVAILABLE",
+      "reasoning_effort": "NOT_AVAILABLE"
+    }
+  },
+  "timestamp_utc": "2026-12-05T10:01:02.695169+00:00"
+}

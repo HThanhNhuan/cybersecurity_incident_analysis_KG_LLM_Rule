@@ -1,0 +1,296 @@
+{
+  "case_id": "syn_05_wmic_shadowcopy_delete",
+  "st1": {
+    "ticket_id": "d48651d4-4336-5512-9b6c-947d5bec9ae2",
+    "ingestion_source": "alert_replay",
+    "created_at": "2026-12-06T07:03:42.769084Z",
+    "telemetry": {
+      "url": null,
+      "domain": null,
+      "page_title": "WMIC Shadow Copy Deletion",
+      "page_context": "Inert synthetic scenario: wmic.exe deleting Volume Shadow Copies.\nSysmon process_creation observed Image = \"C:\\Windows\\System32\\wbem\\WMIC.exe\" and CommandLine = \"wmic.exe shadowcopy delete /nointeractive\"\nSysmon process_creation observed Image = \"C:\\Windows\\System32\\wbem\\WMIC.exe\" and CommandLine = \"wmic shadowcopy delete\"",
+      "referrer": null,
+      "user_agent": null
+    },
+    "iocs": [
+      {
+        "type": "other",
+        "value": "C:\\Windows\\System32\\wbem\\WMIC.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "wmic.exe shadowcopy delete /nointeractive",
+        "extraction_source": "raw_text",
+        "confidence": 0.95,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "wmic shadowcopy delete",
+        "extraction_source": "raw_text",
+        "confidence": 0.95,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "wmic.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": [
+          "strict_file_extension"
+        ]
+      }
+    ],
+    "cti_matches": [],
+    "mitre_mapping": [],
+    "evidence_scores": {},
+    "llm_claims": [],
+    "verification_results": [],
+    "graph_reasoning_score": null,
+    "reasoning_paths": [],
+    "final_confidence": null,
+    "verdict": "unknown",
+    "severity": "info",
+    "generated_rules": [],
+    "recommendation": null,
+    "title": "WMIC Shadow Copy Deletion",
+    "description": "Inert synthetic scenario: wmic.exe deleting Volume Shadow Copies.\nSysmon process_creation observed Image = \"C:\\Windows\\System32\\wbem\\WMIC.exe\" and CommandLine = \"wmic.exe shadowcopy delete /nointeractive\"\nSysmon process_creation observed Image = \"C:\\Windows\\System32\\wbem\\WMIC.exe\" and CommandLine = \"wmic shadowcopy delete\"",
+    "source_url": null,
+    "source_domain": null,
+    "analyst_note": "",
+    "captured_at": null,
+    "ingested_at": "2026-12-06T07:03:42.769084Z",
+    "observables": [
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Windows\\System32\\wbem\\WMIC.exe",
+        "normalized_value": "C:\\Windows\\System32\\wbem\\WMIC.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          108,
+          141
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Windows\\System32\\wbem\\WMIC.exe",
+            "char_span": [
+              108,
+              141
+            ],
+            "confidence": 1.0
+          },
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Windows\\System32\\wbem\\WMIC.exe",
+            "char_span": [
+              247,
+              280
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "command_line",
+        "raw_value": "wmic.exe shadowcopy delete /nointeractive",
+        "normalized_value": "wmic.exe shadowcopy delete /nointeractive",
+        "extraction_source": "raw_text",
+        "char_span": [
+          162,
+          203
+        ],
+        "confidence": 0.95,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "wmic.exe shadowcopy delete /nointeractive",
+            "char_span": [
+              162,
+              203
+            ],
+            "confidence": 0.95
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "command_line",
+        "raw_value": "wmic shadowcopy delete",
+        "normalized_value": "wmic shadowcopy delete",
+        "extraction_source": "raw_text",
+        "char_span": [
+          301,
+          323
+        ],
+        "confidence": 0.95,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "wmic shadowcopy delete",
+            "char_span": [
+              301,
+              323
+            ],
+            "confidence": 0.95
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "executable_name",
+        "raw_value": "wmic.exe",
+        "normalized_value": "wmic.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          26,
+          34
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "wmic.exe",
+            "char_span": [
+              26,
+              34
+            ],
+            "confidence": 1.0
+          },
+          {
+            "source": "raw_text",
+            "raw_value": "wmic.exe",
+            "char_span": [
+              162,
+              170
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": [
+          "strict_file_extension"
+        ]
+      }
+    ],
+    "quality": {
+      "status": "PASS",
+      "quality_score": 0.9175,
+      "completeness_score": 0.85,
+      "observable_validity_score": 1.0,
+      "content_signal_score": 1.0,
+      "provenance_completeness": 0.7,
+      "valid_observable_count": 4,
+      "invalid_observable_count": 0,
+      "duplicate_observable_count": 2,
+      "observable_candidates_truncated": 0,
+      "pre_extraction_truncation_count": 0,
+      "warnings": [],
+      "errors": [],
+      "rejected_observables": [],
+      "quality_gate_passed": true
+    },
+    "ingestion_provenance": {
+      "ingestion_source": "alert_replay",
+      "source_url": null,
+      "captured_at": null,
+      "ingested_at": "2026-12-06T07:03:42.769084Z",
+      "parser_version": "1.0",
+      "normalization_version": "1.0",
+      "raw_content_hash": "be633d52f657265d9cb9beebb3d39553c78ff6d23bbc9e10b1f5f931f875f333",
+      "submitted_observable_count": 0,
+      "extracted_observable_count": 6,
+      "observable_candidates_total": 6,
+      "observable_candidates_processed": 6,
+      "observable_candidates_truncated": 0,
+      "raw_text_extraction_truncated": false,
+      "analyst_note_extraction_truncated": false,
+      "submitted_observables_truncated": 0,
+      "pre_extraction_truncation_count": 0
+    },
+    "normalization_metadata": {
+      "content_trust": "untrusted_external_text",
+      "config_hash": "4114635f40fd637f57afb9d22fef34f3604b905298c2c8c835bad944aca11463",
+      "duplicate_observables_collapsed": 2,
+      "rejected_observables_count": 0,
+      "refanged_observables_count": 0,
+      "normalized_observables_with_actions_count": 4,
+      "observable_candidates_total": 6,
+      "observable_candidates_processed": 6,
+      "observable_candidates_truncated": 0,
+      "raw_text_extraction_truncated": false,
+      "analyst_note_extraction_truncated": false,
+      "submitted_observables_truncated": 0,
+      "pre_extraction_truncation_count": 0
+    }
+  },
+  "st2_summary": {
+    "grounded_evidence": 0,
+    "grounded_entities": 0,
+    "grounded_attacks": 0
+  },
+  "retrieval_rrf_ids": [
+    "2429bc68-ec6c-5931-b87b-1d8a579368ba",
+    "645c75a2-1c6c-5073-acaa-e6d6c476a543",
+    "15939512-5730-5843-a7b3-ad236832c616",
+    "3dcbe46f-da4c-519e-93b5-1c2d1caab939",
+    "5140c862-ba22-5b3c-a3db-7c15d4661277",
+    "fab21200-12a9-5205-a921-f5d7eed44870",
+    "755ef81a-e640-5eb6-ab55-5d8c92a153e0",
+    "97dce8d5-33fa-50ea-b855-5c077b3a3758",
+    "cabc6afd-349b-5ae7-9b06-050ec776c258",
+    "27de4d0e-615f-5752-bb62-029bd2eba686"
+  ],
+  "fusion_m2_ids": [
+    "3dcbe46f-da4c-519e-93b5-1c2d1caab939",
+    "2429bc68-ec6c-5931-b87b-1d8a579368ba",
+    "645c75a2-1c6c-5073-acaa-e6d6c476a543",
+    "15939512-5730-5843-a7b3-ad236832c616",
+    "5140c862-ba22-5b3c-a3db-7c15d4661277",
+    "fab21200-12a9-5205-a921-f5d7eed44870",
+    "755ef81a-e640-5eb6-ab55-5d8c92a153e0",
+    "97dce8d5-33fa-50ea-b855-5c077b3a3758",
+    "27de4d0e-615f-5752-bb62-029bd2eba686",
+    "cabc6afd-349b-5ae7-9b06-050ec776c258"
+  ],
+  "fusion_m3_ids": [
+    "3dcbe46f-da4c-519e-93b5-1c2d1caab939",
+    "2429bc68-ec6c-5931-b87b-1d8a579368ba",
+    "645c75a2-1c6c-5073-acaa-e6d6c476a543",
+    "15939512-5730-5843-a7b3-ad236832c616",
+    "5140c862-ba22-5b3c-a3db-7c15d4661277",
+    "fab21200-12a9-5205-a921-f5d7eed44870",
+    "755ef81a-e640-5eb6-ab55-5d8c92a153e0",
+    "97dce8d5-33fa-50ea-b855-5c077b3a3758",
+    "27de4d0e-615f-5752-bb62-029bd2eba686",
+    "cabc6afd-349b-5ae7-9b06-050ec776c258"
+  ]
+}

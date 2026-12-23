@@ -1,0 +1,134 @@
+{
+  "case_01_powershell_encoded": [
+    {
+      "selection_id": "sel_image",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "powershell.exe",
+      "source_evidence_ids": [
+        "ev_ps_001"
+      ],
+      "source_dataset": "CTI_REPORT",
+      "contribution_category": "BEHAVIORAL_PREDICATE",
+      "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+      "survives_ablation": null,
+      "performance_impact": "[Hypothesized / Architectural] Restricts detection to PowerShell process execution, preventing unrelated CLI matches."
+    },
+    {
+      "selection_id": "sel_cmd",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "-enc",
+      "source_evidence_ids": [
+        "ev_ps_001"
+      ],
+      "source_dataset": "CTI_REPORT",
+      "contribution_category": "BEHAVIORAL_PREDICATE",
+      "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+      "survives_ablation": null,
+      "performance_impact": "[Hypothesized / Architectural] Differentiates encoded adversarial payloads from standard administrative scripts."
+    },
+    {
+      "selection_id": "meta_technique",
+      "field": "attack_id",
+      "operator": "equals",
+      "value": "T1059.001",
+      "source_evidence_ids": [
+        "ev_ps_001"
+      ],
+      "source_dataset": "MITRE_ATTACK",
+      "contribution_category": "TECHNIQUE_METADATA",
+      "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+      "survives_ablation": null,
+      "performance_impact": "[Hypothesized / Architectural] Provides formal ATT&CK ontology grounding and SOC category classification."
+    }
+  ],
+  "case_02_scheduled_task": [
+    {
+      "selection_id": "sel_schtasks",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "schtasks.exe",
+      "source_evidence_ids": [
+        "ev_st_001"
+      ],
+      "source_dataset": "CTI_REPORT",
+      "contribution_category": "BEHAVIORAL_PREDICATE",
+      "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+      "survives_ablation": null,
+      "performance_impact": "[Hypothesized / Architectural] Scopes detection specifically to Windows Task Scheduler utility."
+    },
+    {
+      "selection_id": "sel_create_flag",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/create",
+      "source_evidence_ids": [
+        "ev_st_001"
+      ],
+      "source_dataset": "CTI_REPORT",
+      "contribution_category": "BEHAVIORAL_PREDICATE",
+      "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+      "survives_ablation": null,
+      "performance_impact": "[Hypothesized / Architectural] Isolates task persistence creation from benign administrative queries and deletions."
+    },
+    {
+      "selection_id": "meta_technique",
+      "field": "attack_id",
+      "operator": "equals",
+      "value": "T1053.005",
+      "source_evidence_ids": [
+        "ev_st_001"
+      ],
+      "source_dataset": "MITRE_ATTACK",
+      "contribution_category": "TECHNIQUE_METADATA",
+      "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+      "survives_ablation": null,
+      "performance_impact": "[Hypothesized / Architectural] Maps detection to ATT&CK Scheduled Task persistence technique."
+    }
+  ],
+  "case_03_c2_network_connection": [
+    {
+      "selection_id": "sel_ip",
+      "field": "DestinationIp",
+      "operator": "equals",
+      "value": "198.51.100.25",
+      "source_evidence_ids": [
+        "ev_ip_002"
+      ],
+      "source_dataset": "DIGITALSIDE_IOC",
+      "contribution_category": "CONCRETE_IOC",
+      "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+      "survives_ablation": null,
+      "performance_impact": "[Hypothesized / Architectural] Indispensable indicator for network egress detection; cannot be inferred from generic ATT&CK."
+    },
+    {
+      "selection_id": "sel_port",
+      "field": "DestinationPort",
+      "operator": "equals",
+      "value": 443,
+      "source_evidence_ids": [
+        "ev_ip_002"
+      ],
+      "source_dataset": "DIGITALSIDE_IOC",
+      "contribution_category": "CONCRETE_IOC",
+      "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+      "survives_ablation": null,
+      "performance_impact": "[Hypothesized / Architectural] Constrains match to HTTPS egress channel."
+    },
+    {
+      "selection_id": "meta_technique",
+      "field": "attack_id",
+      "operator": "equals",
+      "value": "T1071.001",
+      "source_evidence_ids": [
+        "ev_ip_002"
+      ],
+      "source_dataset": "MITRE_ATTACK",
+      "contribution_category": "TECHNIQUE_METADATA",
+      "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+      "survives_ablation": null,
+      "performance_impact": "[Hypothesized / Architectural] Categorizes traffic as Application Layer Web Protocol C2."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+title: Rundll32 Executing DLL from User Temp Directory
+id: bf9c8590-a8bc-5155-bcd2-b50e0de9bfc7
+status: experimental
+description: Detect process_creation activity matching rundll32.exe and .dll.
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  can_6e14813104:
+    CommandLine|contains: .dll
+  can_c146a4d727:
+    Image|endswith: \rundll32.exe
+  condition: can_6e14813104 and can_c146a4d727
+level: informational

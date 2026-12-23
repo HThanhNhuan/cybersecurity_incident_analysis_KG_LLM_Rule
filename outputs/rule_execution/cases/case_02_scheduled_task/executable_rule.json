@@ -1,0 +1,67 @@
+{
+  "rule_id": "e6eabe28-81a5-5597-b51c-cc81142b3172",
+  "case_id": "case_02_scheduled_task",
+  "title": "Scheduled Task Creation via Schtasks",
+  "logsource": {
+    "category": "process_creation",
+    "product": "windows",
+    "service": "sysmon",
+    "dataset": null,
+    "source_evidence_ids": [
+      "ev_sch_001"
+    ]
+  },
+  "predicates": [
+    {
+      "selection_id": "sel_schtasks",
+      "field": "Image",
+      "operator": "endswith",
+      "expected_value": "schtasks.exe",
+      "case_sensitive": false,
+      "evidence_ids": [
+        "ev_sch_001"
+      ],
+      "rationale": "Matches schtasks executable binary."
+    },
+    {
+      "selection_id": "sel_create_flag",
+      "field": "CommandLine",
+      "operator": "contains",
+      "expected_value": "/create",
+      "case_sensitive": false,
+      "evidence_ids": [
+        "ev_sch_001"
+      ],
+      "rationale": "Matches scheduled task creation command line argument."
+    }
+  ],
+  "condition": {
+    "condition_raw": "sel_schtasks and sel_create_flag",
+    "ast_node": {
+      "node_type": "and",
+      "identifier": null,
+      "children": [
+        {
+          "node_type": "identifier",
+          "identifier": "sel_schtasks",
+          "children": []
+        },
+        {
+          "node_type": "identifier",
+          "identifier": "sel_create_flag",
+          "children": []
+        }
+      ]
+    },
+    "required_selection_ids": [
+      "sel_create_flag",
+      "sel_schtasks"
+    ]
+  },
+  "provenance_refs": {
+    "rule1_manifest": "outputs/rule_generation/examples/case_02_scheduled_task/compilation_manifest.json",
+    "rule2_validation": "outputs/rule_validation/summary.json",
+    "rule3_translation": "outputs/rule_backend/cases/case_02_scheduled_task/splunk_translation.json",
+    "detection_specification": "outputs/rule_generation/examples/case_02_scheduled_task/detection_specification.json"
+  }
+}

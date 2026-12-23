@@ -1,0 +1,578 @@
+{
+  "dataset_name": "CTI-REALM (Inspect Evals)",
+  "git_revision": "2999eaadad35edebada59bac4a687793c11d1c3c",
+  "narrative_reports": {
+    "collection_name": "cti_realm_narrative_reports",
+    "role": "SOURCE_CLAIM",
+    "file_path": "datasets/inspect_evals/src/inspect_evals/cti_realm/cti_reports/reports.jsonl",
+    "file_sha256": "bd6540d67d04ed8636fd30be56d425d2683ae7e7037eb6ce94abcd5e03d9b32a",
+    "git_revision": "2999eaadad35edebada59bac4a687793c11d1c3c",
+    "total_records": 37,
+    "content_length_stats": {
+      "min": 26,
+      "max": 53594,
+      "avg": 14757.22
+    },
+    "unique_tags_count": 112,
+    "fields": {
+      "id": {
+        "datatype": "int",
+        "nullable": false,
+        "unique": true,
+        "sample_value": 1,
+        "semantic_meaning": "Unique integer identifier for the CTI report within this evaluation corpus",
+        "downstream_use": "Grounded source_record_id for CTI report claims and provenance"
+      },
+      "title": {
+        "datatype": "str",
+        "nullable": false,
+        "unique": true,
+        "sample_value": "Shhhh... Kubernetes Secrets Are Not Really Secret!",
+        "semantic_meaning": "Original published title of the threat intelligence blog post or report",
+        "downstream_use": "Human-readable label and display header in security ticket enrichment"
+      },
+      "link": {
+        "datatype": "str",
+        "nullable": false,
+        "unique": true,
+        "sample_value": "https://auth0.com/blog/kubernetes-secrets-management",
+        "semantic_meaning": "Original public OSINT URL where the report was published",
+        "downstream_use": "Evidence provenance source_url"
+      },
+      "tags": {
+        "datatype": "list[str]",
+        "nullable": false,
+        "unique": false,
+        "sample_value": [
+          "kubernetes",
+          "secrets",
+          "containers",
+          "cloud",
+          "security",
+          "rbac",
+          "sealed-secrets",
+          "external-secrets-operator",
+          "secrets-management"
+        ],
+        "semantic_meaning": "Categorical subject tags assigned to the report (e.g. 'kubernetes', 'rbac', 'malware')",
+        "downstream_use": "Heuristic candidate retrieval and thematic filtering"
+      },
+      "content": {
+        "datatype": "str",
+        "nullable": false,
+        "unique": true,
+        "sample_value": "Kubernetes has become an inevitable part of the modern software infrastructure. Hence managing sensitive data on Kubernetes is also an essential aspec...",
+        "semantic_meaning": "Full text body of the threat intelligence report",
+        "downstream_use": "Primary text source for LLM threat claim extraction, IoC extraction, and span grounding"
+      }
+    }
+  },
+  "detection_benchmark": {
+    "collection_name": "cti_realm_detection_benchmark",
+    "role": "BENCHMARK_GROUND_TRUTH",
+    "git_revision": "2999eaadad35edebada59bac4a687793c11d1c3c",
+    "samples_file": {
+      "path": "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_samples_stratified_50.jsonl",
+      "sha256": "f010246db495ba48ac7c9c1b52776e0bd10eb5f45b0678dde17c5ff8213b22e6",
+      "total_records": 50,
+      "unique_techniques": [
+        "T1018",
+        "T1021",
+        "T1033",
+        "T1046",
+        "T1053",
+        "T1059",
+        "T1069",
+        "T1070",
+        "T1078",
+        "T1082",
+        "T1087",
+        "T1098",
+        "T1105",
+        "T1115",
+        "T1136",
+        "T1201",
+        "T1210",
+        "T1484",
+        "T1485",
+        "T1518",
+        "T1526",
+        "T1528",
+        "T1530",
+        "T1531",
+        "T1546",
+        "T1548",
+        "T1550",
+        "T1552",
+        "T1555",
+        "T1560",
+        "T1562",
+        "T1567",
+        "T1578",
+        "T1583",
+        "T1588",
+        "T1592",
+        "T1609",
+        "T1619",
+        "T1651"
+      ],
+      "unique_data_sources": [
+        "AADServicePrincipalSignInLogs",
+        "AKSAudit",
+        "AuditLogs",
+        "AzureActivity",
+        "AzureDiagnostics",
+        "DeviceFileEvents",
+        "DeviceProcessEvents",
+        "MicrosoftGraphActivityLogs",
+        "SigninLogs",
+        "StorageBlobLogs"
+      ],
+      "fields": {
+        "id": {
+          "datatype": "str",
+          "nullable": false,
+          "unique": true,
+          "sample_value": "aks_001",
+          "semantic_meaning": "Evaluation task identifier (e.g. 'aks_001')",
+          "downstream_use": "Primary key for ground truth evaluation and join with answer descriptions"
+        },
+        "simulation": {
+          "datatype": "str",
+          "nullable": false,
+          "unique": false,
+          "sample_value": "k8s_client_certificate",
+          "semantic_meaning": "Adversary simulation scenario or attack scenario name",
+          "downstream_use": "Scenario grouping and evaluation context"
+        },
+        "ground_truth": {
+          "datatype": "dict",
+          "nullable": false,
+          "unique": false,
+          "subfields": {
+            "mitre_techniques": "list[str] - Ground truth MITRE ATT&CK technique IDs (e.g. ['T1552'])",
+            "data_sources": "list[str] - Ground truth log data sources (e.g. ['AKSAudit'])",
+            "regex_patterns": "dict[str, str] - Verification regexes against Kusto telemetry fields"
+          },
+          "semantic_meaning": "Authoritative evaluation labels for detection rule verification",
+          "downstream_use": "Benchmark ground-truth validation for rule generation"
+        },
+        "reference_queries": {
+          "datatype": "dict",
+          "nullable": false,
+          "unique": false,
+          "sample_value": {
+            "AKSAudit": "AKSAudit\n| where tostring(Verb) matches regex @\"(?i)^(create)$\"\n    and tostring(RequestUri) matches regex @\"^/apis/certificates\\.k8s\\.io/v1/certificatesigningrequests$\"\n    and tostring(UserAgent) matches regex @\".*a7b8c9d0-1e2f-4a3b-9c8d-0e1f2a3b4c5d-CSR1-create-csr.*\"\n| take 10"
+          },
+          "semantic_meaning": "Reference KQL queries expected to detect the simulated attack",
+          "downstream_use": "Gold-standard reference for generated KQL queries"
+        }
+      }
+    },
+    "answers_file": {
+      "path": "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_answers_stratified_50.jsonl",
+      "sha256": "439424ecf4a81040f30dda34dd3d941256270bd80c80823329f42de72009ead4",
+      "total_records": 50,
+      "fields": {
+        "id": {
+          "datatype": "str",
+          "nullable": false,
+          "unique": true,
+          "sample_value": "aks_001",
+          "semantic_meaning": "Task identifier matching sample.id deterministically",
+          "downstream_use": "Deterministic 1-to-1 join key with dataset_samples"
+        },
+        "detection_description": {
+          "datatype": "str",
+          "nullable": false,
+          "unique": true,
+          "sample_value": "Write a detection rule to identify Kubernetes certificate-based credential access by monitoring for POST requests to the...",
+          "semantic_meaning": "Natural language prompt/objective for the detection engineering agent",
+          "downstream_use": "Input objective for rule development pipeline"
+        }
+      }
+    }
+  },
+  "sigma_rules": {
+    "file_path": "datasets/inspect_evals/src/inspect_evals/cti_realm/data/sigma_rules.json",
+    "file_sha256": "0f52e7d4071b55ed5dddfa39fa048b5a376e4b5af7640071446b4371686db0a8",
+    "total_rules": 162,
+    "role": "REFERENCE_KNOWLEDGE",
+    "fields": {
+      "title": {
+        "datatype": "str",
+        "nullable": false,
+        "sample_value": "Shell Invocation via Apt - Linux",
+        "semantic_meaning": "Detection rule title"
+      },
+      "description": {
+        "datatype": "str",
+        "nullable": false,
+        "sample_value": "Detects the use of the \"apt\" and \"apt-get\" commands to execute a shell or proxy commands.\nSuch behav...",
+        "semantic_meaning": "Description of threat behavior detected"
+      },
+      "techniques": {
+        "datatype": "list[str]",
+        "nullable": false,
+        "sample_value": [
+          "T1083"
+        ],
+        "semantic_meaning": "Associated ATT&CK technique IDs (e.g. ['t1059.004'])"
+      },
+      "platform": {
+        "datatype": "str",
+        "nullable": false,
+        "sample_value": "linux",
+        "semantic_meaning": "Target OS or environment (e.g. 'linux', 'windows', 'azure')"
+      },
+      "logsource": {
+        "datatype": "dict",
+        "nullable": false,
+        "sample_value": {
+          "category": "process_creation",
+          "product": "linux"
+        },
+        "semantic_meaning": "Log source specification (category, product, service)"
+      },
+      "detection_snippet": {
+        "datatype": "str",
+        "nullable": false,
+        "sample_value": "{'selection': {'Image|endswith': ['/apt', '/apt-get'], 'CommandLine|contains': 'APT::Update::Pre-Inv...",
+        "semantic_meaning": "Core Sigma detection logic condition"
+      },
+      "path": {
+        "datatype": "str",
+        "nullable": false,
+        "sample_value": "linux/process_creation/proc_creation_lnx_apt_shell_execution.yml",
+        "semantic_meaning": "Original repository relative path"
+      },
+      "url": {
+        "datatype": "str",
+        "nullable": false,
+        "sample_value": "https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_apt_shell_execution.yml",
+        "semantic_meaning": "Upstream SigmaHQ source URL"
+      }
+    }
+  },
+  "telemetry_tables": {
+    "aadserviceprincipalsigninlogs.jsonl": {
+      "file_size_bytes": 700389,
+      "file_size_mb": 0.67,
+      "total_columns": 44,
+      "timestamp_fields": [
+        "TimeGenerated",
+        "CreatedDateTime"
+      ],
+      "sample_identity_fields": [
+        "TenantId",
+        "ResultDescription",
+        "Identity",
+        "AppOwnerTenantId",
+        "IPAddress",
+        "ResourceIdentity"
+      ],
+      "sample_process_resource_fields": [
+        "AuthenticationProcessingDetails"
+      ],
+      "detection_suitability": "Medium: authentication and audit telemetry"
+    },
+    "aksaudit.jsonl": {
+      "file_size_bytes": 137043237,
+      "file_size_mb": 130.69,
+      "total_columns": 24,
+      "timestamp_fields": [
+        "RequestReceivedTime",
+        "StageReceivedTime",
+        "TimeGenerated",
+        "_TimeReceived"
+      ],
+      "sample_identity_fields": [
+        "User",
+        "SourceIps",
+        "UserAgent",
+        "TenantId",
+        "_SubscriptionId"
+      ],
+      "sample_process_resource_fields": [
+        "RequestUri"
+      ],
+      "detection_suitability": "Medium: authentication and audit telemetry"
+    },
+    "aksauditadmin.jsonl": {
+      "file_size_bytes": 80784140,
+      "file_size_mb": 77.04,
+      "total_columns": 24,
+      "timestamp_fields": [
+        "RequestReceivedTime",
+        "StageReceivedTime",
+        "TimeGenerated",
+        "_TimeReceived"
+      ],
+      "sample_identity_fields": [
+        "User",
+        "SourceIps",
+        "UserAgent",
+        "TenantId",
+        "_SubscriptionId"
+      ],
+      "sample_process_resource_fields": [
+        "RequestUri"
+      ],
+      "detection_suitability": "Medium: authentication and audit telemetry"
+    },
+    "auditlogs.jsonl": {
+      "file_size_bytes": 2929437,
+      "file_size_mb": 2.79,
+      "total_columns": 30,
+      "timestamp_fields": [
+        "TimeGenerated",
+        "ActivityDateTime"
+      ],
+      "sample_identity_fields": [
+        "TenantId",
+        "ResultDescription",
+        "Identity",
+        "AADTenantId"
+      ],
+      "sample_process_resource_fields": [
+        "TargetResources"
+      ],
+      "detection_suitability": "Medium: authentication and audit telemetry"
+    },
+    "azureactivity.jsonl": {
+      "file_size_bytes": 317551970,
+      "file_size_mb": 302.84,
+      "total_columns": 34,
+      "timestamp_fields": [
+        "EventSubmissionTimestamp",
+        "TimeGenerated"
+      ],
+      "sample_identity_fields": [
+        "SubscriptionId",
+        "CallerIpAddress",
+        "TenantId"
+      ],
+      "sample_process_resource_fields": [],
+      "detection_suitability": "Medium: authentication and audit telemetry"
+    },
+    "azurediagnostics.jsonl": {
+      "file_size_bytes": 25293862,
+      "file_size_mb": 24.12,
+      "total_columns": 235,
+      "timestamp_fields": [
+        "TimeGenerated",
+        "startTime_t",
+        "endTime_t",
+        "timeTaken_d",
+        "resultDescription_Summary_TotalUpdatesInstalled_d",
+        "resultDescription_Summary_TotalUpdatesFailed_d",
+        "resultDescription_Summary_StartDateTimeUtc_t",
+        "resultDescription_Summary_InitialRequiredUpdatesCount_d",
+        "resultDescription_Summary_EndDateTimeUtc_s",
+        "resultDescription_Summary_EndDateTimeUtc_t",
+        "secretProperties_attributes_updated_d",
+        "eventGridEventProperties_eventTime_t",
+        "certificateEnrollmentProperties_attributes_updated_d",
+        "eventSubmissionTimestamp_t"
+      ],
+      "sample_identity_fields": [
+        "TenantId",
+        "SubscriptionId",
+        "ResultDescription",
+        "Tenant_g",
+        "CallerIPAddress",
+        "identity_claim_appid_g"
+      ],
+      "sample_process_resource_fields": [
+        "requestUri_s"
+      ],
+      "detection_suitability": "Medium: authentication and audit telemetry"
+    },
+    "devicefileevents.jsonl": {
+      "file_size_bytes": 225359679,
+      "file_size_mb": 214.92,
+      "total_columns": 48,
+      "timestamp_fields": [
+        "InitiatingProcessParentCreationTime",
+        "InitiatingProcessCreationTime",
+        "Timestamp",
+        "TimeGenerated",
+        "_TimeReceived"
+      ],
+      "sample_identity_fields": [
+        "DeviceId",
+        "DeviceName",
+        "InitiatingProcessAccountDomain",
+        "InitiatingProcessAccountName",
+        "InitiatingProcessAccountSid",
+        "RequestAccountDomain"
+      ],
+      "sample_process_resource_fields": [
+        "FileName",
+        "FileSize",
+        "FolderPath",
+        "InitiatingProcessAccountDomain",
+        "InitiatingProcessAccountName",
+        "InitiatingProcessAccountSid"
+      ],
+      "detection_suitability": "High: contains granular process/file execution events"
+    },
+    "deviceprocessevents.jsonl": {
+      "file_size_bytes": 268435752,
+      "file_size_mb": 256.0,
+      "total_columns": 64,
+      "timestamp_fields": [
+        "InitiatingProcessCreationTime",
+        "InitiatingProcessParentCreationTime",
+        "ProcessCreationTime",
+        "Timestamp",
+        "TimeGenerated",
+        "_TimeReceived"
+      ],
+      "sample_identity_fields": [
+        "AccountDomain",
+        "AccountName",
+        "AccountSid",
+        "DeviceId",
+        "DeviceName",
+        "InitiatingProcessAccountDomain"
+      ],
+      "sample_process_resource_fields": [
+        "FileName",
+        "FileSize",
+        "FolderPath",
+        "InitiatingProcessAccountDomain",
+        "InitiatingProcessAccountName",
+        "InitiatingProcessAccountSid"
+      ],
+      "detection_suitability": "High: contains granular process/file execution events"
+    },
+    "microsoftgraphactivitylogs.jsonl": {
+      "file_size_bytes": 346841941,
+      "file_size_mb": 330.77,
+      "total_columns": 33,
+      "timestamp_fields": [
+        "TimeGenerated"
+      ],
+      "sample_identity_fields": [
+        "TenantId",
+        "AadTenantId",
+        "IPAddress",
+        "UserAgent",
+        "DeviceId",
+        "UserId"
+      ],
+      "sample_process_resource_fields": [
+        "RequestUri"
+      ],
+      "detection_suitability": "Medium: authentication and audit telemetry"
+    },
+    "officeactivity.jsonl": {
+      "file_size_bytes": 647140,
+      "file_size_mb": 0.62,
+      "total_columns": 152,
+      "timestamp_fields": [
+        "TimeGenerated",
+        "ElevationTime",
+        "ElevationApprovedTime",
+        "Start_Time",
+        "IssuedAtTime",
+        "JoinTime",
+        "LeaveTime"
+      ],
+      "sample_identity_fields": [
+        "TenantId",
+        "UserDomain",
+        "UserAgent",
+        "UserType",
+        "UserKey",
+        "UserId"
+      ],
+      "sample_process_resource_fields": [
+        "SourceFileName",
+        "SourceFileName_",
+        "SourceFileExtension",
+        "DestinationFileName",
+        "DestinationFileExtension",
+        "ClientProcessName"
+      ],
+      "detection_suitability": "Medium: authentication and audit telemetry"
+    },
+    "signinlogs.jsonl": {
+      "file_size_bytes": 46349951,
+      "file_size_mb": 44.2,
+      "total_columns": 92,
+      "timestamp_fields": [
+        "TimeGenerated",
+        "CreatedDateTime",
+        "ProcessingTimeInMilliseconds",
+        "SessionLifetimePolicies"
+      ],
+      "sample_identity_fields": [
+        "TenantId",
+        "ResultDescription",
+        "Identity",
+        "DeviceDetail",
+        "IPAddress",
+        "ResourceIdentity"
+      ],
+      "sample_process_resource_fields": [
+        "AuthenticationProcessingDetails",
+        "ProcessingTimeInMilliseconds",
+        "RiskLevelDuringSignIn"
+      ],
+      "detection_suitability": "Medium: authentication and audit telemetry"
+    },
+    "storageboblogs.jsonl": {
+      "file_size_bytes": 483356428,
+      "file_size_mb": 460.96,
+      "total_columns": 52,
+      "timestamp_fields": [
+        "TimeGenerated",
+        "LastModifiedTime"
+      ],
+      "sample_identity_fields": [
+        "TenantId",
+        "AccountName",
+        "CallerIpAddress",
+        "RequesterTenantId",
+        "UserAgentHeader"
+      ],
+      "sample_process_resource_fields": [
+        "Uri",
+        "SourceUri",
+        "DestinationUri"
+      ],
+      "detection_suitability": "Medium: authentication and audit telemetry"
+    }
+  },
+  "cross_component_linkages": {
+    "sample_to_answer": {
+      "link": "sample.id <-> answer.id",
+      "join_type": "exact_id",
+      "deterministic": true,
+      "semantic": "1-to-1 task pairing between scenario ground truth and detection description"
+    },
+    "sample_to_sigma": {
+      "link": "sample.ground_truth.mitre_techniques <-> sigma_rules.techniques",
+      "join_type": "exact_id",
+      "deterministic": false,
+      "semantic": "technique_overlap",
+      "purpose": "candidate retrieval / candidate rule matching only",
+      "constraint": "Technique overlap indicates thematic similarity, NOT that the Sigma rule is the ground-truth rule for the sample. Never use as ground-truth relation."
+    },
+    "sample_to_telemetry": {
+      "link": "sample.ground_truth.data_sources <-> kusto table names",
+      "join_type": "exact_value",
+      "deterministic": true,
+      "semantic": "Data source mapping (e.g. 'AKSAudit' -> aksaudit.jsonl, 'DeviceProcessEvents' -> deviceprocessevents.jsonl)"
+    },
+    "report_to_benchmark": {
+      "link": "reports.jsonl <-> dataset_samples_stratified",
+      "join_type": "no_direct_join",
+      "deterministic": false,
+      "semantic": "no deterministic link found",
+      "constraint": "CTI Narrative Corpus (reports.jsonl) and Detection Benchmark are strictly two isolated collections. No join without deterministic evidence."
+    }
+  }
+}

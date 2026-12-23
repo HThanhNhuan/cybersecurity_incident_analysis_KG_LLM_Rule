@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 369.017,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-10-M3\\raw_ollama_http_response.json",
+  "raw_content": "{\"title\":\"Detect Suspicious Scheduled Task Creation via schtasks.exe\",\"detection_objective\":\"Detect potential adversary persistence via creation of scheduled tasks using schtasks.exe\",\"log_source\":{\"category\":\"process_creation\",\"product\":\"windows\",\"service\":null,\"dataset\":null,\"source_evidence_ids\":[\"451a3fa4-13c6-5d40-838c-126f4f98d9e3\"]},\"rationale\":\"Adversaries often use schtasks.exe to create scheduled tasks for persistence. Evidence 451a3fa4 demonstrates detection of schtasks.exe usage, and evidence 1e2acb63 establishes the mapping to the Scheduled Task technique. Monitoring process creation events for schtasks.exe calls allows early detection of such activity.\",\"required_fields\":[\"CommandLine\"],\"selection_conditions\":[{\"selection_id\":\"sel_1\",\"field\":\"CommandLine\",\"value\":\"schtasks.exe\",\"evidence_ids\":[\"451a3fa4-13c6-5d40-838c-126f4f98d9e3\"],\"operator\":\"contains\",\"rationale\":\"Detects invocation of schtasks.exe which is used to create scheduled tasks\"}],\"filters\":[],\"condition\":\"sel_1\",\"evidence_ids\":[\"1e2acb63-c67e-5419-91d7-156acfce819a\",\"451a3fa4-13c6-5d40-838c-126f4f98d9e3\"],\"model_confidence\":0.85,\"limitations\":[\"Detection may miss scheduled tasks created via PowerShell, WMI, or API calls; legitimate schtasks usage may trigger false positives.\" ]}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 4756,
+  "eval_count": 2491,
+  "load_duration_ns": 7381300,
+  "prompt_eval_duration_ns": 75070554000,
+  "eval_duration_ns": 293704359000,
+  "total_duration_ns": 368965485300,
+  "generation_tokens_per_second": 8.4813
+}

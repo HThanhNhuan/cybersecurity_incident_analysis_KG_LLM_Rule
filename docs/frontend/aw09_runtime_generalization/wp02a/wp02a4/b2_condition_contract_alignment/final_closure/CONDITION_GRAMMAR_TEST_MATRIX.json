@@ -1,0 +1,203 @@
+{
+  "cases": [
+    {
+      "case": "adjacent_identifiers",
+      "condition": "sel_1 sel_2",
+      "declared_selection_ids": [
+        "sel_1",
+        "sel_2"
+      ],
+      "declared_filter_ids": [],
+      "shared_contract_accepted": false,
+      "shared_contract_issue_codes": [
+        "MALFORMED_CONDITION"
+      ],
+      "pysigma_parse_status": "FAIL",
+      "pysigma_schema_status": "FAIL"
+    },
+    {
+      "case": "reversed_parentheses",
+      "condition": ")sel_1(",
+      "declared_selection_ids": [
+        "sel_1"
+      ],
+      "declared_filter_ids": [],
+      "shared_contract_accepted": false,
+      "shared_contract_issue_codes": [
+        "MALFORMED_CONDITION"
+      ],
+      "pysigma_parse_status": "FAIL",
+      "pysigma_schema_status": "FAIL"
+    },
+    {
+      "case": "binary_op_after_lparen",
+      "condition": "(and sel_1)",
+      "declared_selection_ids": [
+        "sel_1"
+      ],
+      "declared_filter_ids": [],
+      "shared_contract_accepted": false,
+      "shared_contract_issue_codes": [
+        "MALFORMED_CONDITION"
+      ],
+      "pysigma_parse_status": "FAIL",
+      "pysigma_schema_status": "FAIL"
+    },
+    {
+      "case": "binary_op_before_rparen",
+      "condition": "(sel_1 and)",
+      "declared_selection_ids": [
+        "sel_1"
+      ],
+      "declared_filter_ids": [],
+      "shared_contract_accepted": false,
+      "shared_contract_issue_codes": [
+        "MALFORMED_CONDITION"
+      ],
+      "pysigma_parse_status": "FAIL",
+      "pysigma_schema_status": "FAIL"
+    },
+    {
+      "case": "unsupported_punctuation",
+      "condition": "sel_1; sel_2 &",
+      "declared_selection_ids": [
+        "sel_1",
+        "sel_2"
+      ],
+      "declared_filter_ids": [],
+      "shared_contract_accepted": false,
+      "shared_contract_issue_codes": [
+        "MALFORMED_CONDITION"
+      ],
+      "pysigma_parse_status": "FAIL",
+      "pysigma_schema_status": "FAIL"
+    },
+    {
+      "case": "invalid_quantified_expr",
+      "condition": "0 of sel_*",
+      "declared_selection_ids": [
+        "sel_1"
+      ],
+      "declared_filter_ids": [],
+      "shared_contract_accepted": false,
+      "shared_contract_issue_codes": [
+        "MALFORMED_CONDITION"
+      ],
+      "pysigma_parse_status": "FAIL",
+      "pysigma_schema_status": "FAIL"
+    },
+    {
+      "case": "quantifier_exceeds_matches",
+      "condition": "2 of sel_*",
+      "declared_selection_ids": [
+        "sel_1"
+      ],
+      "declared_filter_ids": [],
+      "shared_contract_accepted": false,
+      "shared_contract_issue_codes": [
+        "MALFORMED_CONDITION"
+      ],
+      "pysigma_parse_status": "FAIL",
+      "pysigma_schema_status": "FAIL"
+    },
+    {
+      "case": "duplicate_declared_ids",
+      "condition": "sel_1",
+      "declared_selection_ids": [
+        "sel_1",
+        "sel_1"
+      ],
+      "declared_filter_ids": [],
+      "shared_contract_accepted": false,
+      "shared_contract_issue_codes": [
+        "MALFORMED_CONDITION"
+      ],
+      "pysigma_parse_status": "PASS",
+      "pysigma_schema_status": "PASS"
+    },
+    {
+      "case": "reserved_keyword_collision",
+      "condition": "and",
+      "declared_selection_ids": [
+        "and"
+      ],
+      "declared_filter_ids": [],
+      "shared_contract_accepted": false,
+      "shared_contract_issue_codes": [
+        "MALFORMED_CONDITION"
+      ],
+      "pysigma_parse_status": "PASS",
+      "pysigma_schema_status": "PASS"
+    },
+    {
+      "case": "unmatched_wildcard",
+      "condition": "1 of bogus_*",
+      "declared_selection_ids": [
+        "sel_1"
+      ],
+      "declared_filter_ids": [],
+      "shared_contract_accepted": false,
+      "shared_contract_issue_codes": [
+        "UNKNOWN_CONDITION_IDENTIFIER"
+      ],
+      "pysigma_parse_status": "PASS",
+      "pysigma_schema_status": "WARNING"
+    },
+    {
+      "case": "omitted_predicate",
+      "condition": "sel_1",
+      "declared_selection_ids": [
+        "sel_1",
+        "sel_2"
+      ],
+      "declared_filter_ids": [],
+      "shared_contract_accepted": false,
+      "shared_contract_issue_codes": [
+        "DROPPED_PREDICATE"
+      ],
+      "pysigma_parse_status": "PASS",
+      "pysigma_schema_status": "WARNING"
+    },
+    {
+      "case": "valid_multi_and_not",
+      "condition": "(sel_1 or sel_2) and not flt_1",
+      "declared_selection_ids": [
+        "sel_1",
+        "sel_2"
+      ],
+      "declared_filter_ids": [
+        "flt_1"
+      ],
+      "shared_contract_accepted": true,
+      "shared_contract_issue_codes": [],
+      "pysigma_parse_status": "PASS",
+      "pysigma_schema_status": "PASS"
+    },
+    {
+      "case": "valid_quantified_wildcard",
+      "condition": "1 of sel_*",
+      "declared_selection_ids": [
+        "sel_1",
+        "sel_2"
+      ],
+      "declared_filter_ids": [],
+      "shared_contract_accepted": true,
+      "shared_contract_issue_codes": [],
+      "pysigma_parse_status": "PASS",
+      "pysigma_schema_status": "PASS"
+    },
+    {
+      "case": "valid_all_of_them",
+      "condition": "all of them",
+      "declared_selection_ids": [
+        "sel_1",
+        "sel_2"
+      ],
+      "declared_filter_ids": [],
+      "shared_contract_accepted": true,
+      "shared_contract_issue_codes": [],
+      "pysigma_parse_status": "PASS",
+      "pysigma_schema_status": "WARNING"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+title: LSASS Memory Dump via ProcDump
+id: 068a9f1a-d834-59de-b2bc-e2f4620b91ea
+status: experimental
+description: Detect process_creation activity matching procdump.exe and lsass.exe.
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  can_0648f89643:
+    Image|endswith: \procdump.exe
+  can_674cab23c4:
+    CommandLine|contains: lsass.exe
+  condition: can_0648f89643 and can_674cab23c4
+level: informational

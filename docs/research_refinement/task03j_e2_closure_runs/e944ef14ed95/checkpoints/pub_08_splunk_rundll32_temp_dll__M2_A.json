@@ -1,0 +1,102 @@
+{
+  "manifest_sha256": "e944ef14ed95d5ad160bedc54444bbaa3ec0d194d227cfe9314616328dc71127",
+  "methodology_version": "task03j_e2_brgdg_v1",
+  "case_id": "pub_08_splunk_rundll32_temp_dll",
+  "config": "M2_A",
+  "batch_id": "batch_03",
+  "request_sha256": "52bf3d643ed8de598b4fc2a8aba616442646f832fbaaa4295e09dc38633f5a64",
+  "canonical_registry_sha256": "4e0e6c14d743cd83da8df8e6a92e07d14f32aa380cc9df532273f6345c5f8bd3",
+  "alias_map_sha256": "f57aa2770751a9bcc485e2c2f22badb508ba07fea6a42cb195eddd727210a92c",
+  "requirement_bundle_sha256": "b686dd43399e22b9f94359bf65ac49ad52781b4769176bf910521b433a291721",
+  "response_sha256": "bd8e16147d2eb0b5c47e4f85e7e0109a36783138c0175f52342c8ac8c67c828a",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "terminal_outcome": "BEHAVIORAL_REJECTION",
+  "result": {
+    "methodology_version": "task03j_e2_brgdg_v1",
+    "overall_status": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "terminal_outcome": "BEHAVIORAL_REJECTION",
+    "failure_category": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_e2_brgdg_v1",
+      "c0_accepted": true,
+      "verified_structural_coverage": false,
+      "verified_evidence_support": false,
+      "original_incident_coverage": "PARTIAL_REDUCED_SCOPE",
+      "generated_objective_consistency": "CONSISTENT",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_PENDING_REVIEW",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01",
+        "REQ_02"
+      ],
+      "parent_path_only_requirement_ids": [],
+      "unresolved_model_requirement_ids": [],
+      "resolved_reference_ids": [
+        "analytic:AN1308",
+        "entity:attack_technique:T1218.011"
+      ],
+      "violations": [
+        "MISSING_MODEL_GLOBAL_REQUIREMENT:REQ_02"
+      ],
+      "scope_diagnostics": []
+    },
+    "sigma_yaml": null,
+    "final_spec_dict": {
+      "ticket_id": "pub_08_splunk_rundll32_temp_dll",
+      "evidence_bundle_id": "task03je2_pub_08_splunk_rundll32_temp_dll",
+      "title": "Rundll32 Executing DLL from User Temp Directory",
+      "detection_objective": "Detect rundll32.exe processes that load DLLs via command line arguments",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "beh_d69719313d03",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": ".dll",
+          "evidence_ids": [
+            "obs-pub08_gen_01",
+            "entity:attack_technique:T1218.011"
+          ]
+        },
+        {
+          "selection_id": "beh_1d383044926d",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\rundll32.exe",
+          "evidence_ids": [
+            "obs-pub08_gen_01",
+            "entity:attack_technique:T1218.011"
+          ]
+        }
+      ],
+      "condition": "(beh_d69719313d03 and beh_1d383044926d)",
+      "evidence_ids": [
+        "entity:attack_technique:T1218.011",
+        "obs-pub08_gen_01"
+      ],
+      "validated_confidence": 0.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ]
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [
+      "MISSING_MODEL_GLOBAL_REQUIREMENT:REQ_02"
+    ],
+    "generated_objective": "Detect rundll32.exe processes that load DLLs via command line arguments"
+  }
+}

@@ -1,0 +1,814 @@
+{
+  "audit_id": "SIED_V1_KG_TREATMENT_INTEGRITY_AUDIT",
+  "total_pairs_checked": 16,
+  "all_pairs_shared_parity_verified": true,
+  "all_positive_pairs_prompts_differ": true,
+  "query_seeds_from_evaluation_labels": false,
+  "blind_kg_discovery_claimed": false,
+  "scientific_disclosure": "ATT&CK technique seeds were supplied from scenario-level metadata (ground_truth.json['attack_technique_reference']) rather than discovered bottom-up from raw telemetry alone. Accordingly, M3 vs M2 measures native KG neighborhood hydration (outputs/kg_v2_runtime) conditioned on scenario technique identity, not blind technique discovery.",
+  "pairs": [
+    {
+      "case_id": "pub_01_otrf_bitsadmin_download",
+      "cohort": "PUBLIC_TELEMETRY",
+      "shared_ticket_and_observed_telemetry_parity": true,
+      "exact_native_kg_query_seed": "T1197",
+      "query_seed_source": "ground_truth.json['attack_technique_reference'] (derived from upstream scenario metadata / synthetic scenario definition; NOT obtained from per-event evaluation labels, and NOT blindly discovered from raw telemetry alone)",
+      "blind_kg_discovery_claimed": false,
+      "retrieved_native_kg_evidence_ids": [
+        "kg-v2-t1197"
+      ],
+      "retrieved_native_kg_node_ids": [
+        "entity:attack_technique:T1197"
+      ],
+      "serialized_m3_graph_context": [
+        {
+          "source_node_id": "tel-sied-pub01_gen_01",
+          "relation_type": "OBSERVED_SUPPORTS_TECHNIQUE",
+          "target_node_id": "entity:attack_technique:T1197",
+          "hop": 1,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0102",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1197",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:attack_technique:T1197",
+          "relation_type": "BELONGS_TO",
+          "target_node_id": "entity:attack_tactic:TA0005",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0065",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1197",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        }
+      ],
+      "m2_prompt_sha256": "8a61fc774913eb7ed4f0e0b1def0f31a2d9e6ef260d5123e407247f197d693ba",
+      "m3_prompt_sha256": "4b549cd0a15013da421d1a134c2254e2c922036f852f24e93a19a2daa6cc0de6",
+      "prompts_differ": true,
+      "m2_user_prompt_len": 7317,
+      "m3_user_prompt_len": 8982,
+      "m3_prompt_contains_kg_evidence": true
+    },
+    {
+      "case_id": "pub_02_otrf_netsh_firewall",
+      "cohort": "PUBLIC_TELEMETRY",
+      "shared_ticket_and_observed_telemetry_parity": true,
+      "exact_native_kg_query_seed": "T1562.004",
+      "query_seed_source": "ground_truth.json['attack_technique_reference'] (derived from upstream scenario metadata / synthetic scenario definition; NOT obtained from per-event evaluation labels, and NOT blindly discovered from raw telemetry alone)",
+      "blind_kg_discovery_claimed": false,
+      "retrieved_native_kg_evidence_ids": [
+        "kg-v2-t1562.004"
+      ],
+      "retrieved_native_kg_node_ids": [
+        "evidence:f16cdc14-7c23-59f2-a9da-c1d3af28ae6f"
+      ],
+      "serialized_m3_graph_context": [
+        {
+          "source_node_id": "tel-sied-pub02_gen_01",
+          "relation_type": "OBSERVED_SUPPORTS_TECHNIQUE",
+          "target_node_id": "evidence:f16cdc14-7c23-59f2-a9da-c1d3af28ae6f",
+          "hop": 1,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        }
+      ],
+      "m2_prompt_sha256": "cbe3069033e6357a104fc66ad451c40e2c35bde6ba1c81cdd7a2a6ac80809d5b",
+      "m3_prompt_sha256": "bdfd9a1d5497675d37a25241fb14ec438e9534e432a05083b6fc338df3b6972e",
+      "prompts_differ": true,
+      "m2_user_prompt_len": 6913,
+      "m3_user_prompt_len": 7992,
+      "m3_prompt_contains_kg_evidence": true
+    },
+    {
+      "case_id": "pub_03_otrf_esentutl_sam_copy",
+      "cohort": "PUBLIC_TELEMETRY",
+      "shared_ticket_and_observed_telemetry_parity": true,
+      "exact_native_kg_query_seed": "T1003.002",
+      "query_seed_source": "ground_truth.json['attack_technique_reference'] (derived from upstream scenario metadata / synthetic scenario definition; NOT obtained from per-event evaluation labels, and NOT blindly discovered from raw telemetry alone)",
+      "blind_kg_discovery_claimed": false,
+      "retrieved_native_kg_evidence_ids": [
+        "kg-v2-t1003.002"
+      ],
+      "retrieved_native_kg_node_ids": [
+        "entity:attack_technique:T1003.002"
+      ],
+      "serialized_m3_graph_context": [
+        {
+          "source_node_id": "tel-sied-pub03_gen_01",
+          "relation_type": "OBSERVED_SUPPORTS_TECHNIQUE",
+          "target_node_id": "entity:attack_technique:T1003.002",
+          "hop": 1,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "evidence:1b45d68f-90f6-5ca1-8e5c-e3d318753a6a",
+          "relation_type": "EVIDENCE_REFERS_TO",
+          "target_node_id": "entity:attack_technique:T1003.002",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0093",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1003.002",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:attack_technique:T1003.002",
+          "relation_type": "BELONGS_TO",
+          "target_node_id": "entity:attack_tactic:TA0006",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        }
+      ],
+      "m2_prompt_sha256": "eab52b4ea36a12ee677e3cb9c1c86db5d6b89bde7f0b214ccec4556dc825c9ba",
+      "m3_prompt_sha256": "83338f573ce7d16cd0241bf37e60c5610463bbdd9d93344052c81fd5aa72f9ed",
+      "prompts_differ": true,
+      "m2_user_prompt_len": 6768,
+      "m3_user_prompt_len": 8523,
+      "m3_prompt_contains_kg_evidence": true
+    },
+    {
+      "case_id": "pub_04_otrf_psh_httplistener",
+      "cohort": "PUBLIC_TELEMETRY",
+      "shared_ticket_and_observed_telemetry_parity": true,
+      "exact_native_kg_query_seed": "T1059.001",
+      "query_seed_source": "ground_truth.json['attack_technique_reference'] (derived from upstream scenario metadata / synthetic scenario definition; NOT obtained from per-event evaluation labels, and NOT blindly discovered from raw telemetry alone)",
+      "blind_kg_discovery_claimed": false,
+      "retrieved_native_kg_evidence_ids": [
+        "kg-v2-t1059.001"
+      ],
+      "retrieved_native_kg_node_ids": [
+        "entity:attack_technique:T1059.001"
+      ],
+      "serialized_m3_graph_context": [
+        {
+          "source_node_id": "tel-sied-pub04_gen_01",
+          "relation_type": "OBSERVED_SUPPORTS_TECHNIQUE",
+          "target_node_id": "entity:attack_technique:T1059.001",
+          "hop": 1,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0040",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1059.001",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0080",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1059.001",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0142",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1059.001",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        }
+      ],
+      "m2_prompt_sha256": "3d6885406f0449bb4ccbe24ebb3ae022099a6b26fbfed778f6a20e985ff56248",
+      "m3_prompt_sha256": "adb6f6800e99a13f0d9ca6ac7283428bf2bfd36283e4d69f518e3821f33b1020",
+      "prompts_differ": true,
+      "m2_user_prompt_len": 5887,
+      "m3_user_prompt_len": 7574,
+      "m3_prompt_contains_kg_evidence": true
+    },
+    {
+      "case_id": "pub_05_splunk_schtasks",
+      "cohort": "PUBLIC_TELEMETRY",
+      "shared_ticket_and_observed_telemetry_parity": true,
+      "exact_native_kg_query_seed": "T1053.005",
+      "query_seed_source": "ground_truth.json['attack_technique_reference'] (derived from upstream scenario metadata / synthetic scenario definition; NOT obtained from per-event evaluation labels, and NOT blindly discovered from raw telemetry alone)",
+      "blind_kg_discovery_claimed": false,
+      "retrieved_native_kg_evidence_ids": [
+        "kg-v2-t1053.005"
+      ],
+      "retrieved_native_kg_node_ids": [
+        "entity:attack_technique:T1053.005"
+      ],
+      "serialized_m3_graph_context": [
+        {
+          "source_node_id": "tel-sied-pub05_gen_01",
+          "relation_type": "OBSERVED_SUPPORTS_TECHNIQUE",
+          "target_node_id": "entity:attack_technique:T1053.005",
+          "hop": 1,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G1035",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1053.005",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G1034",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1053.005",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G1039",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1053.005",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        }
+      ],
+      "m2_prompt_sha256": "1f649d3f672523072191ef44f26b5bac44bd8da6825f0fc52ac849e7c784885a",
+      "m3_prompt_sha256": "94f9e1257b204abb2acbf75cfc29738efb4a543e98c820da77a06fe2e1ca1485",
+      "prompts_differ": true,
+      "m2_user_prompt_len": 6954,
+      "m3_user_prompt_len": 8637,
+      "m3_prompt_contains_kg_evidence": true
+    },
+    {
+      "case_id": "pub_06_otrf_registry_run_key",
+      "cohort": "PUBLIC_TELEMETRY",
+      "shared_ticket_and_observed_telemetry_parity": true,
+      "exact_native_kg_query_seed": "T1547.001",
+      "query_seed_source": "ground_truth.json['attack_technique_reference'] (derived from upstream scenario metadata / synthetic scenario definition; NOT obtained from per-event evaluation labels, and NOT blindly discovered from raw telemetry alone)",
+      "blind_kg_discovery_claimed": false,
+      "retrieved_native_kg_evidence_ids": [
+        "kg-v2-t1547.001"
+      ],
+      "retrieved_native_kg_node_ids": [
+        "entity:attack_technique:T1547.001"
+      ],
+      "serialized_m3_graph_context": [
+        {
+          "source_node_id": "tel-sied-pub06_gen_01",
+          "relation_type": "OBSERVED_SUPPORTS_TECHNIQUE",
+          "target_node_id": "entity:attack_technique:T1547.001",
+          "hop": 1,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0032",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1547.001",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0047",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1547.001",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0046",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1547.001",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        }
+      ],
+      "m2_prompt_sha256": "5265f4fdb72b430df6773d4cbbb58e325d1a1cc8446bf2b84d868119a1092079",
+      "m3_prompt_sha256": "f77fb8ba0471acb5d4e55a188ad20018c726775104b3c4e9c20fdccb4c482a33",
+      "prompts_differ": true,
+      "m2_user_prompt_len": 6150,
+      "m3_user_prompt_len": 7893,
+      "m3_prompt_contains_kg_evidence": true
+    },
+    {
+      "case_id": "pub_07_splunk_encoded_powershell",
+      "cohort": "PUBLIC_TELEMETRY",
+      "shared_ticket_and_observed_telemetry_parity": true,
+      "exact_native_kg_query_seed": "T1059.001",
+      "query_seed_source": "ground_truth.json['attack_technique_reference'] (derived from upstream scenario metadata / synthetic scenario definition; NOT obtained from per-event evaluation labels, and NOT blindly discovered from raw telemetry alone)",
+      "blind_kg_discovery_claimed": false,
+      "retrieved_native_kg_evidence_ids": [
+        "kg-v2-t1059.001"
+      ],
+      "retrieved_native_kg_node_ids": [
+        "entity:attack_technique:T1059.001"
+      ],
+      "serialized_m3_graph_context": [
+        {
+          "source_node_id": "tel-sied-pub07_gen_01",
+          "relation_type": "OBSERVED_SUPPORTS_TECHNIQUE",
+          "target_node_id": "entity:attack_technique:T1059.001",
+          "hop": 1,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0040",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1059.001",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0080",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1059.001",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0142",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1059.001",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        }
+      ],
+      "m2_prompt_sha256": "6830a7846130b61b7f10153a54e6012703fbab9833998b687b76edf092f471f3",
+      "m3_prompt_sha256": "e6f535c4d4b4f48e7138290d4b97ad4a9847e5ee4367c318d3747f94466d7ae5",
+      "prompts_differ": true,
+      "m2_user_prompt_len": 6976,
+      "m3_user_prompt_len": 8663,
+      "m3_prompt_contains_kg_evidence": true
+    },
+    {
+      "case_id": "pub_08_splunk_rundll32_temp_dll",
+      "cohort": "PUBLIC_TELEMETRY",
+      "shared_ticket_and_observed_telemetry_parity": true,
+      "exact_native_kg_query_seed": "T1218.011",
+      "query_seed_source": "ground_truth.json['attack_technique_reference'] (derived from upstream scenario metadata / synthetic scenario definition; NOT obtained from per-event evaluation labels, and NOT blindly discovered from raw telemetry alone)",
+      "blind_kg_discovery_claimed": false,
+      "retrieved_native_kg_evidence_ids": [
+        "kg-v2-t1218.011"
+      ],
+      "retrieved_native_kg_node_ids": [
+        "entity:attack_technique:T1218.011"
+      ],
+      "serialized_m3_graph_context": [
+        {
+          "source_node_id": "tel-sied-pub08_gen_01",
+          "relation_type": "OBSERVED_SUPPORTS_TECHNIQUE",
+          "target_node_id": "entity:attack_technique:T1218.011",
+          "hop": 1,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0096",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1218.011",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G1048",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1218.011",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0092",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1218.011",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        }
+      ],
+      "m2_prompt_sha256": "0db299fe3ba34fd241fc5e7f2e4225bfbe6b64b1646ad93130ddd8d8b10a3598",
+      "m3_prompt_sha256": "8e0c04b5165e29809d7f7fae431baef851341b0f45594655fea9a70575c2d5d0",
+      "prompts_differ": true,
+      "m2_user_prompt_len": 6820,
+      "m3_user_prompt_len": 8501,
+      "m3_prompt_contains_kg_evidence": true
+    },
+    {
+      "case_id": "syn_01_certutil_decode",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "shared_ticket_and_observed_telemetry_parity": true,
+      "exact_native_kg_query_seed": "T1140",
+      "query_seed_source": "ground_truth.json['attack_technique_reference'] (derived from upstream scenario metadata / synthetic scenario definition; NOT obtained from per-event evaluation labels, and NOT blindly discovered from raw telemetry alone)",
+      "blind_kg_discovery_claimed": false,
+      "retrieved_native_kg_evidence_ids": [
+        "kg-v2-t1140"
+      ],
+      "retrieved_native_kg_node_ids": [
+        "entity:attack_technique:T1140"
+      ],
+      "serialized_m3_graph_context": [
+        {
+          "source_node_id": "tel-sied-syn01_gen_01",
+          "relation_type": "OBSERVED_SUPPORTS_TECHNIQUE",
+          "target_node_id": "entity:attack_technique:T1140",
+          "hop": 1,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0094",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1140",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:tool:S0160",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1140",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0139",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1140",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        }
+      ],
+      "m2_prompt_sha256": "7fca027cf811ec505ad57e9af1f90f1c44417c44a708249b1d098679e452e844",
+      "m3_prompt_sha256": "acd223b96827509d57f90fffe1722f79e6e8bcb31a41aebbf78ce8e505a3f2f4",
+      "prompts_differ": true,
+      "m2_user_prompt_len": 8190,
+      "m3_user_prompt_len": 9912,
+      "m3_prompt_contains_kg_evidence": true
+    },
+    {
+      "case_id": "syn_02_mshta_remote_hta",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "shared_ticket_and_observed_telemetry_parity": true,
+      "exact_native_kg_query_seed": "T1218.005",
+      "query_seed_source": "ground_truth.json['attack_technique_reference'] (derived from upstream scenario metadata / synthetic scenario definition; NOT obtained from per-event evaluation labels, and NOT blindly discovered from raw telemetry alone)",
+      "blind_kg_discovery_claimed": false,
+      "retrieved_native_kg_evidence_ids": [
+        "kg-v2-t1218.005"
+      ],
+      "retrieved_native_kg_node_ids": [
+        "entity:attack_technique:T1218.005"
+      ],
+      "serialized_m3_graph_context": [
+        {
+          "source_node_id": "tel-sied-syn02_gen_01",
+          "relation_type": "OBSERVED_SUPPORTS_TECHNIQUE",
+          "target_node_id": "entity:attack_technique:T1218.005",
+          "hop": 1,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0142",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1218.005",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "evidence:ef10c0d5-33c5-56a5-b546-94838116f870",
+          "relation_type": "EVIDENCE_REFERS_TO",
+          "target_node_id": "entity:attack_technique:T1218.005",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0047",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1218.005",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        }
+      ],
+      "m2_prompt_sha256": "03b74f6835c4977b30df10d88f01bc2227cfd62514815e635cf62e6e69329460",
+      "m3_prompt_sha256": "dc13841c2286af3a0bd701000b99053d736157f952e09753ab7fd6891e60b4d1",
+      "prompts_differ": true,
+      "m2_user_prompt_len": 7923,
+      "m3_user_prompt_len": 9629,
+      "m3_prompt_contains_kg_evidence": true
+    },
+    {
+      "case_id": "syn_03_regsvr32_squiblydoo",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "shared_ticket_and_observed_telemetry_parity": true,
+      "exact_native_kg_query_seed": "T1218.010",
+      "query_seed_source": "ground_truth.json['attack_technique_reference'] (derived from upstream scenario metadata / synthetic scenario definition; NOT obtained from per-event evaluation labels, and NOT blindly discovered from raw telemetry alone)",
+      "blind_kg_discovery_claimed": false,
+      "retrieved_native_kg_evidence_ids": [
+        "kg-v2-t1218.010"
+      ],
+      "retrieved_native_kg_node_ids": [
+        "entity:attack_technique:T1218.010"
+      ],
+      "serialized_m3_graph_context": [
+        {
+          "source_node_id": "tel-sied-syn03_gen_01",
+          "relation_type": "OBSERVED_SUPPORTS_TECHNIQUE",
+          "target_node_id": "entity:attack_technique:T1218.010",
+          "hop": 1,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0050",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1218.010",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "evidence:7d3f8baf-ceb3-55b5-ae23-ed46fdefad2c",
+          "relation_type": "EVIDENCE_REFERS_TO",
+          "target_node_id": "entity:attack_technique:T1218.010",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0100",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1218.010",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        }
+      ],
+      "m2_prompt_sha256": "fd4a8601f2c11988aac2fc9e2bfa670eaa7a2bfc319d0aa84626558429428ea6",
+      "m3_prompt_sha256": "3f44619385659b39d0e2dac00b2af4cb71420693a2e3b87cbfe25feca4f06bc3",
+      "prompts_differ": true,
+      "m2_user_prompt_len": 8138,
+      "m3_user_prompt_len": 9837,
+      "m3_prompt_contains_kg_evidence": true
+    },
+    {
+      "case_id": "syn_04_lsass_procdump",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "shared_ticket_and_observed_telemetry_parity": true,
+      "exact_native_kg_query_seed": "T1003.001",
+      "query_seed_source": "ground_truth.json['attack_technique_reference'] (derived from upstream scenario metadata / synthetic scenario definition; NOT obtained from per-event evaluation labels, and NOT blindly discovered from raw telemetry alone)",
+      "blind_kg_discovery_claimed": false,
+      "retrieved_native_kg_evidence_ids": [
+        "kg-v2-t1003.001"
+      ],
+      "retrieved_native_kg_node_ids": [
+        "entity:attack_technique:T1003.001"
+      ],
+      "serialized_m3_graph_context": [
+        {
+          "source_node_id": "tel-sied-syn04_gen_01",
+          "relation_type": "OBSERVED_SUPPORTS_TECHNIQUE",
+          "target_node_id": "entity:attack_technique:T1003.001",
+          "hop": 1,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0049",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1003.001",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0107",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1003.001",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0119",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1003.001",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        }
+      ],
+      "m2_prompt_sha256": "c6a42ef4f932ea2e5c7c92c163dea3aaa601f0800d5a59984062057eaea9f899",
+      "m3_prompt_sha256": "c674cfe46cc6274192d265dca0eed22d85a3c8e3a24719ef76d36a88a1817948",
+      "prompts_differ": true,
+      "m2_user_prompt_len": 8005,
+      "m3_user_prompt_len": 9682,
+      "m3_prompt_contains_kg_evidence": true
+    },
+    {
+      "case_id": "syn_05_wmic_shadowcopy_delete",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "shared_ticket_and_observed_telemetry_parity": true,
+      "exact_native_kg_query_seed": "T1490",
+      "query_seed_source": "ground_truth.json['attack_technique_reference'] (derived from upstream scenario metadata / synthetic scenario definition; NOT obtained from per-event evaluation labels, and NOT blindly discovered from raw telemetry alone)",
+      "blind_kg_discovery_claimed": false,
+      "retrieved_native_kg_evidence_ids": [
+        "kg-v2-t1490"
+      ],
+      "retrieved_native_kg_node_ids": [
+        "entity:attack_technique:T1490"
+      ],
+      "serialized_m3_graph_context": [
+        {
+          "source_node_id": "tel-sied-syn05_gen_01",
+          "relation_type": "OBSERVED_SUPPORTS_TECHNIQUE",
+          "target_node_id": "entity:attack_technique:T1490",
+          "hop": 1,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0102",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1490",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "strategy:DET0329",
+          "relation_type": "DETECTS",
+          "target_node_id": "entity:attack_technique:T1490",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G1015",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1490",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        }
+      ],
+      "m2_prompt_sha256": "cef2c3c85d9230c2385db94505594b7d4e727f1540c6d8e1e3d3deb2866f860c",
+      "m3_prompt_sha256": "42d9cb933f47987a0e66773b6bbf4ff6d7c1198bd2f8e906baf099d575896139",
+      "prompts_differ": true,
+      "m2_user_prompt_len": 7874,
+      "m3_user_prompt_len": 9534,
+      "m3_prompt_contains_kg_evidence": true
+    },
+    {
+      "case_id": "syn_06_dns_dga_beacon",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "shared_ticket_and_observed_telemetry_parity": true,
+      "exact_native_kg_query_seed": "T1071.004",
+      "query_seed_source": "ground_truth.json['attack_technique_reference'] (derived from upstream scenario metadata / synthetic scenario definition; NOT obtained from per-event evaluation labels, and NOT blindly discovered from raw telemetry alone)",
+      "blind_kg_discovery_claimed": false,
+      "retrieved_native_kg_evidence_ids": [
+        "kg-v2-t1071.004"
+      ],
+      "retrieved_native_kg_node_ids": [
+        "entity:attack_technique:T1071.004"
+      ],
+      "serialized_m3_graph_context": [
+        {
+          "source_node_id": "tel-sied-syn06_gen_01",
+          "relation_type": "OBSERVED_SUPPORTS_TECHNIQUE",
+          "target_node_id": "entity:attack_technique:T1071.004",
+          "hop": 1,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:attack_technique:T1071.004",
+          "relation_type": "BELONGS_TO",
+          "target_node_id": "entity:attack_tactic:TA0011",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0081",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1071.004",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0114",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1071.004",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        }
+      ],
+      "m2_prompt_sha256": "67f1e014445918637a2c7342fc0faaa7b6a8cb670f6fc97859ae428769a823e9",
+      "m3_prompt_sha256": "4c98431fdcaf544da5157c6d466a220c6f2324163bf295dde3d7c541e610ed3e",
+      "prompts_differ": true,
+      "m2_user_prompt_len": 7878,
+      "m3_user_prompt_len": 9536,
+      "m3_prompt_contains_kg_evidence": true
+    },
+    {
+      "case_id": "syn_07_startup_folder_drop",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "shared_ticket_and_observed_telemetry_parity": true,
+      "exact_native_kg_query_seed": "T1547.001",
+      "query_seed_source": "ground_truth.json['attack_technique_reference'] (derived from upstream scenario metadata / synthetic scenario definition; NOT obtained from per-event evaluation labels, and NOT blindly discovered from raw telemetry alone)",
+      "blind_kg_discovery_claimed": false,
+      "retrieved_native_kg_evidence_ids": [
+        "kg-v2-t1547.001"
+      ],
+      "retrieved_native_kg_node_ids": [
+        "entity:attack_technique:T1547.001"
+      ],
+      "serialized_m3_graph_context": [
+        {
+          "source_node_id": "tel-sied-syn07_gen_01",
+          "relation_type": "OBSERVED_SUPPORTS_TECHNIQUE",
+          "target_node_id": "entity:attack_technique:T1547.001",
+          "hop": 1,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0032",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1547.001",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0047",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1547.001",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        },
+        {
+          "source_node_id": "entity:threat_actor:G0046",
+          "relation_type": "USES",
+          "target_node_id": "entity:attack_technique:T1547.001",
+          "hop": 2,
+          "confidence_tier": "DETERMINISTIC",
+          "context_origin": null
+        }
+      ],
+      "m2_prompt_sha256": "9eb5a2cb76b9b35a66e099085dda1e4742d7217571114f83ccb32d3f5f1f31c1",
+      "m3_prompt_sha256": "5c3c8242b6a3bf9287845f7b6c4c2bba532d3b46e8ec08da71332e06be85cabc",
+      "prompts_differ": true,
+      "m2_user_prompt_len": 8413,
+      "m3_user_prompt_len": 10156,
+      "m3_prompt_contains_kg_evidence": true
+    },
+    {
+      "case_id": "syn_08_insufficient_evidence_ctrl",
+      "cohort": "SYNTHETIC_CONTROLLED",
+      "shared_ticket_and_observed_telemetry_parity": true,
+      "exact_native_kg_query_seed": "NONE",
+      "query_seed_source": "NONE (abstention control)",
+      "blind_kg_discovery_claimed": false,
+      "retrieved_native_kg_evidence_ids": [],
+      "retrieved_native_kg_node_ids": [],
+      "serialized_m3_graph_context": [],
+      "m2_prompt_sha256": "2971a0c0a5eecaa5cd509bbc03a3d215d43be1c68150aecb233f8cca36f02687",
+      "m3_prompt_sha256": "2971a0c0a5eecaa5cd509bbc03a3d215d43be1c68150aecb233f8cca36f02687",
+      "prompts_differ": false,
+      "m2_user_prompt_len": 2432,
+      "m3_user_prompt_len": 2432,
+      "m3_prompt_contains_kg_evidence": true
+    }
+  ]
+}

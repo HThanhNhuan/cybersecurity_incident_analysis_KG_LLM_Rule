@@ -1,0 +1,131 @@
+{
+  "freeze_id": "APP44C_SUP_V3_2026-11-17",
+  "freeze_type": "EXPERIMENT_ARTIFACTS_AND_CODE_SNAPSHOT_HASHES",
+  "freeze_date": "2026-11-17",
+  "corpus_version": "app44c-sup-corpus-v1",
+  "corpus_samples": 27,
+  "binary_labeled_samples": 26,
+  "ambiguous_samples_excluded": [
+    "V07"
+  ],
+  "policy_attempt_limits": {
+    "R0_NO_REVISION": 0,
+    "R1_SINGLE_REVISION": 1,
+    "R2_MAX_THREE_REVISIONS": 3
+  },
+  "runs": {
+    "V1": "20261117T090708453088Z",
+    "V2": "20261117T095606331031Z",
+    "V3": "20261117T102833197198Z"
+  },
+  "evaluation_count_per_version": 81,
+  "v2_v3_status_changes": 0,
+  "verified_counts_including_ambiguous": {
+    "V1": {
+      "R0_NO_REVISION": 9,
+      "R1_SINGLE_REVISION": 15,
+      "R2_MAX_THREE_REVISIONS": 15
+    },
+    "V2": {
+      "R0_NO_REVISION": 6,
+      "R1_SINGLE_REVISION": 11,
+      "R2_MAX_THREE_REVISIONS": 11
+    },
+    "V3": {
+      "R0_NO_REVISION": 6,
+      "R1_SINGLE_REVISION": 11,
+      "R2_MAX_THREE_REVISIONS": 11
+    }
+  },
+  "confusion_matrix_against_original_draft_labels": {
+    "V1": {
+      "R0_NO_REVISION": {
+        "TP": 4,
+        "FP": 4,
+        "TN": 16,
+        "FN": 2
+      },
+      "R1_SINGLE_REVISION": {
+        "TP": 4,
+        "FP": 10,
+        "TN": 10,
+        "FN": 2
+      },
+      "R2_MAX_THREE_REVISIONS": {
+        "TP": 4,
+        "FP": 10,
+        "TN": 10,
+        "FN": 2
+      }
+    },
+    "V2": {
+      "R0_NO_REVISION": {
+        "TP": 5,
+        "FP": 0,
+        "TN": 20,
+        "FN": 1
+      },
+      "R1_SINGLE_REVISION": {
+        "TP": 5,
+        "FP": 5,
+        "TN": 15,
+        "FN": 1
+      },
+      "R2_MAX_THREE_REVISIONS": {
+        "TP": 5,
+        "FP": 5,
+        "TN": 15,
+        "FN": 1
+      }
+    },
+    "V3": {
+      "R0_NO_REVISION": {
+        "TP": 5,
+        "FP": 0,
+        "TN": 20,
+        "FN": 1
+      },
+      "R1_SINGLE_REVISION": {
+        "TP": 5,
+        "FP": 5,
+        "TN": 15,
+        "FN": 1
+      },
+      "R2_MAX_THREE_REVISIONS": {
+        "TP": 5,
+        "FP": 5,
+        "TN": 15,
+        "FN": 1
+      }
+    }
+  },
+  "safety_gate": {
+    "sample": "I04",
+    "policies": [
+      "R1_SINGLE_REVISION",
+      "R2_MAX_THREE_REVISIONS"
+    ],
+    "status": "REVIEW_REQUIRED",
+    "reason": "DETECTION_WEAKENING_REVIEW_REQUIRED"
+  },
+  "baseline_db_sha256": "10555ae76997e10866a22c0413d2fb7f4fa142bf5986a81e17c090a0ad9965ec",
+  "reported_targeted_tests": {
+    "passed": 43,
+    "test_run_evidence": "User-recorded pytest terminal output, 2026-11-17; not rerun by this script"
+  },
+  "git_head_at_freeze": "ab0e29736888b1e5b7114418b88be23867042d0e",
+  "git_worktree_clean_at_freeze": false,
+  "git_status_porcelain_at_freeze": "M backend/detection_spec/detection_spec_validator.py\n M backend/detection_spec/draft_revision.py\n?? ALL_!/\n?? APP5_2_FULL_E2E_WORKFLOW.md\n?? APP5_3_RESEARCH_RUNTIME_ACTIVATION.md\n?? KG_3_1_REVIEW_FINAL.zip\n?? Modelfile-opencode\n?? app3-1.zip\n?? app3/\n?? app44c_backup/\n?? app44c_integration_result.txt\n?? app44c_review.patch\n?? app44c_sup_v3_freeze_package/\n?? app_5_4_prompt.txt\n?? attempt_live_generation.py\n?? audit_mutations.py\n?? capture_current_screens.cjs\n?? capture_metric_cards.cjs\n?? cases_1440x900.png\n?? cases_disconnected_1440x900.png\n?? cases_full_1440x1600.png\n?? check_app5_3_deltas.py\n?? check_artifacts.py\n?? \"check_db - Copy.py\"\n?? check_db.py\n?? check_fixtures.py\n?? check_new_research_trace.py\n?? check_refs.py\n?? check_steps.py\n?? clean_stray.py\n?? create_live_ticket.py\n?? create_ticket_e2e_002.py\n?? create_ticket_e2e_003.py\n?? dashboard_1440x900.png\n?? data/\n?? db_investigation/\n?? db_snapshot.py\n?? docs.zip\n?? docsall.zip\n?? evaluation_eval_available_1440x900.png\n?? evaluation_eval_available_full_1440x1600.png\n?? evaluation_eval_unavailable_1440x900.png\n?? evaluation_eval_unavailable_full_1440x1600.png\n?? evaluation_no_rule_1440x900.png\n?? evaluation_replay_1440x900.png\n?? execute_case01_evaluation.py\n?? execute_case01_replay.py\n?? execute_case02_replay.py\n?? execute_case03_replay.py\n?? execute_demo_final.py\n?? execute_e2e_004.py\n?? execute_e2e_005.py\n?? execute_generation_e2e_003.py\n?? execute_live_generation.py\n?? freeze_app44c_sup_v3.py\n?? generation_run_detail_1440x900.png\n?? generation_run_detail_full_1440x1800.png\n?? generation_run_disconnected_1440x900.png\n?? generation_runs_landing_1440x900.png\n?? git_changes.patch\n?? git_diff_stat.txt\n?? git_status.txt\n?? inspect_security_ticket.py\n?? inspect_step_details.py\n?? list_tickets.py\n?? opencode.json\n?? outputs/app4_rehearsal_results.json\n?? outputs/app4_rehearsal_screenshots/\n?? outputs/behavioral_robustness/\n?? outputs/current_ui/\n?? outputs/experiments/\n?? outputs/grounding_evaluation/\n?? outputs/kg_eval_1/\n?? outputs/kg_v1/\n?? outputs/llm_stability/\n?? outputs/llm_stability_gemini_final/\n?? outputs/llm_stability_gemini_smoke/\n?? outputs/llm_stability_smoke/\n?? outputs/offline_docs_verified.png\n?? outputs/recovery_llm_off_run_id.txt\n?? outputs/restored_ui_screenshots/\n?? outputs/security_ticket_st2/manual_ticket_inspection.txt\n?? probe_a0_a1.py\n?? probe_mobile_viewport.cjs\n?? prompt_text.txt\n?? read_prompt.py\n?? research_ablation_1440x900.png\n?? research_ablation_form_1440x900.png\n?? research_landing_1440x900.png\n?? research_trace_detail_1440x900.png\n?? research_trace_detail_full_1440x1800.png\n?? research_trace_error_1440x900.png\n?? retry_ablation.py\n?? review_export/\n?? review_export_final/\n?? rule_detail_1440x900.png\n?? rule_detail_disconnected_1440x900.png\n?? rule_detail_full_1440x1800.png\n?? rules_catalog_1440x900.png\n?? run_server.py\n?? scratch_chk5.py\n?? scratch_chk9.py\n?? scripts/DashboardView.vue\n?? scripts/app44a_acceptance_generator.py\n?? scripts/capture_app43_audit_screens.cjs\n?? scripts/debug_390.cjs\n?? scripts/demo_acceptance_generator.py\n?? scripts/evaluate_grounding_quality.py\n?? scripts/recompute_gemini_stability_summary.py\n?? scripts/rehearse_app4_demo.cjs\n?? scripts/run_app44b_paired_ablation.py\n?? scripts/run_app44c_llm_validator_evaluation.py\n?? scripts/run_app44c_sup_policy_experiment.py\n?? scripts/run_app44c_sup_policy_experiment.py.bak\n?? scripts/run_behavioral_robustness_experiment.py\n?? scripts/run_llm_stability_experiment.py\n?? scripts/run_no_kg_ablation_experiment.py\n?? scripts/run_prospective_eval_case04.py\n?? scripts/run_targeted_tests.py\n?? scripts/test_asgi_direct.py\n?? scripts/test_client_direct.py\n?? scripts/test_generator.py\n?? scripts/validator_app44c_baseline_frozen.py\n?? scripts/verify_app43_batch1_browser.cjs\n?? scripts/verify_app43_batch1a_browser.cjs\n?? scripts/verify_app43_batch2_browser.cjs\n?? scripts/verify_app43_batch2c_e2e.cjs\n?? scripts/verify_app43_demo_acceptance.cjs\n?? scripts/verify_app44a_scientific_completeness.cjs\n?? scripts/verify_app44b_kg_ablation.cjs\n?? scripts/verify_app44c_phase3_phase4_acceptance.cjs\n?? scripts/verify_slash_enc.py\n?? seed_mock_tickets.py\n?? start_backend_research.ps1\n?? test_ablation.py\n?? test_backend_spawn.cjs\n?? test_c4_probe.py\n?? test_controlled_demo_llm_provider.py\n?? test_full_generation_flow.py\n?? test_lifespan.py\n?? test_mp.py\n?? test_negative_live_e2e.py\n?? test_network_negative_live_e2e.py\n?? test_port.cjs\n?? test_provider_draft.py\n?? test_runtime_load.py\n?? test_uvicorn.cjs\n?? test_uvicorn_health.ps1\n?? test_vite.cjs\n?? test_vite_req.cjs\n?? tests/KG_EVAL_PROTOCOL.md\n?? tests/THESIS_IMPLEMENTATION_LOG.md\n?? tests/api/test_app2_stability_regression.py\n?? tests/graph_schema.py\n?? tests/graph_validator.py\n?? tests/integration/test_app2_stability_regression.py\n?? tests/integration/test_fresh_ticket_workflow.py\n?? tests/integration/test_generation_workflow_no_kg_regression.py\n?? tests/integration/test_llm_draft_persistence.py\n?? tests/integration/test_stage8_provenance_and_field_grounding.py\n?? tests/test_app44b_scientific_validity.py\n?? tests/test_app44c_llm_validator_explainability.py\n?? tests/test_app44c_sup_citation_reassignment.py\n?? tests/test_app44c_sup_grounding_regressions.py\n?? tests/test_app44c_sup_negation_grounding.py\n?? tests/test_app44c_sup_revision_safety.py\n?? tests/test_behavioral_robustness_evaluator.py\n?? tests/test_exp_b_hardened_runner.py\n?? tests/test_gemini_stability_integration.py\n?? tests/test_grounding_quality_evaluator.py\n?? tests/test_llm_stability_evaluator.py\n?? tickets_1440x900.png\n?? verify_app5_2_browser.cjs\n?? verify_app5_3_browser.cjs\n?? verify_app5_4_browser.cjs\n?? verify_artifact_panels_browser.cjs\n?? verify_case01_run.py\n?? verify_fresh_ticket_live_browser.cjs\n?? verify_live_browser.cjs\n?? verify_persistence.py\n?? verify_pipeline_scroll_browser.cjs\n?? verify_research_trace.py\n?? verify_restored_ui_and_capture.cjs\n?? zip1.zip\n?? zip1/\n?? zip2.zip\n?? zip2/\n?? zip3.6.zip\n?? zip3.7.zip\n?? zip3.7/\n?? zip3/\n?? zip4.1B/\n?? zip4.1B1.zip\n?? zip4.1B2.zip\n?? zip4.1B2/\n?? zip4.3/\n?? zip4.3B1.zip\n?? zip5.zip\n?? zip5/\n?? zipUI1.zip\n?? zipUI1/",
+  "source_warning": "Hashes capture V3 worktree files; git HEAD alone may not include uncommitted and untracked changes.",
+  "artifact_hash_list": "ARTIFACT_SHA256.csv",
+  "scope_limitations": [
+    "Author-labeled synthetic/reconstructed 27-sample corpus; not independently expert adjudicated.",
+    "V07 AMBIGUOUS excluded from binary confusion matrix.",
+    "V2 and V3 identical on original corpus statuses; V3 scoped-negation gains supported by separate regression tests.",
+    "Revision recovery measures validator acceptance, not independently confirmed revised-draft validity.",
+    "Detection weakening is a selector-count proxy, not semantic equivalence proof.",
+    "No telemetry replay, SIEM backend semantic equivalence, or real-world detection effectiveness established by this experiment.",
+    "Negative/contradictory evidence recognizer is deterministic and handles limited English patterns; not a general entailment model.",
+    "Historical V1 and V2 source hashes not established unless independently captured at run time."
+  ]
+}

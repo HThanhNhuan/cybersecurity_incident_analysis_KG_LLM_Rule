@@ -1,0 +1,271 @@
+{
+  "case_id": "case_02_scheduled_task",
+  "rule_id": "e6eabe28-81a5-5597-b51c-cc81142b3172",
+  "evaluation_status": "PARTIALLY_EVALUATED",
+  "leakage_status": "UNRESOLVED",
+  "confusion_matrix": {
+    "tp": 2,
+    "fp": 1,
+    "tn": 2,
+    "fn": 0
+  },
+  "metrics": {
+    "precision": 0.666667,
+    "recall": 1.0,
+    "f1_score": 0.8,
+    "false_positive_rate": 0.333333,
+    "specificity": 0.666667,
+    "accuracy": 0.8,
+    "support_attack": 2,
+    "support_benign": 3,
+    "evaluated_event_count": 5,
+    "skipped_event_count": 0,
+    "errored_event_count": 0,
+    "unknown_label_count": 0
+  },
+  "predictions": [
+    {
+      "event_id": "bm_st_att_01",
+      "predicted_positive": true,
+      "ground_truth_label": "ATTACK",
+      "matched_predicates": [
+        "sel_schtasks",
+        "sel_create_flag"
+      ],
+      "classification": "TP"
+    },
+    {
+      "event_id": "bm_st_att_02",
+      "predicted_positive": true,
+      "ground_truth_label": "ATTACK",
+      "matched_predicates": [
+        "sel_schtasks",
+        "sel_create_flag"
+      ],
+      "classification": "TP"
+    },
+    {
+      "event_id": "bm_st_ben_01",
+      "predicted_positive": false,
+      "ground_truth_label": "BENIGN",
+      "matched_predicates": [
+        "sel_schtasks"
+      ],
+      "classification": "TN"
+    },
+    {
+      "event_id": "bm_st_ben_02",
+      "predicted_positive": false,
+      "ground_truth_label": "BENIGN",
+      "matched_predicates": [
+        "sel_schtasks"
+      ],
+      "classification": "TN"
+    },
+    {
+      "event_id": "bm_st_ben_03",
+      "predicted_positive": true,
+      "ground_truth_label": "BENIGN",
+      "matched_predicates": [
+        "sel_schtasks",
+        "sel_create_flag"
+      ],
+      "classification": "FP"
+    }
+  ],
+  "baselines": [
+    {
+      "baseline_id": "BASELINE_A_MINIMAL_IOC",
+      "baseline_name": "Minimal Binary Indicator (schtasks.exe)",
+      "description": "Matches execution of schtasks.exe binary without command line flag filtering.",
+      "status": "EVALUATED",
+      "metrics": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1_score": 0.571429,
+        "false_positive_rate": 1.0,
+        "specificity": 0.0,
+        "accuracy": 0.4,
+        "support_attack": 2,
+        "support_benign": 3,
+        "evaluated_event_count": 5,
+        "skipped_event_count": 0,
+        "errored_event_count": 0,
+        "unknown_label_count": 0
+      },
+      "confusion_matrix": {
+        "tp": 2,
+        "fp": 3,
+        "tn": 0,
+        "fn": 0
+      },
+      "comparison_notes": "Suffers severe false positive rate (FPR 1.0 on benchmark schtasks operations) due to lack of behavioral verb filtering."
+    },
+    {
+      "baseline_id": "BASELINE_B_UNGROUNDED_TICKET",
+      "baseline_name": "Ungrounded Ticket Observable Rule",
+      "description": "Literal case-sensitive match on 'schtasks.exe /create' without parameter tokenization.",
+      "status": "EVALUATED",
+      "metrics": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1_score": 0.666667,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "accuracy": 0.8,
+        "support_attack": 2,
+        "support_benign": 3,
+        "evaluated_event_count": 5,
+        "skipped_event_count": 0,
+        "errored_event_count": 0,
+        "unknown_label_count": 0
+      },
+      "confusion_matrix": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 3,
+        "fn": 1
+      },
+      "comparison_notes": "Fails to detect variations using mixed case (e.g. /Create) or alternate binary paths."
+    },
+    {
+      "baseline_id": "BASELINE_C_SIGMAHQ",
+      "baseline_name": "SigmaHQ Reference Heuristic (926192f4)",
+      "description": "Locally reconstructed heuristic approximating SigmaHQ community rule proc_creation_win_schtasks_creation.yml (ID: 926192f4-ae57-4b0c-9f89-8b29e0618063).",
+      "status": "SIGMAHQ_INSPIRED_REFERENCE_HEURISTIC",
+      "metrics": {
+        "precision": 0.666667,
+        "recall": 1.0,
+        "f1_score": 0.8,
+        "false_positive_rate": 0.333333,
+        "specificity": 0.666667,
+        "accuracy": 0.8,
+        "support_attack": 2,
+        "support_benign": 3,
+        "evaluated_event_count": 5,
+        "skipped_event_count": 0,
+        "errored_event_count": 0,
+        "unknown_label_count": 0
+      },
+      "confusion_matrix": {
+        "tp": 2,
+        "fp": 1,
+        "tn": 2,
+        "fn": 0
+      },
+      "comparison_notes": "Community rule heuristic achieves perfect recall on creation events, but triggers on administrative tasks (Office CTR) requiring operational tuning."
+    }
+  ],
+  "ablations": [
+    {
+      "ablation_id": "A0_FULL_SYSTEM",
+      "ablation_name": "Full System Pipeline",
+      "status": "EVALUATED",
+      "delta_precision": 0.0,
+      "delta_recall": 0.0,
+      "delta_f1": 0.0,
+      "notes": "Frozen reference pipeline: Multi-Source CTI + Retrieval + KG Expansion + Evidence Fusion + Grounded Compiler."
+    },
+    {
+      "ablation_id": "A1_NO_KG",
+      "ablation_name": "Ablation: No Knowledge Graph Traversal",
+      "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+      "delta_precision": null,
+      "delta_recall": null,
+      "delta_f1": null,
+      "notes": "Primary process and command line tokens survive from ticket observable ev_st_001. T1053.005 lineage lost. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+    },
+    {
+      "ablation_id": "A2_NO_EVIDENCE_FUSION",
+      "ablation_name": "Ablation: No Evidence Fusion Layer",
+      "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+      "delta_precision": null,
+      "delta_recall": null,
+      "delta_f1": null,
+      "notes": "Multi-evidence confidence weighting absent; detection predicate content is structurally hypothesized. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+    },
+    {
+      "ablation_id": "A3_SINGLE_SOURCE_CTI",
+      "ablation_name": "Ablation: Single-Source CTI (Binary Observables Only)",
+      "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+      "delta_precision": null,
+      "delta_recall": null,
+      "delta_f1": null,
+      "notes": "Without behavioral flag enrichment (/create), detection degrades to binary execution, which may increase false-positive exposure on administrative queries. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+    },
+    {
+      "ablation_id": "A4_NO_MULTISOURCE_ENRICHMENT",
+      "ablation_name": "Ablation: No Multi-Source Enrichment",
+      "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+      "delta_precision": null,
+      "delta_recall": null,
+      "delta_f1": null,
+      "notes": "Literal parameter matching without case-insensitive canonical normalization may reduce generalization/recall across varied creation syntax. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+    }
+  ],
+  "source_contributions": [
+    {
+      "selection_id": "sel_schtasks",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "schtasks.exe",
+      "source_evidence_ids": [
+        "ev_st_001"
+      ],
+      "source_dataset": "CTI_REPORT",
+      "contribution_category": "BEHAVIORAL_PREDICATE",
+      "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+      "survives_ablation": null,
+      "performance_impact": "[Hypothesized / Architectural] Scopes detection specifically to Windows Task Scheduler utility."
+    },
+    {
+      "selection_id": "sel_create_flag",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "/create",
+      "source_evidence_ids": [
+        "ev_st_001"
+      ],
+      "source_dataset": "CTI_REPORT",
+      "contribution_category": "BEHAVIORAL_PREDICATE",
+      "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+      "survives_ablation": null,
+      "performance_impact": "[Hypothesized / Architectural] Isolates task persistence creation from benign administrative queries and deletions."
+    },
+    {
+      "selection_id": "meta_technique",
+      "field": "attack_id",
+      "operator": "equals",
+      "value": "T1053.005",
+      "source_evidence_ids": [
+        "ev_st_001"
+      ],
+      "source_dataset": "MITRE_ATTACK",
+      "contribution_category": "TECHNIQUE_METADATA",
+      "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+      "survives_ablation": null,
+      "performance_impact": "[Hypothesized / Architectural] Maps detection to ATT&CK Scheduled Task persistence technique."
+    }
+  ],
+  "reference_answer_comparison": {
+    "case_id": "case_02_scheduled_task",
+    "reference_scenario_available": false,
+    "reference_status": "NOT_AVAILABLE",
+    "reference_technique_match": null,
+    "mitre_technique_expected": null,
+    "mitre_technique_generated": "T1053.005",
+    "matched_items": [],
+    "missing_items": [],
+    "expected_item_count": 0,
+    "matched_item_count": 0,
+    "behavioral_predicate_overlap": [],
+    "structured_alignment_score": null,
+    "leakage_boundary_status": "UNRESOLVED",
+    "leakage_boundary_verified": null,
+    "notes": "CTI-REALM benchmark focuses on Linux bash audit scenarios (AKS); no official Windows reference answer exists for T1053.005 Scheduled Task creation."
+  },
+  "limitations": [
+    "HISTORICAL_LEAKAGE_STATUS_UNRESOLVED: Evaluated for diagnostic benchmarking; semantic exposure cannot be fully ruled out due to incomplete historical generation context.",
+    "Rule triggers on legitimate administrative Office ClickToRun scheduled task creations (FPR 0.33 on benchmark)."
+  ]
+}

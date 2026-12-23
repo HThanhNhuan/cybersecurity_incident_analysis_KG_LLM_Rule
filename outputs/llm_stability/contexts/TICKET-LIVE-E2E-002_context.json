@@ -1,0 +1,353 @@
+{
+  "ticket_id": "TICKET-LIVE-E2E-002",
+  "generation_architecture": "KG_ASSISTED",
+  "retrieval_mode": "HYBRID_BM25_DENSE_RRF",
+  "kg_mode": "EXECUTED",
+  "kg_contributed_to_fusion": true,
+  "kg_candidate_count": 20,
+  "kg_path_count": 34,
+  "bundle_id": "667e58c9-8061-59f7-8172-54b1ae6c4caf",
+  "context_fingerprint": "8093c91a3fbbe6b8dcaf46785ddda52883768ffc5c9c80d48e15607da251675d",
+  "context": {
+    "ticket": {
+      "ticket_id": "79609422-9e89-5456-86f4-e84ed1ebff25",
+      "title": "Scheduled Task Creation via Schtasks Command Line",
+      "description": "Adversary achieves persistence by executing schtasks.exe with /create flag to create a scheduled task named 'SecurityUpdate' running a malicious payload.",
+      "severity": "high",
+      "source": "analyst_manual",
+      "security_indicators": [],
+      "source_context": [],
+      "attack_references": []
+    },
+    "grounded_attacks": [],
+    "grounded_entities": [],
+    "evidence_bundle_summary": {
+      "bundle_id": "667e58c9-8061-59f7-8172-54b1ae6c4caf",
+      "supporting_evidence_count": 10,
+      "candidate_origins": {
+        "FLAT": 10,
+        "GRAPH_DISCOVERED": 0,
+        "DUAL": 0
+      }
+    },
+    "evidence_items": [
+      {
+        "evidence_id": "7452d721-d5bb-597d-9519-e69417a701b1",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.ATTACK_MAPPING",
+        "source": "EvidenceSource.MITRE_ATTACK",
+        "normalized_value": "T1053.005",
+        "raw_value": "Scheduled Task",
+        "context": "Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code. There are multiple ways to access the Task Scheduler in Windows. The [",
+        "source_family": "EvidenceSource.MITRE_ATTACK",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.524,
+        "provenance_summary": {
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "1e2acb63-c67e-5419-91d7-156acfce819a",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.ATTACK_MAPPING",
+        "source": "EvidenceSource.MITRE_ATTACK",
+        "normalized_value": "T1053",
+        "raw_value": "Scheduled Task/Job",
+        "context": "Adversaries may abuse task scheduling functionality to facilitate initial or recurring execution of malicious code. Utilities exist within all major operating systems to schedule programs or scripts t",
+        "source_family": "EvidenceSource.MITRE_ATTACK",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.4876,
+        "provenance_summary": {
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "8287e0c0-3904-59aa-8f06-2d7481bed8e3",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.ENTITY",
+        "source": "EvidenceSource.MITRE_ATTACK",
+        "normalized_value": "T1053",
+        "raw_value": "Scheduled Task Mitigation",
+        "context": "Limit privileges of user accounts and remediate Privilege Escalation vectors so only authorized administrators can create scheduled tasks on remote systems. Toolkits like the PowerSploit framework con",
+        "source_family": "EvidenceSource.MITRE_ATTACK",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.4573,
+        "provenance_summary": {
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.DETECTION",
+        "source": "EvidenceSource.MITRE_ATTACK",
+        "normalized_value": "DET0441",
+        "raw_value": "Detection of Suspicious Scheduled Task Creation and Execution on Windows",
+        "context": "",
+        "source_family": "EvidenceSource.MITRE_ATTACK",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.4097,
+        "provenance_summary": {
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "8177e591-283c-5b92-a3b3-16d04c3d2756",
+        "evidence_role": "source_claim",
+        "evidence_type": "EvidenceType.ATTACK_MAPPING",
+        "source": "EvidenceSource.CTI_REALM",
+        "normalized_value": "T1053",
+        "raw_value": "T1053",
+        "context": "cation Scheduled Task Unusual Command Execution Hunting for T1053/T1453 - systemd services, timers and generators We can hunt",
+        "source_family": "EvidenceSource.CTI_REALM",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.3907,
+        "provenance_summary": {
+          "source": "EvidenceSource.CTI_REALM",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "451a3fa4-13c6-5d40-838c-126f4f98d9e3",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.DETECTION",
+        "source": "EvidenceSource.MITRE_ATTACK",
+        "normalized_value": "AN0258",
+        "raw_value": "Analytic 0258",
+        "context": "Detects creation or modification of scheduled tasks using schtasks.exe, at.exe, or COM objects followed by execution of outlier processes tied to the scheduled job.",
+        "source_family": "EvidenceSource.MITRE_ATTACK",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.374,
+        "provenance_summary": {
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "2c94b4ca-a527-5f44-8440-22cc266b23cb",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.DETECTION",
+        "source": "EvidenceSource.CTI_REALM",
+        "normalized_value": "Scheduled Task/Job At",
+        "raw_value": "Scheduled Task/Job At",
+        "context": "Detects the use of at/atd which are utilities that are used to schedule tasks.\nThey are often abused by adversaries to maintain persistence or to perform task scheduling for initial or recurring execu",
+        "source_family": "EvidenceSource.CTI_REALM",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.3593,
+        "provenance_summary": {
+          "source": "EvidenceSource.CTI_REALM",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "16340c20-fda4-58a6-973a-927659ad3440",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.DETECTION",
+        "source": "EvidenceSource.MITRE_ATTACK",
+        "normalized_value": "AN0113",
+        "raw_value": "Analytic 0113",
+        "context": "Detects adversary activity that removes persistence artifacts such as services, registry keys, scheduled tasks, user accounts, and binaries through commands like `sc delete`, `schtasks /delete`, or `r",
+        "source_family": "EvidenceSource.MITRE_ATTACK",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.332,
+        "provenance_summary": {
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "c965d170-8a8d-52a0-b693-c577b625a4c1",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.ENTITY",
+        "source": "EvidenceSource.MITRE_ATTACK",
+        "normalized_value": "S0111",
+        "raw_value": "schtasks",
+        "context": "[schtasks](https://attack.mitre.org/software/S0111) is used to schedule execution of programs or scripts on a Windows system to run at a specific date and time. (Citation: TechNet Schtasks)",
+        "source_family": "EvidenceSource.MITRE_ATTACK",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.3302,
+        "provenance_summary": {
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "c64b1655-08d6-5a7e-974a-84522949dcaf",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.DETECTION",
+        "source": "EvidenceSource.MITRE_ATTACK",
+        "normalized_value": "DET0094",
+        "raw_value": "Cross-Platform Behavioral Detection of Scheduled Task/Job Abuse",
+        "context": "",
+        "source_family": "EvidenceSource.MITRE_ATTACK",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.3065,
+        "provenance_summary": {
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      }
+    ],
+    "detection_context": {
+      "attack_techniques": [
+        "T1053",
+        "T1053.005",
+        "T1453"
+      ],
+      "attack_technique_names": {
+        "T1053": "Scheduled Task/Job"
+      },
+      "attack_tactics": [
+        "TA0003 - Persistence",
+        "TA0004 - Privilege Escalation"
+      ],
+      "detection_strategies": [],
+      "analytics": [],
+      "required_log_sources": [
+        "process_creation"
+      ],
+      "required_fields": [
+        "Image",
+        "CommandLine"
+      ],
+      "observable_types": [],
+      "platforms": [],
+      "supporting_evidence_ids": [
+        "7452d721-d5bb-597d-9519-e69417a701b1",
+        "1e2acb63-c67e-5419-91d7-156acfce819a",
+        "8287e0c0-3904-59aa-8f06-2d7481bed8e3",
+        "a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e",
+        "8177e591-283c-5b92-a3b3-16d04c3d2756",
+        "451a3fa4-13c6-5d40-838c-126f4f98d9e3",
+        "2c94b4ca-a527-5f44-8440-22cc266b23cb",
+        "16340c20-fda4-58a6-973a-927659ad3440",
+        "c965d170-8a8d-52a0-b693-c577b625a4c1",
+        "c64b1655-08d6-5a7e-974a-84522949dcaf"
+      ],
+      "attack_technique_support": {
+        "T1053.005": [
+          "7452d721-d5bb-597d-9519-e69417a701b1"
+        ],
+        "T1053": [
+          "1e2acb63-c67e-5419-91d7-156acfce819a",
+          "8177e591-283c-5b92-a3b3-16d04c3d2756",
+          "8287e0c0-3904-59aa-8f06-2d7481bed8e3"
+        ],
+        "T1453": [
+          "8177e591-283c-5b92-a3b3-16d04c3d2756"
+        ]
+      },
+      "attack_tactic_support": {
+        "TA0003 - Persistence": [
+          "1e2acb63-c67e-5419-91d7-156acfce819a",
+          "8177e591-283c-5b92-a3b3-16d04c3d2756"
+        ],
+        "TA0004 - Privilege Escalation": [
+          "1e2acb63-c67e-5419-91d7-156acfce819a",
+          "8177e591-283c-5b92-a3b3-16d04c3d2756"
+        ]
+      },
+      "detection_strategy_support": {},
+      "analytic_support": {},
+      "log_source_support": {}
+    },
+    "generation_constraints": [
+      "Cite ONLY evidence IDs that exist in 'evidence_items'.",
+      "Assert log sources supported by 'detection_context' or declared ticket context.",
+      "Do NOT invent new MITRE ATT&CK technique IDs not present in 'grounded_attacks' or 'detection_context'.",
+      "Do NOT treat 'source_context' observables (e.g. reporting URLs or blog domains) as malicious detection criteria.",
+      "Every selection condition must cite at least one valid evidence_id.",
+      "Filters are optional; if no evidence supports an exclusion filter, return an empty filters list.",
+      "Output must strictly adhere to the LLMDetectionSpecificationDraft JSON schema."
+    ],
+    "context_provenance": {
+      "assembled_at": "2026-11-14T03:14:24.188473+00:00",
+      "assembler_version": "1.1",
+      "ticket_id": "79609422-9e89-5456-86f4-e84ed1ebff25",
+      "evidence_bundle_id": "667e58c9-8061-59f7-8172-54b1ae6c4caf",
+      "total_context_evidence_items": 10,
+      "anti_leakage_audit_passed": true,
+      "context_truncation_diagnostics": {
+        "ticket_title_truncated": false,
+        "ticket_description_truncated": false,
+        "security_indicators_truncated_count": 0,
+        "source_context_truncated_count": 0,
+        "attack_references_truncated_count": 0,
+        "total_observables_truncated_count": 0,
+        "grounded_attacks_truncated_count": 0,
+        "grounded_entities_truncated_count": 0,
+        "evidence_items_truncated_count": 0,
+        "evidence_raw_chars_truncated_count": 0,
+        "evidence_context_chars_truncated_count": 0,
+        "final_context_chars_truncated": false,
+        "final_context_chars": 10997
+      },
+      "generation_architecture": "KG_ASSISTED",
+      "retrieval_mode": "HYBRID_BM25_DENSE_RRF",
+      "kg_mode": "EXECUTED",
+      "kg_contributed_to_fusion": true,
+      "kg_candidate_count": 20,
+      "kg_path_count": 34,
+      "bundle_id": "667e58c9-8061-59f7-8172-54b1ae6c4caf"
+    },
+    "context_truncation_diagnostics": {
+      "ticket_title_truncated": false,
+      "ticket_description_truncated": false,
+      "security_indicators_truncated_count": 0,
+      "source_context_truncated_count": 0,
+      "attack_references_truncated_count": 0,
+      "total_observables_truncated_count": 0,
+      "grounded_attacks_truncated_count": 0,
+      "grounded_entities_truncated_count": 0,
+      "evidence_items_truncated_count": 0,
+      "evidence_raw_chars_truncated_count": 0,
+      "evidence_context_chars_truncated_count": 0,
+      "final_context_chars_truncated": false,
+      "final_context_chars": 10997
+    }
+  }
+}

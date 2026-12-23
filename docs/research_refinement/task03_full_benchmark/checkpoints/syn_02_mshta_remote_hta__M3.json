@@ -1,0 +1,93 @@
+{
+  "cell": {
+    "case_id": "syn_02_mshta_remote_hta",
+    "case_role": "POSITIVE_CASE",
+    "config": "M3",
+    "response_origin": "NEW_LIVE_REQUEST",
+    "request_sha256": "c5271525f3dc9e98d7cc5efae29c3b572d45cd20790c6480bf20c043385b0f11",
+    "overall_status": "C0_V2_REJECTED",
+    "failure_category": "C0_V2_REJECTED",
+    "decision_valid": true,
+    "abstained": false,
+    "objective_screening_status": "NOT_RUN",
+    "narrative_audit_status": "AUDITED",
+    "c0_v2_accepted": false,
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "NOT_RUN",
+    "pysigma_status": "NOT_RUN",
+    "orig_predicate_count": 1,
+    "orig_branch_count": 1,
+    "canonical_predicate_count": 0,
+    "canonical_branch_count": 0,
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_0704db2dd706",
+        "observation_id": "obs-syn02_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\mshta.exe",
+        "reference_knowledge_id": "analytic:AN1397",
+        "retrieval_origin": "GRAPH_DISCOVERED",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "BOTH"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_compiled_count": 0
+    },
+    "llm_cited_graph_evidence_ids": [
+      "analytic:AN1397"
+    ],
+    "prompt_eval_tokens": 4582,
+    "output_tokens": 1570,
+    "done_reason": "stop",
+    "retrieval_seconds": 0.109,
+    "inference_latency_seconds": 254.813,
+    "errors": [
+      "{'code': 'EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED', 'branch_index': 0, 'unsatisfied_requirements': ['MUST_PAIR_WITH_COMMAND_OR_TARGET_PREDICATE']}"
+    ],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "mshta.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "mshta.exe",
+            "/script"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "mshta.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    }
+  },
+  "replay": null
+}

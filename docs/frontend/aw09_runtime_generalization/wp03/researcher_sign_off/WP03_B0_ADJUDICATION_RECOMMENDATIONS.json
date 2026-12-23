@@ -1,0 +1,286 @@
+{
+  "status": "PENDING_HUMAN_APPROVAL",
+  "note": "AI-assisted adjudication recommendations only; human approval has NOT been granted.",
+  "cases": [
+    {
+      "ticket_id": "TKT-8841",
+      "gt_id": "GT-01",
+      "partition": "NO_PRIOR_EXPOSURE_FOUND_IN_AUDITED_SCOPE",
+      "behavior_family": "encoded_powershell",
+      "recommended_decision": "APPROVE_WITH_REVISIONS",
+      "recommended_disposition": "POSITIVE_INCIDENT",
+      "required_techniques": [
+        "T1059.001"
+      ],
+      "optional_acceptable_techniques": [
+        "T1003.001"
+      ],
+      "notes": "Retain T1059.001 and source-reported attempted T1003.001 behavior; do not claim successful credential dumping.",
+      "condition_eligibility": "PARTIALLY_EVALUABLE",
+      "predicate_eligibility": "PARTIALLY_EVALUABLE",
+      "recommendation_source": "AI_REVIEWER_RECOMMENDATION",
+      "human_approval_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "ticket_id": "TKT-8840",
+      "gt_id": "GT-02",
+      "partition": "NO_PRIOR_EXPOSURE_FOUND_IN_AUDITED_SCOPE",
+      "behavior_family": "office_macro_powershell_bitsadmin",
+      "recommended_decision": "APPROVE_WITH_REVISIONS",
+      "recommended_disposition": "POSITIVE_INCIDENT",
+      "required_techniques": [
+        "T1059.001",
+        "T1197"
+      ],
+      "optional_acceptable_techniques": [
+        "T1105"
+      ],
+      "notes": "Retain T1059.001 and source-supported T1197; do not require T1566.001 without phishing delivery evidence; consider T1105 only where supported.",
+      "condition_eligibility": "PARTIALLY_EVALUABLE",
+      "predicate_eligibility": "PARTIALLY_EVALUABLE",
+      "recommendation_source": "AI_REVIEWER_RECOMMENDATION",
+      "human_approval_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "ticket_id": "TKT-8839",
+      "gt_id": "GT-03",
+      "partition": "NO_PRIOR_EXPOSURE_FOUND_IN_AUDITED_SCOPE",
+      "behavior_family": "network_rare_domain_tls",
+      "recommended_decision": "APPROVE_WITH_REVISIONS",
+      "recommended_disposition": "POSITIVE_INCIDENT",
+      "required_techniques": [],
+      "optional_acceptable_techniques": [
+        "T1071.001"
+      ],
+      "notes": "Treat T1071.001 as suspected behavior where justified; do not require T1573 merely because TLS is used; do not claim confirmed malicious C2.",
+      "condition_eligibility": "PARTIALLY_EVALUABLE",
+      "predicate_eligibility": "PARTIALLY_EVALUABLE",
+      "recommendation_source": "AI_REVIEWER_RECOMMENDATION",
+      "human_approval_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "ticket_id": "TKT-8838",
+      "gt_id": "GT-04",
+      "partition": "NO_PRIOR_EXPOSURE_FOUND_IN_AUDITED_SCOPE",
+      "behavior_family": "idp_bruteforce_auth",
+      "recommended_decision": "APPROVE_WITH_REVISIONS",
+      "recommended_disposition": "POSITIVE_INCIDENT",
+      "required_techniques": [
+        "T1110"
+      ],
+      "optional_acceptable_techniques": [
+        "T1110.001",
+        "T1078"
+      ],
+      "notes": "Retain T1110; consider T1110.001 where supported; do not require T1110.003 without spraying evidence; T1078 is separate, not hierarchical; distinguish repeated failures from full temporal correlation.",
+      "condition_eligibility": "NOT_EVALUATED",
+      "predicate_eligibility": "PARTIALLY_EVALUABLE",
+      "recommendation_source": "AI_REVIEWER_RECOMMENDATION",
+      "human_approval_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "ticket_id": "TKT-8837",
+      "gt_id": "GT-05",
+      "partition": "NO_PRIOR_EXPOSURE_FOUND_IN_AUDITED_SCOPE",
+      "behavior_family": "dlp_cloud_exfiltration",
+      "recommended_decision": "APPROVE_WITH_REVISIONS",
+      "recommended_disposition": "POSITIVE_INCIDENT",
+      "required_techniques": [],
+      "optional_acceptable_techniques": [
+        "T1567.002"
+      ],
+      "notes": "Retain T1567.002 as suspected cloud-storage exfiltration; do not claim unauthorized exfiltration confirmed; consider DLP or compatible network telemetry; keep exact predicate/condition partial.",
+      "condition_eligibility": "PARTIALLY_EVALUABLE",
+      "predicate_eligibility": "PARTIALLY_EVALUABLE",
+      "recommendation_source": "AI_REVIEWER_RECOMMENDATION",
+      "human_approval_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "ticket_id": "TICKET-LIVE-NET-001",
+      "gt_id": "GT-06",
+      "partition": "RETROSPECTIVE_REEVALUATION_ELIGIBLE",
+      "behavior_family": "network_outbound_ip_443",
+      "recommended_decision": "APPROVE_WITH_REVISIONS",
+      "recommended_disposition": "POSITIVE_INCIDENT",
+      "required_techniques": [],
+      "optional_acceptable_techniques": [
+        "T1071.001"
+      ],
+      "notes": "Retain as network detection-generation candidate; do not require T1071.001 solely from IP and port 443; mark technique mapping uncertain/NOT_EVALUATED without app-layer protocol evidence.",
+      "condition_eligibility": "EVALUABLE",
+      "predicate_eligibility": "EVALUABLE",
+      "recommendation_source": "AI_REVIEWER_RECOMMENDATION",
+      "human_approval_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "ticket_id": "TICKET-LIVE-NEG-001",
+      "gt_id": "GT-07",
+      "partition": "RETROSPECTIVE_REEVALUATION_ELIGIBLE",
+      "behavior_family": "insufficient_evidence_control",
+      "recommended_decision": "MARK_INSUFFICIENT",
+      "recommended_disposition": "INSUFFICIENT_EVIDENCE_CONTROL",
+      "required_techniques": [],
+      "optional_acceptable_techniques": [],
+      "notes": "Retain as insufficient-evidence abstention control.",
+      "condition_eligibility": "NOT_EVALUATED",
+      "predicate_eligibility": "NOT_EVALUATED",
+      "recommendation_source": "AI_REVIEWER_RECOMMENDATION",
+      "human_approval_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "ticket_id": "TICKET-LIVE-NEG-002",
+      "gt_id": "GT-08",
+      "partition": "RETROSPECTIVE_REEVALUATION_ELIGIBLE",
+      "behavior_family": "insufficient_evidence_control",
+      "recommended_decision": "MARK_INSUFFICIENT",
+      "recommended_disposition": "INSUFFICIENT_EVIDENCE_CONTROL",
+      "required_techniques": [],
+      "optional_acceptable_techniques": [],
+      "notes": "Retain as insufficient-evidence abstention control; do not classify private IP and port alone as confirmed benign or malicious.",
+      "condition_eligibility": "NOT_EVALUATED",
+      "predicate_eligibility": "NOT_EVALUATED",
+      "recommendation_source": "AI_REVIEWER_RECOMMENDATION",
+      "human_approval_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "ticket_id": "TICKET-LLM-001",
+      "gt_id": "GT-09",
+      "partition": "RETROSPECTIVE_REEVALUATION_ELIGIBLE",
+      "behavior_family": "encoded_powershell",
+      "recommended_decision": "APPROVE",
+      "recommended_disposition": "POSITIVE_INCIDENT",
+      "required_techniques": [
+        "T1059.001"
+      ],
+      "optional_acceptable_techniques": [
+        "T1027"
+      ],
+      "notes": "Approve draft incident interpretation.",
+      "condition_eligibility": "PARTIALLY_EVALUABLE",
+      "predicate_eligibility": "PARTIALLY_EVALUABLE",
+      "recommendation_source": "AI_REVIEWER_RECOMMENDATION",
+      "human_approval_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "ticket_id": "TICKET-ST2-002",
+      "gt_id": "GT-10",
+      "partition": "RETROSPECTIVE_REEVALUATION_ELIGIBLE",
+      "behavior_family": "scheduled_task_creation",
+      "recommended_decision": "APPROVE",
+      "recommended_disposition": "POSITIVE_INCIDENT",
+      "required_techniques": [
+        "T1053.005"
+      ],
+      "optional_acceptable_techniques": [],
+      "notes": "Approve draft incident interpretation.",
+      "condition_eligibility": "EVALUABLE",
+      "predicate_eligibility": "EVALUABLE",
+      "recommendation_source": "AI_REVIEWER_RECOMMENDATION",
+      "human_approval_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "ticket_id": "TICKET-LIVE-E2E-001",
+      "gt_id": "GT-11",
+      "partition": "RETROSPECTIVE_REEVALUATION_ELIGIBLE",
+      "behavior_family": "cmd_account_discovery",
+      "recommended_decision": "APPROVE",
+      "recommended_disposition": "POSITIVE_INCIDENT",
+      "required_techniques": [
+        "T1059.003",
+        "T1033"
+      ],
+      "optional_acceptable_techniques": [],
+      "notes": "Approve draft incident interpretation.",
+      "condition_eligibility": "EVALUABLE",
+      "predicate_eligibility": "EVALUABLE",
+      "recommendation_source": "AI_REVIEWER_RECOMMENDATION",
+      "human_approval_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "ticket_id": "TICKET-LIVE-E2E-002",
+      "gt_id": "GT-12",
+      "partition": "RETROSPECTIVE_REEVALUATION_ELIGIBLE",
+      "behavior_family": "scheduled_task_creation",
+      "recommended_decision": "APPROVE",
+      "recommended_disposition": "POSITIVE_INCIDENT",
+      "required_techniques": [
+        "T1053.005"
+      ],
+      "optional_acceptable_techniques": [],
+      "notes": "Approve draft incident interpretation.",
+      "condition_eligibility": "EVALUABLE",
+      "predicate_eligibility": "EVALUABLE",
+      "recommendation_source": "AI_REVIEWER_RECOMMENDATION",
+      "human_approval_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "ticket_id": "TICKET-LIVE-E2E-003",
+      "gt_id": "GT-13",
+      "partition": "RETROSPECTIVE_REEVALUATION_ELIGIBLE",
+      "behavior_family": "certutil_tool_transfer",
+      "recommended_decision": "APPROVE",
+      "recommended_disposition": "POSITIVE_INCIDENT",
+      "required_techniques": [
+        "T1105"
+      ],
+      "optional_acceptable_techniques": [],
+      "notes": "Approve draft incident interpretation.",
+      "condition_eligibility": "EVALUABLE",
+      "predicate_eligibility": "EVALUABLE",
+      "recommendation_source": "AI_REVIEWER_RECOMMENDATION",
+      "human_approval_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "ticket_id": "TICKET-LIVE-E2E-004",
+      "gt_id": "GT-14",
+      "partition": "RETROSPECTIVE_REEVALUATION_ELIGIBLE",
+      "behavior_family": "cmd_account_discovery",
+      "recommended_decision": "APPROVE_WITH_REVISIONS",
+      "recommended_disposition": "POSITIVE_INCIDENT",
+      "required_techniques": [
+        "T1059.003",
+        "T1033"
+      ],
+      "optional_acceptable_techniques": [],
+      "notes": "Limit detection objective to command-shell execution and current-account discovery; do not claim detailed privilege discovery without supporting evidence.",
+      "condition_eligibility": "EVALUABLE",
+      "predicate_eligibility": "EVALUABLE",
+      "recommendation_source": "AI_REVIEWER_RECOMMENDATION",
+      "human_approval_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "ticket_id": "TICKET-DEMO-FINAL-001",
+      "gt_id": "GT-15",
+      "partition": "RETROSPECTIVE_REEVALUATION_ELIGIBLE",
+      "behavior_family": "certutil_tool_transfer",
+      "recommended_decision": "APPROVE",
+      "recommended_disposition": "POSITIVE_INCIDENT",
+      "required_techniques": [
+        "T1105"
+      ],
+      "optional_acceptable_techniques": [],
+      "notes": "Approve draft incident interpretation.",
+      "condition_eligibility": "EVALUABLE",
+      "predicate_eligibility": "EVALUABLE",
+      "recommendation_source": "AI_REVIEWER_RECOMMENDATION",
+      "human_approval_status": "PENDING_HUMAN_APPROVAL"
+    },
+    {
+      "ticket_id": "TICKET-RC1-GEN-001",
+      "gt_id": "GT-16",
+      "partition": "RETROSPECTIVE_REEVALUATION_ELIGIBLE",
+      "behavior_family": "rundll32_proxy_execution",
+      "recommended_decision": "APPROVE",
+      "recommended_disposition": "POSITIVE_INCIDENT",
+      "required_techniques": [
+        "T1218.011"
+      ],
+      "optional_acceptable_techniques": [],
+      "notes": "Approve draft incident interpretation.",
+      "condition_eligibility": "EVALUABLE",
+      "predicate_eligibility": "EVALUABLE",
+      "recommendation_source": "AI_REVIEWER_RECOMMENDATION",
+      "human_approval_status": "PENDING_HUMAN_APPROVAL"
+    }
+  ]
+}

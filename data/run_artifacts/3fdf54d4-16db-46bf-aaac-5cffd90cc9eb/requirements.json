@@ -1,0 +1,191 @@
+{
+  "bundle": {
+    "schema_version": "task03j_e_brgdg_v1",
+    "logsource_category": "process_creation",
+    "original_incident_objective": "Certutil Base64 Decode Execution: Platform: windows\nLogsource: process_creation\nImage: C:\\\\Windows\\\\System32\\\\certutil.exe\nCommandLine: certutil.exe -decode in.txt out.exe",
+    "extraction_completeness_status": "PARTIAL_OR_UNCERTAIN",
+    "requirements": [
+      {
+        "requirement_id": "REQ_01",
+        "role": "ACTOR",
+        "source_text_span": "certutil.exe",
+        "observed_evidence_refs": [
+          "OBS-TKT-TKT-1"
+        ],
+        "expected_telemetry_semantics": "process_creation:Image:endswith_or_contains:certutil.exe",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Entailed by authorized observation facts.",
+        "alternative_group_id": null
+      },
+      {
+        "requirement_id": "REQ_02",
+        "role": "TARGET",
+        "source_text_span": "out.exe",
+        "observed_evidence_refs": [
+          "OBS-TKT-TKT-1"
+        ],
+        "expected_telemetry_semantics": "process_creation:CommandLine:endswith_or_contains:out.exe",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Entailed by authorized observation facts.",
+        "alternative_group_id": null
+      },
+      {
+        "requirement_id": "REQ_03",
+        "role": "ACTION",
+        "source_text_span": "-decode",
+        "observed_evidence_refs": [
+          "OBS-TKT-TKT-1"
+        ],
+        "expected_telemetry_semantics": "process_creation:CommandLine:contains:-decode",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Explicit CLI switch/flag in ticket entailed in CommandLine.",
+        "alternative_group_id": null
+      },
+      {
+        "requirement_id": "REQ_04",
+        "role": "ACTION",
+        "source_text_span": "decode",
+        "observed_evidence_refs": [
+          "OBS-TKT-TKT-1"
+        ],
+        "expected_telemetry_semantics": "process_creation:commandline:contains:decode",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Action/behavior keyword present in ticket and entailed in authorized observation.",
+        "alternative_group_id": null
+      },
+      {
+        "requirement_id": "REQ_05",
+        "role": "TELEMETRY_CONSTRAINT",
+        "source_text_span": "Platform: windows",
+        "observed_evidence_refs": [],
+        "expected_telemetry_semantics": "UNMATCHED_INCIDENT_CLAUSE",
+        "modality": "UNRESOLVED",
+        "uncertainty_status": "UNCERTAIN",
+        "explanation_and_limitations": "Substantive incident clause not captured by deterministic lexical/telemetry extractors.",
+        "alternative_group_id": null
+      },
+      {
+        "requirement_id": "REQ_06",
+        "role": "TELEMETRY_CONSTRAINT",
+        "source_text_span": "Logsource: process_creation",
+        "observed_evidence_refs": [],
+        "expected_telemetry_semantics": "UNMATCHED_INCIDENT_CLAUSE",
+        "modality": "UNRESOLVED",
+        "uncertainty_status": "UNCERTAIN",
+        "explanation_and_limitations": "Substantive incident clause not captured by deterministic lexical/telemetry extractors.",
+        "alternative_group_id": null
+      }
+    ],
+    "alternative_groups": [],
+    "unmatched_clauses": [
+      "Platform: windows",
+      "Logsource: process_creation"
+    ],
+    "extraction_limitations": []
+  },
+  "mapping": {
+    "module_version": "task03j_e_brgdg_v1",
+    "mappings": [
+      {
+        "requirement_id": "REQ_01",
+        "role": "ACTOR",
+        "modality": "GLOBAL_REQUIRED",
+        "source_text_span": "certutil.exe",
+        "support_classification": "MISSING_CANDIDATE",
+        "semantic_coverage_verified": false,
+        "lexical_overlap_diagnostic": [],
+        "matched_candidates": [],
+        "parent_path_only_candidates": [],
+        "graph_attribution_classes": []
+      },
+      {
+        "requirement_id": "REQ_02",
+        "role": "TARGET",
+        "modality": "GLOBAL_REQUIRED",
+        "source_text_span": "out.exe",
+        "support_classification": "MISSING_CANDIDATE",
+        "semantic_coverage_verified": false,
+        "lexical_overlap_diagnostic": [],
+        "matched_candidates": [],
+        "parent_path_only_candidates": [],
+        "graph_attribution_classes": []
+      },
+      {
+        "requirement_id": "REQ_03",
+        "role": "ACTION",
+        "modality": "GLOBAL_REQUIRED",
+        "source_text_span": "-decode",
+        "support_classification": "MISSING_CANDIDATE",
+        "semantic_coverage_verified": false,
+        "lexical_overlap_diagnostic": [],
+        "matched_candidates": [],
+        "parent_path_only_candidates": [],
+        "graph_attribution_classes": []
+      },
+      {
+        "requirement_id": "REQ_04",
+        "role": "ACTION",
+        "modality": "GLOBAL_REQUIRED",
+        "source_text_span": "decode",
+        "support_classification": "MISSING_CANDIDATE",
+        "semantic_coverage_verified": false,
+        "lexical_overlap_diagnostic": [],
+        "matched_candidates": [],
+        "parent_path_only_candidates": [],
+        "graph_attribution_classes": []
+      },
+      {
+        "requirement_id": "REQ_05",
+        "role": "TELEMETRY_CONSTRAINT",
+        "modality": "UNRESOLVED",
+        "source_text_span": "Platform: windows",
+        "support_classification": "INSUFFICIENT_EVIDENCE",
+        "semantic_coverage_verified": false,
+        "lexical_overlap_diagnostic": [],
+        "matched_candidates": [],
+        "parent_path_only_candidates": [],
+        "graph_attribution_classes": []
+      },
+      {
+        "requirement_id": "REQ_06",
+        "role": "TELEMETRY_CONSTRAINT",
+        "modality": "UNRESOLVED",
+        "source_text_span": "Logsource: process_creation",
+        "support_classification": "INSUFFICIENT_EVIDENCE",
+        "semantic_coverage_verified": false,
+        "lexical_overlap_diagnostic": [],
+        "matched_candidates": [],
+        "parent_path_only_candidates": [],
+        "graph_attribution_classes": []
+      }
+    ],
+    "supported_count": 0,
+    "ambiguous_count": 0,
+    "total_requirements": 6,
+    "constraint_closure": {
+      "module_version": "task03i_c_methodology_v1",
+      "case_id": "brgdg_map",
+      "logsource_category": "process_creation",
+      "local_role_availability": false,
+      "candidate_compatibility": false,
+      "requirement_closure": false,
+      "structural_feasibility": false,
+      "complete_c0_feasibility": false,
+      "semantic_sufficiency": "NOT_ESTABLISHED_BY_STRUCTURE",
+      "rejected_unknown_requirement_candidates": [],
+      "rejected_logsource_candidates": [],
+      "observation_reports": [],
+      "operator_case_semantics": {
+        "contains": "CASE_INSENSITIVE_WINDOWS_STRING",
+        "equals": "CASE_INSENSITIVE_WINDOWS_STRING",
+        "startswith": "CASE_INSENSITIVE_WINDOWS_STRING",
+        "endswith": "CASE_INSENSITIVE_WINDOWS_STRING",
+        "re": "CASE_SENSITIVE_REGEX_UNLESS_INLINE_FLAG"
+      }
+    }
+  }
+}

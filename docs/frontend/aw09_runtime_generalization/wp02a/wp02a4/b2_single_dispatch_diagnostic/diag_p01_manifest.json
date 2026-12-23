@@ -1,0 +1,37 @@
+{
+  "work_package": "AW09-WP02A.4-B2-SINGLE-DISPATCH-DIAGNOSTIC",
+  "purpose": "integration_diagnostic_only_not_scientific_experiment",
+  "locked_configuration": {
+    "LLM_PROVIDER": "groq",
+    "LLM_EXECUTION_POLICY": "external_strict",
+    "GROQ_LIVE_ENABLED": "true",
+    "GROQ_MODEL": "openai/gpt-oss-20b",
+    "GROQ_BASE_URL": "https://api.groq.com/openai/v1",
+    "GROQ_STRUCTURED_OUTPUT_MODE": "json_object",
+    "GROQ_STRUCTURED_OUTPUT_STRICT": "false",
+    "GROQ_TIMEOUT_SECONDS": "45",
+    "GEMINI_LIVE_ENABLED": "false",
+    "OPENAI_LIVE_ENABLED": "false",
+    "CONTROLLED_LLM_ENABLED": "false",
+    "WEBHOOK_ENABLED": "false",
+    "FALLBACK_POLICY": "NO_SILENT_CROSS_VENDOR_FALLBACK",
+    "sampling_policy": "provider_default_sampling",
+    "max_output_tokens": null
+  },
+  "budget_contract": {
+    "max_primary": 1,
+    "max_repair": 0,
+    "max_retry": 0,
+    "max_total": 1
+  },
+  "diagnostic_case": {
+    "slot": "P01",
+    "source_ticket_id": "TICKET-LIVE-E2E-005",
+    "source_ticket_uuid": "09fa08ae-f267-47fe-a9b5-ecf5e6c1e3cc",
+    "authoritative_raw_hash": "990a16bb73a505606a030ca08edfaa95c6d162bc41ad8cc379aed8a454bee23c",
+    "expected_request_fingerprint_sha256": "e49a65ec3027b0dbba246afb12e351eeb4f97e56179bd0eaedac40dae6bc6f8c",
+    "category": "process_creation",
+    "kg_mode": "KG_ASSISTED",
+    "enable_single_turn_llm_repair": false
+  }
+}

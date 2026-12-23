@@ -1,0 +1,65 @@
+[
+  {
+    "baseline_id": "BASELINE_A_MINIMAL_IOC",
+    "baseline_name": "Direct C2 IP Match",
+    "description": "Matches destination IP 198.51.100.25 without port filtering.",
+    "status": "EVALUATED",
+    "metrics": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "false_positive_rate": 0.0,
+      "specificity": 1.0,
+      "accuracy": 1.0,
+      "support_attack": 2,
+      "support_benign": 2,
+      "evaluated_event_count": 4,
+      "skipped_event_count": 0,
+      "errored_event_count": 0,
+      "unknown_label_count": 0
+    },
+    "confusion_matrix": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 2,
+      "fn": 0
+    },
+    "comparison_notes": "Direct IP matching detects all connections to the C2 address across all ports."
+  },
+  {
+    "baseline_id": "BASELINE_B_UNGROUNDED_TICKET",
+    "baseline_name": "Ticket Endpoint Match (IP:Port)",
+    "description": "Matches destination IP 198.51.100.25 and port 443.",
+    "status": "EVALUATED",
+    "metrics": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "false_positive_rate": 0.0,
+      "specificity": 1.0,
+      "accuracy": 1.0,
+      "support_attack": 2,
+      "support_benign": 2,
+      "evaluated_event_count": 4,
+      "skipped_event_count": 0,
+      "errored_event_count": 0,
+      "unknown_label_count": 0
+    },
+    "confusion_matrix": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 2,
+      "fn": 0
+    },
+    "comparison_notes": "Matches the full pipeline rule exactly for this concrete indicator case."
+  },
+  {
+    "baseline_id": "BASELINE_C_SIGMAHQ",
+    "baseline_name": "SigmaHQ Reference Heuristic",
+    "description": "Static SigmaHQ rule for specific ephemeral adversary C2 IP; community SigmaHQ does not maintain static rules for ephemeral adversary IPs.",
+    "status": "REFERENCE_RULE_NOT_AVAILABLE",
+    "metrics": null,
+    "confusion_matrix": null,
+    "comparison_notes": "SigmaHQ does not maintain static rules for transient adversary IP addresses; dynamic threat feed integration is standard."
+  }
+]

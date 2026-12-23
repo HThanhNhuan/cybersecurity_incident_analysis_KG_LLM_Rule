@@ -1,0 +1,22 @@
+title: Suspicious Outbound Network Connection to C2 IP
+id: f8e70299-37c4-51c7-b2bd-706858d449f4
+status: experimental
+description: Detects outbound TCP connection to known threat actor command and control
+  infrastructure.
+references:
+  - https://attack.mitre.org/techniques/T1071/001/
+author: CTI-Detection-Engineering-Pipeline
+date: '2026-10-15'
+tags:
+  - attack.t1071
+  - attack.t1071.001
+logsource:
+  category: network_connection
+  product: windows
+  service: sysmon
+detection:
+  sel_dst_ip:
+    DestinationIp: 198.51.100.25
+  sel_dst_port:
+    DestinationPort: 443
+  condition: sel_dst_ip and sel_dst_port

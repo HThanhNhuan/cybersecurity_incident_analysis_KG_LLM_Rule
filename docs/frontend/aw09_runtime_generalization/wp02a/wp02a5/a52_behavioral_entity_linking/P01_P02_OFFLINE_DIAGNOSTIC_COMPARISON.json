@@ -1,0 +1,168 @@
+{
+  "work_package": "AW09-WP02A.5-A5.2",
+  "scope": "DEVELOPMENT_DIAGNOSTIC_COMPARISON_ONLY",
+  "P01": {
+    "ticket_id": "TICKET-LIVE-E2E-005",
+    "v1_historical": {
+      "grounded_entities_count": 0,
+      "kg_discovered_count": 1,
+      "kg_selected_count": 0
+    },
+    "v2_behavioral_linking": {
+      "accepted_links": [
+        {
+          "source_ticket_id": "TICKET-LIVE-E2E-005",
+          "observation_span": {
+            "start": 0,
+            "end": 30,
+            "text": "Adversary executes powershell."
+          },
+          "canonical_graph_node_id": "entity:attack_technique:T1059.001",
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "EXACT_NAME_OR_ALIAS",
+          "supporting_source_record_ids": [
+            "attack_technique:T1059.001"
+          ],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "canonical_entities_v1_2.json"
+          },
+          "matching_rationale": "Exact canonical label match 'PowerShell'.",
+          "relevance_score": 0.9,
+          "acceptance_decision": "ACCEPTED_GROUNDED_LINK",
+          "acceptance_reason": "Exact canonical name/alias match for 'PowerShell'.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "rejected_links": [
+        {
+          "source_ticket_id": "TICKET-LIVE-E2E-005",
+          "observation_span": {
+            "start": 30,
+            "end": 60,
+            "text": "exe with -nop -w hidden flags."
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "No active KG V2 ATT&CK concept reached minimum behavioral overlap (>=2 tokens).",
+          "relevance_score": 0.0,
+          "acceptance_decision": "NO_CANDIDATE",
+          "acceptance_reason": "No matching behavioral concept in KG V2.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        },
+        {
+          "source_ticket_id": "TICKET-LIVE-E2E-005",
+          "observation_span": {
+            "start": 120,
+            "end": 183,
+            "text": "exe with -nop -w hidden flags to bypass local execution policy."
+          },
+          "canonical_graph_node_id": "entity:attack_technique:T1127",
+          "authoritative_external_id": "T1127",
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [
+            "attack-pattern--ff25900d-76d5-449b-a351-8824e62fc81b"
+          ],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "Top candidate 'Trusted Developer Utilities Proxy Execution' overlap=['bypass', 'execution'], score=0.1266 < threshold=0.24.",
+          "relevance_score": 0.1266,
+          "acceptance_decision": "INSUFFICIENT_BEHAVIORAL_SUPPORT",
+          "acceptance_reason": "Score 0.1266 below acceptance threshold 0.24.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "actual_graph_seed_ids": [
+        "entity:attack_technique:T1059.001"
+      ],
+      "traversed_edges_count": 27,
+      "discovered_evidence_ids_count": 9,
+      "stage_lineage_flags": {
+        "behavioral_link_accepted": true,
+        "kg_seed_generated": true,
+        "graph_path_traversed": true,
+        "evidence_discovered": true,
+        "evidence_selected_by_fusion": false,
+        "evidence_serialized_to_llm": false,
+        "evidence_cited_and_verified": false
+      }
+    }
+  },
+  "P02": {
+    "ticket_id": "TICKET-DS-003",
+    "v1_historical": {
+      "grounded_entities_count": 0,
+      "kg_discovered_count": 0,
+      "kg_selected_count": 0
+    },
+    "v2_behavioral_linking": {
+      "accepted_links": [],
+      "rejected_links": [
+        {
+          "source_ticket_id": "TICKET-DS-003",
+          "observation_span": {
+            "start": 0,
+            "end": 48,
+            "text": "Suspicious Outbound Network Connection to C2 IP."
+          },
+          "canonical_graph_node_id": null,
+          "authoritative_external_id": null,
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "No active KG V2 ATT&CK concept reached minimum behavioral overlap (>=2 tokens).",
+          "relevance_score": 0.0,
+          "acceptance_decision": "NO_CANDIDATE",
+          "acceptance_reason": "No matching behavioral concept in KG V2.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        },
+        {
+          "source_ticket_id": "TICKET-DS-003",
+          "observation_span": {
+            "start": 48,
+            "end": 142,
+            "text": "Adversary establishes outbound command-and-control connection to malicious C2 infrastructure."
+          },
+          "canonical_graph_node_id": "entity:attack_technique:T1090",
+          "authoritative_external_id": "T1090",
+          "candidate_generation_channel": "CONTEXT_AWARE_BEHAVIORAL",
+          "supporting_source_record_ids": [
+            "attack-pattern--731f4f55-b6d0-41d1-a7a9-072a66389aea"
+          ],
+          "source_provenance": {
+            "provenance_tier": "INFERRED_ATTACK_HYPOTHESIS",
+            "source": "enterprise-attack.json"
+          },
+          "matching_rationale": "Top candidate 'Proxy' overlap=['infrastructure.', 'outbound'], score=0.1381 < threshold=0.24.",
+          "relevance_score": 0.1381,
+          "acceptance_decision": "INSUFFICIENT_BEHAVIORAL_SUPPORT",
+          "acceptance_reason": "Score 0.1381 below acceptance threshold 0.24.",
+          "score_semantics": "DETERMINISTIC_HEURISTIC_RELEVANCE_NOT_PROBABILITY"
+        }
+      ],
+      "actual_graph_seed_ids": [],
+      "traversed_edges_count": 0,
+      "discovered_evidence_ids_count": 0,
+      "stage_lineage_flags": {
+        "behavioral_link_accepted": false,
+        "kg_seed_generated": false,
+        "graph_path_traversed": false,
+        "evidence_discovered": false,
+        "evidence_selected_by_fusion": false,
+        "evidence_serialized_to_llm": false,
+        "evidence_cited_and_verified": false
+      }
+    }
+  }
+}

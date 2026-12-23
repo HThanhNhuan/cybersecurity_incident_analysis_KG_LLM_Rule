@@ -1,0 +1,53 @@
+{
+  "manifest_sha256": "e1a179a32999cd3172d61a25a944bdd3342846b79191609a2edba3b7d530f803",
+  "case_id": "syn_05_wmic_shadowcopy_delete",
+  "config": "M2_A",
+  "request_sha256": "1a218e1856df2e255ad8cec44dee09f78f2cbd4122e00b858233737fd4de29fd",
+  "canonical_registry_sha256": "d0e2217a03148725d227baa3cc29c15f6594a8954708f7ded66e37717de00600",
+  "alias_map_sha256": "317fddc9cd01404f10bf1f7221de74d4ecaa9eab70d837bfa4e345d29865c9b9",
+  "requirement_bundle_sha256": "2eec275295710c79bcccab59c3183cad210f65ffa6881ad83a5bbfefcf7cc8ca",
+  "response_sha256": "f65497c04410733ca2179890d3488aee6c0e25b19b9e59bbc12f69ac17a176cc",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "methodology_version": "task03j_a_brgdg_v2",
+    "overall_status": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "failure_category": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_a_brgdg_v2",
+      "c0_accepted": true,
+      "verified_structural_coverage": false,
+      "verified_evidence_support": true,
+      "original_incident_coverage": "EXPLICIT_PARTIAL_SCOPE_DETECTOR",
+      "generated_objective_consistency": "CONSISTENT",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_PENDING_REVIEW",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01"
+      ],
+      "unresolved_model_requirement_ids": [
+        "REQ_02"
+      ],
+      "missing_mandatory_requirement_ids": [],
+      "violations": [
+        "INVALID_REQUIREMENT_COVERAGE_ALIASES:REQ_02:[]"
+      ],
+      "scope_diagnostics": [
+        "MODEL_REQUIREMENT_UNRESOLVED:REQ_02",
+        "UNRESOLVED_REQUIREMENT_PRESENT:REQ_02:Inert synthetic scenario: wmic.exe deleting Volume Shadow Copies.",
+        "DECLARED_UNSUPPORTED_SCOPE:['REQ_02']"
+      ]
+    },
+    "sigma_yaml": null,
+    "final_spec_dict": null,
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [
+      "INVALID_REQUIREMENT_COVERAGE_ALIASES:REQ_02:[]"
+    ],
+    "generated_objective": "Detect execution of wmic.exe with command line containing \"Shadowcopy Delete\""
+  }
+}

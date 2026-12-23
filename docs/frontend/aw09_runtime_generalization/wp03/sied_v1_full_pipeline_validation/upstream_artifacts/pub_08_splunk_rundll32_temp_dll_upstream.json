@@ -1,0 +1,363 @@
+{
+  "case_id": "pub_08_splunk_rundll32_temp_dll",
+  "st1": {
+    "ticket_id": "ca555b92-ba24-5338-a44c-0a99b1574c31",
+    "ingestion_source": "alert_replay",
+    "created_at": "2026-12-06T07:03:42.459669Z",
+    "telemetry": {
+      "url": null,
+      "domain": null,
+      "page_title": "Rundll32 Executing DLL from User Temp Directory",
+      "page_context": "Observed rundll32.exe loading tmp12345.dll from AppData\\Local\\Temp.\nSysmon process_creation observed Image = \"C:\\Windows\\System32\\rundll32.exe\" and CommandLine = \"rundll32.exe C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmp12345.dll,MessageBoxThread\" and ParentImage = \"C:\\Windows\\System32\\cmd.exe\"",
+      "referrer": null,
+      "user_agent": null
+    },
+    "iocs": [
+      {
+        "type": "other",
+        "value": "C:\\Windows\\System32\\rundll32.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmp12345.dll",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "C:\\Windows\\System32\\cmd.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "rundll32.exe  C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmp12345.dll,MessageBoxThread",
+        "extraction_source": "raw_text",
+        "confidence": 0.95,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "rundll32.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": [
+          "strict_file_extension"
+        ]
+      },
+      {
+        "type": "other",
+        "value": "tmp12345.dll",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": [
+          "strict_file_extension"
+        ]
+      }
+    ],
+    "cti_matches": [],
+    "mitre_mapping": [],
+    "evidence_scores": {},
+    "llm_claims": [],
+    "verification_results": [],
+    "graph_reasoning_score": null,
+    "reasoning_paths": [],
+    "final_confidence": null,
+    "verdict": "unknown",
+    "severity": "info",
+    "generated_rules": [],
+    "recommendation": null,
+    "title": "Rundll32 Executing DLL from User Temp Directory",
+    "description": "Observed rundll32.exe loading tmp12345.dll from AppData\\Local\\Temp.\nSysmon process_creation observed Image = \"C:\\Windows\\System32\\rundll32.exe\" and CommandLine = \"rundll32.exe C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmp12345.dll,MessageBoxThread\" and ParentImage = \"C:\\Windows\\System32\\cmd.exe\"",
+    "source_url": null,
+    "source_domain": null,
+    "analyst_note": "",
+    "captured_at": null,
+    "ingested_at": "2026-12-06T07:03:42.459669Z",
+    "observables": [
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Windows\\System32\\rundll32.exe",
+        "normalized_value": "C:\\Windows\\System32\\rundll32.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          110,
+          142
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Windows\\System32\\rundll32.exe",
+            "char_span": [
+              110,
+              142
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmp12345.dll",
+        "normalized_value": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmp12345.dll",
+        "extraction_source": "raw_text",
+        "char_span": [
+          177,
+          226
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmp12345.dll",
+            "char_span": [
+              177,
+              226
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Windows\\System32\\cmd.exe",
+        "normalized_value": "C:\\Windows\\System32\\cmd.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          264,
+          291
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Windows\\System32\\cmd.exe",
+            "char_span": [
+              264,
+              291
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "command_line",
+        "raw_value": "rundll32.exe  C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmp12345.dll,MessageBoxThread",
+        "normalized_value": "rundll32.exe  C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmp12345.dll,MessageBoxThread",
+        "extraction_source": "raw_text",
+        "char_span": [
+          163,
+          243
+        ],
+        "confidence": 0.95,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "rundll32.exe  C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmp12345.dll,MessageBoxThread",
+            "char_span": [
+              163,
+              243
+            ],
+            "confidence": 0.95
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "executable_name",
+        "raw_value": "rundll32.exe",
+        "normalized_value": "rundll32.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          9,
+          21
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "rundll32.exe",
+            "char_span": [
+              9,
+              21
+            ],
+            "confidence": 1.0
+          },
+          {
+            "source": "raw_text",
+            "raw_value": "rundll32.exe",
+            "char_span": [
+              163,
+              175
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": [
+          "strict_file_extension"
+        ]
+      },
+      {
+        "type": "executable_name",
+        "raw_value": "tmp12345.dll",
+        "normalized_value": "tmp12345.dll",
+        "extraction_source": "raw_text",
+        "char_span": [
+          30,
+          42
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "tmp12345.dll",
+            "char_span": [
+              30,
+              42
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": [
+          "strict_file_extension"
+        ]
+      }
+    ],
+    "quality": {
+      "status": "PASS",
+      "quality_score": 0.9175,
+      "completeness_score": 0.85,
+      "observable_validity_score": 1.0,
+      "content_signal_score": 1.0,
+      "provenance_completeness": 0.7,
+      "valid_observable_count": 6,
+      "invalid_observable_count": 0,
+      "duplicate_observable_count": 1,
+      "observable_candidates_truncated": 0,
+      "pre_extraction_truncation_count": 0,
+      "warnings": [],
+      "errors": [],
+      "rejected_observables": [],
+      "quality_gate_passed": true
+    },
+    "ingestion_provenance": {
+      "ingestion_source": "alert_replay",
+      "source_url": null,
+      "captured_at": null,
+      "ingested_at": "2026-12-06T07:03:42.459669Z",
+      "parser_version": "1.0",
+      "normalization_version": "1.0",
+      "raw_content_hash": "1553911f0fb408e375c3f02b2557db6fc84b62aa5384206dc207a297d1b8a65e",
+      "submitted_observable_count": 0,
+      "extracted_observable_count": 7,
+      "observable_candidates_total": 7,
+      "observable_candidates_processed": 7,
+      "observable_candidates_truncated": 0,
+      "raw_text_extraction_truncated": false,
+      "analyst_note_extraction_truncated": false,
+      "submitted_observables_truncated": 0,
+      "pre_extraction_truncation_count": 0
+    },
+    "normalization_metadata": {
+      "content_trust": "untrusted_external_text",
+      "config_hash": "4114635f40fd637f57afb9d22fef34f3604b905298c2c8c835bad944aca11463",
+      "duplicate_observables_collapsed": 1,
+      "rejected_observables_count": 0,
+      "refanged_observables_count": 0,
+      "normalized_observables_with_actions_count": 6,
+      "observable_candidates_total": 7,
+      "observable_candidates_processed": 7,
+      "observable_candidates_truncated": 0,
+      "raw_text_extraction_truncated": false,
+      "analyst_note_extraction_truncated": false,
+      "submitted_observables_truncated": 0,
+      "pre_extraction_truncation_count": 0
+    }
+  },
+  "st2_summary": {
+    "grounded_evidence": 0,
+    "grounded_entities": 0,
+    "grounded_attacks": 0
+  },
+  "retrieval_rrf_ids": [
+    "831e4f66-5f84-553f-a5ce-b09e9a4aeded",
+    "051c0da5-9622-5a3c-9cd7-62c5229c96e3",
+    "1250fdec-1917-5b7c-9a94-3111b627a8bc",
+    "9ba425bd-11c9-54b6-95ab-d693e73e53e2",
+    "67237d36-a628-5cd9-8189-7b32d7e5967d",
+    "64edb92b-bd88-53bc-8bb6-ce4f88ec657c",
+    "a407c343-27f0-52c8-a3e8-46ebb6b057ce",
+    "a0d25ae2-90c6-5127-a441-ad789d6103de",
+    "82ef0b84-b09f-51a2-ab72-258122ecb553",
+    "341d70a9-0708-51af-9323-f28e8913c11f"
+  ],
+  "fusion_m2_ids": [
+    "831e4f66-5f84-553f-a5ce-b09e9a4aeded",
+    "051c0da5-9622-5a3c-9cd7-62c5229c96e3",
+    "1250fdec-1917-5b7c-9a94-3111b627a8bc",
+    "67237d36-a628-5cd9-8189-7b32d7e5967d",
+    "a407c343-27f0-52c8-a3e8-46ebb6b057ce",
+    "82ef0b84-b09f-51a2-ab72-258122ecb553",
+    "9ba425bd-11c9-54b6-95ab-d693e73e53e2",
+    "64edb92b-bd88-53bc-8bb6-ce4f88ec657c",
+    "341d70a9-0708-51af-9323-f28e8913c11f",
+    "a0d25ae2-90c6-5127-a441-ad789d6103de"
+  ],
+  "fusion_m3_ids": [
+    "831e4f66-5f84-553f-a5ce-b09e9a4aeded",
+    "051c0da5-9622-5a3c-9cd7-62c5229c96e3",
+    "1250fdec-1917-5b7c-9a94-3111b627a8bc",
+    "67237d36-a628-5cd9-8189-7b32d7e5967d",
+    "a407c343-27f0-52c8-a3e8-46ebb6b057ce",
+    "82ef0b84-b09f-51a2-ab72-258122ecb553",
+    "9ba425bd-11c9-54b6-95ab-d693e73e53e2",
+    "64edb92b-bd88-53bc-8bb6-ce4f88ec657c",
+    "341d70a9-0708-51af-9323-f28e8913c11f",
+    "a0d25ae2-90c6-5127-a441-ad789d6103de"
+  ]
+}

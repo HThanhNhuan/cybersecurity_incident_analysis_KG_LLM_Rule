@@ -1,0 +1,123 @@
+{
+  "acceptance_criteria": [
+    {
+      "id": "AC-01",
+      "criterion": "Unknown or unauthorized providers cannot be misclassified as trusted external providers.",
+      "status": "PASS",
+      "evidence": [
+        "test_r1_01_unknown_and_spoofed_providers_never_classify_as_external",
+        "resolve_provider_identity"
+      ]
+    },
+    {
+      "id": "AC-02",
+      "criterion": "Operational strict policy cannot silently fall back to controlled execution.",
+      "status": "PASS",
+      "evidence": [
+        "test_external_strict_gemini_selection_and_fail_closed",
+        "test_external_strict_openai_selection_and_no_controlled_fallback",
+        "test_r1_01_strict_policies_reject_overrides_and_direct_injections",
+        "test_r1_01_direct_injection_cannot_bypass_external_strict_in_workflow"
+      ]
+    },
+    {
+      "id": "AC-03",
+      "criterion": "Mocked execution cannot be represented as verified actual external execution.",
+      "status": "PASS",
+      "evidence": [
+        "test_gemini_request_scoped_telemetry_extracts_runtime_model_without_fallback",
+        "test_r1_02_execution_origin_matrix_and_fail_closed_unknown",
+        "test_r1_02_simulated_actual_httpx_loopback_transport_classification",
+        "test_mocked_external_gemini_and_stale_failure_isolation_in_workflow"
+      ]
+    },
+    {
+      "id": "AC-04",
+      "criterion": "System availability and external LLM readiness remain distinguishable.",
+      "status": "PASS",
+      "evidence": [
+        "test_capabilities_endpoint_contract_truthful_without_external_calls",
+        "wp02a1Readiness.spec.ts (4/4)"
+      ]
+    },
+    {
+      "id": "AC-05",
+      "criterion": "Attempt and dispatch accounting are truthful and unambiguous.",
+      "status": "PASS",
+      "evidence": [
+        "test_retry_policy_bounds_and_retry_after_cap",
+        "test_r1_02_execution_origin_matrix_and_fail_closed_unknown",
+        "test_r1_02_simulated_actual_httpx_loopback_transport_classification"
+      ]
+    },
+    {
+      "id": "AC-06",
+      "criterion": "Request fingerprints are independently verified against effective request parameters within the documented scope.",
+      "status": "PASS",
+      "evidence": [
+        "test_r1_04_independent_request_fingerprint_verification_gemini_and_openai"
+      ]
+    },
+    {
+      "id": "AC-07",
+      "criterion": "Exception telemetry is isolated across sequential and concurrent invocations.",
+      "status": "PASS",
+      "evidence": [
+        "test_sequential_stale_metadata_negative_control",
+        "test_r1_05_reused_exception_instance_and_concurrent_failure_isolation",
+        "test_r1_05_reused_secret_exception_isolated_and_redacted_end_to_end"
+      ]
+    },
+    {
+      "id": "AC-08",
+      "criterion": "End-to-end redaction negative controls pass.",
+      "status": "PASS",
+      "evidence": [
+        "test_r1_05_reused_exception_instance_and_concurrent_failure_isolation",
+        "test_r1_05_reused_secret_exception_isolated_and_redacted_end_to_end"
+      ]
+    },
+    {
+      "id": "AC-09",
+      "criterion": "Existing WP02A.1 functionality and legacy missing-data semantics remain intact.",
+      "status": "PASS",
+      "evidence": [
+        "test_wp02a1_workflow_and_api_provenance.py (6/6)",
+        "core_provider_trace_regression (57/57)",
+        "env_isolated_factory_cap_failclosed_smoke (17/17)"
+      ]
+    },
+    {
+      "id": "AC-10",
+      "criterion": "No new regressions are identified within the executed regression scope.",
+      "status": "PASS",
+      "evidence": [
+        "wp02a1_r1_pytest_results.xml (25/25)",
+        "wp02a1_r1_regression_core.xml (57/57)",
+        "wp02a1_r1_regression_env_isolated.xml (17/17)",
+        "post_db_restore_stage8_trace_draft_nokg (13/13)",
+        "wp02a1_r1_vitest_results.json (87/87)",
+        "full_unit_api_app/integration/root pre-existing failures triaged cleanly with 0 WP02A1-R1 regressions"
+      ]
+    },
+    {
+      "id": "AC-11",
+      "criterion": "Protected files and databases remain unchanged.",
+      "status": "PASS",
+      "evidence": [
+        "wp02a1_r1_diff_audit.json (unexpected_modified_count=0, missing_count=0)",
+        "data/app.db sha256=a2d15ee03f3a1ead7a6b876c90f1ebf6085893cd2ad5c7f250ea871ba994d3f5 verified by test_protected_database_checksum_unmodified",
+        "npm run build C03 71/72+1/1 PASS"
+      ]
+    },
+    {
+      "id": "AC-12",
+      "criterion": "Zero actual external LLM calls are executed.",
+      "status": "PASS",
+      "evidence": [
+        "Global socket.socket.connect non-localhost blocker across all test suites",
+        "actual_external_llm_calls=0"
+      ]
+    }
+  ]
+}

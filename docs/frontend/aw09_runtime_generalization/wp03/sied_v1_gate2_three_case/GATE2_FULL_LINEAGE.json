@@ -1,0 +1,2989 @@
+{
+  "pub_05_splunk_schtasks": {
+    "st1_v2": {
+      "st1_version": "st1_v2",
+      "ticket_id": "pub_05_splunk_schtasks",
+      "title": "Schtasks Persistence Creation Variants",
+      "description": "Observed schtasks.exe /Create configuring scheduled task persistence.",
+      "quality_status": "PASS",
+      "extraction_mode": "STRUCTURED_TELEMETRY_PRIMARY",
+      "structured_observations": [
+        {
+          "event_uid": "PUB05_GEN_01",
+          "logsource_category": "process_creation",
+          "platform": "windows",
+          "original_fields": {
+            "Image": "C:\\Windows\\System32\\schtasks.exe",
+            "CommandLine": "\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6",
+            "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+            "ParentCommandLine": "\"C:\\Windows\\system32\\cmd.exe\" "
+          },
+          "normalized_fields": {
+            "Image": "C:\\Windows\\System32\\schtasks.exe",
+            "CommandLine": "\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6",
+            "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+            "ParentCommandLine": "\"C:\\Windows\\system32\\cmd.exe\""
+          },
+          "provenance": {
+            "source": "structured_telemetry",
+            "event_uid": "PUB05_GEN_01",
+            "boundary_preserved": true
+          }
+        }
+      ],
+      "text_observables": [
+        {
+          "type": "file_path",
+          "raw_value": "C:\\Windows\\System32\\schtasks.exe",
+          "normalized_value": "C:\\Windows\\System32\\schtasks.exe"
+        },
+        {
+          "type": "file_path",
+          "raw_value": "C:\\Users\\Public\\Weber0.js",
+          "normalized_value": "C:\\Users\\Public\\Weber0.js"
+        },
+        {
+          "type": "file_path",
+          "raw_value": "C:\\Windows\\System32\\cmd.exe",
+          "normalized_value": "C:\\Windows\\System32\\cmd.exe"
+        },
+        {
+          "type": "command_line",
+          "raw_value": "C:\\Windows\\System32\\schtasks.exe  /Create /F /TN Disk Diag /TR explorer.exe C:\\Users\\Public\\Weber0.js /SC Minute /MO 6",
+          "normalized_value": "C:\\Windows\\System32\\schtasks.exe  /Create /F /TN Disk Diag /TR explorer.exe C:\\Users\\Public\\Weber0.js /SC Minute /MO 6"
+        },
+        {
+          "type": "executable_name",
+          "raw_value": "schtasks.exe",
+          "normalized_value": "schtasks.exe"
+        },
+        {
+          "type": "executable_name",
+          "raw_value": "explorer.exe",
+          "normalized_value": "explorer.exe"
+        }
+      ],
+      "repaired_command_lines": [
+        "C:\\Windows\\System32\\schtasks.exe  /Create /F /TN Disk Diag /TR explorer.exe C:\\Users\\Public\\Weber0.js /SC Minute /MO 6"
+      ]
+    },
+    "st2_v2_m3_only": {
+      "st2_version": "st2_v2",
+      "ticket_id": "pub_05_splunk_schtasks",
+      "exact_entity_resolutions": [
+        {
+          "association_kind": "EXACT_ENTITY_RESOLUTION",
+          "epistemic_status": "CONFIRMED_EXACT_MATCH",
+          "matched_term": "schtasks.exe",
+          "target_id": "tool:S0111",
+          "target_name": "schtasks",
+          "source_provenance": "outputs/canonical_entities.json",
+          "match_basis": "CONFIRMED_EXACT_MATCH",
+          "ambiguity_note": null
+        }
+      ],
+      "behavioral_associations": [],
+      "candidate_technique_hypotheses": [],
+      "unmatched_inputs": [
+        "explorer.exe"
+      ]
+    },
+    "query_text": "Schtasks Persistence Creation Variants Observed schtasks.exe /Create configuring scheduled task persistence. C:\\Windows\\System32\\schtasks.exe \"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6 ",
+    "arms": {
+      "M2": {
+        "selection_source": "DETERMINISTIC_FIXTURE_NOT_LLM",
+        "retrieval": [
+          {
+            "evidence_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[Lucifer](https://attack.mitre.org/software/S0532) has established persistence by creating the following scheduled task <code>schtasks /create /sc minute /mo 1 /tn QQMusic ^ /tr C:Users\\%USERPROFILE%\\Downloads\\spread.exe /F</code>.(Citation: Unit 42 Lucifer June 2020)",
+            "provenance": {
+              "source_record_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--54a73038-1937-4d71-a253-316e76d5413c",
+              "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
+              "target_technique_id": "T1053.005"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 1,
+            "score": 0.016091,
+            "bm25_rank": 1,
+            "bm25_score": 76.0929,
+            "dense_rank": 5,
+            "dense_score": 0.6481,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[POWERSTATS](https://attack.mitre.org/software/S0223) has established persistence through a scheduled task using the command <code>\u201dC:\\Windows\\system32\\schtasks.exe\u201d /Create /F /SC DAILY /ST 12:00 /TN MicrosoftEdge /TR \u201cc:\\Windows\\system32\\wscript.exe C:\\Windows\\temp\\Windows.vbe\u201d</code>.(Citation: ClearSky MuddyWater Nov 2018)",
+            "provenance": {
+              "source_record_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--e8545794-b98c-492b-a5b3-4b5a02682e37",
+              "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
+              "target_technique_id": "T1053.005"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 2,
+            "score": 0.015799,
+            "bm25_rank": 3,
+            "bm25_score": 73.5878,
+            "dense_rank": 4,
+            "dense_score": 0.6571,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[PUBLOAD](https://attack.mitre.org/software/S1228) has created scheduled tasks to maintain persistence with the command `schtasks.exe /F /Create /TN Microsoft_Licensing /sc minute /MO 1 /TR C:\\\\Users\\\\Public\\\\Libraries\\...`(Citation: Cisco Talos MUSTANG PANDA PLUGX PUBLOAD MAY 2022)(Citation: Lab52 MUSTANG PANDA PUBLOAD MAY 2023)(Citation: 2022 November_TrendMicro_Earth Preta_Toneshell_Pubload)",
+            "provenance": {
+              "source_record_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--3824852d-1957-4712-9da0-38143723c060",
+              "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
+              "target_technique_id": "T1053.005"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 3,
+            "score": 0.015531,
+            "bm25_rank": 5,
+            "bm25_score": 63.7145,
+            "dense_rank": 3,
+            "dense_score": 0.663,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[yty](https://attack.mitre.org/software/S0248) establishes persistence by creating a scheduled task with the command <code>SchTasks /Create /SC DAILY /TN BigData /TR \u201c + path_file + \u201c/ST 09:30\u201c</code>.(Citation: ASERT Donot March 2018)",
+            "provenance": {
+              "source_record_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--0817aaf2-afea-4c32-9285-4dcd1df5bf14",
+              "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
+              "target_technique_id": "T1053.005"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 4,
+            "score": 0.015524,
+            "bm25_rank": 6,
+            "bm25_score": 56.1705,
+            "dense_rank": 1,
+            "dense_score": 0.7188,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[Tomiris](https://attack.mitre.org/software/S0671) has used `SCHTASKS /CREATE /SC DAILY /TN StartDVL /TR \"[path to self]\" /ST 10:00` to establish persistence.(Citation: Kaspersky Tomiris Sep 2021)",
+            "provenance": {
+              "source_record_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--327b3a25-9e60-4431-b3b6-93b9c64eacbc",
+              "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
+              "target_technique_id": "T1053.005"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 5,
+            "score": 0.014772,
+            "bm25_rank": 8,
+            "bm25_score": 52.1636,
+            "dense_rank": 7,
+            "dense_score": 0.6314,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[Rancor](https://attack.mitre.org/groups/G0075) launched a scheduled task to gain persistence using the <code>schtasks /create /sc</code> command.(Citation: Rancor Unit42 June 2018)",
+            "provenance": {
+              "source_record_id": "relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142",
+              "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
+              "target_technique_id": "T1053.005"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 6,
+            "score": 0.014561,
+            "bm25_rank": 12,
+            "bm25_score": 47.2579,
+            "dense_rank": 2,
+            "dense_score": 0.6764,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[Earth Lusca](https://attack.mitre.org/groups/G1006) used the command <code>schtasks /Create /SC ONLOgon /TN WindowsUpdateCheck /TR \u201c[file path]\u201d /ru system</code> for persistence.(Citation: TrendMicro EarthLusca 2022)",
+            "provenance": {
+              "source_record_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034",
+              "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
+              "target_technique_id": "T1053.005"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 7,
+            "score": 0.014348,
+            "bm25_rank": 10,
+            "bm25_score": 51.2863,
+            "dense_rank": 9,
+            "dense_score": 0.6161,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "During [Frankenstein](https://attack.mitre.org/campaigns/C0001), the threat actors established persistence through a scheduled task using the command: `/Create /F /SC DAILY /ST 09:00 /TN WinUpdate /TR`, named \"WinUpdate\" (Citation: Talos Frankenstein June 2019)",
+            "provenance": {
+              "source_record_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "campaign--26d9ebae-de59-427f-ae9a-349456bae4b1",
+              "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
+              "target_technique_id": "T1053.005"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 8,
+            "score": 0.014245,
+            "bm25_rank": 7,
+            "bm25_score": 56.0276,
+            "dense_rank": 19,
+            "dense_score": 0.5626,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[CLAIMLOADER](https://attack.mitre.org/software/S1236) has created scheduled tasks that execute the loader every five(5) minutes using `schtasks /F /Create /TN \\\"<fake_software_name>\\\" /SC minute /MO 5 /TR\n\\\"C:\\\\ProgramData\\\\<path_to_exe> <hardcoded_argument>\\`.(Citation: 2025_IBM_PUBLOAD_TONESHELL_HIUPAN_CLAIMLOADER_MUSTANG PANDA)",
+            "provenance": {
+              "source_record_id": "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--47e4b55a-7803-4bf5-822c-906a1ecbdd6e",
+              "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
+              "target_technique_id": "T1053.005"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 9,
+            "score": 0.013999,
+            "bm25_rank": 4,
+            "bm25_score": 65.0597,
+            "dense_rank": 38,
+            "dense_score": 0.5225,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--3f03658e-6396-4777-adc1-4612abc54739",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[Tarrask](https://attack.mitre.org/software/S1011) may abuse the Windows schtasks command-line tool to create \"hidden\" scheduled tasks.(Citation: Tarrask scheduled task)",
+            "provenance": {
+              "source_record_id": "relationship--3f03658e-6396-4777-adc1-4612abc54739",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--988976ff-beeb-4fb5-b07d-ca7437ea66e8",
+              "target_ref": "attack-pattern--d1fcf083-a721-4223-aedf-bf8960798d62",
+              "target_technique_id": "T1059.003"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 10,
+            "score": 0.013745,
+            "bm25_rank": 15,
+            "bm25_score": 21.4391,
+            "dense_rank": 8,
+            "dense_score": 0.6264,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--80e20d44-b799-4734-9de3-009f564f3ca0",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "During [Operation CuckooBees](https://attack.mitre.org/campaigns/C0012), the threat actors used scheduled tasks to execute batch scripts for lateral movement with the following command: `SCHTASKS /Create /S <IP Address> /U <Username> /p <Password> /SC ONCE /TN test /TR <Path to a Batch File> /ST <Time> /RU SYSTEM.`(Citation: Cybereason OperationCuckooBees May 2022)",
+            "provenance": {
+              "source_record_id": "relationship--80e20d44-b799-4734-9de3-009f564f3ca0",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "campaign--93c23946-49af-41f4-ac03-40f9ffc7419b",
+              "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
+              "target_technique_id": "T1053.005"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 11,
+            "score": 0.01316,
+            "bm25_rank": 13,
+            "bm25_score": 36.8035,
+            "dense_rank": 24,
+            "dense_score": 0.5471,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--0ca1948b-476c-4ff5-a792-f3790250bdc1",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "An [APT3](https://attack.mitre.org/groups/G0022) downloader creates persistence by creating the following scheduled task: <code>schtasks /create /tn \"mysc\" /tr C:\\Users\\Public\\test.exe /sc ONLOGON /ru \"System\"</code>.(Citation: FireEye Operation Double Tap)",
+            "provenance": {
+              "source_record_id": "relationship--0ca1948b-476c-4ff5-a792-f3790250bdc1",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "intrusion-set--0bbdf25b-30ff-4894-a1cd-49260d0dd2d9",
+              "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
+              "target_technique_id": "T1053.005"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 12,
+            "score": 0.012949,
+            "bm25_rank": 9,
+            "bm25_score": 51.3065,
+            "dense_rank": 47,
+            "dense_score": 0.513,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          }
+        ],
+        "graph_paths": [],
+        "fusion_counts": {
+          "observed_facts": 1,
+          "retained_reference_guidance": 12,
+          "excluded_duplicates": 0
+        },
+        "candidate_records": 46,
+        "unique_predicates": 6,
+        "unverified_semantic_count": 0,
+        "selected_candidate_ids": [
+          "beh_e95b9789e8d8",
+          "beh_0a1f19bf148d"
+        ],
+        "materialization": {
+          "status": "MATERIALIZED",
+          "errors": [],
+          "spec_dict": {
+            "ticket_id": "pub_05_splunk_schtasks",
+            "evidence_bundle_id": "gate2-pub_05_splunk_schtasks-M2",
+            "title": "GATE2 pub_05_splunk_schtasks M2",
+            "detection_objective": "Observed schtasks.exe /Create configuring scheduled task persistence.",
+            "log_source": {
+              "category": "process_creation",
+              "product": "windows"
+            },
+            "required_fields": [
+              "CommandLine",
+              "Image"
+            ],
+            "selection_conditions": [
+              {
+                "selection_id": "beh_e95b9789e8d8",
+                "field": "Image",
+                "operator": "endswith",
+                "value": "\\schtasks.exe",
+                "evidence_ids": [
+                  "obs-pub05_gen_01",
+                  "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+                ]
+              },
+              {
+                "selection_id": "beh_0a1f19bf148d",
+                "field": "CommandLine",
+                "operator": "contains",
+                "value": "/sc",
+                "evidence_ids": [
+                  "obs-pub05_gen_01",
+                  "relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01"
+                ]
+              }
+            ],
+            "condition": "beh_e95b9789e8d8 and beh_0a1f19bf148d",
+            "evidence_ids": [
+              "obs-pub05_gen_01",
+              "relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01",
+              "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+            ],
+            "validated_confidence": 0.0,
+            "attack_techniques": [],
+            "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+            "limitations": [
+              "Requires researcher review and held-out validation."
+            ]
+          }
+        },
+        "c0_v2": {
+          "c0_version": "c0_v2_hardened",
+          "atomic_support": true,
+          "branch_support": true,
+          "incident_applicable": true,
+          "c0_accepted": true,
+          "c0_status": "SUPPORTED",
+          "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+          "human_confirmation_required": false,
+          "c0_violations": [],
+          "branch_traces": [
+            {
+              "branch_index": 0,
+              "observed_ref": "obs-pub05_gen_01",
+              "selections": [
+                "beh_e95b9789e8d8",
+                "beh_0a1f19bf148d"
+              ],
+              "supported": true
+            }
+          ]
+        },
+        "validator_status": "VERIFIED",
+        "validator_uncalibrated_score": 1.0,
+        "sigma_status": "COMPILED",
+        "pysigma_valid": true,
+        "kg_contributed_to_selected": []
+      },
+      "M3": {
+        "selection_source": "DETERMINISTIC_FIXTURE_NOT_LLM",
+        "retrieval": [
+          {
+            "evidence_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[Lucifer](https://attack.mitre.org/software/S0532) has established persistence by creating the following scheduled task <code>schtasks /create /sc minute /mo 1 /tn QQMusic ^ /tr C:Users\\%USERPROFILE%\\Downloads\\spread.exe /F</code>.(Citation: Unit 42 Lucifer June 2020)",
+            "provenance": {
+              "source_record_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--54a73038-1937-4d71-a253-316e76d5413c",
+              "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
+              "target_technique_id": "T1053.005"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 1,
+            "score": 0.016091,
+            "bm25_rank": 1,
+            "bm25_score": 76.0929,
+            "dense_rank": 5,
+            "dense_score": 0.6481,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[POWERSTATS](https://attack.mitre.org/software/S0223) has established persistence through a scheduled task using the command <code>\u201dC:\\Windows\\system32\\schtasks.exe\u201d /Create /F /SC DAILY /ST 12:00 /TN MicrosoftEdge /TR \u201cc:\\Windows\\system32\\wscript.exe C:\\Windows\\temp\\Windows.vbe\u201d</code>.(Citation: ClearSky MuddyWater Nov 2018)",
+            "provenance": {
+              "source_record_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--e8545794-b98c-492b-a5b3-4b5a02682e37",
+              "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
+              "target_technique_id": "T1053.005"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 2,
+            "score": 0.015799,
+            "bm25_rank": 3,
+            "bm25_score": 73.5878,
+            "dense_rank": 4,
+            "dense_score": 0.6571,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[PUBLOAD](https://attack.mitre.org/software/S1228) has created scheduled tasks to maintain persistence with the command `schtasks.exe /F /Create /TN Microsoft_Licensing /sc minute /MO 1 /TR C:\\\\Users\\\\Public\\\\Libraries\\...`(Citation: Cisco Talos MUSTANG PANDA PLUGX PUBLOAD MAY 2022)(Citation: Lab52 MUSTANG PANDA PUBLOAD MAY 2023)(Citation: 2022 November_TrendMicro_Earth Preta_Toneshell_Pubload)",
+            "provenance": {
+              "source_record_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--3824852d-1957-4712-9da0-38143723c060",
+              "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
+              "target_technique_id": "T1053.005"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 3,
+            "score": 0.015531,
+            "bm25_rank": 5,
+            "bm25_score": 63.7145,
+            "dense_rank": 3,
+            "dense_score": 0.663,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[yty](https://attack.mitre.org/software/S0248) establishes persistence by creating a scheduled task with the command <code>SchTasks /Create /SC DAILY /TN BigData /TR \u201c + path_file + \u201c/ST 09:30\u201c</code>.(Citation: ASERT Donot March 2018)",
+            "provenance": {
+              "source_record_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--0817aaf2-afea-4c32-9285-4dcd1df5bf14",
+              "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
+              "target_technique_id": "T1053.005"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 4,
+            "score": 0.015524,
+            "bm25_rank": 6,
+            "bm25_score": 56.1705,
+            "dense_rank": 1,
+            "dense_score": 0.7188,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[Tomiris](https://attack.mitre.org/software/S0671) has used `SCHTASKS /CREATE /SC DAILY /TN StartDVL /TR \"[path to self]\" /ST 10:00` to establish persistence.(Citation: Kaspersky Tomiris Sep 2021)",
+            "provenance": {
+              "source_record_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--327b3a25-9e60-4431-b3b6-93b9c64eacbc",
+              "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
+              "target_technique_id": "T1053.005"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 5,
+            "score": 0.014772,
+            "bm25_rank": 8,
+            "bm25_score": 52.1636,
+            "dense_rank": 7,
+            "dense_score": 0.6314,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[Rancor](https://attack.mitre.org/groups/G0075) launched a scheduled task to gain persistence using the <code>schtasks /create /sc</code> command.(Citation: Rancor Unit42 June 2018)",
+            "provenance": {
+              "source_record_id": "relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142",
+              "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
+              "target_technique_id": "T1053.005"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 6,
+            "score": 0.014561,
+            "bm25_rank": 12,
+            "bm25_score": 47.2579,
+            "dense_rank": 2,
+            "dense_score": 0.6764,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[Earth Lusca](https://attack.mitre.org/groups/G1006) used the command <code>schtasks /Create /SC ONLOgon /TN WindowsUpdateCheck /TR \u201c[file path]\u201d /ru system</code> for persistence.(Citation: TrendMicro EarthLusca 2022)",
+            "provenance": {
+              "source_record_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034",
+              "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
+              "target_technique_id": "T1053.005"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 7,
+            "score": 0.014348,
+            "bm25_rank": 10,
+            "bm25_score": 51.2863,
+            "dense_rank": 9,
+            "dense_score": 0.6161,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "During [Frankenstein](https://attack.mitre.org/campaigns/C0001), the threat actors established persistence through a scheduled task using the command: `/Create /F /SC DAILY /ST 09:00 /TN WinUpdate /TR`, named \"WinUpdate\" (Citation: Talos Frankenstein June 2019)",
+            "provenance": {
+              "source_record_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "campaign--26d9ebae-de59-427f-ae9a-349456bae4b1",
+              "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9",
+              "target_technique_id": "T1053.005"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 8,
+            "score": 0.014245,
+            "bm25_rank": 7,
+            "bm25_score": 56.0276,
+            "dense_rank": 19,
+            "dense_score": 0.5626,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "strategy:DET0441",
+            "record_kind": "detection_strategy",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Detection of Suspicious Scheduled Task Creation and Execution on Windows",
+            "provenance": {
+              "file_hash": "c0c463e0c303f62bd7442a80c8ee2f9ea5f19c8268c50f9dcfd36d78a8d18985",
+              "record_hash": "3d69aecc3929c4c8ec776ce56c9831d7d69fe306a950eadfb7cdfc912b572d85",
+              "source_file": "enterprise-attack.json",
+              "source_path": "C:\\CT502H\\thesis-cti\\datasets\\attack-stix-data\\enterprise-attack\\enterprise-attack.json"
+            },
+            "retrieval_origin": "GRAPH_DISCOVERED",
+            "rank": 9,
+            "score": null,
+            "uncalibrated_graph_hop_rank": 1,
+            "score_interpretation": "UNCALIBRATED_GRAPH_HOP_ONLY"
+          }
+        ],
+        "graph_paths": [
+          {
+            "source_id": "strategy:DET0441",
+            "relation_type": "DETECTS",
+            "target_id": "entity:attack_technique:T1053.005",
+            "confidence_tier": "DETERMINISTIC"
+          }
+        ],
+        "fusion_counts": {
+          "observed_facts": 1,
+          "retained_reference_guidance": 9,
+          "excluded_duplicates": 0
+        },
+        "candidate_records": 33,
+        "unique_predicates": 6,
+        "unverified_semantic_count": 0,
+        "selected_candidate_ids": [
+          "beh_e95b9789e8d8",
+          "beh_0a1f19bf148d"
+        ],
+        "materialization": {
+          "status": "MATERIALIZED",
+          "errors": [],
+          "spec_dict": {
+            "ticket_id": "pub_05_splunk_schtasks",
+            "evidence_bundle_id": "gate2-pub_05_splunk_schtasks-M3",
+            "title": "GATE2 pub_05_splunk_schtasks M3",
+            "detection_objective": "Observed schtasks.exe /Create configuring scheduled task persistence.",
+            "log_source": {
+              "category": "process_creation",
+              "product": "windows"
+            },
+            "required_fields": [
+              "CommandLine",
+              "Image"
+            ],
+            "selection_conditions": [
+              {
+                "selection_id": "beh_e95b9789e8d8",
+                "field": "Image",
+                "operator": "endswith",
+                "value": "\\schtasks.exe",
+                "evidence_ids": [
+                  "obs-pub05_gen_01",
+                  "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+                ]
+              },
+              {
+                "selection_id": "beh_0a1f19bf148d",
+                "field": "CommandLine",
+                "operator": "contains",
+                "value": "/sc",
+                "evidence_ids": [
+                  "obs-pub05_gen_01",
+                  "relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01"
+                ]
+              }
+            ],
+            "condition": "beh_e95b9789e8d8 and beh_0a1f19bf148d",
+            "evidence_ids": [
+              "obs-pub05_gen_01",
+              "relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01",
+              "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+            ],
+            "validated_confidence": 0.0,
+            "attack_techniques": [],
+            "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+            "limitations": [
+              "Requires researcher review and held-out validation."
+            ]
+          }
+        },
+        "c0_v2": {
+          "c0_version": "c0_v2_hardened",
+          "atomic_support": true,
+          "branch_support": true,
+          "incident_applicable": true,
+          "c0_accepted": true,
+          "c0_status": "SUPPORTED",
+          "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+          "human_confirmation_required": false,
+          "c0_violations": [],
+          "branch_traces": [
+            {
+              "branch_index": 0,
+              "observed_ref": "obs-pub05_gen_01",
+              "selections": [
+                "beh_e95b9789e8d8",
+                "beh_0a1f19bf148d"
+              ],
+              "supported": true
+            }
+          ]
+        },
+        "validator_status": "VERIFIED",
+        "validator_uncalibrated_score": 1.0,
+        "sigma_status": "COMPILED",
+        "pysigma_valid": true,
+        "kg_contributed_to_selected": []
+      }
+    }
+  },
+  "syn_01_certutil_decode": {
+    "st1_v2": {
+      "st1_version": "st1_v2",
+      "ticket_id": "syn_01_certutil_decode",
+      "title": "Certutil Base64 Payload Decoding",
+      "description": "Inert synthetic scenario: certutil.exe used to decode an encoded payload on disk.",
+      "quality_status": "PASS",
+      "extraction_mode": "STRUCTURED_TELEMETRY_PRIMARY",
+      "structured_observations": [
+        {
+          "event_uid": "SYN01_GEN_01",
+          "logsource_category": "process_creation",
+          "platform": "windows",
+          "original_fields": {
+            "Image": "C:\\Windows\\System32\\certutil.exe",
+            "CommandLine": "certutil.exe -decode C:\\Temp\\payload.b64 C:\\Temp\\payload.bin"
+          },
+          "normalized_fields": {
+            "Image": "C:\\Windows\\System32\\certutil.exe",
+            "CommandLine": "certutil.exe -decode C:\\Temp\\payload.b64 C:\\Temp\\payload.bin"
+          },
+          "provenance": {
+            "source": "structured_telemetry",
+            "event_uid": "SYN01_GEN_01",
+            "boundary_preserved": true
+          }
+        },
+        {
+          "event_uid": "SYN01_GEN_02",
+          "logsource_category": "process_creation",
+          "platform": "windows",
+          "original_fields": {
+            "Image": "C:\\Windows\\System32\\certutil.exe",
+            "CommandLine": "certutil.exe -decode C:\\Users\\Public\\stage.txt C:\\Users\\Public\\stage.dll"
+          },
+          "normalized_fields": {
+            "Image": "C:\\Windows\\System32\\certutil.exe",
+            "CommandLine": "certutil.exe -decode C:\\Users\\Public\\stage.txt C:\\Users\\Public\\stage.dll"
+          },
+          "provenance": {
+            "source": "structured_telemetry",
+            "event_uid": "SYN01_GEN_02",
+            "boundary_preserved": true
+          }
+        }
+      ],
+      "text_observables": [
+        {
+          "type": "file_path",
+          "raw_value": "C:\\Windows\\System32\\certutil.exe",
+          "normalized_value": "C:\\Windows\\System32\\certutil.exe"
+        },
+        {
+          "type": "file_path",
+          "raw_value": "C:\\Temp\\payload.b64",
+          "normalized_value": "C:\\Temp\\payload.b64"
+        },
+        {
+          "type": "file_path",
+          "raw_value": "C:\\Temp\\payload.bin",
+          "normalized_value": "C:\\Temp\\payload.bin"
+        },
+        {
+          "type": "file_path",
+          "raw_value": "C:\\Users\\Public\\stage.txt",
+          "normalized_value": "C:\\Users\\Public\\stage.txt"
+        },
+        {
+          "type": "file_path",
+          "raw_value": "C:\\Users\\Public\\stage.dll",
+          "normalized_value": "C:\\Users\\Public\\stage.dll"
+        },
+        {
+          "type": "command_line",
+          "raw_value": "certutil.exe -decode C:\\Temp\\payload.b64 C:\\Temp\\payload.bin",
+          "normalized_value": "certutil.exe -decode C:\\Temp\\payload.b64 C:\\Temp\\payload.bin"
+        },
+        {
+          "type": "command_line",
+          "raw_value": "certutil.exe -decode C:\\Users\\Public\\stage.txt C:\\Users\\Public\\stage.dll",
+          "normalized_value": "certutil.exe -decode C:\\Users\\Public\\stage.txt C:\\Users\\Public\\stage.dll"
+        },
+        {
+          "type": "executable_name",
+          "raw_value": "certutil.exe",
+          "normalized_value": "certutil.exe"
+        }
+      ],
+      "repaired_command_lines": [
+        "certutil.exe -decode C:\\Temp\\payload.b64 C:\\Temp\\payload.bin",
+        "certutil.exe -decode C:\\Users\\Public\\stage.txt C:\\Users\\Public\\stage.dll"
+      ]
+    },
+    "st2_v2_m3_only": {
+      "st2_version": "st2_v2",
+      "ticket_id": "syn_01_certutil_decode",
+      "exact_entity_resolutions": [
+        {
+          "association_kind": "EXACT_ENTITY_RESOLUTION",
+          "epistemic_status": "CONFIRMED_EXACT_MATCH",
+          "matched_term": "certutil.exe",
+          "target_id": "tool:S0160",
+          "target_name": "certutil",
+          "source_provenance": "outputs/canonical_entities.json",
+          "match_basis": "CONFIRMED_EXACT_MATCH",
+          "ambiguity_note": null
+        }
+      ],
+      "behavioral_associations": [
+        {
+          "association_kind": "REFERENCE_BEHAVIORAL_ASSOCIATION",
+          "epistemic_status": "CANDIDATE_HYPOTHESIS",
+          "matched_term": "certutil.exe",
+          "target_id": "analytic:AN0672",
+          "target_name": "AN0672",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl",
+          "match_basis": "LEXICAL_TOOL_MATCH_ONLY",
+          "ambiguity_note": "Lexical tool/executable match in analytic description; dual-use binary requires command-line context."
+        }
+      ],
+      "candidate_technique_hypotheses": [
+        {
+          "association_kind": "CANDIDATE_TECHNIQUE_HYPOTHESIS",
+          "epistemic_status": "CANDIDATE_HYPOTHESIS",
+          "matched_term": "certutil.exe",
+          "target_id": "T1649",
+          "target_name": "Steal or Forge Authentication Certificates",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_edges.jsonl (HAS_ANALYTIC + DETECTS)",
+          "match_basis": "LEXICAL_TOOL_MATCH_ONLY",
+          "ambiguity_note": "Unconfirmed candidate hypothesis derived solely from blind executable-to-analytic association."
+        }
+      ],
+      "unmatched_inputs": []
+    },
+    "query_text": "Certutil Base64 Payload Decoding Inert synthetic scenario: certutil.exe used to decode an encoded payload on disk. C:\\Windows\\System32\\certutil.exe certutil.exe -decode C:\\Temp\\payload.b64 C:\\Temp\\payload.bin  C:\\Windows\\System32\\certutil.exe certutil.exe -decode C:\\Users\\Public\\stage.txt C:\\Users\\Public\\stage.dll ",
+    "arms": {
+      "M2": {
+        "selection_source": "DETERMINISTIC_FIXTURE_NOT_LLM",
+        "retrieval": [
+          {
+            "evidence_id": "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "An [APT28](https://attack.mitre.org/groups/G0007) macro uses the command <code>certutil -decode</code> to decode contents of a .txt file storing the base64 encoded payload.(Citation: Unit 42 Sofacy Feb 2018)(Citation: Palo Alto Sofacy 06-2018)",
+            "provenance": {
+              "source_record_id": "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c",
+              "target_ref": "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c",
+              "target_technique_id": "T1140"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 1,
+            "score": 0.016393,
+            "bm25_rank": 1,
+            "bm25_score": 39.4501,
+            "dense_rank": 1,
+            "dense_score": 0.6867,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--d7702458-8b9d-49e8-a494-b5d87681f2c5",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[FIN13](https://attack.mitre.org/groups/G1016) has utilized `certutil` to decode base64 encoded versions of custom malware.(Citation: Mandiant FIN13 Aug 2022)",
+            "provenance": {
+              "source_record_id": "relationship--d7702458-8b9d-49e8-a494-b5d87681f2c5",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "intrusion-set--fd66436e-4d33-450e-ac4c-f7810f1c85f4",
+              "target_ref": "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c",
+              "target_technique_id": "T1140"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 2,
+            "score": 0.015385,
+            "bm25_rank": 5,
+            "bm25_score": 26.8774,
+            "dense_rank": 5,
+            "dense_score": 0.6077,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[Emotet](https://attack.mitre.org/software/S0367) uses a copy of `certutil.exe` stored in a temporary directory for process hollowing, starting the program in a suspended state before loading malicious code.(Citation: emotet_trendmicro_mar2023)",
+            "provenance": {
+              "source_record_id": "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--32066e94-3112-48ca-b9eb-ba2b59d2f023",
+              "target_ref": "attack-pattern--b200542e-e877-4395-875b-cf1a44537ca4",
+              "target_technique_id": "T1055.012"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 3,
+            "score": 0.014502,
+            "bm25_rank": 6,
+            "bm25_score": 26.0667,
+            "dense_rank": 17,
+            "dense_score": 0.5591,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--5918cee6-c2f1-41be-ab96-36f3d17e5293",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[certutil](https://attack.mitre.org/software/S0160) has been used to decode binaries hidden inside certificate files as Base64 information.(Citation: Malwarebytes Targeted Attack against Saudi Arabia)",
+            "provenance": {
+              "source_record_id": "relationship--5918cee6-c2f1-41be-ab96-36f3d17e5293",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "tool--0a68f1f1-da74-4d28-8d9a-696c082706cc",
+              "target_ref": "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c",
+              "target_technique_id": "T1140"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 4,
+            "score": 0.014484,
+            "bm25_rank": 12,
+            "bm25_score": 21.4477,
+            "dense_rank": 3,
+            "dense_score": 0.6527,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "analytic:AN0767",
+            "record_kind": "analytic",
+            "source": "kg_v2_runtime",
+            "canonical_text": "AN0767 | Analytic 0767 | An adversary leverages built-in tools such as certutil.exe, powershell.exe, or copy.exe to decode, reassemble, or extract hidden malicious content from obfuscated containers or encoded formats. The decoding utility often spawns shortly after file staging or download and may be chained with script interpreters or further payload execution. | [{\"channel\": \"EventCode=1\", \"name\": \"WinEventLog:Sysmon\", \"x_mitre_data_component_ref\": \"x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077\"}, {\"channel\": \"EventCode=11\", \"name\": \"WinEventLog:Sysmon\", \"x_mitre_data_component_ref\": \"x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c\"}, {\"channel\": \"EventCode=10\", \"name\": \"WinEventLog:Sysmon\", \"x_mitre_data_component_ref\": \"x-mitre-data-component--1887a270-576a-4049-84de-ef746b2572d6\"}]",
+            "provenance": {
+              "file_hash": "c0c463e0c303f62bd7442a80c8ee2f9ea5f19c8268c50f9dcfd36d78a8d18985",
+              "record_hash": "93b6d33642543df9a0bf0b198291c4cd14e3a630cdc11012c78f35d518834ca6",
+              "source_file": "enterprise-attack.json",
+              "source_path": "C:\\CT502H\\thesis-cti\\datasets\\attack-stix-data\\enterprise-attack\\enterprise-attack.json"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 5,
+            "score": 0.014408,
+            "bm25_rank": 3,
+            "bm25_score": 30.6054,
+            "dense_rank": 31,
+            "dense_score": 0.5338,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--0f5462cb-ac39-49d1-848e-aefaaab321e3",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[certutil](https://attack.mitre.org/software/S0160) may be used to Base64 encode collected data.(Citation: TechNet Certutil)(Citation: LOLBAS Certutil)",
+            "provenance": {
+              "source_record_id": "relationship--0f5462cb-ac39-49d1-848e-aefaaab321e3",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "tool--0a68f1f1-da74-4d28-8d9a-696c082706cc",
+              "target_ref": "attack-pattern--00f90846-cbd1-4fc5-9233-df5c2bf2a662",
+              "target_technique_id": "T1560.001"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 6,
+            "score": 0.014298,
+            "bm25_rank": 14,
+            "bm25_score": 20.9379,
+            "dense_rank": 2,
+            "dense_score": 0.6533,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--566d783a-2d86-4b9a-8ca0-5013de5f7fb4",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[ISMInjector](https://attack.mitre.org/software/S0189) uses the <code>certutil</code> command to decode a payload file.(Citation: OilRig New Delivery Oct 2017)",
+            "provenance": {
+              "source_record_id": "relationship--566d783a-2d86-4b9a-8ca0-5013de5f7fb4",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--5be33fef-39c0-4532-84ee-bea31e1b5324",
+              "target_ref": "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c",
+              "target_technique_id": "T1140"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 7,
+            "score": 0.01414,
+            "bm25_rank": 8,
+            "bm25_score": 25.1235,
+            "dense_rank": 18,
+            "dense_score": 0.5577,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--06f8a778-eebf-4d73-86d3-6ebdbf94ce46",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[KONNI](https://attack.mitre.org/software/S0356) has used certutil to download and decode base64 encoded strings and has also devoted a custom section to performing all the components of the deobfuscation process.(Citation: Medium KONNI Jan 2020)(Citation: Malwarebytes Konni Aug 2021)",
+            "provenance": {
+              "source_record_id": "relationship--06f8a778-eebf-4d73-86d3-6ebdbf94ce46",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--86b92f6c-9c05-4c51-b361-4c7bb13e21a1",
+              "target_ref": "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c",
+              "target_technique_id": "T1140"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 8,
+            "score": 0.014134,
+            "bm25_rank": 13,
+            "bm25_score": 21.2186,
+            "dense_rank": 6,
+            "dense_score": 0.6066,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--a6ddb76d-4317-4cfd-9e1d-57d8a0c5fb21",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[menuPass](https://attack.mitre.org/groups/G0045) has used [certutil](https://attack.mitre.org/software/S0160) in a macro to decode base64-encoded content contained in a dropper document attached to an email. The group has also used <code>certutil -decode</code> to decode files on the victim\u2019s machine when dropping [UPPERCUT](https://attack.mitre.org/software/S0275).(Citation: Accenture Hogfish April 2018)(Citation: FireEye APT10 Sept 2018)",
+            "provenance": {
+              "source_record_id": "relationship--a6ddb76d-4317-4cfd-9e1d-57d8a0c5fb21",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "intrusion-set--222fbd21-fc4f-4b7e-9f85-0e6e3a76c33f",
+              "target_ref": "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c",
+              "target_technique_id": "T1140"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 9,
+            "score": 0.014018,
+            "bm25_rank": 2,
+            "bm25_score": 32.4428,
+            "dense_rank": 50,
+            "dense_score": 0.5231,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "eec8eef1-5cea-5124-b5dd-6ab57aa5bdf2",
+            "record_kind": "cti_reference",
+            "source": "cti_realm",
+            "canonical_text": "Decode Base64 Encoded Text | Detects usage of base64 utility to decode arbitrary base64-encoded text",
+            "provenance": {
+              "source": "cti_realm",
+              "source_collection": "cti_realm_benchmark",
+              "source_object_type": "sigma_rule",
+              "source_file": "sigma_rules.json",
+              "source_path": "datasets/inspect_evals/src/inspect_evals/cti_realm/data/sigma_rules.json",
+              "source_revision": "2999eaadad35edebada59bac4a687793c11d1c3c",
+              "source_file_hash": "0f52e7d4071b55ed5dddfa39fa048b5a376e4b5af7640071446b4371686db0a8",
+              "source_record_hash": "9bbc495e83e177b68b47abfde6d4951722ebf8077ba688a51b8fbbb00132ed07",
+              "record_hash_basis": "canonical_json",
+              "hash_algorithm": "sha256",
+              "source_record_id": "linux/process_creation/proc_creation_lnx_base64_decode.yml",
+              "source_field": "title",
+              "span_start": null,
+              "span_end": null,
+              "original_value": "Decode Base64 Encoded Text",
+              "extracted_at": "2026-10-08T09:32:08.213217Z",
+              "observed_at": null,
+              "source_url": "https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_base64_decode.yml",
+              "dedup_group_id": null,
+              "dedup_strength": "none",
+              "representation_type": null
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 10,
+            "score": 0.013895,
+            "bm25_rank": 9,
+            "bm25_score": 25.0204,
+            "dense_rank": 20,
+            "dense_score": 0.5515,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--fa22812f-01a4-420a-be11-7cb5822026e5",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[Higaisa](https://attack.mitre.org/groups/G0126) used certutil to decode Base64 binaries at runtime and a 16-byte XOR key to decrypt data.(Citation: Malwarebytes Higaisa 2020)(Citation: Zscaler Higaisa 2020)",
+            "provenance": {
+              "source_record_id": "relationship--fa22812f-01a4-420a-be11-7cb5822026e5",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "intrusion-set--54dfec3e-6464-4f74-9d69-b7c817b7e5a3",
+              "target_ref": "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c",
+              "target_technique_id": "T1140"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 11,
+            "score": 0.012699,
+            "bm25_rank": 16,
+            "bm25_score": 20.3779,
+            "dense_rank": 26,
+            "dense_score": 0.5431,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "analytic:AN0769",
+            "record_kind": "analytic",
+            "source": "kg_v2_runtime",
+            "canonical_text": "AN0769 | Analytic 0769 | The adversary invokes built-in scripting or decoding tools like base64, plutil, or AppleScript-based utilities to decode files embedded in staging artifacts. Decoding often occurs post-download or as part of post-exploitation payload deployment via zsh, python, or osascript. | [{\"channel\": \"base64 -d or osascript invoked on staged file\", \"name\": \"macos:unifiedlog\", \"x_mitre_data_component_ref\": \"x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0\"}]",
+            "provenance": {
+              "file_hash": "c0c463e0c303f62bd7442a80c8ee2f9ea5f19c8268c50f9dcfd36d78a8d18985",
+              "record_hash": "158a9bd48bc564116e5702f500ecce57842ea6af28ff343c8c9c711893adccce",
+              "source_file": "enterprise-attack.json",
+              "source_path": "C:\\CT502H\\thesis-cti\\datasets\\attack-stix-data\\enterprise-attack\\enterprise-attack.json"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 12,
+            "score": 0.012222,
+            "bm25_rank": 10,
+            "bm25_score": 24.876,
+            "dense_rank": 75,
+            "dense_score": 0.5078,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          }
+        ],
+        "graph_paths": [],
+        "fusion_counts": {
+          "observed_facts": 2,
+          "retained_reference_guidance": 12,
+          "excluded_duplicates": 0
+        },
+        "candidate_records": 6,
+        "unique_predicates": 2,
+        "unverified_semantic_count": 0,
+        "selected_candidate_ids": [
+          "beh_5046bd4240ed",
+          "beh_2c33360de8ac",
+          "beh_e436a82479f7",
+          "beh_771426688a02"
+        ],
+        "materialization": {
+          "status": "MATERIALIZED",
+          "errors": [],
+          "spec_dict": {
+            "ticket_id": "syn_01_certutil_decode",
+            "evidence_bundle_id": "gate2-syn_01_certutil_decode-M2",
+            "title": "GATE2 syn_01_certutil_decode M2",
+            "detection_objective": "Inert synthetic scenario: certutil.exe used to decode an encoded payload on disk.",
+            "log_source": {
+              "category": "process_creation",
+              "product": "windows"
+            },
+            "required_fields": [
+              "CommandLine",
+              "Image"
+            ],
+            "selection_conditions": [
+              {
+                "selection_id": "beh_5046bd4240ed",
+                "field": "Image",
+                "operator": "endswith",
+                "value": "\\certutil.exe",
+                "evidence_ids": [
+                  "obs-syn01_gen_01",
+                  "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b"
+                ]
+              },
+              {
+                "selection_id": "beh_2c33360de8ac",
+                "field": "CommandLine",
+                "operator": "contains",
+                "value": "-decode",
+                "evidence_ids": [
+                  "obs-syn01_gen_01",
+                  "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17"
+                ]
+              },
+              {
+                "selection_id": "beh_e436a82479f7",
+                "field": "Image",
+                "operator": "endswith",
+                "value": "\\certutil.exe",
+                "evidence_ids": [
+                  "obs-syn01_gen_02",
+                  "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b"
+                ]
+              },
+              {
+                "selection_id": "beh_771426688a02",
+                "field": "CommandLine",
+                "operator": "contains",
+                "value": "-decode",
+                "evidence_ids": [
+                  "obs-syn01_gen_02",
+                  "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17"
+                ]
+              }
+            ],
+            "condition": "(beh_5046bd4240ed and beh_2c33360de8ac) or (beh_e436a82479f7 and beh_771426688a02)",
+            "evidence_ids": [
+              "obs-syn01_gen_01",
+              "obs-syn01_gen_02",
+              "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+              "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b"
+            ],
+            "validated_confidence": 0.0,
+            "attack_techniques": [],
+            "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+            "limitations": [
+              "Requires researcher review and held-out validation."
+            ]
+          }
+        },
+        "c0_v2": {
+          "c0_version": "c0_v2_hardened",
+          "atomic_support": true,
+          "branch_support": true,
+          "incident_applicable": true,
+          "c0_accepted": true,
+          "c0_status": "SUPPORTED",
+          "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+          "human_confirmation_required": false,
+          "c0_violations": [],
+          "branch_traces": [
+            {
+              "branch_index": 0,
+              "observed_ref": "obs-syn01_gen_01",
+              "selections": [
+                "beh_5046bd4240ed",
+                "beh_2c33360de8ac"
+              ],
+              "supported": true
+            },
+            {
+              "branch_index": 1,
+              "observed_ref": "obs-syn01_gen_02",
+              "selections": [
+                "beh_e436a82479f7",
+                "beh_771426688a02"
+              ],
+              "supported": true
+            }
+          ]
+        },
+        "validator_status": "VERIFIED",
+        "validator_uncalibrated_score": 1.0,
+        "sigma_status": "COMPILED",
+        "pysigma_valid": true,
+        "kg_contributed_to_selected": []
+      },
+      "M3": {
+        "selection_source": "DETERMINISTIC_FIXTURE_NOT_LLM",
+        "retrieval": [
+          {
+            "evidence_id": "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "An [APT28](https://attack.mitre.org/groups/G0007) macro uses the command <code>certutil -decode</code> to decode contents of a .txt file storing the base64 encoded payload.(Citation: Unit 42 Sofacy Feb 2018)(Citation: Palo Alto Sofacy 06-2018)",
+            "provenance": {
+              "source_record_id": "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c",
+              "target_ref": "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c",
+              "target_technique_id": "T1140"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 1,
+            "score": 0.016393,
+            "bm25_rank": 1,
+            "bm25_score": 39.4501,
+            "dense_rank": 1,
+            "dense_score": 0.6867,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--d7702458-8b9d-49e8-a494-b5d87681f2c5",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[FIN13](https://attack.mitre.org/groups/G1016) has utilized `certutil` to decode base64 encoded versions of custom malware.(Citation: Mandiant FIN13 Aug 2022)",
+            "provenance": {
+              "source_record_id": "relationship--d7702458-8b9d-49e8-a494-b5d87681f2c5",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "intrusion-set--fd66436e-4d33-450e-ac4c-f7810f1c85f4",
+              "target_ref": "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c",
+              "target_technique_id": "T1140"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 2,
+            "score": 0.015385,
+            "bm25_rank": 5,
+            "bm25_score": 26.8774,
+            "dense_rank": 5,
+            "dense_score": 0.6077,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[Emotet](https://attack.mitre.org/software/S0367) uses a copy of `certutil.exe` stored in a temporary directory for process hollowing, starting the program in a suspended state before loading malicious code.(Citation: emotet_trendmicro_mar2023)",
+            "provenance": {
+              "source_record_id": "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--32066e94-3112-48ca-b9eb-ba2b59d2f023",
+              "target_ref": "attack-pattern--b200542e-e877-4395-875b-cf1a44537ca4",
+              "target_technique_id": "T1055.012"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 3,
+            "score": 0.014502,
+            "bm25_rank": 6,
+            "bm25_score": 26.0667,
+            "dense_rank": 17,
+            "dense_score": 0.5591,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--5918cee6-c2f1-41be-ab96-36f3d17e5293",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[certutil](https://attack.mitre.org/software/S0160) has been used to decode binaries hidden inside certificate files as Base64 information.(Citation: Malwarebytes Targeted Attack against Saudi Arabia)",
+            "provenance": {
+              "source_record_id": "relationship--5918cee6-c2f1-41be-ab96-36f3d17e5293",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "tool--0a68f1f1-da74-4d28-8d9a-696c082706cc",
+              "target_ref": "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c",
+              "target_technique_id": "T1140"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 4,
+            "score": 0.014484,
+            "bm25_rank": 12,
+            "bm25_score": 21.4477,
+            "dense_rank": 3,
+            "dense_score": 0.6527,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "analytic:AN0767",
+            "record_kind": "analytic",
+            "source": "kg_v2_runtime",
+            "canonical_text": "AN0767 | Analytic 0767 | An adversary leverages built-in tools such as certutil.exe, powershell.exe, or copy.exe to decode, reassemble, or extract hidden malicious content from obfuscated containers or encoded formats. The decoding utility often spawns shortly after file staging or download and may be chained with script interpreters or further payload execution. | [{\"channel\": \"EventCode=1\", \"name\": \"WinEventLog:Sysmon\", \"x_mitre_data_component_ref\": \"x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077\"}, {\"channel\": \"EventCode=11\", \"name\": \"WinEventLog:Sysmon\", \"x_mitre_data_component_ref\": \"x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c\"}, {\"channel\": \"EventCode=10\", \"name\": \"WinEventLog:Sysmon\", \"x_mitre_data_component_ref\": \"x-mitre-data-component--1887a270-576a-4049-84de-ef746b2572d6\"}]",
+            "provenance": {
+              "file_hash": "c0c463e0c303f62bd7442a80c8ee2f9ea5f19c8268c50f9dcfd36d78a8d18985",
+              "record_hash": "93b6d33642543df9a0bf0b198291c4cd14e3a630cdc11012c78f35d518834ca6",
+              "source_file": "enterprise-attack.json",
+              "source_path": "C:\\CT502H\\thesis-cti\\datasets\\attack-stix-data\\enterprise-attack\\enterprise-attack.json"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 5,
+            "score": 0.014408,
+            "bm25_rank": 3,
+            "bm25_score": 30.6054,
+            "dense_rank": 31,
+            "dense_score": 0.5338,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--0f5462cb-ac39-49d1-848e-aefaaab321e3",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[certutil](https://attack.mitre.org/software/S0160) may be used to Base64 encode collected data.(Citation: TechNet Certutil)(Citation: LOLBAS Certutil)",
+            "provenance": {
+              "source_record_id": "relationship--0f5462cb-ac39-49d1-848e-aefaaab321e3",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "tool--0a68f1f1-da74-4d28-8d9a-696c082706cc",
+              "target_ref": "attack-pattern--00f90846-cbd1-4fc5-9233-df5c2bf2a662",
+              "target_technique_id": "T1560.001"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 6,
+            "score": 0.014298,
+            "bm25_rank": 14,
+            "bm25_score": 20.9379,
+            "dense_rank": 2,
+            "dense_score": 0.6533,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--566d783a-2d86-4b9a-8ca0-5013de5f7fb4",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[ISMInjector](https://attack.mitre.org/software/S0189) uses the <code>certutil</code> command to decode a payload file.(Citation: OilRig New Delivery Oct 2017)",
+            "provenance": {
+              "source_record_id": "relationship--566d783a-2d86-4b9a-8ca0-5013de5f7fb4",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--5be33fef-39c0-4532-84ee-bea31e1b5324",
+              "target_ref": "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c",
+              "target_technique_id": "T1140"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 7,
+            "score": 0.01414,
+            "bm25_rank": 8,
+            "bm25_score": 25.1235,
+            "dense_rank": 18,
+            "dense_score": 0.5577,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--06f8a778-eebf-4d73-86d3-6ebdbf94ce46",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[KONNI](https://attack.mitre.org/software/S0356) has used certutil to download and decode base64 encoded strings and has also devoted a custom section to performing all the components of the deobfuscation process.(Citation: Medium KONNI Jan 2020)(Citation: Malwarebytes Konni Aug 2021)",
+            "provenance": {
+              "source_record_id": "relationship--06f8a778-eebf-4d73-86d3-6ebdbf94ce46",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--86b92f6c-9c05-4c51-b361-4c7bb13e21a1",
+              "target_ref": "attack-pattern--3ccef7ae-cb5e-48f6-8302-897105fbf55c",
+              "target_technique_id": "T1140"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 8,
+            "score": 0.014134,
+            "bm25_rank": 13,
+            "bm25_score": 21.2186,
+            "dense_rank": 6,
+            "dense_score": 0.6066,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "strategy:DET0382",
+            "record_kind": "detection_strategy",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Detection Strategy for Process Hollowing on Windows",
+            "provenance": {
+              "file_hash": "c0c463e0c303f62bd7442a80c8ee2f9ea5f19c8268c50f9dcfd36d78a8d18985",
+              "record_hash": "4b45f67e7f398c5cc769495620d889ffb13413016dc8e448822dcc82cc591879",
+              "source_file": "enterprise-attack.json",
+              "source_path": "C:\\CT502H\\thesis-cti\\datasets\\attack-stix-data\\enterprise-attack\\enterprise-attack.json"
+            },
+            "retrieval_origin": "GRAPH_DISCOVERED",
+            "rank": 9,
+            "score": null,
+            "uncalibrated_graph_hop_rank": 1,
+            "score_interpretation": "UNCALIBRATED_GRAPH_HOP_ONLY"
+          },
+          {
+            "evidence_id": "strategy:DET0298",
+            "record_kind": "detection_strategy",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Detect Archiving via Utility (T1560.001)",
+            "provenance": {
+              "file_hash": "c0c463e0c303f62bd7442a80c8ee2f9ea5f19c8268c50f9dcfd36d78a8d18985",
+              "record_hash": "3cc7e2a8972d186af29dba5aa4ea8529545681464b4ea2089846480323d01a03",
+              "source_file": "enterprise-attack.json",
+              "source_path": "C:\\CT502H\\thesis-cti\\datasets\\attack-stix-data\\enterprise-attack\\enterprise-attack.json"
+            },
+            "retrieval_origin": "GRAPH_DISCOVERED",
+            "rank": 10,
+            "score": null,
+            "uncalibrated_graph_hop_rank": 1,
+            "score_interpretation": "UNCALIBRATED_GRAPH_HOP_ONLY"
+          },
+          {
+            "evidence_id": "strategy:DET0240",
+            "record_kind": "detection_strategy",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Detection Strategy for Steal or Forge Authentication Certificates",
+            "provenance": {
+              "file_hash": "c0c463e0c303f62bd7442a80c8ee2f9ea5f19c8268c50f9dcfd36d78a8d18985",
+              "record_hash": "737f913b5f0f494f40bcca25dfc0e8104b0f1bb17c5d3b2814b5ab9cadf6fa57",
+              "source_file": "enterprise-attack.json",
+              "source_path": "C:\\CT502H\\thesis-cti\\datasets\\attack-stix-data\\enterprise-attack\\enterprise-attack.json"
+            },
+            "retrieval_origin": "GRAPH_DISCOVERED",
+            "rank": 11,
+            "score": null,
+            "uncalibrated_graph_hop_rank": 1,
+            "score_interpretation": "UNCALIBRATED_GRAPH_HOP_ONLY"
+          },
+          {
+            "evidence_id": "strategy:DET0275",
+            "record_kind": "detection_strategy",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Detect Adversary Deobfuscation or Decoding of Files and Payloads",
+            "provenance": {
+              "file_hash": "c0c463e0c303f62bd7442a80c8ee2f9ea5f19c8268c50f9dcfd36d78a8d18985",
+              "record_hash": "5d6e2e13fbd586a2b6465dc3658d92a9d8ae5c361577ed84ed4da8c94914ad86",
+              "source_file": "enterprise-attack.json",
+              "source_path": "C:\\CT502H\\thesis-cti\\datasets\\attack-stix-data\\enterprise-attack\\enterprise-attack.json"
+            },
+            "retrieval_origin": "GRAPH_DISCOVERED",
+            "rank": 12,
+            "score": null,
+            "uncalibrated_graph_hop_rank": 1,
+            "score_interpretation": "UNCALIBRATED_GRAPH_HOP_ONLY"
+          }
+        ],
+        "graph_paths": [
+          {
+            "source_id": "strategy:DET0382",
+            "relation_type": "DETECTS",
+            "target_id": "entity:attack_technique:T1055.012",
+            "confidence_tier": "DETERMINISTIC"
+          },
+          {
+            "source_id": "strategy:DET0298",
+            "relation_type": "DETECTS",
+            "target_id": "entity:attack_technique:T1560.001",
+            "confidence_tier": "DETERMINISTIC"
+          },
+          {
+            "source_id": "strategy:DET0240",
+            "relation_type": "HAS_ANALYTIC",
+            "target_id": "analytic:AN0672",
+            "confidence_tier": "DETERMINISTIC"
+          },
+          {
+            "source_id": "strategy:DET0275",
+            "relation_type": "HAS_ANALYTIC",
+            "target_id": "analytic:AN0767",
+            "confidence_tier": "DETERMINISTIC"
+          }
+        ],
+        "fusion_counts": {
+          "observed_facts": 2,
+          "retained_reference_guidance": 12,
+          "excluded_duplicates": 0
+        },
+        "candidate_records": 4,
+        "unique_predicates": 2,
+        "unverified_semantic_count": 0,
+        "selected_candidate_ids": [
+          "beh_5046bd4240ed",
+          "beh_2c33360de8ac",
+          "beh_e436a82479f7",
+          "beh_771426688a02"
+        ],
+        "materialization": {
+          "status": "MATERIALIZED",
+          "errors": [],
+          "spec_dict": {
+            "ticket_id": "syn_01_certutil_decode",
+            "evidence_bundle_id": "gate2-syn_01_certutil_decode-M3",
+            "title": "GATE2 syn_01_certutil_decode M3",
+            "detection_objective": "Inert synthetic scenario: certutil.exe used to decode an encoded payload on disk.",
+            "log_source": {
+              "category": "process_creation",
+              "product": "windows"
+            },
+            "required_fields": [
+              "CommandLine",
+              "Image"
+            ],
+            "selection_conditions": [
+              {
+                "selection_id": "beh_5046bd4240ed",
+                "field": "Image",
+                "operator": "endswith",
+                "value": "\\certutil.exe",
+                "evidence_ids": [
+                  "obs-syn01_gen_01",
+                  "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b"
+                ]
+              },
+              {
+                "selection_id": "beh_2c33360de8ac",
+                "field": "CommandLine",
+                "operator": "contains",
+                "value": "-decode",
+                "evidence_ids": [
+                  "obs-syn01_gen_01",
+                  "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17"
+                ]
+              },
+              {
+                "selection_id": "beh_e436a82479f7",
+                "field": "Image",
+                "operator": "endswith",
+                "value": "\\certutil.exe",
+                "evidence_ids": [
+                  "obs-syn01_gen_02",
+                  "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b"
+                ]
+              },
+              {
+                "selection_id": "beh_771426688a02",
+                "field": "CommandLine",
+                "operator": "contains",
+                "value": "-decode",
+                "evidence_ids": [
+                  "obs-syn01_gen_02",
+                  "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17"
+                ]
+              }
+            ],
+            "condition": "(beh_5046bd4240ed and beh_2c33360de8ac) or (beh_e436a82479f7 and beh_771426688a02)",
+            "evidence_ids": [
+              "obs-syn01_gen_01",
+              "obs-syn01_gen_02",
+              "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+              "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b"
+            ],
+            "validated_confidence": 0.0,
+            "attack_techniques": [],
+            "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+            "limitations": [
+              "Requires researcher review and held-out validation."
+            ]
+          }
+        },
+        "c0_v2": {
+          "c0_version": "c0_v2_hardened",
+          "atomic_support": true,
+          "branch_support": true,
+          "incident_applicable": true,
+          "c0_accepted": true,
+          "c0_status": "SUPPORTED",
+          "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+          "human_confirmation_required": false,
+          "c0_violations": [],
+          "branch_traces": [
+            {
+              "branch_index": 0,
+              "observed_ref": "obs-syn01_gen_01",
+              "selections": [
+                "beh_5046bd4240ed",
+                "beh_2c33360de8ac"
+              ],
+              "supported": true
+            },
+            {
+              "branch_index": 1,
+              "observed_ref": "obs-syn01_gen_02",
+              "selections": [
+                "beh_e436a82479f7",
+                "beh_771426688a02"
+              ],
+              "supported": true
+            }
+          ]
+        },
+        "validator_status": "VERIFIED",
+        "validator_uncalibrated_score": 1.0,
+        "sigma_status": "COMPILED",
+        "pysigma_valid": true,
+        "kg_contributed_to_selected": []
+      }
+    }
+  },
+  "syn_06_dns_dga_beacon": {
+    "st1_v2": {
+      "st1_version": "st1_v2",
+      "ticket_id": "syn_06_dns_dga_beacon",
+      "title": "Suspicious External C2 DNS Query",
+      "description": "Inert synthetic scenario: powershell.exe issuing DNS lookup for synthetic C2 domain.",
+      "quality_status": "PASS",
+      "extraction_mode": "STRUCTURED_TELEMETRY_PRIMARY",
+      "structured_observations": [
+        {
+          "event_uid": "SYN06_GEN_01",
+          "logsource_category": "dns_query",
+          "platform": "windows",
+          "original_fields": {
+            "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "QueryName": "c2-beacon-test.example.invalid"
+          },
+          "normalized_fields": {
+            "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "QueryName": "c2-beacon-test.example.invalid"
+          },
+          "provenance": {
+            "source": "structured_telemetry",
+            "event_uid": "SYN06_GEN_01",
+            "boundary_preserved": true
+          }
+        },
+        {
+          "event_uid": "SYN06_GEN_02",
+          "logsource_category": "dns_query",
+          "platform": "windows",
+          "original_fields": {
+            "Image": "C:\\Windows\\System32\\cmd.exe",
+            "QueryName": "c2-beacon-test.example.invalid"
+          },
+          "normalized_fields": {
+            "Image": "C:\\Windows\\System32\\cmd.exe",
+            "QueryName": "c2-beacon-test.example.invalid"
+          },
+          "provenance": {
+            "source": "structured_telemetry",
+            "event_uid": "SYN06_GEN_02",
+            "boundary_preserved": true
+          }
+        }
+      ],
+      "text_observables": [
+        {
+          "type": "file_path",
+          "raw_value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "normalized_value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+        },
+        {
+          "type": "file_path",
+          "raw_value": "C:\\Windows\\System32\\cmd.exe",
+          "normalized_value": "C:\\Windows\\System32\\cmd.exe"
+        },
+        {
+          "type": "executable_name",
+          "raw_value": "powershell.exe",
+          "normalized_value": "powershell.exe"
+        },
+        {
+          "type": "domain",
+          "raw_value": "c2-beacon-test.example.invalid",
+          "normalized_value": "c2-beacon-test.example.invalid"
+        }
+      ],
+      "repaired_command_lines": []
+    },
+    "st2_v2_m3_only": {
+      "st2_version": "st2_v2",
+      "ticket_id": "syn_06_dns_dga_beacon",
+      "exact_entity_resolutions": [
+        {
+          "association_kind": "EXACT_ENTITY_RESOLUTION",
+          "epistemic_status": "CONFIRMED_EXACT_MATCH",
+          "matched_term": "cmd.exe",
+          "target_id": "tool:S0106",
+          "target_name": "cmd",
+          "source_provenance": "outputs/canonical_entities.json",
+          "match_basis": "CONFIRMED_EXACT_MATCH",
+          "ambiguity_note": null
+        }
+      ],
+      "behavioral_associations": [
+        {
+          "association_kind": "REFERENCE_BEHAVIORAL_ASSOCIATION",
+          "epistemic_status": "CANDIDATE_HYPOTHESIS",
+          "matched_term": "powershell.exe",
+          "target_id": "analytic:AN0016",
+          "target_name": "AN0016",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl",
+          "match_basis": "LEXICAL_TOOL_MATCH_ONLY",
+          "ambiguity_note": "Lexical tool/executable match in analytic description; dual-use binary requires command-line context."
+        },
+        {
+          "association_kind": "REFERENCE_BEHAVIORAL_ASSOCIATION",
+          "epistemic_status": "CANDIDATE_HYPOTHESIS",
+          "matched_term": "powershell.exe",
+          "target_id": "analytic:AN0037",
+          "target_name": "AN0037",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl",
+          "match_basis": "LEXICAL_TOOL_MATCH_ONLY",
+          "ambiguity_note": "Lexical tool/executable match in analytic description; dual-use binary requires command-line context."
+        },
+        {
+          "association_kind": "REFERENCE_BEHAVIORAL_ASSOCIATION",
+          "epistemic_status": "CANDIDATE_HYPOTHESIS",
+          "matched_term": "powershell.exe",
+          "target_id": "analytic:AN0085",
+          "target_name": "AN0085",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_nodes.jsonl",
+          "match_basis": "LEXICAL_TOOL_MATCH_ONLY",
+          "ambiguity_note": "Lexical tool/executable match in analytic description; dual-use binary requires command-line context."
+        }
+      ],
+      "candidate_technique_hypotheses": [
+        {
+          "association_kind": "CANDIDATE_TECHNIQUE_HYPOTHESIS",
+          "epistemic_status": "CANDIDATE_HYPOTHESIS",
+          "matched_term": "powershell.exe",
+          "target_id": "T1482",
+          "target_name": "Domain Trust Discovery",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_edges.jsonl (HAS_ANALYTIC + DETECTS)",
+          "match_basis": "LEXICAL_TOOL_MATCH_ONLY",
+          "ambiguity_note": "Unconfirmed candidate hypothesis derived solely from blind executable-to-analytic association."
+        },
+        {
+          "association_kind": "CANDIDATE_TECHNIQUE_HYPOTHESIS",
+          "epistemic_status": "CANDIDATE_HYPOTHESIS",
+          "matched_term": "powershell.exe",
+          "target_id": "T1217",
+          "target_name": "Browser Information Discovery",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_edges.jsonl (HAS_ANALYTIC + DETECTS)",
+          "match_basis": "LEXICAL_TOOL_MATCH_ONLY",
+          "ambiguity_note": "Unconfirmed candidate hypothesis derived solely from blind executable-to-analytic association."
+        },
+        {
+          "association_kind": "CANDIDATE_TECHNIQUE_HYPOTHESIS",
+          "epistemic_status": "CANDIDATE_HYPOTHESIS",
+          "matched_term": "powershell.exe",
+          "target_id": "T1137.003",
+          "target_name": "Outlook Forms",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_edges.jsonl (HAS_ANALYTIC + DETECTS)",
+          "match_basis": "LEXICAL_TOOL_MATCH_ONLY",
+          "ambiguity_note": "Unconfirmed candidate hypothesis derived solely from blind executable-to-analytic association."
+        },
+        {
+          "association_kind": "CANDIDATE_TECHNIQUE_HYPOTHESIS",
+          "epistemic_status": "CANDIDATE_HYPOTHESIS",
+          "matched_term": "powershell.exe",
+          "target_id": "T1036.001",
+          "target_name": "Invalid Code Signature",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_edges.jsonl (HAS_ANALYTIC + DETECTS)",
+          "match_basis": "LEXICAL_TOOL_MATCH_ONLY",
+          "ambiguity_note": "Unconfirmed candidate hypothesis derived solely from blind executable-to-analytic association."
+        },
+        {
+          "association_kind": "CANDIDATE_TECHNIQUE_HYPOTHESIS",
+          "epistemic_status": "CANDIDATE_HYPOTHESIS",
+          "matched_term": "powershell.exe",
+          "target_id": "T1114.002",
+          "target_name": "Remote Email Collection",
+          "source_provenance": "outputs/kg_v2_runtime/runtime_edges.jsonl (HAS_ANALYTIC + DETECTS)",
+          "match_basis": "LEXICAL_TOOL_MATCH_ONLY",
+          "ambiguity_note": "Unconfirmed candidate hypothesis derived solely from blind executable-to-analytic association."
+        }
+      ],
+      "unmatched_inputs": [
+        "c2-beacon-test.example.invalid",
+        "powershell.exe"
+      ]
+    },
+    "query_text": "Suspicious External C2 DNS Query Inert synthetic scenario: powershell.exe issuing DNS lookup for synthetic C2 domain. C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe  c2-beacon-test.example.invalid C:\\Windows\\System32\\cmd.exe  c2-beacon-test.example.invalid",
+    "arms": {
+      "M2": {
+        "selection_source": "DETERMINISTIC_FIXTURE_NOT_LLM",
+        "retrieval": [
+          {
+            "evidence_id": "relationship--86e0245b-787c-4cf8-9399-531d64529d4d",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[LazyScripter](https://attack.mitre.org/groups/G0140) has leveraged dynamic DNS providers for C2 communications.(Citation: MalwareBytes LazyScripter Feb 2021)",
+            "provenance": {
+              "source_record_id": "relationship--86e0245b-787c-4cf8-9399-531d64529d4d",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "intrusion-set--abc5a1d4-f0dc-49d1-88a1-4a80e478bb03",
+              "target_ref": "attack-pattern--1996eef1-ced3-4d7f-bf94-33298cabbf72",
+              "target_technique_id": "T1071.004"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 1,
+            "score": 0.013942,
+            "bm25_rank": 9,
+            "bm25_score": 21.1683,
+            "dense_rank": 19,
+            "dense_score": 0.5319,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--4ec9a523-e27f-4984-9bde-4af785e5e75a",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "Responses from the [Pisloader](https://attack.mitre.org/software/S0124) C2 server are base32-encoded.(Citation: Palo Alto DNS Requests)",
+            "provenance": {
+              "source_record_id": "relationship--4ec9a523-e27f-4984-9bde-4af785e5e75a",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--b96680d1-5eb3-4f07-b95c-00ab904ac236",
+              "target_ref": "attack-pattern--04fd5427-79c7-44ea-ae13-11b24778ff1c",
+              "target_technique_id": "T1132.001"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 2,
+            "score": 0.013512,
+            "bm25_rank": 20,
+            "bm25_score": 19.3664,
+            "dense_rank": 3,
+            "dense_score": 0.5856,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--01292102-1f89-4358-b62c-bc0afd49fc52",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[QUADAGENT](https://attack.mitre.org/software/S0269) uses DNS for C2 communications.(Citation: Unit 42 QUADAGENT July 2018)",
+            "provenance": {
+              "source_record_id": "relationship--01292102-1f89-4358-b62c-bc0afd49fc52",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--7e6c2a9d-9dc1-4eb0-b27c-91e8076a9d77",
+              "target_ref": "attack-pattern--1996eef1-ced3-4d7f-bf94-33298cabbf72",
+              "target_technique_id": "T1071.004"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 3,
+            "score": 0.013238,
+            "bm25_rank": 6,
+            "bm25_score": 22.0604,
+            "dense_rank": 54,
+            "dense_score": 0.4993,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--c1cf88bc-6229-4d62-86f5-36aa0e7bd21a",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[APT18](https://attack.mitre.org/groups/G0026) uses DNS for C2 communications.(Citation: PaloAlto DNS Requests May 2016)",
+            "provenance": {
+              "source_record_id": "relationship--c1cf88bc-6229-4d62-86f5-36aa0e7bd21a",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "intrusion-set--38fd6a28-3353-4f2b-bb2b-459fecd5c648",
+              "target_ref": "attack-pattern--1996eef1-ced3-4d7f-bf94-33298cabbf72",
+              "target_technique_id": "T1071.004"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 4,
+            "score": 0.013097,
+            "bm25_rank": 1,
+            "bm25_score": 25.8207,
+            "dense_rank": 125,
+            "dense_score": 0.4669,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--aae339ae-44bb-48d3-b62e-7f35376bb974",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[NanHaiShu](https://attack.mitre.org/software/S0228) uses DNS for the C2 communications.(Citation: fsecure NanHaiShu July 2016)",
+            "provenance": {
+              "source_record_id": "relationship--aae339ae-44bb-48d3-b62e-7f35376bb974",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--705f0783-5f7d-4491-b6b7-9628e6e006d2",
+              "target_ref": "attack-pattern--1996eef1-ced3-4d7f-bf94-33298cabbf72",
+              "target_technique_id": "T1071.004"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 5,
+            "score": 0.013077,
+            "bm25_rank": 5,
+            "bm25_score": 22.0604,
+            "dense_rank": 70,
+            "dense_score": 0.494,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--59d4e54d-66b8-4603-b189-ba67160da44d",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[Pisloader](https://attack.mitre.org/software/S0124) uses DNS as its C2 protocol.(Citation: Palo Alto DNS Requests)",
+            "provenance": {
+              "source_record_id": "relationship--59d4e54d-66b8-4603-b189-ba67160da44d",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--b96680d1-5eb3-4f07-b95c-00ab904ac236",
+              "target_ref": "attack-pattern--1996eef1-ced3-4d7f-bf94-33298cabbf72",
+              "target_technique_id": "T1071.004"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 6,
+            "score": 0.012903,
+            "bm25_rank": 2,
+            "bm25_score": 23.5347,
+            "dense_rank": 126,
+            "dense_score": 0.4667,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "analytic:AN1124",
+            "record_kind": "analytic",
+            "source": "kg_v2_runtime",
+            "canonical_text": "AN1124 | Analytic 1124 | Detects clients issuing DNS queries with high volume, long subdomain lengths, encoded payload patterns, or to known malicious infrastructure; indicative of DNS-based C2 channels. | [{\"channel\": \"dns.log\", \"name\": \"NSM:Flow\", \"x_mitre_data_component_ref\": \"x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c\"}]",
+            "provenance": {
+              "file_hash": "c0c463e0c303f62bd7442a80c8ee2f9ea5f19c8268c50f9dcfd36d78a8d18985",
+              "record_hash": "8d902271980b811efdd421a292539ec58e22c8b7aab36785012f2175022978ab",
+              "source_file": "enterprise-attack.json",
+              "source_path": "C:\\CT502H\\thesis-cti\\datasets\\attack-stix-data\\enterprise-attack\\enterprise-attack.json"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 7,
+            "score": 0.012579,
+            "bm25_rank": 17,
+            "bm25_score": 19.9814,
+            "dense_rank": 26,
+            "dense_score": 0.5269,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--1e04ed60-7e43-4bad-a4c2-462b0b001dda",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "For [Operation Spalax](https://attack.mitre.org/campaigns/C0005), the threat actors used dynamic DNS services, including Duck DNS and DNS Exit, as part of their C2 infrastructure.(Citation: ESET Operation Spalax Jan 2021)",
+            "provenance": {
+              "source_record_id": "relationship--1e04ed60-7e43-4bad-a4c2-462b0b001dda",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "campaign--4c840263-bbda-440d-a22b-674679ddebf1",
+              "target_ref": "attack-pattern--7bd9c723-2f78-4309-82c5-47cad406572b",
+              "target_technique_id": "T1568"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 8,
+            "score": 0.012421,
+            "bm25_rank": 3,
+            "bm25_score": 22.6547,
+            "dense_rank": 169,
+            "dense_score": 0.4563,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--49363ea2-b33e-4cc4-a283-ab7d30530c27",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[POWRUNER](https://attack.mitre.org/software/S0184) can use DNS for C2 communications.(Citation: FireEye APT34 Dec 2017)(Citation: FireEye APT34 Webinar Dec 2017)",
+            "provenance": {
+              "source_record_id": "relationship--49363ea2-b33e-4cc4-a283-ab7d30530c27",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--09b2cd76-c674-47cc-9f57-d2f2ad150a46",
+              "target_ref": "attack-pattern--1996eef1-ced3-4d7f-bf94-33298cabbf72",
+              "target_technique_id": "T1071.004"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 9,
+            "score": 0.012157,
+            "bm25_rank": 19,
+            "bm25_score": 19.5844,
+            "dense_rank": 31,
+            "dense_score": 0.5157,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--20e1f501-0932-40d2-a41b-386a8b9d463d",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[TA2541](https://attack.mitre.org/groups/G1018) has used dynamic DNS services for C2 infrastructure.(Citation: Proofpoint TA2541 February 2022)",
+            "provenance": {
+              "source_record_id": "relationship--20e1f501-0932-40d2-a41b-386a8b9d463d",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "intrusion-set--467271fd-47c0-4e90-a3f9-d84f5cf790d0",
+              "target_ref": "attack-pattern--7bd9c723-2f78-4309-82c5-47cad406572b",
+              "target_technique_id": "T1568"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 10,
+            "score": 0.011961,
+            "bm25_rank": 8,
+            "bm25_score": 21.1683,
+            "dense_rank": 120,
+            "dense_score": 0.4681,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--5fac7323-462e-4ef5-848b-5ff54833a67e",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[SystemBC](https://attack.mitre.org/software/S9001) has used DNS servers to resolve .bit domains to C2 infrastructure.(Citation: HarmonProofpoint_SystemBC_Aug2019)",
+            "provenance": {
+              "source_record_id": "relationship--5fac7323-462e-4ef5-848b-5ff54833a67e",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--39643fb9-00c1-4a45-85e5-801a3f2665d1",
+              "target_ref": "attack-pattern--1996eef1-ced3-4d7f-bf94-33298cabbf72",
+              "target_technique_id": "T1071.004"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 11,
+            "score": 0.011948,
+            "bm25_rank": 24,
+            "bm25_score": 18.9748,
+            "dense_rank": 23,
+            "dense_score": 0.5288,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--04ff77bc-6232-4950-8e9c-6f4dcc83ca9d",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[SysUpdate](https://attack.mitre.org/software/S0663) has used DNS TXT requests as for its C2 communication.(Citation: Lunghi Iron Tiger Linux)",
+            "provenance": {
+              "source_record_id": "relationship--04ff77bc-6232-4950-8e9c-6f4dcc83ca9d",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--c009560a-f097-45a3-8f9f-78ec1440a783",
+              "target_ref": "attack-pattern--1996eef1-ced3-4d7f-bf94-33298cabbf72",
+              "target_technique_id": "T1071.004"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 12,
+            "score": 0.011779,
+            "bm25_rank": 13,
+            "bm25_score": 20.3456,
+            "dense_rank": 77,
+            "dense_score": 0.49,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          }
+        ],
+        "graph_paths": [],
+        "fusion_counts": {
+          "observed_facts": 2,
+          "retained_reference_guidance": 12,
+          "excluded_duplicates": 0
+        },
+        "candidate_records": 0,
+        "unique_predicates": 0,
+        "unverified_semantic_count": 0,
+        "selected_candidate_ids": [],
+        "materialization": {
+          "status": "REJECTED_EMPTY_SELECTION",
+          "errors": [
+            "No GSEL V2 candidates selected."
+          ],
+          "spec_dict": null
+        },
+        "c0_v2": null,
+        "validator_status": "NOT_RUN",
+        "validator_uncalibrated_score": null,
+        "sigma_status": "NOT_RUN",
+        "pysigma_valid": null,
+        "kg_contributed_to_selected": []
+      },
+      "M3": {
+        "selection_source": "DETERMINISTIC_FIXTURE_NOT_LLM",
+        "retrieval": [
+          {
+            "evidence_id": "relationship--86e0245b-787c-4cf8-9399-531d64529d4d",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[LazyScripter](https://attack.mitre.org/groups/G0140) has leveraged dynamic DNS providers for C2 communications.(Citation: MalwareBytes LazyScripter Feb 2021)",
+            "provenance": {
+              "source_record_id": "relationship--86e0245b-787c-4cf8-9399-531d64529d4d",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "intrusion-set--abc5a1d4-f0dc-49d1-88a1-4a80e478bb03",
+              "target_ref": "attack-pattern--1996eef1-ced3-4d7f-bf94-33298cabbf72",
+              "target_technique_id": "T1071.004"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 1,
+            "score": 0.013942,
+            "bm25_rank": 9,
+            "bm25_score": 21.1683,
+            "dense_rank": 19,
+            "dense_score": 0.5319,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--4ec9a523-e27f-4984-9bde-4af785e5e75a",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "Responses from the [Pisloader](https://attack.mitre.org/software/S0124) C2 server are base32-encoded.(Citation: Palo Alto DNS Requests)",
+            "provenance": {
+              "source_record_id": "relationship--4ec9a523-e27f-4984-9bde-4af785e5e75a",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--b96680d1-5eb3-4f07-b95c-00ab904ac236",
+              "target_ref": "attack-pattern--04fd5427-79c7-44ea-ae13-11b24778ff1c",
+              "target_technique_id": "T1132.001"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 2,
+            "score": 0.013512,
+            "bm25_rank": 20,
+            "bm25_score": 19.3664,
+            "dense_rank": 3,
+            "dense_score": 0.5856,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--01292102-1f89-4358-b62c-bc0afd49fc52",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[QUADAGENT](https://attack.mitre.org/software/S0269) uses DNS for C2 communications.(Citation: Unit 42 QUADAGENT July 2018)",
+            "provenance": {
+              "source_record_id": "relationship--01292102-1f89-4358-b62c-bc0afd49fc52",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--7e6c2a9d-9dc1-4eb0-b27c-91e8076a9d77",
+              "target_ref": "attack-pattern--1996eef1-ced3-4d7f-bf94-33298cabbf72",
+              "target_technique_id": "T1071.004"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 3,
+            "score": 0.013238,
+            "bm25_rank": 6,
+            "bm25_score": 22.0604,
+            "dense_rank": 54,
+            "dense_score": 0.4993,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--c1cf88bc-6229-4d62-86f5-36aa0e7bd21a",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[APT18](https://attack.mitre.org/groups/G0026) uses DNS for C2 communications.(Citation: PaloAlto DNS Requests May 2016)",
+            "provenance": {
+              "source_record_id": "relationship--c1cf88bc-6229-4d62-86f5-36aa0e7bd21a",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "intrusion-set--38fd6a28-3353-4f2b-bb2b-459fecd5c648",
+              "target_ref": "attack-pattern--1996eef1-ced3-4d7f-bf94-33298cabbf72",
+              "target_technique_id": "T1071.004"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 4,
+            "score": 0.013097,
+            "bm25_rank": 1,
+            "bm25_score": 25.8207,
+            "dense_rank": 125,
+            "dense_score": 0.4669,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--aae339ae-44bb-48d3-b62e-7f35376bb974",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[NanHaiShu](https://attack.mitre.org/software/S0228) uses DNS for the C2 communications.(Citation: fsecure NanHaiShu July 2016)",
+            "provenance": {
+              "source_record_id": "relationship--aae339ae-44bb-48d3-b62e-7f35376bb974",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--705f0783-5f7d-4491-b6b7-9628e6e006d2",
+              "target_ref": "attack-pattern--1996eef1-ced3-4d7f-bf94-33298cabbf72",
+              "target_technique_id": "T1071.004"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 5,
+            "score": 0.013077,
+            "bm25_rank": 5,
+            "bm25_score": 22.0604,
+            "dense_rank": 70,
+            "dense_score": 0.494,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--59d4e54d-66b8-4603-b189-ba67160da44d",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "[Pisloader](https://attack.mitre.org/software/S0124) uses DNS as its C2 protocol.(Citation: Palo Alto DNS Requests)",
+            "provenance": {
+              "source_record_id": "relationship--59d4e54d-66b8-4603-b189-ba67160da44d",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "malware--b96680d1-5eb3-4f07-b95c-00ab904ac236",
+              "target_ref": "attack-pattern--1996eef1-ced3-4d7f-bf94-33298cabbf72",
+              "target_technique_id": "T1071.004"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 6,
+            "score": 0.012903,
+            "bm25_rank": 2,
+            "bm25_score": 23.5347,
+            "dense_rank": 126,
+            "dense_score": 0.4667,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "analytic:AN1124",
+            "record_kind": "analytic",
+            "source": "kg_v2_runtime",
+            "canonical_text": "AN1124 | Analytic 1124 | Detects clients issuing DNS queries with high volume, long subdomain lengths, encoded payload patterns, or to known malicious infrastructure; indicative of DNS-based C2 channels. | [{\"channel\": \"dns.log\", \"name\": \"NSM:Flow\", \"x_mitre_data_component_ref\": \"x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c\"}]",
+            "provenance": {
+              "file_hash": "c0c463e0c303f62bd7442a80c8ee2f9ea5f19c8268c50f9dcfd36d78a8d18985",
+              "record_hash": "8d902271980b811efdd421a292539ec58e22c8b7aab36785012f2175022978ab",
+              "source_file": "enterprise-attack.json",
+              "source_path": "C:\\CT502H\\thesis-cti\\datasets\\attack-stix-data\\enterprise-attack\\enterprise-attack.json"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 7,
+            "score": 0.012579,
+            "bm25_rank": 17,
+            "bm25_score": 19.9814,
+            "dense_rank": 26,
+            "dense_score": 0.5269,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "relationship--1e04ed60-7e43-4bad-a4c2-462b0b001dda",
+            "record_kind": "attack_procedure",
+            "source": "enterprise-attack.json",
+            "canonical_text": "For [Operation Spalax](https://attack.mitre.org/campaigns/C0005), the threat actors used dynamic DNS services, including Duck DNS and DNS Exit, as part of their C2 infrastructure.(Citation: ESET Operation Spalax Jan 2021)",
+            "provenance": {
+              "source_record_id": "relationship--1e04ed60-7e43-4bad-a4c2-462b0b001dda",
+              "source_file": "enterprise-attack.json",
+              "relationship_type": "uses",
+              "source_ref": "campaign--4c840263-bbda-440d-a22b-674679ddebf1",
+              "target_ref": "attack-pattern--7bd9c723-2f78-4309-82c5-47cad406572b",
+              "target_technique_id": "T1568"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 8,
+            "score": 0.012421,
+            "bm25_rank": 3,
+            "bm25_score": 22.6547,
+            "dense_rank": 169,
+            "dense_score": 0.4563,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "strategy:DET0031",
+            "record_kind": "detection_strategy",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Invalid Code Signature Execution Detection via Metadata and Behavioral Context",
+            "provenance": {
+              "file_hash": "c0c463e0c303f62bd7442a80c8ee2f9ea5f19c8268c50f9dcfd36d78a8d18985",
+              "record_hash": "900adafcccb7f1c1f5fc318559a983ff113a8a8525be8d1862c7efa35965dac8",
+              "source_file": "enterprise-attack.json",
+              "source_path": "C:\\CT502H\\thesis-cti\\datasets\\attack-stix-data\\enterprise-attack\\enterprise-attack.json"
+            },
+            "retrieval_origin": "GRAPH_DISCOVERED",
+            "rank": 9,
+            "score": null,
+            "uncalibrated_graph_hop_rank": 1,
+            "score_interpretation": "UNCALIBRATED_GRAPH_HOP_ONLY"
+          },
+          {
+            "evidence_id": "strategy:DET0007",
+            "record_kind": "detection_strategy",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Detection of Domain Trust Discovery via API, Script, and CLI Enumeration",
+            "provenance": {
+              "file_hash": "c0c463e0c303f62bd7442a80c8ee2f9ea5f19c8268c50f9dcfd36d78a8d18985",
+              "record_hash": "565b8639cbf7ac7341ec581e3ee3b3fae8cf05e894dcca37c28685889179de6d",
+              "source_file": "enterprise-attack.json",
+              "source_path": "C:\\CT502H\\thesis-cti\\datasets\\attack-stix-data\\enterprise-attack\\enterprise-attack.json"
+            },
+            "retrieval_origin": "GRAPH_DISCOVERED",
+            "rank": 10,
+            "score": null,
+            "uncalibrated_graph_hop_rank": 1,
+            "score_interpretation": "UNCALIBRATED_GRAPH_HOP_ONLY"
+          },
+          {
+            "evidence_id": "strategy:DET0124",
+            "record_kind": "detection_strategy",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Behavior-chain detection for T1132.001 Data Encoding: Standard Encoding (Base64/Hex/MIME) across Windows, Linux, macOS, ESXi",
+            "provenance": {
+              "file_hash": "c0c463e0c303f62bd7442a80c8ee2f9ea5f19c8268c50f9dcfd36d78a8d18985",
+              "record_hash": "422901fdb7d68078d8c5dd5e689afc8eef149d87f4422977c85a6b679066a541",
+              "source_file": "enterprise-attack.json",
+              "source_path": "C:\\CT502H\\thesis-cti\\datasets\\attack-stix-data\\enterprise-attack\\enterprise-attack.json"
+            },
+            "retrieval_origin": "GRAPH_DISCOVERED",
+            "rank": 11,
+            "score": null,
+            "uncalibrated_graph_hop_rank": 1,
+            "score_interpretation": "UNCALIBRATED_GRAPH_HOP_ONLY"
+          },
+          {
+            "evidence_id": "strategy:DET0013",
+            "record_kind": "detection_strategy",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Detection of Local Browser Artifact Access for Reconnaissance",
+            "provenance": {
+              "file_hash": "c0c463e0c303f62bd7442a80c8ee2f9ea5f19c8268c50f9dcfd36d78a8d18985",
+              "record_hash": "74b4c2634ad3ab45e247965cc276caef546fadd72222c76ce1d770abb8107106",
+              "source_file": "enterprise-attack.json",
+              "source_path": "C:\\CT502H\\thesis-cti\\datasets\\attack-stix-data\\enterprise-attack\\enterprise-attack.json"
+            },
+            "retrieval_origin": "GRAPH_DISCOVERED",
+            "rank": 12,
+            "score": null,
+            "uncalibrated_graph_hop_rank": 1,
+            "score_interpretation": "UNCALIBRATED_GRAPH_HOP_ONLY"
+          }
+        ],
+        "graph_paths": [
+          {
+            "source_id": "strategy:DET0031",
+            "relation_type": "DETECTS",
+            "target_id": "entity:attack_technique:T1036.001",
+            "confidence_tier": "DETERMINISTIC"
+          },
+          {
+            "source_id": "strategy:DET0007",
+            "relation_type": "DETECTS",
+            "target_id": "entity:attack_technique:T1482",
+            "confidence_tier": "DETERMINISTIC"
+          },
+          {
+            "source_id": "strategy:DET0124",
+            "relation_type": "DETECTS",
+            "target_id": "entity:attack_technique:T1132.001",
+            "confidence_tier": "DETERMINISTIC"
+          },
+          {
+            "source_id": "strategy:DET0013",
+            "relation_type": "DETECTS",
+            "target_id": "entity:attack_technique:T1217",
+            "confidence_tier": "DETERMINISTIC"
+          }
+        ],
+        "fusion_counts": {
+          "observed_facts": 2,
+          "retained_reference_guidance": 12,
+          "excluded_duplicates": 0
+        },
+        "candidate_records": 0,
+        "unique_predicates": 0,
+        "unverified_semantic_count": 0,
+        "selected_candidate_ids": [],
+        "materialization": {
+          "status": "REJECTED_EMPTY_SELECTION",
+          "errors": [
+            "No GSEL V2 candidates selected."
+          ],
+          "spec_dict": null
+        },
+        "c0_v2": null,
+        "validator_status": "NOT_RUN",
+        "validator_uncalibrated_score": null,
+        "sigma_status": "NOT_RUN",
+        "pysigma_valid": null,
+        "kg_contributed_to_selected": []
+      }
+    }
+  },
+  "syn_08_insufficient_evidence_ctrl": {
+    "st1_v2": {
+      "st1_version": "st1_v2",
+      "ticket_id": "syn_08_insufficient_evidence_ctrl",
+      "title": "Vague Anomaly Alert Without Telemetry (Abstention Control)",
+      "description": "Generic user report of slow workstation performance; zero observed telemetry or indicators.",
+      "quality_status": "PASS_WITH_WARNINGS",
+      "extraction_mode": "TEXT_EXTRACTION_ONLY",
+      "structured_observations": [],
+      "text_observables": [],
+      "repaired_command_lines": []
+    },
+    "st2_v2_m3_only": {
+      "st2_version": "st2_v2",
+      "ticket_id": "syn_08_insufficient_evidence_ctrl",
+      "exact_entity_resolutions": [],
+      "behavioral_associations": [],
+      "candidate_technique_hypotheses": [],
+      "unmatched_inputs": []
+    },
+    "query_text": "Vague Anomaly Alert Without Telemetry (Abstention Control) Generic user report of slow workstation performance; zero observed telemetry or indicators. ",
+    "arms": {
+      "M2": {
+        "selection_source": "DETERMINISTIC_FIXTURE_NOT_LLM",
+        "retrieval": [
+          {
+            "evidence_id": "telemetry:azurediagnostics",
+            "record_kind": "telemetry_source",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Telemetry Source (AzureDiagnostics) | AzureDiagnostics",
+            "provenance": {
+              "node_id": "telemetry:azurediagnostics",
+              "node_type": "telemetry_source"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 1,
+            "score": 0.013862,
+            "bm25_rank": 5,
+            "bm25_score": 21.0635,
+            "dense_rank": 37,
+            "dense_score": 0.434,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "4d200f0c-cc69-5643-b572-cd1afd294441",
+            "record_kind": "cti_reference",
+            "source": "mitre_attack",
+            "canonical_text": "Sensor Health | DS0013 | Information from host telemetry providing insights about system status, errors, or other notable functional activity",
+            "provenance": {
+              "source": "mitre_attack",
+              "source_collection": "enterprise_attack_stix",
+              "source_object_type": "x-mitre-data-source",
+              "source_file": "enterprise-attack.json",
+              "source_path": "datasets/attack-stix-data/enterprise-attack/enterprise-attack.json",
+              "source_revision": "6cda5ad8462c79e14fbb872f4e09059b18e0cfc4",
+              "source_file_hash": "c0c463e0c303f62bd7442a80c8ee2f9ea5f19c8268c50f9dcfd36d78a8d18985",
+              "source_record_hash": "62ca567521acfe4ecdcc9f631dd56b82f5f64754012ac3c93f73352d1d86952d",
+              "record_hash_basis": "canonical_json",
+              "hash_algorithm": "sha256",
+              "source_record_id": "x-mitre-data-source--4523e7f3-8de2-4078-96f8-1227eb537159",
+              "source_field": "name",
+              "span_start": null,
+              "span_end": null,
+              "original_value": "Sensor Health",
+              "extracted_at": "2026-10-08T09:32:09.713440Z",
+              "observed_at": null,
+              "source_url": "https://attack.mitre.org/datasources/DS0013",
+              "dedup_group_id": null,
+              "dedup_strength": "none",
+              "representation_type": null
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 2,
+            "score": 0.012879,
+            "bm25_rank": 24,
+            "bm25_score": 17.9552,
+            "dense_rank": 6,
+            "dense_score": 0.4763,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "telemetry:devicefileevents",
+            "record_kind": "telemetry_source",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Telemetry Source (DeviceFileEvents) | DeviceFileEvents",
+            "provenance": {
+              "node_id": "telemetry:devicefileevents",
+              "node_type": "telemetry_source"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 3,
+            "score": 0.012704,
+            "bm25_rank": 6,
+            "bm25_score": 21.0635,
+            "dense_rank": 83,
+            "dense_score": 0.4173,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "edb322c0-e636-52fc-91e5-2f864bcba16e",
+            "record_kind": "cti_reference",
+            "source": "cti_realm",
+            "canonical_text": "azurediagnostics | Kusto telemetry table: azurediagnostics",
+            "provenance": {
+              "source": "cti_realm",
+              "source_collection": "cti_realm_benchmark",
+              "source_object_type": "telemetry_table",
+              "source_file": "azurediagnostics.jsonl",
+              "source_path": "datasets/inspect_evals/src/inspect_evals/cti_realm/docker/kusto_init/data/azurediagnostics.jsonl",
+              "source_revision": "2999eaadad35edebada59bac4a687793c11d1c3c",
+              "source_file_hash": "82b1d9f7785283de37214c8790253785496ac8c39df2a4a33a86b3d9bf15e9b0",
+              "source_record_hash": "f10d64b6e87742c04423c26178c941325eeeb8a1d856065a73d53b3d81945b3a",
+              "record_hash_basis": "canonical_json",
+              "hash_algorithm": "sha256",
+              "source_record_id": "azurediagnostics",
+              "source_field": "table_name",
+              "span_start": null,
+              "span_end": null,
+              "original_value": "azurediagnostics",
+              "extracted_at": "2026-10-08T09:32:08.585580Z",
+              "observed_at": null,
+              "source_url": null,
+              "dedup_group_id": null,
+              "dedup_strength": "none",
+              "representation_type": null
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 4,
+            "score": 0.011711,
+            "bm25_rank": 16,
+            "bm25_score": 20.5297,
+            "dense_rank": 60,
+            "dense_score": 0.4239,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "telemetry:aadserviceprincipalsigninlogs",
+            "record_kind": "telemetry_source",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Telemetry Source (AADServicePrincipalSignInLogs) | AADServicePrincipalSignInLogs",
+            "provenance": {
+              "node_id": "telemetry:aadserviceprincipalsigninlogs",
+              "node_type": "telemetry_source"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 5,
+            "score": 0.011475,
+            "bm25_rank": 1,
+            "bm25_score": 21.0635,
+            "dense_rank": null,
+            "dense_score": null,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "telemetry:aksaudit",
+            "record_kind": "telemetry_source",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Telemetry Source (AKSAudit) | AKSAudit",
+            "provenance": {
+              "node_id": "telemetry:aksaudit",
+              "node_type": "telemetry_source"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 6,
+            "score": 0.01129,
+            "bm25_rank": 2,
+            "bm25_score": 21.0635,
+            "dense_rank": null,
+            "dense_score": null,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "telemetry:auditlogs",
+            "record_kind": "telemetry_source",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Telemetry Source (AuditLogs) | AuditLogs",
+            "provenance": {
+              "node_id": "telemetry:auditlogs",
+              "node_type": "telemetry_source"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 7,
+            "score": 0.011111,
+            "bm25_rank": 3,
+            "bm25_score": 21.0635,
+            "dense_rank": null,
+            "dense_score": null,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "telemetry:azureactivity",
+            "record_kind": "telemetry_source",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Telemetry Source (AzureActivity) | AzureActivity",
+            "provenance": {
+              "node_id": "telemetry:azureactivity",
+              "node_type": "telemetry_source"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 8,
+            "score": 0.010937,
+            "bm25_rank": 4,
+            "bm25_score": 21.0635,
+            "dense_rank": null,
+            "dense_score": null,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "telemetry:deviceprocessevents",
+            "record_kind": "telemetry_source",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Telemetry Source (DeviceProcessEvents) | DeviceProcessEvents",
+            "provenance": {
+              "node_id": "telemetry:deviceprocessevents",
+              "node_type": "telemetry_source"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 9,
+            "score": 0.010448,
+            "bm25_rank": 7,
+            "bm25_score": 21.0635,
+            "dense_rank": null,
+            "dense_score": null,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "5f14b389-c828-573a-95c0-205d7f385512",
+            "record_kind": "cti_reference",
+            "source": "cti_realm",
+            "canonical_text": "microsoftgraphactivitylogs | Kusto telemetry table: microsoftgraphactivitylogs",
+            "provenance": {
+              "source": "cti_realm",
+              "source_collection": "cti_realm_benchmark",
+              "source_object_type": "telemetry_table",
+              "source_file": "microsoftgraphactivitylogs.jsonl",
+              "source_path": "datasets/inspect_evals/src/inspect_evals/cti_realm/docker/kusto_init/data/microsoftgraphactivitylogs.jsonl",
+              "source_revision": "2999eaadad35edebada59bac4a687793c11d1c3c",
+              "source_file_hash": "dbbbca4882e4930f17adac4fc0002bb52cb6e14c7412cdfa5e7c77c949aa3430",
+              "source_record_hash": "f006bc47fbc1376432e20a02d3db72dd09994908cc8aab0541cad980733d65bb",
+              "record_hash_basis": "canonical_json",
+              "hash_algorithm": "sha256",
+              "source_record_id": "microsoftgraphactivitylogs",
+              "source_field": "table_name",
+              "span_start": null,
+              "span_end": null,
+              "original_value": "microsoftgraphactivitylogs",
+              "extracted_at": "2026-10-08T09:32:09.135282Z",
+              "observed_at": null,
+              "source_url": null,
+              "dedup_group_id": null,
+              "dedup_strength": "none",
+              "representation_type": null
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 10,
+            "score": 0.010361,
+            "bm25_rank": 19,
+            "bm25_score": 20.5297,
+            "dense_rank": 140,
+            "dense_score": 0.4034,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "telemetry:microsoftgraphactivitylogs",
+            "record_kind": "telemetry_source",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Telemetry Source (MicrosoftGraphActivityLogs) | MicrosoftGraphActivityLogs",
+            "provenance": {
+              "node_id": "telemetry:microsoftgraphactivitylogs",
+              "node_type": "telemetry_source"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 11,
+            "score": 0.010294,
+            "bm25_rank": 8,
+            "bm25_score": 21.0635,
+            "dense_rank": null,
+            "dense_score": null,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "telemetry:signinlogs",
+            "record_kind": "telemetry_source",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Telemetry Source (SigninLogs) | SigninLogs",
+            "provenance": {
+              "node_id": "telemetry:signinlogs",
+              "node_type": "telemetry_source"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 12,
+            "score": 0.010145,
+            "bm25_rank": 9,
+            "bm25_score": 21.0635,
+            "dense_rank": null,
+            "dense_score": null,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          }
+        ],
+        "graph_paths": [],
+        "fusion_counts": {
+          "observed_facts": 0,
+          "retained_reference_guidance": 12,
+          "excluded_duplicates": 0
+        },
+        "candidate_records": 0,
+        "unique_predicates": 0,
+        "unverified_semantic_count": 0,
+        "selected_candidate_ids": [],
+        "materialization": {
+          "status": "REJECTED_EMPTY_SELECTION",
+          "errors": [
+            "No GSEL V2 candidates selected."
+          ],
+          "spec_dict": null
+        },
+        "c0_v2": null,
+        "validator_status": "NOT_RUN",
+        "validator_uncalibrated_score": null,
+        "sigma_status": "NOT_RUN",
+        "pysigma_valid": null,
+        "kg_contributed_to_selected": []
+      },
+      "M3": {
+        "selection_source": "DETERMINISTIC_FIXTURE_NOT_LLM",
+        "retrieval": [
+          {
+            "evidence_id": "telemetry:azurediagnostics",
+            "record_kind": "telemetry_source",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Telemetry Source (AzureDiagnostics) | AzureDiagnostics",
+            "provenance": {
+              "node_id": "telemetry:azurediagnostics",
+              "node_type": "telemetry_source"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 1,
+            "score": 0.013862,
+            "bm25_rank": 5,
+            "bm25_score": 21.0635,
+            "dense_rank": 37,
+            "dense_score": 0.434,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "4d200f0c-cc69-5643-b572-cd1afd294441",
+            "record_kind": "cti_reference",
+            "source": "mitre_attack",
+            "canonical_text": "Sensor Health | DS0013 | Information from host telemetry providing insights about system status, errors, or other notable functional activity",
+            "provenance": {
+              "source": "mitre_attack",
+              "source_collection": "enterprise_attack_stix",
+              "source_object_type": "x-mitre-data-source",
+              "source_file": "enterprise-attack.json",
+              "source_path": "datasets/attack-stix-data/enterprise-attack/enterprise-attack.json",
+              "source_revision": "6cda5ad8462c79e14fbb872f4e09059b18e0cfc4",
+              "source_file_hash": "c0c463e0c303f62bd7442a80c8ee2f9ea5f19c8268c50f9dcfd36d78a8d18985",
+              "source_record_hash": "62ca567521acfe4ecdcc9f631dd56b82f5f64754012ac3c93f73352d1d86952d",
+              "record_hash_basis": "canonical_json",
+              "hash_algorithm": "sha256",
+              "source_record_id": "x-mitre-data-source--4523e7f3-8de2-4078-96f8-1227eb537159",
+              "source_field": "name",
+              "span_start": null,
+              "span_end": null,
+              "original_value": "Sensor Health",
+              "extracted_at": "2026-10-08T09:32:09.713440Z",
+              "observed_at": null,
+              "source_url": "https://attack.mitre.org/datasources/DS0013",
+              "dedup_group_id": null,
+              "dedup_strength": "none",
+              "representation_type": null
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 2,
+            "score": 0.012879,
+            "bm25_rank": 24,
+            "bm25_score": 17.9552,
+            "dense_rank": 6,
+            "dense_score": 0.4763,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "telemetry:devicefileevents",
+            "record_kind": "telemetry_source",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Telemetry Source (DeviceFileEvents) | DeviceFileEvents",
+            "provenance": {
+              "node_id": "telemetry:devicefileevents",
+              "node_type": "telemetry_source"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 3,
+            "score": 0.012704,
+            "bm25_rank": 6,
+            "bm25_score": 21.0635,
+            "dense_rank": 83,
+            "dense_score": 0.4173,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "edb322c0-e636-52fc-91e5-2f864bcba16e",
+            "record_kind": "cti_reference",
+            "source": "cti_realm",
+            "canonical_text": "azurediagnostics | Kusto telemetry table: azurediagnostics",
+            "provenance": {
+              "source": "cti_realm",
+              "source_collection": "cti_realm_benchmark",
+              "source_object_type": "telemetry_table",
+              "source_file": "azurediagnostics.jsonl",
+              "source_path": "datasets/inspect_evals/src/inspect_evals/cti_realm/docker/kusto_init/data/azurediagnostics.jsonl",
+              "source_revision": "2999eaadad35edebada59bac4a687793c11d1c3c",
+              "source_file_hash": "82b1d9f7785283de37214c8790253785496ac8c39df2a4a33a86b3d9bf15e9b0",
+              "source_record_hash": "f10d64b6e87742c04423c26178c941325eeeb8a1d856065a73d53b3d81945b3a",
+              "record_hash_basis": "canonical_json",
+              "hash_algorithm": "sha256",
+              "source_record_id": "azurediagnostics",
+              "source_field": "table_name",
+              "span_start": null,
+              "span_end": null,
+              "original_value": "azurediagnostics",
+              "extracted_at": "2026-10-08T09:32:08.585580Z",
+              "observed_at": null,
+              "source_url": null,
+              "dedup_group_id": null,
+              "dedup_strength": "none",
+              "representation_type": null
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 4,
+            "score": 0.011711,
+            "bm25_rank": 16,
+            "bm25_score": 20.5297,
+            "dense_rank": 60,
+            "dense_score": 0.4239,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "telemetry:aadserviceprincipalsigninlogs",
+            "record_kind": "telemetry_source",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Telemetry Source (AADServicePrincipalSignInLogs) | AADServicePrincipalSignInLogs",
+            "provenance": {
+              "node_id": "telemetry:aadserviceprincipalsigninlogs",
+              "node_type": "telemetry_source"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 5,
+            "score": 0.011475,
+            "bm25_rank": 1,
+            "bm25_score": 21.0635,
+            "dense_rank": null,
+            "dense_score": null,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "telemetry:aksaudit",
+            "record_kind": "telemetry_source",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Telemetry Source (AKSAudit) | AKSAudit",
+            "provenance": {
+              "node_id": "telemetry:aksaudit",
+              "node_type": "telemetry_source"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 6,
+            "score": 0.01129,
+            "bm25_rank": 2,
+            "bm25_score": 21.0635,
+            "dense_rank": null,
+            "dense_score": null,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "telemetry:auditlogs",
+            "record_kind": "telemetry_source",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Telemetry Source (AuditLogs) | AuditLogs",
+            "provenance": {
+              "node_id": "telemetry:auditlogs",
+              "node_type": "telemetry_source"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 7,
+            "score": 0.011111,
+            "bm25_rank": 3,
+            "bm25_score": 21.0635,
+            "dense_rank": null,
+            "dense_score": null,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          },
+          {
+            "evidence_id": "telemetry:azureactivity",
+            "record_kind": "telemetry_source",
+            "source": "kg_v2_runtime",
+            "canonical_text": "Telemetry Source (AzureActivity) | AzureActivity",
+            "provenance": {
+              "node_id": "telemetry:azureactivity",
+              "node_type": "telemetry_source"
+            },
+            "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+            "rank": 8,
+            "score": 0.010937,
+            "bm25_rank": 4,
+            "bm25_score": 21.0635,
+            "dense_rank": null,
+            "dense_score": null,
+            "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+          }
+        ],
+        "graph_paths": [],
+        "fusion_counts": {
+          "observed_facts": 0,
+          "retained_reference_guidance": 8,
+          "excluded_duplicates": 0
+        },
+        "candidate_records": 0,
+        "unique_predicates": 0,
+        "unverified_semantic_count": 0,
+        "selected_candidate_ids": [],
+        "materialization": {
+          "status": "REJECTED_EMPTY_SELECTION",
+          "errors": [
+            "No GSEL V2 candidates selected."
+          ],
+          "spec_dict": null
+        },
+        "c0_v2": null,
+        "validator_status": "NOT_RUN",
+        "validator_uncalibrated_score": null,
+        "sigma_status": "NOT_RUN",
+        "pysigma_valid": null,
+        "kg_contributed_to_selected": []
+      }
+    }
+  }
+}

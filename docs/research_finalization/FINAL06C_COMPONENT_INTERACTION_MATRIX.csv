@@ -1,0 +1,12 @@
+component,interaction,action_type,network_mutation,verified_behavior
+ResearchExperiment.vue,Switch T01-T06 tabs,URL query sync + scroll reset,None,Tested in final06cResearchExperiment.spec.ts
+E2OverviewTab.vue,Click Inspect Evidence,Cross-tab navigation,None,Emits cross-tab to targetTab
+E2OverviewTab.vue,Toggle Historical Archive,Native details expand/collapse,None,Preserves ExperimentRegistryTab
+E2KnowledgeGraphTab.vue,Select provenance config,Reactive filter,None,Updates stacked bar & counts
+E2LlmGroundingTab.vue,Select frozen case example,Read-only GET getFrozenE2Detail,None (GET only),Never calls openFrozenE2
+E2BaselinesAblationTab.vue,Select chart metric (8 options),Reactive bar chart update,None,Updates denominator & population banner
+E2BaselinesAblationTab.vue,Switch matrix mode (5 options),Reactive cell label/tone,None,Distinguishes compiled/abstained/rejected/N/A
+E2BaselinesAblationTab.vue,Click matrix cell,Opens read-only Cell Inspector,None,Displays cell-specific outcome without M3 substitution
+E2RuleEvaluationTab.vue,Select SIED config,Reactive confusion matrix update,None,Defaults to M3
+E2ReproducibilityTab.vue,Filter metric provenance,Client-side search,None,Filters by metric/config/artifact
+E2ReproducibilityTab.vue,Click Copy SHA,Clipboard copy,None,Copies full 64-char SHA-256

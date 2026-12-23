@@ -1,0 +1,9 @@
+fixture_id,raw_text,adapter_obs_count,adapter_reason,extractor_tags,extractor_to_adapter_obs_count,submitted_to_live_llm
+NEG-01,"No schtasks.exe execution was observed.",0,TARGET_NEGATED_IN_CLAUSE,"['strict_file_extension', 'negated_observation']",0,false
+NEG-02,"The analyst observed a filename in documentation: schtasks.exe.",0,REFERENCE_OR_DOCUMENTATION_CONTEXT,"['strict_file_extension']",0,false
+BND-01,"The analyst detected schtasks.exe on disk.",1,EXPLICIT_TARGET_EXECUTION_CONTEXT,"['strict_file_extension']",1,false
+BND-02,"Observed a file named schtasks.exe.",1,EXPLICIT_TARGET_EXECUTION_CONTEXT,"['strict_file_extension']",1,false
+BND-03,"cmd.exe executed a scan for schtasks.exe.",1,EXPLICIT_TARGET_EXECUTION_CONTEXT,"['strict_file_extension'] (cmd.exe & schtasks.exe)",1,false
+BND-04,"Example: schtasks.exe was executed.",1,EXPLICIT_TARGET_EXECUTION_CONTEXT,"['strict_file_extension']",1,false
+BND-05,"The report denies that schtasks.exe was executed.",1,EXPLICIT_TARGET_EXECUTION_CONTEXT,"['strict_file_extension']",1,false
+BND-06,"schtasks.exe execution is not confirmed.",0,MISSING_EVIDENCE_CONTEXT,"['strict_file_extension']",0,false

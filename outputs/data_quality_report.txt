@@ -1,0 +1,62 @@
+================================================================================
+ MULTI-SOURCE CTI DATA PROFILING & QUALITY REPORT
+================================================================================
+
+[1] CTI-REALM DATASET PROFILING
+  - Total Reports:      37
+  - Total Characters:   546,017
+  - Avg Length:         14,757.22 chars
+  - Min / Max Length:   26 / 53,594 chars
+  - Unique Tags:        112
+  - Extracted CVEs:     3 -> ['CVE-2021-25742', 'CVE-2024-53677', 'CVE-2025-1974']
+  - Extracted Techs:    49 unique ATT&CK IDs
+  - Extracted IPs:      8 -> ['10.130.8.242', '10.130.8.244', '169.254.169.254', '192.168.1.1', '192.168.1.108', '192.168.100.1', '192.168.211.131', '192.168.211.151']
+  - Extracted Hashes:   MD5=3, SHA256=4
+
+[2] MITRE ATT&CK ENTERPRISE STIX MATRIX
+  - Total STIX Objects: 26,086
+  - Active Techniques:  233 root, 476 sub-techniques (Total: 709)
+  - Malware / Tools:    731 malware, 95 tools
+  - Intrusion Sets:     185 threat groups
+  - Campaigns:          56
+  - Tactics:            15
+  - Relationships:      21,262
+  - Deprecated/Revoked: Deprecated=289, Revoked=157
+
+  * Target STIX Inspections:
+    - [T1036] Masquerading (Type: attack-pattern, Shortname: not available in source)
+      Revoked: False, Deprecated: False, KillChain: [{'kill_chain_name': 'mitre-attack', 'phase_name': 'stealth'}]
+    - [T1036.003] Rename Legitimate Utilities (Type: attack-pattern, Shortname: not available in source)
+      Revoked: False, Deprecated: False, KillChain: [{'kill_chain_name': 'mitre-attack', 'phase_name': 'stealth'}]
+    - [TA0005] Stealth (Type: x-mitre-tactic, Shortname: stealth)
+      Revoked: False, Deprecated: False, KillChain: not available in source
+
+[3] DIGITALSIDE THREAT-INTEL FEEDS
+  - CSV Files Parsed:   1,062
+  - Total Rows:         81,690
+  - Indicators Extracted:
+    * IPV4   : Total=23,316, Unique=21,650
+    * DOMAIN : Total=476, Unique=139
+    * URL    : Total=36,965, Unique=36,962
+    * MD5    : Total=3,136, Unique=2,648
+    * SHA1   : Total=3,136, Unique=2,647
+    * SHA256 : Total=3,136, Unique=2,647
+    * CVE    : Total=0, Unique=0
+  - Invalid Records:    0
+  - Duplicate IOCs:     3,472
+
+[4] CROSS-SOURCE OVERLAP & VERIFICATION
+  - ATT&CK Grounding:   47 / 49 CTI techniques verified in Enterprise STIX
+  - Unverified in STIX: ['T1453', 'T1453.002'] (T1453 and T1453.002 belong to the MITRE Mobile ATT&CK matrix, which explains why they are not in enterprise-attack.json.)
+  - MITRE Actors in CTI:113 groups mentioned
+  - MITRE Tools in CTI: 48 tools mentioned
+  - Direct IoC Overlap: IP=0, Hash=0
+
+[5] WARNINGS & OBSERVATIONS
+  - [WARNING] TA0005 in enterprise-attack.json is named 'Stealth' in the STIX x-mitre-tactic object, whereas the current enterprise matrix UI refers to it as 'Defense Evasion'.
+  - [WARNING] CTI-REALM references mobile ATT&CK techniques (T1453, T1453.002) that are absent from enterprise-attack.json.
+  - [WARNING] DigitalSide CSV feeds track operational external IoCs; CTI reports feature internal lab networks and static analysis hashes.
+
+================================================================================
+ END OF REPORT
+================================================================================

@@ -1,0 +1,397 @@
+{
+  "project": "SigmaGen",
+  "phase": "APP-4.4D",
+  "version": "V2",
+  "status": "RESEARCH_FREEZE_CANDIDATE",
+  "created_at_utc": "2026-11-18T05:48:33.741686+00:00",
+  "parent_manifest": "docs/research/app44d/APP44D_FREEZE_MANIFEST.json",
+  "parent_manifest_sha256": "b6efb088f33cdbf52e180dab39a880d4ddae5d4844c96dd891e15e2c109fd6af",
+  "file_count": 72,
+  "new_dependencies_count": 18,
+  "splunk_version": "10.6.1.1",
+  "parity": {
+    "total": 45,
+    "comparable": 30,
+    "parity": 29,
+    "mismatch": 1,
+    "indeterminate": 15,
+    "observed_parity": 0.9666666666666667,
+    "constrained_comparable": 29,
+    "constrained_parity": 1.0
+  },
+  "test_evidence": {
+    "passed": 87,
+    "xfailed": 1,
+    "legacy_not_missing_gap": true
+  },
+  "limitations": [
+    "Synthetic controlled replay is diagnostic only",
+    "Parity does not prove universal semantic equivalence",
+    "Production SIEM readiness is not established",
+    "Historical telemetry compatibility failures remain",
+    "Known legacy NOT/missing behavior remains unresolved",
+    "Manifest covers enumerated research dependencies, not the entire repository"
+  ],
+  "files": [
+    {
+      "path": "backend/rule_backend/splunk_backend_adapter.py",
+      "sha256": "ee41ad8c2234f95aef3eea7ca4eaac38346b114d3f490bf4769e9df357143ace",
+      "bytes": 19345
+    },
+    {
+      "path": "backend/rule_evaluation/app44d_metrics_adapter.py",
+      "sha256": "df19ba73cd5a80ca5cec3658a737ef737187a56dd8f46f8dc7ed52286a38471e",
+      "bytes": 3871
+    },
+    {
+      "path": "backend/rule_evaluation/ground_truth_builder.py",
+      "sha256": "8291e72f1a3ba3afbbf663237e0412f576ca444c477c4d0255084f666a9ce63c",
+      "bytes": 29918
+    },
+    {
+      "path": "backend/rule_execution/app44d_mde_mapping.py",
+      "sha256": "fcbff1006dc6b798288c1b39aa927701368185caaed2c29619ea78cc322a1b23",
+      "bytes": 1682
+    },
+    {
+      "path": "backend/rule_execution/app44d_pipeline.py",
+      "sha256": "0178b93c9f42047bc3b2557768ea0b4b8c70d8725a73e1f9ff8c0034a0680b49",
+      "bytes": 4752
+    },
+    {
+      "path": "backend/rule_execution/app44d_raw_spec_guard.py",
+      "sha256": "a50158e65b9505f8d181e972aa28cd9f8ce58c9b7fe7346c700f2c1f2e4d1d18",
+      "bytes": 1286
+    },
+    {
+      "path": "backend/rule_execution/app44d_replay_adapter.py",
+      "sha256": "85ed088cc4550b6c4c52c3fa56ad3efc1760e56c4404bfedec4238d1fed9ca43",
+      "bytes": 2658
+    },
+    {
+      "path": "backend/rule_execution/app44d_rule_preflight.py",
+      "sha256": "baef44f7f79088aa33e0b9495de27493398425da5180c3b87da8fb616bdc7fbd",
+      "bytes": 2932
+    },
+    {
+      "path": "backend/rule_execution/predicate_evaluator.py",
+      "sha256": "aafcccf6ad7ce6a4e9e39656b01e120a3ac8ac80e234b3dbcae875d93a564ec8",
+      "bytes": 9521
+    },
+    {
+      "path": "backend/rule_execution/replay_runner.py",
+      "sha256": "34965c659fb9c949fdc940f6fc6ff49555d75fd95467a64560510400c826e02b",
+      "bytes": 22458
+    },
+    {
+      "path": "backend/rule_execution/tristate_evaluator.py",
+      "sha256": "d31b97ee3a023d5def67a9e1f268b797e36452395755953476d9d31d469f3140",
+      "bytes": 2435
+    },
+    {
+      "path": "backend/rule_generation/sigma_compiler.py",
+      "sha256": "e4842516b3084d5ff615a958882b5fc481da18cb36bab2525e3edcfd1adfbcf4",
+      "bytes": 27535
+    },
+    {
+      "path": "backend/rule_generation/sigma_validator.py",
+      "sha256": "153619ff3cfcefb81013e1587a7ed544f8c40fcd16d4c7d44bda7ae309f73eb0",
+      "bytes": 14739
+    },
+    {
+      "path": "backend/rule_validation/pysigma_adapter.py",
+      "sha256": "a49181d289b8c3ae0bcee9cfec76bc6ded8300e4d9691a2eed12a68615c85231",
+      "bytes": 13123
+    },
+    {
+      "path": "datasets/app44d_splunk_parity/controlled_events.jsonl",
+      "sha256": "ec82618a0757b0fff88ed2b014f45930e7ae4fe12f658d74be3edaa9680442c7",
+      "bytes": 11135
+    },
+    {
+      "path": "datasets/app44d_splunk_parity/dataset_manifest.json",
+      "sha256": "4b9f792ac97d5256a3dc5048951f6e00d9cdb816ee5b43bbce57ec409d5b97f0",
+      "bytes": 564
+    },
+    {
+      "path": "datasets/app44d_splunk_parity/splunk_exports/splunk_matches_case01.csv",
+      "sha256": "e5a7ce55c605bcf1a1a7f37adaa8f230e47c310a665bcb9a3d137dfbe4630aac",
+      "bytes": 229
+    },
+    {
+      "path": "datasets/app44d_splunk_parity/splunk_exports/splunk_matches_case02.csv",
+      "sha256": "72337a2045c29052b65a9a6cb57d39681928d35b1709829cc3e3c6b750412fef",
+      "bytes": 275
+    },
+    {
+      "path": "datasets/app44d_splunk_parity/splunk_exports/splunk_matches_case03.csv",
+      "sha256": "f62ee71217a3906dd4bb6b89d918c5a7be1ec1fb967a088f351847015296d7ab",
+      "bytes": 303
+    },
+    {
+      "path": "docs/research/app44d/APP44D_MASTER_PLAN.md",
+      "sha256": "a984fba7cd8fee3f0d070d9cd030329296d4785b4f22ebc53540fbb866be70f8",
+      "bytes": 4370
+    },
+    {
+      "path": "docs/research/app44d/D1_DATA_CONTRACT.md",
+      "sha256": "a484abbf6005333d42ce096f3941b81c24869d9f5e1ad1eed9eb3c54d914ea6b",
+      "bytes": 2917
+    },
+    {
+      "path": "docs/research/app44d/D2_12_SPLUNK_EXECUTION_PARITY.md",
+      "sha256": "c3f859ca370818992c5ef11315c7e67e5595cd3f1408806f1912f1e9071383b3",
+      "bytes": 2330
+    },
+    {
+      "path": "docs/research/app44d/D2_D4_REPLAY_AND_METRICS_PROTOCOL.md",
+      "sha256": "3d9275b910803b4e3c6b839c1ecbc314da4be8c7fb37c2dc925b8b16be06ca36",
+      "bytes": 3025
+    },
+    {
+      "path": "docs/research/app44d/D2_SIGMA_CORRECTNESS_AUDIT.md",
+      "sha256": "9ca7206ce3ce183a450b93b6a2b7b0858a2938180a8a3416f9b56516d531d8c0",
+      "bytes": 2958
+    },
+    {
+      "path": "docs/research/app44d/D3_CONTROLLED_REPLAY_RESULTS.md",
+      "sha256": "522313e1d1983fff078173788f171a5229edbb42a095e1746dfabec43259446a",
+      "bytes": 3734
+    },
+    {
+      "path": "docs/research/app44d/THESIS_APP44D_DRAFT.md",
+      "sha256": "a725ca77a999d57652faa4616b3834800a0bc5bd1739c4b84823af74bb209aaa",
+      "bytes": 2236
+    },
+    {
+      "path": "outputs/experiments/app44d_controlled/20261118T040153919179Z/case_01_powershell_encoded/metrics.json",
+      "sha256": "6f0964bc6dda6ec788a3dd379d7d86deec39a2bcb3bdde1e3524f1efc9dfe7b4",
+      "bytes": 967
+    },
+    {
+      "path": "outputs/experiments/app44d_controlled/20261118T040153919179Z/case_01_powershell_encoded/per_event_trace.jsonl",
+      "sha256": "9e4364071f44d0f5d31faf9300de9c48c52c2395633b80e49dc69d86c7d9989a",
+      "bytes": 1639
+    },
+    {
+      "path": "outputs/experiments/app44d_controlled/20261118T040153919179Z/case_02_scheduled_task/metrics.json",
+      "sha256": "8c019276995dfc0e99e71659e6ffaf49d23ccd01a0035798be6a99141704f14e",
+      "bytes": 982
+    },
+    {
+      "path": "outputs/experiments/app44d_controlled/20261118T040153919179Z/case_02_scheduled_task/per_event_trace.jsonl",
+      "sha256": "e81eb406e0fc273531639213f6e82eb3839c8bd62cf870e1ac2bbede61c0fa73",
+      "bytes": 1398
+    },
+    {
+      "path": "outputs/experiments/app44d_controlled/20261118T040153919179Z/case_03_c2_network_connection/metrics.json",
+      "sha256": "f7af192dcb0a520ced09fd0df6e9c92179e2c725bbb04f5eadfea52c6c278b6d",
+      "bytes": 967
+    },
+    {
+      "path": "outputs/experiments/app44d_controlled/20261118T040153919179Z/case_03_c2_network_connection/per_event_trace.jsonl",
+      "sha256": "300b383887e04e2f26a67ef73edc90a21536daabd288cdc7b6e4154c44f623a6",
+      "bytes": 1116
+    },
+    {
+      "path": "outputs/experiments/app44d_controlled/20261118T040153919179Z/manifest.json",
+      "sha256": "7d43c49c64332c23c1ac10f62d76eafcfac7d3cb8becc34d8ec2cf190ecb6d64",
+      "bytes": 2466
+    },
+    {
+      "path": "outputs/experiments/app44d_controlled/20261118T040153919179Z/summary.json",
+      "sha256": "4de1a68f77e2fae6debe6e689c052fbc612d1b250a2304aae96fab5b58fbb70c",
+      "bytes": 3287
+    },
+    {
+      "path": "outputs/experiments/app44d_mde_unlabeled/20261118T044329774286Z/manifest.json",
+      "sha256": "fbef0957623797740163346e430809f7a5b7aca4515959eb9007ab787dc27916",
+      "bytes": 854
+    },
+    {
+      "path": "outputs/experiments/app44d_mde_unlabeled/20261118T044329774286Z/summary.json",
+      "sha256": "cb41df1525fa5cf8b32708c17f4a203776f2e5c822a027c7ab552b82e1d0d843",
+      "bytes": 595
+    },
+    {
+      "path": "outputs/experiments/app44d_splunk_parity_verified/20261118T054357956770Z/counterexamples.json",
+      "sha256": "da03701cccd98b3658ee5f5222791e83275899967c0b3f34b1eb53d6db6c458d",
+      "bytes": 278
+    },
+    {
+      "path": "outputs/experiments/app44d_splunk_parity_verified/20261118T054357956770Z/per_event_comparison.csv",
+      "sha256": "3525c0b17628262997cb444bb5d658fd64687c58dcc8e0d7b174e3a35b98d3bd",
+      "bytes": 4305
+    },
+    {
+      "path": "outputs/experiments/app44d_splunk_parity_verified/20261118T054357956770Z/summary.json",
+      "sha256": "af96b6a8e254f497a0e00cc590f36f531296f1b92444bb9b76be11534a0961ec",
+      "bytes": 2541
+    },
+    {
+      "path": "outputs/rule_backend/cases/case_01_powershell_encoded/query.spl",
+      "sha256": "fa8476483952195549490154253c93945d50656529359cc28a24324d6adc14b9",
+      "bytes": 54
+    },
+    {
+      "path": "outputs/rule_backend/cases/case_01_powershell_encoded/splunk_translation.json",
+      "sha256": "ac44410fde32d8f1f0342fd9f13fa91ad1e3085ed2572fd702da8916d4f3466a",
+      "bytes": 1371
+    },
+    {
+      "path": "outputs/rule_backend/cases/case_02_scheduled_task/query.spl",
+      "sha256": "33325c1fd581137fbc914747308c8b0224b6b570203d14d09a2ee2711e785687",
+      "bytes": 45
+    },
+    {
+      "path": "outputs/rule_backend/cases/case_02_scheduled_task/splunk_translation.json",
+      "sha256": "969ba10d63da3113744eb75b735e42b934915fb2e1d6d36bf280d5d3b4b4603d",
+      "bytes": 1371
+    },
+    {
+      "path": "outputs/rule_backend/cases/case_03_c2_network_connection/query.spl",
+      "sha256": "4e06788907ebaca55196680396498323913a2a39458845891a2e4bef2e6f5a13",
+      "bytes": 49
+    },
+    {
+      "path": "outputs/rule_backend/cases/case_03_c2_network_connection/splunk_translation.json",
+      "sha256": "c9ba9cb8d8c43acb325267ee188eb65efb4d9b25b9025bfd0e77eca793748489",
+      "bytes": 1375
+    },
+    {
+      "path": "outputs/rule_backend/telemetry_schema.json",
+      "sha256": "7c956d5262c94d18960788e3334268a68c7397de66953ef80569df0dd3a492f5",
+      "bytes": 409432
+    },
+    {
+      "path": "outputs/rule_generation/examples/case_01_powershell_encoded/compilation_manifest.json",
+      "sha256": "3a501dbfcf19ed5ee2db90e2e9d611ca37606cfc9b35917337877c4390fc367b",
+      "bytes": 1244
+    },
+    {
+      "path": "outputs/rule_generation/examples/case_01_powershell_encoded/detection_specification.json",
+      "sha256": "3253524c0d7e5b494300b4328ad739a4029b294a406a3187ceb2c5ffdf269021",
+      "bytes": 1840
+    },
+    {
+      "path": "outputs/rule_generation/examples/case_01_powershell_encoded/sigma_rule.yml",
+      "sha256": "18b4ea2f68553dfd388950b75e43647954e3d3e753135e58fac3b9304892ffab",
+      "bytes": 617
+    },
+    {
+      "path": "outputs/rule_generation/examples/case_02_scheduled_task/compilation_manifest.json",
+      "sha256": "524c4e4321796c981147366cd302249c98390d2e57a4630e95b6a6abf73d5713",
+      "bytes": 1270
+    },
+    {
+      "path": "outputs/rule_generation/examples/case_02_scheduled_task/detection_specification.json",
+      "sha256": "08988abaa3aecdce16440e3033ea5ec1ffc47a941fd5141d5a1bea2e1079ee75",
+      "bytes": 1874
+    },
+    {
+      "path": "outputs/rule_generation/examples/case_02_scheduled_task/sigma_rule.yml",
+      "sha256": "2008c810ed6b93f84b35145cfac42320cf9227ead82618b951a62cb8675ba72e",
+      "bytes": 636
+    },
+    {
+      "path": "outputs/rule_generation/examples/case_03_c2_network_connection/compilation_manifest.json",
+      "sha256": "90af121136ccd03a267c3b2aff58a7c94669d5aa148f613ffc74d9c4279e23d3",
+      "bytes": 1233
+    },
+    {
+      "path": "outputs/rule_generation/examples/case_03_c2_network_connection/detection_specification.json",
+      "sha256": "0ead0134fbacc43849892f6e2283bf1d4b4a46722c0927639b3cf6817007121c",
+      "bytes": 1867
+    },
+    {
+      "path": "outputs/rule_generation/examples/case_03_c2_network_connection/sigma_rule.yml",
+      "sha256": "c6f74c738edf77a3849f2cebc2704914f0fc60fde1cd087dd273a54fa80e4acb",
+      "bytes": 632
+    },
+    {
+      "path": "outputs/rule_validation/summary.json",
+      "sha256": "ba2fec23e2a55f9e34663c88fb1657a0aafcd6e92caa3eabf1df564b59586173",
+      "bytes": 10668
+    },
+    {
+      "path": "scripts/run_app44d_controlled_experiment.py",
+      "sha256": "5d9ae4fe5faa00301222a806c2677db60f38ad92ccd28fc1931a4407ba56a137",
+      "bytes": 5974
+    },
+    {
+      "path": "scripts/run_app44d_mde_unlabeled.py",
+      "sha256": "b480685b6d9cf3fb6982a9b0f0adc173ae0f16bcf2070e545f3ca861ff13b0d7",
+      "bytes": 4316
+    },
+    {
+      "path": "scripts/run_app44d_splunk_parity.py",
+      "sha256": "1235fe9057ad977465eb9d3e24a4da82b4d496f98c91f556ef7340d4b37a556e",
+      "bytes": 6011
+    },
+    {
+      "path": "scripts/run_app44d_splunk_parity_verified.py",
+      "sha256": "5e629f6ba66a972cff8928136f64fd87dd9e2f7a665af66eae3cb366472c8952",
+      "bytes": 10304
+    },
+    {
+      "path": "scripts/validate_app44d_dataset.py",
+      "sha256": "44d2da37895c535283752dfada6830017bbc987105bf114423f6530d07cc38c7",
+      "bytes": 4129
+    },
+    {
+      "path": "tests/test_app44d_boolean_semantics.py",
+      "sha256": "457c41f41387d4de4b42dbb1da4b60b8f5ef9089049f056fe2054bbed1b8c925",
+      "bytes": 1725
+    },
+    {
+      "path": "tests/test_app44d_mde_mapping.py",
+      "sha256": "9ec73e17147a7e258d2ea1c1a673ea47b3f3ea33d4b4aeb313bb3ca85a5dfb11",
+      "bytes": 2233
+    },
+    {
+      "path": "tests/test_app44d_metrics_adapter.py",
+      "sha256": "71faf1bce3d0f36354b0363cdecebb311763fc2e0fea87ff67dc923707efcd1a",
+      "bytes": 2387
+    },
+    {
+      "path": "tests/test_app44d_pipeline.py",
+      "sha256": "b33eb460e1cde0ab87c934de6e7511743815f50cf0c8c568850c704973721d7a",
+      "bytes": 4460
+    },
+    {
+      "path": "tests/test_app44d_raw_spec_guard.py",
+      "sha256": "7e1ee1e2649aec334e3c49b62c5d271fbe959b5c4961755e4f0f0ce075c9942e",
+      "bytes": 1540
+    },
+    {
+      "path": "tests/test_app44d_real_predicates.py",
+      "sha256": "b1eeef14b38630ba254ef1c1da4487e2c09e43567ef47254b334068964ca41a7",
+      "bytes": 3546
+    },
+    {
+      "path": "tests/test_app44d_replay_adapter.py",
+      "sha256": "30eb639b17b0e43f4162841417b3136e8ae3dd2374bca93458daa552fa7aa13a",
+      "bytes": 3050
+    },
+    {
+      "path": "tests/test_app44d_rule_preflight.py",
+      "sha256": "ac770060bb4bea5615ea19b66caec58ef1d74673d87e248e55c4bbefa8744de4",
+      "bytes": 2159
+    },
+    {
+      "path": "tests/test_app44d_spec_sigma_consistency.py",
+      "sha256": "3c1dbc2b64286b0f6042e02d1191c286d99d87d75bb0f36a8e78116cf31efc51",
+      "bytes": 1633
+    },
+    {
+      "path": "tests/test_app44d_tristate_semantics.py",
+      "sha256": "8b1487aef4c67d8808a078b9ea4904568fd510c9168d831d76bd7c4dbd579c6c",
+      "bytes": 1672
+    },
+    {
+      "path": "tests/test_validate_app44d_dataset.py",
+      "sha256": "d143885f739d3b66e1a2e6d2c5b2b3b54fb7e14ff414324362c0d9b27515bd32",
+      "bytes": 1388
+    }
+  ]
+}

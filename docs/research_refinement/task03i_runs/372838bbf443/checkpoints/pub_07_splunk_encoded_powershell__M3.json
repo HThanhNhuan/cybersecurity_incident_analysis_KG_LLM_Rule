@@ -1,0 +1,126 @@
+{
+  "manifest_sha256": "372838bbf4437d1975347ad9f59b395e126c7fd40be1edab058aea1150dcd54d",
+  "case_id": "pub_07_splunk_encoded_powershell",
+  "config": "M3",
+  "request_sha256": "0e60090e8488170017ed9292cdebd37f5542aa138d8713d42144a624f23735a1",
+  "canonical_registry_sha256": "2b32ab011cbf992c3129cb6d6059840ece876e60a7543b542130dd283b5dabdc",
+  "alias_map_sha256": "b9fa1691d249ef13c8c824d5abe5f6d34e1d2f2faa2479960bf7726536aba02f",
+  "response_sha256": "53fe23feb558f0c1a8cfd7f42023e609b9f351605fd699cfe79a7e2b5c74d1dc",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "methodology_version": "task03h_recovery_v1",
+    "overall_status": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+    "failure_category": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "objective_screening_status": "PENDING_REVIEW",
+    "normalization_events": [],
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "NOT_RUN",
+    "pysigma_status": "NOT_RUN",
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_72cb3014eed6",
+        "observation_id": "obs-pub07_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\powershell.exe",
+        "reference_knowledge_id": "relationship--2798da1f-3e11-43d3-b581-2b5e0926feb5",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "BOTH"
+      },
+      {
+        "candidate_id": "beh_0f7039fcd565",
+        "observation_id": "obs-pub07_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-enc",
+        "reference_knowledge_id": "relationship--2798da1f-3e11-43d3-b581-2b5e0926feb5",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_selected_details": [],
+      "graph_supported_compiled_count": 0,
+      "graph_supported_compiled_details": []
+    },
+    "sigma_yaml": null,
+    "final_spec_dict": null,
+    "errors": [
+      "-Exec"
+    ],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "powershell.exe",
+            "cmd.exe",
+            "-Exec",
+            "-enc"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "-Exec",
+            "-enc"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "-enc"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "original_incident_objective": "Observed powershell.exe invoked with -Exec bypass -enc base64 command.",
+    "generated_objective": "Detect PowerShell executions that use the `-Exec bypass` flag in combination with Base64\u2011encoded (`-enc`) command lines.",
+    "c0_result": {
+      "c0_version": "task03g_recovery_v1",
+      "atomic_support": true,
+      "branch_support": true,
+      "incident_applicable": true,
+      "c0_accepted": true,
+      "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+      "c0_violations": [],
+      "branch_traces": [
+        {
+          "branch_index": 0,
+          "observed_ref": "obs-pub07_gen_01",
+          "selections": [
+            "beh_72cb3014eed6",
+            "beh_0f7039fcd565"
+          ],
+          "supported": true
+        }
+      ]
+    }
+  }
+}

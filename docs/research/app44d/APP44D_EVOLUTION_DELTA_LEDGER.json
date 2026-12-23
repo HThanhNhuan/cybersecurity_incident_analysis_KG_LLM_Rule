@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "reviewer_authorization": "APPROVED_WITH_CONDITIONS — AW-08 C03 Final Closure Gate (Option A: Version-Aware Prebuild with Explicit Evolution Delta Ledger)",
+  "source_attribution": "AW-06 Evidence Engineering WP2",
+  "attribution_ref": "docs/frontend/aw06_evidence_engineering/CHANGED_FILES.md",
+  "historical_manifest": {
+    "path": "docs/research/app44d/APP44D_FREEZE_MANIFEST_V2.json",
+    "sha256": "563558d0c6bf67e85e044368fdb0451ec6bcddbf22edfdb72ca77343b36f0a98"
+  },
+  "policy": "Operational verification allows ONLY explicitly reviewed, non-scientific compiler instrumentation deltas while preserving APP44D_FREEZE_MANIFEST_V2.json byte-for-byte. No exceptions are permitted for outputs, datasets, databases, canonical YAML, frozen documents, generated evidence, or sibling AW-06 files.",
+  "approved_operational_deltas": [
+    {
+      "path": "backend/rule_generation/sigma_compiler.py",
+      "historical_sha256": "e4842516b3084d5ff615a958882b5fc481da18cb36bab2525e3edcfd1adfbcf4",
+      "approved_operational_sha256": "160fa084d8c45d37525c65a20b2da2561db515f2d3c180b6c792fc762f25a131",
+      "authorization_phase": "AW-06 Evidence Engineering WP2",
+      "attribution_ref": "docs/frontend/aw06_evidence_engineering/CHANGED_FILES.md",
+      "rationale": "+14 LF lines adding non-destructive provenance instrumentation fields (spec_field, sigma_field, spec_operator, sigma_modifier, spec_value, sigma_value, spec_sha256, condition_mapping, compiler_version, manifest.yaml_hash, manifest.yaml_sha256); all frozen APP-4.4D experimental outputs remain unchanged."
+    }
+  ],
+  "informational_sibling_aw06_history": [
+    {
+      "path": "backend/detection_spec/detection_spec_validator.py",
+      "historical_sup_v3_sha256": "16fe575088c98e299c74d4a7fb25c4ad1e9ac37111fd807f86703a5512c814f",
+      "pre_aw06_git_head_sha256": "dd3380349d5406437c03fcf714c55931530ec133c416e98b093da02e56f41221",
+      "current_sha256": "73520e229e68432dcbe7b884db2a99f866d3db41c735c873db4bed3826974c47",
+      "status": "INFORMATIONAL_ONLY_HISTORICAL_SUP_V3_NOT_VERIFIABLE",
+      "attribution_ref": "docs/frontend/aw06_evidence_correction01/CHANGED_FILES.md"
+    },
+    {
+      "path": "tests/integration/test_stage8_provenance_and_field_grounding.py",
+      "historical_sup_v3_sha256": "6814f5045061b1c08d70625be60b00fc7087fa55c0803a2aaf7e2b582acf513e",
+      "current_sha256": "7620d32d15a60571ddaadcf5bf15874c4821db49b62540c3558fef01da0a48df",
+      "status": "INFORMATIONAL_ONLY_HISTORICAL_SUP_V3_NOT_VERIFIABLE",
+      "attribution_ref": "docs/frontend/aw06_evidence_correction01/CHANGED_FILES.md"
+    }
+  ]
+}

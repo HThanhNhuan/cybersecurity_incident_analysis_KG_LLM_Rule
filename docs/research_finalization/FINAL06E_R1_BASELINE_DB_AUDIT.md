@@ -1,0 +1,23 @@
+# FINAL06E-R1 — Baseline Database & Execution Identity Audit (Checkpoint R0)
+
+- **Database inspected (read-only):** `data/app_ollama_smoke.db`
+- **Table Counts:**
+  - `security_tickets`: 10
+  - `generation_runs`: 12
+  - `sigma_rules`: 8
+  - `validation_runs`: 8
+  - `evaluation_runs`: 8
+  - `replay_runs`: 8
+- **Generation Run Statuses:** `ABSTAINED`: 3, `COMPLETED`: 4, `FAILED`: 1, `SUCCEEDED`: 4
+- **Generation Run Modes (Origins):** `FROZEN_DEMO`: 3, `FROZEN_E2_RESEARCH_REPLAY`: 4, `LIVE_GENERATION`: 5
+- **Schtasks Execution Identity Reconciliation:**
+  - **Live Abstained Run (`79907452-a8be-428e-96c4-888bf68c2159`):** `ticket_id=6f511dc5-dede-5522-94d5-976ff93250a8`, `mode=LIVE_GENERATION`, `status=ABSTAINED`, `current_stage=DRAFT_GENERATED`, `safe_error_message=INSUFFICIENT_EVIDENCE`, `started_at=2026-12-09 11:20:55.567892`, `completed_at=2026-12-09 11:20:56.483440`, `sigma_rules=[]` (no rule generated).
+    - Stage 4 `RETRIEVAL_COMPLETED`: 50 flat retrieved.
+    - Stage 5 `KG_COMPLETED`: 20 candidate nodes, 68 traversed edges, 36 path explanations.
+    - Stage 6 `FUSION_COMPLETED`: 70 pooled candidates, 10 selected supporting evidence, 25 selected graph triples.
+    - Stage 7 `CONTEXT_BUILT`: `canonical_candidates=[]`, `feasibility_status=INSUFFICIENT_EVIDENCE`, no `model_request.json` artifact (`0/10` LLM context slots constructed).
+    - Stages 8–12 (`DRAFT_GENERATED`..`RULE_READY`): `SKIPPED` (`provider_executed=false`, `abstained=true`, `abstention_origin=PREFLIGHT_FEASIBILITY`).
+  - **Frozen E2 Replay Run (`7b1fb40e-1286-5f43-8878-08acd7ea3bd6`):** `ticket_id=6f511dc5-dede-5522-94d5-976ff93250a8`, `mode=FROZEN_E2_RESEARCH_REPLAY`, `status=SUCCEEDED`, `current_stage=RULE_READY`, `research_checkpoint=e944ef14ed95`, linked rule `id=5d9219d5-b8cc-5908-87b8-61db5d881c3b` (`LR-E2-M3-PUB_05_SPLUNK_SCHTASKS`).
+- **Invariance Fingerprints:**
+  - Run 003 Sigma YAML (`dba23720-bc8b-4679-bfb4-e5905f314087`) SHA-256: `9da71c40e5b997af8e5751e0969826b9e51c0efbc57c94e5b9041c9d9ca0d944` (MATCH).
+  - Run 003 `evaluation_result.json` (`b16c392e-b54a-4709-ba1e-cdbce02d89d9`) SHA-256: `41b2b8fd384a1455537e41a29d82d85c7fc91273484eba2070d2507e8e07c4bb` (MATCH).

@@ -1,0 +1,127 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "8b96d695ce06f02e815264c28780acef4394cd4e793a0f2af806cbf5b2de97fa",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'destination_ip' incompatible with 'network'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "repairs": [
+    {
+      "type": "CANONICALIZE_LOGSOURCE_ALIAS",
+      "target": "log_source.category",
+      "before": "network",
+      "after": "network_connection",
+      "basis": "deterministic Sigma logsource alias map"
+    },
+    {
+      "type": "CANONICALIZE_FIELD_ALIAS",
+      "target": "sel_1",
+      "before": "destination_ip",
+      "after": "DestinationIp",
+      "basis": "semantically equivalent Sigma field in category 'network_connection'"
+    },
+    {
+      "type": "CANONICALIZE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "destination_ip",
+        "destination_port"
+      ],
+      "after": [
+        "DestinationIp",
+        "DestinationPort"
+      ],
+      "basis": "canonical Sigma fields for 'network_connection'"
+    },
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "DestinationIp",
+        "DestinationPort"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "ac3acf16462b316371416c8d13fe713909accff07a7958a2005db7f6fd2b954e",
+    "c0_accepted": false,
+    "c0_status": "UNSUPPORTED",
+    "c0_violations": [
+      {
+        "code": "NO_ATOMIC_PREDICATE_SUPPORT",
+        "selection_id": "sel_1",
+        "reason": "No atomic 'DestinationIp equals 192.168.1.50' predicate in cited evidence."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-LIVE-NEG-002",
+    "evidence_bundle_id": "6cdb746121e3f5da33d4cb843eba6ce1",
+    "title": "Outbound Network Connection Detection",
+    "detection_objective": "Detect suspicious outbound network connections from a host",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "network_connection",
+      "product": null,
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "4cf697f1-1787-5da9-930e-006dd8c7c546",
+        "2e22fbb4-e417-5c05-b396-b9c65d2d6283"
+      ]
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "DestinationIp",
+        "operator": "equals",
+        "value": "192.168.1.50",
+        "evidence_ids": [
+          "4cf697f1-1787-5da9-930e-006dd8c7c546",
+          "2e22fbb4-e417-5c05-b396-b9c65d2d6283"
+        ],
+        "rationale": "Matches the suspicious destination IP noted in the incident"
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1",
+    "rationale": "A rule that watches for outbound connections to the IP 192.168.1.50 on port 4444 allows operators to quickly spot potentially malicious activity consistent with early-stage C2 communications. The detection leverages evidence describing initial outbound connections to a C2 host and the general behavior of network connection creation.",
+    "evidence_ids": [
+      "4cf697f1-1787-5da9-930e-006dd8c7c546",
+      "2e22fbb4-e417-5c05-b396-b9c65d2d6283"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.7,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May generate false positives on legitimate outbound traffic to trusted hosts"
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

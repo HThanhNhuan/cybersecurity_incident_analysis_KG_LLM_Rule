@@ -1,0 +1,919 @@
+"""OpenAI Live Provider Integration for Phase LLM-1.2A.
+
+Provides production OpenAI integration using the official Responses API with native
+structured outputs for LLMDetectionSpecificationDraft, backed by strict offline safety
+switches, secret protection, bounded transient retries, and comprehensive error mapping.
+"""
+
+from collections.abc import Mapping
+from datetime import datetime, timezone
+import json
+import logging
+import os
+import re
+import time
+from typing import Any, Callable, Dict, List, Optional, Type, Union
+
+from pydantic import BaseModel, Field
+
+from backend.detection_spec.detection_spec_models import LLMDetectionSpecificationDraft
+from backend.detection_spec.llm_provider import LLMProvider
+from backend.detection_spec.provider_telemetry import (
+    AttemptOutcomeRecord,
+    ProviderExecutionTelemetry,
+    ProviderInvocationResult,
+    compute_request_fingerprint,
+    extract_provider_request_id,
+    new_invocation_id,
+    parse_retry_after_seconds,
+    sanitize_provider_text,
+    utc_now_iso,
+)
+
+# Attempt to load .env once at module import
+try:
+    from dotenv import load_dotenv
+
+    load_dotenv(override=False)
+except ImportError:
+    pass
+
+
+# ==============================================================================
+# EXCEPTION HIERARCHY
+# ==============================================================================
+
+
+
+class OpenAIProviderError(Exception):
+    """Base exception for all OpenAI provider operations."""
+
+    def __init__(
+        self,
+        message: str = "",
+        *,
+        telemetry: Optional[ProviderExecutionTelemetry] = None,
+        error_code: Optional[str] = None,
+    ) -> None:
+        self.telemetry = telemetry
+        self.error_code = error_code
+        super().__init__(message)
+
+
+class OpenAILiveDisabledError(OpenAIProviderError):
+    """Raised when live OpenAI calls are disabled via configuration (OPENAI_LIVE_ENABLED != 'true')."""
+
+    pass
+
+
+class OpenAIKeyMissingError(OpenAIProviderError):
+    """Raised when OPENAI_API_KEY is not configured or empty."""
+
+    pass
+
+
+class OpenAIModelMissingError(OpenAIProviderError):
+    """Raised when OPENAI_MODEL is not configured or empty."""
+
+    pass
+
+
+class OpenAIAuthenticationError(OpenAIProviderError):
+    """Raised on OpenAI authentication failure (HTTP 401). Fail closed, 0 retries."""
+
+    pass
+
+
+class OpenAIPermissionDeniedError(OpenAIProviderError):
+    """Raised when access is denied or model is not found (HTTP 403 / 404). Fail closed, 0 retries."""
+
+    pass
+
+
+class OpenAIQuotaError(OpenAIProviderError):
+    """Raised on quota or billing exhaustion. Fail closed, 0 retries."""
+
+    pass
+
+
+class OpenAIRateLimitError(OpenAIProviderError):
+    """Raised on API rate limit (HTTP 429). Max 1 retry for transient limits."""
+
+    pass
+
+
+class OpenAITimeoutError(OpenAIProviderError):
+    """Raised on API timeout. Max 1 retry."""
+
+    pass
+
+
+class OpenAIMalformedResponseError(OpenAIProviderError):
+    """Raised when model response is malformed or missing required structured output."""
+
+    pass
+
+
+class OpenAIServerError(OpenAIProviderError):
+    """Raised on OpenAI internal server error (HTTP 5xx) or connection failure. Max 1 retry."""
+
+    pass
+
+
+# ==============================================================================
+# SAFE PROVIDER METADATA
+# ==============================================================================
+
+
+class SafeProviderMetadata(BaseModel):
+    """Sanitized telemetry metadata for OpenAI API generation calls."""
+
+    provider: str = Field(default="openai", description="Provider identifier.")
+    model: str = Field(..., description="Target model name used for generation.")
+    api_family: str = Field(default="responses", description="Underlying OpenAI API family.")
+    response_id: Optional[str] = Field(default=None, description="OpenAI response ID if returned.")
+    status: Optional[str] = Field(default=None, description="API execution status.")
+    latency_ms: Optional[float] = Field(default=None, description="End-to-end request latency in milliseconds.")
+    input_tokens: Optional[int] = Field(default=None, description="Number of input prompt tokens.")
+    output_tokens: Optional[int] = Field(default=None, description="Number of output generation tokens.")
+    total_tokens: Optional[int] = Field(default=None, description="Total tokens consumed.")
+
+    model_config = {
+        "extra": "forbid",
+        "frozen": True,
+    }
+
+
+# ==============================================================================
+# OPENAI RESPONSES PROVIDER
+# ==============================================================================
+
+
+class OpenAIResponsesProvider:
+    """Production OpenAI provider integrating the Responses API with native structured outputs.
+
+    Adheres strictly to the LLMProvider protocol:
+        generate(system_prompt, user_prompt, response_schema) -> Dict[str, Any]
+
+    Security & Safety Guarantees:
+    - Pre-flight fail-closed safety switches:
+        * OPENAI_LIVE_ENABLED must be explicitly set to 'true'.
+        * OPENAI_API_KEY must be non-empty.
+        * OPENAI_MODEL must be non-empty.
+    - Zero secret leakage:
+        * API key is never serialized, logged, exposed in exception strings, or included in telemetry metadata.
+        * Custom __repr__ explicitly masks API keys.
+    - Bounded transient retries:
+        * Maximum 1 retry for transient errors (rate-limit, timeout, 5xx server error).
+        * Zero retries for non-transient errors (auth, quota/billing, permission, malformed response).
+    - Unaugmented generation:
+        * No tool calling, no search, no code interpreter, no external retrieval.
+    """
+
+    def __init__(
+        self,
+        model: Optional[str] = None,
+        api_key: Optional[str] = None,
+        live_enabled: Optional[bool] = None,
+        base_url: Optional[str] = None,
+        client: Optional[Any] = None,
+        timeout: Optional[float] = None,
+        max_retries: int = 1,
+        max_output_tokens: Optional[int] = None,
+        max_retry_after_seconds: float = 5.0,
+        sleep_fn: Optional[Callable[[float], None]] = None,
+    ) -> None:
+        # Environment resolution
+        if live_enabled is None:
+            raw_enabled = os.getenv("OPENAI_LIVE_ENABLED", "false").strip().lower()
+            self.live_enabled: bool = raw_enabled == "true"
+        else:
+            self.live_enabled = bool(live_enabled)
+
+        if api_key is not None:
+            self._api_key: str = str(api_key).strip()
+        else:
+            self._api_key = os.getenv("OPENAI_API_KEY", "").strip()
+
+        if model is not None:
+            self.model: str = str(model).strip()
+        else:
+            self.model = os.getenv("OPENAI_MODEL", "").strip()
+
+        if base_url is not None:
+            self.base_url: Optional[str] = str(base_url).strip() or None
+        else:
+            self.base_url = (os.getenv("OPENAI_BASE_URL") or "").strip() or None
+
+        if timeout is not None:
+            resolved_timeout = float(timeout)
+        else:
+            raw_timeout = os.getenv("OPENAI_TIMEOUT_SECONDS", "30.0").strip()
+            try:
+                resolved_timeout = float(raw_timeout)
+            except ValueError:
+                resolved_timeout = 30.0
+        self.timeout: float = max(5.0, min(resolved_timeout, 120.0))
+        self.max_retries: int = max(0, min(int(max_retries), 1))  # Invariant: at most 1 retry
+        self._client: Optional[Any] = client
+        self.max_output_tokens: Optional[int] = int(max_output_tokens) if max_output_tokens is not None else None
+        self.max_retry_after_seconds: float = max(0.0, float(max_retry_after_seconds))
+        self._sleep_fn: Optional[Callable[[float], None]] = sleep_fn
+        self.last_metadata: Optional[SafeProviderMetadata] = None
+        self.structured_output_mode: str = "Native OpenAI JSON schema-constrained structured output"
+        self.sampling_setting: str = "provider_default_sampling"
+
+
+    def __repr__(self) -> str:
+        masked_key = "***" if self._api_key else None
+        return (
+            f"OpenAIResponsesProvider(model={self.model!r}, "
+            f"live_enabled={self.live_enabled}, "
+            f"api_key={masked_key!r}, "
+            f"timeout={self.timeout}, "
+            f"max_retries={self.max_retries})"
+        )
+
+    def __str__(self) -> str:
+        return self.__repr__()
+
+    def _sanitize(self, text: str) -> str:
+        """Strip API key or pattern-matching secret strings from text."""
+        if not text:
+            return ""
+        return sanitize_provider_text(text, self._api_key, max_length=2000)
+
+    def _sleep(self, seconds: float) -> None:
+        if seconds <= 0:
+            return
+        if self._sleep_fn is not None:
+            self._sleep_fn(seconds)
+        else:
+            time.sleep(seconds)
+
+    def _check_safety_switch(self) -> None:
+        """Enforce strict fail-closed safety preconditions before any network request."""
+        if not self.live_enabled:
+            raise OpenAILiveDisabledError(
+                "OpenAI live generation is disabled (OPENAI_LIVE_ENABLED != 'true'). "
+                "Refusing network call to prevent accidental live execution.",
+                error_code="OPENAI_LIVE_DISABLED",
+            )
+        if not self._api_key:
+            raise OpenAIKeyMissingError(
+                "OPENAI_API_KEY is not configured or is empty. "
+                "Cannot initialize live OpenAI provider.",
+                error_code="OPENAI_KEY_MISSING",
+            )
+        if not self.model:
+            raise OpenAIModelMissingError(
+                "OPENAI_MODEL is not configured or is empty. "
+                "Cannot initialize live OpenAI provider.",
+                error_code="OPENAI_MODEL_MISSING",
+            )
+
+    def _get_client(self) -> Any:
+        """Obtain or lazily instantiate official OpenAI SDK client with max_retries=0."""
+        if self._client is not None:
+            # Enforce max_retries=0 on real SDK clients while leaving mock objects untouched
+            max_r = getattr(self._client, "max_retries", None)
+            if isinstance(max_r, int) and not isinstance(max_r, bool) and max_r != 0 and hasattr(self._client, "with_options"):
+                return self._client.with_options(max_retries=0)
+            return self._client
+        import openai
+
+        self._client = openai.OpenAI(
+            api_key=self._api_key,
+            base_url=self.base_url,
+            timeout=self.timeout,
+            max_retries=0,  # Explicitly managed by OpenAIResponsesProvider
+        )
+        return self._client
+
+    def _is_quota_error(self, exc: Exception) -> bool:
+        """Determine whether an error is related to quota exhaustion or billing."""
+        msg = str(exc).lower()
+        quota_terms = ["quota", "billing", "insufficient_quota", "credit", "exceeded your current"]
+        return any(term in msg for term in quota_terms)
+
+    def get_last_metadata(self) -> Optional[SafeProviderMetadata]:
+        """Return safe telemetry metadata from the most recent generation attempt."""
+        return self.last_metadata
+
+    @staticmethod
+    def _extract_exc_headers_and_status(exc: Any) -> tuple[Optional[Dict[str, str]], Optional[int], Optional[str]]:
+        resp = getattr(exc, "response", None)
+        status_code = getattr(exc, "status_code", None)
+        if status_code is None and resp is not None:
+            sc = getattr(resp, "status_code", None)
+            if isinstance(sc, int) and not isinstance(sc, bool):
+                status_code = sc
+        headers = getattr(resp, "headers", None) if resp is not None else None
+        safe_headers: Optional[Dict[str, str]] = None
+        if headers is not None and isinstance(headers, Mapping):
+            safe_headers = {str(k): str(v) for k, v in headers.items()}
+        req_id = extract_provider_request_id(safe_headers, exc)
+        return safe_headers, status_code if isinstance(status_code, int) and not isinstance(status_code, bool) else None, req_id
+
+    def generate(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        response_schema: Optional[Union[Dict[str, Any], type]] = None,
+    ) -> Dict[str, Any]:
+        """Generate structured detection specification draft via OpenAI Responses API."""
+        return self.generate_with_telemetry(
+            system_prompt=system_prompt,
+            user_prompt=user_prompt,
+            response_schema=response_schema,
+        ).output
+
+    def generate_with_telemetry(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        response_schema: Optional[Union[Dict[str, Any], type]] = None,
+        *,
+        generation_run_id: Optional[str] = None,
+        invocation_id: Optional[str] = None,
+        invocation_purpose: str = "SPEC_DRAFT",
+    ) -> ProviderInvocationResult:
+        """Execute OpenAI Responses generation returning output dict and request-scoped telemetry."""
+        inv_id = invocation_id or new_invocation_id()
+        started_at_utc = utc_now_iso()
+        call_t0 = time.perf_counter()
+        requested_model = self.model or None
+        request_fp = compute_request_fingerprint(
+            provider_vendor="openai",
+            requested_model=requested_model,
+            invocation_purpose=invocation_purpose,
+            system_prompt=system_prompt,
+            user_prompt=user_prompt,
+            response_schema=response_schema,
+            temperature=None,
+            max_output_tokens=self.max_output_tokens,
+        )
+
+        def _make_telemetry(
+            *,
+            execution_status: str,
+            attempt_count: int,
+            attempt_outcomes: List[AttemptOutcomeRecord],
+            retry_reasons: List[str],
+            runtime_model: Optional[str] = None,
+            provider_request_id: Optional[str] = None,
+            http_status: Optional[int] = None,
+            prompt_tokens: Optional[int] = None,
+            completion_tokens: Optional[int] = None,
+            total_tokens: Optional[int] = None,
+            external_execution_verified: bool = False,
+            error_category: Optional[str] = None,
+            sanitized_error_code: Optional[str] = None,
+            sanitized_error_message: Optional[str] = None,
+        ) -> ProviderExecutionTelemetry:
+            return ProviderExecutionTelemetry(
+                invocation_id=inv_id,
+                generation_run_id=generation_run_id,
+                invocation_purpose=invocation_purpose,
+                provider_class="OpenAIResponsesProvider",
+                provider_vendor="openai",
+                provider_mode="EXTERNAL_LIVE_PROVIDER",
+                requested_model=requested_model,
+                runtime_model=runtime_model,
+                execution_status=execution_status,
+                external_execution_verified=external_execution_verified,
+                request_fingerprint_sha256=request_fp,
+                provider_request_id=provider_request_id,
+                attempt_count=attempt_count,
+                attempt_outcomes=attempt_outcomes,
+                retry_reasons=retry_reasons,
+                timeout_seconds=self.timeout,
+                http_status=http_status,
+                prompt_tokens=prompt_tokens,
+                completion_tokens=completion_tokens,
+                total_tokens=total_tokens,
+                latency_ms=max(0, int((time.perf_counter() - call_t0) * 1000)),
+                started_at_utc=started_at_utc,
+                completed_at_utc=utc_now_iso(),
+                error_category=error_category,
+                sanitized_error_code=sanitized_error_code,
+                sanitized_error_message=sanitized_error_message,
+            )
+
+        # 1. Enforce fail-closed safety pre-flight check (attempt_count=0)
+        try:
+            self._check_safety_switch()
+        except OpenAIProviderError as cfg_err:
+            err_code = cfg_err.error_code or cfg_err.__class__.__name__.upper()
+            clean_msg = self._sanitize(str(cfg_err))
+            cfg_err.telemetry = _make_telemetry(
+                execution_status="NOT_DISPATCHED_CONFIG_ERROR",
+                attempt_count=0,
+                attempt_outcomes=[],
+                retry_reasons=[],
+                error_category="CONFIG_ERROR",
+                sanitized_error_code=err_code,
+                sanitized_error_message=clean_msg,
+            )
+            raise
+
+        # 2. Determine target response format for native structured output
+        format_param: Any = LLMDetectionSpecificationDraft
+        if isinstance(response_schema, type) and issubclass(response_schema, BaseModel):
+            format_param = response_schema
+        elif isinstance(response_schema, dict) and response_schema.get("title") != "LLMDetectionSpecificationDraft":
+            format_param = LLMDetectionSpecificationDraft
+
+        client = self._get_client()
+
+        # 3. Execute with bounded retry for transient errors
+        attempts = 0
+        max_attempts = 1 + self.max_retries  # 1 or 2 attempts total
+        attempt_outcomes: List[AttemptOutcomeRecord] = []
+        retry_reasons: List[str] = []
+        last_transient_exc: Optional[Exception] = None
+
+        import openai
+
+        while attempts < max_attempts:
+            attempts += 1
+            t0 = time.perf_counter()
+            try:
+                request_kwargs: Dict[str, Any] = {
+                    "model": self.model,
+                    "instructions": system_prompt,
+                    "input": user_prompt,
+                    "text_format": format_param,
+                }
+                if self.max_output_tokens is not None:
+                    request_kwargs["max_output_tokens"] = self.max_output_tokens
+
+                response = client.responses.parse(**request_kwargs)
+                elapsed_ms = max(0, int((time.perf_counter() - t0) * 1000))
+                latency_ms = (time.perf_counter() - t0) * 1000.0
+
+                raw_resp_id = getattr(response, "id", None)
+                response_id = raw_resp_id if isinstance(raw_resp_id, str) and raw_resp_id.strip() else None
+                raw_req_id = extract_provider_request_id(None, response)
+                provider_req_id = raw_req_id or response_id
+                raw_status = getattr(response, "status", None)
+                status = raw_status if isinstance(raw_status, str) and raw_status.strip() else None
+
+                raw_runtime_model = getattr(response, "model", None)
+                runtime_model = (
+                    raw_runtime_model.strip()
+                    if isinstance(raw_runtime_model, str) and raw_runtime_model.strip()
+                    else None
+                )
+
+                usage = getattr(response, "usage", None)
+                raw_in = getattr(usage, "input_tokens", None) if usage else None
+                raw_out = getattr(usage, "output_tokens", None) if usage else None
+                raw_tot = getattr(usage, "total_tokens", None) if usage else None
+                input_tokens = raw_in if isinstance(raw_in, int) and not isinstance(raw_in, bool) else None
+                output_tokens = raw_out if isinstance(raw_out, int) and not isinstance(raw_out, bool) else None
+                total_tokens = raw_tot if isinstance(raw_tot, int) and not isinstance(raw_tot, bool) else None
+
+                self.last_metadata = SafeProviderMetadata(
+                    provider="openai",
+                    model=self.model,
+                    api_family="responses",
+                    response_id=response_id,
+                    status=status,
+                    latency_ms=round(latency_ms, 2),
+                    input_tokens=input_tokens,
+                    output_tokens=output_tokens,
+                    total_tokens=total_tokens,
+                )
+
+                def _fail_malformed(reason: str, cause: Optional[Exception] = None) -> OpenAIMalformedResponseError:
+                    err_code = "OPENAI_MALFORMED_RESPONSE"
+                    attempt_outcomes.append(
+                        AttemptOutcomeRecord(
+                            attempt_number=attempts,
+                            outcome="MALFORMED_OUTPUT",
+                            http_status=200,
+                            provider_request_id=provider_req_id,
+                            elapsed_ms=elapsed_ms,
+                            sanitized_error_code=err_code,
+                            sanitized_error_message=reason,
+                        )
+                    )
+                    err = OpenAIMalformedResponseError(
+                        reason,
+                        error_code=err_code,
+                        telemetry=_make_telemetry(
+                            execution_status="FAILED",
+                            attempt_count=attempts,
+                            attempt_outcomes=attempt_outcomes,
+                            retry_reasons=retry_reasons,
+                            runtime_model=runtime_model,
+                            provider_request_id=provider_req_id,
+                            http_status=200,
+                            prompt_tokens=input_tokens,
+                            completion_tokens=output_tokens,
+                            total_tokens=total_tokens,
+                            error_category="MALFORMED_OUTPUT",
+                            sanitized_error_code=err_code,
+                            sanitized_error_message=reason,
+                        ),
+                    )
+                    if cause is not None:
+                        err.__cause__ = cause
+                    return err
+
+                output_dict: Optional[Dict[str, Any]] = None
+                if hasattr(response, "output_parsed") and response.output_parsed is not None:
+                    if isinstance(response.output_parsed, BaseModel):
+                        output_dict = response.output_parsed.model_dump()
+                    elif isinstance(response.output_parsed, dict):
+                        output_dict = response.output_parsed
+                    else:
+                        output_dict = dict(response.output_parsed)
+                elif hasattr(response, "output_text") and isinstance(response.output_text, str) and response.output_text:
+                    try:
+                        clean_text = response.output_text.strip()
+                        if clean_text.startswith("```"):
+                            clean_text = re.sub(r"^```(?:json)?\s*", "", clean_text)
+                            clean_text = re.sub(r"\s*```$", "", clean_text)
+                        output_dict = json.loads(clean_text)
+                    except json.JSONDecodeError as jde:
+                        raise _fail_malformed(
+                            f"Failed to decode response output_text as JSON: {self._sanitize(str(jde))}",
+                            cause=jde,
+                        ) from jde
+                elif isinstance(response, dict):
+                    output_dict = response
+
+                if output_dict is None or not isinstance(output_dict, dict):
+                    raise _fail_malformed(
+                        "OpenAI response missing output_parsed and output_text content."
+                    )
+
+                attempt_outcomes.append(
+                    AttemptOutcomeRecord(
+                        attempt_number=attempts,
+                        outcome="SUCCESS",
+                        http_status=200,
+                        provider_request_id=provider_req_id,
+                        elapsed_ms=elapsed_ms,
+                    )
+                )
+                telemetry = _make_telemetry(
+                    execution_status="SUCCEEDED",
+                    attempt_count=attempts,
+                    attempt_outcomes=attempt_outcomes,
+                    retry_reasons=retry_reasons,
+                    runtime_model=runtime_model,
+                    provider_request_id=provider_req_id,
+                    http_status=200,
+                    prompt_tokens=input_tokens,
+                    completion_tokens=output_tokens,
+                    total_tokens=total_tokens,
+                    external_execution_verified=True,
+                )
+                return ProviderInvocationResult(output=output_dict, telemetry=telemetry)
+
+            except openai.AuthenticationError as ae:
+                elapsed_ms = max(0, int((time.perf_counter() - t0) * 1000))
+                _, sc, req_id = self._extract_exc_headers_and_status(ae)
+                clean_msg = self._sanitize(str(ae))
+                err_code = "OPENAI_AUTH_ERROR"
+                msg = f"OpenAI authentication failed: {clean_msg}"
+                attempt_outcomes.append(
+                    AttemptOutcomeRecord(
+                        attempt_number=attempts,
+                        outcome="AUTH_ERROR",
+                        http_status=sc or 401,
+                        provider_request_id=req_id,
+                        elapsed_ms=elapsed_ms,
+                        sanitized_error_code=err_code,
+                        sanitized_error_message=msg,
+                    )
+                )
+                raise OpenAIAuthenticationError(
+                    msg,
+                    error_code=err_code,
+                    telemetry=_make_telemetry(
+                        execution_status="FAILED",
+                        attempt_count=attempts,
+                        attempt_outcomes=attempt_outcomes,
+                        retry_reasons=retry_reasons,
+                        provider_request_id=req_id,
+                        http_status=sc or 401,
+                        error_category="AUTH_ERROR",
+                        sanitized_error_code=err_code,
+                        sanitized_error_message=msg,
+                    ),
+                ) from ae
+
+            except (openai.PermissionDeniedError, openai.NotFoundError) as pe:
+                elapsed_ms = max(0, int((time.perf_counter() - t0) * 1000))
+                _, sc, req_id = self._extract_exc_headers_and_status(pe)
+                clean_msg = self._sanitize(str(pe))
+                err_code = "OPENAI_MODEL_NOT_FOUND" if sc == 404 or isinstance(pe, openai.NotFoundError) else "OPENAI_PERMISSION_DENIED"
+                msg = f"OpenAI permission denied or model not found: {clean_msg}"
+                attempt_outcomes.append(
+                    AttemptOutcomeRecord(
+                        attempt_number=attempts,
+                        outcome="PERMISSION_DENIED" if sc == 403 else "BAD_REQUEST",
+                        http_status=sc,
+                        provider_request_id=req_id,
+                        elapsed_ms=elapsed_ms,
+                        sanitized_error_code=err_code,
+                        sanitized_error_message=msg,
+                    )
+                )
+                raise OpenAIPermissionDeniedError(
+                    msg,
+                    error_code=err_code,
+                    telemetry=_make_telemetry(
+                        execution_status="FAILED",
+                        attempt_count=attempts,
+                        attempt_outcomes=attempt_outcomes,
+                        retry_reasons=retry_reasons,
+                        provider_request_id=req_id,
+                        http_status=sc,
+                        error_category="MODEL_NOT_FOUND" if err_code == "OPENAI_MODEL_NOT_FOUND" else "PERMISSION_DENIED",
+                        sanitized_error_code=err_code,
+                        sanitized_error_message=msg,
+                    ),
+                ) from pe
+
+            except openai.RateLimitError as rle:
+                elapsed_ms = max(0, int((time.perf_counter() - t0) * 1000))
+                hdrs, sc, req_id = self._extract_exc_headers_and_status(rle)
+                clean_msg = self._sanitize(str(rle))
+                if self._is_quota_error(rle):
+                    err_code = "OPENAI_QUOTA_EXCEEDED"
+                    msg = f"OpenAI quota/billing exhausted: {clean_msg}"
+                    attempt_outcomes.append(
+                        AttemptOutcomeRecord(
+                            attempt_number=attempts,
+                            outcome="QUOTA_EXHAUSTED",
+                            http_status=sc or 429,
+                            provider_request_id=req_id,
+                            elapsed_ms=elapsed_ms,
+                            sanitized_error_code=err_code,
+                            sanitized_error_message=msg,
+                        )
+                    )
+                    raise OpenAIQuotaError(
+                        msg,
+                        error_code=err_code,
+                        telemetry=_make_telemetry(
+                            execution_status="FAILED",
+                            attempt_count=attempts,
+                            attempt_outcomes=attempt_outcomes,
+                            retry_reasons=retry_reasons,
+                            provider_request_id=req_id,
+                            http_status=sc or 429,
+                            error_category="QUOTA_EXHAUSTED",
+                            sanitized_error_code=err_code,
+                            sanitized_error_message=msg,
+                        ),
+                    ) from rle
+                raw_ra, bounded_backoff = parse_retry_after_seconds(
+                    hdrs, max_cap_seconds=self.max_retry_after_seconds
+                )
+                will_retry = attempts < max_attempts
+                sleep_dur = (bounded_backoff if bounded_backoff is not None else 0.05) if will_retry else None
+                err_code = "OPENAI_RATE_LIMIT"
+                msg = f"OpenAI rate limit exceeded after {attempts} attempt(s): {clean_msg}"
+                attempt_outcomes.append(
+                    AttemptOutcomeRecord(
+                        attempt_number=attempts,
+                        outcome="RATE_LIMIT_TRANSIENT",
+                        http_status=sc or 429,
+                        provider_request_id=req_id,
+                        retry_after_seconds=raw_ra,
+                        applied_backoff_seconds=sleep_dur,
+                        elapsed_ms=elapsed_ms,
+                        sanitized_error_code=err_code,
+                        sanitized_error_message=msg,
+                    )
+                )
+                last_transient_exc = rle
+                if not will_retry:
+                    raise OpenAIRateLimitError(
+                        msg,
+                        error_code=err_code,
+                        telemetry=_make_telemetry(
+                            execution_status="FAILED",
+                            attempt_count=attempts,
+                            attempt_outcomes=attempt_outcomes,
+                            retry_reasons=retry_reasons,
+                            provider_request_id=req_id,
+                            http_status=sc or 429,
+                            error_category="RATE_LIMIT",
+                            sanitized_error_code=err_code,
+                            sanitized_error_message=msg,
+                        ),
+                    ) from rle
+                retry_reasons.append("HTTP_429_RATE_LIMIT")
+                self._sleep(sleep_dur or 0.0)
+
+            except openai.APITimeoutError as te:
+                elapsed_ms = max(0, int((time.perf_counter() - t0) * 1000))
+                _, sc, req_id = self._extract_exc_headers_and_status(te)
+                clean_msg = self._sanitize(str(te))
+                will_retry = attempts < max_attempts
+                sleep_dur = 0.05 if will_retry else None
+                err_code = "OPENAI_TIMEOUT"
+                msg = f"OpenAI request timed out after {attempts} attempt(s): {clean_msg}"
+                attempt_outcomes.append(
+                    AttemptOutcomeRecord(
+                        attempt_number=attempts,
+                        outcome="TIMEOUT",
+                        http_status=sc,
+                        provider_request_id=req_id,
+                        applied_backoff_seconds=sleep_dur,
+                        elapsed_ms=elapsed_ms,
+                        sanitized_error_code=err_code,
+                        sanitized_error_message=msg,
+                    )
+                )
+                last_transient_exc = te
+                if not will_retry:
+                    raise OpenAITimeoutError(
+                        msg,
+                        error_code=err_code,
+                        telemetry=_make_telemetry(
+                            execution_status="FAILED",
+                            attempt_count=attempts,
+                            attempt_outcomes=attempt_outcomes,
+                            retry_reasons=retry_reasons,
+                            provider_request_id=req_id,
+                            http_status=sc,
+                            error_category="TIMEOUT",
+                            sanitized_error_code=err_code,
+                            sanitized_error_message=msg,
+                        ),
+                    ) from te
+                retry_reasons.append("TIMEOUT")
+                self._sleep(sleep_dur or 0.0)
+
+            except (openai.InternalServerError, openai.APIConnectionError) as se:
+                elapsed_ms = max(0, int((time.perf_counter() - t0) * 1000))
+                hdrs, sc, req_id = self._extract_exc_headers_and_status(se)
+                clean_msg = self._sanitize(str(se))
+                raw_ra, bounded_backoff = parse_retry_after_seconds(
+                    hdrs, max_cap_seconds=self.max_retry_after_seconds
+                )
+                will_retry = attempts < max_attempts
+                sleep_dur = (bounded_backoff if bounded_backoff is not None else 0.05) if will_retry else None
+                err_code = "OPENAI_SERVER_ERROR"
+                msg = f"OpenAI server/connection error after {attempts} attempt(s): {clean_msg}"
+                attempt_outcomes.append(
+                    AttemptOutcomeRecord(
+                        attempt_number=attempts,
+                        outcome="SERVER_ERROR" if sc else "CONNECTION_ERROR",
+                        http_status=sc,
+                        provider_request_id=req_id,
+                        retry_after_seconds=raw_ra,
+                        applied_backoff_seconds=sleep_dur,
+                        elapsed_ms=elapsed_ms,
+                        sanitized_error_code=err_code,
+                        sanitized_error_message=msg,
+                    )
+                )
+                last_transient_exc = se
+                if not will_retry:
+                    raise OpenAIServerError(
+                        msg,
+                        error_code=err_code,
+                        telemetry=_make_telemetry(
+                            execution_status="FAILED",
+                            attempt_count=attempts,
+                            attempt_outcomes=attempt_outcomes,
+                            retry_reasons=retry_reasons,
+                            provider_request_id=req_id,
+                            http_status=sc,
+                            error_category="SERVER_ERROR" if sc else "CONNECTION_ERROR",
+                            sanitized_error_code=err_code,
+                            sanitized_error_message=msg,
+                        ),
+                    ) from se
+                retry_reasons.append(f"HTTP_{sc}_SERVER_ERROR" if sc else "CONNECTION_ERROR")
+                self._sleep(sleep_dur or 0.0)
+
+            except openai.BadRequestError as bre:
+                elapsed_ms = max(0, int((time.perf_counter() - t0) * 1000))
+                _, sc, req_id = self._extract_exc_headers_and_status(bre)
+                clean_msg = self._sanitize(str(bre))
+                if self._is_quota_error(bre):
+                    err_code = "OPENAI_QUOTA_EXCEEDED"
+                    msg = f"OpenAI quota/billing exhausted: {clean_msg}"
+                    attempt_outcomes.append(
+                        AttemptOutcomeRecord(
+                            attempt_number=attempts,
+                            outcome="QUOTA_EXHAUSTED",
+                            http_status=sc or 400,
+                            provider_request_id=req_id,
+                            elapsed_ms=elapsed_ms,
+                            sanitized_error_code=err_code,
+                            sanitized_error_message=msg,
+                        )
+                    )
+                    raise OpenAIQuotaError(
+                        msg,
+                        error_code=err_code,
+                        telemetry=_make_telemetry(
+                            execution_status="FAILED",
+                            attempt_count=attempts,
+                            attempt_outcomes=attempt_outcomes,
+                            retry_reasons=retry_reasons,
+                            provider_request_id=req_id,
+                            http_status=sc or 400,
+                            error_category="QUOTA_EXHAUSTED",
+                            sanitized_error_code=err_code,
+                            sanitized_error_message=msg,
+                        ),
+                    ) from bre
+                err_code = "OPENAI_BAD_REQUEST"
+                msg = f"OpenAI request rejected as invalid/unsupported API parameters: {clean_msg}"
+                attempt_outcomes.append(
+                    AttemptOutcomeRecord(
+                        attempt_number=attempts,
+                        outcome="BAD_REQUEST",
+                        http_status=sc or 400,
+                        provider_request_id=req_id,
+                        elapsed_ms=elapsed_ms,
+                        sanitized_error_code=err_code,
+                        sanitized_error_message=msg,
+                    )
+                )
+                raise OpenAIProviderError(
+                    msg,
+                    error_code=err_code,
+                    telemetry=_make_telemetry(
+                        execution_status="FAILED",
+                        attempt_count=attempts,
+                        attempt_outcomes=attempt_outcomes,
+                        retry_reasons=retry_reasons,
+                        provider_request_id=req_id,
+                        http_status=sc or 400,
+                        error_category="BAD_REQUEST",
+                        sanitized_error_code=err_code,
+                        sanitized_error_message=msg,
+                    ),
+                ) from bre
+
+            except OpenAIMalformedResponseError:
+                raise
+
+            except Exception as ge:
+                elapsed_ms = max(0, int((time.perf_counter() - t0) * 1000))
+                clean_msg = self._sanitize(str(ge))
+                err_code = "OPENAI_UNEXPECTED_ERROR"
+                attempt_outcomes.append(
+                    AttemptOutcomeRecord(
+                        attempt_number=attempts,
+                        outcome="UNEXPECTED_ERROR",
+                        elapsed_ms=elapsed_ms,
+                        sanitized_error_code=err_code,
+                        sanitized_error_message=clean_msg,
+                    )
+                )
+                raise OpenAIProviderError(
+                    f"Unexpected OpenAI provider error: {clean_msg}",
+                    error_code=err_code,
+                    telemetry=_make_telemetry(
+                        execution_status="FAILED",
+                        attempt_count=attempts,
+                        attempt_outcomes=attempt_outcomes,
+                        retry_reasons=retry_reasons,
+                        error_category="UNEXPECTED_ERROR",
+                        sanitized_error_code=err_code,
+                        sanitized_error_message=clean_msg,
+                    ),
+                ) from ge
+
+        if last_transient_exc:
+            msg = f"OpenAI request failed after {attempts} attempts: {self._sanitize(str(last_transient_exc))}"
+            raise OpenAIProviderError(
+                msg,
+                error_code="OPENAI_TRANSIENT_FAILURE",
+                telemetry=_make_telemetry(
+                    execution_status="FAILED",
+                    attempt_count=attempts,
+                    attempt_outcomes=attempt_outcomes,
+                    retry_reasons=retry_reasons,
+                    error_category="TRANSIENT_EXHAUSTED",
+                    sanitized_error_code="OPENAI_TRANSIENT_FAILURE",
+                    sanitized_error_message=msg,
+                ),
+            ) from last_transient_exc
+        raise OpenAIProviderError(
+            "OpenAI request terminated without a response.",
+            error_code="OPENAI_NO_RESPONSE",
+            telemetry=_make_telemetry(
+                execution_status="FAILED",
+                attempt_count=attempts,
+                attempt_outcomes=attempt_outcomes,
+                retry_reasons=retry_reasons,
+                error_category="UNEXPECTED_ERROR",
+                sanitized_error_code="OPENAI_NO_RESPONSE",
+                sanitized_error_message="OpenAI request terminated without a response.",
+            ),
+        )

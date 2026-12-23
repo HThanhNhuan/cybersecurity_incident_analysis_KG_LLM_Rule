@@ -1,0 +1,176 @@
+[
+  {
+    "constraint_id": "C1_ANTI_LEAKAGE",
+    "canonical_name": "Anti-Leakage & Forbidden Metadata Gate",
+    "frontend_display_label": "Anti-Leakage & Ground-Truth Isolation Gate",
+    "functional_category": "Inspects serialized specification to ensure zero presence of evaluation ground-truth keys (target_evidence_ids, expected_attack_ids, ground_truth_label, benchmark_labels, evaluation_label_store)",
+    "catalog_weight": 0.1,
+    "weight_semantics": "Taxonomy catalog weight; not an operational runtime threshold in production validator.",
+    "formal_requirement": "Inspects serialized specification to ensure zero presence of evaluation ground-truth keys (target_evidence_ids, expected_attack_ids, ground_truth_label, benchmark_labels, evaluation_label_store).",
+    "source_code_reference": "backend/detection_spec/detection_spec_validator.py lines 658-680",
+    "failure_types": [
+      "FORBIDDEN_METADATA_DETECTED"
+    ],
+    "recovery_guidance": "Ensure specification conforms strictly to Anti-Leakage & Forbidden Metadata Gate schema requirement."
+  },
+  {
+    "constraint_id": "C2_IDENTITY_BINDING",
+    "canonical_name": "Ticket & Evidence Bundle Identity Binding",
+    "frontend_display_label": "Ticket & Bundle Identity Binding",
+    "functional_category": "Asserts specification ticket_id and evidence_bundle_id bind strictly to context ticket_id and bundle_id without spoofing or cross-ticket drift",
+    "catalog_weight": 0.1,
+    "weight_semantics": "Taxonomy catalog weight; not an operational runtime threshold in production validator.",
+    "formal_requirement": "Asserts specification ticket_id and evidence_bundle_id bind strictly to context ticket_id and bundle_id without spoofing or cross-ticket drift.",
+    "source_code_reference": "backend/detection_spec/detection_spec_validator.py lines 682-707",
+    "failure_types": [
+      "TICKET_IDENTITY_MISMATCH",
+      "BUNDLE_IDENTITY_MISMATCH"
+    ],
+    "recovery_guidance": "Ensure specification conforms strictly to Ticket & Evidence Bundle Identity Binding schema requirement."
+  },
+  {
+    "constraint_id": "C3_EVIDENCE_ID_REFERENTIAL",
+    "canonical_name": "Evidence ID Referential Integrity",
+    "frontend_display_label": "Evidence ID Referential Integrity",
+    "functional_category": "Verifies that every evidence ID cited across specification header, attack techniques, selections, filters, and log source exists in context evidence bundle",
+    "catalog_weight": 0.15,
+    "weight_semantics": "Taxonomy catalog weight; not an operational runtime threshold in production validator.",
+    "formal_requirement": "Verifies that every evidence ID cited across specification header, attack techniques, selections, filters, and log source exists in context evidence bundle.",
+    "source_code_reference": "backend/detection_spec/detection_spec_validator.py lines 709-743",
+    "failure_types": [
+      "UNKNOWN_EVIDENCE_ID"
+    ],
+    "recovery_guidance": "Ensure specification conforms strictly to Evidence ID Referential Integrity schema requirement."
+  },
+  {
+    "constraint_id": "C4_EVIDENCE_SET_UNION_INVARIANT",
+    "canonical_name": "Top-Level vs Component Evidence Set-Union Invariant",
+    "frontend_display_label": "Top-Level Citation Set-Union Invariant",
+    "functional_category": "Enforces mathematical set identity between top-level evidence_ids list and the exact union of constituent citations across techniques, selections, filters, and log sources",
+    "catalog_weight": 0.1,
+    "weight_semantics": "Taxonomy catalog weight; not an operational runtime threshold in production validator.",
+    "formal_requirement": "Enforces mathematical set identity between top-level evidence_ids list and the exact union of constituent citations across techniques, selections, filters, and log sources.",
+    "source_code_reference": "backend/detection_spec/detection_spec_validator.py lines 745-780",
+    "failure_types": [
+      "TOP_LEVEL_UNION_MISMATCH",
+      "ORPHANED_TOP_LEVEL_CITATION",
+      "MISSING_TOP_LEVEL_CITATION"
+    ],
+    "recovery_guidance": "Ensure specification conforms strictly to Top-Level vs Component Evidence Set-Union Invariant schema requirement."
+  },
+  {
+    "constraint_id": "C5_TELEMETRY_FIELD_WHITELIST",
+    "canonical_name": "Authoritative Telemetry Field Whitelist",
+    "frontend_display_label": "Authoritative Telemetry Field Whitelist",
+    "functional_category": "Validates declared required_fields, selection condition fields, and filter fields strictly against authoritative context required_fields whitelist",
+    "catalog_weight": 0.1,
+    "weight_semantics": "Taxonomy catalog weight; not an operational runtime threshold in production validator.",
+    "formal_requirement": "Validates declared required_fields, selection condition fields, and filter fields strictly against authoritative context required_fields whitelist.",
+    "source_code_reference": "backend/detection_spec/detection_spec_validator.py lines 783-853",
+    "failure_types": [
+      "UNGROUNDED_TELEMETRY_FIELD",
+      "EMPTY_CONTEXT_SCHEMA"
+    ],
+    "recovery_guidance": "Ensure specification conforms strictly to Authoritative Telemetry Field Whitelist schema requirement."
+  },
+  {
+    "constraint_id": "C6_CONDITION_SYNTAX_AND_NON_CONTRADICTION",
+    "canonical_name": "Condition Expression Syntax & Non-Contradiction Gate",
+    "frontend_display_label": "Condition Syntax & Non-Contradiction Gate",
+    "functional_category": "Validates condition identifier regex, duplicate IDs, condition token resolution against declared selections/filters, and detects logical contradictions (P and not P, mutually exclusive scalar equals under AND)",
+    "catalog_weight": 0.15,
+    "weight_semantics": "Taxonomy catalog weight; not an operational runtime threshold in production validator.",
+    "formal_requirement": "Validates condition identifier regex, duplicate IDs, condition token resolution against declared selections/filters, and detects logical contradictions (P and not P, mutually exclusive scalar equals under AND).",
+    "source_code_reference": "backend/detection_spec/detection_spec_validator.py lines 856-923",
+    "failure_types": [
+      "DUPLICATE_IDENTIFIER",
+      "INVALID_IDENTIFIER_PATTERN",
+      "UNDECLARED_IDENTIFIER_REFERENCE",
+      "CONTRADICTORY_BOOLEAN_EXPRESSION",
+      "MUTUALLY_EXCLUSIVE_EQUALS_CONJUNCTION"
+    ],
+    "recovery_guidance": "Ensure specification conforms strictly to Condition Expression Syntax & Non-Contradiction Gate schema requirement."
+  },
+  {
+    "constraint_id": "C7_ATTACK_STIX_AUTHORITY",
+    "canonical_name": "MITRE ATT&CK STIX 2.1 Grounding & Authority",
+    "frontend_display_label": "MITRE ATT&CK STIX 2.1 Authority & Grounding",
+    "functional_category": "Validates ATT&CK technique IDs format, threat context grounding, STIX 2",
+    "catalog_weight": 0.1,
+    "weight_semantics": "Taxonomy catalog weight; not an operational runtime threshold in production validator.",
+    "formal_requirement": "Validates ATT&CK technique IDs format, threat context grounding, STIX 2.1 canonical names, subtechnique flags, parent-subtechnique hierarchy, revocation/deprecation status, and technique claim support.",
+    "source_code_reference": "backend/detection_spec/detection_spec_validator.py lines 926-1081",
+    "failure_types": [
+      "MALFORMED_ID",
+      "UNSUPPORTED_ID",
+      "LEGACY_DEPRECATED_ID",
+      "NAME_MISMATCH",
+      "SUBTECHNIQUE_FLAG_MISMATCH",
+      "PARENT_HIERARCHY_MISMATCH",
+      "REVOKED_TECHNIQUE",
+      "DEPRECATED_TECHNIQUE",
+      "TECHNIQUE_CLAIM_MISMATCH",
+      "TECHNIQUE_CLAIM_GAP"
+    ],
+    "recovery_guidance": "Ensure specification conforms strictly to MITRE ATT&CK STIX 2.1 Grounding & Authority schema requirement."
+  },
+  {
+    "constraint_id": "C8_LOGSOURCE_GROUNDING",
+    "canonical_name": "LogSource Category/Product/Service Grounding",
+    "frontend_display_label": "LogSource Telemetry Grounding",
+    "functional_category": "Validates log_source identifying fields against context required_log_sources, platforms, and datasets; blocks hallucinated products outside supported platforms",
+    "catalog_weight": 0.1,
+    "weight_semantics": "Taxonomy catalog weight; not an operational runtime threshold in production validator.",
+    "formal_requirement": "Validates log_source identifying fields against context required_log_sources, platforms, and datasets; blocks hallucinated products outside supported platforms.",
+    "source_code_reference": "backend/detection_spec/detection_spec_validator.py lines 1084-1168",
+    "failure_types": [
+      "MISSING_IDENTIFYING_FIELDS",
+      "UNSUPPORTED_CATEGORY",
+      "UNSUPPORTED_SERVICE",
+      "UNSUPPORTED_DATASET",
+      "HALLUCINATED_PRODUCT"
+    ],
+    "recovery_guidance": "Ensure specification conforms strictly to LogSource Category/Product/Service Grounding schema requirement."
+  },
+  {
+    "constraint_id": "C9_OPERATOR_VALUE_SEMANTICS",
+    "canonical_name": "Operator & Value Type/Wildcard Semantics",
+    "frontend_display_label": "Operator & Value Type Semantics",
+    "functional_category": "Validates operand types, scalar vs list compatibility per operator, redundant wildcards in string operators, valid regex compilation, and boolean presence for exists operator",
+    "catalog_weight": 0.05,
+    "weight_semantics": "Taxonomy catalog weight; not an operational runtime threshold in production validator.",
+    "formal_requirement": "Validates operand types, scalar vs list compatibility per operator, redundant wildcards in string operators, valid regex compilation, and boolean presence for exists operator.",
+    "source_code_reference": "backend/detection_spec/detection_spec_validator.py lines 1198-1205, 1394-1399, 1505-1510",
+    "failure_types": [
+      "EQUALS_NON_SCALAR",
+      "EQUALS_WILDCARD_SYNTAX",
+      "PATTERN_NON_STRING",
+      "PATTERN_REDUNDANT_WILDCARD",
+      "IN_NON_LIST",
+      "IN_EMPTY_LIST",
+      "IN_NON_SCALAR_ITEM",
+      "REGEX_INVALID_PATTERN",
+      "EXISTS_NON_BOOLEAN"
+    ],
+    "recovery_guidance": "Ensure specification conforms strictly to Operator & Value Type/Wildcard Semantics schema requirement."
+  },
+  {
+    "constraint_id": "C10_EVIDENCE_CONTENT_CLAIM_SUPPORT",
+    "canonical_name": "Field-Level Evidence Content & Indicator Claim Support",
+    "frontend_display_label": "Evidence Content & Claim Support",
+    "functional_category": "Verifies that condition values are supported by cited evidence text, guards against source context misuse (using reporting URLs as IOCs), checks indicator value alignment, and verifies process execution claims are not cited to unrelated network IPs",
+    "catalog_weight": 0.05,
+    "weight_semantics": "Taxonomy catalog weight; not an operational runtime threshold in production validator.",
+    "formal_requirement": "Verifies that condition values are supported by cited evidence text, guards against source context misuse (using reporting URLs as IOCs), checks indicator value alignment, and verifies process execution claims are not cited to unrelated network IPs.",
+    "source_code_reference": "backend/detection_spec/detection_spec_validator.py lines 1206-1392, 1401-1503, 1511-1516",
+    "failure_types": [
+      "UNCITED_CONDITION",
+      "SOURCE_CONTEXT_MISUSE",
+      "SOURCE_CONTEXT_AMBIGUITY",
+      "IOC_VALUE_MISMATCH",
+      "PROCESS_EXECUTION_CLAIM_GAP",
+      "UNSUPPORTED_EVIDENCE_GROUNDING"
+    ],
+    "recovery_guidance": "Ensure specification conforms strictly to Field-Level Evidence Content & Indicator Claim Support schema requirement."
+  }
+]

@@ -1,0 +1,159 @@
+{
+  "elapsed_seconds": 206.672,
+  "prompt_eval_count": 5893,
+  "eval_count": 770,
+  "status": "SUCCEEDED",
+  "llm_decision": {
+    "incident_analysis_summary": "The observed event shows a Windows process creation of \\Windows\\System32\\schtasks.exe with a command line that includes the /Create flag, a task name (/TN \"Disk Diag\"), a task action (/TR \"explorer.exe C:\\Users\\Public\\Weber0.js\"), and scheduling parameters (/SC Minute /MO 6). This matches documented attacker behavior for establishing persistence by creating scheduled tasks. The evidence is authoritative telemetry from process creation logs and is corroborated by multiple ATT&CK procedure references that cite schtasks.exe /Create usage for persistence.",
+    "detection_objective": "Detect when a system process uses the Windows schtasks.exe tool to create a new scheduled task (indicated by the /Create flag) as part of a persistence strategy. The detection should trigger on log source category \"process_creation\" when the Image field ends with \"\\schtasks.exe\" and the CommandLine field contains the case\u2011insensitive token \"/create\" (or equivalent). The rule should flag any such event, optionally requiring the presence of a task name (/TN) and a task action (/TR) to reduce false positives.",
+    "predicate_groups": [
+      [
+        "C46",
+        "C01"
+      ]
+    ],
+    "reference_knowledge_utilization": "This detection aligns with several MITRE ATT&CK technique references (e.g., Software S0223, S0532, S0248) that document the use of schtasks.exe with the /Create option for persistence. The candidate registry entries are linked to those references, providing contextual support for the rule.",
+    "graph_evidence_used": false,
+    "graph_evidence_aliases": [],
+    "graph_evidence_utilization": "None",
+    "rationale": "The observed telemetry explicitly shows the Image ending with schtasks.exe and the CommandLine containing the /Create flag. Using the C46 (Image endswith schtasks.exe) and C01 (CommandLine contains /CREATE) predicates ensures that the rule triggers only for the relevant tool and action. This combination is minimal yet sufficient to match the reported behavior while avoiding unrelated invocations of schtasks.exe that do not create tasks.",
+    "limitations_or_abstention": "The rule may miss persistence attempts that use alternative task\u2011creation methods (e.g., PowerShell cmdlets, WMI, Task Scheduler API). It also relies on exact string matches; obfuscated or encoded command lines could evade detection. No guarantee of zero false positives is provided.",
+    "abstain": false
+  },
+  "deterministic_resolution": {
+    "resolved_groups": [
+      [
+        "beh_e95b9789e8d8",
+        "beh_da47f42e2254"
+      ]
+    ],
+    "resolved_candidate_ids": [
+      "beh_e95b9789e8d8",
+      "beh_da47f42e2254"
+    ],
+    "serialized_condition": "beh_e95b9789e8d8 and beh_da47f42e2254",
+    "reconstructed_evidence_ids": [
+      "obs-pub05_gen_01",
+      "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+      "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+    ],
+    "llm_cited_graph_evidence_ids": []
+  },
+  "materialization": {
+    "status": "MATERIALIZED",
+    "errors": [],
+    "spec_dict": {
+      "ticket_id": "pub_05_splunk_schtasks",
+      "evidence_bundle_id": "gate3-v3-pub_05_splunk_schtasks-M2",
+      "title": "GATE3 V3 LIVE pub_05_splunk_schtasks M2",
+      "detection_objective": "Detect when a system process uses the Windows schtasks.exe tool to create a new scheduled task (indicated by the /Create flag) as part of a persistence strategy. The detection should trigger on log source category \"process_creation\" when the Image field ends with \"\\schtasks.exe\" and the CommandLine field contains the case\u2011insensitive token \"/create\" (or equivalent). The rule should flag any such event, optionally requiring the presence of a task name (/TN) and a task action (/TR) to reduce false positives.",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "beh_e95b9789e8d8",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\schtasks.exe",
+          "evidence_ids": [
+            "obs-pub05_gen_01",
+            "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+          ]
+        },
+        {
+          "selection_id": "beh_da47f42e2254",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/CREATE",
+          "evidence_ids": [
+            "obs-pub05_gen_01",
+            "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c"
+          ]
+        }
+      ],
+      "condition": "beh_e95b9789e8d8 and beh_da47f42e2254",
+      "evidence_ids": [
+        "obs-pub05_gen_01",
+        "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+        "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+      ],
+      "validated_confidence": 0.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ]
+    }
+  },
+  "c0_v2": {
+    "c0_version": "c0_v2_hardened",
+    "atomic_support": true,
+    "branch_support": true,
+    "incident_applicable": true,
+    "c0_accepted": true,
+    "c0_status": "SUPPORTED",
+    "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+    "human_confirmation_required": false,
+    "c0_violations": [],
+    "branch_traces": [
+      {
+        "branch_index": 0,
+        "observed_ref": "obs-pub05_gen_01",
+        "selections": [
+          "beh_e95b9789e8d8",
+          "beh_da47f42e2254"
+        ],
+        "supported": true
+      }
+    ]
+  },
+  "validator_status": "VERIFIED",
+  "validator_uncalibrated_score": 1.0,
+  "validator_messages": [],
+  "sigma_status": "COMPILED",
+  "pysigma_valid": true,
+  "pysigma_errors": [],
+  "diagnostic_replay": {
+    "confusion_matrix": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 2,
+      "fn": 0
+    },
+    "traces": [
+      {
+        "event_id": "PUB05_EVAL_01",
+        "status": "MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [
+          "beh_e95b9789e8d8",
+          "beh_da47f42e2254"
+        ],
+        "ground_truth_label": "ATTACK"
+      },
+      {
+        "event_id": "PUB05_EVAL_02",
+        "status": "NO_MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [],
+        "ground_truth_label": "BENIGN"
+      },
+      {
+        "event_id": "PUB05_EVAL_03",
+        "status": "NO_MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [],
+        "ground_truth_label": "BENIGN"
+      }
+    ]
+  }
+}

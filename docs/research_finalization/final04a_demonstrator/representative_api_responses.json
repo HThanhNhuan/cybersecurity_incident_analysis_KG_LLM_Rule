@@ -1,0 +1,1578 @@
+{
+  "e2_list_count": 16,
+  "cases": {
+    "syn_01_certutil_decode": {
+      "open": {
+        "case_id": "syn_01_certutil_decode",
+        "generation_run": {
+          "id": "2ba17c48-5337-5f94-a639-ad2367828e06",
+          "ticket_id": "2f649664-5ba4-5e68-acb5-40f8fe09b08b",
+          "mode": "FROZEN_E2_RESEARCH_REPLAY",
+          "status": "SUCCEEDED",
+          "current_stage": "RULE_READY",
+          "research_checkpoint": "e944ef14ed95",
+          "authoritative_case_id": null,
+          "generation_architecture": "task03j_e2_brgdg_v1",
+          "error_code": null,
+          "safe_error_message": null,
+          "started_at": "2026-12-08T09:57:11.282164Z",
+          "completed_at": "2026-12-08T09:57:11.282164Z",
+          "steps": [],
+          "evidence_snapshot": null,
+          "detection_specification": null,
+          "ticket_business_id": null,
+          "ticket_title": null,
+          "rule_id": null,
+          "logical_rule_id": null,
+          "rule_yaml": null,
+          "llm_provenance_status": "NOT_RECORDED",
+          "llm_provenance": null,
+          "evidence_lineage_status": "NOT_RECORDED",
+          "evidence_lineage": null,
+          "graph_triple_lineage": null
+        },
+        "rule": {
+          "id": "c984ffe4-65b7-5c2a-8a42-0514813d18fa",
+          "logical_rule_id": "LR-E2-M3-SYN_01_CERTUTIL_DECODE",
+          "version": 1,
+          "title": "Certutil Base64 Payload Decoding",
+          "level": "informational",
+          "status": "ACTIVE",
+          "artifact_sha256": "67826879745df40585357a30e7b111dfec211afaebaf6cdb4936647af5ec893a",
+          "authoritative_case_id": null,
+          "created_at": "2026-12-08T09:57:11.306161Z",
+          "generation_run_id": "2ba17c48-5337-5f94-a639-ad2367828e06",
+          "ticket_id": null,
+          "ticket_business_id": null,
+          "last_validation_score": null,
+          "last_validation_status": null
+        }
+      },
+      "research_trace": {
+        "trace_version": "1.0.0",
+        "generation_run_id": "2ba17c48-5337-5f94-a639-ad2367828e06",
+        "ticket_id": "E2-M3-SYN_01_CERTUTIL_DECODE",
+        "mode": "FROZEN_E2_RESEARCH_REPLAY",
+        "generation_architecture": "task03j_e2_brgdg_v1",
+        "generation_run_status": "SUCCEEDED",
+        "created_at": "2026-12-08T09:57:11.282164",
+        "st1": {
+          "quality_gate_result": {
+            "status": "PASS",
+            "logsource_category": null,
+            "behavioral_requirements": [
+              {
+                "requirement_id": "REQ_01",
+                "role": "ACTOR",
+                "source_text_span": "certutil.exe",
+                "observed_evidence_refs": [
+                  "obs-syn01_gen_01",
+                  "obs-syn01_gen_02"
+                ],
+                "expected_telemetry_semantics": "process_creation:Image:endswith_or_contains:certutil.exe",
+                "modality": "GLOBAL_REQUIRED",
+                "uncertainty_status": "EXPLICIT",
+                "explanation_and_limitations": "Entailed by authorized observation facts.",
+                "alternative_group_id": null
+              },
+              {
+                "requirement_id": "REQ_02",
+                "role": "ACTION",
+                "source_text_span": "decode",
+                "observed_evidence_refs": [
+                  "obs-syn01_gen_01",
+                  "obs-syn01_gen_02"
+                ],
+                "expected_telemetry_semantics": "process_creation:commandline:contains:decode",
+                "modality": "GLOBAL_REQUIRED",
+                "uncertainty_status": "EXPLICIT",
+                "explanation_and_limitations": "Action/behavior keyword present in ticket and entailed in authorized observation.",
+                "alternative_group_id": null
+              }
+            ]
+          },
+          "observable_count": 2,
+          "observable_types": [],
+          "normalized_observable_summaries": [
+            {
+              "type": "",
+              "normalized_value": "",
+              "role": ""
+            },
+            {
+              "type": "",
+              "normalized_value": "",
+              "role": ""
+            }
+          ],
+          "severity": "HIGH"
+        },
+        "st2": {
+          "canonical_entity_ids": [],
+          "attack_technique_ids": [],
+          "query_text": "syn_01_certutil_decode",
+          "grounded_reference_count": 0,
+          "enrichment_status": "SUCCESS"
+        },
+        "retrieval": {
+          "retrieval_status": "SUCCESS",
+          "retrieved_count": 14,
+          "top_evidence_ids": [],
+          "evidence_items": []
+        },
+        "knowledge_graph": {
+          "kg_execution_status": "KG_AUGMENTED",
+          "seed_ids": [],
+          "candidate_node_ids": [],
+          "discovered_evidence_ids": [],
+          "path_count": 2,
+          "edge_count": 2,
+          "bounded_hop_depth": 2,
+          "path_explanations": [],
+          "traversed_edges": [
+            {
+              "source_node": "seed:syn_01_certutil_decode",
+              "relation": "KG_ANALYTIC",
+              "target_node": "analytic:AN1076"
+            },
+            {
+              "source_node": "seed:syn_01_certutil_decode",
+              "relation": "KG_ANALYTIC",
+              "target_node": "analytic:AN0831"
+            }
+          ],
+          "prospective_quarantine_status": null,
+          "prospective_evaluation_eligible": null,
+          "blocked_stats": {}
+        },
+        "fusion": {
+          "fusion_status": "SUCCESS",
+          "bundle_id": "e2_m3_syn_01_certutil_decode",
+          "bundle_hash": null,
+          "supporting_evidence_ids": [],
+          "secondary_evidence_ids": [],
+          "conflict_information": null,
+          "candidate_count": 5,
+          "selected_evidence_count": 0,
+          "provenance_summaries": [],
+          "selected_evidence_ids_by_origin": null,
+          "excluded_candidates": [],
+          "graph_context_selected_triples": []
+        },
+        "grounding": {
+          "grounding_status": "GROUNDED",
+          "required_fields": [
+            "CommandLine",
+            "Image"
+          ],
+          "required_log_sources": [
+            "unknown"
+          ]
+        },
+        "context": {
+          "context_status": "SUCCESS",
+          "evidence_bundle_id": null,
+          "included_evidence_ids": [],
+          "selected_evidence_ids": [],
+          "context_selected_evidence_ids": [],
+          "prompt_injected_evidence_ids": [],
+          "kg_triples_injected_count": null,
+          "kg_prompt_injection_status": "KG_PROMPT_INJECTION_NOT_RECORDED",
+          "context_fingerprint": null,
+          "context_object_sha256": null,
+          "prompt_serialized_sha256": "f78aa5d0b63fd71e0e2c391df976a769d651027f79df3571006237ca7782e45e",
+          "prompt_text_sha256": "f78aa5d0b63fd71e0e2c391df976a769d651027f79df3571006237ca7782e45e",
+          "token_budget_estimate": null,
+          "included_attack_techniques": [],
+          "required_fields": [
+            "CommandLine",
+            "Image"
+          ],
+          "required_log_sources": [
+            "unknown"
+          ],
+          "platforms": [],
+          "evidence_item_count": 0,
+          "bounded_token_estimate": "NOT_AVAILABLE",
+          "context_truncation_diagnostics": {},
+          "context_budget": {},
+          "context_evidence_items": [],
+          "included_evidence_ids_by_origin": null,
+          "included_graph_triples": [],
+          "excluded_evidence_items": [],
+          "excluded_graph_items": []
+        },
+        "llm_draft": {
+          "draft_status": "SUCCESS",
+          "provider_class": "FrozenE2OllamaReplay",
+          "provider_mode": "FROZEN_E2_RESEARCH_REPLAY",
+          "model_identifier": "gpt-oss:20b",
+          "draft_generated": true,
+          "draft_title": null,
+          "draft_sha256": null,
+          "context_fingerprint": null,
+          "prompt_serialized_sha256": null,
+          "prompt_text_sha256": null,
+          "system_prompt_sha256": null,
+          "user_prompt_sha256": null,
+          "prompt_capture_status": "NOT_RECORDED",
+          "system_prompt_char_count": null,
+          "user_prompt_char_count": null,
+          "persisted_system_prompt_text": null,
+          "persisted_user_prompt_text": null,
+          "prompt_injected_evidence_ids": [],
+          "prompt_evidence_body_included_ids": [],
+          "draft_artifact_type": "PARSED_NORMALIZED_SPECIFICATION_DRAFT",
+          "raw_provider_response_captured": false,
+          "draft_schema_version": "1.0",
+          "draft_evidence_ids": [],
+          "draft_attack_technique_ids": [],
+          "draft": null,
+          "ui_derived_concise_objective": null,
+          "objective_summary_origin": "UI_DERIVED_SUMMARY_NOT_LLM_OUTPUT",
+          "draft_condition_grounding": [],
+          "validation_status": null,
+          "verified_spec_id": null,
+          "provider_telemetry_status": "NOT_RECORDED",
+          "invocation_id": null,
+          "provider_trusted_external": false,
+          "provider_identity_source": "HISTORICAL_LEGACY_METADATA_UNVERIFIED",
+          "provider_identity_verification": "HISTORICAL_UNVERIFIED",
+          "execution_origin": null,
+          "transport_kind": null,
+          "endpoint_classification": null,
+          "effective_endpoint": null,
+          "vendor_execution_provenance": null,
+          "scientific_eligibility": null,
+          "requested_model": null,
+          "runtime_model": null,
+          "execution_status": null,
+          "external_execution_verified": null,
+          "fingerprint_scope": null,
+          "request_fingerprint_sha256": null,
+          "provider_request_id": null,
+          "attempt_count": null,
+          "transport_dispatch_count": null,
+          "transport_response_count": null,
+          "actual_external_dispatch_count": null,
+          "external_response_count": null,
+          "http_status": null,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "sanitized_error_code": null,
+          "sanitized_error_message": null,
+          "provider_telemetry": null,
+          "citation_status": null,
+          "cited_evidence_ids_by_origin": null,
+          "unknown_cited_evidence_ids": [],
+          "prompt_exposure_verification": null
+        },
+        "validation": {
+          "validation_status": "VERIFIED",
+          "confidence": 1.0,
+          "validation_issue_count": 0,
+          "public_validation_reasons": [],
+          "field_decisions": [],
+          "allowed_schema": {},
+          "applied_constraints": [],
+          "failure_category": null,
+          "sigma_compilation_blocked": false,
+          "verified_specification": {
+            "id": "97878742-bfd3-51a0-97cc-4154df4e12ca",
+            "title": "Certutil Base64 Payload Decoding",
+            "validation_status": "VERIFIED",
+            "validated_confidence": 1.0,
+            "attack_techniques": [],
+            "log_source": {
+              "category": "process_creation",
+              "product": "windows"
+            },
+            "selection_conditions": [
+              {
+                "selection_id": "can_343e1f5752",
+                "field": "CommandLine",
+                "operator": "contains",
+                "value": "-decode",
+                "evidence_ids": [
+                  "obs-syn01_gen_01",
+                  "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17"
+                ]
+              },
+              {
+                "selection_id": "can_6c5dfd8356",
+                "field": "Image",
+                "operator": "endswith",
+                "value": "\\certutil.exe",
+                "evidence_ids": [
+                  "obs-syn01_gen_01",
+                  "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17"
+                ]
+              }
+            ],
+            "filters": [],
+            "condition": "can_343e1f5752 and can_6c5dfd8356",
+            "spec_hash": "e9ca185b94fb90f90775e8876da58ab669e24fc869bc943559f66e62e2eb9642"
+          },
+          "verified_spec_id": "97878742-bfd3-51a0-97cc-4154df4e12ca",
+          "claim_attribution_result": null
+        },
+        "revision": {
+          "revision_status": "REVISION_NOT_RECORDED",
+          "policy": null,
+          "revision_session_id": null,
+          "original_draft_id": null,
+          "original_draft_sha256": null,
+          "final_draft_sha256": null,
+          "attempt_count": 0,
+          "stop_reason": null,
+          "final_status": null,
+          "attempts": []
+        },
+        "sigma": {
+          "rule_id": "c984ffe4-65b7-5c2a-8a42-0514813d18fa",
+          "logical_rule_id": "LR-E2-M3-SYN_01_CERTUTIL_DECODE",
+          "version": 1,
+          "status": "ACTIVE",
+          "sigma_title": "Certutil Base64 Payload Decoding",
+          "sigma_level": "informational",
+          "sigma_logsource": null,
+          "rule_artifact_path": "docs/research_refinement/task03j_e2_closure_runs/e944ef14ed95/checkpoints/syn_01_certutil_decode__M3.json"
+        },
+        "conformance": {
+          "external_validation_status": "CONFORMANCE_VERIFIED",
+          "parser_status": "PASS",
+          "schema_status": "PASS",
+          "error_count": 0,
+          "warning_count": 0
+        },
+        "failure": null,
+        "evidence_lineage_status": "NOT_RECORDED",
+        "evidence_lineage": null,
+        "graph_triple_lineage": null
+      },
+      "evaluation_runs": [
+        {
+          "id": "c5c6f2ad-03c1-5897-8120-273f76a5a0f7",
+          "rule_id": "c984ffe4-65b7-5c2a-8a42-0514813d18fa",
+          "evaluation_status": "EVALUATED",
+          "ground_truth_status": "AVAILABLE",
+          "benchmark_type": "FROZEN_E2_SIED_V1",
+          "leakage_status": "VERIFIED_NO_LEAKAGE",
+          "tp": 3,
+          "fp": 0,
+          "tn": 2,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "false_positive_rate": 0.0,
+          "evidence_card_json": {
+            "case_id": "syn_01_certutil_decode",
+            "provisional_alignment": "FULL",
+            "provisional_scope": "APPROPRIATE",
+            "semantic_acceptance_status": "PENDING_RESEARCHER_REVIEW",
+            "limitations": [
+              "13/15 valid Sigma compilation does not imply 13/15 full semantic completeness (provisional core alignment: 6/15; provisional full completeness: 3/15, pending researcher review).",
+              "12 BOTH predicates reflect corroborating provenance rather than independently proven GRAPH_ONLY detection gains (0 GRAPH_ONLY compiled).",
+              "Frozen E2 research replay projects persisted gpt-oss:20b responses (0 live LLM calls)."
+            ]
+          },
+          "evaluated_at": "2026-12-08T09:57:11.316162"
+        }
+      ],
+      "replay_runs": [
+        {
+          "id": "4b4621e4-bcc5-59bc-884b-f6af8bf72d8e",
+          "rule_id": "c984ffe4-65b7-5c2a-8a42-0514813d18fa",
+          "replay_status": "PASS",
+          "telemetry_source": "FINAL01_285_EVENT_LEDGER.csv",
+          "events_evaluated": 6,
+          "match_count": 3,
+          "execution_error_count": 0,
+          "raw_matches": [
+            {
+              "config": "M3",
+              "source_e2_config": "M3",
+              "case_id": "syn_01_certutil_decode",
+              "case_role": "POSITIVE_CASE",
+              "event_uid": "SYN01_EVAL_01",
+              "final_label": "ATTACK",
+              "final_variant_kind": "EXACT_REPEAT_POSITIVE",
+              "compiled_sigma": "True",
+              "replay_status": "MATCH",
+              "ledger_category": "EVALUATED",
+              "reconciled_outcome": "TP",
+              "stream": "E2_LIVE_BENCHMARK"
+            },
+            {
+              "config": "M3",
+              "source_e2_config": "M3",
+              "case_id": "syn_01_certutil_decode",
+              "case_role": "POSITIVE_CASE",
+              "event_uid": "SYN01_EVAL_02",
+              "final_label": "ATTACK",
+              "final_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+              "compiled_sigma": "True",
+              "replay_status": "MATCH",
+              "ledger_category": "EVALUATED",
+              "reconciled_outcome": "TP",
+              "stream": "E2_LIVE_BENCHMARK"
+            },
+            {
+              "config": "M3",
+              "source_e2_config": "M3",
+              "case_id": "syn_01_certutil_decode",
+              "case_role": "POSITIVE_CASE",
+              "event_uid": "SYN01_EVAL_03",
+              "final_label": "ATTACK",
+              "final_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+              "compiled_sigma": "True",
+              "replay_status": "MATCH",
+              "ledger_category": "EVALUATED",
+              "reconciled_outcome": "TP",
+              "stream": "E2_LIVE_BENCHMARK"
+            },
+            {
+              "config": "M3",
+              "source_e2_config": "M3",
+              "case_id": "syn_01_certutil_decode",
+              "case_role": "POSITIVE_CASE",
+              "event_uid": "SYN01_EVAL_04",
+              "final_label": "BENIGN",
+              "final_variant_kind": "BENIGN_NEGATIVE",
+              "compiled_sigma": "True",
+              "replay_status": "NO_MATCH",
+              "ledger_category": "EVALUATED",
+              "reconciled_outcome": "TN",
+              "stream": "E2_LIVE_BENCHMARK"
+            },
+            {
+              "config": "M3",
+              "source_e2_config": "M3",
+              "case_id": "syn_01_certutil_decode",
+              "case_role": "POSITIVE_CASE",
+              "event_uid": "SYN01_EVAL_05",
+              "final_label": "BENIGN",
+              "final_variant_kind": "BENIGN_NEGATIVE",
+              "compiled_sigma": "True",
+              "replay_status": "NO_MATCH",
+              "ledger_category": "EVALUATED",
+              "reconciled_outcome": "TN",
+              "stream": "E2_LIVE_BENCHMARK"
+            },
+            {
+              "config": "M3",
+              "source_e2_config": "M3",
+              "case_id": "syn_01_certutil_decode",
+              "case_role": "POSITIVE_CASE",
+              "event_uid": "SYN01_EVAL_06",
+              "final_label": "UNKNOWN",
+              "final_variant_kind": "BOUNDARY_WRONG_LOGSOURCE",
+              "compiled_sigma": "True",
+              "replay_status": "SKIPPED",
+              "ledger_category": "SKIPPED",
+              "reconciled_outcome": "SKIPPED",
+              "stream": "E2_LIVE_BENCHMARK"
+            }
+          ],
+          "executed_at": "2026-12-08T09:57:11.314163"
+        }
+      ]
+    },
+    "pub_03_otrf_esentutl_sam_copy": {
+      "open": {
+        "case_id": "pub_03_otrf_esentutl_sam_copy",
+        "generation_run": {
+          "id": "fbee7153-44eb-515d-8d0d-f49b642949df",
+          "ticket_id": "8ebf082b-8a0b-54c6-90e2-403db5068c3f",
+          "mode": "FROZEN_E2_RESEARCH_REPLAY",
+          "status": "SUCCEEDED",
+          "current_stage": "RULE_READY",
+          "research_checkpoint": "e944ef14ed95",
+          "authoritative_case_id": null,
+          "generation_architecture": "task03j_e2_brgdg_v1",
+          "error_code": null,
+          "safe_error_message": null,
+          "started_at": "2026-12-08T09:57:11.512162Z",
+          "completed_at": "2026-12-08T09:57:11.512162Z",
+          "steps": [],
+          "evidence_snapshot": null,
+          "detection_specification": null,
+          "ticket_business_id": null,
+          "ticket_title": null,
+          "rule_id": null,
+          "logical_rule_id": null,
+          "rule_yaml": null,
+          "llm_provenance_status": "NOT_RECORDED",
+          "llm_provenance": null,
+          "evidence_lineage_status": "NOT_RECORDED",
+          "evidence_lineage": null,
+          "graph_triple_lineage": null
+        },
+        "rule": {
+          "id": "f0566f18-c9e4-5b7b-ad5d-5ffb68655e91",
+          "logical_rule_id": "LR-E2-M3-PUB_03_OTRF_ESENTUTL_SAM_COPY",
+          "version": 1,
+          "title": "Esentutl VSS SAM Hive Copy",
+          "level": "informational",
+          "status": "ACTIVE",
+          "artifact_sha256": "a929620900d19ab4e81ab823018219180eff8dba7c3338e711ef08fbab6b1ed7",
+          "authoritative_case_id": null,
+          "created_at": "2026-12-08T09:57:11.526176Z",
+          "generation_run_id": "fbee7153-44eb-515d-8d0d-f49b642949df",
+          "ticket_id": null,
+          "ticket_business_id": null,
+          "last_validation_score": null,
+          "last_validation_status": null
+        }
+      },
+      "research_trace": {
+        "trace_version": "1.0.0",
+        "generation_run_id": "fbee7153-44eb-515d-8d0d-f49b642949df",
+        "ticket_id": "E2-M3-PUB_03_OTRF_ESENTUTL_SAM_COPY",
+        "mode": "FROZEN_E2_RESEARCH_REPLAY",
+        "generation_architecture": "task03j_e2_brgdg_v1",
+        "generation_run_status": "SUCCEEDED",
+        "created_at": "2026-12-08T09:57:11.512162",
+        "st1": {
+          "quality_gate_result": {
+            "status": "PASS",
+            "logsource_category": null,
+            "behavioral_requirements": [
+              {
+                "requirement_id": "REQ_01",
+                "role": "ACTOR",
+                "source_text_span": "esentutl.exe",
+                "observed_evidence_refs": [
+                  "obs-pub03_gen_01"
+                ],
+                "expected_telemetry_semantics": "process_creation:Image:endswith_or_contains:esentutl.exe",
+                "modality": "GLOBAL_REQUIRED",
+                "uncertainty_status": "EXPLICIT",
+                "explanation_and_limitations": "Entailed by authorized observation facts.",
+                "alternative_group_id": null
+              }
+            ]
+          },
+          "observable_count": 1,
+          "observable_types": [],
+          "normalized_observable_summaries": [
+            {
+              "type": "",
+              "normalized_value": "",
+              "role": ""
+            }
+          ],
+          "severity": "HIGH"
+        },
+        "st2": {
+          "canonical_entity_ids": [],
+          "attack_technique_ids": [],
+          "query_text": "pub_03_otrf_esentutl_sam_copy",
+          "grounded_reference_count": 0,
+          "enrichment_status": "SUCCESS"
+        },
+        "retrieval": {
+          "retrieval_status": "SUCCESS",
+          "retrieved_count": 16,
+          "top_evidence_ids": [],
+          "evidence_items": []
+        },
+        "knowledge_graph": {
+          "kg_execution_status": "KG_AUGMENTED",
+          "seed_ids": [],
+          "candidate_node_ids": [],
+          "discovered_evidence_ids": [],
+          "path_count": 4,
+          "edge_count": 4,
+          "bounded_hop_depth": 2,
+          "path_explanations": [],
+          "traversed_edges": [
+            {
+              "source_node": "seed:pub_03_otrf_esentutl_sam_copy",
+              "relation": "KG_ANALYTIC",
+              "target_node": "analytic:AN1611"
+            },
+            {
+              "source_node": "seed:pub_03_otrf_esentutl_sam_copy",
+              "relation": "KG_ANALYTIC",
+              "target_node": "analytic:AN1032"
+            },
+            {
+              "source_node": "seed:pub_03_otrf_esentutl_sam_copy",
+              "relation": "KG_ANALYTIC",
+              "target_node": "analytic:AN0724"
+            },
+            {
+              "source_node": "seed:pub_03_otrf_esentutl_sam_copy",
+              "relation": "KG_ANALYTIC",
+              "target_node": "analytic:AN1031"
+            }
+          ],
+          "prospective_quarantine_status": null,
+          "prospective_evaluation_eligible": null,
+          "blocked_stats": {}
+        },
+        "fusion": {
+          "fusion_status": "SUCCESS",
+          "bundle_id": "e2_m3_pub_03_otrf_esentutl_sam_copy",
+          "bundle_hash": null,
+          "supporting_evidence_ids": [],
+          "secondary_evidence_ids": [],
+          "conflict_information": null,
+          "candidate_count": 3,
+          "selected_evidence_count": 0,
+          "provenance_summaries": [],
+          "selected_evidence_ids_by_origin": null,
+          "excluded_candidates": [],
+          "graph_context_selected_triples": []
+        },
+        "grounding": {
+          "grounding_status": "GROUNDED",
+          "required_fields": [
+            "CommandLine",
+            "Image"
+          ],
+          "required_log_sources": [
+            "unknown"
+          ]
+        },
+        "context": {
+          "context_status": "SUCCESS",
+          "evidence_bundle_id": null,
+          "included_evidence_ids": [],
+          "selected_evidence_ids": [],
+          "context_selected_evidence_ids": [],
+          "prompt_injected_evidence_ids": [],
+          "kg_triples_injected_count": null,
+          "kg_prompt_injection_status": "KG_PROMPT_INJECTION_NOT_RECORDED",
+          "context_fingerprint": null,
+          "context_object_sha256": null,
+          "prompt_serialized_sha256": "5ea9feeb0e75e84aeabed14160d7ad402dea6f02c8b0945a88acf159cbee1170",
+          "prompt_text_sha256": "5ea9feeb0e75e84aeabed14160d7ad402dea6f02c8b0945a88acf159cbee1170",
+          "token_budget_estimate": null,
+          "included_attack_techniques": [],
+          "required_fields": [
+            "CommandLine",
+            "Image"
+          ],
+          "required_log_sources": [
+            "unknown"
+          ],
+          "platforms": [],
+          "evidence_item_count": 0,
+          "bounded_token_estimate": "NOT_AVAILABLE",
+          "context_truncation_diagnostics": {},
+          "context_budget": {},
+          "context_evidence_items": [],
+          "included_evidence_ids_by_origin": null,
+          "included_graph_triples": [],
+          "excluded_evidence_items": [],
+          "excluded_graph_items": []
+        },
+        "llm_draft": {
+          "draft_status": "SUCCESS",
+          "provider_class": "FrozenE2OllamaReplay",
+          "provider_mode": "FROZEN_E2_RESEARCH_REPLAY",
+          "model_identifier": "gpt-oss:20b",
+          "draft_generated": true,
+          "draft_title": null,
+          "draft_sha256": null,
+          "context_fingerprint": null,
+          "prompt_serialized_sha256": null,
+          "prompt_text_sha256": null,
+          "system_prompt_sha256": null,
+          "user_prompt_sha256": null,
+          "prompt_capture_status": "NOT_RECORDED",
+          "system_prompt_char_count": null,
+          "user_prompt_char_count": null,
+          "persisted_system_prompt_text": null,
+          "persisted_user_prompt_text": null,
+          "prompt_injected_evidence_ids": [],
+          "prompt_evidence_body_included_ids": [],
+          "draft_artifact_type": "PARSED_NORMALIZED_SPECIFICATION_DRAFT",
+          "raw_provider_response_captured": false,
+          "draft_schema_version": "1.0",
+          "draft_evidence_ids": [],
+          "draft_attack_technique_ids": [],
+          "draft": null,
+          "ui_derived_concise_objective": null,
+          "objective_summary_origin": "UI_DERIVED_SUMMARY_NOT_LLM_OUTPUT",
+          "draft_condition_grounding": [],
+          "validation_status": null,
+          "verified_spec_id": null,
+          "provider_telemetry_status": "NOT_RECORDED",
+          "invocation_id": null,
+          "provider_trusted_external": false,
+          "provider_identity_source": "HISTORICAL_LEGACY_METADATA_UNVERIFIED",
+          "provider_identity_verification": "HISTORICAL_UNVERIFIED",
+          "execution_origin": null,
+          "transport_kind": null,
+          "endpoint_classification": null,
+          "effective_endpoint": null,
+          "vendor_execution_provenance": null,
+          "scientific_eligibility": null,
+          "requested_model": null,
+          "runtime_model": null,
+          "execution_status": null,
+          "external_execution_verified": null,
+          "fingerprint_scope": null,
+          "request_fingerprint_sha256": null,
+          "provider_request_id": null,
+          "attempt_count": null,
+          "transport_dispatch_count": null,
+          "transport_response_count": null,
+          "actual_external_dispatch_count": null,
+          "external_response_count": null,
+          "http_status": null,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "sanitized_error_code": null,
+          "sanitized_error_message": null,
+          "provider_telemetry": null,
+          "citation_status": null,
+          "cited_evidence_ids_by_origin": null,
+          "unknown_cited_evidence_ids": [],
+          "prompt_exposure_verification": null
+        },
+        "validation": {
+          "validation_status": "VERIFIED",
+          "confidence": 1.0,
+          "validation_issue_count": 0,
+          "public_validation_reasons": [],
+          "field_decisions": [],
+          "allowed_schema": {},
+          "applied_constraints": [],
+          "failure_category": null,
+          "sigma_compilation_blocked": false,
+          "verified_specification": {
+            "id": "2e2a3351-cff5-521a-be40-6b37de0d1c7d",
+            "title": "Esentutl VSS SAM Hive Copy",
+            "validation_status": "VERIFIED",
+            "validated_confidence": 1.0,
+            "attack_techniques": [],
+            "log_source": {
+              "category": "process_creation",
+              "product": "windows"
+            },
+            "selection_conditions": [
+              {
+                "selection_id": "can_55a1c466b8",
+                "field": "Image",
+                "operator": "endswith",
+                "value": "\\esentutl.exe",
+                "evidence_ids": [
+                  "obs-pub03_gen_01",
+                  "relationship--4faa4943-e54e-420d-a391-350ef629e766"
+                ]
+              },
+              {
+                "selection_id": "can_2a7e6f425f",
+                "field": "CommandLine",
+                "operator": "contains",
+                "value": "/d",
+                "evidence_ids": [
+                  "obs-pub03_gen_01",
+                  "relationship--7e26e90e-79b1-45ab-94dd-ea7b35cffbf8"
+                ]
+              },
+              {
+                "selection_id": "can_bb2acf2a42",
+                "field": "CommandLine",
+                "operator": "contains",
+                "value": "/y",
+                "evidence_ids": [
+                  "obs-pub03_gen_01",
+                  "relationship--7e26e90e-79b1-45ab-94dd-ea7b35cffbf8"
+                ]
+              }
+            ],
+            "filters": [],
+            "condition": "(can_2a7e6f425f and can_55a1c466b8) or (can_55a1c466b8 and can_bb2acf2a42)",
+            "spec_hash": "3e0f272bb0dcbf66375b01cf710cec77003e30b1bf4f73650506be8527d4b8ef"
+          },
+          "verified_spec_id": "2e2a3351-cff5-521a-be40-6b37de0d1c7d",
+          "claim_attribution_result": null
+        },
+        "revision": {
+          "revision_status": "REVISION_NOT_RECORDED",
+          "policy": null,
+          "revision_session_id": null,
+          "original_draft_id": null,
+          "original_draft_sha256": null,
+          "final_draft_sha256": null,
+          "attempt_count": 0,
+          "stop_reason": null,
+          "final_status": null,
+          "attempts": []
+        },
+        "sigma": {
+          "rule_id": "f0566f18-c9e4-5b7b-ad5d-5ffb68655e91",
+          "logical_rule_id": "LR-E2-M3-PUB_03_OTRF_ESENTUTL_SAM_COPY",
+          "version": 1,
+          "status": "ACTIVE",
+          "sigma_title": "Esentutl VSS SAM Hive Copy",
+          "sigma_level": "informational",
+          "sigma_logsource": null,
+          "rule_artifact_path": "docs/research_refinement/task03j_e2_closure_runs/e944ef14ed95/checkpoints/pub_03_otrf_esentutl_sam_copy__M3.json"
+        },
+        "conformance": {
+          "external_validation_status": "CONFORMANCE_VERIFIED",
+          "parser_status": "PASS",
+          "schema_status": "PASS",
+          "error_count": 0,
+          "warning_count": 0
+        },
+        "failure": null,
+        "evidence_lineage_status": "NOT_RECORDED",
+        "evidence_lineage": null,
+        "graph_triple_lineage": null
+      },
+      "evaluation_runs": [
+        {
+          "id": "7e731182-201d-5294-b5db-c880a6043a21",
+          "rule_id": "f0566f18-c9e4-5b7b-ad5d-5ffb68655e91",
+          "evaluation_status": "PARTIALLY_EVALUATED",
+          "ground_truth_status": "AVAILABLE",
+          "benchmark_type": "FROZEN_E2_SIED_V1",
+          "leakage_status": "VERIFIED_NO_LEAKAGE",
+          "tp": null,
+          "fp": null,
+          "tn": null,
+          "fn": null,
+          "precision": null,
+          "recall": null,
+          "f1_score": null,
+          "false_positive_rate": null,
+          "evidence_card_json": {
+            "case_id": "pub_03_otrf_esentutl_sam_copy",
+            "provisional_alignment": "PARTIAL",
+            "provisional_scope": "OVERLY_BROAD",
+            "semantic_acceptance_status": "PENDING_RESEARCHER_REVIEW",
+            "limitations": [
+              "13/15 valid Sigma compilation does not imply 13/15 full semantic completeness (provisional core alignment: 6/15; provisional full completeness: 3/15, pending researcher review).",
+              "12 BOTH predicates reflect corroborating provenance rather than independently proven GRAPH_ONLY detection gains (0 GRAPH_ONLY compiled).",
+              "Frozen E2 research replay projects persisted gpt-oss:20b responses (0 live LLM calls)."
+            ]
+          },
+          "evaluated_at": "2026-12-08T09:57:11.529177"
+        }
+      ],
+      "replay_runs": [
+        {
+          "id": "015573a7-a103-5ca6-9458-c7cc57bee41b",
+          "rule_id": "f0566f18-c9e4-5b7b-ad5d-5ffb68655e91",
+          "replay_status": "NO_MATCH",
+          "telemetry_source": "FINAL01_285_EVENT_LEDGER.csv",
+          "events_evaluated": 2,
+          "match_count": 0,
+          "execution_error_count": 0,
+          "raw_matches": [
+            {
+              "config": "M3",
+              "source_e2_config": "M3",
+              "case_id": "pub_03_otrf_esentutl_sam_copy",
+              "case_role": "POSITIVE_CASE",
+              "event_uid": "PUB03_EVAL_01",
+              "final_label": "UNKNOWN",
+              "final_variant_kind": "WRONG_LOGSOURCE_BACKGROUND",
+              "compiled_sigma": "True",
+              "replay_status": "SKIPPED",
+              "ledger_category": "SKIPPED",
+              "reconciled_outcome": "SKIPPED",
+              "stream": "E2_LIVE_BENCHMARK"
+            },
+            {
+              "config": "M3",
+              "source_e2_config": "M3",
+              "case_id": "pub_03_otrf_esentutl_sam_copy",
+              "case_role": "POSITIVE_CASE",
+              "event_uid": "PUB03_EVAL_02",
+              "final_label": "UNKNOWN",
+              "final_variant_kind": "WRONG_LOGSOURCE_BACKGROUND",
+              "compiled_sigma": "True",
+              "replay_status": "SKIPPED",
+              "ledger_category": "SKIPPED",
+              "reconciled_outcome": "SKIPPED",
+              "stream": "E2_LIVE_BENCHMARK"
+            }
+          ],
+          "executed_at": "2026-12-08T09:57:11.528179"
+        }
+      ]
+    },
+    "pub_08_splunk_rundll32_temp_dll": {
+      "open": {
+        "case_id": "pub_08_splunk_rundll32_temp_dll",
+        "generation_run": {
+          "id": "4cb91167-c1ed-5225-82e7-3629939f8daf",
+          "ticket_id": "55e67657-1862-5ea1-bd4a-5cca0ed2a19a",
+          "mode": "FROZEN_E2_RESEARCH_REPLAY",
+          "status": "SUCCEEDED",
+          "current_stage": "RULE_READY",
+          "research_checkpoint": "e944ef14ed95",
+          "authoritative_case_id": null,
+          "generation_architecture": "task03j_e2_brgdg_v1",
+          "error_code": null,
+          "safe_error_message": null,
+          "started_at": "2026-12-08T09:57:11.584831Z",
+          "completed_at": "2026-12-08T09:57:11.584831Z",
+          "steps": [],
+          "evidence_snapshot": null,
+          "detection_specification": null,
+          "ticket_business_id": null,
+          "ticket_title": null,
+          "rule_id": null,
+          "logical_rule_id": null,
+          "rule_yaml": null,
+          "llm_provenance_status": "NOT_RECORDED",
+          "llm_provenance": null,
+          "evidence_lineage_status": "NOT_RECORDED",
+          "evidence_lineage": null,
+          "graph_triple_lineage": null
+        },
+        "rule": {
+          "id": "64378f28-7643-56e0-8733-1eb3b5a57cfc",
+          "logical_rule_id": "LR-E2-M3-PUB_08_SPLUNK_RUNDLL32_TEMP_DLL",
+          "version": 1,
+          "title": "Rundll32 Executing DLL from User Temp Directory",
+          "level": "informational",
+          "status": "ACTIVE",
+          "artifact_sha256": "f0a0696b2f305d120ad21b46f766411e65a92350198260350d7b0c45f62528c3",
+          "authoritative_case_id": null,
+          "created_at": "2026-12-08T09:57:11.597832Z",
+          "generation_run_id": "4cb91167-c1ed-5225-82e7-3629939f8daf",
+          "ticket_id": null,
+          "ticket_business_id": null,
+          "last_validation_score": null,
+          "last_validation_status": null
+        }
+      },
+      "research_trace": {
+        "trace_version": "1.0.0",
+        "generation_run_id": "4cb91167-c1ed-5225-82e7-3629939f8daf",
+        "ticket_id": "E2-M3-PUB_08_SPLUNK_RUNDLL32_TEMP_DLL",
+        "mode": "FROZEN_E2_RESEARCH_REPLAY",
+        "generation_architecture": "task03j_e2_brgdg_v1",
+        "generation_run_status": "SUCCEEDED",
+        "created_at": "2026-12-08T09:57:11.584831",
+        "st1": {
+          "quality_gate_result": {
+            "status": "PASS",
+            "logsource_category": null,
+            "behavioral_requirements": [
+              {
+                "requirement_id": "REQ_01",
+                "role": "ACTOR",
+                "source_text_span": "rundll32.exe",
+                "observed_evidence_refs": [
+                  "obs-pub08_gen_01"
+                ],
+                "expected_telemetry_semantics": "process_creation:Image:endswith_or_contains:rundll32.exe",
+                "modality": "GLOBAL_REQUIRED",
+                "uncertainty_status": "EXPLICIT",
+                "explanation_and_limitations": "Entailed by authorized observation facts.",
+                "alternative_group_id": null
+              },
+              {
+                "requirement_id": "REQ_02",
+                "role": "TARGET",
+                "source_text_span": ".dll",
+                "observed_evidence_refs": [
+                  "obs-pub08_gen_01"
+                ],
+                "expected_telemetry_semantics": "process_creation:commandline:contains:.dll",
+                "modality": "GLOBAL_REQUIRED",
+                "uncertainty_status": "EXPLICIT",
+                "explanation_and_limitations": "Explicit target path/extension/registry artifact entailed in observations.",
+                "alternative_group_id": null
+              }
+            ]
+          },
+          "observable_count": 1,
+          "observable_types": [],
+          "normalized_observable_summaries": [
+            {
+              "type": "",
+              "normalized_value": "",
+              "role": ""
+            }
+          ],
+          "severity": "HIGH"
+        },
+        "st2": {
+          "canonical_entity_ids": [],
+          "attack_technique_ids": [],
+          "query_text": "pub_08_splunk_rundll32_temp_dll",
+          "grounded_reference_count": 0,
+          "enrichment_status": "SUCCESS"
+        },
+        "retrieval": {
+          "retrieval_status": "SUCCESS",
+          "retrieved_count": 14,
+          "top_evidence_ids": [],
+          "evidence_items": []
+        },
+        "knowledge_graph": {
+          "kg_execution_status": "KG_AUGMENTED",
+          "seed_ids": [],
+          "candidate_node_ids": [],
+          "discovered_evidence_ids": [],
+          "path_count": 2,
+          "edge_count": 2,
+          "bounded_hop_depth": 2,
+          "path_explanations": [],
+          "traversed_edges": [
+            {
+              "source_node": "seed:pub_08_splunk_rundll32_temp_dll",
+              "relation": "KG_ANALYTIC",
+              "target_node": "analytic:AN1095"
+            },
+            {
+              "source_node": "seed:pub_08_splunk_rundll32_temp_dll",
+              "relation": "KG_ANALYTIC",
+              "target_node": "analytic:AN0012"
+            }
+          ],
+          "prospective_quarantine_status": null,
+          "prospective_evaluation_eligible": null,
+          "blocked_stats": {}
+        },
+        "fusion": {
+          "fusion_status": "SUCCESS",
+          "bundle_id": "e2_m3_pub_08_splunk_rundll32_temp_dll",
+          "bundle_hash": null,
+          "supporting_evidence_ids": [],
+          "secondary_evidence_ids": [],
+          "conflict_information": null,
+          "candidate_count": 2,
+          "selected_evidence_count": 0,
+          "provenance_summaries": [],
+          "selected_evidence_ids_by_origin": null,
+          "excluded_candidates": [],
+          "graph_context_selected_triples": []
+        },
+        "grounding": {
+          "grounding_status": "GROUNDED",
+          "required_fields": [
+            "CommandLine",
+            "Image"
+          ],
+          "required_log_sources": [
+            "unknown"
+          ]
+        },
+        "context": {
+          "context_status": "SUCCESS",
+          "evidence_bundle_id": null,
+          "included_evidence_ids": [],
+          "selected_evidence_ids": [],
+          "context_selected_evidence_ids": [],
+          "prompt_injected_evidence_ids": [],
+          "kg_triples_injected_count": null,
+          "kg_prompt_injection_status": "KG_PROMPT_INJECTION_NOT_RECORDED",
+          "context_fingerprint": null,
+          "context_object_sha256": null,
+          "prompt_serialized_sha256": "01998c3c93bcd6d4bfee849aef738da6e44315d752d3170eb9c133100682a1ae",
+          "prompt_text_sha256": "01998c3c93bcd6d4bfee849aef738da6e44315d752d3170eb9c133100682a1ae",
+          "token_budget_estimate": null,
+          "included_attack_techniques": [],
+          "required_fields": [
+            "CommandLine",
+            "Image"
+          ],
+          "required_log_sources": [
+            "unknown"
+          ],
+          "platforms": [],
+          "evidence_item_count": 0,
+          "bounded_token_estimate": "NOT_AVAILABLE",
+          "context_truncation_diagnostics": {},
+          "context_budget": {},
+          "context_evidence_items": [],
+          "included_evidence_ids_by_origin": null,
+          "included_graph_triples": [],
+          "excluded_evidence_items": [],
+          "excluded_graph_items": []
+        },
+        "llm_draft": {
+          "draft_status": "SUCCESS",
+          "provider_class": "FrozenE2OllamaReplay",
+          "provider_mode": "FROZEN_E2_RESEARCH_REPLAY",
+          "model_identifier": "gpt-oss:20b",
+          "draft_generated": true,
+          "draft_title": null,
+          "draft_sha256": null,
+          "context_fingerprint": null,
+          "prompt_serialized_sha256": null,
+          "prompt_text_sha256": null,
+          "system_prompt_sha256": null,
+          "user_prompt_sha256": null,
+          "prompt_capture_status": "NOT_RECORDED",
+          "system_prompt_char_count": null,
+          "user_prompt_char_count": null,
+          "persisted_system_prompt_text": null,
+          "persisted_user_prompt_text": null,
+          "prompt_injected_evidence_ids": [],
+          "prompt_evidence_body_included_ids": [],
+          "draft_artifact_type": "PARSED_NORMALIZED_SPECIFICATION_DRAFT",
+          "raw_provider_response_captured": false,
+          "draft_schema_version": "1.0",
+          "draft_evidence_ids": [],
+          "draft_attack_technique_ids": [],
+          "draft": null,
+          "ui_derived_concise_objective": null,
+          "objective_summary_origin": "UI_DERIVED_SUMMARY_NOT_LLM_OUTPUT",
+          "draft_condition_grounding": [],
+          "validation_status": null,
+          "verified_spec_id": null,
+          "provider_telemetry_status": "NOT_RECORDED",
+          "invocation_id": null,
+          "provider_trusted_external": false,
+          "provider_identity_source": "HISTORICAL_LEGACY_METADATA_UNVERIFIED",
+          "provider_identity_verification": "HISTORICAL_UNVERIFIED",
+          "execution_origin": null,
+          "transport_kind": null,
+          "endpoint_classification": null,
+          "effective_endpoint": null,
+          "vendor_execution_provenance": null,
+          "scientific_eligibility": null,
+          "requested_model": null,
+          "runtime_model": null,
+          "execution_status": null,
+          "external_execution_verified": null,
+          "fingerprint_scope": null,
+          "request_fingerprint_sha256": null,
+          "provider_request_id": null,
+          "attempt_count": null,
+          "transport_dispatch_count": null,
+          "transport_response_count": null,
+          "actual_external_dispatch_count": null,
+          "external_response_count": null,
+          "http_status": null,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "sanitized_error_code": null,
+          "sanitized_error_message": null,
+          "provider_telemetry": null,
+          "citation_status": null,
+          "cited_evidence_ids_by_origin": null,
+          "unknown_cited_evidence_ids": [],
+          "prompt_exposure_verification": null
+        },
+        "validation": {
+          "validation_status": "VERIFIED",
+          "confidence": 1.0,
+          "validation_issue_count": 0,
+          "public_validation_reasons": [],
+          "field_decisions": [],
+          "allowed_schema": {},
+          "applied_constraints": [],
+          "failure_category": null,
+          "sigma_compilation_blocked": false,
+          "verified_specification": {
+            "id": "d1d5e5a0-9d4a-5409-9175-11d37bc12a37",
+            "title": "Rundll32 Executing DLL from User Temp Directory",
+            "validation_status": "VERIFIED",
+            "validated_confidence": 1.0,
+            "attack_techniques": [],
+            "log_source": {
+              "category": "process_creation",
+              "product": "windows"
+            },
+            "selection_conditions": [
+              {
+                "selection_id": "can_6e14813104",
+                "field": "CommandLine",
+                "operator": "contains",
+                "value": ".dll",
+                "evidence_ids": [
+                  "obs-pub08_gen_01",
+                  "entity:attack_technique:T1218.011"
+                ]
+              },
+              {
+                "selection_id": "can_c146a4d727",
+                "field": "Image",
+                "operator": "endswith",
+                "value": "\\rundll32.exe",
+                "evidence_ids": [
+                  "obs-pub08_gen_01",
+                  "entity:attack_technique:T1218.011"
+                ]
+              }
+            ],
+            "filters": [],
+            "condition": "can_6e14813104 and can_c146a4d727",
+            "spec_hash": "758de30b57a0d3cb440355ff36505db8ae728923a324bcc9b9ccd3433eb69c47"
+          },
+          "verified_spec_id": "d1d5e5a0-9d4a-5409-9175-11d37bc12a37",
+          "claim_attribution_result": null
+        },
+        "revision": {
+          "revision_status": "REVISION_NOT_RECORDED",
+          "policy": null,
+          "revision_session_id": null,
+          "original_draft_id": null,
+          "original_draft_sha256": null,
+          "final_draft_sha256": null,
+          "attempt_count": 0,
+          "stop_reason": null,
+          "final_status": null,
+          "attempts": []
+        },
+        "sigma": {
+          "rule_id": "64378f28-7643-56e0-8733-1eb3b5a57cfc",
+          "logical_rule_id": "LR-E2-M3-PUB_08_SPLUNK_RUNDLL32_TEMP_DLL",
+          "version": 1,
+          "status": "ACTIVE",
+          "sigma_title": "Rundll32 Executing DLL from User Temp Directory",
+          "sigma_level": "informational",
+          "sigma_logsource": null,
+          "rule_artifact_path": "docs/research_refinement/task03j_e2_closure_runs/e944ef14ed95/checkpoints/pub_08_splunk_rundll32_temp_dll__M3.json"
+        },
+        "conformance": {
+          "external_validation_status": "CONFORMANCE_VERIFIED",
+          "parser_status": "PASS",
+          "schema_status": "PASS",
+          "error_count": 0,
+          "warning_count": 0
+        },
+        "failure": null,
+        "evidence_lineage_status": "NOT_RECORDED",
+        "evidence_lineage": null,
+        "graph_triple_lineage": null
+      },
+      "evaluation_runs": [
+        {
+          "id": "9770a5cc-3cce-5d6b-9c4f-7d97bac6620e",
+          "rule_id": "64378f28-7643-56e0-8733-1eb3b5a57cfc",
+          "evaluation_status": "EVALUATED",
+          "ground_truth_status": "AVAILABLE",
+          "benchmark_type": "FROZEN_E2_SIED_V1",
+          "leakage_status": "VERIFIED_NO_LEAKAGE",
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "false_positive_rate": null,
+          "evidence_card_json": {
+            "case_id": "pub_08_splunk_rundll32_temp_dll",
+            "provisional_alignment": "PARTIAL",
+            "provisional_scope": "OVERLY_BROAD",
+            "semantic_acceptance_status": "PENDING_RESEARCHER_REVIEW",
+            "limitations": [
+              "13/15 valid Sigma compilation does not imply 13/15 full semantic completeness (provisional core alignment: 6/15; provisional full completeness: 3/15, pending researcher review).",
+              "12 BOTH predicates reflect corroborating provenance rather than independently proven GRAPH_ONLY detection gains (0 GRAPH_ONLY compiled).",
+              "Frozen E2 research replay projects persisted gpt-oss:20b responses (0 live LLM calls)."
+            ]
+          },
+          "evaluated_at": "2026-12-08T09:57:11.601831"
+        }
+      ],
+      "replay_runs": [
+        {
+          "id": "b3131aca-add5-5e8a-8dc6-f9ee07939b28",
+          "rule_id": "64378f28-7643-56e0-8733-1eb3b5a57cfc",
+          "replay_status": "PASS",
+          "telemetry_source": "FINAL01_285_EVENT_LEDGER.csv",
+          "events_evaluated": 1,
+          "match_count": 1,
+          "execution_error_count": 0,
+          "raw_matches": [
+            {
+              "config": "M3",
+              "source_e2_config": "M3",
+              "case_id": "pub_08_splunk_rundll32_temp_dll",
+              "case_role": "POSITIVE_CASE",
+              "event_uid": "PUB08_EVAL_01",
+              "final_label": "ATTACK",
+              "final_variant_kind": "UNSEEN_POSITIVE_VARIANT",
+              "compiled_sigma": "True",
+              "replay_status": "MATCH",
+              "ledger_category": "EVALUATED",
+              "reconciled_outcome": "TP",
+              "stream": "E2_LIVE_BENCHMARK"
+            }
+          ],
+          "executed_at": "2026-12-08T09:57:11.600831"
+        }
+      ]
+    },
+    "syn_08_insufficient_evidence_ctrl": {
+      "open": {
+        "case_id": "syn_08_insufficient_evidence_ctrl",
+        "generation_run": {
+          "id": "d64e1d3b-5b0e-5e44-b47b-32fb1d644880",
+          "ticket_id": "15651cc1-6d69-5f0d-ab13-add548bde453",
+          "mode": "FROZEN_E2_RESEARCH_REPLAY",
+          "status": "ABSTAINED",
+          "current_stage": "ABSTAINED",
+          "research_checkpoint": "e944ef14ed95",
+          "authoritative_case_id": null,
+          "generation_architecture": "task03j_e2_brgdg_v1",
+          "error_code": null,
+          "safe_error_message": null,
+          "started_at": "2026-12-08T09:57:11.650872Z",
+          "completed_at": "2026-12-08T09:57:11.650872Z",
+          "steps": [],
+          "evidence_snapshot": null,
+          "detection_specification": null,
+          "ticket_business_id": null,
+          "ticket_title": null,
+          "rule_id": null,
+          "logical_rule_id": null,
+          "rule_yaml": null,
+          "llm_provenance_status": "NOT_RECORDED",
+          "llm_provenance": null,
+          "evidence_lineage_status": "NOT_RECORDED",
+          "evidence_lineage": null,
+          "graph_triple_lineage": null
+        },
+        "rule": null
+      },
+      "research_trace": {
+        "trace_version": "1.0.0",
+        "generation_run_id": "d64e1d3b-5b0e-5e44-b47b-32fb1d644880",
+        "ticket_id": "E2-M3-SYN_08_INSUFFICIENT_EVIDENCE_CTRL",
+        "mode": "FROZEN_E2_RESEARCH_REPLAY",
+        "generation_architecture": "task03j_e2_brgdg_v1",
+        "generation_run_status": "ABSTAINED",
+        "created_at": "2026-12-08T09:57:11.650872",
+        "st1": {
+          "quality_gate_result": {
+            "status": "WARN",
+            "logsource_category": null,
+            "behavioral_requirements": [
+              {
+                "requirement_id": "REQ_01",
+                "role": "TELEMETRY_CONSTRAINT",
+                "source_text_span": "Generic user report of slow workstation performance",
+                "observed_evidence_refs": [],
+                "expected_telemetry_semantics": "UNMATCHED_INCIDENT_CLAUSE",
+                "modality": "UNRESOLVED",
+                "uncertainty_status": "UNCERTAIN",
+                "explanation_and_limitations": "Substantive incident clause not captured by deterministic lexical/telemetry extractors.",
+                "alternative_group_id": null
+              },
+              {
+                "requirement_id": "REQ_02",
+                "role": "TELEMETRY_CONSTRAINT",
+                "source_text_span": "zero observed telemetry or indicators",
+                "observed_evidence_refs": [],
+                "expected_telemetry_semantics": "UNMATCHED_INCIDENT_CLAUSE",
+                "modality": "UNRESOLVED",
+                "uncertainty_status": "UNCERTAIN",
+                "explanation_and_limitations": "Substantive incident clause not captured by deterministic lexical/telemetry extractors.",
+                "alternative_group_id": null
+              }
+            ]
+          },
+          "observable_count": 0,
+          "observable_types": [],
+          "normalized_observable_summaries": [],
+          "severity": "LOW"
+        },
+        "st2": {
+          "canonical_entity_ids": [],
+          "attack_technique_ids": [],
+          "query_text": "syn_08_insufficient_evidence_ctrl",
+          "grounded_reference_count": 0,
+          "enrichment_status": "SUCCESS"
+        },
+        "retrieval": {
+          "retrieval_status": "SUCCESS",
+          "retrieved_count": 12,
+          "top_evidence_ids": [],
+          "evidence_items": []
+        },
+        "knowledge_graph": {
+          "kg_execution_status": "NO_GRAPH_PATHS",
+          "seed_ids": [],
+          "candidate_node_ids": [],
+          "discovered_evidence_ids": [],
+          "path_count": 0,
+          "edge_count": 0,
+          "bounded_hop_depth": 0,
+          "path_explanations": [],
+          "traversed_edges": [],
+          "prospective_quarantine_status": null,
+          "prospective_evaluation_eligible": null,
+          "blocked_stats": {}
+        },
+        "fusion": {
+          "fusion_status": "SUCCESS",
+          "bundle_id": "e2_m3_syn_08_insufficient_evidence_ctrl",
+          "bundle_hash": null,
+          "supporting_evidence_ids": [],
+          "secondary_evidence_ids": [],
+          "conflict_information": null,
+          "candidate_count": 0,
+          "selected_evidence_count": 0,
+          "provenance_summaries": [],
+          "selected_evidence_ids_by_origin": null,
+          "excluded_candidates": [],
+          "graph_context_selected_triples": []
+        },
+        "grounding": {
+          "grounding_status": "NOT_AVAILABLE",
+          "required_fields": [],
+          "required_log_sources": [
+            "unknown"
+          ]
+        },
+        "context": {
+          "context_status": "SUCCESS",
+          "evidence_bundle_id": null,
+          "included_evidence_ids": [],
+          "selected_evidence_ids": [],
+          "context_selected_evidence_ids": [],
+          "prompt_injected_evidence_ids": [],
+          "kg_triples_injected_count": null,
+          "kg_prompt_injection_status": "KG_PROMPT_INJECTION_NOT_RECORDED",
+          "context_fingerprint": null,
+          "context_object_sha256": null,
+          "prompt_serialized_sha256": "a59219954b337e97a242469becf2a29ba62550da142d52493b3ad1fb759b59b2",
+          "prompt_text_sha256": "a59219954b337e97a242469becf2a29ba62550da142d52493b3ad1fb759b59b2",
+          "token_budget_estimate": null,
+          "included_attack_techniques": [],
+          "required_fields": [],
+          "required_log_sources": [
+            "unknown"
+          ],
+          "platforms": [],
+          "evidence_item_count": 0,
+          "bounded_token_estimate": "NOT_AVAILABLE",
+          "context_truncation_diagnostics": {},
+          "context_budget": {},
+          "context_evidence_items": [],
+          "included_evidence_ids_by_origin": null,
+          "included_graph_triples": [],
+          "excluded_evidence_items": [],
+          "excluded_graph_items": []
+        },
+        "llm_draft": {
+          "draft_status": "NOT_AVAILABLE",
+          "provider_class": "FrozenE2OllamaReplay",
+          "provider_mode": "FROZEN_E2_RESEARCH_REPLAY",
+          "model_identifier": null,
+          "draft_generated": false,
+          "draft_title": null,
+          "draft_sha256": null,
+          "context_fingerprint": null,
+          "prompt_serialized_sha256": null,
+          "prompt_text_sha256": null,
+          "system_prompt_sha256": null,
+          "user_prompt_sha256": null,
+          "prompt_capture_status": "NOT_RECORDED",
+          "system_prompt_char_count": null,
+          "user_prompt_char_count": null,
+          "persisted_system_prompt_text": null,
+          "persisted_user_prompt_text": null,
+          "prompt_injected_evidence_ids": [],
+          "prompt_evidence_body_included_ids": [],
+          "draft_artifact_type": "PARSED_NORMALIZED_SPECIFICATION_DRAFT",
+          "raw_provider_response_captured": false,
+          "draft_schema_version": "1.0",
+          "draft_evidence_ids": [],
+          "draft_attack_technique_ids": [],
+          "draft": null,
+          "ui_derived_concise_objective": null,
+          "objective_summary_origin": "UI_DERIVED_SUMMARY_NOT_LLM_OUTPUT",
+          "draft_condition_grounding": [],
+          "validation_status": null,
+          "verified_spec_id": null,
+          "provider_telemetry_status": "NOT_RECORDED",
+          "invocation_id": null,
+          "provider_trusted_external": false,
+          "provider_identity_source": "HISTORICAL_LEGACY_METADATA_UNVERIFIED",
+          "provider_identity_verification": "HISTORICAL_UNVERIFIED",
+          "execution_origin": null,
+          "transport_kind": null,
+          "endpoint_classification": null,
+          "effective_endpoint": null,
+          "vendor_execution_provenance": null,
+          "scientific_eligibility": null,
+          "requested_model": null,
+          "runtime_model": null,
+          "execution_status": null,
+          "external_execution_verified": null,
+          "fingerprint_scope": null,
+          "request_fingerprint_sha256": null,
+          "provider_request_id": null,
+          "attempt_count": null,
+          "transport_dispatch_count": null,
+          "transport_response_count": null,
+          "actual_external_dispatch_count": null,
+          "external_response_count": null,
+          "http_status": null,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "sanitized_error_code": null,
+          "sanitized_error_message": null,
+          "provider_telemetry": null,
+          "citation_status": null,
+          "cited_evidence_ids_by_origin": null,
+          "unknown_cited_evidence_ids": [],
+          "prompt_exposure_verification": null
+        },
+        "validation": {
+          "validation_status": "ABSTAINED",
+          "confidence": null,
+          "validation_issue_count": 0,
+          "public_validation_reasons": [],
+          "field_decisions": [],
+          "allowed_schema": {},
+          "applied_constraints": [],
+          "failure_category": null,
+          "sigma_compilation_blocked": true,
+          "verified_specification": null,
+          "verified_spec_id": null,
+          "claim_attribution_result": null
+        },
+        "revision": {
+          "revision_status": "REVISION_NOT_RECORDED",
+          "policy": null,
+          "revision_session_id": null,
+          "original_draft_id": null,
+          "original_draft_sha256": null,
+          "final_draft_sha256": null,
+          "attempt_count": 0,
+          "stop_reason": null,
+          "final_status": null,
+          "attempts": []
+        },
+        "sigma": {
+          "rule_id": null,
+          "logical_rule_id": null,
+          "version": null,
+          "status": null,
+          "sigma_title": null,
+          "sigma_level": null,
+          "sigma_logsource": null,
+          "rule_artifact_path": null
+        },
+        "conformance": {
+          "external_validation_status": "NOT_AVAILABLE",
+          "parser_status": "NOT_AVAILABLE",
+          "schema_status": "NOT_AVAILABLE",
+          "error_count": 0,
+          "warning_count": 0
+        },
+        "failure": null,
+        "evidence_lineage_status": "NOT_RECORDED",
+        "evidence_lineage": null,
+        "graph_triple_lineage": null
+      },
+      "evaluation_runs": null,
+      "replay_runs": null
+    }
+  }
+}

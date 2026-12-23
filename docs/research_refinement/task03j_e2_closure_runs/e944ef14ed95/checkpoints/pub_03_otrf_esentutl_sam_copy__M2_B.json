@@ -1,0 +1,103 @@
+{
+  "manifest_sha256": "e944ef14ed95d5ad160bedc54444bbaa3ec0d194d227cfe9314616328dc71127",
+  "methodology_version": "task03j_e2_brgdg_v1",
+  "case_id": "pub_03_otrf_esentutl_sam_copy",
+  "config": "M2_B",
+  "batch_id": "batch_02",
+  "request_sha256": "1586c6096cc51dd8fa859769c7d3e4348bcc0918f821aa606310df20f6dacfc4",
+  "canonical_registry_sha256": "b555f11ec575709d7492cbb38824cd402dc6cafa7e858d985e36ab8aecfea98c",
+  "alias_map_sha256": "011b126c320d2bf0d1bff896a444daf2cafd77705c8fe1e384c470a4c90b29f9",
+  "requirement_bundle_sha256": "66de0a71e8b0d1c7a8662a727a99970e6c582a05cdf8039b07ab65ed4d322444",
+  "response_sha256": "0cc37f87f0f5021b7673cca1f47bddb82b2ec8f378752529d82c9b10dc1c9033",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "terminal_outcome": "BEHAVIORAL_REJECTION",
+  "result": {
+    "methodology_version": "task03j_e2_brgdg_v1",
+    "overall_status": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "terminal_outcome": "BEHAVIORAL_REJECTION",
+    "failure_category": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_e2_brgdg_v1",
+      "c0_accepted": true,
+      "verified_structural_coverage": false,
+      "verified_evidence_support": false,
+      "original_incident_coverage": "PARTIAL_REDUCED_SCOPE",
+      "generated_objective_consistency": "UNRESOLVED_OR_OVERCLAIM_DETECTED",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_PENDING_REVIEW",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01"
+      ],
+      "parent_path_only_requirement_ids": [],
+      "unresolved_model_requirement_ids": [],
+      "resolved_reference_ids": [
+        "relationship--4faa4943-e54e-420d-a391-350ef629e766"
+      ],
+      "violations": [
+        "OBJECTIVE_OVERCLAIM:['/y']"
+      ],
+      "scope_diagnostics": [
+        "OBJECTIVE_CLAIMS_UNSELECTED_OR_PARTIAL_FLAG"
+      ]
+    },
+    "sigma_yaml": null,
+    "final_spec_dict": {
+      "ticket_id": "pub_03_otrf_esentutl_sam_copy",
+      "evidence_bundle_id": "task03je2_pub_03_otrf_esentutl_sam_copy",
+      "title": "Esentutl VSS SAM Hive Copy",
+      "detection_objective": "Detect execution of esentutl.exe with command line containing /d or /y",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "beh_b073e5caed1a",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\esentutl.exe",
+          "evidence_ids": [
+            "obs-pub03_gen_01",
+            "relationship--4faa4943-e54e-420d-a391-350ef629e766"
+          ]
+        },
+        {
+          "selection_id": "beh_789468f33f25",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/d",
+          "evidence_ids": [
+            "obs-pub03_gen_01",
+            "relationship--7e26e90e-79b1-45ab-94dd-ea7b35cffbf8"
+          ]
+        }
+      ],
+      "condition": "(beh_b073e5caed1a and beh_789468f33f25)",
+      "evidence_ids": [
+        "obs-pub03_gen_01",
+        "relationship--4faa4943-e54e-420d-a391-350ef629e766",
+        "relationship--7e26e90e-79b1-45ab-94dd-ea7b35cffbf8"
+      ],
+      "validated_confidence": 0.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ]
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [
+      "OBJECTIVE_OVERCLAIM:['/y']"
+    ],
+    "generated_objective": "Detect execution of esentutl.exe with command line containing /d or /y"
+  }
+}

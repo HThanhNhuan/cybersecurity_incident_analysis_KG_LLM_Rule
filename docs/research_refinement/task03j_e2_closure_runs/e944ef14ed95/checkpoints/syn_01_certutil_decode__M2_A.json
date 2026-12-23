@@ -1,0 +1,340 @@
+{
+  "manifest_sha256": "e944ef14ed95d5ad160bedc54444bbaa3ec0d194d227cfe9314616328dc71127",
+  "methodology_version": "task03j_e2_brgdg_v1",
+  "case_id": "syn_01_certutil_decode",
+  "config": "M2_A",
+  "batch_id": "batch_03",
+  "request_sha256": "01ed21b8460836243b31484eda261f1e3d44400e85dcd980473c8c124482336d",
+  "canonical_registry_sha256": "579356af718640d327a61bd6f35241dac1ce13536d5ae0a67c8c0f9e164ba07e",
+  "alias_map_sha256": "7f490461796cba57e99de52f20247e0e44c3488d5107460aa8f7699d4e00d40f",
+  "requirement_bundle_sha256": "2d570c1888f9d51f5e5aeb21ffc1c03c64bc9fd3f880c472fd6e897f37e6adb4",
+  "response_sha256": "c343e57fdb684c656cfab14c2f762e9cf8cf0cb6c7a9d3b3ed95487f16db03a1",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "terminal_outcome": "COMPILED_PARTIAL_SCOPE",
+  "result": {
+    "methodology_version": "task03j_e2_brgdg_v1",
+    "overall_status": "SUCCEEDED",
+    "terminal_outcome": "COMPILED_PARTIAL_SCOPE",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_e2_brgdg_v1",
+      "c0_accepted": true,
+      "verified_structural_coverage": true,
+      "verified_evidence_support": true,
+      "original_incident_coverage": "PARTIAL_REDUCED_SCOPE",
+      "generated_objective_consistency": "CONSISTENT",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_VERIFIED_REDUCED_SCOPE",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01",
+        "REQ_02"
+      ],
+      "parent_path_only_requirement_ids": [],
+      "unresolved_model_requirement_ids": [],
+      "resolved_reference_ids": [
+        "analytic:AN0767",
+        "relationship--06f8a778-eebf-4d73-86d3-6ebdbf94ce46",
+        "relationship--0f5462cb-ac39-49d1-848e-aefaaab321e3",
+        "relationship--566d783a-2d86-4b9a-8ca0-5013de5f7fb4",
+        "relationship--5918cee6-c2f1-41be-ab96-36f3d17e5293",
+        "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+        "relationship--94f5837a-6e62-4402-ad2e-b7ef7f3c60d9",
+        "relationship--a53879ca-2185-42ea-84de-823878fb871d",
+        "relationship--a6ddb76d-4317-4cfd-9e1d-57d8a0c5fb21",
+        "relationship--d7702458-8b9d-49e8-a494-b5d87681f2c5",
+        "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b",
+        "relationship--fa22812f-01a4-420a-be11-7cb5822026e5"
+      ],
+      "violations": [],
+      "scope_diagnostics": []
+    },
+    "sigma_yaml": "title: Certutil Base64 Payload Decoding\nid: 101b9d7a-7524-5797-a789-63ddebc64b64\nstatus: experimental\ndescription: Detect process creation events where certutil.exe is executed with a\n  command line containing '-decode'.\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  can_343e1f5752:\n    CommandLine|contains: -decode\n  can_6c5dfd8356:\n    Image|endswith: \\certutil.exe\n  can_ba84be8d6f:\n    CommandLine|contains: -decode\n  can_bc8778696e:\n    Image|endswith: \\certutil.exe\n  condition: (can_343e1f5752 and can_6c5dfd8356) or (can_ba84be8d6f and can_bc8778696e)\nlevel: informational\n",
+    "final_spec_dict": {
+      "ticket_id": "syn_01_certutil_decode",
+      "evidence_bundle_id": "task03je2_syn_01_certutil_decode",
+      "title": "Certutil Base64 Payload Decoding",
+      "detection_objective": "Detect process creation events where certutil.exe is executed with a command line containing '-decode'.",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "can_343e1f5752",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-decode",
+          "evidence_ids": [
+            "obs-syn01_gen_01",
+            "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17"
+          ]
+        },
+        {
+          "selection_id": "can_6c5dfd8356",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\certutil.exe",
+          "evidence_ids": [
+            "obs-syn01_gen_01",
+            "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17"
+          ]
+        },
+        {
+          "selection_id": "can_ba84be8d6f",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-decode",
+          "evidence_ids": [
+            "obs-syn01_gen_02",
+            "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17"
+          ]
+        },
+        {
+          "selection_id": "can_bc8778696e",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\certutil.exe",
+          "evidence_ids": [
+            "obs-syn01_gen_02",
+            "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17"
+          ]
+        }
+      ],
+      "condition": "(can_343e1f5752 and can_6c5dfd8356) or (can_ba84be8d6f and can_bc8778696e)",
+      "evidence_ids": [
+        "obs-syn01_gen_01",
+        "obs-syn01_gen_02",
+        "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17"
+      ],
+      "validated_confidence": 1.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ],
+      "validation_status": "VERIFIED"
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [],
+    "generated_objective": "Detect process creation events where certutil.exe is executed with a command line containing '-decode'.",
+    "replay": {
+      "sied_v1_metrics": {
+        "total_events": 6,
+        "evaluated_events": 5,
+        "evaluation_coverage": 0.8333333333333334,
+        "status_counts": {
+          "ERROR": 0,
+          "INDETERMINATE": 0,
+          "MATCH": 3,
+          "NO_MATCH": 2,
+          "SKIPPED": 1
+        },
+        "ground_truth_counts": {
+          "ATTACK": 3,
+          "BENIGN": 2,
+          "UNKNOWN": 1
+        },
+        "confusion_matrix": {
+          "tp": 3,
+          "fp": 0,
+          "tn": 2,
+          "fn": 0
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "false_positive_rate": 0.0,
+          "specificity": 1.0,
+          "accuracy": 1.0,
+          "support_attack": 3,
+          "support_benign": 2,
+          "evaluated_event_count": 5,
+          "skipped_event_count": 1,
+          "errored_event_count": 0,
+          "unknown_label_count": 1
+        },
+        "accounting": {
+          "skipped_events": 1,
+          "indeterminate_events": 0,
+          "errored_events": 0,
+          "unknown_label_events": 1,
+          "determinate_unknown_events": 0
+        },
+        "evaluation_scope": "SPECIFICATION_LEVEL_CONTROLLED_REPLAY",
+        "exact_repeat_recall": "1/1",
+        "unseen_variant_recall": "2/2"
+      },
+      "sied_v1_traces": [
+        {
+          "event_id": "SYN01_EVAL_01",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_343e1f5752",
+            "can_6c5dfd8356",
+            "can_ba84be8d6f",
+            "can_bc8778696e"
+          ],
+          "ground_truth_label": "attack"
+        },
+        {
+          "event_id": "SYN01_EVAL_02",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_343e1f5752",
+            "can_6c5dfd8356",
+            "can_ba84be8d6f",
+            "can_bc8778696e"
+          ],
+          "ground_truth_label": "attack"
+        },
+        {
+          "event_id": "SYN01_EVAL_03",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_343e1f5752",
+            "can_6c5dfd8356",
+            "can_ba84be8d6f",
+            "can_bc8778696e"
+          ],
+          "ground_truth_label": "attack"
+        },
+        {
+          "event_id": "SYN01_EVAL_04",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_6c5dfd8356",
+            "can_bc8778696e"
+          ],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "SYN01_EVAL_05",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "SYN01_EVAL_06",
+          "status": "SKIPPED",
+          "reason": "LOGSOURCE_INCOMPATIBLE",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "unknown"
+        }
+      ],
+      "benign_robustness_metrics": {
+        "total_events": 4,
+        "evaluated_events": 4,
+        "evaluation_coverage": 1.0,
+        "status_counts": {
+          "ERROR": 0,
+          "INDETERMINATE": 0,
+          "MATCH": 1,
+          "NO_MATCH": 3,
+          "SKIPPED": 0
+        },
+        "ground_truth_counts": {
+          "ATTACK": 0,
+          "BENIGN": 4,
+          "UNKNOWN": 0
+        },
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 3,
+          "fn": 0
+        },
+        "metrics": {
+          "precision": 0.0,
+          "recall": null,
+          "f1_score": null,
+          "false_positive_rate": 0.25,
+          "specificity": 0.75,
+          "accuracy": 0.75,
+          "support_attack": 0,
+          "support_benign": 4,
+          "evaluated_event_count": 4,
+          "skipped_event_count": 0,
+          "errored_event_count": 0,
+          "unknown_label_count": 0
+        },
+        "accounting": {
+          "skipped_events": 0,
+          "indeterminate_events": 0,
+          "errored_events": 0,
+          "unknown_label_events": 0,
+          "determinate_unknown_events": 0
+        },
+        "evaluation_scope": "SPECIFICATION_LEVEL_CONTROLLED_REPLAY"
+      },
+      "benign_robustness_traces": [
+        {
+          "event_id": "t03_ben_syn01_01",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_6c5dfd8356",
+            "can_bc8778696e"
+          ],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "t03_ben_syn01_02",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_6c5dfd8356",
+            "can_bc8778696e"
+          ],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "t03_ben_syn01_03",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_6c5dfd8356",
+            "can_bc8778696e"
+          ],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "t03_ben_syn01_04",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_343e1f5752",
+            "can_6c5dfd8356",
+            "can_ba84be8d6f",
+            "can_bc8778696e"
+          ],
+          "ground_truth_label": "benign"
+        }
+      ]
+    }
+  }
+}

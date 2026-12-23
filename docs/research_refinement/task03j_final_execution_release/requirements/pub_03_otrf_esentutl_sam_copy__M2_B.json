@@ -1,0 +1,37 @@
+{
+  "schema_version": "task03j_a_brgdg_v2",
+  "logsource_category": "process_creation",
+  "original_incident_objective": "Observed esentutl.exe copying SAM hive from VSS shadow copy.",
+  "extraction_completeness_status": "PARTIAL_OR_UNCERTAIN",
+  "requirements": [
+    {
+      "requirement_id": "REQ_01",
+      "role": "ACTOR",
+      "source_text_span": "esentutl.exe",
+      "observed_evidence_refs": [
+        "obs-pub03_gen_01"
+      ],
+      "expected_telemetry_semantics": "process_creation:Image:endswith:\\esentutl.exe",
+      "modality": "GLOBAL_REQUIRED",
+      "uncertainty_status": "EXPLICIT",
+      "explanation_and_limitations": "Executable explicitly named in ticket and entailed in observed Image.",
+      "alternative_group_id": null
+    },
+    {
+      "requirement_id": "REQ_02",
+      "role": "ACTION",
+      "source_text_span": "Observed esentutl.exe copying SAM hive from VSS shadow copy.",
+      "observed_evidence_refs": [],
+      "expected_telemetry_semantics": "MISSING_ACTION_OR_TARGET_DIMENSION",
+      "modality": "UNRESOLVED",
+      "uncertainty_status": "UNCERTAIN",
+      "explanation_and_limitations": "Actor-only hints extracted for multi-dimensional objective; action/target semantics unresolved.",
+      "alternative_group_id": null
+    }
+  ],
+  "alternative_groups": [],
+  "unmatched_clauses": [],
+  "extraction_limitations": [
+    "Actor-only deterministic hints extracted; missing explicit ACTION or TARGET requirement."
+  ]
+}

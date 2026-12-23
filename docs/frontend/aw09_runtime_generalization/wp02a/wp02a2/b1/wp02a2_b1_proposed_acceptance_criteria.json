@@ -1,0 +1,63 @@
+{
+  "work_package": "AW09-WP02A.2-B1",
+  "status": "LOCKED_FOR_OFFLINE_IMPLEMENTATION",
+  "mandatory_corrections_applied": [
+    "B0-F01", "B0-F02", "B0-F03", "B0-F04", "B0-F05",
+    "B0-F06", "B0-F07", "B0-F08", "B0-F09", "B0-F10"
+  ],
+  "offline_only": true,
+  "external_llm_calls_permitted": 0,
+  "schema_migrations_permitted": false,
+  "criteria": [
+    {
+      "id": "AC-WP02A2-01",
+      "corrections": ["B0-F05"],
+      "description": "Locked fusion weights (0.40/0.25/0.20/0.15); bottleneck path confidence min(edge.confidence) / max(1, hop) for GRAPH_DISCOVERED and DUAL with shortest-hop -> highest-confidence -> deterministic path-key tie-breaking; no string-arrow hop inference; 0.0 when structured path metadata unavailable; ScoreNormalizer [0,1] clamping verified including all-equal and zero-range cases."
+    },
+    {
+      "id": "AC-WP02A2-02",
+      "corrections": ["B0-F06"],
+      "description": "Keep max_supporting_evidence=10 default with zero KG slot reservation; protect eligible exact_match flat anchors explicitly (including over-cap behavior); unified score competition for remaining slots; record every displacement/exclusion with attributable reason; preserve genuine zero KG contribution."
+    },
+    {
+      "id": "AC-WP02A2-03",
+      "corrections": ["B0-F03", "B0-F07"],
+      "description": "Enforce Stage 5 scenario quarantine (block BENCHMARK_SCENARIO when origin_scenario_id missing/mismatched, block EVALUATION_ONLY & benchmark_ground_truth everywhere, mark prospective_evaluation_eligible=False when quarantine unverified); preserve Stage 6 25-edge combined cap, Stage 7 12-item / 4000-char graph_context cap, and 32000-char total cap enforced against actual escaped/indented prompt projection; reject incomplete/disconnected paths."
+    },
+    {
+      "id": "AC-WP02A2-04",
+      "corrections": ["B0-F08", "B0-F09"],
+      "description": "Implement 6-stage lineage (DISCOVERED->SELECTED->INCLUDED->SERIALIZED->CITED->VERIFIED) with separated evidence-item vs graph-triple ledgers, FLAT_ONLY/KG_ONLY/DUAL_ORIGIN/UNKNOWN_ORIGIN semantics, explicit distinction of NOT_REACHED/FAILED/NOT_APPLICABLE/recorded-0/NOT_RECORDED/NOT_VERIFIABLE/DRAFT_PARSE_REJECTED, separate unknown/invalid citations, independent primary vs repair invocation lineage, and zero synthetic legacy backfill."
+    },
+    {
+      "id": "AC-WP02A2-05",
+      "corrections": ["B0-F02", "B0-F07"],
+      "description": "Strict <UNTRUSTED_SECURITY_DATA> JSON extraction rejecting malformed/ambiguous blocks, duplicate JSON keys, conflicting evidence IDs, and invalid schemas; exact body/triple match against trusted records (no len>=4 heuristic; supports short legitimate observables); offline mocked Gemini/OpenAI envelope verification preserving external_execution_verified=False & actual_external_dispatch_count=0; prompt serialization preserved when later provider/parse failure occurs; separate Unicode chars, UTF-8 bytes, heuristic tokens, and vendor usage."
+    },
+    {
+      "id": "AC-WP02A2-06",
+      "corrections": ["B0-F01", "B0-F09"],
+      "description": "Evidence-level B0-F01 verification attribution without altering C1-C10 semantics: promote evidence ID only when spec==VERIFIED, relevant claim==ACCEPTED, serialized/traceable, validator evidence-level record supports claim, and grounding holds; return NOT_VERIFIABLE/UNTRACEABLE otherwise; keep graph-triple CITED/VERIFIED as NOT_APPLICABLE/NOT_VERIFIABLE without manufacturing triple-level citations; mixed-citation negative control passes."
+    },
+    {
+      "id": "AC-WP02A2-07",
+      "corrections": ["B0-F04"],
+      "description": "Strict paired treatment purity: prompt-facing projection excludes arm labels, lineage counters, exclusion diagnostics, run IDs, timestamps, scores, and origin tags; byte-identical serialized prompt when prompt-facing content is equal; preserve assigned arm independently of observed KG contribution; verify KG->FLAT, FLAT->KG, repeated, and concurrent isolation without mutating shared retrieval/graph singletons."
+    },
+    {
+      "id": "AC-WP02A2-08",
+      "corrections": ["B0-F01", "B0-F03", "B0-F05", "B0-F07", "B0-F08"],
+      "description": "All B0 planned positive & negative controls PLUS all 18 additional B1 mandatory edge cases and negative controls pass offline using independent expected values."
+    },
+    {
+      "id": "AC-WP02A2-09",
+      "corrections": ["B0-F10"],
+      "description": "Rescan full 1261-file non-allowlist & protected baseline after implementation -> 0 unauthorized modifications/additions/deletions; 0 external HTTP calls; existing APP-4.4B/4.4C/4.4D/WP02A.1/trace/grounding/workflow/frontend checks verified cleanly and reported honestly."
+    },
+    {
+      "id": "AC-WP02A2-10",
+      "corrections": ["B0-F08", "B0-F10"],
+      "description": "Additive ResearchIntegrationTrace, GenerationRunDTO, GenerationRunResponse readback exposes lineage cleanly while preserving NOT_RECORDED / None on uninstrumented historical DB rows."
+    }
+  ]
+}

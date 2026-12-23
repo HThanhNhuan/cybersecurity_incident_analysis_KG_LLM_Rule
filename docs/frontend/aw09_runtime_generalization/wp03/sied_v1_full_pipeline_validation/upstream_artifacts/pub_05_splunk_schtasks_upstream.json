@@ -1,0 +1,363 @@
+{
+  "case_id": "pub_05_splunk_schtasks",
+  "st1": {
+    "ticket_id": "3ecbe880-0041-54fa-888a-2c56b8ae4178",
+    "ingestion_source": "alert_replay",
+    "created_at": "2026-12-06T07:03:42.202451Z",
+    "telemetry": {
+      "url": null,
+      "domain": null,
+      "page_title": "Schtasks Persistence Creation Variants",
+      "page_context": "Observed schtasks.exe /Create configuring scheduled task persistence.\nSysmon process_creation observed Image = \"C:\\Windows\\System32\\schtasks.exe\" and CommandLine = \"C:\\Windows\\System32\\schtasks.exe /Create /F /TN Disk Diag /TR explorer.exe C:\\Users\\Public\\Weber0.js /SC Minute /MO 6\" and ParentImage = \"C:\\Windows\\System32\\cmd.exe\"",
+      "referrer": null,
+      "user_agent": null
+    },
+    "iocs": [
+      {
+        "type": "other",
+        "value": "C:\\Windows\\System32\\schtasks.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "C:\\Users\\Public\\Weber0.js",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "C:\\Windows\\System32\\cmd.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "C:\\Windows\\System32\\schtasks.exe  /Create /F /TN Disk Diag /TR explorer.exe C:\\Users\\Public\\Weber0.js /SC Minute /MO 6",
+        "extraction_source": "raw_text",
+        "confidence": 0.95,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "schtasks.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": [
+          "strict_file_extension"
+        ]
+      },
+      {
+        "type": "other",
+        "value": "explorer.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": [
+          "strict_file_extension"
+        ]
+      }
+    ],
+    "cti_matches": [],
+    "mitre_mapping": [],
+    "evidence_scores": {},
+    "llm_claims": [],
+    "verification_results": [],
+    "graph_reasoning_score": null,
+    "reasoning_paths": [],
+    "final_confidence": null,
+    "verdict": "unknown",
+    "severity": "info",
+    "generated_rules": [],
+    "recommendation": null,
+    "title": "Schtasks Persistence Creation Variants",
+    "description": "Observed schtasks.exe /Create configuring scheduled task persistence.\nSysmon process_creation observed Image = \"C:\\Windows\\System32\\schtasks.exe\" and CommandLine = \"C:\\Windows\\System32\\schtasks.exe /Create /F /TN Disk Diag /TR explorer.exe C:\\Users\\Public\\Weber0.js /SC Minute /MO 6\" and ParentImage = \"C:\\Windows\\System32\\cmd.exe\"",
+    "source_url": null,
+    "source_domain": null,
+    "analyst_note": "",
+    "captured_at": null,
+    "ingested_at": "2026-12-06T07:03:42.202451Z",
+    "observables": [
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Windows\\System32\\schtasks.exe",
+        "normalized_value": "C:\\Windows\\System32\\schtasks.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          112,
+          144
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Windows\\System32\\schtasks.exe",
+            "char_span": [
+              112,
+              144
+            ],
+            "confidence": 1.0
+          },
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Windows\\System32\\schtasks.exe",
+            "char_span": [
+              165,
+              197
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Users\\Public\\Weber0.js",
+        "normalized_value": "C:\\Users\\Public\\Weber0.js",
+        "extraction_source": "raw_text",
+        "char_span": [
+          241,
+          266
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Users\\Public\\Weber0.js",
+            "char_span": [
+              241,
+              266
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Windows\\System32\\cmd.exe",
+        "normalized_value": "C:\\Windows\\System32\\cmd.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          304,
+          331
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Windows\\System32\\cmd.exe",
+            "char_span": [
+              304,
+              331
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "command_line",
+        "raw_value": "C:\\Windows\\System32\\schtasks.exe  /Create /F /TN Disk Diag /TR explorer.exe C:\\Users\\Public\\Weber0.js /SC Minute /MO 6",
+        "normalized_value": "C:\\Windows\\System32\\schtasks.exe  /Create /F /TN Disk Diag /TR explorer.exe C:\\Users\\Public\\Weber0.js /SC Minute /MO 6",
+        "extraction_source": "raw_text",
+        "char_span": [
+          165,
+          283
+        ],
+        "confidence": 0.95,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Windows\\System32\\schtasks.exe  /Create /F /TN Disk Diag /TR explorer.exe C:\\Users\\Public\\Weber0.js /SC Minute /MO 6",
+            "char_span": [
+              165,
+              283
+            ],
+            "confidence": 0.95
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "executable_name",
+        "raw_value": "schtasks.exe",
+        "normalized_value": "schtasks.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          9,
+          21
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "schtasks.exe",
+            "char_span": [
+              9,
+              21
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": [
+          "strict_file_extension"
+        ]
+      },
+      {
+        "type": "executable_name",
+        "raw_value": "explorer.exe",
+        "normalized_value": "explorer.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          228,
+          240
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "explorer.exe",
+            "char_span": [
+              228,
+              240
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": [
+          "strict_file_extension"
+        ]
+      }
+    ],
+    "quality": {
+      "status": "PASS",
+      "quality_score": 0.9175,
+      "completeness_score": 0.85,
+      "observable_validity_score": 1.0,
+      "content_signal_score": 1.0,
+      "provenance_completeness": 0.7,
+      "valid_observable_count": 6,
+      "invalid_observable_count": 0,
+      "duplicate_observable_count": 1,
+      "observable_candidates_truncated": 0,
+      "pre_extraction_truncation_count": 0,
+      "warnings": [],
+      "errors": [],
+      "rejected_observables": [],
+      "quality_gate_passed": true
+    },
+    "ingestion_provenance": {
+      "ingestion_source": "alert_replay",
+      "source_url": null,
+      "captured_at": null,
+      "ingested_at": "2026-12-06T07:03:42.202451Z",
+      "parser_version": "1.0",
+      "normalization_version": "1.0",
+      "raw_content_hash": "8c38b8b1642c5de682e655a580c9f56a4b369c07065cf195716ce534d875de13",
+      "submitted_observable_count": 0,
+      "extracted_observable_count": 7,
+      "observable_candidates_total": 7,
+      "observable_candidates_processed": 7,
+      "observable_candidates_truncated": 0,
+      "raw_text_extraction_truncated": false,
+      "analyst_note_extraction_truncated": false,
+      "submitted_observables_truncated": 0,
+      "pre_extraction_truncation_count": 0
+    },
+    "normalization_metadata": {
+      "content_trust": "untrusted_external_text",
+      "config_hash": "4114635f40fd637f57afb9d22fef34f3604b905298c2c8c835bad944aca11463",
+      "duplicate_observables_collapsed": 1,
+      "rejected_observables_count": 0,
+      "refanged_observables_count": 0,
+      "normalized_observables_with_actions_count": 6,
+      "observable_candidates_total": 7,
+      "observable_candidates_processed": 7,
+      "observable_candidates_truncated": 0,
+      "raw_text_extraction_truncated": false,
+      "analyst_note_extraction_truncated": false,
+      "submitted_observables_truncated": 0,
+      "pre_extraction_truncation_count": 0
+    }
+  },
+  "st2_summary": {
+    "grounded_evidence": 0,
+    "grounded_entities": 0,
+    "grounded_attacks": 0
+  },
+  "retrieval_rrf_ids": [
+    "c965d170-8a8d-52a0-b693-c577b625a4c1",
+    "451a3fa4-13c6-5d40-838c-126f4f98d9e3",
+    "a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e",
+    "d2b17add-529e-51af-8cf3-7de8a4998dab",
+    "7b569c36-7e41-5d6e-8f5f-4a4d71cb4852",
+    "6178bf1a-4932-5e68-a4c1-bedc11290a08",
+    "7e36129f-d903-5bea-ba75-d8d0abdb800b",
+    "e3d84a50-03a8-5f72-8c3f-2f525ab7d550",
+    "16340c20-fda4-58a6-973a-927659ad3440",
+    "6a86778e-ff1c-5e2b-b3a6-d0b67c167bb2"
+  ],
+  "fusion_m2_ids": [
+    "451a3fa4-13c6-5d40-838c-126f4f98d9e3",
+    "c965d170-8a8d-52a0-b693-c577b625a4c1",
+    "a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e",
+    "d2b17add-529e-51af-8cf3-7de8a4998dab",
+    "7b569c36-7e41-5d6e-8f5f-4a4d71cb4852",
+    "6178bf1a-4932-5e68-a4c1-bedc11290a08",
+    "7e36129f-d903-5bea-ba75-d8d0abdb800b",
+    "e3d84a50-03a8-5f72-8c3f-2f525ab7d550",
+    "16340c20-fda4-58a6-973a-927659ad3440",
+    "6a86778e-ff1c-5e2b-b3a6-d0b67c167bb2"
+  ],
+  "fusion_m3_ids": [
+    "451a3fa4-13c6-5d40-838c-126f4f98d9e3",
+    "c965d170-8a8d-52a0-b693-c577b625a4c1",
+    "a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e",
+    "d2b17add-529e-51af-8cf3-7de8a4998dab",
+    "7b569c36-7e41-5d6e-8f5f-4a4d71cb4852",
+    "6178bf1a-4932-5e68-a4c1-bedc11290a08",
+    "7e36129f-d903-5bea-ba75-d8d0abdb800b",
+    "e3d84a50-03a8-5f72-8c3f-2f525ab7d550",
+    "16340c20-fda4-58a6-973a-927659ad3440",
+    "6a86778e-ff1c-5e2b-b3a6-d0b67c167bb2"
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "bundle": {
+    "schema_version": "task03j_e_brgdg_v1",
+    "logsource_category": "unknown",
+    "original_incident_objective": "Schtasks Persistence Creation Variants: Observed schtasks.exe /Create configuring scheduled task persistence.",
+    "extraction_completeness_status": "PARTIAL_OR_UNCERTAIN",
+    "requirements": [
+      {
+        "requirement_id": "REQ_01",
+        "role": "TARGET",
+        "source_text_span": "schtasks.exe",
+        "observed_evidence_refs": [],
+        "expected_telemetry_semantics": "unknown:CommandLine:endswith_or_contains:schtasks.exe",
+        "modality": "UNRESOLVED",
+        "uncertainty_status": "UNCERTAIN",
+        "explanation_and_limitations": "Ticket mentions 'schtasks.exe' without direct grounding in authorized observations.",
+        "alternative_group_id": null
+      },
+      {
+        "requirement_id": "REQ_02",
+        "role": "ACTION",
+        "source_text_span": "/Create",
+        "observed_evidence_refs": [],
+        "expected_telemetry_semantics": "unknown:CommandLine:contains:/Create",
+        "modality": "UNRESOLVED",
+        "uncertainty_status": "UNCERTAIN",
+        "explanation_and_limitations": "CLI switch '/Create' in ticket is not entailed in authorized observations.",
+        "alternative_group_id": null
+      }
+    ],
+    "alternative_groups": [],
+    "unmatched_clauses": [],
+    "extraction_limitations": []
+  },
+  "mapping": {
+    "module_version": "task03j_e_brgdg_v1",
+    "mappings": [
+      {
+        "requirement_id": "REQ_01",
+        "role": "TARGET",
+        "modality": "UNRESOLVED",
+        "source_text_span": "schtasks.exe",
+        "support_classification": "INSUFFICIENT_EVIDENCE",
+        "semantic_coverage_verified": false,
+        "lexical_overlap_diagnostic": [],
+        "matched_candidates": [],
+        "parent_path_only_candidates": [],
+        "graph_attribution_classes": []
+      },
+      {
+        "requirement_id": "REQ_02",
+        "role": "ACTION",
+        "modality": "UNRESOLVED",
+        "source_text_span": "/Create",
+        "support_classification": "INSUFFICIENT_EVIDENCE",
+        "semantic_coverage_verified": false,
+        "lexical_overlap_diagnostic": [],
+        "matched_candidates": [],
+        "parent_path_only_candidates": [],
+        "graph_attribution_classes": []
+      }
+    ],
+    "supported_count": 0,
+    "ambiguous_count": 0,
+    "total_requirements": 2,
+    "constraint_closure": {
+      "module_version": "task03i_c_methodology_v1",
+      "case_id": "brgdg_map",
+      "logsource_category": "unknown",
+      "local_role_availability": false,
+      "candidate_compatibility": false,
+      "requirement_closure": false,
+      "structural_feasibility": false,
+      "complete_c0_feasibility": false,
+      "semantic_sufficiency": "NOT_ESTABLISHED_BY_STRUCTURE",
+      "rejected_unknown_requirement_candidates": [],
+      "rejected_logsource_candidates": [],
+      "observation_reports": [],
+      "operator_case_semantics": {
+        "contains": "CASE_INSENSITIVE_WINDOWS_STRING",
+        "equals": "CASE_INSENSITIVE_WINDOWS_STRING",
+        "startswith": "CASE_INSENSITIVE_WINDOWS_STRING",
+        "endswith": "CASE_INSENSITIVE_WINDOWS_STRING",
+        "re": "CASE_SENSITIVE_REGEX_UNLESS_INLINE_FLAG"
+      }
+    }
+  },
+  "feasibility": {
+    "methodology_version": "task03j_e_brgdg_v1",
+    "case_id": "TKT-FINAL07C-PRE-01",
+    "feasibility_status": "INSUFFICIENT_EVIDENCE",
+    "deterministic_feasible": false,
+    "feasible_observation_branches": [],
+    "constraint_closure": {
+      "module_version": "task03i_c_methodology_v1",
+      "case_id": "TKT-FINAL07C-PRE-01",
+      "logsource_category": "unknown",
+      "local_role_availability": false,
+      "candidate_compatibility": false,
+      "requirement_closure": false,
+      "structural_feasibility": false,
+      "complete_c0_feasibility": false,
+      "semantic_sufficiency": "NOT_ESTABLISHED_BY_STRUCTURE",
+      "rejected_unknown_requirement_candidates": [],
+      "rejected_logsource_candidates": [],
+      "observation_reports": [],
+      "operator_case_semantics": {
+        "contains": "CASE_INSENSITIVE_WINDOWS_STRING",
+        "equals": "CASE_INSENSITIVE_WINDOWS_STRING",
+        "startswith": "CASE_INSENSITIVE_WINDOWS_STRING",
+        "endswith": "CASE_INSENSITIVE_WINDOWS_STRING",
+        "re": "CASE_SENSITIVE_REGEX_UNLESS_INLINE_FLAG"
+      }
+    }
+  },
+  "stage7_diagnostics": {
+    "adapter_diagnostics": {
+      "st1_extracted_count": 0,
+      "structured_telemetry_fields": {},
+      "authorized_observed_count": 0,
+      "platform_grounding": "UNKNOWN",
+      "logsource_grounding": "UNKNOWN",
+      "observable_decisions": [],
+      "retained_observables": [],
+      "non_authorized_observables": [],
+      "dropped_observables": [],
+      "field_conflicts": []
+    },
+    "observed_records_count": 0,
+    "reference_records_count": 10,
+    "reference_origin_counts": {
+      "FLAT": 9,
+      "GRAPH_DISCOVERED": 1
+    },
+    "canonical_candidates_count": 0,
+    "requirements_count": 2,
+    "requirement_support_summary": [
+      {
+        "requirement_id": "REQ_01",
+        "role": "TARGET",
+        "support_classification": "INSUFFICIENT_EVIDENCE",
+        "candidate_aliases": []
+      },
+      {
+        "requirement_id": "REQ_02",
+        "role": "ACTION",
+        "support_classification": "INSUFFICIENT_EVIDENCE",
+        "candidate_aliases": []
+      }
+    ],
+    "feasibility_status": "INSUFFICIENT_EVIDENCE",
+    "deterministic_feasible": false,
+    "abstention_causes": []
+  }
+}

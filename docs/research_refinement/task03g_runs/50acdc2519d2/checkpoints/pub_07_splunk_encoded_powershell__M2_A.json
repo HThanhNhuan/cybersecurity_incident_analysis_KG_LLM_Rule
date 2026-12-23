@@ -1,0 +1,130 @@
+{
+  "manifest_sha256": "50acdc2519d2e20f057d692b70d6aade1555ba0e2d2d77390fc1217b20f7ac50",
+  "case_id": "pub_07_splunk_encoded_powershell",
+  "config": "M2_A",
+  "request_sha256": "cadb7a406be32dfdbbfa787a51ca341116a401317b2533cabe63c13ad162edb1",
+  "canonical_registry_sha256": "170694fea4fe4e7850ca195c66ccccab7d91cebc69256dfc37190176ba2ccf19",
+  "alias_map_sha256": "3a62f36ec6b70f9e4b01482f41ab25910f46fd3d01775360cdd05cee88621a70",
+  "response_sha256": "f420b0d1514cf9818c7d3c3184c4ae584e929535f79be3c952cce597de2270ab",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "overall_status": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+    "failure_category": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "objective_screening_status": "PENDING_REVIEW",
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "NOT_RUN",
+    "pysigma_status": "NOT_RUN",
+    "orig_predicate_count": 2,
+    "orig_branch_count": 1,
+    "canonical_predicate_count": 0,
+    "canonical_branch_count": 0,
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_72cb3014eed6",
+        "observation_id": "obs-pub07_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\powershell.exe",
+        "reference_knowledge_id": "relationship--2798da1f-3e11-43d3-b581-2b5e0926feb5",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_0f7039fcd565",
+        "observation_id": "obs-pub07_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-enc",
+        "reference_knowledge_id": "relationship--2798da1f-3e11-43d3-b581-2b5e0926feb5",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_selected_details": [],
+      "graph_supported_compiled_count": 0,
+      "graph_supported_compiled_details": []
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "sigma_yaml": null,
+    "final_spec_dict": null,
+    "errors": [
+      "-Exec"
+    ],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "powershell.exe",
+            "cmd.exe",
+            "-Exec",
+            "-enc"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "-Exec",
+            "-enc"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "powershell.exe",
+            "-enc"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "original_incident_objective": "Observed powershell.exe invoked with -Exec bypass -enc base64 command.",
+    "generated_objective": "Detect execution of PowerShell with the `-Exec bypass` and `-enc` flags in a single process creation event.",
+    "c0_result": {
+      "c0_version": "task03g_recovery_v1",
+      "atomic_support": true,
+      "branch_support": true,
+      "incident_applicable": true,
+      "c0_accepted": true,
+      "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+      "c0_violations": [],
+      "branch_traces": [
+        {
+          "branch_index": 0,
+          "observed_ref": "obs-pub07_gen_01",
+          "selections": [
+            "beh_72cb3014eed6",
+            "beh_0f7039fcd565"
+          ],
+          "supported": true
+        }
+      ]
+    }
+  }
+}

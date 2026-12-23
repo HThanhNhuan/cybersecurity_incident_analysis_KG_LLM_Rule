@@ -1,0 +1,114 @@
+{
+  "detection_context": {
+    "attack_techniques": [],
+    "attack_technique_names": {},
+    "attack_tactics": [],
+    "detection_strategies": [],
+    "analytics": [],
+    "required_log_sources": [],
+    "required_fields": [],
+    "observable_types": [],
+    "platforms": [],
+    "supporting_evidence_ids": [
+      "2f111bcb-3493-5144-b26f-2c6a1172cfce",
+      "efb45ccf-1679-5179-ba2a-f8d8c53aad27",
+      "85967aa6-0741-5b8d-b466-5d2900777727",
+      "22b7777d-06e0-53df-aa24-0e37e464cbde",
+      "a709e30e-7962-50fd-aa55-ee4403960beb"
+    ],
+    "attack_technique_support": {},
+    "attack_tactic_support": {},
+    "detection_strategy_support": {},
+    "analytic_support": {},
+    "log_source_support": {}
+  },
+  "evidence_items": [
+    {
+      "correlation_group_id": null,
+      "evidence_id": "2f111bcb-3493-5144-b26f-2c6a1172cfce",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Analytic 0655 Detection of spearphishing attachments by correlating suspicious email delivery with subsequent file creation and abnormal process execution (e.g., Office spawning PowerShell or CMD). Behavior chain i",
+      "raw_value": "Analytic 0655 Detection of spearphishing attachments by correlating suspicious email delivery with subsequent file creation and abnormal process execution (e.g., Office spawning PowerShell or CMD). Behavior chain i",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "efb45ccf-1679-5179-ba2a-f8d8c53aad27",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Suspicious Nohup Execution Detects execution of binaries located in potentially suspicious locations via \"nohup\"",
+      "raw_value": "Suspicious Nohup Execution Detects execution of binaries located in potentially suspicious locations via \"nohup\"",
+      "context": "",
+      "representation_count": 1,
+      "source": "cti_realm",
+      "source_family": "cti_realm"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "85967aa6-0741-5b8d-b466-5d2900777727",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "detection",
+      "multi_representation_possible": false,
+      "normalized_value": "Potentially Suspicious Execution From Tmp Folder Detects a potentially suspicious execution of a process located in the '/tmp/' folder",
+      "raw_value": "Potentially Suspicious Execution From Tmp Folder Detects a potentially suspicious execution of a process located in the '/tmp/' folder",
+      "context": "",
+      "representation_count": 1,
+      "source": "cti_realm",
+      "source_family": "cti_realm"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "22b7777d-06e0-53df-aa24-0e37e464cbde",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "entity",
+      "multi_representation_possible": false,
+      "normalized_value": "cmd [cmd](https://attack.mitre.org/software/S0106) is the Windows command-line interpreter that can be used to interact with systems and execute other processes and utilities. (Citation: TechNet Cmd)\n\nCmd",
+      "raw_value": "cmd [cmd](https://attack.mitre.org/software/S0106) is the Windows command-line interpreter that can be used to interact with systems and execute other processes and utilities. (Citation: TechNet Cmd)\n\nCmd",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    },
+    {
+      "correlation_group_id": null,
+      "evidence_id": "a709e30e-7962-50fd-aa55-ee4403960beb",
+      "evidence_role": "reference_knowledge",
+      "evidence_type": "attack_mapping",
+      "multi_representation_possible": false,
+      "normalized_value": "Verclsid Adversaries may abuse verclsid.exe to proxy execution of malicious code. Verclsid.exe is known as the Extension CLSID Verification Host and is responsible for verifying each shell extension before the",
+      "raw_value": "Verclsid Adversaries may abuse verclsid.exe to proxy execution of malicious code. Verclsid.exe is known as the Extension CLSID Verification Host and is responsible for verifying each shell extension before the",
+      "context": "",
+      "representation_count": 1,
+      "source": "mitre_attack",
+      "source_family": "mitre_attack"
+    }
+  ],
+  "generation_constraints": [
+    "Cite ONLY evidence IDs that exist in 'evidence_items'.",
+    "Assert log sources supported by 'detection_context' or declared ticket context.",
+    "Do NOT invent new MITRE ATT&CK technique IDs not present in 'grounded_attacks' or 'detection_context'.",
+    "Do NOT treat 'source_context' observables (e.g. reporting URLs or blog domains) as malicious detection criteria.",
+    "Every selection condition must cite at least one valid evidence_id.",
+    "Filters are optional; if no evidence supports an exclusion filter, return an empty filters list.",
+    "Output must strictly adhere to the LLMDetectionSpecificationDraft JSON schema."
+  ],
+  "graph_context": [],
+  "grounded_attacks": [],
+  "grounded_entities": [],
+  "ticket": {
+    "ticket_id": "TICKET-LIVE-E2E-001",
+    "title": "Live E2E Verification - Suspicious Cmd Execution",
+    "description": "",
+    "severity": "medium",
+    "source": "browser_extension",
+    "security_indicators": [],
+    "source_context": [],
+    "attack_references": []
+  }
+}

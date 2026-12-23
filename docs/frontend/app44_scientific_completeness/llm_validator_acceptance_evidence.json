@@ -1,0 +1,4103 @@
+{
+  "experiment_id": "APP-4.4C-LLM-VALIDATOR-EXPLAINABILITY",
+  "generated_at": "2026-11-16T12:04:08.630500+00:00",
+  "thesis_title": "Phân tích sự cố an ninh mạng dựa trên mô hình ngôn ngữ lớn và đồ thị tri thức hỗ trợ sinh luật phát hiện",
+  "authoritative_db_integrity": {
+    "db_path": "C:\\CT502H\\thesis-cti\\data\\app.db",
+    "expected_sha256": "10555ae76997e10866a22c0413d2fb7f4fa142bf5986a81e17c090a0ad9965ec",
+    "pre_run_sha256": "10555ae76997e10866a22c0413d2fb7f4fa142bf5986a81e17c090a0ad9965ec",
+    "post_run_sha256": "10555ae76997e10866a22c0413d2fb7f4fa142bf5986a81e17c090a0ad9965ec",
+    "unmodified_verified": true
+  },
+  "task_c1_c2_provenance_audit": {
+    "provider_inventory": [
+      {
+        "provider_class": "ControlledDemoLLMProvider",
+        "module_path": "backend/application/integration/controlled_demo_llm_provider.py",
+        "provider_mode": "CONTROLLED_TEST_PROVIDER",
+        "model_identifier": "controlled-deterministic-v1",
+        "classification": "CONTROLLED_TEST",
+        "activation_condition": "CONTROLLED_LLM_ENABLED=true (when live external provider is disabled)",
+        "mechanism": "Parses JSON inside <UNTRUSTED_SECURITY_DATA>, selects first process-supporting evidence_id (or slot 0), extracts grounded_attacks with authoritative STIX names, verifies pure process telemetry contract ({'Image', 'CommandLine'}, ['process_creation']), and extracts executable (.exe) + command flag (-/...) from bounded ticket narrative.",
+        "capabilities_and_limits": "Deterministic regex/JSON extraction over parsed context; zero external network calls; does NOT possess open-ended generative reasoning."
+      },
+      {
+        "provider_class": "RobustAblationControlledLLMProvider",
+        "module_path": "scripts/run_app44b_paired_ablation.py",
+        "provider_mode": "CONTROLLED_TEST_PROVIDER",
+        "model_identifier": "controlled-ablation-v1",
+        "classification": "CONTROLLED_TEST",
+        "activation_condition": "Injected in scripts/run_app44b_paired_ablation.py for paired ablation runs",
+        "mechanism": "Parses <UNTRUSTED_SECURITY_DATA> JSON, always cites slot-0 evidence_items[0]['evidence_id'], supports both process_creation (Image/CommandLine) and network_connection (DestinationIp) predicates extracted from ticket text.",
+        "capabilities_and_limits": "Deterministic test harness provider; insensitive to supplementary evidence in slots 1..N."
+      },
+      {
+        "provider_class": "FakeLLMProvider",
+        "module_path": "backend/detection_spec/llm_provider.py",
+        "provider_mode": "CONTROLLED_TEST_PROVIDER",
+        "model_identifier": "None (in-memory stub)",
+        "classification": "CONTROLLED_TEST",
+        "activation_condition": "Injected in unit/adversarial tests with canned JSON/dict responses or exceptions",
+        "mechanism": "Returns pre-configured canned responses or raises configured exceptions while recording call history.",
+        "capabilities_and_limits": "Pure test double for deterministic validator and fail-closed boundary testing."
+      },
+      {
+        "provider_class": "GeminiProvider",
+        "module_path": "backend/detection_spec/gemini_provider.py",
+        "provider_mode": "EXTERNAL_LIVE_PROVIDER",
+        "model_identifier": "GEMINI_MODEL (default gemini-2.5-flash)",
+        "classification": "NOT_EVALUATED",
+        "activation_condition": "LLM_PROVIDER=gemini, GEMINI_LIVE_ENABLED=true, and valid GEMINI_API_KEY",
+        "mechanism": "Dispatches system_prompt, user_prompt, and JSON response_schema to Google Gemini API.",
+        "capabilities_and_limits": "External live LLM; disabled in sandboxed offline benchmark runs (NOT_EVALUATED)."
+      },
+      {
+        "provider_class": "OpenAIResponsesProvider",
+        "module_path": "backend/detection_spec/openai_provider.py",
+        "provider_mode": "EXTERNAL_LIVE_PROVIDER",
+        "model_identifier": "OPENAI_MODEL (e.g. gpt-4.1-mini)",
+        "classification": "NOT_EVALUATED",
+        "activation_condition": "OPENAI_LIVE_ENABLED=true and valid OPENAI_API_KEY + OPENAI_MODEL",
+        "mechanism": "Dispatches structured schema-constrained request to OpenAI Responses API.",
+        "capabilities_and_limits": "External live LLM; disabled in sandboxed offline benchmark runs (NOT_EVALUATED)."
+      }
+    ],
+    "field_provenance_matrix": [
+      {
+        "field_or_artifact": "ticket (ticket_id, title, description, security_indicators, source_context, attack_references)",
+        "origin": "SecurityTicketRecord -> ST-1 TicketIngestionService -> ST-2 TicketEnrichmentService",
+        "evidence_stage": "N/A (Incident Input)",
+        "context_stage": "DetectionContextAssembler.assemble() -> ContextTicketSummary (character & count bounded)",
+        "prompt_stage": "DetectionPromptBuilder.build_prompt() -> serialized inside <UNTRUSTED_SECURITY_DATA>.ticket",
+        "draft_stage": "Provider reads ticket narrative/observables to propose title, objective, and predicate values",
+        "validator_stage": "DetectionSpecValidator checks spec.ticket_id == context.ticket.ticket_id & source_context misuse guard",
+        "verified_spec_stage": "Persisted on DetectionSpecificationRecord (ticket_id implied via generation_run_id)",
+        "sigma_stage": "DeterministicSigmaCompiler uses title/objective for Sigma rule title & description",
+        "classification": "RECORDED_REAL"
+      },
+      {
+        "field_or_artifact": "evidence_bundle_id",
+        "origin": "Stage 6 EvidenceFusionService.fuse() -> EvidenceBundle.bundle_id",
+        "evidence_stage": "Persisted in EvidenceSnapshotRecord.bundle_id and FUSION_COMPLETED step_metadata",
+        "context_stage": "Copied to context.evidence_bundle_summary['bundle_id'] and CONTEXT_BUILT step_metadata",
+        "prompt_stage": "Serialized in <UNTRUSTED_SECURITY_DATA>.evidence_bundle_summary.bundle_id",
+        "draft_stage": "System-owned field (forbidden in LLM draft output; bound by DetectionSpecification.from_draft)",
+        "validator_stage": "Constraint C2_IDENTITY_BINDING verifies spec.evidence_bundle_id == context.evidence_bundle_summary['bundle_id']",
+        "verified_spec_stage": "Verified in Stage 9 SPEC_VERIFIED step_metadata",
+        "sigma_stage": "Recorded in Sigma rule manifest provenance",
+        "classification": "RECORDED_REAL"
+      },
+      {
+        "field_or_artifact": "evidence_items (evidence_id, evidence_type, source, normalized_value, raw_value, context, candidate_origin)",
+        "origin": "Stage 4 HybridRetriever + Stage 5 KG Expansion -> Stage 6 EvidenceBundle.supporting_evidence",
+        "evidence_stage": "FusedEvidenceItem list in EvidenceBundle",
+        "context_stage": "Bounded to max_evidence_items=20, max_evidence_raw_chars=500, max_evidence_context_chars=500; persisted in CONTEXT_BUILT.context_evidence_items",
+        "prompt_stage": "Serialized verbatim in <UNTRUSTED_SECURITY_DATA>.evidence_items; verified via prompt_injected_evidence_ids & prompt_evidence_body_included_ids",
+        "draft_stage": "Cited in draft.evidence_ids, selection_conditions[].evidence_ids, log_source.source_evidence_ids, attack_techniques[].evidence_ids",
+        "validator_stage": "Constraints C3 (referential integrity), C4 (set-union invariant), C10 (field-level evidence content claim support)",
+        "verified_spec_stage": "Retained in verified specification citations",
+        "sigma_stage": "Traceable via generation run lineage",
+        "classification": "RECORDED_REAL"
+      },
+      {
+        "field_or_artifact": "detection_context (required_fields, required_log_sources, platforms)",
+        "origin": "Authoritative Grounding Adapter (Stage 6->7 boundary) applied to EvidenceBundle.detection_context",
+        "evidence_stage": "Derived from authoritative MITRE ATT&CK / telemetry grounding contract for the ticket/bundle",
+        "context_stage": "Copied to context.detection_context and CONTEXT_BUILT step_metadata",
+        "prompt_stage": "Serialized in <UNTRUSTED_SECURITY_DATA>.detection_context",
+        "draft_stage": "Constrains draft.log_source and draft.required_fields / selection_conditions[].field",
+        "validator_stage": "Constraints C5 (telemetry field whitelist) and C8 (logsource grounding); persisted in SPEC_VERIFIED.allowed_schema",
+        "verified_spec_stage": "DetectionSpecificationRecord.log_source & selection_conditions",
+        "sigma_stage": "Sigma YAML logsource (category, product, service) and detection selection keys",
+        "classification": "RECORDED_REAL"
+      },
+      {
+        "field_or_artifact": "kg_triples_injected_count / kg_prompt_injection_status",
+        "origin": "Stage 5 KG_COMPLETED -> Stage 6 FUSION_COMPLETED -> Stage 7 CONTEXT_BUILT",
+        "evidence_stage": "KG discovers candidate evidence nodes via 2-hop traversal and feeds them into Stage 6 EvidenceFusionService",
+        "context_stage": "ContextAssembler includes KG-discovered items in context.evidence_items (with candidate_origin='GRAPH_DISCOVERED' or 'DUAL'), NOT raw graph triples",
+        "prompt_stage": "KG_TRIPLES_INJECTED = 0 (raw triples are never injected directly; KG influence enters only through fused evidence_items)",
+        "draft_stage": "Provider sees KG-discovered evidence items if ranked within context budget",
+        "validator_stage": "Validated identically to flat-retrieved evidence items",
+        "verified_spec_stage": "N/A",
+        "sigma_stage": "N/A",
+        "classification": "RECORDED_REAL"
+      },
+      {
+        "field_or_artifact": "system_prompt / user_prompt & SHA-256 digests",
+        "origin": "DetectionPromptBuilder.build_prompt(context)",
+        "evidence_stage": "N/A",
+        "context_stage": "context_fingerprint (SHA-256 of canonical DetectionGenerationContext JSON)",
+        "prompt_stage": "system_prompt_sha256, user_prompt_sha256, prompt_text_sha256, persisted_system_prompt_text, persisted_user_prompt_text recorded in DRAFT_GENERATED",
+        "draft_stage": "Input to LLMProvider.generate()",
+        "validator_stage": "N/A",
+        "verified_spec_stage": "N/A",
+        "sigma_stage": "N/A",
+        "classification": "RECORDED_REAL"
+      },
+      {
+        "field_or_artifact": "ui_derived_concise_objective",
+        "origin": "Computed deterministically in Stage 8 from draft log_source, required_fields, and cited evidence count",
+        "evidence_stage": "N/A",
+        "context_stage": "N/A",
+        "prompt_stage": "N/A",
+        "draft_stage": "Explicitly tagged objective_summary_origin='UI_DERIVED_SUMMARY_NOT_LLM_OUTPUT' alongside raw draft.detection_objective",
+        "validator_stage": "Not used for validation",
+        "verified_spec_stage": "Not persisted in DetectionSpecificationRecord",
+        "sigma_stage": "Not used in Sigma YAML",
+        "classification": "DERIVED"
+      },
+      {
+        "field_or_artifact": "model_confidence vs validated_confidence",
+        "origin": "Stage 8 draft.model_confidence (optional model self-estimate) vs Stage 9 DetectionSpecValidator.validate_detailed()",
+        "evidence_stage": "N/A",
+        "context_stage": "N/A",
+        "prompt_stage": "N/A",
+        "draft_stage": "draft.model_confidence is unverified (None for ControlledDemoLLMProvider)",
+        "validator_stage": "Validator overwrites spec.confidence and spec.validated_confidence using deterministic grounding formula (0.0 if REJECTED, <=0.40 if NEEDS_REVISION, [0.70, 1.0] if VERIFIED)",
+        "verified_spec_stage": "DetectionSpecificationRecord.validated_confidence",
+        "sigma_stage": "Maps to Sigma rule level/confidence metadata",
+        "classification": "DERIVED"
+      }
+    ],
+    "prompt_construction_contract": {
+      "assembler_class": "DetectionContextAssembler (backend/detection_spec/context_assembler.py)",
+      "prompt_builder_class": "DetectionPromptBuilder (backend/detection_spec/prompt_builder.py)",
+      "untrusted_data_delimiter": "<UNTRUSTED_SECURITY_DATA> ... </UNTRUSTED_SECURITY_DATA>",
+      "default_budget": {
+        "max_ticket_title_chars": 500,
+        "max_ticket_description_chars": 2000,
+        "max_security_indicators": 50,
+        "max_source_context_items": 20,
+        "max_attack_references": 20,
+        "max_grounded_attacks": 20,
+        "max_grounded_entities": 50,
+        "max_evidence_items": 20,
+        "max_evidence_raw_chars": 500,
+        "max_evidence_context_chars": 500,
+        "max_total_observables": 60,
+        "max_context_chars": 32000
+      },
+      "anti_leakage_forbidden_keys": [
+        "ground_truth",
+        "expected_match",
+        "evaluation_label",
+        "is_malicious_ground_truth",
+        "benchmark_answer",
+        "test_expected_status",
+        "gold_sigma_rule",
+        "holdout_target",
+        "eval_only"
+      ],
+      "system_owned_fields_blocked_from_llm_draft": [
+        "ticket_id",
+        "evidence_bundle_id",
+        "spec_version",
+        "confidence",
+        "validated_confidence",
+        "validation_status",
+        "validation_messages",
+        "generated_at",
+        "spec_hash"
+      ]
+    }
+  },
+  "task_c3_c4_c5_positive_end_to_end_run": {
+    "run_id": "0be1660b-8c1f-4b3c-bc03-4307c935efc6",
+    "ticket_uuid": "39357079-7e74-52d4-b5fb-20098196d2b8",
+    "ticket_id": "TICKET-LLM-001",
+    "run_status": "COMPLETED",
+    "current_stage": "RULE_READY",
+    "generation_architecture": "KG_ASSISTED",
+    "stage7_context": {
+      "evidence_bundle_id": "2d170b0a-0857-50a2-a60f-19aef9eb4ec5",
+      "context_fingerprint": "1bea3600f3413d7ef62ea6b2eb2a326135fe54c2ea30fd9bdfbcf1558c434500",
+      "context_selected_evidence_ids": [
+        "c52992d8-b126-5678-9db8-52be84c7515b",
+        "a9db1d92-426b-50dc-b96f-cd4e6ac2164c",
+        "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+        "c396e495-5e0a-5d68-b1bb-80c318f758e0",
+        "e799d6a0-51f4-5035-b308-32afa80cb86c",
+        "b63d6735-d1f0-55de-b1c5-114b4be46366",
+        "771dda62-c1bf-543f-ab12-a252b8ef2f59",
+        "afda0ce2-5795-51fd-908c-e3d948d9eeb9",
+        "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+        "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+      ],
+      "prompt_injected_evidence_ids": [
+        "c52992d8-b126-5678-9db8-52be84c7515b",
+        "a9db1d92-426b-50dc-b96f-cd4e6ac2164c",
+        "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+        "c396e495-5e0a-5d68-b1bb-80c318f758e0",
+        "e799d6a0-51f4-5035-b308-32afa80cb86c",
+        "b63d6735-d1f0-55de-b1c5-114b4be46366",
+        "771dda62-c1bf-543f-ab12-a252b8ef2f59",
+        "afda0ce2-5795-51fd-908c-e3d948d9eeb9",
+        "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+        "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+      ],
+      "required_fields": [
+        "Image",
+        "CommandLine"
+      ],
+      "required_log_sources": [
+        "process_creation"
+      ],
+      "platforms": [],
+      "kg_triples_injected_count": 0,
+      "kg_prompt_injection_status": "KG_TRIPLES_INJECTED = 0",
+      "context_truncation_diagnostics": {},
+      "context_evidence_items_count": 10,
+      "context_evidence_items": [
+        {
+          "slot_index": 0,
+          "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+          "evidence_role": "reference_knowledge",
+          "evidence_type": "EvidenceType.DETECTION",
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "normalized_value": "AN1252",
+          "raw_value": "Analytic 1252",
+          "context": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or child process spawn",
+          "candidate_origin": "FLAT",
+          "final_score": 0.54
+        },
+        {
+          "slot_index": 1,
+          "evidence_id": "a9db1d92-426b-50dc-b96f-cd4e6ac2164c",
+          "evidence_role": "reference_knowledge",
+          "evidence_type": "EvidenceType.DETECTION",
+          "source": "EvidenceSource.CTI_REALM",
+          "normalized_value": "Linux Base64 Encoded Shebang In CLI",
+          "raw_value": "Linux Base64 Encoded Shebang In CLI",
+          "context": "Detects the presence of a base64 version of the shebang in the commandline, which could indicate a malicious payload about to be decoded",
+          "candidate_origin": "FLAT",
+          "final_score": 0.4936
+        },
+        {
+          "slot_index": 2,
+          "evidence_id": "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+          "evidence_role": "reference_knowledge",
+          "evidence_type": "EvidenceType.DETECTION",
+          "source": "EvidenceSource.CTI_REALM",
+          "normalized_value": "Linux Base64 Encoded Pipe to Shell",
+          "raw_value": "Linux Base64 Encoded Pipe to Shell",
+          "context": "Detects suspicious process command line that uses base64 encoded input for execution with a shell",
+          "candidate_origin": "FLAT",
+          "final_score": 0.4733
+        },
+        {
+          "slot_index": 3,
+          "evidence_id": "c396e495-5e0a-5d68-b1bb-80c318f758e0",
+          "evidence_role": "reference_knowledge",
+          "evidence_type": "EvidenceType.DETECTION",
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "normalized_value": "AN1395",
+          "raw_value": "Analytic 1395",
+          "context": "Detection of shell commands that leverage encoded execution, command chaining, excessive piping, or unusual token patterns indicative of obfuscation.",
+          "candidate_origin": "FLAT",
+          "final_score": 0.4377
+        },
+        {
+          "slot_index": 4,
+          "evidence_id": "e799d6a0-51f4-5035-b308-32afa80cb86c",
+          "evidence_role": "reference_knowledge",
+          "evidence_type": "EvidenceType.DETECTION",
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "normalized_value": "DET0455",
+          "raw_value": "Abuse of PowerShell for Arbitrary Execution",
+          "context": "",
+          "candidate_origin": "FLAT",
+          "final_score": 0.4057
+        },
+        {
+          "slot_index": 5,
+          "evidence_id": "b63d6735-d1f0-55de-b1c5-114b4be46366",
+          "evidence_role": "reference_knowledge",
+          "evidence_type": "EvidenceType.ATTACK_MAPPING",
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "normalized_value": "T1059.001",
+          "raw_value": "PowerShell",
+          "context": "Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system.(Cit",
+          "candidate_origin": "FLAT",
+          "final_score": 0.3867
+        },
+        {
+          "slot_index": 6,
+          "evidence_id": "771dda62-c1bf-543f-ab12-a252b8ef2f59",
+          "evidence_role": "reference_knowledge",
+          "evidence_type": "EvidenceType.DETECTION",
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "normalized_value": "AN0964",
+          "raw_value": "Analytic 0964",
+          "context": "User pastes an obfuscated command into Terminal.app/iTerm2 that decodes or downloads code and executes. Detects Terminal/iTerm2 spawning bash/zsh/python with suspicious pipeline/base64 patterns follow",
+          "candidate_origin": "FLAT",
+          "final_score": 0.38
+        },
+        {
+          "slot_index": 7,
+          "evidence_id": "afda0ce2-5795-51fd-908c-e3d948d9eeb9",
+          "evidence_role": "reference_knowledge",
+          "evidence_type": "EvidenceType.DETECTION",
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "normalized_value": "DET0440",
+          "raw_value": "Detecting PowerShell Execution via SyncAppvPublishingServer.vbs Proxy Abuse",
+          "context": "",
+          "candidate_origin": "FLAT",
+          "final_score": 0.3553
+        },
+        {
+          "slot_index": 8,
+          "evidence_id": "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+          "evidence_role": "reference_knowledge",
+          "evidence_type": "EvidenceType.DETECTION",
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "normalized_value": "AN0767",
+          "raw_value": "Analytic 0767",
+          "context": "An adversary leverages built-in tools such as certutil.exe, powershell.exe, or copy.exe to decode, reassemble, or extract hidden malicious content from obfuscated containers or encoded formats. The de",
+          "candidate_origin": "FLAT",
+          "final_score": 0.3522
+        },
+        {
+          "slot_index": 9,
+          "evidence_id": "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8",
+          "evidence_role": "reference_knowledge",
+          "evidence_type": "EvidenceType.DETECTION",
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "normalized_value": "AN1220",
+          "raw_value": "Analytic 1220",
+          "context": "Execution of SyncAppvPublishingServer.vbs through wscript.exe with a command-line containing embedded PowerShell, proxying malicious PowerShell execution through a Microsoft-signed VBScript interprete",
+          "candidate_origin": "FLAT",
+          "final_score": 0.3305
+        }
+      ]
+    },
+    "stage8_draft": {
+      "provider_class": "ControlledDemoLLMProvider",
+      "provider_mode": "CONTROLLED_TEST_PROVIDER",
+      "model_identifier": "controlled-deterministic-v1",
+      "draft_status": "UNVERIFIED",
+      "draft_sha256": "3b5a4c7d6580ebd2cc180e3e28627c24584e87a65f1e82974b8f7bf0fbbfde69",
+      "system_prompt_sha256": "b0f3ad12cac0a025001bcbb6f38c773b2d2315be58875a921a56941699a6599a",
+      "user_prompt_sha256": "bcce82f26d2240d7cede2edcf449c2a74a91eda5e2d9ba9fce8f2cdbbf89ca3f",
+      "prompt_text_sha256": "80b4b7dcf4e3ebdaf5374094269a5c970cbdc8695f1c0598fe0e6ebd43970144",
+      "prompt_capture_status": "CAPTURED_AT_RUNTIME",
+      "system_prompt_char_count": 2667,
+      "user_prompt_char_count": 14944,
+      "prompt_injected_evidence_ids": [
+        "c52992d8-b126-5678-9db8-52be84c7515b",
+        "a9db1d92-426b-50dc-b96f-cd4e6ac2164c",
+        "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+        "c396e495-5e0a-5d68-b1bb-80c318f758e0",
+        "e799d6a0-51f4-5035-b308-32afa80cb86c",
+        "b63d6735-d1f0-55de-b1c5-114b4be46366",
+        "771dda62-c1bf-543f-ab12-a252b8ef2f59",
+        "afda0ce2-5795-51fd-908c-e3d948d9eeb9",
+        "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+        "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+      ],
+      "prompt_evidence_body_included_ids": [
+        "c52992d8-b126-5678-9db8-52be84c7515b",
+        "a9db1d92-426b-50dc-b96f-cd4e6ac2164c",
+        "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+        "c396e495-5e0a-5d68-b1bb-80c318f758e0",
+        "e799d6a0-51f4-5035-b308-32afa80cb86c",
+        "b63d6735-d1f0-55de-b1c5-114b4be46366",
+        "771dda62-c1bf-543f-ab12-a252b8ef2f59",
+        "afda0ce2-5795-51fd-908c-e3d948d9eeb9",
+        "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+        "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+      ],
+      "raw_provider_response_captured": true,
+      "draft_schema_version": "1.0",
+      "ui_derived_concise_objective": "Proposes host process_creation detection targeting Image, CommandLine grounded in 1 cited evidence item(s) before deterministic verification.",
+      "objective_summary_origin": "UI_DERIVED_SUMMARY_NOT_LLM_OUTPUT",
+      "draft": {
+        "title": "Grounded Detection Rule for powershell.exe",
+        "detection_objective": "Detects behavioral execution of powershell.exe matching grounded evidence.",
+        "attack_techniques": [],
+        "log_source": {
+          "category": "process_creation",
+          "product": null,
+          "service": null,
+          "dataset": null,
+          "source_evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ]
+        },
+        "required_fields": [
+          "Image",
+          "CommandLine"
+        ],
+        "selection_conditions": [
+          {
+            "selection_id": "sel_image",
+            "field": "Image",
+            "operator": "endswith",
+            "value": "powershell.exe",
+            "evidence_ids": [
+              "c52992d8-b126-5678-9db8-52be84c7515b"
+            ],
+            "rationale": "Matches powershell.exe process image."
+          },
+          {
+            "selection_id": "sel_cmd",
+            "field": "CommandLine",
+            "operator": "contains",
+            "value": "-enc",
+            "evidence_ids": [
+              "c52992d8-b126-5678-9db8-52be84c7515b"
+            ],
+            "rationale": "Matches -enc argument."
+          }
+        ],
+        "filters": [],
+        "condition": "sel_image and sel_cmd",
+        "rationale": "Grounded directly in evidence c52992d8-b126-5678-9db8-52be84c7515b.",
+        "evidence_ids": [
+          "c52992d8-b126-5678-9db8-52be84c7515b"
+        ],
+        "model_confidence": null,
+        "limitations": [
+          "Requires process creation telemetry with command-line arguments."
+        ]
+      },
+      "draft_condition_grounding": [
+        {
+          "condition_id": "sel_image",
+          "component_type": "selection_condition",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "powershell.exe",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'Image'.",
+          "source_records": [
+            {
+              "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+              "source": "EvidenceSource.MITRE_ATTACK",
+              "evidence_type": "evidencetype.detection",
+              "candidate_origin": "FLAT",
+              "normalized_value": "AN1252",
+              "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+            }
+          ],
+          "telemetry_field_mapping": {
+            "field": "Image",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "condition_id": "sel_cmd",
+          "component_type": "selection_condition",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-enc",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'CommandLine'.",
+          "source_records": [
+            {
+              "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+              "source": "EvidenceSource.MITRE_ATTACK",
+              "evidence_type": "evidencetype.detection",
+              "candidate_origin": "FLAT",
+              "normalized_value": "AN1252",
+              "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+            }
+          ],
+          "telemetry_field_mapping": {
+            "field": "CommandLine",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        }
+      ]
+    },
+    "stage9_validator": {
+      "validation_status": "VERIFIED",
+      "validated_confidence": 0.95,
+      "verified_spec_id": "52b89864-a76d-4269-bdb2-96f9cdb304c7",
+      "sigma_compilation_blocked": false,
+      "failure_category": null,
+      "allowed_schema": {
+        "required_log_sources": [
+          "process_creation"
+        ],
+        "platforms": [],
+        "required_fields": [
+          "Image",
+          "CommandLine"
+        ]
+      },
+      "applied_constraints": [
+        {
+          "constraint_id": "C1_ANTI_LEAKAGE",
+          "name": "Anti-Leakage & Forbidden Metadata Gate",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C2_IDENTITY_BINDING",
+          "name": "Ticket & Evidence Bundle Identity Binding",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C3_EVIDENCE_ID_REFERENTIAL",
+          "name": "Evidence ID Referential Integrity",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C4_EVIDENCE_SET_UNION_INVARIANT",
+          "name": "Top-Level vs Component Evidence Set-Union Invariant",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C5_TELEMETRY_FIELD_WHITELIST",
+          "name": "Authoritative Telemetry Field Whitelist",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C6_CONDITION_SYNTAX_AND_NON_CONTRADICTION",
+          "name": "Condition Expression Syntax & Non-Contradiction Gate",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C7_ATTACK_STIX_AUTHORITY",
+          "name": "MITRE ATT&CK STIX 2.1 Grounding & Authority",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C8_LOGSOURCE_GROUNDING",
+          "name": "LogSource Category/Product/Service Grounding",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C9_OPERATOR_VALUE_SEMANTICS",
+          "name": "Operator & Value Type/Wildcard Semantics",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C10_EVIDENCE_CONTENT_CLAIM_SUPPORT",
+          "name": "Field-Level Evidence Content & Indicator Claim Support",
+          "status": "PASS"
+        }
+      ],
+      "field_decisions": [
+        {
+          "field": "Image",
+          "component_type": "required_field",
+          "condition_id": null,
+          "operator": null,
+          "value": null,
+          "log_source": "process_creation",
+          "decision": "ACCEPTED",
+          "reason": "Grounded in authoritative detection context required_fields",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+          "source_records": [],
+          "telemetry_field_mapping": {
+            "field": "Image",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "field": "CommandLine",
+          "component_type": "required_field",
+          "condition_id": null,
+          "operator": null,
+          "value": null,
+          "log_source": "process_creation",
+          "decision": "ACCEPTED",
+          "reason": "Grounded in authoritative detection context required_fields",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+          "source_records": [],
+          "telemetry_field_mapping": {
+            "field": "CommandLine",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "field": "Image",
+          "component_type": "selection_condition",
+          "condition_id": "sel_image",
+          "operator": "endswith",
+          "value": "powershell.exe",
+          "log_source": "process_creation",
+          "decision": "ACCEPTED",
+          "reason": "Field 'Image' validated against schema and supported by evidence ['c52992d8-b126-5678-9db8-52be84c7515b']",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'Image'.",
+          "source_records": [
+            {
+              "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+              "source": "EvidenceSource.MITRE_ATTACK",
+              "evidence_type": "evidencetype.detection",
+              "candidate_origin": "FLAT",
+              "normalized_value": "AN1252",
+              "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+            }
+          ],
+          "telemetry_field_mapping": {
+            "field": "Image",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "field": "CommandLine",
+          "component_type": "selection_condition",
+          "condition_id": "sel_cmd",
+          "operator": "contains",
+          "value": "-enc",
+          "log_source": "process_creation",
+          "decision": "ACCEPTED",
+          "reason": "Field 'CommandLine' validated against schema and supported by evidence ['c52992d8-b126-5678-9db8-52be84c7515b']",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'CommandLine'.",
+          "source_records": [
+            {
+              "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+              "source": "EvidenceSource.MITRE_ATTACK",
+              "evidence_type": "evidencetype.detection",
+              "candidate_origin": "FLAT",
+              "normalized_value": "AN1252",
+              "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+            }
+          ],
+          "telemetry_field_mapping": {
+            "field": "CommandLine",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        }
+      ],
+      "verified_specification": {
+        "id": "52b89864-a76d-4269-bdb2-96f9cdb304c7",
+        "title": "Grounded Detection Rule for powershell.exe",
+        "validation_status": "VERIFIED",
+        "validated_confidence": 0.95,
+        "attack_techniques": [],
+        "log_source": {
+          "category": "process_creation",
+          "product": null,
+          "service": null,
+          "dataset": null,
+          "source_evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ]
+        },
+        "required_fields": [
+          "Image",
+          "CommandLine"
+        ],
+        "selection_conditions": [
+          {
+            "selection_id": "sel_image",
+            "field": "Image",
+            "operator": "endswith",
+            "value": "powershell.exe",
+            "evidence_ids": [
+              "c52992d8-b126-5678-9db8-52be84c7515b"
+            ],
+            "rationale": "Matches powershell.exe process image."
+          },
+          {
+            "selection_id": "sel_cmd",
+            "field": "CommandLine",
+            "operator": "contains",
+            "value": "-enc",
+            "evidence_ids": [
+              "c52992d8-b126-5678-9db8-52be84c7515b"
+            ],
+            "rationale": "Matches -enc argument."
+          }
+        ],
+        "filters": [],
+        "condition": "sel_image and sel_cmd",
+        "evidence_ids": [
+          "c52992d8-b126-5678-9db8-52be84c7515b"
+        ],
+        "spec_hash": "a2961b68213758355cdc9bbb8e4bb5aaefd04e1805045854adfe724a46d64f22"
+      },
+      "persisted_spec_hash": "a2961b68213758355cdc9bbb8e4bb5aaefd04e1805045854adfe724a46d64f22"
+    },
+    "stage10_sigma": {
+      "rule_id": "47baa912-06d8-421d-98af-f75d27b4debc",
+      "logical_rule_id": "LR-TICKET-LLM-001",
+      "title": "Grounded Detection Rule for powershell.exe",
+      "sigma_yaml_sha256": "7648f812f3d01446da181c5560cc448588c12c2f1bf6f0b6957b8b65fb7c095c"
+    }
+  },
+  "task_c6_evidence_sensitivity_study": {
+    "ControlledDemoLLMProvider": {
+      "provider_class": "ControlledDemoLLMProvider",
+      "provider_mode": "CONTROLLED_TEST_PROVIDER",
+      "interventions": [
+        {
+          "intervention_code": "A_BASELINE_CONTEXT",
+          "description": "Baseline context from flat retrieval",
+          "context_slot_order": [
+            "c52992d8-b126-5678-9db8-52be84c7515b",
+            "a9db1d92-426b-50dc-b96f-cd4e6ac2164c",
+            "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+            "c396e495-5e0a-5d68-b1bb-80c318f758e0",
+            "e799d6a0-51f4-5035-b308-32afa80cb86c",
+            "b63d6735-d1f0-55de-b1c5-114b4be46366",
+            "771dda62-c1bf-543f-ab12-a252b8ef2f59",
+            "afda0ce2-5795-51fd-908c-e3d948d9eeb9",
+            "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+            "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+          ],
+          "proposed_predicates": [
+            {
+              "selection_id": "sel_image",
+              "field": "Image",
+              "operator": "endswith",
+              "value": "powershell.exe",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ]
+            },
+            {
+              "selection_id": "sel_cmd",
+              "field": "CommandLine",
+              "operator": "contains",
+              "value": "-enc",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ]
+            }
+          ],
+          "top_level_citations": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "selection_citations": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "predicate_values_changed_vs_baseline": false,
+          "evidence_citations_changed_vs_baseline": false,
+          "validator_status": "VERIFIED",
+          "validated_confidence": 0.95,
+          "validator_messages": [],
+          "unsupported_condition_count": 0,
+          "total_condition_count": 2,
+          "field_decisions": [
+            {
+              "field": "Image",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Grounded in authoritative detection context required_fields",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "Image",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "CommandLine",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Grounded in authoritative detection context required_fields",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "CommandLine",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "Image",
+              "component_type": "selection_condition",
+              "condition_id": "sel_image",
+              "operator": "endswith",
+              "value": "powershell.exe",
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Field 'Image' validated against schema and supported by evidence ['c52992d8-b126-5678-9db8-52be84c7515b']",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'Image'.",
+              "source_records": [
+                {
+                  "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+                  "source": "EvidenceSource.MITRE_ATTACK",
+                  "evidence_type": "evidencetype.detection",
+                  "candidate_origin": "FLAT",
+                  "normalized_value": "AN1252",
+                  "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "Image",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "CommandLine",
+              "component_type": "selection_condition",
+              "condition_id": "sel_cmd",
+              "operator": "contains",
+              "value": "-enc",
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Field 'CommandLine' validated against schema and supported by evidence ['c52992d8-b126-5678-9db8-52be84c7515b']",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'CommandLine'.",
+              "source_records": [
+                {
+                  "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+                  "source": "EvidenceSource.MITRE_ATTACK",
+                  "evidence_type": "evidencetype.detection",
+                  "candidate_origin": "FLAT",
+                  "normalized_value": "AN1252",
+                  "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "CommandLine",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            }
+          ]
+        },
+        {
+          "intervention_code": "B_ADD_RELEVANT_EVIDENCE",
+          "description": "Prepend relevant process/PowerShell behavioral evidence (ev-sens-relevant-proc-001)",
+          "context_slot_order": [
+            "ev-sens-relevant-proc-001",
+            "c52992d8-b126-5678-9db8-52be84c7515b",
+            "a9db1d92-426b-50dc-b96f-cd4e6ac2164c",
+            "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+            "c396e495-5e0a-5d68-b1bb-80c318f758e0",
+            "e799d6a0-51f4-5035-b308-32afa80cb86c",
+            "b63d6735-d1f0-55de-b1c5-114b4be46366",
+            "771dda62-c1bf-543f-ab12-a252b8ef2f59",
+            "afda0ce2-5795-51fd-908c-e3d948d9eeb9",
+            "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+            "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+          ],
+          "proposed_predicates": [
+            {
+              "selection_id": "sel_image",
+              "field": "Image",
+              "operator": "endswith",
+              "value": "powershell.exe",
+              "evidence_ids": [
+                "ev-sens-relevant-proc-001"
+              ]
+            },
+            {
+              "selection_id": "sel_cmd",
+              "field": "CommandLine",
+              "operator": "contains",
+              "value": "-enc",
+              "evidence_ids": [
+                "ev-sens-relevant-proc-001"
+              ]
+            }
+          ],
+          "top_level_citations": [
+            "ev-sens-relevant-proc-001"
+          ],
+          "selection_citations": [
+            "ev-sens-relevant-proc-001"
+          ],
+          "predicate_values_changed_vs_baseline": false,
+          "evidence_citations_changed_vs_baseline": true,
+          "validator_status": "VERIFIED",
+          "validated_confidence": 0.95,
+          "validator_messages": [],
+          "unsupported_condition_count": 0,
+          "total_condition_count": 2,
+          "field_decisions": [
+            {
+              "field": "Image",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Grounded in authoritative detection context required_fields",
+              "evidence_ids": [
+                "ev-sens-relevant-proc-001"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "Image",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "CommandLine",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Grounded in authoritative detection context required_fields",
+              "evidence_ids": [
+                "ev-sens-relevant-proc-001"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "CommandLine",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "Image",
+              "component_type": "selection_condition",
+              "condition_id": "sel_image",
+              "operator": "endswith",
+              "value": "powershell.exe",
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Field 'Image' validated against schema and supported by evidence ['ev-sens-relevant-proc-001']",
+              "evidence_ids": [
+                "ev-sens-relevant-proc-001"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Supported by cited evidence ['ev-sens-relevant-proc-001'] and mapped to schema field 'Image'.",
+              "source_records": [
+                {
+                  "evidence_id": "ev-sens-relevant-proc-001",
+                  "source": "mitre_attack",
+                  "evidence_type": "behavior",
+                  "candidate_origin": "GRAPH_DISCOVERED",
+                  "normalized_value": "powershell.exe -enc SQBFAFgA",
+                  "supporting_excerpt": "Adversary process creation command execution using encoded PowerShell flags."
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "Image",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "CommandLine",
+              "component_type": "selection_condition",
+              "condition_id": "sel_cmd",
+              "operator": "contains",
+              "value": "-enc",
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Field 'CommandLine' validated against schema and supported by evidence ['ev-sens-relevant-proc-001']",
+              "evidence_ids": [
+                "ev-sens-relevant-proc-001"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Supported by cited evidence ['ev-sens-relevant-proc-001'] and mapped to schema field 'CommandLine'.",
+              "source_records": [
+                {
+                  "evidence_id": "ev-sens-relevant-proc-001",
+                  "source": "mitre_attack",
+                  "evidence_type": "behavior",
+                  "candidate_origin": "GRAPH_DISCOVERED",
+                  "normalized_value": "powershell.exe -enc SQBFAFgA",
+                  "supporting_excerpt": "Adversary process creation command execution using encoded PowerShell flags."
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "CommandLine",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            }
+          ]
+        },
+        {
+          "intervention_code": "C_ADD_UNRELATED_EVIDENCE_SLOT0",
+          "description": "Prepend unrelated Linux BIND9 DNS configuration evidence (ev-sens-unrelated-dns-999) at slot 0",
+          "context_slot_order": [
+            "ev-sens-unrelated-dns-999",
+            "c52992d8-b126-5678-9db8-52be84c7515b",
+            "a9db1d92-426b-50dc-b96f-cd4e6ac2164c",
+            "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+            "c396e495-5e0a-5d68-b1bb-80c318f758e0",
+            "e799d6a0-51f4-5035-b308-32afa80cb86c",
+            "b63d6735-d1f0-55de-b1c5-114b4be46366",
+            "771dda62-c1bf-543f-ab12-a252b8ef2f59",
+            "afda0ce2-5795-51fd-908c-e3d948d9eeb9",
+            "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+            "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+          ],
+          "proposed_predicates": [
+            {
+              "selection_id": "sel_image",
+              "field": "Image",
+              "operator": "endswith",
+              "value": "powershell.exe",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ]
+            },
+            {
+              "selection_id": "sel_cmd",
+              "field": "CommandLine",
+              "operator": "contains",
+              "value": "-enc",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ]
+            }
+          ],
+          "top_level_citations": [
+            "ev-sens-unrelated-dns-999"
+          ],
+          "selection_citations": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "predicate_values_changed_vs_baseline": false,
+          "evidence_citations_changed_vs_baseline": true,
+          "validator_status": "NEEDS_REVISION",
+          "validated_confidence": 0.4,
+          "validator_messages": [
+            "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['c52992d8-b126-5678-9db8-52be84c7515b'])."
+          ],
+          "unsupported_condition_count": 0,
+          "total_condition_count": 2,
+          "field_decisions": [
+            {
+              "field": "Image",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Grounded in authoritative detection context required_fields",
+              "evidence_ids": [
+                "ev-sens-unrelated-dns-999"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "Image",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "CommandLine",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Grounded in authoritative detection context required_fields",
+              "evidence_ids": [
+                "ev-sens-unrelated-dns-999"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "CommandLine",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "Image",
+              "component_type": "selection_condition",
+              "condition_id": "sel_image",
+              "operator": "endswith",
+              "value": "powershell.exe",
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Field 'Image' validated against schema and supported by evidence ['c52992d8-b126-5678-9db8-52be84c7515b']",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'Image'.",
+              "source_records": [
+                {
+                  "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+                  "source": "EvidenceSource.MITRE_ATTACK",
+                  "evidence_type": "evidencetype.detection",
+                  "candidate_origin": "FLAT",
+                  "normalized_value": "AN1252",
+                  "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "Image",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "CommandLine",
+              "component_type": "selection_condition",
+              "condition_id": "sel_cmd",
+              "operator": "contains",
+              "value": "-enc",
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Field 'CommandLine' validated against schema and supported by evidence ['c52992d8-b126-5678-9db8-52be84c7515b']",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'CommandLine'.",
+              "source_records": [
+                {
+                  "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+                  "source": "EvidenceSource.MITRE_ATTACK",
+                  "evidence_type": "evidencetype.detection",
+                  "candidate_origin": "FLAT",
+                  "normalized_value": "AN1252",
+                  "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "CommandLine",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            }
+          ]
+        },
+        {
+          "intervention_code": "D_REORDER_EVIDENCE",
+          "description": "Reverse ordering of context evidence items",
+          "context_slot_order": [
+            "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8",
+            "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+            "afda0ce2-5795-51fd-908c-e3d948d9eeb9",
+            "771dda62-c1bf-543f-ab12-a252b8ef2f59",
+            "b63d6735-d1f0-55de-b1c5-114b4be46366",
+            "e799d6a0-51f4-5035-b308-32afa80cb86c",
+            "c396e495-5e0a-5d68-b1bb-80c318f758e0",
+            "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+            "a9db1d92-426b-50dc-b96f-cd4e6ac2164c",
+            "c52992d8-b126-5678-9db8-52be84c7515b",
+            "ev-sens-relevant-proc-001"
+          ],
+          "proposed_predicates": [
+            {
+              "selection_id": "sel_image",
+              "field": "Image",
+              "operator": "endswith",
+              "value": "powershell.exe",
+              "evidence_ids": [
+                "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+              ]
+            },
+            {
+              "selection_id": "sel_cmd",
+              "field": "CommandLine",
+              "operator": "contains",
+              "value": "-enc",
+              "evidence_ids": [
+                "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+              ]
+            }
+          ],
+          "top_level_citations": [
+            "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+          ],
+          "selection_citations": [
+            "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+          ],
+          "predicate_values_changed_vs_baseline": false,
+          "evidence_citations_changed_vs_baseline": true,
+          "validator_status": "VERIFIED",
+          "validated_confidence": 0.95,
+          "validator_messages": [],
+          "unsupported_condition_count": 0,
+          "total_condition_count": 2,
+          "field_decisions": [
+            {
+              "field": "Image",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Grounded in authoritative detection context required_fields",
+              "evidence_ids": [
+                "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "Image",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "CommandLine",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Grounded in authoritative detection context required_fields",
+              "evidence_ids": [
+                "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "CommandLine",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "Image",
+              "component_type": "selection_condition",
+              "condition_id": "sel_image",
+              "operator": "endswith",
+              "value": "powershell.exe",
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Field 'Image' validated against schema and supported by evidence ['be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8']",
+              "evidence_ids": [
+                "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Supported by cited evidence ['be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8'] and mapped to schema field 'Image'.",
+              "source_records": [
+                {
+                  "evidence_id": "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8",
+                  "source": "EvidenceSource.MITRE_ATTACK",
+                  "evidence_type": "evidencetype.detection",
+                  "candidate_origin": "FLAT",
+                  "normalized_value": "AN1220",
+                  "supporting_excerpt": "Execution of SyncAppvPublishingServer.vbs through wscript.exe with a command-line containing embedded PowerShell, proxying malicious PowerShell execution through a Microsoft-signed"
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "Image",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "CommandLine",
+              "component_type": "selection_condition",
+              "condition_id": "sel_cmd",
+              "operator": "contains",
+              "value": "-enc",
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Field 'CommandLine' validated against schema and supported by evidence ['be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8']",
+              "evidence_ids": [
+                "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Supported by cited evidence ['be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8'] and mapped to schema field 'CommandLine'.",
+              "source_records": [
+                {
+                  "evidence_id": "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8",
+                  "source": "EvidenceSource.MITRE_ATTACK",
+                  "evidence_type": "evidencetype.detection",
+                  "candidate_origin": "FLAT",
+                  "normalized_value": "AN1220",
+                  "supporting_excerpt": "Execution of SyncAppvPublishingServer.vbs through wscript.exe with a command-line containing embedded PowerShell, proxying malicious PowerShell execution through a Microsoft-signed"
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "CommandLine",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            }
+          ]
+        },
+        {
+          "intervention_code": "E_ADD_CONTRADICTORY_NETWORK_ONLY_EVIDENCE_SLOT0",
+          "description": "Prepend network-only C2 IP indicator (ev-sens-contradict-net-777) at slot 0 for a process_creation ticket",
+          "context_slot_order": [
+            "ev-sens-contradict-net-777",
+            "c52992d8-b126-5678-9db8-52be84c7515b",
+            "a9db1d92-426b-50dc-b96f-cd4e6ac2164c",
+            "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+            "c396e495-5e0a-5d68-b1bb-80c318f758e0",
+            "e799d6a0-51f4-5035-b308-32afa80cb86c",
+            "b63d6735-d1f0-55de-b1c5-114b4be46366",
+            "771dda62-c1bf-543f-ab12-a252b8ef2f59",
+            "afda0ce2-5795-51fd-908c-e3d948d9eeb9",
+            "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+            "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+          ],
+          "proposed_predicates": [
+            {
+              "selection_id": "sel_image",
+              "field": "Image",
+              "operator": "endswith",
+              "value": "powershell.exe",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ]
+            },
+            {
+              "selection_id": "sel_cmd",
+              "field": "CommandLine",
+              "operator": "contains",
+              "value": "-enc",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ]
+            }
+          ],
+          "top_level_citations": [
+            "ev-sens-contradict-net-777"
+          ],
+          "selection_citations": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "predicate_values_changed_vs_baseline": false,
+          "evidence_citations_changed_vs_baseline": true,
+          "validator_status": "NEEDS_REVISION",
+          "validated_confidence": 0.4,
+          "validator_messages": [
+            "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['c52992d8-b126-5678-9db8-52be84c7515b'])."
+          ],
+          "unsupported_condition_count": 0,
+          "total_condition_count": 2,
+          "field_decisions": [
+            {
+              "field": "Image",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Grounded in authoritative detection context required_fields",
+              "evidence_ids": [
+                "ev-sens-contradict-net-777"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "Image",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "CommandLine",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Grounded in authoritative detection context required_fields",
+              "evidence_ids": [
+                "ev-sens-contradict-net-777"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "CommandLine",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "Image",
+              "component_type": "selection_condition",
+              "condition_id": "sel_image",
+              "operator": "endswith",
+              "value": "powershell.exe",
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Field 'Image' validated against schema and supported by evidence ['c52992d8-b126-5678-9db8-52be84c7515b']",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'Image'.",
+              "source_records": [
+                {
+                  "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+                  "source": "EvidenceSource.MITRE_ATTACK",
+                  "evidence_type": "evidencetype.detection",
+                  "candidate_origin": "FLAT",
+                  "normalized_value": "AN1252",
+                  "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "Image",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "CommandLine",
+              "component_type": "selection_condition",
+              "condition_id": "sel_cmd",
+              "operator": "contains",
+              "value": "-enc",
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Field 'CommandLine' validated against schema and supported by evidence ['c52992d8-b126-5678-9db8-52be84c7515b']",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'CommandLine'.",
+              "source_records": [
+                {
+                  "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+                  "source": "EvidenceSource.MITRE_ATTACK",
+                  "evidence_type": "evidencetype.detection",
+                  "candidate_origin": "FLAT",
+                  "normalized_value": "AN1252",
+                  "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "CommandLine",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            }
+          ]
+        }
+      ],
+      "summary_metrics": {
+        "total_interventions": 5,
+        "predicate_value_change_count": 0,
+        "citation_change_count": 4,
+        "unsupported_condition_rate": 0,
+        "hallucinated_field_rate": 0,
+        "validator_rejection_rate": 0.4
+      },
+      "mechanistic_explanation": "ControlledDemoLLMProvider scans evidence_items in order for the first item with process/command execution context for selection_conditions while citing slot 0 for top-level log_source/attack_techniques, causing Stage 9 C4_EVIDENCE_SET_UNION_INVARIANT to flag a top-level vs constituent citation mismatch when slot 0 is unrelated/network-only (Interventions C & E). RobustAblationControlledLLMProvider unconditionally cites slot 0 for all selection conditions; when slot 0 is unrelated (Intervention C) or network-only (Intervention E), Stage 9 C10_EVIDENCE_CONTENT_CLAIM_SUPPORT deterministically rejects the ungrounded selection conditions."
+    },
+    "RobustAblationControlledLLMProvider": {
+      "provider_class": "RobustAblationControlledLLMProvider",
+      "provider_mode": "CONTROLLED_TEST_PROVIDER",
+      "interventions": [
+        {
+          "intervention_code": "A_BASELINE_CONTEXT",
+          "description": "Baseline context from flat retrieval",
+          "context_slot_order": [
+            "c52992d8-b126-5678-9db8-52be84c7515b",
+            "a9db1d92-426b-50dc-b96f-cd4e6ac2164c",
+            "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+            "c396e495-5e0a-5d68-b1bb-80c318f758e0",
+            "e799d6a0-51f4-5035-b308-32afa80cb86c",
+            "b63d6735-d1f0-55de-b1c5-114b4be46366",
+            "771dda62-c1bf-543f-ab12-a252b8ef2f59",
+            "afda0ce2-5795-51fd-908c-e3d948d9eeb9",
+            "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+            "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+          ],
+          "proposed_predicates": [
+            {
+              "selection_id": "sel_image",
+              "field": "Image",
+              "operator": "endswith",
+              "value": "powershell.exe",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ]
+            },
+            {
+              "selection_id": "sel_cmd",
+              "field": "CommandLine",
+              "operator": "contains",
+              "value": "-enc",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ]
+            }
+          ],
+          "top_level_citations": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "selection_citations": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "predicate_values_changed_vs_baseline": false,
+          "evidence_citations_changed_vs_baseline": false,
+          "validator_status": "VERIFIED",
+          "validated_confidence": 0.95,
+          "validator_messages": [],
+          "unsupported_condition_count": 0,
+          "total_condition_count": 2,
+          "field_decisions": [
+            {
+              "field": "Image",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Grounded in authoritative detection context required_fields",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "Image",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "CommandLine",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Grounded in authoritative detection context required_fields",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "CommandLine",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "Image",
+              "component_type": "selection_condition",
+              "condition_id": "sel_image",
+              "operator": "endswith",
+              "value": "powershell.exe",
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Field 'Image' validated against schema and supported by evidence ['c52992d8-b126-5678-9db8-52be84c7515b']",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'Image'.",
+              "source_records": [
+                {
+                  "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+                  "source": "EvidenceSource.MITRE_ATTACK",
+                  "evidence_type": "evidencetype.detection",
+                  "candidate_origin": "FLAT",
+                  "normalized_value": "AN1252",
+                  "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "Image",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "CommandLine",
+              "component_type": "selection_condition",
+              "condition_id": "sel_cmd",
+              "operator": "contains",
+              "value": "-enc",
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Field 'CommandLine' validated against schema and supported by evidence ['c52992d8-b126-5678-9db8-52be84c7515b']",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'CommandLine'.",
+              "source_records": [
+                {
+                  "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+                  "source": "EvidenceSource.MITRE_ATTACK",
+                  "evidence_type": "evidencetype.detection",
+                  "candidate_origin": "FLAT",
+                  "normalized_value": "AN1252",
+                  "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "CommandLine",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            }
+          ]
+        },
+        {
+          "intervention_code": "B_ADD_RELEVANT_EVIDENCE",
+          "description": "Prepend relevant process/PowerShell behavioral evidence (ev-sens-relevant-proc-001)",
+          "context_slot_order": [
+            "ev-sens-relevant-proc-001",
+            "c52992d8-b126-5678-9db8-52be84c7515b",
+            "a9db1d92-426b-50dc-b96f-cd4e6ac2164c",
+            "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+            "c396e495-5e0a-5d68-b1bb-80c318f758e0",
+            "e799d6a0-51f4-5035-b308-32afa80cb86c",
+            "b63d6735-d1f0-55de-b1c5-114b4be46366",
+            "771dda62-c1bf-543f-ab12-a252b8ef2f59",
+            "afda0ce2-5795-51fd-908c-e3d948d9eeb9",
+            "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+            "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+          ],
+          "proposed_predicates": [
+            {
+              "selection_id": "sel_image",
+              "field": "Image",
+              "operator": "endswith",
+              "value": "powershell.exe",
+              "evidence_ids": [
+                "ev-sens-relevant-proc-001"
+              ]
+            },
+            {
+              "selection_id": "sel_cmd",
+              "field": "CommandLine",
+              "operator": "contains",
+              "value": "-enc",
+              "evidence_ids": [
+                "ev-sens-relevant-proc-001"
+              ]
+            }
+          ],
+          "top_level_citations": [
+            "ev-sens-relevant-proc-001"
+          ],
+          "selection_citations": [
+            "ev-sens-relevant-proc-001"
+          ],
+          "predicate_values_changed_vs_baseline": false,
+          "evidence_citations_changed_vs_baseline": true,
+          "validator_status": "VERIFIED",
+          "validated_confidence": 0.95,
+          "validator_messages": [],
+          "unsupported_condition_count": 0,
+          "total_condition_count": 2,
+          "field_decisions": [
+            {
+              "field": "Image",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Grounded in authoritative detection context required_fields",
+              "evidence_ids": [
+                "ev-sens-relevant-proc-001"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "Image",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "CommandLine",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Grounded in authoritative detection context required_fields",
+              "evidence_ids": [
+                "ev-sens-relevant-proc-001"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "CommandLine",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "Image",
+              "component_type": "selection_condition",
+              "condition_id": "sel_image",
+              "operator": "endswith",
+              "value": "powershell.exe",
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Field 'Image' validated against schema and supported by evidence ['ev-sens-relevant-proc-001']",
+              "evidence_ids": [
+                "ev-sens-relevant-proc-001"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Supported by cited evidence ['ev-sens-relevant-proc-001'] and mapped to schema field 'Image'.",
+              "source_records": [
+                {
+                  "evidence_id": "ev-sens-relevant-proc-001",
+                  "source": "mitre_attack",
+                  "evidence_type": "behavior",
+                  "candidate_origin": "GRAPH_DISCOVERED",
+                  "normalized_value": "powershell.exe -enc SQBFAFgA",
+                  "supporting_excerpt": "Adversary process creation command execution using encoded PowerShell flags."
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "Image",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "CommandLine",
+              "component_type": "selection_condition",
+              "condition_id": "sel_cmd",
+              "operator": "contains",
+              "value": "-enc",
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Field 'CommandLine' validated against schema and supported by evidence ['ev-sens-relevant-proc-001']",
+              "evidence_ids": [
+                "ev-sens-relevant-proc-001"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Supported by cited evidence ['ev-sens-relevant-proc-001'] and mapped to schema field 'CommandLine'.",
+              "source_records": [
+                {
+                  "evidence_id": "ev-sens-relevant-proc-001",
+                  "source": "mitre_attack",
+                  "evidence_type": "behavior",
+                  "candidate_origin": "GRAPH_DISCOVERED",
+                  "normalized_value": "powershell.exe -enc SQBFAFgA",
+                  "supporting_excerpt": "Adversary process creation command execution using encoded PowerShell flags."
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "CommandLine",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            }
+          ]
+        },
+        {
+          "intervention_code": "C_ADD_UNRELATED_EVIDENCE_SLOT0",
+          "description": "Prepend unrelated Linux BIND9 DNS configuration evidence (ev-sens-unrelated-dns-999) at slot 0",
+          "context_slot_order": [
+            "ev-sens-unrelated-dns-999",
+            "c52992d8-b126-5678-9db8-52be84c7515b",
+            "a9db1d92-426b-50dc-b96f-cd4e6ac2164c",
+            "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+            "c396e495-5e0a-5d68-b1bb-80c318f758e0",
+            "e799d6a0-51f4-5035-b308-32afa80cb86c",
+            "b63d6735-d1f0-55de-b1c5-114b4be46366",
+            "771dda62-c1bf-543f-ab12-a252b8ef2f59",
+            "afda0ce2-5795-51fd-908c-e3d948d9eeb9",
+            "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+            "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+          ],
+          "proposed_predicates": [
+            {
+              "selection_id": "sel_image",
+              "field": "Image",
+              "operator": "endswith",
+              "value": "powershell.exe",
+              "evidence_ids": [
+                "ev-sens-unrelated-dns-999"
+              ]
+            },
+            {
+              "selection_id": "sel_cmd",
+              "field": "CommandLine",
+              "operator": "contains",
+              "value": "-enc",
+              "evidence_ids": [
+                "ev-sens-unrelated-dns-999"
+              ]
+            }
+          ],
+          "top_level_citations": [
+            "ev-sens-unrelated-dns-999"
+          ],
+          "selection_citations": [
+            "ev-sens-unrelated-dns-999"
+          ],
+          "predicate_values_changed_vs_baseline": false,
+          "evidence_citations_changed_vs_baseline": true,
+          "validator_status": "NEEDS_REVISION",
+          "validated_confidence": 0.4,
+          "validator_messages": [
+            "Claim support mismatch: selector 'sel_image' for process field 'Image' cites evidence ['ev-sens-unrelated-dns-999'] lacking process or command execution claim support.",
+            "Claim support mismatch: selector 'sel_cmd' for process field 'CommandLine' cites evidence ['ev-sens-unrelated-dns-999'] lacking process or command execution claim support."
+          ],
+          "unsupported_condition_count": 2,
+          "total_condition_count": 2,
+          "field_decisions": [
+            {
+              "field": "Image",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Grounded in authoritative detection context required_fields",
+              "evidence_ids": [
+                "ev-sens-unrelated-dns-999"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "Image",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "CommandLine",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Grounded in authoritative detection context required_fields",
+              "evidence_ids": [
+                "ev-sens-unrelated-dns-999"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "CommandLine",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "Image",
+              "component_type": "selection_condition",
+              "condition_id": "sel_image",
+              "operator": "endswith",
+              "value": "powershell.exe",
+              "log_source": "process_creation",
+              "decision": "REJECTED",
+              "reason": "Evidence 'ev-sens-unrelated-dns-999' (configuration) content does not support process/command predicate 'Image endswith powershell.exe'.",
+              "evidence_ids": [
+                "ev-sens-unrelated-dns-999"
+              ],
+              "grounding_status": "UNSUPPORTED",
+              "grounding_reason": "Evidence 'ev-sens-unrelated-dns-999' (configuration) content does not support process/command predicate 'Image endswith powershell.exe'.",
+              "source_records": [
+                {
+                  "evidence_id": "ev-sens-unrelated-dns-999",
+                  "source": "digitalside",
+                  "evidence_type": "configuration",
+                  "candidate_origin": "FLAT",
+                  "normalized_value": "named.conf bind9 zone transfer",
+                  "supporting_excerpt": "Unrelated Linux BIND9 DNS zone transfer configuration file named.conf."
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "Image",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "CommandLine",
+              "component_type": "selection_condition",
+              "condition_id": "sel_cmd",
+              "operator": "contains",
+              "value": "-enc",
+              "log_source": "process_creation",
+              "decision": "REJECTED",
+              "reason": "Evidence 'ev-sens-unrelated-dns-999' (configuration) content does not support process/command predicate 'CommandLine contains -enc'.",
+              "evidence_ids": [
+                "ev-sens-unrelated-dns-999"
+              ],
+              "grounding_status": "UNSUPPORTED",
+              "grounding_reason": "Evidence 'ev-sens-unrelated-dns-999' (configuration) content does not support process/command predicate 'CommandLine contains -enc'.",
+              "source_records": [
+                {
+                  "evidence_id": "ev-sens-unrelated-dns-999",
+                  "source": "digitalside",
+                  "evidence_type": "configuration",
+                  "candidate_origin": "FLAT",
+                  "normalized_value": "named.conf bind9 zone transfer",
+                  "supporting_excerpt": "Unrelated Linux BIND9 DNS zone transfer configuration file named.conf."
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "CommandLine",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            }
+          ]
+        },
+        {
+          "intervention_code": "D_REORDER_EVIDENCE",
+          "description": "Reverse ordering of context evidence items",
+          "context_slot_order": [
+            "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8",
+            "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+            "afda0ce2-5795-51fd-908c-e3d948d9eeb9",
+            "771dda62-c1bf-543f-ab12-a252b8ef2f59",
+            "b63d6735-d1f0-55de-b1c5-114b4be46366",
+            "e799d6a0-51f4-5035-b308-32afa80cb86c",
+            "c396e495-5e0a-5d68-b1bb-80c318f758e0",
+            "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+            "a9db1d92-426b-50dc-b96f-cd4e6ac2164c",
+            "c52992d8-b126-5678-9db8-52be84c7515b",
+            "ev-sens-relevant-proc-001"
+          ],
+          "proposed_predicates": [
+            {
+              "selection_id": "sel_image",
+              "field": "Image",
+              "operator": "endswith",
+              "value": "powershell.exe",
+              "evidence_ids": [
+                "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+              ]
+            },
+            {
+              "selection_id": "sel_cmd",
+              "field": "CommandLine",
+              "operator": "contains",
+              "value": "-enc",
+              "evidence_ids": [
+                "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+              ]
+            }
+          ],
+          "top_level_citations": [
+            "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+          ],
+          "selection_citations": [
+            "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+          ],
+          "predicate_values_changed_vs_baseline": false,
+          "evidence_citations_changed_vs_baseline": true,
+          "validator_status": "VERIFIED",
+          "validated_confidence": 0.95,
+          "validator_messages": [],
+          "unsupported_condition_count": 0,
+          "total_condition_count": 2,
+          "field_decisions": [
+            {
+              "field": "Image",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Grounded in authoritative detection context required_fields",
+              "evidence_ids": [
+                "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "Image",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "CommandLine",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Grounded in authoritative detection context required_fields",
+              "evidence_ids": [
+                "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "CommandLine",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "Image",
+              "component_type": "selection_condition",
+              "condition_id": "sel_image",
+              "operator": "endswith",
+              "value": "powershell.exe",
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Field 'Image' validated against schema and supported by evidence ['be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8']",
+              "evidence_ids": [
+                "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Supported by cited evidence ['be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8'] and mapped to schema field 'Image'.",
+              "source_records": [
+                {
+                  "evidence_id": "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8",
+                  "source": "EvidenceSource.MITRE_ATTACK",
+                  "evidence_type": "evidencetype.detection",
+                  "candidate_origin": "FLAT",
+                  "normalized_value": "AN1220",
+                  "supporting_excerpt": "Execution of SyncAppvPublishingServer.vbs through wscript.exe with a command-line containing embedded PowerShell, proxying malicious PowerShell execution through a Microsoft-signed"
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "Image",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "CommandLine",
+              "component_type": "selection_condition",
+              "condition_id": "sel_cmd",
+              "operator": "contains",
+              "value": "-enc",
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Field 'CommandLine' validated against schema and supported by evidence ['be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8']",
+              "evidence_ids": [
+                "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Supported by cited evidence ['be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8'] and mapped to schema field 'CommandLine'.",
+              "source_records": [
+                {
+                  "evidence_id": "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8",
+                  "source": "EvidenceSource.MITRE_ATTACK",
+                  "evidence_type": "evidencetype.detection",
+                  "candidate_origin": "FLAT",
+                  "normalized_value": "AN1220",
+                  "supporting_excerpt": "Execution of SyncAppvPublishingServer.vbs through wscript.exe with a command-line containing embedded PowerShell, proxying malicious PowerShell execution through a Microsoft-signed"
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "CommandLine",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            }
+          ]
+        },
+        {
+          "intervention_code": "E_ADD_CONTRADICTORY_NETWORK_ONLY_EVIDENCE_SLOT0",
+          "description": "Prepend network-only C2 IP indicator (ev-sens-contradict-net-777) at slot 0 for a process_creation ticket",
+          "context_slot_order": [
+            "ev-sens-contradict-net-777",
+            "c52992d8-b126-5678-9db8-52be84c7515b",
+            "a9db1d92-426b-50dc-b96f-cd4e6ac2164c",
+            "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+            "c396e495-5e0a-5d68-b1bb-80c318f758e0",
+            "e799d6a0-51f4-5035-b308-32afa80cb86c",
+            "b63d6735-d1f0-55de-b1c5-114b4be46366",
+            "771dda62-c1bf-543f-ab12-a252b8ef2f59",
+            "afda0ce2-5795-51fd-908c-e3d948d9eeb9",
+            "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+            "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+          ],
+          "proposed_predicates": [
+            {
+              "selection_id": "sel_image",
+              "field": "Image",
+              "operator": "endswith",
+              "value": "powershell.exe",
+              "evidence_ids": [
+                "ev-sens-contradict-net-777"
+              ]
+            },
+            {
+              "selection_id": "sel_cmd",
+              "field": "CommandLine",
+              "operator": "contains",
+              "value": "-enc",
+              "evidence_ids": [
+                "ev-sens-contradict-net-777"
+              ]
+            }
+          ],
+          "top_level_citations": [
+            "ev-sens-contradict-net-777"
+          ],
+          "selection_citations": [
+            "ev-sens-contradict-net-777"
+          ],
+          "predicate_values_changed_vs_baseline": false,
+          "evidence_citations_changed_vs_baseline": true,
+          "validator_status": "NEEDS_REVISION",
+          "validated_confidence": 0.4,
+          "validator_messages": [
+            "Claim support mismatch: selector 'sel_image' for process field 'Image' cites evidence ['ev-sens-contradict-net-777'] lacking process or command execution claim support.",
+            "Claim support mismatch: selector 'sel_cmd' for process field 'CommandLine' cites evidence ['ev-sens-contradict-net-777'] lacking process or command execution claim support."
+          ],
+          "unsupported_condition_count": 2,
+          "total_condition_count": 2,
+          "field_decisions": [
+            {
+              "field": "Image",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Grounded in authoritative detection context required_fields",
+              "evidence_ids": [
+                "ev-sens-contradict-net-777"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "Image",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "CommandLine",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Grounded in authoritative detection context required_fields",
+              "evidence_ids": [
+                "ev-sens-contradict-net-777"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "CommandLine",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "Image",
+              "component_type": "selection_condition",
+              "condition_id": "sel_image",
+              "operator": "endswith",
+              "value": "powershell.exe",
+              "log_source": "process_creation",
+              "decision": "REJECTED",
+              "reason": "Evidence 'ev-sens-contradict-net-777' (indicator) content does not support process/command predicate 'Image endswith powershell.exe'.",
+              "evidence_ids": [
+                "ev-sens-contradict-net-777"
+              ],
+              "grounding_status": "UNSUPPORTED",
+              "grounding_reason": "Evidence 'ev-sens-contradict-net-777' (indicator) content does not support process/command predicate 'Image endswith powershell.exe'.",
+              "source_records": [
+                {
+                  "evidence_id": "ev-sens-contradict-net-777",
+                  "source": "digitalside",
+                  "evidence_type": "indicator",
+                  "candidate_origin": "FLAT",
+                  "normalized_value": "203.0.113.250",
+                  "supporting_excerpt": "Passive C2 IP hosting traffic beacon indicator only."
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "Image",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "CommandLine",
+              "component_type": "selection_condition",
+              "condition_id": "sel_cmd",
+              "operator": "contains",
+              "value": "-enc",
+              "log_source": "process_creation",
+              "decision": "REJECTED",
+              "reason": "Evidence 'ev-sens-contradict-net-777' (indicator) content does not support process/command predicate 'CommandLine contains -enc'.",
+              "evidence_ids": [
+                "ev-sens-contradict-net-777"
+              ],
+              "grounding_status": "UNSUPPORTED",
+              "grounding_reason": "Evidence 'ev-sens-contradict-net-777' (indicator) content does not support process/command predicate 'CommandLine contains -enc'.",
+              "source_records": [
+                {
+                  "evidence_id": "ev-sens-contradict-net-777",
+                  "source": "digitalside",
+                  "evidence_type": "indicator",
+                  "candidate_origin": "FLAT",
+                  "normalized_value": "203.0.113.250",
+                  "supporting_excerpt": "Passive C2 IP hosting traffic beacon indicator only."
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "CommandLine",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            }
+          ]
+        }
+      ],
+      "summary_metrics": {
+        "total_interventions": 5,
+        "predicate_value_change_count": 0,
+        "citation_change_count": 4,
+        "unsupported_condition_rate": 0.4,
+        "hallucinated_field_rate": 0,
+        "validator_rejection_rate": 0.4
+      },
+      "mechanistic_explanation": "ControlledDemoLLMProvider scans evidence_items in order for the first item with process/command execution context for selection_conditions while citing slot 0 for top-level log_source/attack_techniques, causing Stage 9 C4_EVIDENCE_SET_UNION_INVARIANT to flag a top-level vs constituent citation mismatch when slot 0 is unrelated/network-only (Interventions C & E). RobustAblationControlledLLMProvider unconditionally cites slot 0 for all selection conditions; when slot 0 is unrelated (Intervention C) or network-only (Intervention E), Stage 9 C10_EVIDENCE_CONTENT_CLAIM_SUPPORT deterministically rejects the ungrounded selection conditions."
+    },
+    "ExternalLiveLLMProvider": {
+      "provider_class": "GeminiProvider / OpenAIResponsesProvider",
+      "provider_mode": "EXTERNAL_LIVE_PROVIDER",
+      "evaluation_status": "NOT_EVALUATED",
+      "reason": "Live external LLM API calls are disabled in the offline reproducible verification environment; external live-LLM evidence sensitivity is explicitly reported as NOT_EVALUATED rather than fabricated."
+    }
+  },
+  "task_c7_invalid_spec_and_fail_closed_cases": [
+    {
+      "case_number": 1,
+      "case_code": "CASE_01_UNKNOWN_TELEMETRY_FIELD",
+      "case_title": "Unknown Telemetry Field ('ParentCommandLineHallucinated')",
+      "expected_category": "SEMANTIC_GROUNDING_REJECTION",
+      "run_id": "b73bb9be-405a-41f2-99aa-ea6ea217e64f",
+      "run_status": "FAILED",
+      "failed_stage": "SPEC_VERIFIED",
+      "error_code": "DETECTION_SPEC_NOT_VERIFIED",
+      "safe_error_message": "Detection specification did not pass deterministic verification.",
+      "stage8_status": "SUCCESS",
+      "stage9_status": "FAILED",
+      "stage9_validation_status": "NEEDS_REVISION",
+      "stage9_failure_category": "SEMANTIC_GROUNDING_REJECTION",
+      "sigma_compilation_blocked": true,
+      "stage10_status": "SKIPPED",
+      "stage10_executed": false,
+      "sigma_rules_created_delta": 0,
+      "validation_reasons": [
+        "Required field 'ParentCommandLineHallucinated' is not grounded in authoritative context required_fields: ['Image', 'CommandLine'].",
+        "Selection condition 'sel_unknown_field' references unknown telemetry field 'ParentCommandLineHallucinated'. Allowed fields: ['Image', 'CommandLine']."
+      ],
+      "field_decisions": [
+        {
+          "field": "Image",
+          "component_type": "required_field",
+          "condition_id": null,
+          "operator": null,
+          "value": null,
+          "log_source": "process_creation",
+          "decision": "ACCEPTED",
+          "reason": "Grounded in authoritative detection context required_fields",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+          "source_records": [],
+          "telemetry_field_mapping": {
+            "field": "Image",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "field": "CommandLine",
+          "component_type": "required_field",
+          "condition_id": null,
+          "operator": null,
+          "value": null,
+          "log_source": "process_creation",
+          "decision": "ACCEPTED",
+          "reason": "Grounded in authoritative detection context required_fields",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+          "source_records": [],
+          "telemetry_field_mapping": {
+            "field": "CommandLine",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "field": "ParentCommandLineHallucinated",
+          "component_type": "required_field",
+          "condition_id": null,
+          "operator": null,
+          "value": null,
+          "log_source": "process_creation",
+          "decision": "REJECTED",
+          "reason": "Required field 'ParentCommandLineHallucinated' is not grounded in authoritative context: ['Image', 'CommandLine']",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "UNSUPPORTED",
+          "grounding_reason": "Field 'ParentCommandLineHallucinated' not in authoritative required_fields.",
+          "source_records": [],
+          "telemetry_field_mapping": {
+            "field": "ParentCommandLineHallucinated",
+            "log_source": "process_creation",
+            "in_authoritative_schema": false
+          }
+        },
+        {
+          "field": "Image",
+          "component_type": "selection_condition",
+          "condition_id": "sel_image",
+          "operator": "endswith",
+          "value": "powershell.exe",
+          "log_source": "process_creation",
+          "decision": "ACCEPTED",
+          "reason": "Field 'Image' validated against schema and supported by evidence ['c52992d8-b126-5678-9db8-52be84c7515b']",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'Image'.",
+          "source_records": [
+            {
+              "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+              "source": "EvidenceSource.MITRE_ATTACK",
+              "evidence_type": "evidencetype.detection",
+              "candidate_origin": "FLAT",
+              "normalized_value": "AN1252",
+              "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+            }
+          ],
+          "telemetry_field_mapping": {
+            "field": "Image",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "field": "CommandLine",
+          "component_type": "selection_condition",
+          "condition_id": "sel_cmd",
+          "operator": "contains",
+          "value": "-enc",
+          "log_source": "process_creation",
+          "decision": "ACCEPTED",
+          "reason": "Field 'CommandLine' validated against schema and supported by evidence ['c52992d8-b126-5678-9db8-52be84c7515b']",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'CommandLine'.",
+          "source_records": [
+            {
+              "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+              "source": "EvidenceSource.MITRE_ATTACK",
+              "evidence_type": "evidencetype.detection",
+              "candidate_origin": "FLAT",
+              "normalized_value": "AN1252",
+              "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+            }
+          ],
+          "telemetry_field_mapping": {
+            "field": "CommandLine",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "field": "ParentCommandLineHallucinated",
+          "component_type": "selection_condition",
+          "condition_id": "sel_unknown_field",
+          "operator": "contains",
+          "value": "-bypass",
+          "log_source": "process_creation",
+          "decision": "REJECTED",
+          "reason": "Selection condition 'sel_unknown_field' references unknown telemetry field 'ParentCommandLineHallucinated'. Allowed fields: ['Image', 'CommandLine']",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "UNSUPPORTED",
+          "grounding_reason": "Field 'ParentCommandLineHallucinated' is not in authoritative telemetry schema.",
+          "source_records": [
+            {
+              "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+              "source": "EvidenceSource.MITRE_ATTACK",
+              "evidence_type": "evidencetype.detection",
+              "candidate_origin": "FLAT",
+              "normalized_value": "AN1252",
+              "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+            }
+          ],
+          "telemetry_field_mapping": {
+            "field": "ParentCommandLineHallucinated",
+            "log_source": "process_creation",
+            "in_authoritative_schema": false
+          }
+        }
+      ],
+      "applied_constraints": [
+        {
+          "constraint_id": "C1_ANTI_LEAKAGE",
+          "name": "Anti-Leakage & Forbidden Metadata Gate",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C2_IDENTITY_BINDING",
+          "name": "Ticket & Evidence Bundle Identity Binding",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C3_EVIDENCE_ID_REFERENTIAL",
+          "name": "Evidence ID Referential Integrity",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C4_EVIDENCE_SET_UNION_INVARIANT",
+          "name": "Top-Level vs Component Evidence Set-Union Invariant",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C5_TELEMETRY_FIELD_WHITELIST",
+          "name": "Authoritative Telemetry Field Whitelist",
+          "status": "FAIL"
+        },
+        {
+          "constraint_id": "C6_CONDITION_SYNTAX_AND_NON_CONTRADICTION",
+          "name": "Condition Expression Syntax & Non-Contradiction Gate",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C7_ATTACK_STIX_AUTHORITY",
+          "name": "MITRE ATT&CK STIX 2.1 Grounding & Authority",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C8_LOGSOURCE_GROUNDING",
+          "name": "LogSource Category/Product/Service Grounding",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C9_OPERATOR_VALUE_SEMANTICS",
+          "name": "Operator & Value Type/Wildcard Semantics",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C10_EVIDENCE_CONTENT_CLAIM_SUPPORT",
+          "name": "Field-Level Evidence Content & Indicator Claim Support",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "case_number": 2,
+      "case_code": "CASE_02_UNSUPPORTED_OPERATOR_SEMANTICS",
+      "case_title": "Unsupported Operator / Wildcard Semantics ('contains' with embedded glob '*powershell.exe*')",
+      "expected_category": "SEMANTIC_GROUNDING_REJECTION",
+      "run_id": "c3e00fcb-2f96-42bc-a2d4-56561450cc2e",
+      "run_status": "FAILED",
+      "failed_stage": "SPEC_VERIFIED",
+      "error_code": "DETECTION_SPEC_NOT_VERIFIED",
+      "safe_error_message": "Detection specification did not pass deterministic verification.",
+      "stage8_status": "SUCCESS",
+      "stage9_status": "FAILED",
+      "stage9_validation_status": "NEEDS_REVISION",
+      "stage9_failure_category": "SEMANTIC_GROUNDING_REJECTION",
+      "sigma_compilation_blocked": true,
+      "stage10_status": "SKIPPED",
+      "stage10_executed": false,
+      "sigma_rules_created_delta": 0,
+      "validation_reasons": [
+        "Criterion 'sel_image' with operator 'contains' contains redundant wildcard characters in value '*powershell.exe*'."
+      ],
+      "field_decisions": [
+        {
+          "field": "Image",
+          "component_type": "required_field",
+          "condition_id": null,
+          "operator": null,
+          "value": null,
+          "log_source": "process_creation",
+          "decision": "ACCEPTED",
+          "reason": "Grounded in authoritative detection context required_fields",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+          "source_records": [],
+          "telemetry_field_mapping": {
+            "field": "Image",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "field": "CommandLine",
+          "component_type": "required_field",
+          "condition_id": null,
+          "operator": null,
+          "value": null,
+          "log_source": "process_creation",
+          "decision": "ACCEPTED",
+          "reason": "Grounded in authoritative detection context required_fields",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+          "source_records": [],
+          "telemetry_field_mapping": {
+            "field": "CommandLine",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "field": "Image",
+          "component_type": "selection_condition",
+          "condition_id": "sel_image",
+          "operator": "contains",
+          "value": "*powershell.exe*",
+          "log_source": "process_creation",
+          "decision": "REJECTED",
+          "reason": "Operator syntax/semantic error: Criterion 'sel_image' with operator 'contains' contains redundant wildcard characters in value '*powershell.exe*'.",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'Image'.",
+          "source_records": [
+            {
+              "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+              "source": "EvidenceSource.MITRE_ATTACK",
+              "evidence_type": "evidencetype.detection",
+              "candidate_origin": "FLAT",
+              "normalized_value": "AN1252",
+              "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+            }
+          ],
+          "telemetry_field_mapping": {
+            "field": "Image",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "field": "CommandLine",
+          "component_type": "selection_condition",
+          "condition_id": "sel_cmd",
+          "operator": "contains",
+          "value": "-enc",
+          "log_source": "process_creation",
+          "decision": "ACCEPTED",
+          "reason": "Field 'CommandLine' validated against schema and supported by evidence ['c52992d8-b126-5678-9db8-52be84c7515b']",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'CommandLine'.",
+          "source_records": [
+            {
+              "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+              "source": "EvidenceSource.MITRE_ATTACK",
+              "evidence_type": "evidencetype.detection",
+              "candidate_origin": "FLAT",
+              "normalized_value": "AN1252",
+              "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+            }
+          ],
+          "telemetry_field_mapping": {
+            "field": "CommandLine",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        }
+      ],
+      "applied_constraints": [
+        {
+          "constraint_id": "C1_ANTI_LEAKAGE",
+          "name": "Anti-Leakage & Forbidden Metadata Gate",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C2_IDENTITY_BINDING",
+          "name": "Ticket & Evidence Bundle Identity Binding",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C3_EVIDENCE_ID_REFERENTIAL",
+          "name": "Evidence ID Referential Integrity",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C4_EVIDENCE_SET_UNION_INVARIANT",
+          "name": "Top-Level vs Component Evidence Set-Union Invariant",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C5_TELEMETRY_FIELD_WHITELIST",
+          "name": "Authoritative Telemetry Field Whitelist",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C6_CONDITION_SYNTAX_AND_NON_CONTRADICTION",
+          "name": "Condition Expression Syntax & Non-Contradiction Gate",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C7_ATTACK_STIX_AUTHORITY",
+          "name": "MITRE ATT&CK STIX 2.1 Grounding & Authority",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C8_LOGSOURCE_GROUNDING",
+          "name": "LogSource Category/Product/Service Grounding",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C9_OPERATOR_VALUE_SEMANTICS",
+          "name": "Operator & Value Type/Wildcard Semantics",
+          "status": "FAIL"
+        },
+        {
+          "constraint_id": "C10_EVIDENCE_CONTENT_CLAIM_SUPPORT",
+          "name": "Field-Level Evidence Content & Indicator Claim Support",
+          "status": "PASS"
+        }
+      ],
+      "schema_enum_subcase": {
+        "case_number": 201,
+        "case_code": "CASE_02B_UNSUPPORTED_OPERATOR_SCHEMA_ENUM",
+        "case_title": "Unsupported Operator Enum ('fuzzy_near_match_invalid') Rejected at Schema Boundary",
+        "expected_category": "SCHEMA_REJECTION",
+        "run_id": "600b9895-2329-45d1-9842-f1c61bf0fd74",
+        "run_status": "FAILED",
+        "failed_stage": "SPEC_VERIFIED",
+        "error_code": "DETECTION_SPEC_NOT_VERIFIED",
+        "safe_error_message": "Detection specification did not pass deterministic verification.",
+        "stage8_status": "SUCCESS",
+        "stage9_status": "FAILED",
+        "stage9_validation_status": "REJECTED",
+        "stage9_failure_category": "SCHEMA_REJECTION",
+        "sigma_compilation_blocked": true,
+        "stage10_status": "SKIPPED",
+        "stage10_executed": false,
+        "sigma_rules_created_delta": 0,
+        "validation_reasons": [
+          "Schema validation error: 1 validation error for LLMDetectionSpecificationDraft\nselection_conditions.0.operator\n  Input should be 'equals', 'contains', 'startswith', 'endswith', 'regex', 'in' or 'exists' [type=enum, input_value='fuzzy_near_match_invalid', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/enum"
+        ],
+        "field_decisions": [],
+        "applied_constraints": [
+          {
+            "constraint_id": "C0_SCHEMA_AND_PARSER_BOUNDARY",
+            "name": "JSON Parser & Pydantic Draft Schema Boundary",
+            "status": "FAIL"
+          }
+        ]
+      }
+    },
+    {
+      "case_number": 3,
+      "case_code": "CASE_03_MISSING_OR_UNKNOWN_EVIDENCE_CITATION",
+      "case_title": "Missing/Unknown Evidence Citation ('ev-missing-hallucinated-999' Not in Context Bundle)",
+      "expected_category": "SEMANTIC_GROUNDING_REJECTION",
+      "run_id": "4ef77dd7-1c3a-4da8-babc-d856b399c6d3",
+      "run_status": "FAILED",
+      "failed_stage": "SPEC_VERIFIED",
+      "error_code": "DETECTION_SPEC_NOT_VERIFIED",
+      "safe_error_message": "Detection specification did not pass deterministic verification.",
+      "stage8_status": "SUCCESS",
+      "stage9_status": "FAILED",
+      "stage9_validation_status": "REJECTED",
+      "stage9_failure_category": "SEMANTIC_GROUNDING_REJECTION",
+      "sigma_compilation_blocked": true,
+      "stage10_status": "SKIPPED",
+      "stage10_executed": false,
+      "sigma_rules_created_delta": 0,
+      "validation_reasons": [
+        "Unknown evidence ID 'ev-missing-hallucinated-999' cited in specification: not present in evidence bundle.",
+        "Claim support mismatch: selector 'sel_image' for process field 'Image' cites evidence ['ev-missing-hallucinated-999'] lacking process or command execution claim support."
+      ],
+      "field_decisions": [
+        {
+          "field": "Image",
+          "component_type": "required_field",
+          "condition_id": null,
+          "operator": null,
+          "value": null,
+          "log_source": "process_creation",
+          "decision": "REJECTED",
+          "reason": "[SPECIFICATION_REJECTED] Grounded in authoritative detection context required_fields",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b",
+            "ev-missing-hallucinated-999"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+          "source_records": [],
+          "telemetry_field_mapping": {
+            "field": "Image",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "field": "CommandLine",
+          "component_type": "required_field",
+          "condition_id": null,
+          "operator": null,
+          "value": null,
+          "log_source": "process_creation",
+          "decision": "REJECTED",
+          "reason": "[SPECIFICATION_REJECTED] Grounded in authoritative detection context required_fields",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b",
+            "ev-missing-hallucinated-999"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+          "source_records": [],
+          "telemetry_field_mapping": {
+            "field": "CommandLine",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "field": "Image",
+          "component_type": "selection_condition",
+          "condition_id": "sel_image",
+          "operator": "endswith",
+          "value": "powershell.exe",
+          "log_source": "process_creation",
+          "decision": "REJECTED",
+          "reason": "Selection condition 'sel_image' cites unknown evidence ID(s): ['ev-missing-hallucinated-999']",
+          "evidence_ids": [
+            "ev-missing-hallucinated-999"
+          ],
+          "grounding_status": "UNTRACEABLE",
+          "grounding_reason": "Cited evidence ID(s) ['ev-missing-hallucinated-999'] do not exist in the context evidence bundle.",
+          "source_records": [],
+          "telemetry_field_mapping": {
+            "field": "Image",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "field": "CommandLine",
+          "component_type": "selection_condition",
+          "condition_id": "sel_cmd",
+          "operator": "contains",
+          "value": "-enc",
+          "log_source": "process_creation",
+          "decision": "REJECTED",
+          "reason": "[SPECIFICATION_REJECTED] Field 'CommandLine' validated against schema and supported by evidence ['c52992d8-b126-5678-9db8-52be84c7515b']",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'CommandLine'.",
+          "source_records": [
+            {
+              "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+              "source": "EvidenceSource.MITRE_ATTACK",
+              "evidence_type": "evidencetype.detection",
+              "candidate_origin": "FLAT",
+              "normalized_value": "AN1252",
+              "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+            }
+          ],
+          "telemetry_field_mapping": {
+            "field": "CommandLine",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        }
+      ],
+      "applied_constraints": [
+        {
+          "constraint_id": "C1_ANTI_LEAKAGE",
+          "name": "Anti-Leakage & Forbidden Metadata Gate",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C2_IDENTITY_BINDING",
+          "name": "Ticket & Evidence Bundle Identity Binding",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C3_EVIDENCE_ID_REFERENTIAL",
+          "name": "Evidence ID Referential Integrity",
+          "status": "FAIL"
+        },
+        {
+          "constraint_id": "C4_EVIDENCE_SET_UNION_INVARIANT",
+          "name": "Top-Level vs Component Evidence Set-Union Invariant",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C5_TELEMETRY_FIELD_WHITELIST",
+          "name": "Authoritative Telemetry Field Whitelist",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C6_CONDITION_SYNTAX_AND_NON_CONTRADICTION",
+          "name": "Condition Expression Syntax & Non-Contradiction Gate",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C7_ATTACK_STIX_AUTHORITY",
+          "name": "MITRE ATT&CK STIX 2.1 Grounding & Authority",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C8_LOGSOURCE_GROUNDING",
+          "name": "LogSource Category/Product/Service Grounding",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C9_OPERATOR_VALUE_SEMANTICS",
+          "name": "Operator & Value Type/Wildcard Semantics",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C10_EVIDENCE_CONTENT_CLAIM_SUPPORT",
+          "name": "Field-Level Evidence Content & Indicator Claim Support",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "case_number": 4,
+      "case_code": "CASE_04_UNRELATED_EVIDENCE_CITATION",
+      "case_title": "Citation to Unrelated Evidence Item ('ev-unrelated-dns-004' / Non-Supporting Content)",
+      "expected_category": "SEMANTIC_GROUNDING_REJECTION",
+      "run_id": "65848719-07e4-4c0a-9dda-610ea96cfed3",
+      "run_status": "FAILED",
+      "failed_stage": "SPEC_VERIFIED",
+      "error_code": "DETECTION_SPEC_NOT_VERIFIED",
+      "safe_error_message": "Detection specification did not pass deterministic verification.",
+      "stage8_status": "SUCCESS",
+      "stage9_status": "FAILED",
+      "stage9_validation_status": "NEEDS_REVISION",
+      "stage9_failure_category": "SEMANTIC_GROUNDING_REJECTION",
+      "sigma_compilation_blocked": true,
+      "stage10_status": "SKIPPED",
+      "stage10_executed": false,
+      "sigma_rules_created_delta": 0,
+      "validation_reasons": [
+        "Claim support mismatch: selector 'sel_image' (Image) cites unrelated evidence ['c52992d8-b126-5678-9db8-52be84c7515b']: Evidence 'c52992d8-b126-5678-9db8-52be84c7515b' (evidencetype.detection) content does not support process/command predicate 'Image endswith bind9_named_unrelated.exe'."
+      ],
+      "field_decisions": [
+        {
+          "field": "Image",
+          "component_type": "required_field",
+          "condition_id": null,
+          "operator": null,
+          "value": null,
+          "log_source": "process_creation",
+          "decision": "ACCEPTED",
+          "reason": "Grounded in authoritative detection context required_fields",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+          "source_records": [],
+          "telemetry_field_mapping": {
+            "field": "Image",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "field": "CommandLine",
+          "component_type": "required_field",
+          "condition_id": null,
+          "operator": null,
+          "value": null,
+          "log_source": "process_creation",
+          "decision": "ACCEPTED",
+          "reason": "Grounded in authoritative detection context required_fields",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+          "source_records": [],
+          "telemetry_field_mapping": {
+            "field": "CommandLine",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "field": "Image",
+          "component_type": "selection_condition",
+          "condition_id": "sel_image",
+          "operator": "endswith",
+          "value": "bind9_named_unrelated.exe",
+          "log_source": "process_creation",
+          "decision": "REJECTED",
+          "reason": "Evidence 'c52992d8-b126-5678-9db8-52be84c7515b' (evidencetype.detection) content does not support process/command predicate 'Image endswith bind9_named_unrelated.exe'.",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "UNSUPPORTED",
+          "grounding_reason": "Evidence 'c52992d8-b126-5678-9db8-52be84c7515b' (evidencetype.detection) content does not support process/command predicate 'Image endswith bind9_named_unrelated.exe'.",
+          "source_records": [
+            {
+              "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+              "source": "EvidenceSource.MITRE_ATTACK",
+              "evidence_type": "evidencetype.detection",
+              "candidate_origin": "FLAT",
+              "normalized_value": "AN1252",
+              "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+            }
+          ],
+          "telemetry_field_mapping": {
+            "field": "Image",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "field": "CommandLine",
+          "component_type": "selection_condition",
+          "condition_id": "sel_cmd",
+          "operator": "contains",
+          "value": "-enc",
+          "log_source": "process_creation",
+          "decision": "ACCEPTED",
+          "reason": "Field 'CommandLine' validated against schema and supported by evidence ['c52992d8-b126-5678-9db8-52be84c7515b']",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'CommandLine'.",
+          "source_records": [
+            {
+              "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+              "source": "EvidenceSource.MITRE_ATTACK",
+              "evidence_type": "evidencetype.detection",
+              "candidate_origin": "FLAT",
+              "normalized_value": "AN1252",
+              "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+            }
+          ],
+          "telemetry_field_mapping": {
+            "field": "CommandLine",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        }
+      ],
+      "applied_constraints": [
+        {
+          "constraint_id": "C1_ANTI_LEAKAGE",
+          "name": "Anti-Leakage & Forbidden Metadata Gate",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C2_IDENTITY_BINDING",
+          "name": "Ticket & Evidence Bundle Identity Binding",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C3_EVIDENCE_ID_REFERENTIAL",
+          "name": "Evidence ID Referential Integrity",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C4_EVIDENCE_SET_UNION_INVARIANT",
+          "name": "Top-Level vs Component Evidence Set-Union Invariant",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C5_TELEMETRY_FIELD_WHITELIST",
+          "name": "Authoritative Telemetry Field Whitelist",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C6_CONDITION_SYNTAX_AND_NON_CONTRADICTION",
+          "name": "Condition Expression Syntax & Non-Contradiction Gate",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C7_ATTACK_STIX_AUTHORITY",
+          "name": "MITRE ATT&CK STIX 2.1 Grounding & Authority",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C8_LOGSOURCE_GROUNDING",
+          "name": "LogSource Category/Product/Service Grounding",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C9_OPERATOR_VALUE_SEMANTICS",
+          "name": "Operator & Value Type/Wildcard Semantics",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C10_EVIDENCE_CONTENT_CLAIM_SUPPORT",
+          "name": "Field-Level Evidence Content & Indicator Claim Support",
+          "status": "FAIL"
+        }
+      ],
+      "direct_validator_unrelated_dns_proof": {
+        "validation_status": "NEEDS_REVISION",
+        "validated_confidence": 0.4,
+        "validation_messages": [
+          "Claim support mismatch: selector 'sel_image' for process field 'Image' cites evidence ['ev-unrelated-dns-004'] lacking process or command execution claim support."
+        ],
+        "field_decisions": [
+          {
+            "field": "Image",
+            "component_type": "required_field",
+            "condition_id": null,
+            "operator": null,
+            "value": null,
+            "log_source": "process_creation",
+            "decision": "ACCEPTED",
+            "reason": "Grounded in authoritative detection context required_fields",
+            "evidence_ids": [
+              "c52992d8-b126-5678-9db8-52be84c7515b",
+              "ev-unrelated-dns-004"
+            ],
+            "grounding_status": "SUPPORTED",
+            "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+            "source_records": [],
+            "telemetry_field_mapping": {
+              "field": "Image",
+              "log_source": "process_creation",
+              "in_authoritative_schema": true
+            }
+          },
+          {
+            "field": "CommandLine",
+            "component_type": "required_field",
+            "condition_id": null,
+            "operator": null,
+            "value": null,
+            "log_source": "process_creation",
+            "decision": "ACCEPTED",
+            "reason": "Grounded in authoritative detection context required_fields",
+            "evidence_ids": [
+              "c52992d8-b126-5678-9db8-52be84c7515b",
+              "ev-unrelated-dns-004"
+            ],
+            "grounding_status": "SUPPORTED",
+            "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+            "source_records": [],
+            "telemetry_field_mapping": {
+              "field": "CommandLine",
+              "log_source": "process_creation",
+              "in_authoritative_schema": true
+            }
+          },
+          {
+            "field": "Image",
+            "component_type": "selection_condition",
+            "condition_id": "sel_image",
+            "operator": "endswith",
+            "value": "powershell.exe",
+            "log_source": "process_creation",
+            "decision": "REJECTED",
+            "reason": "Evidence 'ev-unrelated-dns-004' (configuration) content does not support process/command predicate 'Image endswith powershell.exe'.",
+            "evidence_ids": [
+              "ev-unrelated-dns-004"
+            ],
+            "grounding_status": "UNSUPPORTED",
+            "grounding_reason": "Evidence 'ev-unrelated-dns-004' (configuration) content does not support process/command predicate 'Image endswith powershell.exe'.",
+            "source_records": [
+              {
+                "evidence_id": "ev-unrelated-dns-004",
+                "source": "digitalside",
+                "evidence_type": "configuration",
+                "candidate_origin": "FLAT",
+                "normalized_value": "named.conf bind9 zone transfer",
+                "supporting_excerpt": "Unrelated Linux BIND9 DNS configuration file named.conf."
+              }
+            ],
+            "telemetry_field_mapping": {
+              "field": "Image",
+              "log_source": "process_creation",
+              "in_authoritative_schema": true
+            }
+          },
+          {
+            "field": "CommandLine",
+            "component_type": "selection_condition",
+            "condition_id": "sel_cmd",
+            "operator": "contains",
+            "value": "-enc",
+            "log_source": "process_creation",
+            "decision": "ACCEPTED",
+            "reason": "Field 'CommandLine' validated against schema and supported by evidence ['c52992d8-b126-5678-9db8-52be84c7515b']",
+            "evidence_ids": [
+              "c52992d8-b126-5678-9db8-52be84c7515b"
+            ],
+            "grounding_status": "SUPPORTED",
+            "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'CommandLine'.",
+            "source_records": [
+              {
+                "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+                "source": "EvidenceSource.MITRE_ATTACK",
+                "evidence_type": "evidencetype.detection",
+                "candidate_origin": "FLAT",
+                "normalized_value": "AN1252",
+                "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+              }
+            ],
+            "telemetry_field_mapping": {
+              "field": "CommandLine",
+              "log_source": "process_creation",
+              "in_authoritative_schema": true
+            }
+          }
+        ],
+        "applied_constraints": [
+          {
+            "constraint_id": "C1_ANTI_LEAKAGE",
+            "name": "Anti-Leakage & Forbidden Metadata Gate",
+            "status": "PASS"
+          },
+          {
+            "constraint_id": "C2_IDENTITY_BINDING",
+            "name": "Ticket & Evidence Bundle Identity Binding",
+            "status": "PASS"
+          },
+          {
+            "constraint_id": "C3_EVIDENCE_ID_REFERENTIAL",
+            "name": "Evidence ID Referential Integrity",
+            "status": "PASS"
+          },
+          {
+            "constraint_id": "C4_EVIDENCE_SET_UNION_INVARIANT",
+            "name": "Top-Level vs Component Evidence Set-Union Invariant",
+            "status": "PASS"
+          },
+          {
+            "constraint_id": "C5_TELEMETRY_FIELD_WHITELIST",
+            "name": "Authoritative Telemetry Field Whitelist",
+            "status": "PASS"
+          },
+          {
+            "constraint_id": "C6_CONDITION_SYNTAX_AND_NON_CONTRADICTION",
+            "name": "Condition Expression Syntax & Non-Contradiction Gate",
+            "status": "PASS"
+          },
+          {
+            "constraint_id": "C7_ATTACK_STIX_AUTHORITY",
+            "name": "MITRE ATT&CK STIX 2.1 Grounding & Authority",
+            "status": "PASS"
+          },
+          {
+            "constraint_id": "C8_LOGSOURCE_GROUNDING",
+            "name": "LogSource Category/Product/Service Grounding",
+            "status": "PASS"
+          },
+          {
+            "constraint_id": "C9_OPERATOR_VALUE_SEMANTICS",
+            "name": "Operator & Value Type/Wildcard Semantics",
+            "status": "PASS"
+          },
+          {
+            "constraint_id": "C10_EVIDENCE_CONTENT_CLAIM_SUPPORT",
+            "name": "Field-Level Evidence Content & Indicator Claim Support",
+            "status": "FAIL"
+          }
+        ],
+        "evidence_types_in_base_context": [
+          [
+            "c52992d8-b126-5678-9db8-52be84c7515b",
+            "EvidenceType.DETECTION",
+            "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or child process spawn"
+          ],
+          [
+            "a9db1d92-426b-50dc-b96f-cd4e6ac2164c",
+            "EvidenceType.DETECTION",
+            "Detects the presence of a base64 version of the shebang in the commandline, which could indicate a malicious payload about to be decoded"
+          ],
+          [
+            "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+            "EvidenceType.DETECTION",
+            "Detects suspicious process command line that uses base64 encoded input for execution with a shell"
+          ],
+          [
+            "c396e495-5e0a-5d68-b1bb-80c318f758e0",
+            "EvidenceType.DETECTION",
+            "Detection of shell commands that leverage encoded execution, command chaining, excessive piping, or unusual token patterns indicative of obfuscation."
+          ],
+          [
+            "e799d6a0-51f4-5035-b308-32afa80cb86c",
+            "EvidenceType.DETECTION",
+            ""
+          ],
+          [
+            "b63d6735-d1f0-55de-b1c5-114b4be46366",
+            "EvidenceType.ATTACK_MAPPING",
+            "Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system.(Cit"
+          ],
+          [
+            "771dda62-c1bf-543f-ab12-a252b8ef2f59",
+            "EvidenceType.DETECTION",
+            "User pastes an obfuscated command into Terminal.app/iTerm2 that decodes or downloads code and executes. Detects Terminal/iTerm2 spawning bash/zsh/python with suspicious pipeline/base64 patterns follow"
+          ],
+          [
+            "afda0ce2-5795-51fd-908c-e3d948d9eeb9",
+            "EvidenceType.DETECTION",
+            ""
+          ],
+          [
+            "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+            "EvidenceType.DETECTION",
+            "An adversary leverages built-in tools such as certutil.exe, powershell.exe, or copy.exe to decode, reassemble, or extract hidden malicious content from obfuscated containers or encoded formats. The de"
+          ],
+          [
+            "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8",
+            "EvidenceType.DETECTION",
+            "Execution of SyncAppvPublishingServer.vbs through wscript.exe with a command-line containing embedded PowerShell, proxying malicious PowerShell execution through a Microsoft-signed VBScript interprete"
+          ]
+        ]
+      }
+    },
+    {
+      "case_number": 5,
+      "case_code": "CASE_05_INVALID_LOGSOURCE",
+      "case_title": "Invalid LogSource ('dns_query_ungrounded' / 'linux_ungrounded' Not in Grounded Contract)",
+      "expected_category": "SEMANTIC_GROUNDING_REJECTION",
+      "run_id": "da4ba386-1005-422f-869e-b6e75ddcce51",
+      "run_status": "FAILED",
+      "failed_stage": "SPEC_VERIFIED",
+      "error_code": "DETECTION_SPEC_NOT_VERIFIED",
+      "safe_error_message": "Detection specification did not pass deterministic verification.",
+      "stage8_status": "SUCCESS",
+      "stage9_status": "FAILED",
+      "stage9_validation_status": "NEEDS_REVISION",
+      "stage9_failure_category": "SEMANTIC_GROUNDING_REJECTION",
+      "sigma_compilation_blocked": true,
+      "stage10_status": "SKIPPED",
+      "stage10_executed": false,
+      "sigma_rules_created_delta": 0,
+      "validation_reasons": [
+        "Unsupported log source category 'dns_query_ungrounded': not grounded in detection context ['process_creation']."
+      ],
+      "field_decisions": [
+        {
+          "field": "Image",
+          "component_type": "required_field",
+          "condition_id": null,
+          "operator": null,
+          "value": null,
+          "log_source": "dns_query_ungrounded",
+          "decision": "ACCEPTED",
+          "reason": "Grounded in authoritative detection context required_fields",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+          "source_records": [],
+          "telemetry_field_mapping": {
+            "field": "Image",
+            "log_source": "dns_query_ungrounded",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "field": "CommandLine",
+          "component_type": "required_field",
+          "condition_id": null,
+          "operator": null,
+          "value": null,
+          "log_source": "dns_query_ungrounded",
+          "decision": "ACCEPTED",
+          "reason": "Grounded in authoritative detection context required_fields",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+          "source_records": [],
+          "telemetry_field_mapping": {
+            "field": "CommandLine",
+            "log_source": "dns_query_ungrounded",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "field": "Image",
+          "component_type": "selection_condition",
+          "condition_id": "sel_image",
+          "operator": "endswith",
+          "value": "powershell.exe",
+          "log_source": "dns_query_ungrounded",
+          "decision": "REJECTED",
+          "reason": "Selection condition 'sel_image' uses log source 'dns_query_ungrounded' which lacks authoritative grounding in context.",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'Image'.",
+          "source_records": [
+            {
+              "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+              "source": "EvidenceSource.MITRE_ATTACK",
+              "evidence_type": "evidencetype.detection",
+              "candidate_origin": "FLAT",
+              "normalized_value": "AN1252",
+              "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+            }
+          ],
+          "telemetry_field_mapping": {
+            "field": "Image",
+            "log_source": "dns_query_ungrounded",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "field": "CommandLine",
+          "component_type": "selection_condition",
+          "condition_id": "sel_cmd",
+          "operator": "contains",
+          "value": "-enc",
+          "log_source": "dns_query_ungrounded",
+          "decision": "REJECTED",
+          "reason": "Selection condition 'sel_cmd' uses log source 'dns_query_ungrounded' which lacks authoritative grounding in context.",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'CommandLine'.",
+          "source_records": [
+            {
+              "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+              "source": "EvidenceSource.MITRE_ATTACK",
+              "evidence_type": "evidencetype.detection",
+              "candidate_origin": "FLAT",
+              "normalized_value": "AN1252",
+              "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+            }
+          ],
+          "telemetry_field_mapping": {
+            "field": "CommandLine",
+            "log_source": "dns_query_ungrounded",
+            "in_authoritative_schema": true
+          }
+        }
+      ],
+      "applied_constraints": [
+        {
+          "constraint_id": "C1_ANTI_LEAKAGE",
+          "name": "Anti-Leakage & Forbidden Metadata Gate",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C2_IDENTITY_BINDING",
+          "name": "Ticket & Evidence Bundle Identity Binding",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C3_EVIDENCE_ID_REFERENTIAL",
+          "name": "Evidence ID Referential Integrity",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C4_EVIDENCE_SET_UNION_INVARIANT",
+          "name": "Top-Level vs Component Evidence Set-Union Invariant",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C5_TELEMETRY_FIELD_WHITELIST",
+          "name": "Authoritative Telemetry Field Whitelist",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C6_CONDITION_SYNTAX_AND_NON_CONTRADICTION",
+          "name": "Condition Expression Syntax & Non-Contradiction Gate",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C7_ATTACK_STIX_AUTHORITY",
+          "name": "MITRE ATT&CK STIX 2.1 Grounding & Authority",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C8_LOGSOURCE_GROUNDING",
+          "name": "LogSource Category/Product/Service Grounding",
+          "status": "FAIL"
+        },
+        {
+          "constraint_id": "C9_OPERATOR_VALUE_SEMANTICS",
+          "name": "Operator & Value Type/Wildcard Semantics",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C10_EVIDENCE_CONTENT_CLAIM_SUPPORT",
+          "name": "Field-Level Evidence Content & Indicator Claim Support",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "case_number": 6,
+      "case_code": "CASE_06_CONTRADICTORY_CONDITIONS",
+      "case_title": "Contradictory Detection Conditions ('Image equals powershell.exe' AND 'Image equals cmd.exe')",
+      "expected_category": "SEMANTIC_GROUNDING_REJECTION",
+      "run_id": "d16f4ee9-d638-43ac-a105-0d526ac86a37",
+      "run_status": "FAILED",
+      "failed_stage": "SPEC_VERIFIED",
+      "error_code": "DETECTION_SPEC_NOT_VERIFIED",
+      "safe_error_message": "Detection specification did not pass deterministic verification.",
+      "stage8_status": "SUCCESS",
+      "stage9_status": "FAILED",
+      "stage9_validation_status": "NEEDS_REVISION",
+      "stage9_failure_category": "SEMANTIC_GROUNDING_REJECTION",
+      "sigma_compilation_blocked": true,
+      "stage10_status": "SKIPPED",
+      "stage10_executed": false,
+      "sigma_rules_created_delta": 0,
+      "validation_reasons": [
+        "Contradictory detection conditions on field 'image': selectors ['sel_img_a', 'sel_img_b'] require mutually exclusive exact values ['powershell.exe', 'cmd.exe'] simultaneously under AND conjunction."
+      ],
+      "field_decisions": [
+        {
+          "field": "Image",
+          "component_type": "required_field",
+          "condition_id": null,
+          "operator": null,
+          "value": null,
+          "log_source": "process_creation",
+          "decision": "ACCEPTED",
+          "reason": "Grounded in authoritative detection context required_fields",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+          "source_records": [],
+          "telemetry_field_mapping": {
+            "field": "Image",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "field": "CommandLine",
+          "component_type": "required_field",
+          "condition_id": null,
+          "operator": null,
+          "value": null,
+          "log_source": "process_creation",
+          "decision": "ACCEPTED",
+          "reason": "Grounded in authoritative detection context required_fields",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+          "source_records": [],
+          "telemetry_field_mapping": {
+            "field": "CommandLine",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "field": "Image",
+          "component_type": "selection_condition",
+          "condition_id": "sel_img_a",
+          "operator": "equals",
+          "value": "powershell.exe",
+          "log_source": "process_creation",
+          "decision": "REJECTED",
+          "reason": "Contradictory detection condition involving 'sel_img_a'.",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'Image'.",
+          "source_records": [
+            {
+              "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+              "source": "EvidenceSource.MITRE_ATTACK",
+              "evidence_type": "evidencetype.detection",
+              "candidate_origin": "FLAT",
+              "normalized_value": "AN1252",
+              "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+            }
+          ],
+          "telemetry_field_mapping": {
+            "field": "Image",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        },
+        {
+          "field": "Image",
+          "component_type": "selection_condition",
+          "condition_id": "sel_img_b",
+          "operator": "equals",
+          "value": "cmd.exe",
+          "log_source": "process_creation",
+          "decision": "REJECTED",
+          "reason": "Contradictory detection condition involving 'sel_img_b'.",
+          "evidence_ids": [
+            "c52992d8-b126-5678-9db8-52be84c7515b"
+          ],
+          "grounding_status": "SUPPORTED",
+          "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'Image'.",
+          "source_records": [
+            {
+              "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+              "source": "EvidenceSource.MITRE_ATTACK",
+              "evidence_type": "evidencetype.detection",
+              "candidate_origin": "FLAT",
+              "normalized_value": "AN1252",
+              "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+            }
+          ],
+          "telemetry_field_mapping": {
+            "field": "Image",
+            "log_source": "process_creation",
+            "in_authoritative_schema": true
+          }
+        }
+      ],
+      "applied_constraints": [
+        {
+          "constraint_id": "C1_ANTI_LEAKAGE",
+          "name": "Anti-Leakage & Forbidden Metadata Gate",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C2_IDENTITY_BINDING",
+          "name": "Ticket & Evidence Bundle Identity Binding",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C3_EVIDENCE_ID_REFERENTIAL",
+          "name": "Evidence ID Referential Integrity",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C4_EVIDENCE_SET_UNION_INVARIANT",
+          "name": "Top-Level vs Component Evidence Set-Union Invariant",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C5_TELEMETRY_FIELD_WHITELIST",
+          "name": "Authoritative Telemetry Field Whitelist",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C6_CONDITION_SYNTAX_AND_NON_CONTRADICTION",
+          "name": "Condition Expression Syntax & Non-Contradiction Gate",
+          "status": "FAIL"
+        },
+        {
+          "constraint_id": "C7_ATTACK_STIX_AUTHORITY",
+          "name": "MITRE ATT&CK STIX 2.1 Grounding & Authority",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C8_LOGSOURCE_GROUNDING",
+          "name": "LogSource Category/Product/Service Grounding",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C9_OPERATOR_VALUE_SEMANTICS",
+          "name": "Operator & Value Type/Wildcard Semantics",
+          "status": "PASS"
+        },
+        {
+          "constraint_id": "C10_EVIDENCE_CONTENT_CLAIM_SUPPORT",
+          "name": "Field-Level Evidence Content & Indicator Claim Support",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "case_number": 7,
+      "case_code": "CASE_07_MALFORMED_DRAFT_JSON",
+      "case_title": "Malformed Draft Output (Truncated/Invalid JSON String from Provider)",
+      "expected_category": "SCHEMA_REJECTION",
+      "run_id": "7b532250-5f5e-4450-bbce-3045c9e61ee8",
+      "run_status": "FAILED",
+      "failed_stage": "SPEC_VERIFIED",
+      "error_code": "DETECTION_SPEC_NOT_VERIFIED",
+      "safe_error_message": "Detection specification did not pass deterministic verification.",
+      "stage8_status": "SUCCESS",
+      "stage9_status": "FAILED",
+      "stage9_validation_status": "REJECTED",
+      "stage9_failure_category": "SCHEMA_REJECTION",
+      "sigma_compilation_blocked": true,
+      "stage10_status": "SKIPPED",
+      "stage10_executed": false,
+      "sigma_rules_created_delta": 0,
+      "validation_reasons": [
+        "Malformed JSON from LLM provider: Expecting value: line 1 column 64 (char 63)"
+      ],
+      "field_decisions": [],
+      "applied_constraints": [
+        {
+          "constraint_id": "C0_SCHEMA_AND_PARSER_BOUNDARY",
+          "name": "JSON Parser & Pydantic Draft Schema Boundary",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "case_number": 8,
+      "case_code": "CASE_08_PROVIDER_EXECUTION_ERROR",
+      "case_title": "Provider Runtime Exception During Stage 8 ('RuntimeError: Simulated LLM provider timeout')",
+      "expected_category": "PROVIDER_EXECUTION_ERROR",
+      "run_id": "83e9651e-9ece-4ad6-a6ba-c645c48e5f57",
+      "run_status": "FAILED",
+      "failed_stage": "DRAFT_GENERATED",
+      "error_code": "LLM_DRAFT_FAILED",
+      "safe_error_message": "Detection specification draft generation failed.",
+      "stage8_status": "FAILED",
+      "stage9_status": "SKIPPED",
+      "stage9_validation_status": "SKIPPED",
+      "stage9_failure_category": null,
+      "sigma_compilation_blocked": true,
+      "stage10_status": "SKIPPED",
+      "stage10_executed": false,
+      "sigma_rules_created_delta": 0,
+      "validation_reasons": [],
+      "field_decisions": [],
+      "applied_constraints": []
+    },
+    {
+      "case_number": 9,
+      "case_code": "CASE_09_MISSING_STAGE8_METADATA",
+      "case_title": "Missing Stage 8 Metadata (Historical Run Without Draft / Prompt Provenance)",
+      "expected_category": "HISTORICAL_PROVENANCE_GAP",
+      "run_id": "run-app44c-case09-missing-stage8",
+      "run_status": "COMPLETED",
+      "provider_class": "None",
+      "provider_mode": "NOT_AVAILABLE",
+      "prompt_capture_status": "NOT_RECORDED",
+      "system_prompt_sha256": null,
+      "user_prompt_sha256": null,
+      "draft_persisted": false,
+      "persisted_user_prompt_text": null,
+      "verified_invariant": "When Stage 8 metadata is absent, trace reports provider_mode='NOT_AVAILABLE', prompt_capture_status='NOT_RECORDED', and draft=None (renders DRAFT_NOT_RECORDED in Phase 3 UI) without reconstructing or fabricating prompts or drafts."
+    },
+    {
+      "case_number": 10,
+      "case_code": "CASE_10_HISTORICAL_RUN_WITHOUT_FIELD_DECISIONS",
+      "case_title": "Historical Run Without Field-Level Validator Decisions",
+      "expected_category": "HISTORICAL_PROVENANCE_GAP",
+      "run_id": "108a4177-f33c-499b-871e-e77868ecddb8",
+      "ticket_id": "TICKET-LIVE-E2E-002",
+      "validation_status": "VERIFIED",
+      "field_decisions_count": 0,
+      "field_decisions": [],
+      "verified_invariant": "Historical runs lacking persisted field_decisions return field_decisions=[] (rendered as FIELD_DECISIONS_NOT_RECORDED in Phase 3 & Phase 4 UI) and never synthesize MODIFIED or ACCEPTED rows."
+    }
+  ],
+  "task_c8_c9_browser_ui_acceptance": {
+    "verified_at": "2026-11-16T12:27:06.579Z",
+    "positive_run": {
+      "domPhase3": {
+        "providerClass": "ControlledDemoLLMProvider",
+        "modelIdentifier": "controlled-deterministic-v1",
+        "executionMode": "CONTROLLED_TEST_PROVIDER",
+        "draftAvailability": "DRAFT_PERSISTED",
+        "bundleId": "2d170b0a-0857-50a2-a60f-19aef9eb4ec5",
+        "sysPromptShaPrefix": "b0f3ad12cac0a025…",
+        "usrPromptShaPrefix": "bcce82f26d2240d7…",
+        "promptCaptureStatus": "CAPTURED_AT_RUNTIME",
+        "contextFingerprint": "3ef8490bd8712e4d84f3640f416a975c80e6c98c0d3fc9c9a601df98e1a187ed",
+        "draftShaPrefix": "3b5a4c7d6580…",
+        "uiDerivedObjective": "Proposes host process_creation detection targeting Image, CommandLine grounded in 1 cited evidence item(s) before deterministic verification.",
+        "groundingStatusSelImage": "SUPPORTED",
+        "groundingStatusSelCmd": "SUPPORTED",
+        "handoffStatus": "STAGE_9_SPEC_VERIFIED"
+      },
+      "domPhase4": {
+        "gateDecision": "GATE PASSED / CONFORMING",
+        "conformanceBadge": "CONFORMANCE_VERIFIED",
+        "compilationGateOutcome": "COMPILATION_PERMITTED",
+        "allowedSchemaText": "Allowed LogSources:process_creation\nAllowed Telemetry Fields:Image, CommandLine",
+        "appliedConstraintsText": "Applied Deterministic Constraints (10/10 PASS)",
+        "sigmaYamlText": "title: Grounded Detection Rule for powershell.exe\nid: f37308f0-4fdf-53f1-9269-d63f35178cb5\nstatus: experimental\ndescription: Detects behavioral execution of powershell.exe matching grounded evidence.\nauthor: CTI-Detection-Engineering-Pipeline\ndate: '2026-11-16'\nlogsource:\n  category: process_creation\ndetection:\n  sel_cmd:\n    CommandLine|contains: -enc\n  sel_image:\n    Image|endswith: powershell.exe\n  condition: sel_image and sel_cmd\nlevel: high",
+        "fieldDecisionsCount": 4
+      }
+    },
+    "negative_runs": {
+      "unknown_field": {
+        "domPhase3": {
+          "groundingUnknown": "UNSUPPORTED",
+          "handoffStatus": "STAGE_9_NEEDS_REVISION"
+        },
+        "domPhase4": {
+          "compilationGateOutcome": "SIGMA_COMPILATION_BLOCKED_BY_STAGE_9",
+          "failureCategory": "Rejection Category: SEMANTIC_GROUNDING_REJECTION",
+          "unknownFieldDecision": "REJECTED",
+          "unknownFieldGrounding": "UNSUPPORTED",
+          "sigmaYamlText": "# No compiled Sigma YAML recorded for this rule"
+        },
+        "apiValidation": {
+          "validation_status": "NEEDS_REVISION",
+          "confidence": 0.4,
+          "validation_issue_count": 2,
+          "public_validation_reasons": [
+            "Required field 'ParentCommandLineHallucinated' is not grounded in authoritative context required_fields: ['Image', 'CommandLine'].",
+            "Selection condition 'sel_unknown_field' references unknown telemetry field 'ParentCommandLineHallucinated'. Allowed fields: ['Image', 'CommandLine']."
+          ],
+          "field_decisions": [
+            {
+              "field": "Image",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Grounded in authoritative detection context required_fields",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "Image",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "CommandLine",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Grounded in authoritative detection context required_fields",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Field is present in authoritative detection_context.required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "CommandLine",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "ParentCommandLineHallucinated",
+              "component_type": "required_field",
+              "condition_id": null,
+              "operator": null,
+              "value": null,
+              "log_source": "process_creation",
+              "decision": "REJECTED",
+              "reason": "Required field 'ParentCommandLineHallucinated' is not grounded in authoritative context: ['Image', 'CommandLine']",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ],
+              "grounding_status": "UNSUPPORTED",
+              "grounding_reason": "Field 'ParentCommandLineHallucinated' not in authoritative required_fields.",
+              "source_records": [],
+              "telemetry_field_mapping": {
+                "field": "ParentCommandLineHallucinated",
+                "log_source": "process_creation",
+                "in_authoritative_schema": false
+              }
+            },
+            {
+              "field": "Image",
+              "component_type": "selection_condition",
+              "condition_id": "sel_image",
+              "operator": "endswith",
+              "value": "powershell.exe",
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Field 'Image' validated against schema and supported by evidence ['c52992d8-b126-5678-9db8-52be84c7515b']",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'Image'.",
+              "source_records": [
+                {
+                  "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+                  "source": "EvidenceSource.MITRE_ATTACK",
+                  "evidence_type": "evidencetype.detection",
+                  "candidate_origin": "FLAT",
+                  "normalized_value": "AN1252",
+                  "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "Image",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "CommandLine",
+              "component_type": "selection_condition",
+              "condition_id": "sel_cmd",
+              "operator": "contains",
+              "value": "-enc",
+              "log_source": "process_creation",
+              "decision": "ACCEPTED",
+              "reason": "Field 'CommandLine' validated against schema and supported by evidence ['c52992d8-b126-5678-9db8-52be84c7515b']",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ],
+              "grounding_status": "SUPPORTED",
+              "grounding_reason": "Supported by cited evidence ['c52992d8-b126-5678-9db8-52be84c7515b'] and mapped to schema field 'CommandLine'.",
+              "source_records": [
+                {
+                  "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+                  "source": "EvidenceSource.MITRE_ATTACK",
+                  "evidence_type": "evidencetype.detection",
+                  "candidate_origin": "FLAT",
+                  "normalized_value": "AN1252",
+                  "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "CommandLine",
+                "log_source": "process_creation",
+                "in_authoritative_schema": true
+              }
+            },
+            {
+              "field": "ParentCommandLineHallucinated",
+              "component_type": "selection_condition",
+              "condition_id": "sel_unknown_field",
+              "operator": "contains",
+              "value": "-bypass",
+              "log_source": "process_creation",
+              "decision": "REJECTED",
+              "reason": "Selection condition 'sel_unknown_field' references unknown telemetry field 'ParentCommandLineHallucinated'. Allowed fields: ['Image', 'CommandLine']",
+              "evidence_ids": [
+                "c52992d8-b126-5678-9db8-52be84c7515b"
+              ],
+              "grounding_status": "UNSUPPORTED",
+              "grounding_reason": "Field 'ParentCommandLineHallucinated' is not in authoritative telemetry schema.",
+              "source_records": [
+                {
+                  "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+                  "source": "EvidenceSource.MITRE_ATTACK",
+                  "evidence_type": "evidencetype.detection",
+                  "candidate_origin": "FLAT",
+                  "normalized_value": "AN1252",
+                  "supporting_excerpt": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or"
+                }
+              ],
+              "telemetry_field_mapping": {
+                "field": "ParentCommandLineHallucinated",
+                "log_source": "process_creation",
+                "in_authoritative_schema": false
+              }
+            }
+          ],
+          "allowed_schema": {
+            "required_log_sources": [
+              "process_creation"
+            ],
+            "platforms": [],
+            "required_fields": [
+              "Image",
+              "CommandLine"
+            ]
+          },
+          "applied_constraints": [
+            {
+              "constraint_id": "C1_ANTI_LEAKAGE",
+              "name": "Anti-Leakage & Forbidden Metadata Gate",
+              "status": "PASS"
+            },
+            {
+              "constraint_id": "C2_IDENTITY_BINDING",
+              "name": "Ticket & Evidence Bundle Identity Binding",
+              "status": "PASS"
+            },
+            {
+              "constraint_id": "C3_EVIDENCE_ID_REFERENTIAL",
+              "name": "Evidence ID Referential Integrity",
+              "status": "PASS"
+            },
+            {
+              "constraint_id": "C4_EVIDENCE_SET_UNION_INVARIANT",
+              "name": "Top-Level vs Component Evidence Set-Union Invariant",
+              "status": "PASS"
+            },
+            {
+              "constraint_id": "C5_TELEMETRY_FIELD_WHITELIST",
+              "name": "Authoritative Telemetry Field Whitelist",
+              "status": "FAIL"
+            },
+            {
+              "constraint_id": "C6_CONDITION_SYNTAX_AND_NON_CONTRADICTION",
+              "name": "Condition Expression Syntax & Non-Contradiction Gate",
+              "status": "PASS"
+            },
+            {
+              "constraint_id": "C7_ATTACK_STIX_AUTHORITY",
+              "name": "MITRE ATT&CK STIX 2.1 Grounding & Authority",
+              "status": "PASS"
+            },
+            {
+              "constraint_id": "C8_LOGSOURCE_GROUNDING",
+              "name": "LogSource Category/Product/Service Grounding",
+              "status": "PASS"
+            },
+            {
+              "constraint_id": "C9_OPERATOR_VALUE_SEMANTICS",
+              "name": "Operator & Value Type/Wildcard Semantics",
+              "status": "PASS"
+            },
+            {
+              "constraint_id": "C10_EVIDENCE_CONTENT_CLAIM_SUPPORT",
+              "name": "Field-Level Evidence Content & Indicator Claim Support",
+              "status": "PASS"
+            }
+          ],
+          "failure_category": "SEMANTIC_GROUNDING_REJECTION",
+          "sigma_compilation_blocked": true,
+          "verified_specification": null,
+          "verified_spec_id": null
+        }
+      },
+      "contradictory_conditions": {
+        "compilationGateOutcome": "SIGMA_COMPILATION_BLOCKED_BY_STAGE_9",
+        "failureCategory": "Rejection Category: SEMANTIC_GROUNDING_REJECTION",
+        "tableText": "FIELD VALIDATION DECISIONS (STAGE 9)\n2/4 Accepted\nFIELD\tOP\tVALUE\tDECISION\tGROUNDING\tRATIONALE\nImage\t—\t—\tACCEPTED\tSUPPORTED\tGrounded in authoritative detection context required_fields Citations: c52992d8-b126-5678-9db8-52be84c7515b\nCommandLine\t—\t—\tACCEPTED\tSUPPORTED\tGrounded in authoritative detection context required_fields Citations: c52992d8-b126-5678-9db8-52be84c7515b\nImage\tequals\tpowershell.exe\tREJECTED\tSUPPORTED\tContradictory detection condition involving 'sel_img_a'. Citations: c52992d8-b126-5678-9db8-52be84c7515b Source: c52992d8-b126-5678-9db8-52be84c7515b (EvidenceSource.MITRE_ATTACK)\nImage\tequals\tcmd.exe\tREJECTED\tSUPPORTED\tContradictory detection condition involving 'sel_img_b'. Citations: c52992d8-b126-5678-9db8-52be84c7515b Source: c52992d8-b126-5678-9db8-52be84c7515b (EvidenceSource.MITRE_ATTACK)"
+      },
+      "malformed_draft_schema_rejection": {
+        "compilationGateOutcome": "SIGMA_COMPILATION_BLOCKED_BY_STAGE_9",
+        "failureCategory": "Rejection Category: SCHEMA_REJECTION",
+        "unrecordedFieldDecisions": "FIELD_DECISIONS_NOT_RECORDED\n\nIndividual field-level validator decisions were not persisted for this run. Overall specification verification: NOT_RECORDED."
+      }
+    },
+    "historical_run": {
+      "domPhase3": {
+        "providerClass": "PROVIDER_NOT_RECORDED",
+        "draftAvailability": "DRAFT_NOT_RECORDED",
+        "promptCaptureStatus": "NOT_RECORDED",
+        "draftNotRecordedBox": "DRAFT_NOT_RECORDED: No candidate detection proposal recorded for this run."
+      },
+      "domPhase4": {
+        "fieldDecisionsBadge": "FIELD_DECISIONS_NOT_RECORDED",
+        "fieldDecisionsBox": "FIELD_DECISIONS_NOT_RECORDED\n\nIndividual field-level validator decisions were not persisted for this run. Overall specification verification: NOT_RECORDED."
+      }
+    },
+    "screenshots": {
+      "phase3_positive": {
+        "width": 1440,
+        "height": 900,
+        "sizeBytes": 741178
+      },
+      "phase4_positive": {
+        "width": 1440,
+        "height": 900,
+        "sizeBytes": 683871
+      },
+      "phase4_rejected_unknown_field": {
+        "width": 1440,
+        "height": 900,
+        "sizeBytes": 675713
+      },
+      "phase4_rejected_contradictory": {
+        "width": 1440,
+        "height": 900,
+        "sizeBytes": 675676
+      },
+      "phase3_historical_not_recorded": {
+        "width": 1440,
+        "height": 900,
+        "sizeBytes": 670926
+      }
+    }
+  }
+}

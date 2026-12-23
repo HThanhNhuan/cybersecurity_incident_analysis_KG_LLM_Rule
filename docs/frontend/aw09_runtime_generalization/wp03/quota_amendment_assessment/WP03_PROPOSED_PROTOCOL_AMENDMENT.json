@@ -1,0 +1,23 @@
+{
+  "amendment_status": "PROPOSED_NOT_APPLIED_NO_DEFENSIBLE_FREE_TIER_COMMON_BUDGET",
+  "decision_code": "NO_DEFENSIBLE_FULL_CAMPAIGN_COMPLETION_BUDGET",
+  "stop_gate": "AW09_WP03_QUOTA_AMENDMENT_NO_FEASIBLE_COMMON_BUDGET",
+  "original_configuration": {
+    "max_completion_tokens": 8192,
+    "campaign_manifest_body_sha256": "57109bb8ced46ddae88a97c6fcde41c8bca7976c2010142305cdfc5fa53675e2",
+    "campaign_manifest_raw_sha256": "3722a98cd9affd75939e402484ed38493ab4cc4cde46a5a091e106b08cc82a9c"
+  },
+  "proposed_new_common_completion_cap": null,
+  "computed_maximum_safe_cap_under_8000_tpm_with_512_margin": 1348,
+  "rationale": "Under conservative 8000 TPM accounting with 512 safety margin, max_input=6140 yields common_completion_budget=1348 tokens, which is far below historical openai/gpt-oss-20b completion usage (2092 and 2632 tokens in P02/P01). No common cap simultaneously satisfies 8000 TPM for all 32 requests and output-sufficiency for reasoning + DetectionSpecification JSON.",
+  "live_outputs_observed": false,
+  "reserved_attempts": 0,
+  "external_dispatches": 0,
+  "other_scientific_settings_unchanged": true,
+  "original_authorization_preserved_as_historical_evidence": true,
+  "original_authorization_valid_for_modified_config": false,
+  "researcher_alternatives": [
+    "Option A: Confirm whether Groq project/tier TPM limit can be raised above ~15,000 TPM (or paid Developer tier) so the frozen 8192 cap remains feasible.",
+    "Option B: Explicitly approve a separate, revised protocol amendment (e.g. non-reasoning or different model, or explicit prompt/budget redesign) with new manifest & authorization fingerprints."
+  ]
+}

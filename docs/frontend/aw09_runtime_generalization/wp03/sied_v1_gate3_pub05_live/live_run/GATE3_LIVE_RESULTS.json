@@ -1,0 +1,130 @@
+{
+  "M2": {
+    "elapsed_seconds": 220.359,
+    "prompt_eval_count": 6101,
+    "eval_count": 888,
+    "status": "C0_V2_REJECTED",
+    "llm_output": {
+      "incident_analysis_summary": "The observed process creation event shows the Windows system utility schtasks.exe being invoked with a /Create command-line argument to establish a scheduled task. The evidence directly matches the T1053.005 ATT&CK technique \u201cScheduled Task/Job \u2013 Windows Task Scheduler.\u201d The observed facts provide the necessary entailed predicates (Image endswith \\\\schtasks.exe and CommandLine contains /Create), and the reference guidance confirms that this is a legitimate persistence technique used by adversaries. Therefore, the minimal sound detection rule is satisfied with two predicates: one on Image and one on CommandLine, both supported by reference evidence.",
+      "detection_objective": "Scheduled Task/Job \u2013 Windows Task Scheduler",
+      "selected_candidate_ids": [
+        "beh_e95b9789e8d8",
+        "beh_720871f0240d"
+      ],
+      "boolean_condition": "beh_e95b9789e8d8 and beh_720871f0240d",
+      "supporting_evidence_ids": [],
+      "reference_knowledge_utilization": "All predicates are backed by explicit reference evidence IDs from the provided guidance.",
+      "graph_evidence_utilization": "The graph paths are not required for this detection as the rule is built from the observed facts and reference guidance directly.",
+      "rationale": "The rule requires a pairing of an Image predicate with a CommandLine predicate from the same observation. Selecting the Image endswith \\\\schtasks.exe predicate (beh_e95b9789e8d8) and the CommandLine contains /Create predicate (beh_720871f0240d) provides a minimal set that satisfies both the observed entailment and reference support constraints.",
+      "limitations_or_abstention": "No limitations; the rule is fully supported by the evidence and guidance.",
+      "abstain": false
+    },
+    "materialization": {
+      "status": "MATERIALIZED",
+      "errors": [],
+      "spec_dict": {
+        "ticket_id": "pub_05_splunk_schtasks",
+        "evidence_bundle_id": "gate3-pub_05_splunk_schtasks-M2",
+        "title": "GATE3 LIVE pub_05_splunk_schtasks M2",
+        "detection_objective": "Scheduled Task/Job \u2013 Windows Task Scheduler",
+        "log_source": {
+          "category": "process_creation",
+          "product": "windows"
+        },
+        "required_fields": [
+          "CommandLine",
+          "Image"
+        ],
+        "selection_conditions": [
+          {
+            "selection_id": "beh_e95b9789e8d8",
+            "field": "Image",
+            "operator": "endswith",
+            "value": "\\schtasks.exe",
+            "evidence_ids": [
+              "obs-pub05_gen_01",
+              "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+            ]
+          },
+          {
+            "selection_id": "beh_720871f0240d",
+            "field": "CommandLine",
+            "operator": "contains",
+            "value": "/Create",
+            "evidence_ids": [
+              "obs-pub05_gen_01",
+              "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+            ]
+          }
+        ],
+        "condition": "beh_e95b9789e8d8 and beh_720871f0240d",
+        "evidence_ids": [
+          "obs-pub05_gen_01",
+          "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+        ],
+        "validated_confidence": 0.0,
+        "attack_techniques": [],
+        "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+        "limitations": [
+          "Requires researcher review and held-out validation."
+        ]
+      }
+    },
+    "c0_v2": {
+      "c0_version": "c0_v2_hardened",
+      "atomic_support": true,
+      "branch_support": true,
+      "incident_applicable": false,
+      "c0_accepted": false,
+      "c0_status": "INCOMPLETE_SUPPORT",
+      "objective_compatibility_status": "PENDING_REVIEW",
+      "human_confirmation_required": true,
+      "c0_violations": [
+        {
+          "code": "OBJECTIVE_COMPATIBILITY_PENDING_REVIEW",
+          "reason": "Objective compatibility is PENDING_REVIEW and cannot be accepted by C0 V2."
+        }
+      ],
+      "branch_traces": [
+        {
+          "branch_index": 0,
+          "observed_ref": "obs-pub05_gen_01",
+          "selections": [
+            "beh_e95b9789e8d8",
+            "beh_720871f0240d"
+          ],
+          "supported": true
+        }
+      ]
+    },
+    "validator_status": "NOT_RUN",
+    "sigma_status": "NOT_RUN",
+    "pysigma_valid": null,
+    "diagnostic_replay": null
+  },
+  "M3": {
+    "elapsed_seconds": 146.297,
+    "prompt_eval_count": 4562,
+    "eval_count": 626,
+    "status": "SELECTION_CONSISTENCY_FAILED",
+    "consistency_errors": [
+      "EMPTY_SELECTED_CANDIDATE_IDS_WITHOUT_ABSTAIN"
+    ],
+    "llm_output": {
+      "incident_analysis_summary": "Selected the minimal subset of predicates that together detect a scheduled\u2011task creation event: the image must be schtasks.exe and the command line must include the \"/Create\" argument. Both predicates are supported by the observed fact and linked to reference evidence. The resulting boolean condition is the conjunction of these two candidate IDs.",
+      "detection_objective": "Detect Windows scheduled\u2011task persistence creation.",
+      "selected_candidate_ids": [],
+      "boolean_condition": "",
+      "supporting_evidence_ids": [],
+      "reference_knowledge_utilization": "Candidate predicates are grounded in reference procedures that describe the use of schtasks.exe with \"/Create\" for persistence.",
+      "graph_evidence_utilization": "The chosen predicates satisfy the requirement of pairing Image and CommandLine fields within the same observation.",
+      "rationale": "Using only two predicates keeps the rule minimal while meeting all constraints (field availability, operator types, observed entailment, and reference support).",
+      "limitations_or_abstention": "None.",
+      "abstain": false
+    },
+    "validator_status": "NOT_RUN",
+    "sigma_status": "NOT_RUN",
+    "pysigma_valid": null,
+    "diagnostic_replay": null
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "manifest_sha256": "e944ef14ed95d5ad160bedc54444bbaa3ec0d194d227cfe9314616328dc71127",
+  "methodology_version": "task03j_e2_brgdg_v1",
+  "request_sha256": "2b0cb2d60f4a3f4d899fb9cd8b647c14ff4256bd5e8966043e4211aa841d49ba",
+  "alias_map_sha256": "dfc11341f9124dbe133747b3041b3cba6e37970e125b7af55210cbe472c621b7",
+  "origin_key": "pub_03_otrf_esentutl_sam_copy__M2_A",
+  "batch_id": "batch_02",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "runtime_config": {
+    "provider": "ollama_local",
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "tags_endpoint": "http://127.0.0.1:11434/api/tags",
+    "model": "gpt-oss:20b",
+    "pinned_model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "temperature": 0.0,
+    "num_gpu": 0,
+    "num_ctx": 16384,
+    "num_predict": 6144,
+    "http_timeout_seconds": 1800.0,
+    "retries": 0,
+    "fallback": false,
+    "automatic_repair": false
+  },
+  "transport_status": "OK",
+  "inference_latency_seconds": 229.625,
+  "prompt_eval_count": 3634,
+  "eval_count": 1585,
+  "done_reason": "stop",
+  "error": null,
+  "content": "{\"abstain\":false,\"abstention_or_partial_scope_reason\":\"Rule only detects esentutl.exe execution, not the specific SAM hive copy operation; thus scope is reduced relative to incident objective.\",\"alternative_claim_groups\":[],\"branch_local_required_claims\":[],\"detection_objective\":\"Detect execution of esentutl.exe\",\"evidence_utilization_and_graph_citations\":{\"graph_evidence_aliases\":[],\"graph_evidence_used\":false,\"reference_utilization_summary\":\"Cited references R01, R03, R05, R07, R09 support detection of esentutl.exe usage.\"},\"global_required_claims\":[\"C03\"],\"identified_requirements\":[{\"modality\":\"GLOBAL_REQUIRED\",\"requirement_id\":\"REQ_01\",\"role\":\"ACTOR\",\"source_span\":\"esentutl.exe\",\"observed_refs\":[\"obs-pub03_gen_01\"],\"reference_ids\":[\"R01\",\"R03\",\"R05\",\"R07\",\"R09\"]}],\"predicate_groups\":[[\"C03\"]],\"reduced_scope_explicit\":true,\"requirement_coverage_claims\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C03\"]}],\"requirement_to_candidate_mappings\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C03\"],\"mapping_rationale\":\"C03 matches image endswith esentutl.exe\"}],\"selected_aliases\":[\"C03\"],\"unsupported_or_unresolved_requirements\":[]}",
+  "response_content_sha256": "26937a49a28624125c54c381d57538c9500e0269fa505855d9bb77a9ef41781e",
+  "raw_response": {
+    "model": "gpt-oss:20b",
+    "created_at": "2026-12-08T02:20:47.1997147Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"abstain\":false,\"abstention_or_partial_scope_reason\":\"Rule only detects esentutl.exe execution, not the specific SAM hive copy operation; thus scope is reduced relative to incident objective.\",\"alternative_claim_groups\":[],\"branch_local_required_claims\":[],\"detection_objective\":\"Detect execution of esentutl.exe\",\"evidence_utilization_and_graph_citations\":{\"graph_evidence_aliases\":[],\"graph_evidence_used\":false,\"reference_utilization_summary\":\"Cited references R01, R03, R05, R07, R09 support detection of esentutl.exe usage.\"},\"global_required_claims\":[\"C03\"],\"identified_requirements\":[{\"modality\":\"GLOBAL_REQUIRED\",\"requirement_id\":\"REQ_01\",\"role\":\"ACTOR\",\"source_span\":\"esentutl.exe\",\"observed_refs\":[\"obs-pub03_gen_01\"],\"reference_ids\":[\"R01\",\"R03\",\"R05\",\"R07\",\"R09\"]}],\"predicate_groups\":[[\"C03\"]],\"reduced_scope_explicit\":true,\"requirement_coverage_claims\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C03\"]}],\"requirement_to_candidate_mappings\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C03\"],\"mapping_rationale\":\"C03 matches image endswith esentutl.exe\"}],\"selected_aliases\":[\"C03\"],\"unsupported_or_unresolved_requirements\":[]}",
+      "thinking": "We need to produce JSON with all required fields. We have a single requirement REQ_01: \"process_creation:Image:endswith_or_contains:esentutl.exe\". The candidate C03 matches that. Also we have command line arguments C01 (/d) and C02 (/y). The requirement is about actor? Actually role ACTOR? The deterministic requirement hints: role ACTOR, source_text_span \"esentutl.exe\". So requirement is about the actor (process). So we need to map requirement to candidate C03. Also we might need to include command line arguments? The requirement only covers image endswith. But the incident objective: observed esentutl.exe copying SAM hive from VSS shadow copy. The candidate C03 covers image. But to detect copying SAM hive, we might need command line arguments /d and /y and target path. But the requirement only covers image. The instruction says: \"If narrower or parent-path only, set reduced_scope_explicit=true and provide reason.\" We have only image endswith. That does not detect copying SAM hive. So we need to set reduced_scope_explicit=true. Also we need to provide abstention_or_partial_scope_reason explaining that rule only detects esentutl.exe execution, not necessarily SAM copy. So we will not abstain; we can produce a rule that matches esentutl.exe execution. That is a single-event Sigma rule. So abstain=false.\n\nWe need to list identified_requirements: list of requirement objects. We have one requirement REQ_01. Provide fields: requirement_id, role, source_span, observed_refs, reference_ids, modality. The source_span is \"esentutl.exe\". observed_refs: [\"obs-pub03_gen_01\"]. reference_ids: we need reference_aliases that support this requirement. Which references support the image endswith? The reference guidance includes R01, R02, etc. The deterministic requirement hints mention \"Entailed by authorized observation facts.\" But we need to cite references that support the requirement. The requirement is about esentutl.exe. Which references mention esentutl.exe? R01, R03, R05, R07, R09, etc. We can include all relevant references that mention esentutl. But we should only include those that support the requirement. The requirement is about the actor (process). The references that mention esentutl.exe: R01 (esentutl can copy ntds.dit), R03 (esentutl is a command-line tool), R05 (esentutl can use VSS), R07 (esentutl can copy files from a URL), R09 (esentutl can copy files to/from a remote share). Also R08 mentions QakBot using esentutl. R10 not relevant. R11 not relevant. R12 not relevant. So we can include R01, R03, R05, R07, R09. Also maybe R02 mentions APT5 copying SAM hive but not esentutl. But we can include R02 as reference for SAM copy. But requirement is about esentutl. So we include references that mention esentutl. Provide reference_ids as list of reference_aliases: [\"R01\",\"R03\",\"R05\",\"R07\",\"R09\"].\n\nNow requirement_to_candidate_mappings: list of mapping objects. For REQ_01, candidate_aliases: [\"C03\"]. mapping_rationale: \"C03 matches image endswith esentutl.exe\".\n\nselected_aliases: [\"C03\"].\n\npredicate_groups: Since we only need image endswith, we can have one branch: [\"C03\"]. global_required_claims: [\"C03\"].\n\nbranch_local_required_claims: none.\n\nalternative_claim_groups: none.\n\nrequirement_coverage_claims: list of requirement_id and candidate_aliases. For REQ_01: [\"C03\"].\n\nunsupported_or_unresolved_requirements: none.\n\nreduced_scope_explicit: true.\n\ndetection_objective: \"Detect execution of esentutl.exe\".\n\nevidence_utilization_and_graph_citations: graph_evidence_aliases: [] (none). reference_utilization_summary: \"Cited references R01, R03, R05, R07, R09 support detection of esentutl.exe usage.\" graph_evidence_used: false.\n\nabstention_or_partial_scope_reason: \"Rule only detects esentutl.exe execution, not the specific SAM hive copy operation; thus scope is reduced relative to incident objective.\"\n\nWe must ensure all required fields present. Let's craft JSON.\n\nCheck fields:\n\n- abstain: false\n- identified_requirements: list with one object: requirement_id \"REQ_01\", role \"ACTOR\", source_span \"esentutl.exe\", observed_refs [\"obs-pub03_gen_01\"], reference_ids [\"R01\",\"R03\",\"R05\",\"R07\",\"R09\"], modality \"GLOBAL_REQUIRED\".\n- requirement_to_candidate_mappings: list with one object: requirement_id \"REQ_01\", candidate_aliases [\"C03\"], mapping_rationale \"C03 matches image endswith esentutl.exe\".\n- selected_aliases: [\"C03\"]\n- predicate_groups: [[\"C03\"]]\n- global_required_claims: [\"C03\"]\n- branch_local_required_claims: [] (empty array)\n- alternative_claim_groups: [] (empty array)\n- requirement_coverage_claims: [{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C03\"]}]\n- unsupported_or_unresolved_requirements: [] (empty)\n- reduced_scope_explicit: true\n- detection_objective: \"Detect execution of esentutl.exe\"\n- evidence_utilization_and_graph_citations: {\"graph_evidence_aliases\": [], \"reference_utilization_summary\":\"Cited references R01, R03, R05, R07, R09 support detection of esentutl.exe usage.\", \"graph_evidence_used\": false}\n- abstention_or_partial_scope_reason: \"Rule only detects esentutl.exe execution, not the specific SAM hive copy operation; thus scope is reduced relative to incident objective.\"\n\nCheck that all fields are present. Yes.\n\nReturn JSON."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 229620037400,
+    "load_duration": 4332700,
+    "prompt_eval_count": 3634,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 66987893000,
+    "eval_count": 1585,
+    "eval_duration": 162512391000
+  }
+}

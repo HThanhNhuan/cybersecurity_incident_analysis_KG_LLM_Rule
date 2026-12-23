@@ -1,0 +1,278 @@
+{
+  "case_id": "case_01_powershell_encoded",
+  "rule_id": "7483f79b-58bf-55aa-9326-b278000d43d9",
+  "evaluation_status": "PARTIALLY_EVALUATED",
+  "leakage_status": "UNRESOLVED",
+  "confusion_matrix": {
+    "tp": 3,
+    "fp": 0,
+    "tn": 3,
+    "fn": 0
+  },
+  "metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "false_positive_rate": 0.0,
+    "specificity": 1.0,
+    "accuracy": 1.0,
+    "support_attack": 3,
+    "support_benign": 3,
+    "evaluated_event_count": 6,
+    "skipped_event_count": 0,
+    "errored_event_count": 0,
+    "unknown_label_count": 0
+  },
+  "predictions": [
+    {
+      "event_id": "bm_ps_att_01",
+      "predicted_positive": true,
+      "ground_truth_label": "ATTACK",
+      "matched_predicates": [
+        "sel_image",
+        "sel_cmd"
+      ],
+      "classification": "TP"
+    },
+    {
+      "event_id": "bm_ps_att_02",
+      "predicted_positive": true,
+      "ground_truth_label": "ATTACK",
+      "matched_predicates": [
+        "sel_image",
+        "sel_cmd"
+      ],
+      "classification": "TP"
+    },
+    {
+      "event_id": "bm_ps_att_03",
+      "predicted_positive": true,
+      "ground_truth_label": "ATTACK",
+      "matched_predicates": [
+        "sel_image",
+        "sel_cmd"
+      ],
+      "classification": "TP"
+    },
+    {
+      "event_id": "bm_ps_ben_01",
+      "predicted_positive": false,
+      "ground_truth_label": "BENIGN",
+      "matched_predicates": [
+        "sel_image"
+      ],
+      "classification": "TN"
+    },
+    {
+      "event_id": "bm_ps_ben_02",
+      "predicted_positive": false,
+      "ground_truth_label": "BENIGN",
+      "matched_predicates": [
+        "sel_image"
+      ],
+      "classification": "TN"
+    },
+    {
+      "event_id": "bm_ps_ben_03",
+      "predicted_positive": false,
+      "ground_truth_label": "BENIGN",
+      "matched_predicates": [],
+      "classification": "TN"
+    }
+  ],
+  "baselines": [
+    {
+      "baseline_id": "BASELINE_A_MINIMAL_IOC",
+      "baseline_name": "Minimal IOC / Unscoped Keyword Match",
+      "description": "Searches for literal '-enc' flag anywhere in command line without process image scoping.",
+      "status": "EVALUATED",
+      "metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "accuracy": 1.0,
+        "support_attack": 3,
+        "support_benign": 3,
+        "evaluated_event_count": 6,
+        "skipped_event_count": 0,
+        "errored_event_count": 0,
+        "unknown_label_count": 0
+      },
+      "confusion_matrix": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0
+      },
+      "comparison_notes": "Matches encoded PowerShell but vulnerable to false positives on non-PowerShell tools containing '-enc'."
+    },
+    {
+      "baseline_id": "BASELINE_B_UNGROUNDED_TICKET",
+      "baseline_name": "Ungrounded Ticket Observable Rule",
+      "description": "Rule restricted to literal ticket observables (powershell.exe + specific IP 198.51.100.25) without behavioral generalization.",
+      "status": "EVALUATED",
+      "metrics": {
+        "precision": null,
+        "recall": 0.0,
+        "f1_score": null,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "accuracy": 0.5,
+        "support_attack": 3,
+        "support_benign": 3,
+        "evaluated_event_count": 6,
+        "skipped_event_count": 0,
+        "errored_event_count": 0,
+        "unknown_label_count": 0
+      },
+      "confusion_matrix": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 3,
+        "fn": 3
+      },
+      "comparison_notes": "High precision on exact IOC replay, but severely degrades Recall (misses encoded PowerShell without the exact IP)."
+    },
+    {
+      "baseline_id": "BASELINE_C_SIGMAHQ",
+      "baseline_name": "SigmaHQ Reference Heuristic (3b6ab547)",
+      "description": "Locally reconstructed heuristic approximating SigmaHQ community rule proc_creation_win_powershell_encoded_cmd.yml (ID: 3b6ab547-8ec2-4991-bc76-ee6615ae70bc).",
+      "status": "SIGMAHQ_INSPIRED_REFERENCE_HEURISTIC",
+      "metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "accuracy": 1.0,
+        "support_attack": 3,
+        "support_benign": 3,
+        "evaluated_event_count": 6,
+        "skipped_event_count": 0,
+        "errored_event_count": 0,
+        "unknown_label_count": 0
+      },
+      "confusion_matrix": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0
+      },
+      "comparison_notes": "Community benchmark heuristic shows high precision and recall on canonical command-line invocations."
+    }
+  ],
+  "ablations": [
+    {
+      "ablation_id": "A0_FULL_SYSTEM",
+      "ablation_name": "Full System Pipeline",
+      "status": "EVALUATED",
+      "delta_precision": 0.0,
+      "delta_recall": 0.0,
+      "delta_f1": 0.0,
+      "notes": "Frozen reference pipeline: Multi-Source CTI + Retrieval + KG Expansion + Evidence Fusion + Grounded Compiler."
+    },
+    {
+      "ablation_id": "A1_NO_KG",
+      "ablation_name": "Ablation: No Knowledge Graph Traversal",
+      "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+      "delta_precision": null,
+      "delta_recall": null,
+      "delta_f1": null,
+      "notes": "Without KG expansion, rule predicates Image endswith powershell.exe and CommandLine contains -enc survive from primary report observable ev_ps_001. However, ATT&CK subtechnique grounding (T1059.001) and execution tactic metadata are omitted. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+    },
+    {
+      "ablation_id": "A2_NO_EVIDENCE_FUSION",
+      "ablation_name": "Ablation: No Evidence Fusion Layer",
+      "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+      "delta_precision": null,
+      "delta_recall": null,
+      "delta_f1": null,
+      "notes": "Without Evidence Fusion, raw un-weighted evidence items are passed directly to the generator. Confidence reconciliation is bypassed, resulting in unvalidated model confidence. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+    },
+    {
+      "ablation_id": "A3_SINGLE_SOURCE_CTI",
+      "ablation_name": "Ablation: Single-Source CTI (ATT&CK Only)",
+      "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+      "delta_precision": null,
+      "delta_recall": null,
+      "delta_f1": null,
+      "notes": "Relying solely on ATT&CK knowledgebase without threat report observables yields generic process execution patterns without concrete encoded flag tokens, which may increase false-positive exposure on administrative commands. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+    },
+    {
+      "ablation_id": "A4_NO_MULTISOURCE_ENRICHMENT",
+      "ablation_name": "Ablation: Ticket Observables Only (No External Enrichment)",
+      "status": "ABLATION_ARTIFACT_UNAVAILABLE",
+      "delta_precision": null,
+      "delta_recall": null,
+      "delta_f1": null,
+      "notes": "Restricting rule logic solely to ticket observables without external enrichment limits detection to the single IP from the ticket, which may reduce generalization/recall across diverse attack procedures. Expected architectural effect; not empirically measured in RULE-5. [NOT EMPIRICALLY EVALUATED: executable ablated rule artifacts unavailable; zero-fabrication policy enforced.]"
+    }
+  ],
+  "source_contributions": [
+    {
+      "selection_id": "sel_image",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "powershell.exe",
+      "source_evidence_ids": [
+        "ev_ps_001"
+      ],
+      "source_dataset": "CTI_REPORT",
+      "contribution_category": "BEHAVIORAL_PREDICATE",
+      "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+      "survives_ablation": null,
+      "performance_impact": "[Hypothesized / Architectural] Restricts detection to PowerShell process execution, preventing unrelated CLI matches."
+    },
+    {
+      "selection_id": "sel_cmd",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "-enc",
+      "source_evidence_ids": [
+        "ev_ps_001"
+      ],
+      "source_dataset": "CTI_REPORT",
+      "contribution_category": "BEHAVIORAL_PREDICATE",
+      "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+      "survives_ablation": null,
+      "performance_impact": "[Hypothesized / Architectural] Differentiates encoded adversarial payloads from standard administrative scripts."
+    },
+    {
+      "selection_id": "meta_technique",
+      "field": "attack_id",
+      "operator": "equals",
+      "value": "T1059.001",
+      "source_evidence_ids": [
+        "ev_ps_001"
+      ],
+      "source_dataset": "MITRE_ATTACK",
+      "contribution_category": "TECHNIQUE_METADATA",
+      "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+      "survives_ablation": null,
+      "performance_impact": "[Hypothesized / Architectural] Provides formal ATT&CK ontology grounding and SOC category classification."
+    }
+  ],
+  "reference_answer_comparison": {
+    "case_id": "case_01_powershell_encoded",
+    "reference_scenario_available": false,
+    "reference_status": "NOT_AVAILABLE",
+    "reference_technique_match": null,
+    "mitre_technique_expected": null,
+    "mitre_technique_generated": "T1059.001",
+    "matched_items": [],
+    "missing_items": [],
+    "expected_item_count": 0,
+    "matched_item_count": 0,
+    "behavioral_predicate_overlap": [],
+    "structured_alignment_score": null,
+    "leakage_boundary_status": "UNRESOLVED",
+    "leakage_boundary_verified": null,
+    "notes": "CTI-REALM benchmark focuses on Linux bash audit scenarios (AKS); no official Windows reference answer exists for T1059.001 PowerShell encoded commands."
+  },
+  "limitations": [
+    "HISTORICAL_LEAKAGE_STATUS_UNRESOLVED: Evaluated for diagnostic benchmarking; semantic exposure cannot be fully ruled out due to incomplete historical generation context.",
+    "Rule targets -enc; does not capture alternate PowerShell encoding flags (-EncodedCommand) without expansion."
+  ]
+}

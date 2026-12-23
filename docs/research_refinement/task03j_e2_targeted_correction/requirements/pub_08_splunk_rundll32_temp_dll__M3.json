@@ -1,0 +1,37 @@
+{
+  "schema_version": "task03j_e_brgdg_v1",
+  "logsource_category": "process_creation",
+  "original_incident_objective": "Rundll32 Executing DLL from User Temp Directory: Observed rundll32.exe loading tmp12345.dll from AppData\\Local\\Temp.",
+  "extraction_completeness_status": "DETERMINISTIC_HINTS_COMPLETE",
+  "requirements": [
+    {
+      "requirement_id": "REQ_01",
+      "role": "ACTOR",
+      "source_text_span": "rundll32.exe",
+      "observed_evidence_refs": [
+        "obs-pub08_gen_01"
+      ],
+      "expected_telemetry_semantics": "process_creation:Image:endswith_or_contains:rundll32.exe",
+      "modality": "GLOBAL_REQUIRED",
+      "uncertainty_status": "EXPLICIT",
+      "explanation_and_limitations": "Entailed by authorized observation facts.",
+      "alternative_group_id": null
+    },
+    {
+      "requirement_id": "REQ_02",
+      "role": "TARGET",
+      "source_text_span": ".dll",
+      "observed_evidence_refs": [
+        "obs-pub08_gen_01"
+      ],
+      "expected_telemetry_semantics": "process_creation:commandline:contains:.dll",
+      "modality": "GLOBAL_REQUIRED",
+      "uncertainty_status": "EXPLICIT",
+      "explanation_and_limitations": "Explicit target path/extension/registry artifact entailed in observations.",
+      "alternative_group_id": null
+    }
+  ],
+  "alternative_groups": [],
+  "unmatched_clauses": [],
+  "extraction_limitations": []
+}

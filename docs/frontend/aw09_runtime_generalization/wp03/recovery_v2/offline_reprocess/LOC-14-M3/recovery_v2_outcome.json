@@ -1,0 +1,137 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "86105b3602941b3e6c3b81d02e1d0dd26cebece895c5d0b6717f1ee3afcef172",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'process_name' incompatible with 'process_creation'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Unsupported ATT&CK technique ID 'T1059.003': not grounded in ticket or evidence bundle.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "repairs": [
+    {
+      "type": "CANONICALIZE_FIELD_ALIAS",
+      "target": "sel_1",
+      "before": "process_name",
+      "after": "Image",
+      "basis": "semantically equivalent Sigma field in category 'process_creation'"
+    },
+    {
+      "type": "CANONICALIZE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "process_name"
+      ],
+      "after": [
+        "Image"
+      ],
+      "basis": "canonical Sigma fields for 'process_creation'"
+    },
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "Image"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "DROP_UNGROUNDED_ATTACK_TECHNIQUE",
+      "target": "attack_techniques",
+      "before": [
+        "T1059.003"
+      ],
+      "after": [],
+      "basis": "attack_id not in authoritative grounding"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [
+        "01ad9c42-0beb-5163-a1d6-49dae28c0b06",
+        "18aa4158-3f20-53a3-b9bc-32f0b4b51b86"
+      ],
+      "after": [
+        "18aa4158-3f20-53a3-b9bc-32f0b4b51b86"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "b51a75070c51839ef6199bac6a0b7c646b62b4cd72cff5b80ba99d4f55cca2d4",
+    "c0_accepted": false,
+    "c0_status": "UNSUPPORTED",
+    "c0_violations": [
+      {
+        "code": "NO_ATOMIC_PREDICATE_SUPPORT",
+        "selection_id": "sel_1",
+        "reason": "No atomic 'Image equals cmd.exe' predicate in cited evidence."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source.",
+      "Claim support mismatch: selector 'sel_1' for process field 'Image' cites evidence ['18aa4158-3f20-53a3-b9bc-32f0b4b51b86'] lacking process or command execution claim support."
+    ]
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-LIVE-E2E-004",
+    "evidence_bundle_id": "fdacdf844ff77616e2be45e18ef1a036",
+    "title": "Windows Command Shell Invocation via Cmd.exe",
+    "detection_objective": "Detect execution of cmd.exe for privilege discovery",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "18aa4158-3f20-53a3-b9bc-32f0b4b51b86"
+      ]
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "Image",
+        "operator": "equals",
+        "value": "cmd.exe",
+        "evidence_ids": [
+          "18aa4158-3f20-53a3-b9bc-32f0b4b51b86"
+        ],
+        "rationale": "Matches known cmd.exe process name used for Windows command shell execution."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1",
+    "rationale": "Combines known cmd.exe usage with process creation telemetry to detect potential privilege discovery activity via whoami command. Evidence supports identification of cmd.exe and mapping to Windows Command Shell technique.",
+    "evidence_ids": [
+      "18aa4158-3f20-53a3-b9bc-32f0b4b51b86"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.85,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May produce false positives on legitimate cmd.exe usage."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

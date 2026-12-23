@@ -1,0 +1,458 @@
+<USER_REQUEST>
+# SIGMAGEN — APP-4.4B: KNOWLEDGE GRAPH CONTRIBUTION & PAIRED ABLATION EVALUATION
+
+Repository: `C:\CT502H\thesis-cti`
+
+Official Thesis Title:
+"Phân tích sự cố an ninh mạng dựa trên mô hình ngôn ngữ lớn và đồ thị tri thức hỗ trợ sinh luật phát hiện"
+
+Prerequisite: APP-4.4A Scientific Lineage Final Reconciliation.
+
+## CORE RESEARCH OBJECTIVE
+
+Empirically determine whether Knowledge Graph assistance improves evidence retrieval, evidence selection, grounded detection specification generation, Sigma rule production, and downstream detection effectiveness relative to the same pipeline without KG.
+
+The experiment must establish what changed, why it changed where traceable, how much it changed, and whether that change is beneficial, neutral, or harmful.
+
+DO NOT equate KG execution, graph node counts, edge counts, or a successful generation status with KG effectiveness.
+
+DO NOT fabricate metric values or use example values as measured results.
+
+## MANDATORY EXPERIMENTAL DESIGN
+
+Compare:
+
+**Arm A — NO_KG**
+`FLAT_RETRIEVAL_NO_KG`
+
+**Arm B — WITH_KG**
+`KG_ASSISTED`
+
+Both arms must use identical:
+
+- Security Ticket and normalized incident.
+- CTI corpus and index snapshot.
+- BM25 and dense retrieval configurations.
+- Retrieval query and pre-KG candidate pool.
+- Evidence fusion weights and policies, except the explicitly isolated KG input.
+- Context slot budget and token limits.
+- Allowed telemetry fields and log-source schema.
+- Detection specification schema and validator.
+- Sigma compiler and pySigma versions.
+- LLM provider, model, decoding configuration, and generation policy.
+- Labelled telemetry dataset where available.
+
+Only the KG intervention may differ.
+
+If the existing implementation cannot isolate KG as the sole difference, record the confound, correct the experimental control where feasible, and do not claim a causal KG effect.
+
+Use deterministic controlled provider runs for reproducibility, but label these as controlled tests rather than evidence of external LLM performance.
+
+If a real external LLM provider is used for a separate experiment, record model identity, temperature, seed where supported, request identifiers, and repeated trials. Never mix provider types in the primary paired comparison.
+
+## TASK B1 — RESEARCH INVENTORY AND DATASET VALIDATION
+
+Inspect the repository for:
+
+- Existing EXP-A and EXP-B research artifacts.
+- Previously implemented ablation endpoints.
+- No-KG and KG-assisted execution modes.
+- Benchmark Library cases.
+- Security Ticket datasets.
+- CTI corpus versions.
+- Knowledge Graph assets and graph snapshots.
+- Existing relevance judgments.
+- Labelled and unlabelled telemetry datasets.
+- Frozen experimental results and replay records.
+
+Produce a dataset inventory with:
+
+- Dataset name and purpose.
+- Source and version/hash where available.
+- Number of tickets.
+- Attack families or ATT&CK techniques represented.
+- Relevance judgement availability.
+- Telemetry labels and event counts.
+- Experiment eligibility.
+- Missing or ambiguous ground truth.
+- Leakage and duplicate risks.
+
+DO NOT silently reuse frozen scientific benchmark cases as independent unseen test cases.
+
+Historical cases may be included as a clearly labeled replication or diagnostic cohort, but must not be represented as independent generalization evidence.
+
+Use existing validated datasets before constructing new material.
+
+If an independent evaluation set is insufficient, establish the limitation transparently and define a reproducible additional evaluation cohort. Do not generate arbitrary labels or claim independent validation.
+
+## TASK B2 — PAIRED RUN EXECUTION
+
+Implement or verify the paired ablation workflow using the real generation services and isolated SQLite storage.
+
+For every eligible ticket:
+
+1. Create Arm A run without KG.
+2. Create Arm B run with KG.
+3. Preserve identical experimental settings.
+4. Persist run IDs and experiment pair ID.
+5. Record final statuses, failure reasons and stage timings.
+6. Retain both successful and failed pairs in the evaluation denominator where appropriate.
+
+Record:
+
+`experiment_id`
+`pair_id`
+`ticket_id`
+`ticket_fingerprint`
+`arm`
+`run_id`
+`provider_class`
+`model_identifier`
+`corpus_fingerprint`
+`kg_snapshot_fingerprint`
+`retrieval_config`
+`fusion_config`
+`context_budget`
+`dataset_id`
+`execution_status`
+`failure_reason`
+
+Use a small pilot first to validate pair isolation and lineage.
+
+Then execute the available eligible evaluation cohort using bounded runtime and memory.
+
+Do not select only successful run pairs after seeing outcomes.
+
+## TASK B3 — RETRIEVAL DIFFERENCE ANALYSIS
+
+For each pair, compute:
+
+- Flat retrieval candidate IDs.
+- KG-discovered candidate evidence IDs.
+- Evidence intersection.
+- Evidence unique to KG-assisted branch.
+- Candidate counts and duplicate counts.
+- Candidate rank changes.
+- BM25, dense, and RRF scores where recorded.
+- Retrieval output differences.
+
+Measure relevance using validated human-annotated or externally grounded relevance judgments when available.
+
+Compute only when valid:
+
+- Precision@K.
+- Recall@K.
+- MRR@K.
+- nDCG@K, if graded relevance judgments support it.
+
+Record K, query/ticket count, positive relevance counts and dataset scope.
+
+If relevance labels are absent:
+
+`RELEVANCE_METRICS_NOT_EVALUATED`
+
+Never equate more retrieved candidates with better retrieval quality.
+
+## TASK B4 — KG CONTRIBUTION THROUGH FUSION AND CONTEXT
+
+Trace exact evidence IDs across:
+
+`Retrieval → KG Expansion → Fusion → Supporting/Secondary Evidence → Context Slots → Stage 8 Prompt`
+
+For every pair calculate:
+
+- KG-discovered evidence count.
+- KG-unique evidence IDs.
+- KG evidence entering fusion.
+- KG evidence surviving supporting-evidence selection.
+- KG evidence entering top-10 context.
+- KG evidence IDs confirmed in prompt text.
+- Evidence overlap between No-KG and With-KG contexts.
+- Context additions and removals.
+- Evidence coverage where ground truth or a defensible coverage annotation exists.
+- Context truncation due to the slot budget.
+
+For every claim, attach persisted record locations and exact evidence IDs.
+
+Distinguish:
+
+- KG executed.
+- KG explored topology.
+- KG discovered evidence.
+- KG contributed to fusion candidates.
+- KG influenced context selection.
+- KG influenced a specification citation.
+- KG influenced a rule predicate.
+
+For the last two claims, require concrete citation/predicate comparison or mark NOT_TRACEABLE.
+
+Never infer rule influence solely from graph traversal or node count.
+
+## TASK B5 — DOWNSTREAM SPECIFICATION AND SIGMA COMPARISON
+
+For each paired generation, compare Stage 8, Stage 9 and Sigma outputs.
+
+**Stage 8 Draft**
+
+- Provider identity and execution mode.
+- Context fingerprint.
+- Parsed/normalized draft hash.
+- Draft fields, operators, values.
+- Evidence citations.
+- Detection objective and rationale if available.
+
+**Stage 9 Validation**
+
+- Specification status.
+- Actual persisted field decisions.
+- Accepted and rejected fields.
+- Rejection reasons.
+- Unsupported citation counts when measurable.
+- Log-source constraints and validation errors.
+
+**Sigma Rule**
+
+- Rule creation status.
+- Sigma YAML content/hash.
+- Detection field set.
+- Detection conditions.
+- Logsource.
+- pySigma validation result.
+- Target translation status where recorded.
+
+Compare normalized detection logic, not only YAML hashes, because metadata or UUID differences alone do not prove the rule's detection behavior changed.
+
+Classify each pair:
+
+- SAME_CONTEXT_SAME_RULE
+- DIFFERENT_CONTEXT_SAME_RULE
+- DIFFERENT_SPEC_SAME_RULE_LOGIC
+- DIFFERENT_DETECTION_LOGIC
+- ONE_ARM_FAILED
+- BOTH_ARMS_FAILED
+- NOT_COMPARABLE
+
+Preserve exact reasons and lineage.
+
+Do not count a generated rule as a correct detection rule merely because compilation or pySigma succeeded.
+
+## TASK B6 — EMPIRICAL DETECTION EFFECTIVENESS
+
+When labelled telemetry is available for a comparable pair, evaluate both rules using the SAME dataset, label definitions and event population.
+
+Calculate:
+
+- TP
+- FP
+- TN
+- FN
+- Precision
+- Recall
+- F1-score
+- False Positive Rate
+
+Use:
+
+Precision = TP / (TP + FP)
+
+Recall = TP / (TP + FN)
+
+F1 = 2 * Precision * Recall / (Precision + Recall)
+
+FPR = FP / (FP + TN)
+
+Handle undefined denominators explicitly with N/A and recorded reasons.
+
+Track evaluation status and dataset size.
+
+For unlabelled telemetry, show only replay execution status and observed match counts. Do not calculate F1/FPR or call matches true positives.
+
+For failed replay, preserve TOOL_ERROR and avoid presenting the test as successful.
+
+If comparable labelled telemetry is unavailable, set:
+
+`DETECTION_EFFECTIVENESS_NOT_EVALUATED`
+
+Do not invent additional ground truth.
+
+## TASK B7 — LATENCY AND COST ANALYSIS
+
+Record independently for both arms:
+
+- Retrieval duration.
+- KG traversal duration.
+- Fusion duration.
+- Context assembly duration.
+- Generation duration.
+- Validation duration.
+- Total pipeline duration.
+- Context size/token estimate.
+
+Show median and dispersion when sample count supports them.
+
+Separate algorithmic KG overhead from unrelated backend/frontend startup time.
+
+Record actual tokens or provider costs only when measured; do not convert rough token estimates into actual paid API usage.
+
+## TASK B8 — STATISTICAL AND SCIENTIFIC ANALYSIS
+
+Build paired per-ticket result records.
+
+Report:
+
+- Evaluated pair count.
+- Valid comparable pair count.
+- Failed pair count.
+- Dataset composition.
+- Mean and median paired deltas, when appropriate.
+- Improvement, tie, and regression counts.
+- Effect sizes where supported.
+- Confidence intervals when sample size and method justify them.
+- Statistical tests only when methodologically valid.
+
+Avoid overstating significance from tiny samples.
+
+Distinguish operational differences from detection-quality improvements.
+
+The final conclusion must explicitly classify Knowledge Graph contribution as:
+
+- MEASURABLE_IMPROVEMENT
+- MEASURABLE_REGRESSION
+- NO_MEASURABLE_DIFFERENCE
+- MIXED_BY_METRIC
+- INSUFFICIENT_EVIDENCE
+
+Explain the measured dimensions and limitations for the selected classification.
+
+## TASK B9 — RESEARCH EXPERIMENTS UI AND API
+
+Extend the existing Research Experiments page with a dedicated **No-KG vs KG-Assisted Evidence Comparison** view.
+
+Keep existing navigation and APP-4.3/4.4A functionality intact.
+
+The UI should show:
+
+1. Experiment identity, configuration and dataset.
+2. Paired run identifiers.
+3. No-KG and KG-assisted outcomes.
+4. Retrieval evidence comparison.
+5. KG-unique and overlapping evidence.
+6. Fusion and context selection differences.
+7. Stage 8 draft differences.
+8. Stage 9 validation differences.
+9. Sigma predicate differences.
+10. Evaluation metrics where ground truth exists.
+11. Latency and overhead.
+12. Evidence-backed scientific conclusion and limitations.
+
+Each metric must show its source, denominator, scope and calculation method.
+
+Use expandable evidence details with exact IDs and links to Research Trace and Generation Run.
+
+Provide a ticket-level comparison and an aggregate experiment summary.
+
+Use read-only APIs for historical results and additive experiment persistence.
+
+Never show synthetic percentages or placeholder PASS metrics.
+
+If no result exists, clearly display NOT_EVALUATED.
+
+Do not redesign unrelated pages or the entire application.
+
+## TASK B10 — ROBUST ACCEPTANCE
+
+Create a bounded, reproducible verification harness.
+
+Verify:
+
+- Both arms actually use distinct KG settings.
+- All other controlled parameters remain identical.
+- Both generated runs are persisted.
+- Paired experiment identity survives reload.
+- Evidence differences match persisted records.
+- Metric formulas match raw counts.
+- Missing labels produce N/A rather than fabricated accuracy.
+- Identical detection logic is recognized despite YAML metadata differences.
+- Any measured KG improvement is supported by actual paired data.
+- Failed cases remain visible.
+- Database, API and UI agree for sampled pairs.
+- Historical frozen results are unchanged.
+
+Include a negative or zero-effect pair if supported by real execution, without manufacturing a difference.
+
+Use timeout guards, isolated database, safe child-process cleanup and evidence logs.
+
+Do not change:
+
+`data/app.db`
+
+Expected SHA-256:
+
+`10555ae76997e10866a22c0413d2fb7f4fa142bf5986a81e17c090a0ad9965ec`
+
+## REQUIRED DELIVERABLES
+
+Create:
+
+`docs/frontend/app44_scientific_completeness/04_KG_ABLATION_DATASET_AND_EXPERIMENT_AUDIT.md`
+
+`docs/frontend/app44_scientific_completeness/05_KG_PAIRED_ABLATION_RESULTS.md`
+
+`docs/frontend/app44_scientific_completeness/06_KG_CONTRIBUTION_API_UI_ACCEPTANCE.md`
+
+`docs/frontend/app44_scientific_completeness/kg_paired_ablation_results.json`
+
+Document:
+
+- Exact changed source files.
+- Experiment design and controls.
+- Dataset eligibility.
+- Corpus and graph fingerprints.
+- Actual experiment/run IDs.
+- Per-ticket and aggregate results.
+- Retrieval and KG contribution metrics.
+- Context, specification, and predicate differences.
+- Telemetry evaluation status.
+- Scientific interpretation and limitations.
+- Real API responses.
+- UI screenshots.
+- Test commands and actual outputs.
+- Protected database pre/post hash.
+
+Final verdict:
+
+- APP44B_PASS
+- APP44B_PARTIAL
+- APP44B_FAILED
+
+PASS requires real controlled paired experiments and source-backed comparisons, not necessarily a positive KG improvement.
+
+Do not mark PASS if the experiment did not execute or the two arms were not genuinely controlled.
+
+## STOP CONDITION
+
+Complete APP-4.4B only.
+
+Do not modify APP-4.4A frozen acceptance results.
+
+Do not start APP-4.4C/D/E automatically.
+
+Do not redesign the entire frontend.
+
+Do not begin thesis chapter writing.
+
+Stop after delivering actual experimental results, scientific limitations, changed files and final verdict.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-16T16:36:43+07:00.
+
+The user's current state is as follows:
+Active Document: c:\CT502H\thesis-cti\scripts\test_generator.py (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 1
+Other open documents:
+- c:\CT502H\thesis-cti\scripts\debug_390.cjs (LANGUAGE_UNSPECIFIED)
+- c:\CT502H\thesis-cti\probe_mobile_viewport.cjs (LANGUAGE_UNSPECIFIED)
+- c:\CT502H\thesis-cti\test_backend_spawn.cjs (LANGUAGE_UNSPECIFIED)
+- c:\CT502H\thesis-cti\scripts\DashboardView.vue (LANGUAGE_UNSPECIFIED)
+- c:\CT502H\thesis-cti\scripts\run_prospective_eval_case04.py (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>

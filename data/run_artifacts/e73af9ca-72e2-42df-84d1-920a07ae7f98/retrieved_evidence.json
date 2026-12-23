@@ -1,0 +1,22 @@
+{
+  "observed_records": [
+    {
+      "evidence_id": "OBS-TKT-TKT-1",
+      "normalized_fields": {
+        "Image": "C:\\Windows\\System32\\certutil.exe",
+        "CommandLine": "certutil.exe -decode in.txt out.exe"
+      },
+      "raw_text": "Platform: windows\nLogsource: process_creation\nImage: C:\\Windows\\System32\\certutil.exe\nCommandLine: certutil.exe -decode in.txt out.exe",
+      "logsource_category": "process_creation",
+      "origin": "ST1_RAW_TELEMETRY"
+    }
+  ],
+  "reference_records": [
+    {
+      "evidence_id": "CTI-REF-CERTUTIL-01",
+      "record_kind": "cti_reference",
+      "canonical_text": "Adversaries abuse certutil.exe with -decode command line flag to decode base64 payloads on Windows endpoints.",
+      "origin": "FLAT"
+    }
+  ]
+}

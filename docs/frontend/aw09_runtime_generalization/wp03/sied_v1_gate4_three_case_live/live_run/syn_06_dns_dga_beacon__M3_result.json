@@ -1,0 +1,25 @@
+{
+  "case_id": "syn_06_dns_dga_beacon",
+  "arm": "M3",
+  "elapsed_seconds": 137.906,
+  "prompt_eval_count": 2235,
+  "eval_count": 964,
+  "status": "EMPTY_REGISTRY_ABSTENTION",
+  "llm_decision": {
+    "incident_analysis_summary": "A Windows host issued DNS queries to a synthetic domain using both PowerShell and cmd.exe, suggesting a potential DNS\u2011based command and control (C2) channel. The domain name ends with the .invalid TLD, a common placeholder for testing or malicious activity. The telemetry confirms two separate processes (powershell.exe and cmd.exe) performed identical queries, raising suspicion of automated or script\u2011driven communication.",
+    "detection_objective": "Detect DNS queries originating from processes that are commonly abused for C2, such as PowerShell or command\u2011shell utilities, especially when the queried domain contains unusual top\u2011level domains (e.g., .invalid, .local) or unusually long/encoded subdomains. The rule should capture events where the Image field equals powershell.exe or cmd.exe and the QueryName contains suspicious patterns or matches known malicious domain signatures.",
+    "predicate_groups": [],
+    "reference_knowledge_utilization": "The analysis references known malware behaviors that employ DNS for C2, such as LazyScripter, Pisloader, QUADAGENT, and APT18, as documented in ATT&CK and vendor reports. No specific candidate references were available for selection.",
+    "graph_evidence_used": false,
+    "graph_evidence_aliases": [],
+    "graph_evidence_utilization": "N/A",
+    "rationale": "The candidate registry is empty, preventing the selection of a concrete detection predicate. The analysis relies solely on the provided telemetry and external reference knowledge to justify a potential detection approach. Since no candidate predicates are available, the system must abstain from generating a definitive detection rule.",
+    "limitations_or_abstention": "No concrete predicate candidates were supplied; therefore, the recommendation is limited to a high\u2011level detection description. The absence of candidate predicates means the system cannot provide a precise detection signature or rule implementation. Future input should include candidate aliases for definitive rule construction.",
+    "abstain": true
+  },
+  "llm_cited_graph_evidence_ids": [],
+  "validator_status": "NOT_RUN",
+  "sigma_status": "NOT_RUN",
+  "pysigma_valid": null,
+  "diagnostic_replay": null
+}

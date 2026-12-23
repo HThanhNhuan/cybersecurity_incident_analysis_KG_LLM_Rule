@@ -1,0 +1,20 @@
+title: GATE2 syn_01_certutil_decode M3
+id: 059f5e9c-0880-5e5d-afa4-7299efd3aef3
+status: experimental
+description: 'Inert synthetic scenario: certutil.exe used to decode an encoded payload
+  on disk.'
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  beh_2c33360de8ac:
+    CommandLine|contains: -decode
+  beh_5046bd4240ed:
+    Image|endswith: \certutil.exe
+  beh_771426688a02:
+    CommandLine|contains: -decode
+  beh_e436a82479f7:
+    Image|endswith: \certutil.exe
+  condition: (beh_5046bd4240ed and beh_2c33360de8ac) or (beh_e436a82479f7 and beh_771426688a02)
+level: informational

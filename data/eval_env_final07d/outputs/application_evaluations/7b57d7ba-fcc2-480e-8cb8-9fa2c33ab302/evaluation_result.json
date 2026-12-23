@@ -1,0 +1,180 @@
+{
+  "evaluation_id": "7b57d7ba-fcc2-480e-8cb8-9fa2c33ab302",
+  "dataset_id": "app_eval_smoke003_hidden_window_v1",
+  "dataset_version": "1.0.0",
+  "dataset_name": "app_eval_smoke003_hidden_window_v1@1.0.0",
+  "evaluation_objective": "Detect individual process_creation events where powershell.exe executes with Hidden Window behavior (-WindowStyle Hidden).",
+  "evaluation_unit": "single_process_creation_event",
+  "logsource": {
+    "category": "process_creation",
+    "product": "windows"
+  },
+  "required_fields": [
+    "CommandLine",
+    "Image"
+  ],
+  "rule_identity": {
+    "application_rule_id": "dcc394da-e58f-4715-be4b-e5af6ab46fc5",
+    "logical_rule_id": "LR-TKT-FINAL07C-POS-01",
+    "version": 1,
+    "artifact_sha256": "ef706c7a6904ffac5fac668e440510b89a839355a1a496eca3f56637277db2b8",
+    "generation_run_id": "fd261149-130d-4cc9-817b-36dc5d43e997",
+    "sigma_uuid": "929ac244-1ab4-5623-b9b2-ec87935c1416"
+  },
+  "artifacts": {
+    "telemetry_artifact": "datasets/application_evaluations/app_eval_smoke003_hidden_window_v1/telemetry.jsonl",
+    "telemetry_sha256": "0cb1d6793ea9b24f0359bcc6f613c6adbdafdea1d1dd471b23048118d96ea71c",
+    "ground_truth_artifact": "datasets/application_evaluations/app_eval_smoke003_hidden_window_v1/ground_truth.json",
+    "ground_truth_sha256": "13f37c2bc5e6233823c89a00b81c9a4993920149c88f633080f294fff9813335",
+    "manifest_sha256": "7a5fedb2862c6fcbae40e186d65d71ca49a536d6240c0e7a459ac1608ddb09c5",
+    "evaluation_result_artifact": "outputs/application_evaluations/7b57d7ba-fcc2-480e-8cb8-9fa2c33ab302/evaluation_result.json"
+  },
+  "events_evaluated": 7,
+  "total_fixture_events": 8,
+  "determinate_event_count": 7,
+  "non_determinate_event_count": 1,
+  "skipped_event_count": 1,
+  "errored_event_count": 0,
+  "unknown_label_count": 1,
+  "coverage_ratio": 0.875,
+  "confusion_matrix": {
+    "tp": 2,
+    "fp": 2,
+    "tn": 3,
+    "fn": 0
+  },
+  "metrics": {
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1_score": 0.666667,
+    "false_positive_rate": 0.4
+  },
+  "event_results": [
+    {
+      "event_id": "EV-01",
+      "ground_truth_label": "POSITIVE",
+      "category": "target_behavior",
+      "predicted_positive": true,
+      "matched_predicates": [
+        "can_0015702332",
+        "can_537c93bf6f"
+      ],
+      "classification": "TP",
+      "determinate_eligible": true,
+      "missing_fields": [],
+      "engine_status": "MATCH",
+      "engine_reason": "CONDITION_EVALUATED",
+      "execution_error": null
+    },
+    {
+      "event_id": "EV-02",
+      "ground_truth_label": "POSITIVE",
+      "category": "target_behavior_case_variant",
+      "predicted_positive": true,
+      "matched_predicates": [
+        "can_0015702332",
+        "can_537c93bf6f"
+      ],
+      "classification": "TP",
+      "determinate_eligible": true,
+      "missing_fields": [],
+      "engine_status": "MATCH",
+      "engine_reason": "CONDITION_EVALUATED",
+      "execution_error": null
+    },
+    {
+      "event_id": "EV-03",
+      "ground_truth_label": "NEGATIVE",
+      "category": "near_neighbor_normal_windowstyle",
+      "predicted_positive": true,
+      "matched_predicates": [
+        "can_0015702332",
+        "can_537c93bf6f"
+      ],
+      "classification": "FP",
+      "determinate_eligible": true,
+      "missing_fields": [],
+      "engine_status": "MATCH",
+      "engine_reason": "CONDITION_EVALUATED",
+      "execution_error": null
+    },
+    {
+      "event_id": "EV-04",
+      "ground_truth_label": "NEGATIVE",
+      "category": "near_neighbor_minimized_windowstyle",
+      "predicted_positive": true,
+      "matched_predicates": [
+        "can_0015702332",
+        "can_537c93bf6f"
+      ],
+      "classification": "FP",
+      "determinate_eligible": true,
+      "missing_fields": [],
+      "engine_status": "MATCH",
+      "engine_reason": "CONDITION_EVALUATED",
+      "execution_error": null
+    },
+    {
+      "event_id": "EV-05",
+      "ground_truth_label": "NEGATIVE",
+      "category": "near_neighbor_different_binary",
+      "predicted_positive": false,
+      "matched_predicates": [
+        "can_537c93bf6f"
+      ],
+      "classification": "TN",
+      "determinate_eligible": true,
+      "missing_fields": [],
+      "engine_status": "NO_MATCH",
+      "engine_reason": "CONDITION_EVALUATED",
+      "execution_error": null
+    },
+    {
+      "event_id": "EV-06",
+      "ground_truth_label": "NEGATIVE",
+      "category": "ordinary_benign_powershell",
+      "predicted_positive": false,
+      "matched_predicates": [
+        "can_0015702332"
+      ],
+      "classification": "TN",
+      "determinate_eligible": true,
+      "missing_fields": [],
+      "engine_status": "NO_MATCH",
+      "engine_reason": "CONDITION_EVALUATED",
+      "execution_error": null
+    },
+    {
+      "event_id": "EV-07",
+      "ground_truth_label": "NEGATIVE",
+      "category": "ordinary_benign_non_powershell",
+      "predicted_positive": false,
+      "matched_predicates": [],
+      "classification": "TN",
+      "determinate_eligible": true,
+      "missing_fields": [],
+      "engine_status": "NO_MATCH",
+      "engine_reason": "CONDITION_EVALUATED",
+      "execution_error": null
+    },
+    {
+      "event_id": "EV-08",
+      "ground_truth_label": "UNKNOWN",
+      "category": "missing_required_field",
+      "predicted_positive": null,
+      "matched_predicates": [
+        "can_0015702332"
+      ],
+      "classification": null,
+      "determinate_eligible": false,
+      "missing_fields": [
+        "CommandLine"
+      ],
+      "engine_status": "INDETERMINATE",
+      "engine_reason": "INSUFFICIENT_TELEMETRY",
+      "execution_error": null
+    }
+  ],
+  "scope_disclaimer": "Small 8-event synthetic application evaluation fixture approved for Run 003 downstream verification; not a representative scientific benchmark or production performance estimate.",
+  "evaluated_at": "2026-12-09T14:18:07.725505+00:00"
+}

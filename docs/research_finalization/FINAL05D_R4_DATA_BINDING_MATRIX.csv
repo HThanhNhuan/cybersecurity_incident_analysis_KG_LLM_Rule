@@ -1,0 +1,12 @@
+tab,ui_section,api_field,source_artifact,handling_when_missing
+Summary Header,Generation Outcome / Alignment / Scope / SIED Coverage,overall_status / provisional_alignment / provisional_scope / sied_tp_fp_tn_fn,TASK03J_E2_CLOSURE_EXECUTION_MANIFEST.json + FINAL02 + FINAL01,Displays Not Recorded or Not Applicable (never 0/0/0/0)
+Overview,Incident Summary & Logsource,description / incident_logsource / required_logsource / compiled_logsource,security_ticket.json + requests/{case}__M3.json,Displays Not recorded or Not applicable
+Overview,Observed Process Diagram & Fields,observed_facts[].normalized_fields,requests/{case}__M3.json,Adapts to non-process logsources (dns_query etc.)
+Evidence & Grounding,Graph Request Membership,graph_evidence[] + llm_cited_graph_evidence_ids[],requests/{case}__M3.json + checkpoints/{case}__M3.json,Distinguishes verified 0 citations from no response
+Evidence & Grounding,Reference Guidance Registry,reference_guidance[],requests/{case}__M3.json,Displays empty state when 0 entries
+Evidence & Grounding,Behavioral Requirements,requirements[],requirements/{case}__M3.json,Displays empty state when 0 entries
+Evidence & Grounding,Candidate Registry & Selection,canonical_candidates[] + selected_candidate_ids[],registries/{case}__M3.json + checkpoints/{case}__M3.json,Displays No canonical candidates constructed
+Rule & Verification,Detection Logic Flow & Sigma YAML,final_spec_dict + sigma_yaml,checkpoints/{case}__M3.json,Displays abstention reason and no-rule notice
+Rule & Verification,Historical Model & Verification,provider_model + dispatch_action + response_recorded + inference_latency_seconds + c0_accepted + behavioral_verification,requests/{case}__M3.json + responses/*.json + checkpoints/{case}__M3.json,Distinguishes preflight abstention from missing/failed response
+Evaluation,2x2 Matrix / Eligible Metrics / SIED Ledger,sied_tp_fp_tn_fn + sied_events[],FINAL01_285_EVENT_LEDGER.csv,Suppresses 0/0/0/0 on NON_DETERMINATE_ONLY; N/A on 0 denominator
+Artifacts & Reproducibility,Artifact Registry & Digests,artifacts[] + artifact_hashes,verify_cell_integrity() over closure + run_dir,Marks abstained responses NOT_APPLICABLE_PREFLIGHT_ABSTENTION

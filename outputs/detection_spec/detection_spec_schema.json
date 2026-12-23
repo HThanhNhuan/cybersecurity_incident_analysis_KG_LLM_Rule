@@ -1,0 +1,484 @@
+{
+  "$defs": {
+    "AttackTechniqueReference": {
+      "additionalProperties": false,
+      "description": "Authoritative reference to a MITRE ATT&CK technique or sub-technique.",
+      "properties": {
+        "attack_id": {
+          "description": "MITRE ATT&CK technique ID (e.g. T1059, T1059.001).",
+          "title": "Attack Id",
+          "type": "string"
+        },
+        "technique_name": {
+          "description": "Official MITRE ATT&CK technique name.",
+          "title": "Technique Name",
+          "type": "string"
+        },
+        "subtechnique": {
+          "default": false,
+          "description": "Whether this is an ATT&CK sub-technique.",
+          "title": "Subtechnique",
+          "type": "boolean"
+        },
+        "parent_technique_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Parent technique ID if subtechnique.",
+          "title": "Parent Technique Id"
+        },
+        "evidence_ids": {
+          "description": "IDs of evidence records supporting this technique.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "revoked": {
+          "default": false,
+          "description": "Whether technique is marked revoked in MITRE STIX 2.1.",
+          "title": "Revoked",
+          "type": "boolean"
+        },
+        "deprecated": {
+          "default": false,
+          "description": "Whether technique is marked deprecated in MITRE STIX 2.1.",
+          "title": "Deprecated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "attack_id",
+        "technique_name"
+      ],
+      "title": "AttackTechniqueReference",
+      "type": "object"
+    },
+    "DetectionFilter": {
+      "additionalProperties": false,
+      "description": "Optional exclusion or noise-reduction filter asserting benign conditions.",
+      "properties": {
+        "filter_id": {
+          "description": "Identifier for this filter criterion (e.g. flt_trusted_parent).",
+          "title": "Filter Id",
+          "type": "string"
+        },
+        "field": {
+          "description": "Telemetry event field name for exclusion.",
+          "title": "Field",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/$defs/SelectionOperator",
+          "default": "equals",
+          "description": "Comparison operator."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ],
+          "description": "Value or pattern to exclude.",
+          "title": "Value"
+        },
+        "reason": {
+          "description": "Justification for exclusion filter.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "description": "Evidence records supporting this exclusion.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "filter_id",
+        "field",
+        "value",
+        "reason"
+      ],
+      "title": "DetectionFilter",
+      "type": "object"
+    },
+    "DetectionLogSource": {
+      "additionalProperties": false,
+      "description": "Grounded telemetry and log source requirement.",
+      "properties": {
+        "category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Telemetry category (e.g. process_creation, network_connection).",
+          "title": "Category"
+        },
+        "product": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Platform product (e.g. windows, linux, zeek).",
+          "title": "Product"
+        },
+        "service": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Service name (e.g. sysmon, powershell, auditd).",
+          "title": "Service"
+        },
+        "dataset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Specific telemetry dataset or table name.",
+          "title": "Dataset"
+        },
+        "source_evidence_ids": {
+          "description": "Evidence IDs supporting log source requirement.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Evidence Ids",
+          "type": "array"
+        }
+      },
+      "title": "DetectionLogSource",
+      "type": "object"
+    },
+    "DetectionSelection": {
+      "additionalProperties": false,
+      "description": "Specific detection selection condition asserting telemetric criteria.",
+      "properties": {
+        "selection_id": {
+          "description": "Identifier for this selection criterion (e.g. sel_process_name).",
+          "title": "Selection Id",
+          "type": "string"
+        },
+        "field": {
+          "description": "Telemetry event field name (e.g. Image, CommandLine, DestinationIp).",
+          "title": "Field",
+          "type": "string"
+        },
+        "operator": {
+          "$ref": "#/$defs/SelectionOperator",
+          "default": "equals",
+          "description": "Comparison operator."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ],
+          "description": "Target value or pattern for match.",
+          "title": "Value"
+        },
+        "evidence_ids": {
+          "description": "Evidence records explicitly supporting this selection condition.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Concise rationale for this selection criterion.",
+          "title": "Rationale"
+        }
+      },
+      "required": [
+        "selection_id",
+        "field",
+        "value",
+        "evidence_ids"
+      ],
+      "title": "DetectionSelection",
+      "type": "object"
+    },
+    "SelectionOperator": {
+      "description": "Controlled operators for detection selectors and filters.",
+      "enum": [
+        "equals",
+        "contains",
+        "startswith",
+        "endswith",
+        "regex",
+        "in",
+        "exists"
+      ],
+      "title": "SelectionOperator",
+      "type": "string"
+    },
+    "ValidationStatus": {
+      "description": "Lifecycle and validation state of a DetectionSpecification.",
+      "enum": [
+        "DRAFT",
+        "VERIFIED",
+        "NEEDS_REVISION",
+        "REJECTED"
+      ],
+      "title": "ValidationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Structured, evidence-grounded detection specification for LLM-1.",
+  "properties": {
+    "spec_version": {
+      "default": "1.0",
+      "description": "Detection specification schema version.",
+      "title": "Spec Version",
+      "type": "string"
+    },
+    "ticket_id": {
+      "description": "Originating SecurityTicket identifier.",
+      "title": "Ticket Id",
+      "type": "string"
+    },
+    "evidence_bundle_id": {
+      "description": "Supporting EvidenceBundle identifier.",
+      "title": "Evidence Bundle Id",
+      "type": "string"
+    },
+    "title": {
+      "description": "Descriptive title of the detection specification.",
+      "title": "Title",
+      "type": "string"
+    },
+    "detection_objective": {
+      "description": "Clear explanation of the behavioral or technical threat detected.",
+      "title": "Detection Objective",
+      "type": "string"
+    },
+    "attack_techniques": {
+      "description": "Authoritative MITRE ATT&CK techniques grounded in evidence.",
+      "items": {
+        "$ref": "#/$defs/AttackTechniqueReference"
+      },
+      "title": "Attack Techniques",
+      "type": "array"
+    },
+    "log_source": {
+      "$ref": "#/$defs/DetectionLogSource",
+      "description": "Grounded telemetry and log source requirements."
+    },
+    "required_fields": {
+      "description": "Telemetry fields required to implement this detection.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Required Fields",
+      "type": "array"
+    },
+    "selection_conditions": {
+      "description": "Explicit criteria that define a positive detection match.",
+      "items": {
+        "$ref": "#/$defs/DetectionSelection"
+      },
+      "title": "Selection Conditions",
+      "type": "array"
+    },
+    "filters": {
+      "description": "Optional exclusion filters to minimize false positives.",
+      "items": {
+        "$ref": "#/$defs/DetectionFilter"
+      },
+      "title": "Filters",
+      "type": "array"
+    },
+    "condition": {
+      "default": "selection",
+      "description": "Logical expression combining selections and filters.",
+      "title": "Condition",
+      "type": "string"
+    },
+    "rationale": {
+      "description": "Concise explanation of detection logic and evidence citations.",
+      "title": "Rationale",
+      "type": "string"
+    },
+    "evidence_ids": {
+      "description": "Comprehensive list of evidence IDs cited across specification.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "confidence": {
+      "default": 0.0,
+      "description": "Grounded specification support confidence.",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "model_confidence": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Untrusted confidence proposed by model.",
+      "title": "Model Confidence"
+    },
+    "validated_confidence": {
+      "default": 0.0,
+      "description": "Deterministically validated confidence score.",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Validated Confidence",
+      "type": "number"
+    },
+    "limitations": {
+      "description": "Known evasion possibilities, blind spots, or constraints.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "validation_status": {
+      "$ref": "#/$defs/ValidationStatus",
+      "default": "DRAFT",
+      "description": "Validation status of specification."
+    },
+    "validation_messages": {
+      "description": "Diagnostic messages from post-generation validator.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Validation Messages",
+      "type": "array"
+    },
+    "generated_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Generation ISO 8601 UTC timestamp (volatile).",
+      "title": "Generated At"
+    }
+  },
+  "required": [
+    "ticket_id",
+    "evidence_bundle_id",
+    "title",
+    "detection_objective",
+    "log_source",
+    "rationale"
+  ],
+  "title": "DetectionSpecification",
+  "type": "object"
+}

@@ -1,0 +1,43 @@
+{
+  "rule_id": "e6eabe28-81a5-5597-b51c-cc81142b3172",
+  "ticket_id": "TICKET-LLM-002",
+  "evidence_bundle_id": "BUNDLE-LLM-002",
+  "spec_hash": "228cb544c3bf14985d9d36fa6b8f909c06c34342a0ce38d6d0da6b1439eea1cf",
+  "predicate_mappings": [
+    {
+      "sigma_selection_id": "sel_schtasks",
+      "field": "Image",
+      "modifier": "endswith",
+      "value": "schtasks.exe",
+      "specification_path": "selection_conditions[0]",
+      "evidence_ids": [
+        "ev_sch_001"
+      ],
+      "rationale": "Matches schtasks executable binary."
+    },
+    {
+      "sigma_selection_id": "sel_create_flag",
+      "field": "CommandLine",
+      "modifier": "contains",
+      "value": "/create",
+      "specification_path": "selection_conditions[1]",
+      "evidence_ids": [
+        "ev_sch_001"
+      ],
+      "rationale": "Matches scheduled task creation command line argument."
+    }
+  ],
+  "attack_tag_mappings": {
+    "T1053.005": "attack.t1053.005"
+  },
+  "logsource_mapping": {
+    "category": "process_creation",
+    "product": "windows",
+    "service": "sysmon"
+  },
+  "limitations": [
+    "Legitimate software installers also create scheduled tasks."
+  ],
+  "diagnostic_preview": false,
+  "compiled_at": "2026-10-15T08:30:00Z"
+}

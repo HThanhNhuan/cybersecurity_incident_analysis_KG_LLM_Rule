@@ -1,0 +1,48 @@
+{
+  "transport_status": "OK",
+  "inference_latency_seconds": 137.14,
+  "prompt_eval_count": 2828,
+  "eval_count": 1110,
+  "done_reason": "stop",
+  "content": "{\n  \"abstain\": false,\n  \"contextual_notes\": [\n    \"The observed process creations involve the Windows utility certutil.exe invoked with the -decode flag, a known technique for decoding Base64‑encoded payloads.\",\n    \"Multiple ATT&CK procedure references (APT28, FIN13, menuPass, etc.) confirm that adversaries use certutil for this purpose.\",\n    \"Both observations include the same image path (C:\\\\Windows\\\\System32\\\\certutil.exe) and the -decode argument, satisfying the same‑observation conjunction requirement.\"\n  ],\n  \"detection_objective\": \"Detect when certutil.exe is executed with the -decode flag to decode a Base64 payload.\",\n  \"graph_evidence_aliases\": [],\n  \"graph_evidence_used\": false,\n  \"graph_evidence_utilization\": \"false\",\n  \"incident_analysis_summary\": \"Two process creation events show certutil.exe decoding Base64 files on disk. The first decodes C:\\\\Temp\\\\payload.b64 to C:\\\\Temp\\\\payload.bin; the second decodes C:\\\\Users\\\\Public\\\\stage.txt to C:\\\\Users\\\\Public\\\\stage.dll. Both follow the same pattern of certutil usage for payload staging.\",\n  \"limitations_or_abstention\": \"This detection focuses solely on the presence of certutil.exe with the -decode flag. It may generate false positives if legitimate users employ certutil for benign decoding tasks. No graph evidence is available to corroborate the observations.\",\n  \"predicate_groups\": [\n    [\n      \"C01\",\n      \"C02\"\n    ],\n    [\n      \"C03\",\n      \"C04\"\n    ]\n  ],\n  \"rationale\": \"The candidate registry provides two pairs of predicates that together satisfy the requirement of detecting certutil usage with -decode in the same observation. Each pair consists of a CommandLine contains '-decode' predicate and an Image endswith '\\\\certutil.exe' predicate, which are both supported by multiple ATT&CK references. The DNF structure allows either observation to trigger the detection.\",\n  \"reference_knowledge_utilization\": \"References 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 from the provided guidance support the use of certutil for Base64 decoding.\",\n  \"required_detection_claims\": [\n    \"CommandLine contains '-decode'\",\n    \"Image endswith '\\\\certutil.exe'\"\n  ]\n}",
+  "raw_response": {
+    "model": "gpt-oss:20b",
+    "created_at": "2026-12-07T07:00:50.4397421Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"abstain\": false,\n  \"contextual_notes\": [\n    \"The observed process creations involve the Windows utility certutil.exe invoked with the -decode flag, a known technique for decoding Base64‑encoded payloads.\",\n    \"Multiple ATT&CK procedure references (APT28, FIN13, menuPass, etc.) confirm that adversaries use certutil for this purpose.\",\n    \"Both observations include the same image path (C:\\\\Windows\\\\System32\\\\certutil.exe) and the -decode argument, satisfying the same‑observation conjunction requirement.\"\n  ],\n  \"detection_objective\": \"Detect when certutil.exe is executed with the -decode flag to decode a Base64 payload.\",\n  \"graph_evidence_aliases\": [],\n  \"graph_evidence_used\": false,\n  \"graph_evidence_utilization\": \"false\",\n  \"incident_analysis_summary\": \"Two process creation events show certutil.exe decoding Base64 files on disk. The first decodes C:\\\\Temp\\\\payload.b64 to C:\\\\Temp\\\\payload.bin; the second decodes C:\\\\Users\\\\Public\\\\stage.txt to C:\\\\Users\\\\Public\\\\stage.dll. Both follow the same pattern of certutil usage for payload staging.\",\n  \"limitations_or_abstention\": \"This detection focuses solely on the presence of certutil.exe with the -decode flag. It may generate false positives if legitimate users employ certutil for benign decoding tasks. No graph evidence is available to corroborate the observations.\",\n  \"predicate_groups\": [\n    [\n      \"C01\",\n      \"C02\"\n    ],\n    [\n      \"C03\",\n      \"C04\"\n    ]\n  ],\n  \"rationale\": \"The candidate registry provides two pairs of predicates that together satisfy the requirement of detecting certutil usage with -decode in the same observation. Each pair consists of a CommandLine contains '-decode' predicate and an Image endswith '\\\\certutil.exe' predicate, which are both supported by multiple ATT&CK references. The DNF structure allows either observation to trigger the detection.\",\n  \"reference_knowledge_utilization\": \"References 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 from the provided guidance support the use of certutil for Base64 decoding.\",\n  \"required_detection_claims\": [\n    \"CommandLine contains '-decode'\",\n    \"Image endswith '\\\\certutil.exe'\"\n  ]\n}",
+      "thinking": "We need to produce JSON with required fields. Candidate_registry has 4 candidates: C01, C02, C03, C04. We need to produce predicate_groups as DNF over candidate aliases. We need to pair commandline contains -decode with image endswith certutil.exe in same observation. So we need groups that combine C01 and C02 for obs1, and C03 and C04 for obs2. Since same_observation_conjunction_required is true, we need conjunction within each group. So predicate_groups could be: [\"C01 AND C02\", \"C03 AND C04\"] but must use exact alias names. Format: array of groups, each group is array of aliases? The spec: predicate_groups is bounded DNF over prompt-local candidate aliases (AND within each inner group, OR between groups). So likely array of arrays: e.g., [[\"C01\",\"C02\"],[\"C03\",\"C04\"]]. We'll do that.\n\nrequired_detection_claims: list of executable conditions required by selected predicate_groups. That would be the same as the conjunctions: maybe list of strings? The spec: \"list ONLY the executable conditions required by your selected predicate_groups.\" So we need to list the conditions: \"CommandLine contains -decode\" and \"Image endswith \\\\certutil.exe\". But we need to refer to candidate aliases? Probably we list the conditions as strings. We'll include both conditions. But maybe we need to list the candidate aliases? The spec says \"list ONLY the executable conditions required by your selected predicate_groups.\" So we list the conditions: \"CommandLine contains -decode\" and \"Image endswith \\\\certutil.exe\". We'll include them.\n\ncontextual_notes: background info, references.\n\ngraph_evidence_used: false because graph_evidence empty.\n\ngraph_evidence_aliases: [].\n\ngraph_evidence_utilization: false.\n\nrationale: explain selection.\n\nlimitations_or_abstention: mention that detection may produce false positives, etc.\n\nabstain: false.\n\nWe must include all 12 fields: incident_analysis_summary, detection_objective, required_detection_claims, contextual_notes, predicate_groups, reference_knowledge_utilization, graph_evidence_used, graph_evidence_aliases, graph_evidence_utilization, rationale, limitations_or_abstention, abstain.\n\nWe need to fill incident_analysis_summary: summarizing the case: certutil used to decode base64 payload.\n\ndetection_objective: detect usage of certutil with -decode flag.\n\nreference_knowledge_utilization: maybe list references used: we can list the reference_guidance IDs or titles. Provide a list of strings.\n\nWe need to ensure no raw hash IDs or Boolean strings; use only exact Cxx aliases. We already used C01 etc.\n\nWe must not write raw hash IDs or Boolean strings; we used only alias names.\n\nWe must not claim rule validity.\n\nOk produce JSON."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 137125775800,
+    "load_duration": 5442600,
+    "prompt_eval_count": 2828,
+    "prompt_eval_cached_count": 1578,
+    "prompt_eval_duration": 24320362000,
+    "eval_count": 1110,
+    "eval_duration": 112710937000
+  },
+  "manifest_sha256": "50acdc2519d2e20f057d692b70d6aade1555ba0e2d2d77390fc1217b20f7ac50",
+  "methodology_version": "task03g_recovery_v1",
+  "runtime_config": {
+    "provider": "ollama_local",
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "tags_endpoint": "http://127.0.0.1:11434/api/tags",
+    "model": "gpt-oss:20b",
+    "pinned_model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "temperature": 0.0,
+    "num_gpu": 0,
+    "num_ctx": 16384,
+    "num_predict": 6144,
+    "http_timeout_seconds": 1800.0,
+    "retries": 0,
+    "fallback": false,
+    "automatic_repair": false
+  },
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "request_sha256": "235db487c793db2673d0e6feebb1028641cd642a6c9c6fdb1d0ad27dd5376006",
+  "alias_map_sha256": "77d1a4c75d9d3e19d1e5dc6cbdd691bc26f8e883f144fa9918f3c256ddc41370",
+  "response_content_sha256": "bfbd7ee1d278a50be7e329ba26d06979942717f234b3c655cf01f467675688ec"
+}

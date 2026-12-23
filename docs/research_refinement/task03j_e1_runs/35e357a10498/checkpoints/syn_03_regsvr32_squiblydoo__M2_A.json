@@ -1,0 +1,240 @@
+{
+  "manifest_sha256": "35e357a10498987c76c7b72d06663d09777abaf5628bae6ee43b541c30bdc571",
+  "methodology_version": "task03j_e1_brgdg_v1",
+  "case_id": "syn_03_regsvr32_squiblydoo",
+  "config": "M2_A",
+  "batch_id": "batch_01",
+  "request_sha256": "f8abc87b2ea22b45ce760ba03a5a30652f4e7bae3407cbf12ef192098105867e",
+  "canonical_registry_sha256": "9b9423f3f4d4f6d93341d9c27d0267a0d89cbd27c5b6d3fbac940523018620d4",
+  "alias_map_sha256": "bcfbb312b57036bb677b69b2dcf57e6709b7084f650ee9791e1f189e60af867b",
+  "requirement_bundle_sha256": "8898e8abc5f4e8c90d8f6ff6df0c9583539da4f55f0222182a6f304f8fb56b07",
+  "response_sha256": "f3a22e1a0cefa46a09b69f3a557d46188fa9a2b739e5419e50969c01d82030be",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "terminal_outcome": "COMPILED_STRUCTURALLY_COVERED",
+  "result": {
+    "methodology_version": "task03j_e1_brgdg_v1",
+    "overall_status": "SUCCEEDED",
+    "terminal_outcome": "COMPILED_STRUCTURALLY_COVERED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_e1_brgdg_v1",
+      "c0_accepted": true,
+      "verified_structural_coverage": true,
+      "verified_evidence_support": true,
+      "original_incident_coverage": "EXTRACTED_HINTS_STRUCTURALLY_COVERED",
+      "generated_objective_consistency": "CONSISTENT",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_VERIFIED_COMPLETE",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01",
+        "REQ_02"
+      ],
+      "parent_path_only_requirement_ids": [],
+      "unresolved_model_requirement_ids": [],
+      "resolved_reference_ids": [
+        "analytic:AN0785",
+        "entity:attack_technique:T1218.010",
+        "relationship--3283d0a8-5cd2-4548-a3bd-657d51684cd9",
+        "relationship--3b947696-f88a-4e6b-b408-b9f91c3cecdf",
+        "relationship--6246955e-05ae-4bd8-8ac7-c02447634486",
+        "relationship--b2b37e14-5dbc-4faa-955a-7172b242e828",
+        "relationship--b3cb9975-adb2-422c-a8b3-0b1ea230d4e4",
+        "relationship--cca195e2-b748-4881-b2bf-e6b3b993b460",
+        "relationship--d95285f5-803c-4eaf-977e-b221bd41f4d2",
+        "relationship--dfed3236-eb97-4a56-9325-1fb3d1c12ba4",
+        "relationship--ee56e02a-67c0-4c26-b643-7569de421298"
+      ],
+      "violations": [],
+      "scope_diagnostics": []
+    },
+    "sigma_yaml": "title: Regsvr32 Scriptlet Proxy Execution\nid: 6a6d3964-d7a0-5500-b21e-6222ff456a3d\nstatus: experimental\ndescription: Detect regsvr32.exe executions that load DLLs via command line arguments.\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  can_0c7abe627c:\n    CommandLine|contains: .dll\n  can_35600b710f:\n    Image|endswith: \\regsvr32.exe\n  can_8996070431:\n    CommandLine|contains: .dll\n  can_d6996b1432:\n    Image|endswith: \\regsvr32.exe\n  condition: (can_8996070431 and can_d6996b1432) or (can_0c7abe627c and can_35600b710f)\nlevel: informational\n",
+    "final_spec_dict": {
+      "ticket_id": "syn_03_regsvr32_squiblydoo",
+      "evidence_bundle_id": "task03je1_syn_03_regsvr32_squiblydoo",
+      "title": "Regsvr32 Scriptlet Proxy Execution",
+      "detection_objective": "Detect regsvr32.exe executions that load DLLs via command line arguments.",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "can_d6996b1432",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\regsvr32.exe",
+          "evidence_ids": [
+            "obs-syn03_gen_01",
+            "analytic:AN0785"
+          ]
+        },
+        {
+          "selection_id": "can_8996070431",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": ".dll",
+          "evidence_ids": [
+            "obs-syn03_gen_01",
+            "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6"
+          ]
+        },
+        {
+          "selection_id": "can_35600b710f",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\regsvr32.exe",
+          "evidence_ids": [
+            "obs-syn03_gen_02",
+            "analytic:AN0785"
+          ]
+        },
+        {
+          "selection_id": "can_0c7abe627c",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": ".dll",
+          "evidence_ids": [
+            "obs-syn03_gen_02",
+            "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6"
+          ]
+        }
+      ],
+      "condition": "(can_8996070431 and can_d6996b1432) or (can_0c7abe627c and can_35600b710f)",
+      "evidence_ids": [
+        "analytic:AN0785",
+        "obs-syn03_gen_01",
+        "obs-syn03_gen_02",
+        "relationship--92b7c137-0317-44fa-b1b7-8a7f3ceb6da6"
+      ],
+      "validated_confidence": 1.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ],
+      "validation_status": "VERIFIED"
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [],
+    "generated_objective": "Detect regsvr32.exe executions that load DLLs via command line arguments.",
+    "replay": {
+      "sied_v1_metrics": {
+        "total_events": 5,
+        "evaluated_events": 4,
+        "evaluation_coverage": 0.8,
+        "status_counts": {
+          "ERROR": 0,
+          "INDETERMINATE": 0,
+          "MATCH": 3,
+          "NO_MATCH": 2,
+          "SKIPPED": 0
+        },
+        "ground_truth_counts": {
+          "ATTACK": 2,
+          "BENIGN": 2,
+          "UNKNOWN": 1
+        },
+        "confusion_matrix": {
+          "tp": 2,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0
+        },
+        "metrics": {
+          "precision": 0.666667,
+          "recall": 1.0,
+          "f1_score": 0.8,
+          "false_positive_rate": 0.5,
+          "specificity": 0.5,
+          "accuracy": 0.75,
+          "support_attack": 2,
+          "support_benign": 2,
+          "evaluated_event_count": 4,
+          "skipped_event_count": 0,
+          "errored_event_count": 0,
+          "unknown_label_count": 1
+        },
+        "accounting": {
+          "skipped_events": 0,
+          "indeterminate_events": 0,
+          "errored_events": 0,
+          "unknown_label_events": 1,
+          "determinate_unknown_events": 1
+        },
+        "evaluation_scope": "SPECIFICATION_LEVEL_CONTROLLED_REPLAY",
+        "exact_repeat_recall": "1/1",
+        "unseen_variant_recall": "1/1"
+      },
+      "sied_v1_traces": [
+        {
+          "event_id": "SYN03_EVAL_01",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_d6996b1432",
+            "can_8996070431",
+            "can_35600b710f",
+            "can_0c7abe627c"
+          ],
+          "ground_truth_label": "attack"
+        },
+        {
+          "event_id": "SYN03_EVAL_02",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_d6996b1432",
+            "can_8996070431",
+            "can_35600b710f",
+            "can_0c7abe627c"
+          ],
+          "ground_truth_label": "attack"
+        },
+        {
+          "event_id": "SYN03_EVAL_03",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_d6996b1432",
+            "can_8996070431",
+            "can_35600b710f",
+            "can_0c7abe627c"
+          ],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "SYN03_EVAL_04",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "SYN03_EVAL_05",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [
+            "Image"
+          ],
+          "matched_selections": [],
+          "ground_truth_label": "unknown"
+        }
+      ],
+      "benign_robustness_metrics": null,
+      "benign_robustness_traces": []
+    }
+  }
+}

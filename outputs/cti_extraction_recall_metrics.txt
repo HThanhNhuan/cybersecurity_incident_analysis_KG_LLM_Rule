@@ -1,0 +1,177 @@
+================================================================================
+CTI EVIDENCE EXTRACTION RECALL & F1 EVALUATION REPORT
+================================================================================
+
+Generated At:    2026-10-04T16:14:47.280684+00:00
+Milestone:       CTI_EXHAUSTIVE_HUMAN_ANNOTATION_AND_EVALUATION
+Input Dataset:   outputs/cti_annotation_subset.json
+Evaluator:       CTIExhaustiveEvaluator
+Total Reports:   9 stratified CTI reports
+
+1. CORPUS-LEVEL MICRO METRICS
+------------------------------------------------------------
+Occurrence-Level:
+  - Total Extracted Candidates:  466
+  - Total Human Ground Truth:    358
+  - True Positives (TP):         324
+  - False Positives (FP):        142
+  - False Negatives (FN):        34
+  - Micro Precision:             324/466 = 69.53%
+  - Micro Recall:                324/358 = 90.50%
+  - Micro F1-Score:              78.64%
+
+Unique-Value-Level (distinct (entity_type, normalized_value) pairs):
+  - Unique True Positives (TP):  135
+  - Unique False Positives (FP): 52
+  - Unique False Negatives (FN): 22
+  - Unique Micro Precision:      72.19%
+  - Unique Micro Recall:         85.99%
+  - Unique Micro F1-Score:       78.49%
+
+2. MACRO METRICS (UNWEIGHTED REPORT AVERAGE)
+------------------------------------------------------------
+Occurrence-Level (N=7 applicable reports):
+  - Macro Precision:             68.60%
+  - Macro Recall:                84.21%
+  - Macro F1-Score:              74.87%
+
+Unique-Value-Level (N=7 applicable reports):
+  - Unique Macro Precision:      64.59%
+  - Unique Macro Recall:         81.11%
+  - Unique Macro F1-Score:       72.98%
+
+3. PERFORMANCE BY HIGH-LEVEL ENTITY GROUP
+------------------------------------------------------------
+Group [IOC_TYPES]:
+  - Types:                       ipv4, domain, url, md5, sha1, sha256, cve
+  - TP / FP / FN:                11 / 138 / 0
+  - Precision:                   7.38%
+  - Recall:                      100.00%
+  - F1-Score:                    13.75%
+
+Group [THREAT_ENTITY_TYPES]:
+  - Types:                       threat_actor, malware, tool
+  - TP / FP / FN:                148 / 4 / 21
+  - Precision:                   97.37%
+  - Recall:                      87.57%
+  - F1-Score:                    92.21%
+
+Group [MITRE_ATTACK_TYPES]:
+  - Types:                       attack_technique, attack_tactic
+  - TP / FP / FN:                165 / 0 / 13
+  - Precision:                   100.00%
+  - Recall:                      92.70%
+  - F1-Score:                    96.21%
+
+4. PERFORMANCE BY STRICT ONTOLOGY ENTITY TYPE (12 TYPES)
+------------------------------------------------------------
+Entity Type          | TP    | FP    | FN    | Prec (Occ) | Rec (Occ)  | F1 (Occ)  
+---------------------------------------------------------------------------
+attack_tactic        | 6     | 0     | 9     | 100.0%     | 40.0%      | 57.1%     
+attack_technique     | 159   | 0     | 4     | 100.0%     | 97.5%      | 98.8%     
+cve                  | 3     | 1     | 0     | 75.0%      | 100.0%     | 85.7%     
+domain               | 0     | 91    | 0     | 0.0%       | 0.0%       | 0.0%      
+ipv4                 | 0     | 31    | 0     | 0.0%       | 0.0%       | 0.0%      
+malware              | 62    | 0     | 10    | 100.0%     | 86.1%      | 92.5%     
+md5                  | 0     | 3     | 0     | 0.0%       | 0.0%       | 0.0%      
+sha1                 | 7     | 1     | 0     | 87.5%      | 100.0%     | 93.3%     
+sha256               | 0     | 5     | 0     | 0.0%       | 0.0%       | 0.0%      
+threat_actor         | 86    | 2     | 11    | 97.7%      | 88.7%      | 93.0%     
+tool                 | 0     | 2     | 0     | 0.0%       | 0.0%       | 0.0%      
+url                  | 1     | 6     | 0     | 14.3%      | 100.0%     | 25.0%     
+
+5. PER-REPORT EVALUATION BREAKDOWN (ALL 9 REPORTS)
+------------------------------------------------------------
+Report [22]: Linux Detection Engineering - A primer on persistence mechan
+  - Stratum:                     rich_attack_and_long
+  - Occurrences (TP/FP/FN):      61 / 9 / 1 (Ext=70, GT=62)
+  - Occ Precision / Recall / F1: 87.14% / 98.39% / 92.42%
+  - Unique (TP/FP/FN):           14 / 1 / 1 -> P: 93.33%, R: 93.33%, F1: 93.33%
+  - FP Categories:               {'benign_infrastructure': 9}
+  - FN Coverage Gaps:            {'malware_alias_not_matched': 1}
+
+Report [23]: Linux Detection Engineering - A Sequel on Persistence Mechan
+  - Stratum:                     rich_attack
+  - Occurrences (TP/FP/FN):      49 / 13 / 1 (Ext=62, GT=50)
+  - Occ Precision / Recall / F1: 79.03% / 98.00% / 87.50%
+  - Unique (TP/FP/FN):           6 / 3 / 1 -> P: 66.67%, R: 85.71%, F1: 75.00%
+  - FP Categories:               {'software_namespace': 1, 'benign_infrastructure': 11, 'software_artifact_reference': 1}
+  - FN Coverage Gaps:            {'malware_alias_not_matched': 1}
+
+Report [20]: Cloud-native threat detection: Identifying suspicious K8s be
+  - Stratum:                     rich_ioc
+  - Occurrences (TP/FP/FN):      14 / 63 / 0 (Ext=77, GT=14)
+  - Occ Precision / Recall / F1: 18.18% / 100.00% / 30.77%
+  - Unique (TP/FP/FN):           11 / 14 / 0 -> P: 44.00%, R: 100.00%, F1: 61.11%
+  - FP Categories:               {'software_namespace': 29, 'kubernetes_api_namespace': 33, 'documentation_reference': 1}
+
+Report [2]: Threat Detection in the K8s Environment | by Anton Medvedev 
+  - Stratum:                     balanced_ioc_and_attack
+  - Occurrences (TP/FP/FN):      14 / 40 / 0 (Ext=54, GT=14)
+  - Occ Precision / Recall / F1: 25.93% / 100.00% / 41.18%
+  - Unique (TP/FP/FN):           10 / 24 / 0 -> P: 29.41%, R: 100.00%, F1: 45.45%
+  - FP Categories:               {'benign_infrastructure': 8, 'kubernetes_api_namespace': 24, 'container_id_misclassified_as_sha256': 7, 'dual_use_tool_without_malicious_context': 1}
+
+Report [32]: Industroyer2: Industroyer reloaded
+  - Stratum:                     rich_actor_and_malware
+  - Occurrences (TP/FP/FN):      67 / 5 / 16 (Ext=72, GT=83)
+  - Occ Precision / Recall / F1: 93.06% / 80.72% / 86.45%
+  - Unique (TP/FP/FN):           11 / 4 / 4 -> P: 73.33%, R: 73.33%, F1: 73.33%
+  - FP Categories:               {'documentation_reference': 4, 'dual_use_tool_without_malicious_context': 1}
+  - FN Coverage Gaps:            {'actor_alias_not_matched': 8, 'malware_alias_not_matched': 8}
+
+Report [11]: Detection: Linux Curl Upload File | Splunk Security Content
+  - Stratum:                     rich_actor_catalogue
+  - Occurrences (TP/FP/FN):      84 / 4 / 3 (Ext=88, GT=87)
+  - Occ Precision / Recall / F1: 95.45% / 96.55% / 96.00%
+  - Unique (TP/FP/FN):           83 / 4 / 3 -> P: 95.40%, R: 96.51%, F1: 95.95%
+  - FP Categories:               {'documentation_reference': 3, 'software_namespace': 1}
+  - FN Coverage Gaps:            {'actor_alias_not_matched': 3}
+
+Report [21]: Linux Detection Engineering - Approaching the Summit on Pers
+  - Stratum:                     long_report
+  - Occurrences (TP/FP/FN):      35 / 8 / 0 (Ext=43, GT=35)
+  - Occ Precision / Recall / F1: 81.40% / 100.00% / 89.75%
+  - Unique (TP/FP/FN):           6 / 6 / 0 -> P: 50.00%, R: 100.00%, F1: 66.67%
+  - FP Categories:               {'package_repository_reference': 1, 'documentation_reference': 1, 'benign_infrastructure': 5, 'container_id_misclassified_as_sha256': 1}
+
+Report [31]: Protecting Kubernetes Against MITRE ATT&CK: Credential Acces
+  - Stratum:                     few_evidence
+  - Occurrences (TP/FP/FN):      0 / 0 / 13 (Ext=0, GT=13)
+  - Occ Precision / Recall / F1: not_applicable / 0.00% / not_applicable
+  - Unique (TP/FP/FN):           0 / 0 / 13 -> P: not_applicable, R: 0.00%, F1: not_applicable
+  - FN Coverage Gaps:            {'semantic_technique_not_explicit_id': 13}
+
+Report [19]: Linux Commands Most Used by Attackers | Cybrary
+  - Stratum:                     few_evidence
+  - Occurrences (TP/FP/FN):      0 / 0 / 0 (Ext=0, GT=0)
+  - Occ Precision / Recall / F1: not_applicable / not_applicable / not_applicable
+  - Unique (TP/FP/FN):           0 / 0 / 0 -> P: not_applicable, R: not_applicable, F1: not_applicable
+
+6. ERROR BREAKDOWN AND COVERAGE GAPS
+------------------------------------------------------------
+A. False Positive Categories (Extractor Extractions that are Benign/Non-Threat):
+   * kubernetes_api_namespace                  : 57 occurrences
+   * benign_infrastructure                     : 33 occurrences
+   * software_namespace                        : 31 occurrences
+   * documentation_reference                   : 9 occurrences
+   * container_id_misclassified_as_sha256      : 8 occurrences
+   * dual_use_tool_without_malicious_context   : 2 occurrences
+   * software_artifact_reference               : 1 occurrences
+   * package_repository_reference              : 1 occurrences
+
+B. False Negative Coverage Gap Categories (Threat Concepts Missed by Extractor):
+   * semantic_technique_not_explicit_id        : 13 occurrences
+   * actor_alias_not_matched                   : 11 occurrences
+   * malware_alias_not_matched                 : 10 occurrences
+
+7. METHODOLOGICAL DISTINCTION: SAMPLE PRECISION VS EXHAUSTIVE RECALL
+------------------------------------------------------------
+  - 45-Sample Precision Metric: Evaluates semantic typing, normalization, and entity resolution
+    on stratified candidate extractions across CTI, MITRE, and DigitalSide.
+  - 9-Report Exhaustive Metric: Evaluates full occurrence-level and unique-value-level Precision,
+    Recall, and F1 over exhaustively annotated ground-truth text spans across 9 representative CTI reports.
+  - Key Finding: ATT&CK techniques and known malware/actor catalogs achieve high precision (85-95%)
+    and recall (>90%), but generic indicators (regex URLs, IP tokens, domain strings) have low precision
+    due to benign infrastructure, documentation links, and telemetry schema tokens.
+================================================================================

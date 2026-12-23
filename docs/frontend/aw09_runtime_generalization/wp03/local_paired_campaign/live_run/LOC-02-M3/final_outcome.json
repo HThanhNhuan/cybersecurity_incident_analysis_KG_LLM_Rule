@@ -1,0 +1,161 @@
+{
+  "event_type": "FINAL_OUTCOME",
+  "campaign_id": "WP03_LOCAL_GPTOSS20B_PAIRED_M2_VS_M3_V1",
+  "campaign_manifest_sha256": "77492e6c2ac0be0f9e9413bbf62e41e231bbfce2cf4dd7b051d9b430da3bb6c8",
+  "local_request_id": "LOC-02-M3",
+  "source_planned_request_id": "REQ-R1-03-M3",
+  "case_id": "TKT-8840",
+  "arm": "M3",
+  "status": "VERIFICATION_REJECTED",
+  "done": true,
+  "done_reason": "stop",
+  "raw_detection_spec_candidate": {
+    "spec_version": "1.0",
+    "ticket_id": "TKT-8840",
+    "evidence_bundle_id": "f68e26f08d1fb9b9204060a6ea14b82d",
+    "title": "Detect PowerShell Execution from Word Process",
+    "detection_objective": "Identify suspicious PowerShell processes spawned by Microsoft Word indicative of macro-based code execution",
+    "attack_techniques": [
+      {
+        "attack_id": "T1059.001",
+        "technique_name": "PowerShell",
+        "subtechnique": true,
+        "parent_technique_id": "T1059",
+        "evidence_ids": [
+          "e799d6a0-51f4-5035-b308-32afa80cb86c"
+        ],
+        "revoked": false,
+        "deprecated": false
+      }
+    ],
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": []
+    },
+    "required_fields": [
+      "process.name"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "process.name",
+        "operator": "equals",
+        "value": "powershell.exe",
+        "evidence_ids": [
+          "e799d6a0-51f4-5035-b308-32afa80cb86c"
+        ],
+        "rationale": "Detects execution of PowerShell, the primary scripting engine used in the observed attack."
+      },
+      {
+        "selection_id": "sel_2",
+        "field": "process.parent.name",
+        "operator": "equals",
+        "value": "WINWORD.EXE",
+        "evidence_ids": [
+          "e799d6a0-51f4-5035-b308-32afa80cb86c"
+        ],
+        "rationale": "Ensures PowerShell was spawned by Word, indicating a macro or document-based trigger."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1 and sel_2",
+    "rationale": "The rule looks for PowerShell instances that are child processes of WINWORD.EXE, a common vector for macro-based code execution. Evidence confirms that PowerShell is used for arbitrary execution and that Office processes can spawn such commands.",
+    "evidence_ids": [
+      "e799d6a0-51f4-5035-b308-32afa80cb86c"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.8,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May not detect obfuscated process names or non-standard launch mechanisms that avoid spawning PowerShell directly from WINWORD.EXE."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "verification_result": {
+    "identity_binding_ok": true,
+    "gate_passed": false,
+    "compiler_invoked": false,
+    "c0_verification": {
+      "contract_version": "a55_c0_v1",
+      "accepted": false,
+      "verified": false,
+      "status": "INCOMPATIBLE_SCHEMA",
+      "violations": [
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_1",
+          "reason": "Field 'process.name' incompatible with 'process_creation'."
+        },
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_2",
+          "reason": "Field 'process.parent.name' incompatible with 'process_creation'."
+        }
+      ],
+      "verified_selections": [],
+      "selection_results": [
+        {
+          "selection_id": "sel_1",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'process.name' incompatible with 'process_creation'."
+        },
+        {
+          "selection_id": "sel_2",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'process.parent.name' incompatible with 'process_creation'."
+        }
+      ],
+      "filter_results": [],
+      "condition_validation": {
+        "valid": true,
+        "error": null
+      },
+      "incident_applicable": false
+    },
+    "spec_validator": {
+      "status": "NEEDS_REVISION",
+      "messages": [
+        "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+        "Unsupported ATT&CK technique ID 'T1059.001': not grounded in ticket or evidence bundle.",
+        "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+      ],
+      "validated_confidence": 0.4
+    },
+    "sigma_compilation": null
+  },
+  "verified_system_output": null,
+  "compiler_invoked": false,
+  "replay_effectiveness": "NOT_EVALUATED",
+  "telemetry": {
+    "http_status": 200,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "runner": "llamacpp",
+    "observed_context_allocation": 16384,
+    "observed_vram_allocation": 0,
+    "done": true,
+    "done_reason": "stop",
+    "prompt_tokens": 3518,
+    "generated_tokens": 2544,
+    "load_duration_ns": 3164500,
+    "prompt_evaluation_duration_ns": 69566841000,
+    "generation_duration_ns": 274968126000,
+    "total_duration_ns": 344622986700,
+    "generation_tokens_per_second": 9.252,
+    "wall_clock_seconds": 344.643,
+    "effective_decoding_config": {
+      "num_gpu": 0,
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "temperature": "NOT_AVAILABLE",
+      "reasoning_effort": "NOT_AVAILABLE"
+    }
+  },
+  "timestamp_utc": "2026-12-05T10:27:35.876870+00:00"
+}

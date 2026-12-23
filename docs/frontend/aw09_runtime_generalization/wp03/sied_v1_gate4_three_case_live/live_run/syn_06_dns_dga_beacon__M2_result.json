@@ -1,0 +1,25 @@
+{
+  "case_id": "syn_06_dns_dga_beacon",
+  "arm": "M2",
+  "elapsed_seconds": 90.515,
+  "prompt_eval_count": 2035,
+  "eval_count": 553,
+  "status": "EMPTY_REGISTRY_ABSTENTION",
+  "llm_decision": {
+    "incident_analysis_summary": "Two DNS queries were observed on a Windows host: one from PowerShell (C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe) and one from cmd.exe (C:\\Windows\\System32\\cmd.exe). Both queries resolved the same synthetic domain, c2\u2011beacon\u2011test.example.invalid. The domain is not recognized as benign, and the queries were issued by processes that are commonly used for malicious execution. No additional telemetry such as command\u2011line arguments or network activity is present in the dataset.",
+    "detection_objective": "Detect Windows PowerShell or cmd.exe processes issuing DNS queries to potentially malicious or suspicious domains, especially those with atypical names (e.g., using an .invalid TLD or unusually long subdomains). Telemetry fields of interest include Image, QueryName, and any accompanying query flags.",
+    "predicate_groups": [],
+    "reference_knowledge_utilization": "The analysis references ATT&CK procedure entries that describe the use of DNS for command and control, including dynamic DNS services and encoded payloads. However, the candidate registry is empty, so no specific rule identifiers are applied.",
+    "graph_evidence_used": false,
+    "graph_evidence_aliases": [],
+    "graph_evidence_utilization": "No graph evidence was available or used in this analysis.",
+    "rationale": "Given the absence of candidate rules in the registry, the system cannot produce a concrete detection rule. The incident is documented and reference guidance is noted for future rule development, but no actionable rule can be generated from the current registry state.",
+    "limitations_or_abstention": "The analysis is limited by an empty candidate registry; therefore no rule can be constructed or returned. The conclusions are based solely on the provided telemetry and reference guidance.",
+    "abstain": true
+  },
+  "llm_cited_graph_evidence_ids": [],
+  "validator_status": "NOT_RUN",
+  "sigma_status": "NOT_RUN",
+  "pysigma_valid": null,
+  "diagnostic_replay": null
+}

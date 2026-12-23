@@ -1,0 +1,89 @@
+{
+  "work_package": "AW09-WP02A.4-B2",
+  "configuration_namespace": "groq_condition_aligned_pilot_v1",
+  "evidence_scope": "MULTI_CATEGORY_INTEGRATION_DIAGNOSTIC_ONLY",
+  "scientific_cohort_eligible": false,
+  "cases": [
+    {
+      "slot": "P01",
+      "source_ticket_id": "TICKET-LIVE-E2E-005",
+      "provenance": "authoritative_historical_control",
+      "expected_category": "process_creation",
+      "source_type": "historical_v3_db_read_only",
+      "expected_raw_hash": "990a16bb73a505606a030ca08edfaa95c6d162bc41ad8cc379aed8a454bee23c",
+      "expected_grounding_status": "GROUNDED",
+      "revision_eligibility": "R1_SINGLE_REVISION_ELIGIBLE",
+      "max_external_dispatches": 1
+    },
+    {
+      "slot": "P02",
+      "source_ticket_id": "TICKET-DS-003",
+      "provenance": "authoritative_seed_loader",
+      "expected_category": "network_connection",
+      "source_type": "authoritative_seed_db",
+      "expected_grounding_status": "GROUNDED",
+      "revision_eligibility": "R1_SINGLE_REVISION_ELIGIBLE",
+      "max_external_dispatches": 1
+    },
+    {
+      "slot": "P03",
+      "source_ticket_id": "PILOT-B2-P02-FILE",
+      "provenance": "controlled_synthetic_reused_from_b2_preflight_r2",
+      "expected_category": "file_event",
+      "source_type": "fresh_ingested",
+      "raw_title": "Suspicious DLL Drop by Rundll32",
+      "raw_content": "File created on disk: C:\\Users\\Public\\payload.dll dropped by rundll32.exe during host execution.",
+      "expected_grounding_status": "GROUNDED",
+      "revision_eligibility": "R1_SINGLE_REVISION_ELIGIBLE",
+      "max_external_dispatches": 1
+    },
+    {
+      "slot": "P04",
+      "source_ticket_id": "PILOT-B2-P03-REG",
+      "provenance": "controlled_synthetic_reused_from_b2_preflight_r2",
+      "expected_category": "registry_event",
+      "source_type": "fresh_ingested",
+      "raw_title": "Registry Run Key Persistence Modification",
+      "raw_content": "Registry key modified at HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run with persistence payload.",
+      "expected_grounding_status": "GROUNDED",
+      "revision_eligibility": "R1_SINGLE_REVISION_ELIGIBLE",
+      "max_external_dispatches": 1
+    },
+    {
+      "slot": "P05",
+      "source_ticket_id": "PILOT-B2-P04-DNS",
+      "provenance": "controlled_synthetic_reused_from_b2_preflight_r2",
+      "expected_category": "dns_query",
+      "source_type": "fresh_ingested",
+      "raw_title": "Suspicious DNS Query Lookup",
+      "raw_content": "DNS query lookup resolved update-check.example.net via nslookup from workstation.",
+      "expected_grounding_status": "GROUNDED",
+      "revision_eligibility": "R1_SINGLE_REVISION_ELIGIBLE",
+      "max_external_dispatches": 1
+    },
+    {
+      "slot": "P06",
+      "source_ticket_id": "PILOT-MC-P06-ACCESS",
+      "provenance": "controlled_synthetic_new_process_access",
+      "expected_category": "process_access",
+      "source_type": "fresh_ingested",
+      "raw_title": "LSASS Process Memory Access",
+      "raw_content": "Suspicious process access: mimikatz.exe opened process handle to lsass.exe with PROCESS_VM_READ (GrantedAccess 0x1010) on Windows.",
+      "expected_grounding_status": "GROUNDED",
+      "revision_eligibility": "R1_SINGLE_REVISION_ELIGIBLE",
+      "max_external_dispatches": 1
+    },
+    {
+      "slot": "N01",
+      "source_ticket_id": "PILOT-B2-N01-NEG",
+      "provenance": "controlled_synthetic_reused_from_b2_preflight_r2",
+      "expected_category": "none",
+      "source_type": "fresh_ingested",
+      "raw_title": "Routine System Maintenance",
+      "raw_content": "Routine system maintenance check completed; no suspicious indicators observed.",
+      "expected_grounding_status": "BLOCKED_INSUFFICIENT_GROUNDING",
+      "revision_eligibility": "NOT_ELIGIBLE",
+      "max_external_dispatches": 0
+    }
+  ]
+}

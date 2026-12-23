@@ -1,0 +1,148 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "18a966f919c4a54b104d7fa31583d22724be7586acabded08e6e72d0651ff29a",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'CommandLine' incompatible with 'process'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['4719c8f5-3375-5d2f-b276-93ddc963d245', '6b1a9e19-cb61-5ee9-8253-94a1c7b19545']).",
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source.",
+      "Claim support mismatch: selector 'sel_1' for process field 'CommandLine' cites evidence ['6b1a9e19-cb61-5ee9-8253-94a1c7b19545', '4719c8f5-3375-5d2f-b276-93ddc963d245'] lacking process or command execution claim support."
+    ]
+  },
+  "attempted_repairs": [
+    {
+      "type": "CANONICALIZE_LOGSOURCE_ALIAS",
+      "target": "log_source.category",
+      "before": "process",
+      "candidate": "process_creation",
+      "reason": "CATEGORY_NOT_SUPPORTED_BY_INCIDENT_CONTEXT"
+    },
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "CommandLine"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "6b1a9e19-cb61-5ee9-8253-94a1c7b19545",
+        "4719c8f5-3375-5d2f-b276-93ddc963d245"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "rejected_repairs": [
+    {
+      "type": "CANONICALIZE_LOGSOURCE_ALIAS",
+      "target": "log_source.category",
+      "before": "process",
+      "candidate": "process_creation",
+      "reason": "CATEGORY_NOT_SUPPORTED_BY_INCIDENT_CONTEXT"
+    }
+  ],
+  "rolled_back_repairs": [],
+  "repairs": [
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "CommandLine"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "6b1a9e19-cb61-5ee9-8253-94a1c7b19545",
+        "4719c8f5-3375-5d2f-b276-93ddc963d245"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "0add9a38aae3817ac4692cf8f044d6dcd3e2862c62b9fa752e596734c983f035",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'CommandLine' incompatible with 'process'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source.",
+      "Claim support mismatch: selector 'sel_1' for process field 'CommandLine' cites evidence ['6b1a9e19-cb61-5ee9-8253-94a1c7b19545', '4719c8f5-3375-5d2f-b276-93ddc963d245'] lacking process or command execution claim support."
+    ],
+    "incident_applicable": false
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-LIVE-E2E-001",
+    "evidence_bundle_id": "ebca8cb39956ae21e0386fea010da121",
+    "title": "Detect cmd.exe whoami for User Account Enumeration",
+    "detection_objective": "Detect execution of cmd.exe /c whoami to enumerate the current logged-in user on a Windows endpoint.",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "process",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": []
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "whoami",
+        "evidence_ids": [
+          "6b1a9e19-cb61-5ee9-8253-94a1c7b19545",
+          "4719c8f5-3375-5d2f-b276-93ddc963d245"
+        ],
+        "rationale": "Matches the \"whoami\" enumeration command in the command line of a cmd.exe process."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1",
+    "rationale": "Adversaries frequently run cmd.exe with the whoami command to discover the current user identity. The rule captures this behavior by matching the command line in Windows process logs.",
+    "evidence_ids": [
+      "6b1a9e19-cb61-5ee9-8253-94a1c7b19545",
+      "4719c8f5-3375-5d2f-b276-93ddc963d245"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.8,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "Adversaries may use PowerShell, WMI, or other enumeration utilities; this rule only detects the cmd.exe whoami pattern."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

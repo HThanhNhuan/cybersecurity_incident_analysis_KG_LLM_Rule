@@ -1,0 +1,157 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "33a3b2892d549b6710a0f9aadf6c7360677a6114da1b60d06876f57d78369c09",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'CommandLine' incompatible with 'processes'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Unsupported ATT&CK technique ID 'T1059.001': not grounded in ticket or evidence bundle.",
+      "Unsupported ATT&CK technique ID 'T1177': not grounded in ticket or evidence bundle.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source.",
+      "Claim support mismatch: selector 'sel_1' for process field 'CommandLine' cites evidence ['aa167a2e-359b-504c-b619-293bd0b5239f'] lacking process or command execution claim support."
+    ]
+  },
+  "attempted_repairs": [
+    {
+      "type": "CANONICALIZE_LOGSOURCE_ALIAS",
+      "target": "log_source.category",
+      "before": "processes",
+      "candidate": "process_creation",
+      "reason": "CATEGORY_NOT_SUPPORTED_BY_INCIDENT_CONTEXT"
+    },
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "CommandLine"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "DROP_UNGROUNDED_ATTACK_TECHNIQUE",
+      "target": "attack_techniques",
+      "before": [
+        "T1059.001",
+        "T1177"
+      ],
+      "after": [],
+      "basis": "attack_id not in authoritative grounding"
+    }
+  ],
+  "rejected_repairs": [
+    {
+      "type": "CANONICALIZE_LOGSOURCE_ALIAS",
+      "target": "log_source.category",
+      "before": "processes",
+      "candidate": "process_creation",
+      "reason": "CATEGORY_NOT_SUPPORTED_BY_INCIDENT_CONTEXT"
+    }
+  ],
+  "rolled_back_repairs": [],
+  "repairs": [
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "CommandLine"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "DROP_UNGROUNDED_ATTACK_TECHNIQUE",
+      "target": "attack_techniques",
+      "before": [
+        "T1059.001",
+        "T1177"
+      ],
+      "after": [],
+      "basis": "attack_id not in authoritative grounding"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "47d6bccf2f6a0e7c318b4d3004181dcb5a37005816854237cdb403abd3da8d62",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'CommandLine' incompatible with 'processes'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source.",
+      "Claim support mismatch: selector 'sel_1' for process field 'CommandLine' cites evidence ['aa167a2e-359b-504c-b619-293bd0b5239f'] lacking process or command execution claim support."
+    ],
+    "incident_applicable": false
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TKT-8840",
+    "evidence_bundle_id": "655e5626ff03af6990c109cf57769198",
+    "title": "Detect Office Macro-Based PowerShell Execution via Process Creation",
+    "detection_objective": "Detect Office document execution leading to PowerShell spawning through macros or template injection",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "processes",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "aa167a2e-359b-504c-b619-293bd0b5239f",
+        "c1d34acd-db51-5789-86e8-ab3e61762a36",
+        "f2bd9546-f840-52be-928a-b862a0c8aa82",
+        "11d22beb-d279-5e53-8258-d8fe88f71d3f",
+        "1d491b85-c041-5587-ba0f-cf43ee3bfad2"
+      ]
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "CommandLine",
+        "operator": "regex",
+        "value": "(?i)(winword\\.exe|powershell\\.exe|bitsadmin\\.exe)",
+        "evidence_ids": [
+          "aa167a2e-359b-504c-b619-293bd0b5239f"
+        ],
+        "rationale": "Matches Office document viewer or PowerShell processes spawned by malicious macros."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1",
+    "rationale": "Office document execution can trigger macro scripts that spawn PowerShell or other command utilities. This rule identifies process creations that match typical Office or PowerShell process names and correlates them with evidence of template injection or macro-based execution.",
+    "evidence_ids": [
+      "aa167a2e-359b-504c-b619-293bd0b5239f",
+      "c1d34acd-db51-5789-86e8-ab3e61762a36",
+      "f2bd9546-f840-52be-928a-b862a0c8aa82",
+      "11d22beb-d279-5e53-8258-d8fe88f71d3f",
+      "1d491b85-c041-5587-ba0f-cf43ee3bfad2"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.85,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May miss macro-less Office exploitation or alternative execution paths that do not spawn PowerShell or Bitsadmin."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

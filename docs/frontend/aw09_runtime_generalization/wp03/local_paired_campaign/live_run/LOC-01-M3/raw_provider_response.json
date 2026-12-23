@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 386.6,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-01-M3\\raw_ollama_http_response.json",
+  "raw_content": "{\n  \"title\": \"Detect Suspicious Encoded PowerShell Process Dumping Credentials\",\n  \"detection_objective\": \"Detect potentially malicious credential dumping via encoded PowerShell commands\",\n  \"log_source\": {\n    \"category\": \"sysmon\",\n    \"product\": \"windows\",\n    \"service\": null,\n    \"dataset\": null,\n    \"source_evidence_ids\": [\"2f5be6ef-0ef2-5e94-9db9-ea3243e282c6\"]\n  },\n  \"rationale\": \"Evidence 2f5be6ef-0ef2-5e94-9db9-ea3243e282c6 describes Sysmon detection of suspicious PowerShell execution after credential file access. The ticket reports an encoded PowerShell command attempting to invoke Mimikatz for LSASS dumping, matching the selection criteria. Evidence c2c35ea3-1109-582d-90e7-19bf88bc7cd9 supports the overarching technique T1213.006.\",\n  \"required_fields\": [\n    \"image\",\n    \"process_command_line\"\n  ],\n  \"selection_conditions\": [\n    {\n      \"selection_id\": \"sel_1\",\n      \"field\": \"image\",\n      \"value\": \"powershell.exe\",\n      \"evidence_ids\": [\n        \"2f5be6ef-0ef2-5e94-9db9-ea3243e282c6\"\n      ],\n      \"operator\": \"equals\",\n      \"rationale\": \"Identify PowerShell process executions.\"\n    },\n    {\n      \"selection_id\": \"sel_2\",\n      \"field\": \"process_command_line\",\n      \"value\": \"enc \",\n      \"evidence_ids\": [\n        \"2f5be6ef-0ef2-5e94-9db9-ea3243e282c6\"\n      ],\n      \"operator\": \"contains\",\n      \"rationale\": \"Detect encoded command lines typical of malicious scripts.\"\n    }\n  ],\n  \"filters\": [],\n  \"condition\": \"sel_1 and sel_2\",\n  \"limitations\": [\n    \"May miss legitimate encoded PowerShell scripts.\",\n    \"False positives possible from benign PowerShell usage.\"\n  ]\n}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 4086,
+  "eval_count": 2572,
+  "load_duration_ns": 26686145700,
+  "prompt_eval_duration_ns": 72286231000,
+  "eval_duration_ns": 287356432000,
+  "total_duration_ns": 386531974500,
+  "generation_tokens_per_second": 8.9506
+}

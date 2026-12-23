@@ -1,0 +1,34 @@
+{
+  "model": "openai/gpt-oss-20b (reasoning-enabled structured output model)",
+  "historical_observations": [
+    {
+      "case": "P01 (TICKET-LIVE-E2E-005)",
+      "http_status": 200,
+      "prompt_tokens": 5786,
+      "completion_tokens": 2632,
+      "reasoning_tokens": "NOT_RECORDED_SEPARATELY_BY_TELEMETRY",
+      "visible_json_chars": 2271,
+      "visible_json_tokens_approx": 811,
+      "total_tokens": 8418,
+      "outcome": "SUCCEEDED"
+    },
+    {
+      "case": "P02 (PILOT-B2-P02-FILE)",
+      "http_status": 200,
+      "prompt_tokens": 5565,
+      "completion_tokens": 2092,
+      "reasoning_tokens": "NOT_RECORDED_SEPARATELY_BY_TELEMETRY",
+      "total_tokens": 7657,
+      "json_parse_status": "PASSED",
+      "pydantic_validation_status": "PASSED"
+    }
+  ],
+  "cap_risk_assessment": {
+    "2048": "MODERATE_TO_HIGH_RISK \u2014 P02 used 2092 and P01 used 2632 completion tokens; 2048 would have truncated both historical runs, and 2048 already exceeds 8000 TPM for all 32 requests under conservative accounting.",
+    "1792": "HIGH_RISK \u2014 Below both historical completion totals (2092, 2632) AND exceeds 8000 TPM on longest requests.",
+    "1536": "HIGH_RISK \u2014 Substantially below both historical completion totals (2092, 2632) AND exceeds 8000 TPM on longest requests.",
+    "1024": "VERY_HIGH_RISK / INSUFFICIENT \u2014 Less than half of historical completion totals (2092, 2632) for reasoning + visible JSON, AND fails 512-token safety margin on longest request (REQ-R1-10-M3)."
+  },
+  "sufficiency_verdict": "OUTPUT_SUFFICIENCY_UNCERTAIN_AND_INSUFFICIENT_AT_SUB_2000_CAPS",
+  "recommendation": "NO_DEFENSIBLE_FULL_CAMPAIGN_COMPLETION_BUDGET"
+}

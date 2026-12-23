@@ -1,0 +1,73 @@
+================================================================================
+MULTI-SOURCE EVIDENCE EXTRACTION PIPELINE REPORT
+================================================================================
+
+Generated At: 2026-09-24T17:26:42.843711+00:00
+Milestone:    REAL_SOURCE_ADAPTERS_AND_EVIDENCE_EXTRACTION
+
+1. EXECUTIVE SUMMARY
+----------------------------------------
+Total Unified Evidence Records:    11,581
+Total Structured Relationships:    22,340
+Total Discarded/Skipped Items:     771
+
+Evidence Records by Source:
+  - cti_realm_reports        : 737
+  - cti_realm_benchmark      : 392
+  - mitre_attack             : 4,820
+  - digitalside              : 5,632
+
+2. CTI-REALM NARRATIVE REPORTS (SOURCE_CLAIM)
+----------------------------------------
+Reports Analyzed:                  37
+Claims Extracted:                  737
+Span Integrity:                    100% verified (Unicode code points)
+
+Claims Breakdown by Type:
+  - attack_mapping:tactic         : 7
+  - attack_mapping:technique      : 183
+  - entity:malware                : 66
+  - entity:threat_actor           : 202
+  - entity:tool                   : 19
+  - indicator:cve                 : 4
+  - indicator:domain              : 153
+  - indicator:ipv4                : 34
+  - indicator:md5                 : 3
+  - indicator:sha1                : 8
+  - indicator:sha256              : 5
+  - indicator:url                 : 53
+
+Skipped / Discarded Candidate Accounting:
+  - ambiguous_alias_filtered           : 264
+  - ambiguous_property_access          : 10
+  - invalid_tld                        : 334
+  - non_domain_filename                : 150
+  - unregistered_mitre_tactic_id       : 7
+  - unregistered_mitre_technique_id    : 6
+
+3. MITRE ATT&CK STIX 2.1 (REFERENCE_KNOWLEDGE)
+----------------------------------------
+Enterprise ATT&CK Version:         19.2
+STIX Spec Version:                 2.1
+ATT&CK Spec Version:               3.3.0
+Evidence Objects Extracted:        4,820
+Structured Relationships:          21,262
+TA0005 Raw Source Name:            Stealth (preserved without rewriting)
+Record Hash Basis:                 canonical_json (sha256)
+
+4. DIGITALSIDE OSINT & DEDUPLICATION (OBSERVATION)
+----------------------------------------
+Total Observations:                5,632
+CSV Observations:                  2,254
+MISP Observations:                 2,639
+STIX 2.1 Observations:             739
+
+Pairwise Cross-Representation Deduplication:
+  - CSV <-> MISP (DETERMINISTIC):  2,254 pairs via UUID
+  - MISP <-> STIX2 (STRONG):       102 pairs via normalized value
+  - CSV <-> STIX2 (STRONG):        102 pairs via normalized value
+  - 3-Way Direct Match:            No verified 3-way match found (STIX2 UUIDs independent)
+  - 3-Way Transitive Strong:       102 indicator sets
+  - Dedup Groups Created:          2,425
+  - Non-Lossy Guarantee:           Zero records dropped; all raw evidence preserved
+================================================================================

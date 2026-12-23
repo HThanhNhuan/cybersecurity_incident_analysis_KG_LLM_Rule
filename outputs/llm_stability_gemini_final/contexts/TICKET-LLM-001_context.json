@@ -1,0 +1,331 @@
+{
+  "ticket_id": "TICKET-LLM-001",
+  "generation_architecture": "KG_ASSISTED",
+  "retrieval_mode": "HYBRID_BM25_DENSE_RRF",
+  "kg_mode": "EXECUTED",
+  "kg_contributed_to_fusion": true,
+  "kg_candidate_count": 3,
+  "kg_path_count": 13,
+  "bundle_id": "2d170b0a-0857-50a2-a60f-19aef9eb4ec5",
+  "context_fingerprint": "334b8e75380471836a052c231bc42e4c3ff47c632f418e7c00b3359cf02fe200",
+  "context": {
+    "ticket": {
+      "ticket_id": "a5d47ab9-9309-5320-8d3f-1eb354b3376d",
+      "title": "Suspicious Encoded PowerShell Execution",
+      "description": "Adversary executes obfuscated base64 encoded PowerShell commands to evade CLI monitoring.",
+      "severity": "high",
+      "source": "analyst_manual",
+      "security_indicators": [],
+      "source_context": [],
+      "attack_references": []
+    },
+    "grounded_attacks": [],
+    "grounded_entities": [],
+    "evidence_bundle_summary": {
+      "bundle_id": "2d170b0a-0857-50a2-a60f-19aef9eb4ec5",
+      "supporting_evidence_count": 10,
+      "candidate_origins": {
+        "FLAT": 10,
+        "GRAPH_DISCOVERED": 0,
+        "DUAL": 0
+      }
+    },
+    "evidence_items": [
+      {
+        "evidence_id": "c52992d8-b126-5678-9db8-52be84c7515b",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.DETECTION",
+        "source": "EvidenceSource.MITRE_ATTACK",
+        "normalized_value": "AN1252",
+        "raw_value": "Analytic 1252",
+        "context": "Detects behavioral chains where PowerShell is launched with encoded commands, unusual parent processes, or suspicious modules loaded, potentially followed by network connections or child process spawn",
+        "source_family": "EvidenceSource.MITRE_ATTACK",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.54,
+        "provenance_summary": {
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "a9db1d92-426b-50dc-b96f-cd4e6ac2164c",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.DETECTION",
+        "source": "EvidenceSource.CTI_REALM",
+        "normalized_value": "Linux Base64 Encoded Shebang In CLI",
+        "raw_value": "Linux Base64 Encoded Shebang In CLI",
+        "context": "Detects the presence of a base64 version of the shebang in the commandline, which could indicate a malicious payload about to be decoded",
+        "source_family": "EvidenceSource.CTI_REALM",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.4936,
+        "provenance_summary": {
+          "source": "EvidenceSource.CTI_REALM",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.DETECTION",
+        "source": "EvidenceSource.CTI_REALM",
+        "normalized_value": "Linux Base64 Encoded Pipe to Shell",
+        "raw_value": "Linux Base64 Encoded Pipe to Shell",
+        "context": "Detects suspicious process command line that uses base64 encoded input for execution with a shell",
+        "source_family": "EvidenceSource.CTI_REALM",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.4733,
+        "provenance_summary": {
+          "source": "EvidenceSource.CTI_REALM",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "c396e495-5e0a-5d68-b1bb-80c318f758e0",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.DETECTION",
+        "source": "EvidenceSource.MITRE_ATTACK",
+        "normalized_value": "AN1395",
+        "raw_value": "Analytic 1395",
+        "context": "Detection of shell commands that leverage encoded execution, command chaining, excessive piping, or unusual token patterns indicative of obfuscation.",
+        "source_family": "EvidenceSource.MITRE_ATTACK",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.4377,
+        "provenance_summary": {
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "e799d6a0-51f4-5035-b308-32afa80cb86c",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.DETECTION",
+        "source": "EvidenceSource.MITRE_ATTACK",
+        "normalized_value": "DET0455",
+        "raw_value": "Abuse of PowerShell for Arbitrary Execution",
+        "context": "",
+        "source_family": "EvidenceSource.MITRE_ATTACK",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.4057,
+        "provenance_summary": {
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "b63d6735-d1f0-55de-b1c5-114b4be46366",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.ATTACK_MAPPING",
+        "source": "EvidenceSource.MITRE_ATTACK",
+        "normalized_value": "T1059.001",
+        "raw_value": "PowerShell",
+        "context": "Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system.(Cit",
+        "source_family": "EvidenceSource.MITRE_ATTACK",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.3867,
+        "provenance_summary": {
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "771dda62-c1bf-543f-ab12-a252b8ef2f59",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.DETECTION",
+        "source": "EvidenceSource.MITRE_ATTACK",
+        "normalized_value": "AN0964",
+        "raw_value": "Analytic 0964",
+        "context": "User pastes an obfuscated command into Terminal.app/iTerm2 that decodes or downloads code and executes. Detects Terminal/iTerm2 spawning bash/zsh/python with suspicious pipeline/base64 patterns follow",
+        "source_family": "EvidenceSource.MITRE_ATTACK",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.38,
+        "provenance_summary": {
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "afda0ce2-5795-51fd-908c-e3d948d9eeb9",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.DETECTION",
+        "source": "EvidenceSource.MITRE_ATTACK",
+        "normalized_value": "DET0440",
+        "raw_value": "Detecting PowerShell Execution via SyncAppvPublishingServer.vbs Proxy Abuse",
+        "context": "",
+        "source_family": "EvidenceSource.MITRE_ATTACK",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.3553,
+        "provenance_summary": {
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.DETECTION",
+        "source": "EvidenceSource.MITRE_ATTACK",
+        "normalized_value": "AN0767",
+        "raw_value": "Analytic 0767",
+        "context": "An adversary leverages built-in tools such as certutil.exe, powershell.exe, or copy.exe to decode, reassemble, or extract hidden malicious content from obfuscated containers or encoded formats. The de",
+        "source_family": "EvidenceSource.MITRE_ATTACK",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.3522,
+        "provenance_summary": {
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      },
+      {
+        "evidence_id": "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8",
+        "evidence_role": "reference_knowledge",
+        "evidence_type": "EvidenceType.DETECTION",
+        "source": "EvidenceSource.MITRE_ATTACK",
+        "normalized_value": "AN1220",
+        "raw_value": "Analytic 1220",
+        "context": "Execution of SyncAppvPublishingServer.vbs through wscript.exe with a command-line containing embedded PowerShell, proxying malicious PowerShell execution through a Microsoft-signed VBScript interprete",
+        "source_family": "EvidenceSource.MITRE_ATTACK",
+        "correlation_group_id": null,
+        "representation_count": 1,
+        "multi_representation_possible": false,
+        "candidate_origin": "FLAT",
+        "final_score": 0.3305,
+        "provenance_summary": {
+          "source": "EvidenceSource.MITRE_ATTACK",
+          "candidate_origin": "FLAT",
+          "retrieval_method": "hybrid_rrf"
+        }
+      }
+    ],
+    "detection_context": {
+      "attack_techniques": [
+        "T1059.001"
+      ],
+      "attack_technique_names": {
+        "T1059.001": "PowerShell"
+      },
+      "attack_tactics": [],
+      "detection_strategies": [],
+      "analytics": [],
+      "required_log_sources": [
+        "process_creation"
+      ],
+      "required_fields": [
+        "Image",
+        "CommandLine"
+      ],
+      "observable_types": [],
+      "platforms": [],
+      "supporting_evidence_ids": [
+        "c52992d8-b126-5678-9db8-52be84c7515b",
+        "a9db1d92-426b-50dc-b96f-cd4e6ac2164c",
+        "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+        "c396e495-5e0a-5d68-b1bb-80c318f758e0",
+        "e799d6a0-51f4-5035-b308-32afa80cb86c",
+        "b63d6735-d1f0-55de-b1c5-114b4be46366",
+        "771dda62-c1bf-543f-ab12-a252b8ef2f59",
+        "afda0ce2-5795-51fd-908c-e3d948d9eeb9",
+        "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+        "be79e7ac-08b9-5f0c-a9d9-cbd07cd0f8e8"
+      ],
+      "attack_technique_support": {
+        "T1059.001": [
+          "b63d6735-d1f0-55de-b1c5-114b4be46366"
+        ]
+      },
+      "attack_tactic_support": {},
+      "detection_strategy_support": {},
+      "analytic_support": {},
+      "log_source_support": {}
+    },
+    "generation_constraints": [
+      "Cite ONLY evidence IDs that exist in 'evidence_items'.",
+      "Assert log sources supported by 'detection_context' or declared ticket context.",
+      "Do NOT invent new MITRE ATT&CK technique IDs not present in 'grounded_attacks' or 'detection_context'.",
+      "Do NOT treat 'source_context' observables (e.g. reporting URLs or blog domains) as malicious detection criteria.",
+      "Every selection condition must cite at least one valid evidence_id.",
+      "Filters are optional; if no evidence supports an exclusion filter, return an empty filters list.",
+      "Output must strictly adhere to the LLMDetectionSpecificationDraft JSON schema."
+    ],
+    "context_provenance": {
+      "assembled_at": "2026-11-14T03:54:10.841361+00:00",
+      "assembler_version": "1.1",
+      "ticket_id": "a5d47ab9-9309-5320-8d3f-1eb354b3376d",
+      "evidence_bundle_id": "2d170b0a-0857-50a2-a60f-19aef9eb4ec5",
+      "total_context_evidence_items": 10,
+      "anti_leakage_audit_passed": true,
+      "context_truncation_diagnostics": {
+        "ticket_title_truncated": false,
+        "ticket_description_truncated": false,
+        "security_indicators_truncated_count": 0,
+        "source_context_truncated_count": 0,
+        "attack_references_truncated_count": 0,
+        "total_observables_truncated_count": 0,
+        "grounded_attacks_truncated_count": 0,
+        "grounded_entities_truncated_count": 0,
+        "evidence_items_truncated_count": 0,
+        "evidence_raw_chars_truncated_count": 0,
+        "evidence_context_chars_truncated_count": 0,
+        "final_context_chars_truncated": false,
+        "final_context_chars": 10420
+      },
+      "generation_architecture": "KG_ASSISTED",
+      "retrieval_mode": "HYBRID_BM25_DENSE_RRF",
+      "kg_mode": "EXECUTED",
+      "kg_contributed_to_fusion": true,
+      "kg_candidate_count": 3,
+      "kg_path_count": 13,
+      "bundle_id": "2d170b0a-0857-50a2-a60f-19aef9eb4ec5"
+    },
+    "context_truncation_diagnostics": {
+      "ticket_title_truncated": false,
+      "ticket_description_truncated": false,
+      "security_indicators_truncated_count": 0,
+      "source_context_truncated_count": 0,
+      "attack_references_truncated_count": 0,
+      "total_observables_truncated_count": 0,
+      "grounded_attacks_truncated_count": 0,
+      "grounded_entities_truncated_count": 0,
+      "evidence_items_truncated_count": 0,
+      "evidence_raw_chars_truncated_count": 0,
+      "evidence_context_chars_truncated_count": 0,
+      "final_context_chars_truncated": false,
+      "final_context_chars": 10420
+    }
+  }
+}

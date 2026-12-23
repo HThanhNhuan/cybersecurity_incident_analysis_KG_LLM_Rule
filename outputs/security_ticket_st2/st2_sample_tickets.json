@@ -1,0 +1,1086 @@
+[
+  {
+    "case_name": "Case A (Clean Full Grounding)",
+    "ticket": {
+      "ticket_id": "a8a829a4-a352-507b-b0f8-72da86008ced",
+      "ingestion_source": "alert_replay",
+      "created_at": "2026-10-14T13:08:44.168503+00:00",
+      "telemetry": {
+        "url": null,
+        "domain": null,
+        "page_title": "Case A Clean Grounding",
+        "page_context": "Attack observed contacting 194.120.116.148 via domain bitnami.com utilizing technique T1059.001.",
+        "referrer": null,
+        "user_agent": null
+      },
+      "iocs": [
+        {
+          "type": "ipv4",
+          "value": "194.120.116.148",
+          "extraction_source": "raw_text",
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "type": "attack_technique_id",
+          "value": "T1059.001",
+          "extraction_source": "raw_text",
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "type": "domain",
+          "value": "bitnami.com",
+          "extraction_source": "raw_text",
+          "confidence": 1.0,
+          "tags": []
+        }
+      ],
+      "cti_matches": [],
+      "mitre_mapping": [],
+      "evidence_scores": {},
+      "llm_claims": [],
+      "verification_results": [],
+      "graph_reasoning_score": null,
+      "reasoning_paths": [],
+      "final_confidence": null,
+      "verdict": "unknown",
+      "severity": "info",
+      "generated_rules": [],
+      "recommendation": null,
+      "title": "Case A Clean Grounding",
+      "description": "Attack observed contacting 194.120.116.148 via domain bitnami.com utilizing technique T1059.001.",
+      "source_url": null,
+      "source_domain": null,
+      "analyst_note": "",
+      "captured_at": null,
+      "ingested_at": "2026-10-14T13:08:44.168503+00:00",
+      "observables": [
+        {
+          "type": "ipv4",
+          "raw_value": "194.120.116.148",
+          "normalized_value": "194.120.116.148",
+          "extraction_source": "raw_text",
+          "char_span": [
+            27,
+            42
+          ],
+          "confidence": 1.0,
+          "validation_status": "valid",
+          "normalization_actions": [],
+          "network_scope": "public",
+          "role": "INDICATOR",
+          "occurrences": [
+            {
+              "source": "raw_text",
+              "raw_value": "194.120.116.148",
+              "char_span": [
+                27,
+                42
+              ],
+              "confidence": 1.0
+            }
+          ],
+          "tags": []
+        },
+        {
+          "type": "attack_technique_id",
+          "raw_value": "T1059.001",
+          "normalized_value": "T1059.001",
+          "extraction_source": "raw_text",
+          "char_span": [
+            86,
+            95
+          ],
+          "confidence": 1.0,
+          "validation_status": "valid",
+          "normalization_actions": [],
+          "network_scope": null,
+          "role": "ATTACK_REFERENCE",
+          "occurrences": [
+            {
+              "source": "raw_text",
+              "raw_value": "T1059.001",
+              "char_span": [
+                86,
+                95
+              ],
+              "confidence": 1.0
+            }
+          ],
+          "tags": []
+        },
+        {
+          "type": "domain",
+          "raw_value": "bitnami.com",
+          "normalized_value": "bitnami.com",
+          "extraction_source": "raw_text",
+          "char_span": [
+            54,
+            65
+          ],
+          "confidence": 1.0,
+          "validation_status": "valid",
+          "normalization_actions": [],
+          "network_scope": null,
+          "role": "INDICATOR",
+          "occurrences": [
+            {
+              "source": "raw_text",
+              "raw_value": "bitnami.com",
+              "char_span": [
+                54,
+                65
+              ],
+              "confidence": 1.0
+            }
+          ],
+          "tags": []
+        }
+      ],
+      "quality": {
+        "status": "PASS",
+        "quality_score": 0.8466,
+        "completeness_score": 0.85,
+        "observable_validity_score": 1.0,
+        "content_signal_score": 0.7165,
+        "provenance_completeness": 0.7,
+        "valid_observable_count": 3,
+        "invalid_observable_count": 0,
+        "duplicate_observable_count": 0,
+        "observable_candidates_truncated": 0,
+        "warnings": [],
+        "errors": [],
+        "rejected_observables": [],
+        "quality_gate_passed": true
+      },
+      "ingestion_provenance": {
+        "ingestion_source": "alert_replay",
+        "source_url": null,
+        "captured_at": null,
+        "ingested_at": "2026-10-14T13:08:44.168503+00:00",
+        "parser_version": "1.0",
+        "normalization_version": "1.0",
+        "raw_content_hash": "6b072afe700fe1afb9d8c57e414c12c5906c0b93314fe5c21ccb2f92642d8bf8",
+        "submitted_observable_count": 0,
+        "extracted_observable_count": 3,
+        "observable_candidates_total": 3,
+        "observable_candidates_processed": 3,
+        "observable_candidates_truncated": 0
+      },
+      "normalization_metadata": {
+        "content_trust": "untrusted_external_text",
+        "config_hash": "5546a762e24dfc149d7b59e36ae67b7bd695353d65dd54317f930665f4e10737",
+        "duplicate_observables_collapsed": 0,
+        "rejected_observables_count": 0,
+        "refanged_observables_count": 0,
+        "normalized_observables_with_actions_count": 0,
+        "observable_candidates_total": 3,
+        "observable_candidates_processed": 3,
+        "observable_candidates_truncated": 0
+      },
+      "grounded_evidence": [
+        {
+          "observable_value": "194.120.116.148",
+          "observable_type": "ipv4",
+          "evidence_id": "20881ad6-2a78-5435-96cc-a0c63ef6ba66",
+          "evidence_role": "observation",
+          "match_type": "exact_normalized_value",
+          "source_collection": "digitalside_csv",
+          "source_family": "digitalside",
+          "correlation_group_id": "digitalside:194.120.116.148",
+          "representation_count": 9,
+          "metadata": {
+            "confidence": {
+              "extraction_confidence": null,
+              "normalization_confidence": null,
+              "entity_resolution_confidence": null,
+              "source_confidence": null
+            },
+            "evidence_type": "indicator",
+            "source_family": "digitalside",
+            "correlation_group_id": "digitalside:194.120.116.148",
+            "representation_count": 9
+          }
+        },
+        {
+          "observable_value": "194.120.116.148",
+          "observable_type": "ipv4",
+          "evidence_id": "38880fde-3790-5f67-b3d4-c76ee507dcbb",
+          "evidence_role": "observation",
+          "match_type": "exact_normalized_value",
+          "source_collection": "digitalside_misp",
+          "source_family": "digitalside",
+          "correlation_group_id": "digitalside:194.120.116.148",
+          "representation_count": 9,
+          "metadata": {
+            "confidence": {
+              "extraction_confidence": null,
+              "normalization_confidence": null,
+              "entity_resolution_confidence": null,
+              "source_confidence": null
+            },
+            "evidence_type": "indicator",
+            "source_family": "digitalside",
+            "correlation_group_id": "digitalside:194.120.116.148",
+            "representation_count": 9
+          }
+        },
+        {
+          "observable_value": "194.120.116.148",
+          "observable_type": "ipv4",
+          "evidence_id": "4af52f6b-99d2-5f9b-a302-e80ab6e17045",
+          "evidence_role": "observation",
+          "match_type": "exact_normalized_value",
+          "source_collection": "digitalside_misp",
+          "source_family": "digitalside",
+          "correlation_group_id": "digitalside:194.120.116.148",
+          "representation_count": 9,
+          "metadata": {
+            "confidence": {
+              "extraction_confidence": null,
+              "normalization_confidence": null,
+              "entity_resolution_confidence": null,
+              "source_confidence": null
+            },
+            "evidence_type": "indicator",
+            "source_family": "digitalside",
+            "correlation_group_id": "digitalside:194.120.116.148",
+            "representation_count": 9
+          }
+        },
+        {
+          "observable_value": "194.120.116.148",
+          "observable_type": "ipv4",
+          "evidence_id": "535330c1-0282-5785-bcb6-9c98bec80aab",
+          "evidence_role": "observation",
+          "match_type": "exact_normalized_value",
+          "source_collection": "digitalside_misp",
+          "source_family": "digitalside",
+          "correlation_group_id": "digitalside:194.120.116.148",
+          "representation_count": 9,
+          "metadata": {
+            "confidence": {
+              "extraction_confidence": null,
+              "normalization_confidence": null,
+              "entity_resolution_confidence": null,
+              "source_confidence": null
+            },
+            "evidence_type": "indicator",
+            "source_family": "digitalside",
+            "correlation_group_id": "digitalside:194.120.116.148",
+            "representation_count": 9
+          }
+        },
+        {
+          "observable_value": "194.120.116.148",
+          "observable_type": "ipv4",
+          "evidence_id": "5bc4b6a2-8886-5d10-892c-7fff1efc240e",
+          "evidence_role": "observation",
+          "match_type": "exact_normalized_value",
+          "source_collection": "digitalside_misp",
+          "source_family": "digitalside",
+          "correlation_group_id": "digitalside:194.120.116.148",
+          "representation_count": 9,
+          "metadata": {
+            "confidence": {
+              "extraction_confidence": null,
+              "normalization_confidence": null,
+              "entity_resolution_confidence": null,
+              "source_confidence": null
+            },
+            "evidence_type": "indicator",
+            "source_family": "digitalside",
+            "correlation_group_id": "digitalside:194.120.116.148",
+            "representation_count": 9
+          }
+        },
+        {
+          "observable_value": "194.120.116.148",
+          "observable_type": "ipv4",
+          "evidence_id": "a996522c-6024-550b-af44-cb2d46dba195",
+          "evidence_role": "observation",
+          "match_type": "exact_normalized_value",
+          "source_collection": "digitalside_csv",
+          "source_family": "digitalside",
+          "correlation_group_id": "digitalside:194.120.116.148",
+          "representation_count": 9,
+          "metadata": {
+            "confidence": {
+              "extraction_confidence": null,
+              "normalization_confidence": null,
+              "entity_resolution_confidence": null,
+              "source_confidence": null
+            },
+            "evidence_type": "indicator",
+            "source_family": "digitalside",
+            "correlation_group_id": "digitalside:194.120.116.148",
+            "representation_count": 9
+          }
+        },
+        {
+          "observable_value": "194.120.116.148",
+          "observable_type": "ipv4",
+          "evidence_id": "c4ce1283-6c70-5ba5-a090-3c1d6cdf3410",
+          "evidence_role": "observation",
+          "match_type": "exact_normalized_value",
+          "source_collection": "digitalside_csv",
+          "source_family": "digitalside",
+          "correlation_group_id": "digitalside:194.120.116.148",
+          "representation_count": 9,
+          "metadata": {
+            "confidence": {
+              "extraction_confidence": null,
+              "normalization_confidence": null,
+              "entity_resolution_confidence": null,
+              "source_confidence": null
+            },
+            "evidence_type": "indicator",
+            "source_family": "digitalside",
+            "correlation_group_id": "digitalside:194.120.116.148",
+            "representation_count": 9
+          }
+        },
+        {
+          "observable_value": "194.120.116.148",
+          "observable_type": "ipv4",
+          "evidence_id": "f7716f2c-b90d-5f4a-943a-4032e4c303e5",
+          "evidence_role": "observation",
+          "match_type": "exact_normalized_value",
+          "source_collection": "digitalside_csv",
+          "source_family": "digitalside",
+          "correlation_group_id": "digitalside:194.120.116.148",
+          "representation_count": 9,
+          "metadata": {
+            "confidence": {
+              "extraction_confidence": null,
+              "normalization_confidence": null,
+              "entity_resolution_confidence": null,
+              "source_confidence": null
+            },
+            "evidence_type": "indicator",
+            "source_family": "digitalside",
+            "correlation_group_id": "digitalside:194.120.116.148",
+            "representation_count": 9
+          }
+        },
+        {
+          "observable_value": "194.120.116.148",
+          "observable_type": "ipv4",
+          "evidence_id": "fae33943-1e10-5b64-8950-6eef39d34386",
+          "evidence_role": "observation",
+          "match_type": "exact_normalized_value",
+          "source_collection": "digitalside_stix2",
+          "source_family": "digitalside",
+          "correlation_group_id": "digitalside:194.120.116.148",
+          "representation_count": 9,
+          "metadata": {
+            "confidence": {
+              "extraction_confidence": null,
+              "normalization_confidence": null,
+              "entity_resolution_confidence": null,
+              "source_confidence": null
+            },
+            "evidence_type": "indicator",
+            "source_family": "digitalside",
+            "correlation_group_id": "digitalside:194.120.116.148",
+            "representation_count": 9
+          }
+        },
+        {
+          "observable_value": "T1059.001",
+          "observable_type": "attack_technique_id",
+          "evidence_id": "0acadc98-adb2-5cfb-a2f1-358a9b2b4b58",
+          "evidence_role": "source_claim",
+          "match_type": "exact_normalized_value",
+          "source_collection": "cti_realm_reports",
+          "source_family": "cti_realm",
+          "correlation_group_id": "cti_realm:T1059.001",
+          "representation_count": 1,
+          "metadata": {
+            "confidence": {
+              "extraction_confidence": null,
+              "normalization_confidence": null,
+              "entity_resolution_confidence": null,
+              "source_confidence": null
+            },
+            "evidence_type": "attack_mapping",
+            "source_family": "cti_realm",
+            "correlation_group_id": "cti_realm:T1059.001",
+            "representation_count": 1
+          }
+        },
+        {
+          "observable_value": "T1059.001",
+          "observable_type": "attack_technique_id",
+          "evidence_id": "b63d6735-d1f0-55de-b1c5-114b4be46366",
+          "evidence_role": "reference_knowledge",
+          "match_type": "exact_normalized_value",
+          "source_collection": "enterprise_attack_stix",
+          "source_family": "mitre_attack",
+          "correlation_group_id": "mitre_attack:T1059.001",
+          "representation_count": 1,
+          "metadata": {
+            "confidence": {
+              "extraction_confidence": null,
+              "normalization_confidence": null,
+              "entity_resolution_confidence": null,
+              "source_confidence": null
+            },
+            "evidence_type": "attack_mapping",
+            "source_family": "mitre_attack",
+            "correlation_group_id": "mitre_attack:T1059.001",
+            "representation_count": 1
+          }
+        },
+        {
+          "observable_value": "bitnami.com",
+          "observable_type": "domain",
+          "evidence_id": "89682b6e-3c51-53b5-a19c-b8cf80e3d25e",
+          "evidence_role": "source_claim",
+          "match_type": "exact_normalized_value",
+          "source_collection": "cti_realm_reports",
+          "source_family": "cti_realm",
+          "correlation_group_id": "cti_realm:bitnami.com",
+          "representation_count": 1,
+          "metadata": {
+            "confidence": {
+              "extraction_confidence": null,
+              "normalization_confidence": null,
+              "entity_resolution_confidence": null,
+              "source_confidence": null
+            },
+            "evidence_type": "indicator",
+            "source_family": "cti_realm",
+            "correlation_group_id": "cti_realm:bitnami.com",
+            "representation_count": 1
+          }
+        }
+      ],
+      "grounded_entities": [
+        {
+          "observable_value": "T1059.001",
+          "observable_type": "attack_technique_id",
+          "canonical_entity_id": "attack_technique:T1059.001",
+          "entity_type": "attack_technique",
+          "canonical_value": "PowerShell",
+          "display_name": "T1086 - PowerShell",
+          "match_strength": "DETERMINISTIC",
+          "supporting_evidence_ids": [
+            "0acadc98-adb2-5cfb-a2f1-358a9b2b4b58",
+            "b63d6735-d1f0-55de-b1c5-114b4be46366",
+            "f4e026af-fb00-5b3f-9406-0db3941dbbf9"
+          ],
+          "entity_resolution_supporting_evidence_ids": [
+            "0acadc98-adb2-5cfb-a2f1-358a9b2b4b58",
+            "b63d6735-d1f0-55de-b1c5-114b4be46366",
+            "f4e026af-fb00-5b3f-9406-0db3941dbbf9"
+          ],
+          "legacy_display_name": null,
+          "legacy_aliases": []
+        },
+        {
+          "observable_value": "194.120.116.148",
+          "observable_type": "ipv4",
+          "canonical_entity_id": "ipv4:194.120.116.148",
+          "entity_type": "ipv4",
+          "canonical_value": "194.120.116.148",
+          "display_name": "194.120.116.148",
+          "match_strength": "DETERMINISTIC",
+          "supporting_evidence_ids": [
+            "20881ad6-2a78-5435-96cc-a0c63ef6ba66",
+            "38880fde-3790-5f67-b3d4-c76ee507dcbb",
+            "4af52f6b-99d2-5f9b-a302-e80ab6e17045",
+            "535330c1-0282-5785-bcb6-9c98bec80aab",
+            "5bc4b6a2-8886-5d10-892c-7fff1efc240e",
+            "a996522c-6024-550b-af44-cb2d46dba195",
+            "c4ce1283-6c70-5ba5-a090-3c1d6cdf3410",
+            "f7716f2c-b90d-5f4a-943a-4032e4c303e5",
+            "fae33943-1e10-5b64-8950-6eef39d34386"
+          ],
+          "entity_resolution_supporting_evidence_ids": [
+            "20881ad6-2a78-5435-96cc-a0c63ef6ba66",
+            "38880fde-3790-5f67-b3d4-c76ee507dcbb",
+            "4af52f6b-99d2-5f9b-a302-e80ab6e17045",
+            "535330c1-0282-5785-bcb6-9c98bec80aab",
+            "5bc4b6a2-8886-5d10-892c-7fff1efc240e",
+            "a996522c-6024-550b-af44-cb2d46dba195",
+            "c4ce1283-6c70-5ba5-a090-3c1d6cdf3410",
+            "f7716f2c-b90d-5f4a-943a-4032e4c303e5",
+            "fae33943-1e10-5b64-8950-6eef39d34386"
+          ],
+          "legacy_display_name": null,
+          "legacy_aliases": []
+        }
+      ],
+      "grounded_attacks": [
+        {
+          "attack_id": "T1059.001",
+          "technique_name": "PowerShell",
+          "is_subtechnique": true,
+          "parent_technique_id": "T1059",
+          "tactics": [
+            "execution"
+          ],
+          "platforms": [
+            "Windows"
+          ],
+          "reference_source": "enterprise-attack-stix",
+          "revoked": false,
+          "deprecated": false
+        }
+      ],
+      "enrichment_provenance": {
+        "enriched_at": "2026-10-14T13:08:44.169548+00:00",
+        "enricher_version": "1.0",
+        "config_hash": "53f0e4cd5d414a1242196bfcaa51cc7c4d454715beb948196d97feaa3f35336a",
+        "allow_strong_grounding": false,
+        "runtime_evidence_records_indexed": 11321,
+        "canonical_entities_indexed": 1412,
+        "attack_objects_indexed": 858,
+        "runtime_unsafe_matches_rejected": 0,
+        "evidence_catalog_sha256": "38da8610165f8b60cede57ae823bc057cde4fe2bf565285daa2e44be0529d366",
+        "canonical_entities_sha256": "7869e006e10fc96b68990e4316e21ea55e0e52eb1f2aa8fb67d417610115b547",
+        "attack_stix_sha256": "c0c463e0c303f62bd7442a80c8ee2f9ea5f19c8268c50f9dcfd36d78a8d18985",
+        "attack_dataset_revision": "Enterprise ATT&CK 19.2",
+        "runtime_sources_used": [
+          "cti_realm",
+          "digitalside",
+          "enterprise_attack",
+          "mitre_attack"
+        ]
+      },
+      "enrichment_quality": {
+        "total_observables": 3,
+        "eligible_grounding_observables": 3,
+        "grounded_eligible_observables": 3,
+        "eligible_grounding_coverage": 1.0,
+        "attack_reference_count": 1,
+        "grounded_attack_reference_count": 1,
+        "grounded_observable_count": 3,
+        "grounded_evidence_count": 12,
+        "grounded_entity_count": 2,
+        "grounded_attack_count": 1,
+        "observable_grounding_coverage": 1.0,
+        "evidence_grounding_coverage": 1.0,
+        "warnings": [],
+        "errors": []
+      },
+      "enrichment_hash": "dbca60d61510418b2f6a82457646826ed0638afa2192577638752c81b2de0889"
+    }
+  },
+  {
+    "case_name": "Case B (Subtechnique & Tactics)",
+    "ticket": {
+      "ticket_id": "8e06b96f-d180-53dc-a341-c743eb2fcfe0",
+      "ingestion_source": "analyst_manual",
+      "created_at": "2026-10-14T13:08:44.171082+00:00",
+      "telemetry": {
+        "url": null,
+        "domain": null,
+        "page_title": "Case B Memory Injection",
+        "page_context": "Identified memory injection technique T1055.011 against explorer.exe.",
+        "referrer": null,
+        "user_agent": null
+      },
+      "iocs": [
+        {
+          "type": "attack_technique_id",
+          "value": "T1055.011",
+          "extraction_source": "raw_text",
+          "confidence": 1.0,
+          "tags": []
+        }
+      ],
+      "cti_matches": [],
+      "mitre_mapping": [],
+      "evidence_scores": {},
+      "llm_claims": [],
+      "verification_results": [],
+      "graph_reasoning_score": null,
+      "reasoning_paths": [],
+      "final_confidence": null,
+      "verdict": "unknown",
+      "severity": "info",
+      "generated_rules": [],
+      "recommendation": null,
+      "title": "Case B Memory Injection",
+      "description": "Identified memory injection technique T1055.011 against explorer.exe.",
+      "source_url": null,
+      "source_domain": null,
+      "analyst_note": "",
+      "captured_at": null,
+      "ingested_at": "2026-10-14T13:08:44.171082+00:00",
+      "observables": [
+        {
+          "type": "attack_technique_id",
+          "raw_value": "T1055.011",
+          "normalized_value": "T1055.011",
+          "extraction_source": "raw_text",
+          "char_span": [
+            38,
+            47
+          ],
+          "confidence": 1.0,
+          "validation_status": "valid",
+          "normalization_actions": [],
+          "network_scope": null,
+          "role": "ATTACK_REFERENCE",
+          "occurrences": [
+            {
+              "source": "raw_text",
+              "raw_value": "T1055.011",
+              "char_span": [
+                38,
+                47
+              ],
+              "confidence": 1.0
+            }
+          ],
+          "tags": []
+        }
+      ],
+      "quality": {
+        "status": "PASS_WITH_WARNINGS",
+        "quality_score": 0.6489,
+        "completeness_score": 0.85,
+        "observable_validity_score": 0.5,
+        "content_signal_score": 0.6255,
+        "provenance_completeness": 0.7,
+        "valid_observable_count": 1,
+        "invalid_observable_count": 1,
+        "duplicate_observable_count": 0,
+        "observable_candidates_truncated": 0,
+        "warnings": [
+          "1 candidate observable(s) were malformed or rejected during normalization."
+        ],
+        "errors": [],
+        "rejected_observables": [
+          {
+            "claimed_type": "domain",
+            "raw_value": "explorer.exe",
+            "extraction_source": "raw_text",
+            "reason": "Invalid domain 'explorer.exe': filename artifact, not a domain."
+          }
+        ],
+        "quality_gate_passed": true
+      },
+      "ingestion_provenance": {
+        "ingestion_source": "analyst_manual",
+        "source_url": null,
+        "captured_at": null,
+        "ingested_at": "2026-10-14T13:08:44.171082+00:00",
+        "parser_version": "1.0",
+        "normalization_version": "1.0",
+        "raw_content_hash": "1b4915eb7d682723d5d2b91616f91d64fecb48ab3ab83778c32d6d9b9bc8f68a",
+        "submitted_observable_count": 0,
+        "extracted_observable_count": 2,
+        "observable_candidates_total": 2,
+        "observable_candidates_processed": 2,
+        "observable_candidates_truncated": 0
+      },
+      "normalization_metadata": {
+        "content_trust": "untrusted_external_text",
+        "config_hash": "5546a762e24dfc149d7b59e36ae67b7bd695353d65dd54317f930665f4e10737",
+        "duplicate_observables_collapsed": 0,
+        "rejected_observables_count": 1,
+        "refanged_observables_count": 0,
+        "normalized_observables_with_actions_count": 0,
+        "observable_candidates_total": 2,
+        "observable_candidates_processed": 2,
+        "observable_candidates_truncated": 0
+      },
+      "grounded_evidence": [
+        {
+          "observable_value": "T1055.011",
+          "observable_type": "attack_technique_id",
+          "evidence_id": "8b4748da-a9cf-5ccc-80bf-41a910c068f5",
+          "evidence_role": "reference_knowledge",
+          "match_type": "exact_normalized_value",
+          "source_collection": "enterprise_attack_stix",
+          "source_family": "mitre_attack",
+          "correlation_group_id": "mitre_attack:T1055.011",
+          "representation_count": 1,
+          "metadata": {
+            "confidence": {
+              "extraction_confidence": null,
+              "normalization_confidence": null,
+              "entity_resolution_confidence": null,
+              "source_confidence": null
+            },
+            "evidence_type": "attack_mapping",
+            "source_family": "mitre_attack",
+            "correlation_group_id": "mitre_attack:T1055.011",
+            "representation_count": 1
+          }
+        }
+      ],
+      "grounded_entities": [],
+      "grounded_attacks": [
+        {
+          "attack_id": "T1055.011",
+          "technique_name": "Extra Window Memory Injection",
+          "is_subtechnique": true,
+          "parent_technique_id": "T1055",
+          "tactics": [
+            "privilege-escalation",
+            "stealth"
+          ],
+          "platforms": [
+            "Windows"
+          ],
+          "reference_source": "enterprise-attack-stix",
+          "revoked": false,
+          "deprecated": false
+        }
+      ],
+      "enrichment_provenance": {
+        "enriched_at": "2026-10-14T13:08:44.171082+00:00",
+        "enricher_version": "1.0",
+        "config_hash": "53f0e4cd5d414a1242196bfcaa51cc7c4d454715beb948196d97feaa3f35336a",
+        "allow_strong_grounding": false,
+        "runtime_evidence_records_indexed": 11321,
+        "canonical_entities_indexed": 1412,
+        "attack_objects_indexed": 858,
+        "runtime_unsafe_matches_rejected": 0,
+        "evidence_catalog_sha256": "38da8610165f8b60cede57ae823bc057cde4fe2bf565285daa2e44be0529d366",
+        "canonical_entities_sha256": "7869e006e10fc96b68990e4316e21ea55e0e52eb1f2aa8fb67d417610115b547",
+        "attack_stix_sha256": "c0c463e0c303f62bd7442a80c8ee2f9ea5f19c8268c50f9dcfd36d78a8d18985",
+        "attack_dataset_revision": "Enterprise ATT&CK 19.2",
+        "runtime_sources_used": [
+          "cti_realm",
+          "digitalside",
+          "enterprise_attack",
+          "mitre_attack"
+        ]
+      },
+      "enrichment_quality": {
+        "total_observables": 1,
+        "eligible_grounding_observables": 1,
+        "grounded_eligible_observables": 1,
+        "eligible_grounding_coverage": 1.0,
+        "attack_reference_count": 1,
+        "grounded_attack_reference_count": 1,
+        "grounded_observable_count": 1,
+        "grounded_evidence_count": 1,
+        "grounded_entity_count": 0,
+        "grounded_attack_count": 1,
+        "observable_grounding_coverage": 1.0,
+        "evidence_grounding_coverage": 1.0,
+        "warnings": [],
+        "errors": []
+      },
+      "enrichment_hash": "f5b7b73f900fb76f26b61222256f37b8bb39650ea6dabb4d6d6192db2bbf5286"
+    }
+  },
+  {
+    "case_name": "Case C (Zero Semantic Inference)",
+    "ticket": {
+      "ticket_id": "f3af7760-686e-51bb-89b0-24ab40eced84",
+      "ingestion_source": "browser_extension",
+      "created_at": "2026-10-14T13:08:44.172125+00:00",
+      "telemetry": {
+        "url": null,
+        "domain": null,
+        "page_title": "Case C Tool Mentions",
+        "page_context": "Adversary ran PowerShell scripts and downloaded Mimikatz to dump LSASS.",
+        "referrer": null,
+        "user_agent": null
+      },
+      "iocs": [],
+      "cti_matches": [],
+      "mitre_mapping": [],
+      "evidence_scores": {},
+      "llm_claims": [],
+      "verification_results": [],
+      "graph_reasoning_score": null,
+      "reasoning_paths": [],
+      "final_confidence": null,
+      "verdict": "unknown",
+      "severity": "info",
+      "generated_rules": [],
+      "recommendation": null,
+      "title": "Case C Tool Mentions",
+      "description": "Adversary ran PowerShell scripts and downloaded Mimikatz to dump LSASS.",
+      "source_url": null,
+      "source_domain": null,
+      "analyst_note": "",
+      "captured_at": null,
+      "ingested_at": "2026-10-14T13:08:44.172125+00:00",
+      "observables": [],
+      "quality": {
+        "status": "PASS_WITH_WARNINGS",
+        "quality_score": 0.5105,
+        "completeness_score": 0.6,
+        "observable_validity_score": 0.5,
+        "content_signal_score": 0.322,
+        "provenance_completeness": 0.7,
+        "valid_observable_count": 0,
+        "invalid_observable_count": 0,
+        "duplicate_observable_count": 0,
+        "observable_candidates_truncated": 0,
+        "warnings": [
+          "Ticket contains behavioral security narrative but no technical network/file observables were extracted."
+        ],
+        "errors": [],
+        "rejected_observables": [],
+        "quality_gate_passed": true
+      },
+      "ingestion_provenance": {
+        "ingestion_source": "browser_extension",
+        "source_url": null,
+        "captured_at": null,
+        "ingested_at": "2026-10-14T13:08:44.172125+00:00",
+        "parser_version": "1.0",
+        "normalization_version": "1.0",
+        "raw_content_hash": "1464c40cd6ff58b7c21ed4f69d95ebbcd0837f8515e7a525ae455c7d780666b6",
+        "submitted_observable_count": 0,
+        "extracted_observable_count": 0,
+        "observable_candidates_total": 0,
+        "observable_candidates_processed": 0,
+        "observable_candidates_truncated": 0
+      },
+      "normalization_metadata": {
+        "content_trust": "untrusted_external_text",
+        "config_hash": "5546a762e24dfc149d7b59e36ae67b7bd695353d65dd54317f930665f4e10737",
+        "duplicate_observables_collapsed": 0,
+        "rejected_observables_count": 0,
+        "refanged_observables_count": 0,
+        "normalized_observables_with_actions_count": 0,
+        "observable_candidates_total": 0,
+        "observable_candidates_processed": 0,
+        "observable_candidates_truncated": 0
+      },
+      "grounded_evidence": [],
+      "grounded_entities": [],
+      "grounded_attacks": [],
+      "enrichment_provenance": {
+        "enriched_at": "2026-10-14T13:08:44.172125+00:00",
+        "enricher_version": "1.0",
+        "config_hash": "53f0e4cd5d414a1242196bfcaa51cc7c4d454715beb948196d97feaa3f35336a",
+        "allow_strong_grounding": false,
+        "runtime_evidence_records_indexed": 11321,
+        "canonical_entities_indexed": 1412,
+        "attack_objects_indexed": 858,
+        "runtime_unsafe_matches_rejected": 0,
+        "evidence_catalog_sha256": "38da8610165f8b60cede57ae823bc057cde4fe2bf565285daa2e44be0529d366",
+        "canonical_entities_sha256": "7869e006e10fc96b68990e4316e21ea55e0e52eb1f2aa8fb67d417610115b547",
+        "attack_stix_sha256": "c0c463e0c303f62bd7442a80c8ee2f9ea5f19c8268c50f9dcfd36d78a8d18985",
+        "attack_dataset_revision": "Enterprise ATT&CK 19.2",
+        "runtime_sources_used": [
+          "cti_realm",
+          "digitalside",
+          "enterprise_attack",
+          "mitre_attack"
+        ]
+      },
+      "enrichment_quality": {
+        "total_observables": 0,
+        "eligible_grounding_observables": 0,
+        "grounded_eligible_observables": 0,
+        "eligible_grounding_coverage": 0.0,
+        "attack_reference_count": 0,
+        "grounded_attack_reference_count": 0,
+        "grounded_observable_count": 0,
+        "grounded_evidence_count": 0,
+        "grounded_entity_count": 0,
+        "grounded_attack_count": 0,
+        "observable_grounding_coverage": 0.0,
+        "evidence_grounding_coverage": 0.0,
+        "warnings": [],
+        "errors": []
+      },
+      "enrichment_hash": "98edc79d291d9b802585ea32ebaed44117a158e36540699ea289c89a043bacd6"
+    }
+  },
+  {
+    "case_name": "Case D (Unknown/Ungrounded IOCs)",
+    "ticket": {
+      "ticket_id": "ebb9be91-46b1-5d95-8d6d-27751255a371",
+      "ingestion_source": "test",
+      "created_at": "2026-10-14T13:08:44.172125+00:00",
+      "telemetry": {
+        "url": null,
+        "domain": null,
+        "page_title": "Case D Unknown IOCs",
+        "page_context": "Host 198.51.100.42 connected to unknown-domain-testing-42.org.",
+        "referrer": null,
+        "user_agent": null
+      },
+      "iocs": [
+        {
+          "type": "ipv4",
+          "value": "198.51.100.42",
+          "extraction_source": "raw_text",
+          "confidence": 1.0,
+          "tags": []
+        },
+        {
+          "type": "domain",
+          "value": "unknown-domain-testing-42.org",
+          "extraction_source": "raw_text",
+          "confidence": 1.0,
+          "tags": []
+        }
+      ],
+      "cti_matches": [],
+      "mitre_mapping": [],
+      "evidence_scores": {},
+      "llm_claims": [],
+      "verification_results": [],
+      "graph_reasoning_score": null,
+      "reasoning_paths": [],
+      "final_confidence": null,
+      "verdict": "unknown",
+      "severity": "info",
+      "generated_rules": [],
+      "recommendation": null,
+      "title": "Case D Unknown IOCs",
+      "description": "Host 198.51.100.42 connected to unknown-domain-testing-42.org.",
+      "source_url": null,
+      "source_domain": null,
+      "analyst_note": "",
+      "captured_at": null,
+      "ingested_at": "2026-10-14T13:08:44.172125+00:00",
+      "observables": [
+        {
+          "type": "ipv4",
+          "raw_value": "198.51.100.42",
+          "normalized_value": "198.51.100.42",
+          "extraction_source": "raw_text",
+          "char_span": [
+            5,
+            18
+          ],
+          "confidence": 1.0,
+          "validation_status": "valid",
+          "normalization_actions": [],
+          "network_scope": "documentation",
+          "role": "INDICATOR",
+          "occurrences": [
+            {
+              "source": "raw_text",
+              "raw_value": "198.51.100.42",
+              "char_span": [
+                5,
+                18
+              ],
+              "confidence": 1.0
+            }
+          ],
+          "tags": []
+        },
+        {
+          "type": "domain",
+          "raw_value": "unknown-domain-testing-42.org",
+          "normalized_value": "unknown-domain-testing-42.org",
+          "extraction_source": "raw_text",
+          "char_span": [
+            32,
+            61
+          ],
+          "confidence": 1.0,
+          "validation_status": "valid",
+          "normalization_actions": [],
+          "network_scope": null,
+          "role": "INDICATOR",
+          "occurrences": [
+            {
+              "source": "raw_text",
+              "raw_value": "unknown-domain-testing-42.org",
+              "char_span": [
+                32,
+                61
+              ],
+              "confidence": 1.0
+            }
+          ],
+          "tags": []
+        }
+      ],
+      "quality": {
+        "status": "PASS",
+        "quality_score": 0.8142,
+        "completeness_score": 0.85,
+        "observable_validity_score": 1.0,
+        "content_signal_score": 0.587,
+        "provenance_completeness": 0.7,
+        "valid_observable_count": 2,
+        "invalid_observable_count": 0,
+        "duplicate_observable_count": 0,
+        "observable_candidates_truncated": 0,
+        "warnings": [],
+        "errors": [],
+        "rejected_observables": [],
+        "quality_gate_passed": true
+      },
+      "ingestion_provenance": {
+        "ingestion_source": "test",
+        "source_url": null,
+        "captured_at": null,
+        "ingested_at": "2026-10-14T13:08:44.172125+00:00",
+        "parser_version": "1.0",
+        "normalization_version": "1.0",
+        "raw_content_hash": "88ef42dce5db3318220289587184a31b1eedf62b801d14aa59503ab8a466aa34",
+        "submitted_observable_count": 0,
+        "extracted_observable_count": 2,
+        "observable_candidates_total": 2,
+        "observable_candidates_processed": 2,
+        "observable_candidates_truncated": 0
+      },
+      "normalization_metadata": {
+        "content_trust": "untrusted_external_text",
+        "config_hash": "5546a762e24dfc149d7b59e36ae67b7bd695353d65dd54317f930665f4e10737",
+        "duplicate_observables_collapsed": 0,
+        "rejected_observables_count": 0,
+        "refanged_observables_count": 0,
+        "normalized_observables_with_actions_count": 0,
+        "observable_candidates_total": 2,
+        "observable_candidates_processed": 2,
+        "observable_candidates_truncated": 0
+      },
+      "grounded_evidence": [],
+      "grounded_entities": [],
+      "grounded_attacks": [],
+      "enrichment_provenance": {
+        "enriched_at": "2026-10-14T13:08:44.172125+00:00",
+        "enricher_version": "1.0",
+        "config_hash": "53f0e4cd5d414a1242196bfcaa51cc7c4d454715beb948196d97feaa3f35336a",
+        "allow_strong_grounding": false,
+        "runtime_evidence_records_indexed": 11321,
+        "canonical_entities_indexed": 1412,
+        "attack_objects_indexed": 858,
+        "runtime_unsafe_matches_rejected": 0,
+        "evidence_catalog_sha256": "38da8610165f8b60cede57ae823bc057cde4fe2bf565285daa2e44be0529d366",
+        "canonical_entities_sha256": "7869e006e10fc96b68990e4316e21ea55e0e52eb1f2aa8fb67d417610115b547",
+        "attack_stix_sha256": "c0c463e0c303f62bd7442a80c8ee2f9ea5f19c8268c50f9dcfd36d78a8d18985",
+        "attack_dataset_revision": "Enterprise ATT&CK 19.2",
+        "runtime_sources_used": [
+          "cti_realm",
+          "digitalside",
+          "enterprise_attack",
+          "mitre_attack"
+        ]
+      },
+      "enrichment_quality": {
+        "total_observables": 2,
+        "eligible_grounding_observables": 2,
+        "grounded_eligible_observables": 0,
+        "eligible_grounding_coverage": 0.0,
+        "attack_reference_count": 0,
+        "grounded_attack_reference_count": 0,
+        "grounded_observable_count": 0,
+        "grounded_evidence_count": 0,
+        "grounded_entity_count": 0,
+        "grounded_attack_count": 0,
+        "observable_grounding_coverage": 0.0,
+        "evidence_grounding_coverage": 0.0,
+        "warnings": [
+          "Low observable grounding coverage (0.0%): 0/2 observables grounded."
+        ],
+        "errors": []
+      },
+      "enrichment_hash": "5e7b208e190d5683a1974abab70ca1e8c3f82c47de4cde72e55e9bc96458bc16"
+    }
+  }
+]

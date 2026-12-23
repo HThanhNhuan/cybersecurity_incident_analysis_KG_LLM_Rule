@@ -1,0 +1,33 @@
+{
+  "configuration_namespace": "groq_condition_aligned_pilot_v1",
+  "evidence_scope": "MULTI_CATEGORY_INTEGRATION_DIAGNOSTIC_ONLY",
+  "scientific_cohort_eligible": false,
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "endpoint": "https://api.groq.com/openai/v1",
+  "endpoint_chat_completions": "https://api.groq.com/openai/v1/chat/completions",
+  "structured_output_mode": "json_schema",
+  "strict_json_schema": true,
+  "schema_normalization_version": "groq_strict_schema_v2",
+  "max_completion_tokens": 8192,
+  "timeout_seconds": 45.0,
+  "prompt_version": "condition_aligned_v1",
+  "condition_contract_version": "aligned_v1",
+  "sampling_policy": "provider_default_sampling",
+  "external_execution_policy": "external_strict",
+  "provider_fallback_enabled": false,
+  "automatic_retry_enabled": false,
+  "max_retries": 0,
+  "llm_repair_enabled": false,
+  "deterministic_revision_policy": "R1_SINGLE_REVISION",
+  "budget_contract": {
+    "max_external_dispatches": 6,
+    "max_primary_calls": 6,
+    "max_external_calls_per_positive_case": 1,
+    "max_llm_repair_calls": 0,
+    "max_retries": 0,
+    "max_fallback_calls": 0,
+    "n01_external_calls": 0,
+    "max_deterministic_revisions_per_draft": 1
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "model": "gpt-oss:20b",
+  "stream": false,
+  "format": {
+    "additionalProperties": false,
+    "description": "Strict 10-field V3 structured decision schema with zero defaults.",
+    "properties": {
+      "incident_analysis_summary": {
+        "minLength": 1,
+        "title": "Incident Analysis Summary",
+        "type": "string"
+      },
+      "detection_objective": {
+        "minLength": 1,
+        "title": "Detection Objective",
+        "type": "string"
+      },
+      "predicate_groups": {
+        "items": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": "Predicate Groups",
+        "type": "array",
+        "maxItems": 0
+      },
+      "reference_knowledge_utilization": {
+        "minLength": 1,
+        "title": "Reference Knowledge Utilization",
+        "type": "string"
+      },
+      "graph_evidence_used": {
+        "title": "Graph Evidence Used",
+        "type": "boolean"
+      },
+      "graph_evidence_aliases": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Graph Evidence Aliases",
+        "type": "array",
+        "maxItems": 0
+      },
+      "graph_evidence_utilization": {
+        "minLength": 1,
+        "title": "Graph Evidence Utilization",
+        "type": "string"
+      },
+      "rationale": {
+        "minLength": 1,
+        "title": "Rationale",
+        "type": "string"
+      },
+      "limitations_or_abstention": {
+        "minLength": 1,
+        "title": "Limitations Or Abstention",
+        "type": "string"
+      },
+      "abstain": {
+        "type": "boolean",
+        "const": true
+      }
+    },
+    "required": [
+      "incident_analysis_summary",
+      "detection_objective",
+      "predicate_groups",
+      "reference_knowledge_utilization",
+      "graph_evidence_used",
+      "graph_evidence_aliases",
+      "graph_evidence_utilization",
+      "rationale",
+      "limitations_or_abstention",
+      "abstain"
+    ],
+    "title": "Gate4LLMDecision",
+    "type": "object"
+  },
+  "options": {
+    "num_ctx": 16384,
+    "num_predict": 8192,
+    "num_gpu": 0
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a grounded Sigma detection engineering assistant. Return a single JSON object containing ALL 10 required fields: incident_analysis_summary, detection_objective, predicate_groups, reference_knowledge_utilization, graph_evidence_used, graph_evidence_aliases, graph_evidence_utilization, rationale, limitations_or_abstention, and abstain.\nContract:\n1) predicate_groups is bounded DNF over prompt-local candidate aliases (AND within each inner group, OR between groups). Generic example: [[\"C01\", \"C02\"]] means (C01 AND C02); [[\"C01\", \"C02\"], [\"C03\", \"C04\"]] means (C01 AND C02) OR (C03 AND C04).\n2) Do NOT write raw hash IDs or Boolean strings; use ONLY the exact Cxx aliases from candidate_registry.\n3) If candidate_registry is empty, you MUST set abstain=true and predicate_groups=[].\n4) If abstain is false: predicate_groups must have >=1 non-empty group. If abstain is true: predicate_groups must be [].\n5) detection_objective must describe the operational detection behavior and relevant telemetry fields/indicators, not solely an ATT&CK technique name.\n6) graph_evidence_used & graph_evidence_aliases: set graph_evidence_used=true and cite Gxx aliases ONLY if graph_evidence is present and used; otherwise set graph_evidence_used=false, graph_evidence_aliases=[].\n7) rationale & limitations_or_abstention: concise, evidence-based, honest; do NOT claim rule validity or detection effectiveness is guaranteed."
+    },
+    {
+      "role": "user",
+      "content": "{\"arm\": \"M2\", \"security_ticket\": {\"case_id\": \"syn_06_dns_dga_beacon\", \"title\": \"Suspicious External C2 DNS Query\", \"description\": \"Inert synthetic scenario: powershell.exe issuing DNS lookup for synthetic C2 domain.\", \"platform\": \"windows\", \"logsource_category\": \"dns_query\"}, \"observed_facts\": [{\"evidence_id\": \"obs-syn06_gen_01\", \"event_uid\": \"SYN06_GEN_01\", \"logsource_category\": \"dns_query\", \"normalized_fields\": {\"Image\": \"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\", \"QueryName\": \"c2-beacon-test.example.invalid\"}, \"provenance\": {\"source\": \"structured_telemetry\", \"event_uid\": \"SYN06_GEN_01\", \"boundary_preserved\": true}, \"authority\": \"AUTHORITATIVE_OBSERVED_TELEMETRY\"}, {\"evidence_id\": \"obs-syn06_gen_02\", \"event_uid\": \"SYN06_GEN_02\", \"logsource_category\": \"dns_query\", \"normalized_fields\": {\"Image\": \"C:\\\\Windows\\\\System32\\\\cmd.exe\", \"QueryName\": \"c2-beacon-test.example.invalid\"}, \"provenance\": {\"source\": \"structured_telemetry\", \"event_uid\": \"SYN06_GEN_02\", \"boundary_preserved\": true}, \"authority\": \"AUTHORITATIVE_OBSERVED_TELEMETRY\"}], \"reference_guidance\": [{\"evidence_id\": \"relationship--86e0245b-787c-4cf8-9399-531d64529d4d\", \"record_kind\": \"attack_procedure\", \"retrieval_origin\": \"FLAT_SHARED_BM25_DENSE_RRF\", \"supporting_span\": \"[LazyScripter](https://attack.mitre.org/groups/G0140) has leveraged dynamic DNS providers for C2 communications.(Citation: MalwareBytes LazyScripter Feb 2021)\"}, {\"evidence_id\": \"relationship--4ec9a523-e27f-4984-9bde-4af785e5e75a\", \"record_kind\": \"attack_procedure\", \"retrieval_origin\": \"FLAT_SHARED_BM25_DENSE_RRF\", \"supporting_span\": \"Responses from the [Pisloader](https://attack.mitre.org/software/S0124) C2 server are base32-encoded.(Citation: Palo Alto DNS Requests)\"}, {\"evidence_id\": \"relationship--01292102-1f89-4358-b62c-bc0afd49fc52\", \"record_kind\": \"attack_procedure\", \"retrieval_origin\": \"FLAT_SHARED_BM25_DENSE_RRF\", \"supporting_span\": \"[QUADAGENT](https://attack.mitre.org/software/S0269) uses DNS for C2 communications.(Citation: Unit 42 QUADAGENT July 2018)\"}, {\"evidence_id\": \"relationship--c1cf88bc-6229-4d62-86f5-36aa0e7bd21a\", \"record_kind\": \"attack_procedure\", \"retrieval_origin\": \"FLAT_SHARED_BM25_DENSE_RRF\", \"supporting_span\": \"[APT18](https://attack.mitre.org/groups/G0026) uses DNS for C2 communications.(Citation: PaloAlto DNS Requests May 2016)\"}, {\"evidence_id\": \"relationship--aae339ae-44bb-48d3-b62e-7f35376bb974\", \"record_kind\": \"attack_procedure\", \"retrieval_origin\": \"FLAT_SHARED_BM25_DENSE_RRF\", \"supporting_span\": \"[NanHaiShu](https://attack.mitre.org/software/S0228) uses DNS for the C2 communications.(Citation: fsecure NanHaiShu July 2016)\"}, {\"evidence_id\": \"relationship--59d4e54d-66b8-4603-b189-ba67160da44d\", \"record_kind\": \"attack_procedure\", \"retrieval_origin\": \"FLAT_SHARED_BM25_DENSE_RRF\", \"supporting_span\": \"[Pisloader](https://attack.mitre.org/software/S0124) uses DNS as its C2 protocol.(Citation: Palo Alto DNS Requests)\"}, {\"evidence_id\": \"analytic:AN1124\", \"record_kind\": \"analytic\", \"retrieval_origin\": \"FLAT_SHARED_BM25_DENSE_RRF\", \"supporting_span\": \"AN1124 | Analytic 1124 | Detects clients issuing DNS queries with high volume, long subdomain lengths, encoded payload patterns, or to known malicious infrastructure; indicative of DNS-based C2 channels. | [{\\\"channel\\\": \\\"dns.log\\\", \\\"name\\\": \\\"NSM:Flow\\\", \\\"x_mitre_d...\"}, {\"evidence_id\": \"relationship--1e04ed60-7e43-4bad-a4c2-462b0b001dda\", \"record_kind\": \"attack_procedure\", \"retrieval_origin\": \"FLAT_SHARED_BM25_DENSE_RRF\", \"supporting_span\": \"For [Operation Spalax](https://attack.mitre.org/campaigns/C0005), the threat actors used dynamic DNS services, including Duck DNS and DNS Exit, as part of their C2 infrastructure.(Citation: ESET Operation Spalax Jan 2021)\"}, {\"evidence_id\": \"relationship--49363ea2-b33e-4cc4-a283-ab7d30530c27\", \"record_kind\": \"attack_procedure\", \"retrieval_origin\": \"FLAT_SHARED_BM25_DENSE_RRF\", \"supporting_span\": \"[POWRUNER](https://attack.mitre.org/software/S0184) can use DNS for C2 communications.(Citation: FireEye APT34 Dec 2017)(Citation: FireEye APT34 Webinar Dec 2017)\"}, {\"evidence_id\": \"relationship--20e1f501-0932-40d2-a41b-386a8b9d463d\", \"record_kind\": \"attack_procedure\", \"retrieval_origin\": \"FLAT_SHARED_BM25_DENSE_RRF\", \"supporting_span\": \"[TA2541](https://attack.mitre.org/groups/G1018) has used dynamic DNS services for C2 infrastructure.(Citation: Proofpoint TA2541 February 2022)\"}, {\"evidence_id\": \"relationship--5fac7323-462e-4ef5-848b-5ff54833a67e\", \"record_kind\": \"attack_procedure\", \"retrieval_origin\": \"FLAT_SHARED_BM25_DENSE_RRF\", \"supporting_span\": \"[SystemBC](https://attack.mitre.org/software/S9001) has used DNS servers to resolve .bit domains to C2 infrastructure.(Citation: HarmonProofpoint_SystemBC_Aug2019)\"}, {\"evidence_id\": \"relationship--04ff77bc-6232-4950-8e9c-6f4dcc83ca9d\", \"record_kind\": \"attack_procedure\", \"retrieval_origin\": \"FLAT_SHARED_BM25_DENSE_RRF\", \"supporting_span\": \"[SysUpdate](https://attack.mitre.org/software/S0663) has used DNS TXT requests as for its C2 communication.(Citation: Lunghi Iron Tiger Linux)\"}], \"graph_evidence\": [], \"graph_paths\": [], \"schema_constraints\": {\"logsource_category\": \"dns_query\", \"allowed_fields\": [\"Image\", \"QueryName\"], \"allowed_behavioral_operators\": [\"endswith\", \"contains\"], \"requires_observed_entailment\": true, \"requires_reference_support\": true}, \"candidate_registry\": []}"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+title: GATE3 V3 LIVE pub_05_splunk_schtasks M2
+id: f1cfd755-be0b-5f4a-b8ec-74b50a2185bc
+status: experimental
+description: Detect when a system process uses the Windows schtasks.exe tool to create
+  a new scheduled task (indicated by the /Create flag) as part of a persistence strategy.
+  The detection should trigger on log source category "process_creation" when the
+  Image field ends with "\schtasks.exe" and the CommandLine field contains the case‑insensitive
+  token "/create" (or equivalent). The rule should flag any such event, optionally
+  requiring the presence of a task name (/TN) and a task action (/TR) to reduce false
+  positives.
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  beh_da47f42e2254:
+    CommandLine|contains: /CREATE
+  beh_e95b9789e8d8:
+    Image|endswith: \schtasks.exe
+  condition: beh_e95b9789e8d8 and beh_da47f42e2254
+level: informational

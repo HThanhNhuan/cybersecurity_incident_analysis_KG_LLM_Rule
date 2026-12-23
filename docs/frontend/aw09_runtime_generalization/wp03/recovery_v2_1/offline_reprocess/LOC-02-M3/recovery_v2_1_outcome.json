@@ -1,0 +1,187 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "18931346dbcec7e1b878a97ba986819ad443cf39038ece6b7c1f21c24699d700",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'process.name' incompatible with 'process_creation'."
+      },
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_2",
+        "reason": "Field 'process.parent.name' incompatible with 'process_creation'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Unsupported ATT&CK technique ID 'T1059.001': not grounded in ticket or evidence bundle.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "attempted_repairs": [
+    {
+      "type": "DROP_UNKNOWN_FIELD_COMPONENT",
+      "target": "sel_1",
+      "before": "process.name equals powershell.exe",
+      "after": null,
+      "basis": "field not in authoritative required_fields",
+      "condition_before": "sel_1 and sel_2",
+      "condition_after": "sel_2",
+      "weakens_detection": true
+    },
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "process.name"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "DROP_UNGROUNDED_ATTACK_TECHNIQUE",
+      "target": "attack_techniques",
+      "before": [
+        "T1059.001"
+      ],
+      "after": [],
+      "basis": "attack_id not in authoritative grounding"
+    }
+  ],
+  "rejected_repairs": [],
+  "rolled_back_repairs": [
+    {
+      "type": "DROP_UNKNOWN_FIELD_COMPONENT",
+      "target": "sel_1",
+      "before": "process.name equals powershell.exe",
+      "after": null,
+      "basis": "field not in authoritative required_fields",
+      "condition_before": "sel_1 and sel_2",
+      "condition_after": "sel_2",
+      "weakens_detection": true
+    },
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "process.name"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "DROP_UNGROUNDED_ATTACK_TECHNIQUE",
+      "target": "attack_techniques",
+      "before": [
+        "T1059.001"
+      ],
+      "after": [],
+      "basis": "attack_id not in authoritative grounding"
+    },
+    {
+      "type": "ROLLBACK_SEMANTIC_PRESERVATION_GUARD",
+      "target": "selection_conditions/filters/citations",
+      "basis": "partial predicate deletion, broadening, or lexical citation reassignment blocked"
+    }
+  ],
+  "repairs": [],
+  "post_revision": {
+    "draft_sha256": "18931346dbcec7e1b878a97ba986819ad443cf39038ece6b7c1f21c24699d700",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'process.name' incompatible with 'process_creation'."
+      },
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_2",
+        "reason": "Field 'process.parent.name' incompatible with 'process_creation'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Unsupported ATT&CK technique ID 'T1059.001': not grounded in ticket or evidence bundle.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ],
+    "incident_applicable": false
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TKT-8840",
+    "evidence_bundle_id": "f68e26f08d1fb9b9204060a6ea14b82d",
+    "title": "Detect PowerShell Execution from Word Process",
+    "detection_objective": "Identify suspicious PowerShell processes spawned by Microsoft Word indicative of macro-based code execution",
+    "attack_techniques": [
+      {
+        "attack_id": "T1059.001",
+        "technique_name": "PowerShell",
+        "subtechnique": true,
+        "parent_technique_id": "T1059",
+        "evidence_ids": [
+          "e799d6a0-51f4-5035-b308-32afa80cb86c"
+        ],
+        "revoked": false,
+        "deprecated": false
+      }
+    ],
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": []
+    },
+    "required_fields": [
+      "process.name"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "process.name",
+        "operator": "equals",
+        "value": "powershell.exe",
+        "evidence_ids": [
+          "e799d6a0-51f4-5035-b308-32afa80cb86c"
+        ],
+        "rationale": "Detects execution of PowerShell, the primary scripting engine used in the observed attack."
+      },
+      {
+        "selection_id": "sel_2",
+        "field": "process.parent.name",
+        "operator": "equals",
+        "value": "WINWORD.EXE",
+        "evidence_ids": [
+          "e799d6a0-51f4-5035-b308-32afa80cb86c"
+        ],
+        "rationale": "Ensures PowerShell was spawned by Word, indicating a macro or document-based trigger."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1 and sel_2",
+    "rationale": "The rule looks for PowerShell instances that are child processes of WINWORD.EXE, a common vector for macro-based code execution. Evidence confirms that PowerShell is used for arbitrary execution and that Office processes can spawn such commands.",
+    "evidence_ids": [
+      "e799d6a0-51f4-5035-b308-32afa80cb86c"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.8,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May not detect obfuscated process names or non-standard launch mechanisms that avoid spawning PowerShell directly from WINWORD.EXE."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

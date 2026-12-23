@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 223.92,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-09-M2\\raw_ollama_http_response.json",
+  "raw_content": "{\n  \"title\": \"Detect Base64-Encoded PowerShell Commands via Process Command Line\",\n  \"detection_objective\": \"Identify obfuscated PowerShell executions that employ base64-encoded command strings\",\n  \"log_source\": {\n    \"category\": \"process\",\n    \"product\": \"linux\",\n    \"service\": null,\n    \"dataset\": null,\n    \"source_evidence_ids\": []\n  },\n  \"rationale\": \"The rule looks for process command lines containing base64 patterns, a common technique for obfuscating PowerShell scripts. Evidence supports this pattern across Linux and macOS terminal contexts.\",\n  \"attack_techniques\": [],\n  \"required_fields\": [\"CommandLine\"],\n  \"selection_conditions\": [\n    {\n      \"selection_id\": \"sel_1\",\n      \"field\": \"CommandLine\",\n      \"value\": \"base64\",\n      \"evidence_ids\": [\n        \"6ab82a41-2d3a-5423-8e16-4b50f18f622d\",\n        \"771dda62-c1bf-543f-ab12-a252b8ef2f59\"\n      ],\n      \"operator\": \"contains\",\n      \"rationale\": \"Both evidence items describe detection of base64 usage in command lines, indicating obfuscated execution.\"\n    }\n  ],\n  \"filters\": [],\n  \"condition\": \"sel_1\",\n  \"evidence_ids\": [\n    \"6ab82a41-2d3a-5423-8e16-4b50f18f622d\",\n    \"771dda62-c1bf-543f-ab12-a252b8ef2f59\"\n  ],\n  \"model_confidence\": 0.8,\n  \"limitations\": [\n    \"May generate false positives for legitimate base64 usage in command lines; does not detect other obfuscation methods such as compression or encryption.\"\n  ]\n}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 4033,
+  "eval_count": 1432,
+  "load_duration_ns": 2212800,
+  "prompt_eval_duration_ns": 62198169000,
+  "eval_duration_ns": 161596008000,
+  "total_duration_ns": 223904779900,
+  "generation_tokens_per_second": 8.8616
+}

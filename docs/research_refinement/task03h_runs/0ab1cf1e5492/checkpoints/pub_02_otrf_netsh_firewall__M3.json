@@ -1,0 +1,357 @@
+{
+  "manifest_sha256": "0ab1cf1e54923ef200153a0164b784d162475fd4b68ed33067ae36db8b55375f",
+  "case_id": "pub_02_otrf_netsh_firewall",
+  "config": "M3",
+  "task03h_action": "PRESERVE_ORIGINAL_FIRST_PASS_SUCCESS",
+  "source_category": "ORIGINAL_FIRST_PASS_RESPONSE",
+  "feedback_sha256": "NONE",
+  "revision_request_sha256": "NONE",
+  "revised_response_sha256": "NONE",
+  "result": {
+    "overall_status": "SUCCEEDED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "objective_screening_status": "CONSISTENT",
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "CANONICALIZED_AND_REVALIDATED",
+    "validator_status": "VERIFIED",
+    "compilation_status": "COMPILED",
+    "pysigma_status": "VALID",
+    "orig_predicate_count": 2,
+    "orig_branch_count": 1,
+    "canonical_predicate_count": 2,
+    "canonical_branch_count": 1,
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_ea0117b8c032",
+        "observation_id": "obs-pub02_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\netsh.exe",
+        "reference_knowledge_id": "relationship--07442853-5df4-425b-98cb-be22df646b43",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "BOTH"
+      },
+      {
+        "candidate_id": "beh_48ed33e931ad",
+        "observation_id": "obs-pub02_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "firewall",
+        "reference_knowledge_id": "relationship--07442853-5df4-425b-98cb-be22df646b43",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "BOTH"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_selected_details": [],
+      "graph_supported_compiled_count": 0,
+      "graph_supported_compiled_details": []
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "sigma_yaml": "title: Netsh AdvFirewall Port Rule Modification\nid: b5e46dd7-7ede-5dae-8c53-f4c069b7abcc\nstatus: experimental\ndescription: Detect execution of netsh.exe that modifies Windows Defender Firewall\n  rules, indicating potential unauthorized firewall tampering.\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  can_847b99b275:\n    Image|endswith: \\netsh.exe\n  can_edfe2061cd:\n    CommandLine|contains: firewall\n  condition: can_847b99b275 and can_edfe2061cd\nlevel: informational\n",
+    "final_spec_dict": {
+      "ticket_id": "pub_02_otrf_netsh_firewall",
+      "evidence_bundle_id": "task03g_pub_02_otrf_netsh_firewall",
+      "title": "Netsh AdvFirewall Port Rule Modification",
+      "detection_objective": "Detect execution of netsh.exe that modifies Windows Defender Firewall rules, indicating potential unauthorized firewall tampering.",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "can_847b99b275",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\netsh.exe",
+          "evidence_ids": [
+            "obs-pub02_gen_01",
+            "relationship--07442853-5df4-425b-98cb-be22df646b43"
+          ]
+        },
+        {
+          "selection_id": "can_edfe2061cd",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "firewall",
+          "evidence_ids": [
+            "obs-pub02_gen_01",
+            "relationship--07442853-5df4-425b-98cb-be22df646b43"
+          ]
+        }
+      ],
+      "condition": "can_847b99b275 and can_edfe2061cd",
+      "evidence_ids": [
+        "obs-pub02_gen_01",
+        "relationship--07442853-5df4-425b-98cb-be22df646b43"
+      ],
+      "validated_confidence": 1.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ],
+      "validation_status": "VERIFIED"
+    },
+    "errors": [],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "netsh.exe",
+            "cmd.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "netsh.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "MISSING_TOKENS",
+          "present_tokens_screened": [
+            "netsh.exe"
+          ],
+          "missing_tokens": [
+            "-observation",
+            "-based"
+          ],
+          "reason": "Technical token(s) absent from evidence: ['-observation', '-based']"
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "original_incident_objective": "Observed netsh.exe modifying Windows Defender Firewall rules for port 450.",
+    "generated_objective": "Detect execution of netsh.exe that modifies Windows Defender Firewall rules, indicating potential unauthorized firewall tampering.",
+    "c0_result": {
+      "c0_version": "task03g_recovery_v1",
+      "atomic_support": true,
+      "branch_support": true,
+      "incident_applicable": true,
+      "c0_accepted": true,
+      "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+      "c0_violations": [],
+      "branch_traces": [
+        {
+          "branch_index": 0,
+          "observed_ref": "obs-pub02_gen_01",
+          "selections": [
+            "beh_ea0117b8c032",
+            "beh_48ed33e931ad"
+          ],
+          "supported": true
+        }
+      ]
+    },
+    "canonicalization": {
+      "status": "CANONICALIZED_AND_REVALIDATED",
+      "c0_original": {
+        "c0_version": "task03g_recovery_v1",
+        "atomic_support": true,
+        "branch_support": true,
+        "incident_applicable": true,
+        "c0_accepted": true,
+        "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+        "c0_violations": [],
+        "branch_traces": [
+          {
+            "branch_index": 0,
+            "observed_ref": "obs-pub02_gen_01",
+            "selections": [
+              "beh_ea0117b8c032",
+              "beh_48ed33e931ad"
+            ],
+            "supported": true
+          }
+        ]
+      },
+      "c0_post": {
+        "c0_version": "task03g_recovery_v1",
+        "atomic_support": true,
+        "branch_support": true,
+        "incident_applicable": true,
+        "c0_accepted": true,
+        "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+        "c0_violations": [],
+        "branch_traces": [
+          {
+            "branch_index": 0,
+            "observed_ref": "obs-pub02_gen_01",
+            "selections": [
+              "can_847b99b275",
+              "can_edfe2061cd"
+            ],
+            "supported": true
+          }
+        ]
+      },
+      "validator_messages": [],
+      "original_predicate_count": 2,
+      "canonical_predicate_count": 2,
+      "original_branch_count": 1,
+      "canonical_branch_count": 1,
+      "predicate_provenance_map": {
+        "can_847b99b275": {
+          "canonical_key": [
+            "process_creation",
+            "image",
+            "endswith",
+            "\\netsh.exe",
+            "obs-pub02_gen_01"
+          ],
+          "original_selection_ids": [
+            "beh_ea0117b8c032"
+          ],
+          "original_evidence_ids": [
+            "obs-pub02_gen_01",
+            "relationship--07442853-5df4-425b-98cb-be22df646b43"
+          ]
+        },
+        "can_edfe2061cd": {
+          "canonical_key": [
+            "process_creation",
+            "commandline",
+            "contains",
+            "firewall",
+            "obs-pub02_gen_01"
+          ],
+          "original_selection_ids": [
+            "beh_48ed33e931ad"
+          ],
+          "original_evidence_ids": [
+            "obs-pub02_gen_01",
+            "relationship--07442853-5df4-425b-98cb-be22df646b43"
+          ]
+        }
+      },
+      "branch_provenance_map": [
+        {
+          "canonical_branch_index": 0,
+          "canonical_selections": [
+            "can_847b99b275",
+            "can_edfe2061cd"
+          ],
+          "original_branch_witnesses": [
+            {
+              "original_branch_index": 0,
+              "original_selections": [
+                "beh_ea0117b8c032",
+                "beh_48ed33e931ad"
+              ],
+              "observed_ref": "obs-pub02_gen_01"
+            }
+          ]
+        }
+      ],
+      "equivalence_verified": true,
+      "revalidated": true
+    },
+    "replay": {
+      "sied_v1_metrics": {
+        "total_events": 3,
+        "evaluated_events": 1,
+        "evaluation_coverage": 0.3333333333333333,
+        "status_counts": {
+          "ERROR": 0,
+          "INDETERMINATE": 0,
+          "MATCH": 1,
+          "NO_MATCH": 1,
+          "SKIPPED": 1
+        },
+        "ground_truth_counts": {
+          "ATTACK": 0,
+          "BENIGN": 1,
+          "UNKNOWN": 2
+        },
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "metrics": {
+          "precision": null,
+          "recall": null,
+          "f1_score": null,
+          "false_positive_rate": 0.0,
+          "specificity": 1.0,
+          "accuracy": 1.0,
+          "support_attack": 0,
+          "support_benign": 1,
+          "evaluated_event_count": 1,
+          "skipped_event_count": 1,
+          "errored_event_count": 0,
+          "unknown_label_count": 2
+        },
+        "accounting": {
+          "skipped_events": 1,
+          "indeterminate_events": 0,
+          "errored_events": 0,
+          "unknown_label_events": 2,
+          "determinate_unknown_events": 1
+        },
+        "evaluation_scope": "SPECIFICATION_LEVEL_CONTROLLED_REPLAY",
+        "exact_repeat_recall": "N/A",
+        "unseen_variant_recall": "N/A"
+      },
+      "sied_v1_traces": [
+        {
+          "event_id": "PUB02_EVAL_01",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_847b99b275",
+            "can_edfe2061cd"
+          ],
+          "ground_truth_label": "unknown"
+        },
+        {
+          "event_id": "PUB02_EVAL_02",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "PUB02_EVAL_03",
+          "status": "SKIPPED",
+          "reason": "LOGSOURCE_INCOMPATIBLE",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "unknown"
+        }
+      ],
+      "benign_robustness_metrics": null,
+      "benign_robustness_traces": []
+    }
+  }
+}

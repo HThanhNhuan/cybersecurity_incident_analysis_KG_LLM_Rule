@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 354.679,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-14-M2\\raw_ollama_http_response.json",
+  "raw_content": "{\"title\":\"Detect Cmd.exe Privilege Discovery via /c whoami\",\"detection_objective\":\"Identify adversarial use of cmd.exe to discover system privileges by executing \\\"whoami\\\"\",\"log_source\":{\"category\":\"process_creation\",\"product\":\"windows\",\"service\":null,\"dataset\":null,\"source_evidence_ids\":[\"81ab29c8-db25-5cc2-bf3e-42963512eaa5\",\"01ad9c42-0beb-5163-a1d6-49dae28c0b06\",\"35e4c205-ae8e-56ec-84d2-dd2d3e64f537\"]},\"rationale\":\"The rule targets Windows cmd.exe executions with the /c whoami flag, a common technique for privilege discovery. Evidence from MITRE and CTI indicates cmd.exe abuse and Windows command shell usage in this context. The selection conditions validate both the executable name and the specific command line, ensuring high relevance while minimizing false positives.\",\"required_fields\":[\"process_name\",\"CommandLine\"],\"selection_conditions\":[{\"selection_id\":\"sel_1\",\"field\":\"process_name\",\"value\":\"cmd.exe\",\"evidence_ids\":[\"81ab29c8-db25-5cc2-bf3e-42963512eaa5\"],\"operator\":\"equals\",\"rationale\":\"Ensures the process is cmd.exe, the Windows command shell.\"},{\"selection_id\":\"sel_2\",\"field\":\"CommandLine\",\"value\":\"/c whoami\",\"evidence_ids\":[\"01ad9c42-0beb-5163-a1d6-49dae28c0b06\",\"35e4c205-ae8e-56ec-84d2-dd2d3e64f537\"],\"operator\":\"contains\",\"rationale\":\"Matches executions that explicitly run whoami, indicating privilege discovery.\"}],\"filters\":[],\"condition\":\"sel_1 and sel_2\",\"model_confidence\":0.85,\"limitations\":[\"Legitimate administrative use of cmd.exe /c whoami may trigger alerts; attackers may obfuscate the command or use alternate shells to evade detection.\", \"Detection relies on process creation telemetry; missing or delayed logging can reduce effectiveness.\" ]}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 4142,
+  "eval_count": 2691,
+  "load_duration_ns": 2086700,
+  "prompt_eval_duration_ns": 60743016000,
+  "eval_duration_ns": 293810811000,
+  "total_duration_ns": 354659327800,
+  "generation_tokens_per_second": 9.159
+}

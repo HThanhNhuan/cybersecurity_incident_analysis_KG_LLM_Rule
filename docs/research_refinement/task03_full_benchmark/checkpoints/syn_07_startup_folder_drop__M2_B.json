@@ -1,0 +1,103 @@
+{
+  "cell": {
+    "case_id": "syn_07_startup_folder_drop",
+    "case_role": "POSITIVE_CASE",
+    "config": "M2_B",
+    "response_origin": "NEW_LIVE_REQUEST",
+    "request_sha256": "75006b2c40a13f4ff2225758c4350641e795ff6c6443e6665eef47059309bd03",
+    "overall_status": "C0_V2_REJECTED",
+    "failure_category": "C0_V2_REJECTED",
+    "decision_valid": true,
+    "abstained": false,
+    "objective_screening_status": "NOT_RUN",
+    "narrative_audit_status": "AUDITED",
+    "c0_v2_accepted": false,
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "NOT_RUN",
+    "pysigma_status": "NOT_RUN",
+    "orig_predicate_count": 2,
+    "orig_branch_count": 2,
+    "canonical_predicate_count": 0,
+    "canonical_branch_count": 0,
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_6550089e7b0f",
+        "observation_id": "obs-syn07_gen_01",
+        "field": "TargetFilename",
+        "operator": "contains",
+        "value": "\\Start Menu\\Programs\\Startup\\",
+        "reference_knowledge_id": "relationship--25d44b9e-3645-4fe7-96b0-3c2c31b90ac0",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_9112e25d1e04",
+        "observation_id": "obs-syn07_gen_02",
+        "field": "TargetFilename",
+        "operator": "contains",
+        "value": "\\Start Menu\\Programs\\Startup\\",
+        "reference_knowledge_id": "relationship--25d44b9e-3645-4fe7-96b0-3c2c31b90ac0",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_compiled_count": 0
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "prompt_eval_tokens": 2311,
+    "output_tokens": 2039,
+    "done_reason": "stop",
+    "retrieval_seconds": 0.078,
+    "inference_latency_seconds": 222.906,
+    "errors": [
+      "{'code': 'EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED', 'branch_index': 0, 'unsatisfied_requirements': ['MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION']}",
+      "{'code': 'EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED', 'branch_index': 1, 'unsatisfied_requirements': ['MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION']}",
+      "{'code': 'OBJECTIVE_COMPATIBILITY_PENDING_REVIEW', 'reason': 'Objective compatibility is PENDING_REVIEW and cannot be accepted by C0 V2.'}"
+    ],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "wscript.exe",
+            "powershell.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "wscript.exe",
+            "powershell.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "NO_TECHNICAL_TOKENS",
+          "present_tokens_screened": [],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    }
+  },
+  "replay": null
+}

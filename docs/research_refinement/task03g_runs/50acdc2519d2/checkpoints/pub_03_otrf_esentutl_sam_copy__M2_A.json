@@ -1,0 +1,138 @@
+{
+  "manifest_sha256": "50acdc2519d2e20f057d692b70d6aade1555ba0e2d2d77390fc1217b20f7ac50",
+  "case_id": "pub_03_otrf_esentutl_sam_copy",
+  "config": "M2_A",
+  "request_sha256": "262876bf9f4f17a4c3d8d45d08fb7f70d3d3daaecd971c012891c30191545847",
+  "canonical_registry_sha256": "b555f11ec575709d7492cbb38824cd402dc6cafa7e858d985e36ab8aecfea98c",
+  "alias_map_sha256": "7ea02bdf738a523cd7df3b593430098332ba552a8786773bdab3b520771f0925",
+  "response_sha256": "62d1b5b69f1564e522a1097e6ea22068e2945150f015fa8a219e51011430a39b",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "overall_status": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+    "failure_category": "OBJECTIVE_CONSISTENCY_PENDING_REVIEW",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "objective_screening_status": "PENDING_REVIEW",
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "NOT_RUN",
+    "pysigma_status": "NOT_RUN",
+    "orig_predicate_count": 3,
+    "orig_branch_count": 1,
+    "canonical_predicate_count": 0,
+    "canonical_branch_count": 0,
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_789468f33f25",
+        "observation_id": "obs-pub03_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/d",
+        "reference_knowledge_id": "relationship--7e26e90e-79b1-45ab-94dd-ea7b35cffbf8",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_b111050d85bb",
+        "observation_id": "obs-pub03_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/y",
+        "reference_knowledge_id": "relationship--7e26e90e-79b1-45ab-94dd-ea7b35cffbf8",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_b073e5caed1a",
+        "observation_id": "obs-pub03_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\esentutl.exe",
+        "reference_knowledge_id": "relationship--4faa4943-e54e-420d-a391-350ef629e766",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_selected_details": [],
+      "graph_supported_compiled_count": 0,
+      "graph_supported_compiled_details": []
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "sigma_yaml": null,
+    "final_spec_dict": null,
+    "errors": [
+      "CommandLine contains \"/d\"",
+      "CommandLine contains \"/y\""
+    ],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "esentutl.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "esentutl.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "esentutl.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "original_incident_objective": "Observed esentutl.exe copying SAM hive from VSS shadow copy.",
+    "generated_objective": "Detect the execution of esentutl.exe with arguments that indicate a SAM hive copy from a VSS snapshot.",
+    "c0_result": {
+      "c0_version": "task03g_recovery_v1",
+      "atomic_support": true,
+      "branch_support": true,
+      "incident_applicable": true,
+      "c0_accepted": true,
+      "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+      "c0_violations": [],
+      "branch_traces": [
+        {
+          "branch_index": 0,
+          "observed_ref": "obs-pub03_gen_01",
+          "selections": [
+            "beh_789468f33f25",
+            "beh_b111050d85bb",
+            "beh_b073e5caed1a"
+          ],
+          "supported": true
+        }
+      ]
+    }
+  }
+}

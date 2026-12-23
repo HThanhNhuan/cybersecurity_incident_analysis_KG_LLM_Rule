@@ -1,0 +1,203 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "034a429d649d30a2a8829635dedbc94525499cb38ce8d536b3079419a5c2e888",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'Image' incompatible with 'process'."
+      },
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_2",
+        "reason": "Field 'CommandLine' incompatible with 'process'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Authoritative ATT&CK name mismatch for 'T1213.006': specification has 'Exfiltration Over Database: Database Dump', authoritative name is 'Databases'.",
+      "Unsupported log source category 'process': not grounded in detection context ['dns_query', 'registry_event', 'process_creation', 'network_connection', 'file_event', 'process_access'].",
+      "Claim support mismatch: selector 'sel_1' for process field 'Image' cites evidence ['2f5be6ef-0ef2-5e94-9db9-ea3243e282c6'] lacking process or command execution claim support.",
+      "Claim support mismatch: selector 'sel_2' for process field 'CommandLine' cites evidence ['2f5be6ef-0ef2-5e94-9db9-ea3243e282c6'] lacking process or command execution claim support."
+    ]
+  },
+  "attempted_repairs": [
+    {
+      "type": "CANONICALIZE_LOGSOURCE_ALIAS",
+      "target": "log_source.category",
+      "before": "process",
+      "after": "process_creation",
+      "basis": "deterministic Sigma logsource alias supported by required_log_sources"
+    },
+    {
+      "type": "REASSIGN_CITATION_LEXICAL",
+      "target": "sel_1",
+      "before": [
+        "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6"
+      ],
+      "after": [
+        "f45a7c8b-e668-53c7-addc-a36296ba94c5"
+      ],
+      "basis": "predicate value token present in evidence text (independent lexical check)"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [
+        "c2c35ea3-1109-582d-90e7-19bf88bc7cd9",
+        "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6"
+      ],
+      "after": [
+        "f45a7c8b-e668-53c7-addc-a36296ba94c5",
+        "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6",
+        "c2c35ea3-1109-582d-90e7-19bf88bc7cd9"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "rejected_repairs": [],
+  "rolled_back_repairs": [
+    {
+      "type": "REASSIGN_CITATION_LEXICAL",
+      "target": "sel_1",
+      "before": [
+        "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6"
+      ],
+      "after": [
+        "f45a7c8b-e668-53c7-addc-a36296ba94c5"
+      ],
+      "basis": "predicate value token present in evidence text (independent lexical check)"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [
+        "c2c35ea3-1109-582d-90e7-19bf88bc7cd9",
+        "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6"
+      ],
+      "after": [
+        "f45a7c8b-e668-53c7-addc-a36296ba94c5",
+        "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6",
+        "c2c35ea3-1109-582d-90e7-19bf88bc7cd9"
+      ],
+      "basis": "set union of component citations"
+    },
+    {
+      "type": "ROLLBACK_SEMANTIC_PRESERVATION_GUARD",
+      "target": "selection_conditions/filters/citations",
+      "basis": "partial predicate deletion, broadening, or lexical citation reassignment blocked"
+    }
+  ],
+  "repairs": [
+    {
+      "type": "CANONICALIZE_LOGSOURCE_ALIAS",
+      "target": "log_source.category",
+      "before": "process",
+      "after": "process_creation",
+      "basis": "deterministic Sigma logsource alias supported by required_log_sources"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "f61775edc2bd12d01b8de12dc60ee1bd46d2feff5b1645ede54684479117f433",
+    "c0_accepted": false,
+    "c0_status": "UNSUPPORTED",
+    "c0_violations": [
+      {
+        "code": "NO_ATOMIC_PREDICATE_SUPPORT",
+        "selection_id": "sel_1",
+        "reason": "No atomic 'Image equals powershell.exe' predicate in cited evidence."
+      },
+      {
+        "code": "NO_ATOMIC_PREDICATE_SUPPORT",
+        "selection_id": "sel_2",
+        "reason": "No atomic 'CommandLine contains -enc' predicate in cited evidence."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "Authoritative ATT&CK name mismatch for 'T1213.006': specification has 'Exfiltration Over Database: Database Dump', authoritative name is 'Databases'.",
+      "Claim support mismatch: selector 'sel_1' for process field 'Image' cites evidence ['2f5be6ef-0ef2-5e94-9db9-ea3243e282c6'] lacking process or command execution claim support.",
+      "Claim support mismatch: selector 'sel_2' for process field 'CommandLine' cites evidence ['2f5be6ef-0ef2-5e94-9db9-ea3243e282c6'] lacking process or command execution claim support."
+    ],
+    "incident_applicable": false
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TKT-8841",
+    "evidence_bundle_id": "a8ad67ec7b6232938f80ea379f886eb6",
+    "title": "Detect Suspicious PowerShell Execution with Encoded Commands",
+    "detection_objective": "Detect potential credential dumping or exfiltration via PowerShell executing encoded commands that may be used to dump database contents.",
+    "attack_techniques": [
+      {
+        "attack_id": "T1213.006",
+        "technique_name": "Exfiltration Over Database: Database Dump",
+        "subtechnique": true,
+        "parent_technique_id": "T1213",
+        "evidence_ids": [
+          "c2c35ea3-1109-582d-90e7-19bf88bc7cd9"
+        ],
+        "revoked": false,
+        "deprecated": false
+      }
+    ],
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "c2c35ea3-1109-582d-90e7-19bf88bc7cd9"
+      ]
+    },
+    "required_fields": [
+      "Image",
+      "CommandLine"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "Image",
+        "operator": "equals",
+        "value": "powershell.exe",
+        "evidence_ids": [
+          "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6"
+        ],
+        "rationale": "Identify executions of PowerShell, a common vector for credential dumping."
+      },
+      {
+        "selection_id": "sel_2",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-enc",
+        "evidence_ids": [
+          "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6"
+        ],
+        "rationale": "Detect encoded command lines, which are frequently used to conceal malicious payloads."
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1 and sel_2",
+    "rationale": "The rule is based on evidence of suspicious PowerShell execution with encoded command lines (2f5be6ef-0ef2-5e94-9db9-ea3243e282c6) and the presence of techniques for database dumping and credential access (c2c35ea3-1109-582d-90e7-19bf88bc7cd9).",
+    "evidence_ids": [
+      "c2c35ea3-1109-582d-90e7-19bf88bc7cd9",
+      "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.82,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May generate false positives for legitimate administrative PowerShell scripts that use encoded commands.",
+      "Does not detect credential dumping that occurs without PowerShell or encoded commands."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

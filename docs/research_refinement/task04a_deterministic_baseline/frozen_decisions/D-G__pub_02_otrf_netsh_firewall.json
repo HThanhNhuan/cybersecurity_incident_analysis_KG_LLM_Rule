@@ -1,0 +1,138 @@
+{
+  "config": "D-G",
+  "source_e2_config": "M3",
+  "case_id": "pub_02_otrf_netsh_firewall",
+  "case_role": "POSITIVE_CASE",
+  "logsource_category": "process_creation",
+  "decision_origin": "task04a_deterministic_v1",
+  "deterministic_selection_latency_s": 0.0,
+  "end_to_end_latency_s": 0.018319,
+  "decision": {
+    "abstain": false,
+    "identified_requirements": [],
+    "requirement_to_candidate_mappings": [],
+    "selected_aliases": [
+      "C10",
+      "C03"
+    ],
+    "predicate_groups": [
+      [
+        "C10",
+        "C03"
+      ]
+    ],
+    "global_required_claims": [
+      "C10",
+      "C03"
+    ],
+    "branch_local_required_claims": [],
+    "alternative_claim_groups": [],
+    "requirement_coverage_claims": [
+      {
+        "requirement_id": "REQ_01",
+        "candidate_aliases": [
+          "C10"
+        ]
+      },
+      {
+        "requirement_id": "REQ_02",
+        "candidate_aliases": [
+          "C03"
+        ]
+      }
+    ],
+    "unsupported_or_unresolved_requirements": [],
+    "reduced_scope_explicit": false,
+    "detection_objective": "Detect process_creation activity matching netsh.exe and advfirewall firewall.",
+    "evidence_utilization_and_graph_citations": {
+      "graph_evidence_aliases": [],
+      "reference_utilization_summary": "",
+      "graph_evidence_used": false
+    },
+    "abstention_or_partial_scope_reason": ""
+  },
+  "decision_json": "{\n  \"abstain\": false,\n  \"identified_requirements\": [],\n  \"requirement_to_candidate_mappings\": [],\n  \"selected_aliases\": [\n    \"C10\",\n    \"C03\"\n  ],\n  \"predicate_groups\": [\n    [\n      \"C10\",\n      \"C03\"\n    ]\n  ],\n  \"global_required_claims\": [\n    \"C10\",\n    \"C03\"\n  ],\n  \"branch_local_required_claims\": [],\n  \"alternative_claim_groups\": [],\n  \"requirement_coverage_claims\": [\n    {\n      \"requirement_id\": \"REQ_01\",\n      \"candidate_aliases\": [\n        \"C10\"\n      ]\n    },\n    {\n      \"requirement_id\": \"REQ_02\",\n      \"candidate_aliases\": [\n        \"C03\"\n      ]\n    }\n  ],\n  \"unsupported_or_unresolved_requirements\": [],\n  \"reduced_scope_explicit\": false,\n  \"detection_objective\": \"Detect process_creation activity matching netsh.exe and advfirewall firewall.\",\n  \"evidence_utilization_and_graph_citations\": {\n    \"graph_evidence_aliases\": [],\n    \"reference_utilization_summary\": \"\",\n    \"graph_evidence_used\": false\n  },\n  \"abstention_or_partial_scope_reason\": \"\"\n}",
+  "downstream_eval": {
+    "methodology_version": "task03j_e2_brgdg_v1",
+    "overall_status": "SUCCEEDED",
+    "terminal_outcome": "COMPILED_STRUCTURALLY_COVERED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_e2_brgdg_v1",
+      "c0_accepted": true,
+      "verified_structural_coverage": true,
+      "verified_evidence_support": true,
+      "original_incident_coverage": "EXTRACTED_HINTS_STRUCTURALLY_COVERED",
+      "generated_objective_consistency": "CONSISTENT",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_VERIFIED_COMPLETE",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01",
+        "REQ_02"
+      ],
+      "parent_path_only_requirement_ids": [],
+      "unresolved_model_requirement_ids": [],
+      "resolved_reference_ids": [],
+      "violations": [],
+      "scope_diagnostics": []
+    },
+    "final_spec_dict": {
+      "ticket_id": "pub_02_otrf_netsh_firewall",
+      "evidence_bundle_id": "task03je2_pub_02_otrf_netsh_firewall",
+      "title": "Netsh AdvFirewall Port Rule Modification",
+      "detection_objective": "Detect process_creation activity matching netsh.exe and advfirewall firewall.",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "can_847b99b275",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\netsh.exe",
+          "evidence_ids": [
+            "obs-pub02_gen_01",
+            "relationship--07442853-5df4-425b-98cb-be22df646b43"
+          ]
+        },
+        {
+          "selection_id": "can_4e532b74bb",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "advfirewall firewall",
+          "evidence_ids": [
+            "obs-pub02_gen_01",
+            "relationship--07442853-5df4-425b-98cb-be22df646b43"
+          ]
+        }
+      ],
+      "condition": "can_4e532b74bb and can_847b99b275",
+      "evidence_ids": [
+        "obs-pub02_gen_01",
+        "relationship--07442853-5df4-425b-98cb-be22df646b43"
+      ],
+      "validated_confidence": 1.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ],
+      "validation_status": "VERIFIED"
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [],
+    "generated_objective": "Detect process_creation activity matching netsh.exe and advfirewall firewall."
+  },
+  "frozen_yaml_path": "docs\\research_refinement\\task04a_deterministic_baseline\\frozen_decisions\\D-G__pub_02_otrf_netsh_firewall.yml",
+  "frozen_yaml_sha256": "10db678ebccf60593ec7535ca3452d8ba37ee2554e416005b329c9e6dbc10ac4"
+}

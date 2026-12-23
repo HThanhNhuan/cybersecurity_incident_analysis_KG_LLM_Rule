@@ -1,0 +1,169 @@
+{
+  "event_type": "FINAL_OUTCOME",
+  "campaign_id": "WP03_LOCAL_GPTOSS20B_PAIRED_M2_VS_M3_V1",
+  "campaign_manifest_sha256": "77492e6c2ac0be0f9e9413bbf62e41e231bbfce2cf4dd7b051d9b430da3bb6c8",
+  "local_request_id": "LOC-06-M2",
+  "source_planned_request_id": "REQ-R1-01-M2",
+  "case_id": "TICKET-LIVE-NET-001",
+  "arm": "M2",
+  "status": "VERIFICATION_REJECTED",
+  "done": true,
+  "done_reason": "stop",
+  "raw_detection_spec_candidate": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-LIVE-NET-001",
+    "evidence_bundle_id": "60e8a8d17dee61f5a702233c820ebe1a",
+    "title": "Detect Suspicious Outbound C2 Connection to 198.51.100.42:443",
+    "detection_objective": "Identify outbound command and control traffic to a specific malicious IP on standard HTTPS port",
+    "attack_techniques": [
+      {
+        "attack_id": "T1071.001",
+        "technique_name": "Command and Control: Web Protocols",
+        "subtechnique": true,
+        "parent_technique_id": "T1071",
+        "evidence_ids": [
+          "4cf697f1-1787-5da9-930e-006dd8c7c546",
+          "e8574d40-a070-5d27-a2b9-1f3956c1ccbf",
+          "a91de0a5-c06d-535b-be6d-bca44d47bdfd"
+        ],
+        "revoked": false,
+        "deprecated": false
+      }
+    ],
+    "log_source": {
+      "category": "network_traffic",
+      "product": null,
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "4cf697f1-1787-5da9-930e-006dd8c7c546"
+      ]
+    },
+    "required_fields": [
+      "destination_ip",
+      "destination_port"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "destination_ip",
+        "operator": "equals",
+        "value": "198.51.100.42",
+        "evidence_ids": [
+          "4cf697f1-1787-5da9-930e-006dd8c7c546"
+        ],
+        "rationale": "Matches the malicious IP observed in the ticket"
+      },
+      {
+        "selection_id": "sel_2",
+        "field": "destination_port",
+        "operator": "equals",
+        "value": 443,
+        "evidence_ids": [
+          "850021ee-995f-553b-ba1f-f9743381e122"
+        ],
+        "rationale": "Standard HTTPS port often used for obfuscated C2 traffic"
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1 and sel_2",
+    "rationale": "An outbound connection to the malicious IP 198.51.100.42 on port 443 matches known C2 behaviors and aligns with evidence describing initial C2 connections, web\u2011protocol based C2, and non\u2011standard port usage.",
+    "evidence_ids": [
+      "4cf697f1-1787-5da9-930e-006dd8c7c546",
+      "e8574d40-a070-5d27-a2b9-1f3956c1ccbf",
+      "a91de0a5-c06d-535b-be6d-bca44d47bdfd",
+      "850021ee-995f-553b-ba1f-f9743381e122"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.8,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May not detect C2 traffic that uses encrypted TLS streams or non\u2011standard ports to evade detection"
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "verification_result": {
+    "identity_binding_ok": true,
+    "gate_passed": false,
+    "compiler_invoked": false,
+    "c0_verification": {
+      "contract_version": "a55_c0_v1",
+      "accepted": false,
+      "verified": false,
+      "status": "INCOMPATIBLE_SCHEMA",
+      "violations": [
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_1",
+          "reason": "Field 'destination_ip' incompatible with 'network_traffic'."
+        },
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_2",
+          "reason": "Field 'destination_port' incompatible with 'network_traffic'."
+        }
+      ],
+      "verified_selections": [],
+      "selection_results": [
+        {
+          "selection_id": "sel_1",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'destination_ip' incompatible with 'network_traffic'."
+        },
+        {
+          "selection_id": "sel_2",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'destination_port' incompatible with 'network_traffic'."
+        }
+      ],
+      "filter_results": [],
+      "condition_validation": {
+        "valid": true,
+        "error": null
+      },
+      "incident_applicable": false
+    },
+    "spec_validator": {
+      "status": "NEEDS_REVISION",
+      "messages": [
+        "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+        "Unsupported ATT&CK technique ID 'T1071.001': not grounded in ticket or evidence bundle.",
+        "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+      ],
+      "validated_confidence": 0.4
+    },
+    "sigma_compilation": null
+  },
+  "verified_system_output": null,
+  "compiler_invoked": false,
+  "replay_effectiveness": "NOT_EVALUATED",
+  "telemetry": {
+    "http_status": 200,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "runner": "llamacpp",
+    "observed_context_allocation": 16384,
+    "observed_vram_allocation": 0,
+    "done": true,
+    "done_reason": "stop",
+    "prompt_tokens": 3216,
+    "generated_tokens": 3276,
+    "load_duration_ns": 4055500,
+    "prompt_evaluation_duration_ns": 63178087000,
+    "generation_duration_ns": 353989978000,
+    "total_duration_ns": 417260182800,
+    "generation_tokens_per_second": 9.2545,
+    "wall_clock_seconds": 417.279,
+    "effective_decoding_config": {
+      "num_gpu": 0,
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "temperature": "NOT_AVAILABLE",
+      "reasoning_effort": "NOT_AVAILABLE"
+    }
+  },
+  "timestamp_utc": "2026-12-05T11:42:44.675565+00:00"
+}

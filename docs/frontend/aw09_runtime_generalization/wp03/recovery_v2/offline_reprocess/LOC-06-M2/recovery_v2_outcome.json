@@ -1,0 +1,172 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "35d492233c803cc29596081efe1a4c11910247a5b922fb203ad8821514e9899b",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'destination_ip' incompatible with 'network_traffic'."
+      },
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_2",
+        "reason": "Field 'destination_port' incompatible with 'network_traffic'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Unsupported ATT&CK technique ID 'T1071.001': not grounded in ticket or evidence bundle.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "repairs": [
+    {
+      "type": "CANONICALIZE_LOGSOURCE_ALIAS",
+      "target": "log_source.category",
+      "before": "network_traffic",
+      "after": "network_connection",
+      "basis": "deterministic Sigma logsource alias map"
+    },
+    {
+      "type": "CANONICALIZE_FIELD_ALIAS",
+      "target": "sel_1",
+      "before": "destination_ip",
+      "after": "DestinationIp",
+      "basis": "semantically equivalent Sigma field in category 'network_connection'"
+    },
+    {
+      "type": "CANONICALIZE_FIELD_ALIAS",
+      "target": "sel_2",
+      "before": "destination_port",
+      "after": "DestinationPort",
+      "basis": "semantically equivalent Sigma field in category 'network_connection'"
+    },
+    {
+      "type": "CANONICALIZE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "destination_ip",
+        "destination_port"
+      ],
+      "after": [
+        "DestinationIp",
+        "DestinationPort"
+      ],
+      "basis": "canonical Sigma fields for 'network_connection'"
+    },
+    {
+      "type": "DROP_UNKNOWN_FIELD_COMPONENT",
+      "target": "sel_1",
+      "before": "DestinationIp equals 198.51.100.42",
+      "after": null,
+      "basis": "field not in authoritative required_fields",
+      "condition_before": "sel_1 and sel_2",
+      "condition_after": "sel_2",
+      "weakens_detection": true
+    },
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "DestinationIp",
+        "DestinationPort"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "DROP_UNGROUNDED_ATTACK_TECHNIQUE",
+      "target": "attack_techniques",
+      "before": [
+        "T1071.001"
+      ],
+      "after": [],
+      "basis": "attack_id not in authoritative grounding"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [
+        "4cf697f1-1787-5da9-930e-006dd8c7c546",
+        "e8574d40-a070-5d27-a2b9-1f3956c1ccbf",
+        "a91de0a5-c06d-535b-be6d-bca44d47bdfd",
+        "850021ee-995f-553b-ba1f-f9743381e122"
+      ],
+      "after": [
+        "850021ee-995f-553b-ba1f-f9743381e122",
+        "4cf697f1-1787-5da9-930e-006dd8c7c546"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "0921fec74f2d08efa0b75b7c8b32ff20b25b9346261a51279095552d156914be",
+    "c0_accepted": false,
+    "c0_status": "UNSUPPORTED",
+    "c0_violations": [
+      {
+        "code": "NO_ATOMIC_PREDICATE_SUPPORT",
+        "selection_id": "sel_2",
+        "reason": "No atomic 'DestinationPort equals 443' predicate in cited evidence."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+    ]
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-LIVE-NET-001",
+    "evidence_bundle_id": "60e8a8d17dee61f5a702233c820ebe1a",
+    "title": "Detect Suspicious Outbound C2 Connection to 198.51.100.42:443",
+    "detection_objective": "Identify outbound command and control traffic to a specific malicious IP on standard HTTPS port",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "network_connection",
+      "product": null,
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "4cf697f1-1787-5da9-930e-006dd8c7c546"
+      ]
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_2",
+        "field": "DestinationPort",
+        "operator": "equals",
+        "value": 443,
+        "evidence_ids": [
+          "850021ee-995f-553b-ba1f-f9743381e122"
+        ],
+        "rationale": "Standard HTTPS port often used for obfuscated C2 traffic"
+      }
+    ],
+    "filters": [],
+    "condition": "sel_2",
+    "rationale": "An outbound connection to the malicious IP 198.51.100.42 on port 443 matches known C2 behaviors and aligns with evidence describing initial C2 connections, web\u2011protocol based C2, and non\u2011standard port usage.",
+    "evidence_ids": [
+      "850021ee-995f-553b-ba1f-f9743381e122",
+      "4cf697f1-1787-5da9-930e-006dd8c7c546"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.8,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May not detect C2 traffic that uses encrypted TLS streams or non\u2011standard ports to evade detection"
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

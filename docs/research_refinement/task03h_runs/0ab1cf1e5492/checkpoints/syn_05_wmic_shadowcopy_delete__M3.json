@@ -1,0 +1,348 @@
+{
+  "manifest_sha256": "0ab1cf1e54923ef200153a0164b784d162475fd4b68ed33067ae36db8b55375f",
+  "case_id": "syn_05_wmic_shadowcopy_delete",
+  "config": "M3",
+  "task03h_action": "OFFLINE_NORMALIZATION_RECOVERY",
+  "source_category": "OFFLINE_NORMALIZATION_RECOVERY",
+  "feedback_sha256": "NONE",
+  "revision_request_sha256": "NONE",
+  "revised_response_sha256": "NONE",
+  "result": {
+    "methodology_version": "task03h_recovery_v1",
+    "overall_status": "SUCCEEDED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "objective_screening_status": "CONSISTENT",
+    "normalization_events": [
+      {
+        "original_claim": "CommandLine contains 'Shadowcopy Delete'",
+        "raw_value": "'Shadowcopy Delete'",
+        "normalized_value": "Shadowcopy Delete",
+        "field": "commandline",
+        "operator": "contains",
+        "semantics_preserved": true
+      },
+      {
+        "original_claim": "Image endswith '\\\\WMIC.exe'",
+        "raw_value": "'\\\\WMIC.exe'",
+        "normalized_value": "\\WMIC.exe",
+        "field": "image",
+        "operator": "endswith",
+        "semantics_preserved": true
+      }
+    ],
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "CANONICALIZED_AND_REVALIDATED",
+    "validator_status": "VERIFIED",
+    "compilation_status": "COMPILED",
+    "pysigma_status": "VALID",
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_22bd6cdbe954",
+        "observation_id": "obs-syn05_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "Shadowcopy Delete",
+        "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_27816d6c1b44",
+        "observation_id": "obs-syn05_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\WMIC.exe",
+        "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "BOTH"
+      },
+      {
+        "candidate_id": "beh_0a2026df6cb8",
+        "observation_id": "obs-syn05_gen_02",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "Shadowcopy Delete",
+        "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_4b32df856d66",
+        "observation_id": "obs-syn05_gen_02",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\WMIC.exe",
+        "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "BOTH"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_selected_details": [],
+      "graph_supported_compiled_count": 0,
+      "graph_supported_compiled_details": []
+    },
+    "sigma_yaml": "title: WMIC Shadow Copy Deletion\nid: 6a6ffde5-9717-524e-800c-a6527d8ffbea\nstatus: experimental\ndescription: Detect execution of WMIC.exe with a command that deletes volume shadow\n  copies.\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  can_5410889cca:\n    CommandLine|contains: Shadowcopy Delete\n  can_83297f9030:\n    Image|endswith: \\WMIC.exe\n  can_a4ca569ca9:\n    Image|endswith: \\WMIC.exe\n  can_d9938cf275:\n    CommandLine|contains: Shadowcopy Delete\n  condition: (can_83297f9030 and can_d9938cf275) or (can_5410889cca and can_a4ca569ca9)\nlevel: informational\n",
+    "final_spec_dict": {
+      "ticket_id": "syn_05_wmic_shadowcopy_delete",
+      "evidence_bundle_id": "task03h_syn_05_wmic_shadowcopy_delete",
+      "title": "WMIC Shadow Copy Deletion",
+      "detection_objective": "Detect execution of WMIC.exe with a command that deletes volume shadow copies.",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "can_d9938cf275",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "Shadowcopy Delete",
+          "evidence_ids": [
+            "obs-syn05_gen_01",
+            "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9"
+          ]
+        },
+        {
+          "selection_id": "can_83297f9030",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\WMIC.exe",
+          "evidence_ids": [
+            "obs-syn05_gen_01",
+            "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9"
+          ]
+        },
+        {
+          "selection_id": "can_5410889cca",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "Shadowcopy Delete",
+          "evidence_ids": [
+            "obs-syn05_gen_02",
+            "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9"
+          ]
+        },
+        {
+          "selection_id": "can_a4ca569ca9",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\WMIC.exe",
+          "evidence_ids": [
+            "obs-syn05_gen_02",
+            "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9"
+          ]
+        }
+      ],
+      "condition": "(can_83297f9030 and can_d9938cf275) or (can_5410889cca and can_a4ca569ca9)",
+      "evidence_ids": [
+        "obs-syn05_gen_01",
+        "obs-syn05_gen_02",
+        "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9"
+      ],
+      "validated_confidence": 1.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ],
+      "validation_status": "VERIFIED"
+    },
+    "errors": [],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "WMIC.exe",
+            "/nointeractive"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "WMIC.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "WMIC.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "original_incident_objective": "Inert synthetic scenario: wmic.exe deleting Volume Shadow Copies.",
+    "generated_objective": "Detect execution of WMIC.exe with a command that deletes volume shadow copies.",
+    "c0_result": {
+      "c0_version": "task03g_recovery_v1",
+      "atomic_support": true,
+      "branch_support": true,
+      "incident_applicable": true,
+      "c0_accepted": true,
+      "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+      "c0_violations": [],
+      "branch_traces": [
+        {
+          "branch_index": 0,
+          "observed_ref": "obs-syn05_gen_01",
+          "selections": [
+            "beh_22bd6cdbe954",
+            "beh_27816d6c1b44"
+          ],
+          "supported": true
+        },
+        {
+          "branch_index": 1,
+          "observed_ref": "obs-syn05_gen_02",
+          "selections": [
+            "beh_0a2026df6cb8",
+            "beh_4b32df856d66"
+          ],
+          "supported": true
+        }
+      ]
+    },
+    "replay": {
+      "sied_v1_metrics": {
+        "total_events": 5,
+        "evaluated_events": 4,
+        "evaluation_coverage": 0.8,
+        "status_counts": {
+          "ERROR": 0,
+          "INDETERMINATE": 1,
+          "MATCH": 2,
+          "NO_MATCH": 2,
+          "SKIPPED": 0
+        },
+        "ground_truth_counts": {
+          "ATTACK": 2,
+          "BENIGN": 2,
+          "UNKNOWN": 1
+        },
+        "confusion_matrix": {
+          "tp": 2,
+          "fp": 0,
+          "tn": 2,
+          "fn": 0
+        },
+        "metrics": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "false_positive_rate": 0.0,
+          "specificity": 1.0,
+          "accuracy": 1.0,
+          "support_attack": 2,
+          "support_benign": 2,
+          "evaluated_event_count": 4,
+          "skipped_event_count": 1,
+          "errored_event_count": 0,
+          "unknown_label_count": 1
+        },
+        "accounting": {
+          "skipped_events": 0,
+          "indeterminate_events": 1,
+          "errored_events": 0,
+          "unknown_label_events": 1,
+          "determinate_unknown_events": 0
+        },
+        "evaluation_scope": "SPECIFICATION_LEVEL_CONTROLLED_REPLAY",
+        "exact_repeat_recall": "1/1",
+        "unseen_variant_recall": "1/1"
+      },
+      "sied_v1_traces": [
+        {
+          "event_id": "SYN05_EVAL_01",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_d9938cf275",
+            "can_83297f9030",
+            "can_5410889cca",
+            "can_a4ca569ca9"
+          ],
+          "ground_truth_label": "attack"
+        },
+        {
+          "event_id": "SYN05_EVAL_02",
+          "status": "MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_d9938cf275",
+            "can_83297f9030",
+            "can_5410889cca",
+            "can_a4ca569ca9"
+          ],
+          "ground_truth_label": "attack"
+        },
+        {
+          "event_id": "SYN05_EVAL_03",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [
+            "can_83297f9030",
+            "can_a4ca569ca9"
+          ],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "SYN05_EVAL_04",
+          "status": "NO_MATCH",
+          "reason": "CONDITION_EVALUATED",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "benign"
+        },
+        {
+          "event_id": "SYN05_EVAL_05",
+          "status": "INDETERMINATE",
+          "reason": "INSUFFICIENT_TELEMETRY",
+          "missing_fields": [
+            "CommandLine"
+          ],
+          "matched_selections": [
+            "can_83297f9030",
+            "can_a4ca569ca9"
+          ],
+          "ground_truth_label": "unknown"
+        }
+      ],
+      "benign_robustness_metrics": null,
+      "benign_robustness_traces": []
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "rule_id": "7483f79b-58bf-55aa-9326-b278000d43d9",
+  "rule_hash": "7f94fc652d91a65d9a70997c87d6898950c057b8e46c30526f4e96f6838ee394",
+  "source_sigma_path": "C:\\CT502H\\thesis-cti\\outputs\\rule_generation\\examples\\case_01_powershell_encoded\\sigma_rule.yml",
+  "backend_name": "splunk",
+  "backend_package": "pysigma-backend-splunk",
+  "backend_version": "2.1.0",
+  "processing_pipeline": "sysmon",
+  "conversion_status": "PASS",
+  "generated_query": "EventID=1 Image=\"*powershell.exe\" CommandLine=\"*-enc*\"",
+  "generated_query_sha256": "fa8476483952195549490154253c93945d50656529359cc28a24324d6adc14b9",
+  "conversion_errors": [],
+  "conversion_warnings": [],
+  "semantic_predicate_mappings": [
+    {
+      "selection_id": "sel_cmd",
+      "source_field": "CommandLine",
+      "modifier": "contains",
+      "source_value": "-enc",
+      "target_query_fragment": "CommandLine=\"*-enc*\"",
+      "status": "PROVEN",
+      "notes": "Exact containment wildcard match in SPL"
+    },
+    {
+      "selection_id": "sel_image",
+      "source_field": "Image",
+      "modifier": "endswith",
+      "source_value": "powershell.exe",
+      "target_query_fragment": "Image=\"*powershell.exe\"",
+      "status": "PROVEN",
+      "notes": "Exact suffix wildcard match in SPL"
+    }
+  ],
+  "translated_at": "2026-10-18T03:25:03.845155+00:00"
+}

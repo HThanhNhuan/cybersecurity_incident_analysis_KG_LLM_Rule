@@ -1,0 +1,137 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "3aab4877a8caa0b3be65ef1f61e853b13a7fcf51dc2e8b6d37131b17be40fa8b",
+    "c0_accepted": false,
+    "c0_status": "UNSUPPORTED",
+    "c0_violations": [
+      {
+        "code": "NO_ATOMIC_PREDICATE_SUPPORT",
+        "selection_id": "sel_1",
+        "reason": "No atomic 'CommandLine contains schtasks.exe' predicate in cited evidence."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "Top-level evidence_ids inconsistency: does not match union of constituent citations (extra in top-level not cited in any component: ['1e2acb63-c67e-5419-91d7-156acfce819a']).",
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source.",
+      "Claim support mismatch: selector 'sel_1' for process field 'CommandLine' cites evidence ['451a3fa4-13c6-5d40-838c-126f4f98d9e3'] lacking process or command execution claim support."
+    ]
+  },
+  "attempted_repairs": [
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "CommandLine"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [
+        "1e2acb63-c67e-5419-91d7-156acfce819a",
+        "451a3fa4-13c6-5d40-838c-126f4f98d9e3"
+      ],
+      "after": [
+        "451a3fa4-13c6-5d40-838c-126f4f98d9e3"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "rejected_repairs": [],
+  "rolled_back_repairs": [],
+  "repairs": [
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "CommandLine"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [
+        "1e2acb63-c67e-5419-91d7-156acfce819a",
+        "451a3fa4-13c6-5d40-838c-126f4f98d9e3"
+      ],
+      "after": [
+        "451a3fa4-13c6-5d40-838c-126f4f98d9e3"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "post_revision": {
+    "draft_sha256": "e41b996cb6fe5b0ef2c27ebb6ceca901163af30ed0ddf048f0fdb637bbc7321b",
+    "c0_accepted": false,
+    "c0_status": "UNSUPPORTED",
+    "c0_violations": [
+      {
+        "code": "NO_ATOMIC_PREDICATE_SUPPORT",
+        "selection_id": "sel_1",
+        "reason": "No atomic 'CommandLine contains schtasks.exe' predicate in cited evidence."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source.",
+      "Claim support mismatch: selector 'sel_1' for process field 'CommandLine' cites evidence ['451a3fa4-13c6-5d40-838c-126f4f98d9e3'] lacking process or command execution claim support."
+    ],
+    "incident_applicable": false
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-ST2-002",
+    "evidence_bundle_id": "0f5bdccf074eb3b3fa17ca72595a1174",
+    "title": "Detect Suspicious Scheduled Task Creation via schtasks.exe",
+    "detection_objective": "Detect potential adversary persistence via creation of scheduled tasks using schtasks.exe",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "451a3fa4-13c6-5d40-838c-126f4f98d9e3"
+      ]
+    },
+    "required_fields": [],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "schtasks.exe",
+        "evidence_ids": [
+          "451a3fa4-13c6-5d40-838c-126f4f98d9e3"
+        ],
+        "rationale": "Detects invocation of schtasks.exe which is used to create scheduled tasks"
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1",
+    "rationale": "Adversaries often use schtasks.exe to create scheduled tasks for persistence. Evidence 451a3fa4 demonstrates detection of schtasks.exe usage, and evidence 1e2acb63 establishes the mapping to the Scheduled Task technique. Monitoring process creation events for schtasks.exe calls allows early detection of such activity.",
+    "evidence_ids": [
+      "451a3fa4-13c6-5d40-838c-126f4f98d9e3"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.85,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "Detection may miss scheduled tasks created via PowerShell, WMI, or API calls; legitimate schtasks usage may trigger false positives."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

@@ -1,0 +1,51 @@
+{
+  "manifest_sha256": "e944ef14ed95d5ad160bedc54444bbaa3ec0d194d227cfe9314616328dc71127",
+  "methodology_version": "task03j_e2_brgdg_v1",
+  "request_sha256": "c3e37d00356fea33ebb43e1165e0666d761c942e1182afabeae783e86305f7d3",
+  "alias_map_sha256": "6dddaa3f8d03c88e28abf44e500d78063b2b662062732b6269ae1b32c5a50a7c",
+  "origin_key": "pub_08_splunk_rundll32_temp_dll__M2_B",
+  "batch_id": "batch_03",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "runtime_config": {
+    "provider": "ollama_local",
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "tags_endpoint": "http://127.0.0.1:11434/api/tags",
+    "model": "gpt-oss:20b",
+    "pinned_model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "temperature": 0.0,
+    "num_gpu": 0,
+    "num_ctx": 16384,
+    "num_predict": 6144,
+    "http_timeout_seconds": 1800.0,
+    "retries": 0,
+    "fallback": false,
+    "automatic_repair": false
+  },
+  "transport_status": "OK",
+  "inference_latency_seconds": 208.625,
+  "prompt_eval_count": 3958,
+  "eval_count": 1034,
+  "done_reason": "stop",
+  "error": null,
+  "content": "{\"abstain\":false,\"abstention_or_partial_scope_reason\":\"\",\"alternative_claim_groups\":[],\"branch_local_required_claims\":[],\"detection_objective\":\"Detect rundll32.exe processes that load DLLs via command line\",\"evidence_utilization_and_graph_citations\":{\"graph_evidence_aliases\":[],\"graph_evidence_used\":false,\"reference_utilization_summary\":\"References R01, R02, and R08 support detection of rundll32.exe usage.\"},\"global_required_claims\":[\"C01\",\"C02\"],\"identified_requirements\":[{\"modality\":\"GLOBAL_REQUIRED\",\"requirement_id\":\"REQ_01\",\"role\":\"ACTOR\",\"source_span\":\"rundll32.exe\",\"observed_refs\":[\"obs-pub08_gen_01\"],\"reference_ids\":[\"R01\"]},{\"modality\":\"GLOBAL_REQUIRED\",\"requirement_id\":\"REQ_02\",\"role\":\"TARGET\",\"source_span\":\".dll\",\"observed_refs\":[\"obs-pub08_gen_01\"],\"reference_ids\":[\"R01\"]}],\"predicate_groups\":[[\"C01\",\"C02\"]],\"reduced_scope_explicit\":false,\"requirement_coverage_claims\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C02\"]},{\"requirement_id\":\"REQ_02\",\"candidate_aliases\":[\"C01\"]}],\"requirement_to_candidate_mappings\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C02\"],\"mapping_rationale\":\"C02 matches rundll32.exe image requirement\"},{\"requirement_id\":\"REQ_02\",\"candidate_aliases\":[\"C01\"],\"mapping_rationale\":\"C01 matches .dll commandline requirement\"}],\"selected_aliases\":[\"C01\",\"C02\"],\"unsupported_or_unresolved_requirements\":[]}",
+  "response_content_sha256": "741218451da819b8647f680abc3107e80a5201078662b3cd7d90d555349d8729",
+  "raw_response": {
+    "model": "gpt-oss:20b",
+    "created_at": "2026-12-08T04:00:36.0149058Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"abstain\":false,\"abstention_or_partial_scope_reason\":\"\",\"alternative_claim_groups\":[],\"branch_local_required_claims\":[],\"detection_objective\":\"Detect rundll32.exe processes that load DLLs via command line\",\"evidence_utilization_and_graph_citations\":{\"graph_evidence_aliases\":[],\"graph_evidence_used\":false,\"reference_utilization_summary\":\"References R01, R02, and R08 support detection of rundll32.exe usage.\"},\"global_required_claims\":[\"C01\",\"C02\"],\"identified_requirements\":[{\"modality\":\"GLOBAL_REQUIRED\",\"requirement_id\":\"REQ_01\",\"role\":\"ACTOR\",\"source_span\":\"rundll32.exe\",\"observed_refs\":[\"obs-pub08_gen_01\"],\"reference_ids\":[\"R01\"]},{\"modality\":\"GLOBAL_REQUIRED\",\"requirement_id\":\"REQ_02\",\"role\":\"TARGET\",\"source_span\":\".dll\",\"observed_refs\":[\"obs-pub08_gen_01\"],\"reference_ids\":[\"R01\"]}],\"predicate_groups\":[[\"C01\",\"C02\"]],\"reduced_scope_explicit\":false,\"requirement_coverage_claims\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C02\"]},{\"requirement_id\":\"REQ_02\",\"candidate_aliases\":[\"C01\"]}],\"requirement_to_candidate_mappings\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C02\"],\"mapping_rationale\":\"C02 matches rundll32.exe image requirement\"},{\"requirement_id\":\"REQ_02\",\"candidate_aliases\":[\"C01\"],\"mapping_rationale\":\"C01 matches .dll commandline requirement\"}],\"selected_aliases\":[\"C01\",\"C02\"],\"unsupported_or_unresolved_requirements\":[]}",
+      "thinking": "We need to produce JSON with all required fields. We have candidate aliases C01 and C02. Requirements REQ_01 and REQ_02. Both supported. No unsupported. Reduced scope? The rule will detect rundll32.exe with .dll in commandline. That matches the incident. It's not reduced scope. So reduced_scope_explicit false. detection_objective: \"Detect rundll32.exe processes that load DLLs via command line\". evidence_utilization_and_graph_citations: graph_evidence_aliases empty, reference_utilization_summary: we can mention references R01, R02 etc. graph_evidence_used false. abstain false. Provide mapping. predicate_groups: we need DNF branches. Since same observation, we can have one branch with both C01 and C02. global_required_claims: both C01 and C02. branch_local_required_claims empty. alternative_claim_groups empty. requirement_coverage_claims: map REQ_01 to C02, REQ_02 to C01. unsupported_or_unresolved_requirements empty. abstention_or_partial_scope_reason empty. selected_aliases: [\"C01\",\"C02\"]. Provide identified_requirements list: each requirement with details. Use source_span from ticket? The source_text_span from deterministic hints: \"rundll32.exe\" and \".dll\". observed_refs: [\"obs-pub08_gen_01\"]. reference_ids: use R01? Actually requirement has reference_ids? The schema says \"reference_ids\" list. We can include R01 for REQ_01 and R01 for REQ_02? But we have multiple references. We can include R01 for both. But maybe include all relevant references? The requirement is supported by many references. We can include R01, R02, R08 maybe. But keep simple: include R01. Provide role, modality. For REQ_01 role ACTOR, modality GLOBAL_REQUIRED. For REQ_02 role TARGET, modality GLOBAL_REQUIRED. Provide source_span from ticket? The source_span is the exact span from the incident ticket. The ticket description: \"Observed rundll32.exe loading tmp12345.dll from AppData\\\\Local\\\\Temp.\" So source_span could be \"rundll32.exe\" and \".dll\". But we need exact spans. Use \"rundll32.exe\" and \".dll\". Provide observed_refs: [\"obs-pub08_gen_01\"]. reference_ids: [\"R01\"].\n\nRequirement_to_candidate_mappings: list mapping each requirement to candidate_aliases. For REQ_01 -> [\"C02\"], REQ_02 -> [\"C01\"].\n\nselected_aliases: [\"C01\",\"C02\"].\n\npredicate_groups: [[\"C01\",\"C02\"]].\n\nglobal_required_claims: [\"C01\",\"C02\"].\n\nbranch_local_required_claims empty.\n\nalternative_claim_groups empty.\n\nrequirement_coverage_claims: same mapping.\n\nunsupported_or_unresolved_requirements empty.\n\nreduced_scope_explicit false.\n\ndetection_objective string.\n\nevidence_utilization_and_graph_citations: graph_evidence_aliases empty, reference_utilization_summary: \"References R01, R02, R08 support detection of rundll32.exe usage.\" graph_evidence_used false.\n\nabstention_or_partial_scope_reason empty.\n\nLet's craft JSON."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 208559313100,
+    "load_duration": 20045100,
+    "prompt_eval_count": 3958,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 85992979000,
+    "eval_count": 1034,
+    "eval_duration": 122092490000
+  }
+}

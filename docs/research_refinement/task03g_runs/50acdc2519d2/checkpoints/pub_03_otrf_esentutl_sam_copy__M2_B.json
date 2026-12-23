@@ -1,0 +1,383 @@
+{
+  "manifest_sha256": "50acdc2519d2e20f057d692b70d6aade1555ba0e2d2d77390fc1217b20f7ac50",
+  "case_id": "pub_03_otrf_esentutl_sam_copy",
+  "config": "M2_B",
+  "request_sha256": "81974b691242f2ab0c3d51c580481a47bf654132d4f1432e281fb6291f258a7d",
+  "canonical_registry_sha256": "b555f11ec575709d7492cbb38824cd402dc6cafa7e858d985e36ab8aecfea98c",
+  "alias_map_sha256": "7ea02bdf738a523cd7df3b593430098332ba552a8786773bdab3b520771f0925",
+  "response_sha256": "0af2c33f4be496dc174eae83ce87e438408e18c5bbc86bc3ea0a75aac0e51b3e",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "overall_status": "SUCCEEDED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "objective_screening_status": "CONSISTENT",
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "CANONICALIZED_AND_REVALIDATED",
+    "validator_status": "VERIFIED",
+    "compilation_status": "COMPILED",
+    "pysigma_status": "VALID",
+    "orig_predicate_count": 3,
+    "orig_branch_count": 1,
+    "canonical_predicate_count": 3,
+    "canonical_branch_count": 1,
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_789468f33f25",
+        "observation_id": "obs-pub03_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/d",
+        "reference_knowledge_id": "relationship--7e26e90e-79b1-45ab-94dd-ea7b35cffbf8",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_b111050d85bb",
+        "observation_id": "obs-pub03_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "/y",
+        "reference_knowledge_id": "relationship--7e26e90e-79b1-45ab-94dd-ea7b35cffbf8",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_b073e5caed1a",
+        "observation_id": "obs-pub03_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\esentutl.exe",
+        "reference_knowledge_id": "relationship--4faa4943-e54e-420d-a391-350ef629e766",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_selected_details": [],
+      "graph_supported_compiled_count": 0,
+      "graph_supported_compiled_details": []
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "sigma_yaml": "title: Esentutl VSS SAM Hive Copy\nid: 0bd023e7-e6d1-545b-a0ec-e9be1c327e64\nstatus: experimental\ndescription: Detect execution of esentutl.exe with arguments that copy the SAM registry\n  hive from a VSS shadow copy to a local destination.\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  can_2a7e6f425f:\n    CommandLine|contains: /d\n  can_55a1c466b8:\n    Image|endswith: \\esentutl.exe\n  can_bb2acf2a42:\n    CommandLine|contains: /y\n  condition: can_2a7e6f425f and can_55a1c466b8 and can_bb2acf2a42\nlevel: informational\n",
+    "final_spec_dict": {
+      "ticket_id": "pub_03_otrf_esentutl_sam_copy",
+      "evidence_bundle_id": "task03g_pub_03_otrf_esentutl_sam_copy",
+      "title": "Esentutl VSS SAM Hive Copy",
+      "detection_objective": "Detect execution of esentutl.exe with arguments that copy the SAM registry hive from a VSS shadow copy to a local destination.",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "can_2a7e6f425f",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/d",
+          "evidence_ids": [
+            "obs-pub03_gen_01",
+            "relationship--7e26e90e-79b1-45ab-94dd-ea7b35cffbf8"
+          ]
+        },
+        {
+          "selection_id": "can_bb2acf2a42",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/y",
+          "evidence_ids": [
+            "obs-pub03_gen_01",
+            "relationship--7e26e90e-79b1-45ab-94dd-ea7b35cffbf8"
+          ]
+        },
+        {
+          "selection_id": "can_55a1c466b8",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\esentutl.exe",
+          "evidence_ids": [
+            "obs-pub03_gen_01",
+            "relationship--4faa4943-e54e-420d-a391-350ef629e766"
+          ]
+        }
+      ],
+      "condition": "can_2a7e6f425f and can_55a1c466b8 and can_bb2acf2a42",
+      "evidence_ids": [
+        "obs-pub03_gen_01",
+        "relationship--4faa4943-e54e-420d-a391-350ef629e766",
+        "relationship--7e26e90e-79b1-45ab-94dd-ea7b35cffbf8"
+      ],
+      "validated_confidence": 1.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ],
+      "validation_status": "VERIFIED"
+    },
+    "errors": [],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "esentutl.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "esentutl.exe"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "NO_TECHNICAL_TOKENS",
+          "present_tokens_screened": [],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "original_incident_objective": "Observed esentutl.exe copying SAM hive from VSS shadow copy.",
+    "generated_objective": "Detect execution of esentutl.exe with arguments that copy the SAM registry hive from a VSS shadow copy to a local destination.",
+    "c0_result": {
+      "c0_version": "task03g_recovery_v1",
+      "atomic_support": true,
+      "branch_support": true,
+      "incident_applicable": true,
+      "c0_accepted": true,
+      "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+      "c0_violations": [],
+      "branch_traces": [
+        {
+          "branch_index": 0,
+          "observed_ref": "obs-pub03_gen_01",
+          "selections": [
+            "beh_789468f33f25",
+            "beh_b111050d85bb",
+            "beh_b073e5caed1a"
+          ],
+          "supported": true
+        }
+      ]
+    },
+    "canonicalization": {
+      "status": "CANONICALIZED_AND_REVALIDATED",
+      "c0_original": {
+        "c0_version": "task03g_recovery_v1",
+        "atomic_support": true,
+        "branch_support": true,
+        "incident_applicable": true,
+        "c0_accepted": true,
+        "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+        "c0_violations": [],
+        "branch_traces": [
+          {
+            "branch_index": 0,
+            "observed_ref": "obs-pub03_gen_01",
+            "selections": [
+              "beh_789468f33f25",
+              "beh_b111050d85bb",
+              "beh_b073e5caed1a"
+            ],
+            "supported": true
+          }
+        ]
+      },
+      "c0_post": {
+        "c0_version": "task03g_recovery_v1",
+        "atomic_support": true,
+        "branch_support": true,
+        "incident_applicable": true,
+        "c0_accepted": true,
+        "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+        "c0_violations": [],
+        "branch_traces": [
+          {
+            "branch_index": 0,
+            "observed_ref": "obs-pub03_gen_01",
+            "selections": [
+              "can_2a7e6f425f",
+              "can_55a1c466b8",
+              "can_bb2acf2a42"
+            ],
+            "supported": true
+          }
+        ]
+      },
+      "validator_messages": [],
+      "original_predicate_count": 3,
+      "canonical_predicate_count": 3,
+      "original_branch_count": 1,
+      "canonical_branch_count": 1,
+      "predicate_provenance_map": {
+        "can_2a7e6f425f": {
+          "canonical_key": [
+            "process_creation",
+            "commandline",
+            "contains",
+            "/d",
+            "obs-pub03_gen_01"
+          ],
+          "original_selection_ids": [
+            "beh_789468f33f25"
+          ],
+          "original_evidence_ids": [
+            "obs-pub03_gen_01",
+            "relationship--7e26e90e-79b1-45ab-94dd-ea7b35cffbf8"
+          ]
+        },
+        "can_bb2acf2a42": {
+          "canonical_key": [
+            "process_creation",
+            "commandline",
+            "contains",
+            "/y",
+            "obs-pub03_gen_01"
+          ],
+          "original_selection_ids": [
+            "beh_b111050d85bb"
+          ],
+          "original_evidence_ids": [
+            "obs-pub03_gen_01",
+            "relationship--7e26e90e-79b1-45ab-94dd-ea7b35cffbf8"
+          ]
+        },
+        "can_55a1c466b8": {
+          "canonical_key": [
+            "process_creation",
+            "image",
+            "endswith",
+            "\\esentutl.exe",
+            "obs-pub03_gen_01"
+          ],
+          "original_selection_ids": [
+            "beh_b073e5caed1a"
+          ],
+          "original_evidence_ids": [
+            "obs-pub03_gen_01",
+            "relationship--4faa4943-e54e-420d-a391-350ef629e766"
+          ]
+        }
+      },
+      "branch_provenance_map": [
+        {
+          "canonical_branch_index": 0,
+          "canonical_selections": [
+            "can_2a7e6f425f",
+            "can_55a1c466b8",
+            "can_bb2acf2a42"
+          ],
+          "original_branch_witnesses": [
+            {
+              "original_branch_index": 0,
+              "original_selections": [
+                "beh_789468f33f25",
+                "beh_b111050d85bb",
+                "beh_b073e5caed1a"
+              ],
+              "observed_ref": "obs-pub03_gen_01"
+            }
+          ]
+        }
+      ],
+      "equivalence_verified": true,
+      "revalidated": true
+    },
+    "replay": {
+      "sied_v1_metrics": {
+        "total_events": 2,
+        "evaluated_events": 0,
+        "evaluation_coverage": 0.0,
+        "status_counts": {
+          "ERROR": 0,
+          "INDETERMINATE": 0,
+          "MATCH": 0,
+          "NO_MATCH": 0,
+          "SKIPPED": 2
+        },
+        "ground_truth_counts": {
+          "ATTACK": 0,
+          "BENIGN": 0,
+          "UNKNOWN": 2
+        },
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "metrics": {
+          "precision": null,
+          "recall": null,
+          "f1_score": null,
+          "false_positive_rate": null,
+          "specificity": null,
+          "accuracy": null,
+          "support_attack": 0,
+          "support_benign": 0,
+          "evaluated_event_count": 0,
+          "skipped_event_count": 2,
+          "errored_event_count": 0,
+          "unknown_label_count": 2
+        },
+        "accounting": {
+          "skipped_events": 2,
+          "indeterminate_events": 0,
+          "errored_events": 0,
+          "unknown_label_events": 2,
+          "determinate_unknown_events": 0
+        },
+        "evaluation_scope": "SPECIFICATION_LEVEL_CONTROLLED_REPLAY",
+        "exact_repeat_recall": "N/A",
+        "unseen_variant_recall": "N/A"
+      },
+      "sied_v1_traces": [
+        {
+          "event_id": "PUB03_EVAL_01",
+          "status": "SKIPPED",
+          "reason": "LOGSOURCE_INCOMPATIBLE",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "unknown"
+        },
+        {
+          "event_id": "PUB03_EVAL_02",
+          "status": "SKIPPED",
+          "reason": "LOGSOURCE_INCOMPATIBLE",
+          "missing_fields": [],
+          "matched_selections": [],
+          "ground_truth_label": "unknown"
+        }
+      ],
+      "benign_robustness_metrics": null,
+      "benign_robustness_traces": []
+    }
+  }
+}

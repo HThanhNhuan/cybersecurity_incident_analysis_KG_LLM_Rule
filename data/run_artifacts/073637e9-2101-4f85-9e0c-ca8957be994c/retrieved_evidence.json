@@ -1,0 +1,76 @@
+{
+  "observed_records": [
+    {
+      "evidence_id": "OBS-TKT-TKT-FINAL04C-SMOKE-001",
+      "normalized_fields": {
+        "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "CommandLine": "powershell.exe -EncodedCommand SQBFAFgA"
+      },
+      "raw_text": "Platform: windows\nLogsource: process_creation\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nCommandLine: powershell.exe -EncodedCommand SQBFAFgA",
+      "logsource_category": "process_creation",
+      "origin": "ST1_RAW_TELEMETRY"
+    }
+  ],
+  "reference_records": [
+    {
+      "evidence_id": "17b40ce1-c289-57b8-aeff-e7caf1090b2e",
+      "record_kind": "cti_reference",
+      "canonical_text": "Suspicious use of scripting parameters or registry edits to hide process windows (e.g., powershell.exe -WindowStyle Hidden, or registry modifications pushing window positions off screen). Defender vie",
+      "origin": "FLAT"
+    },
+    {
+      "evidence_id": "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+      "record_kind": "cti_reference",
+      "canonical_text": "Detects the execution of scripting or command interpreters (e.g., powershell.exe, cmd.exe, wscript.exe) outside expected administrative time windows or from abnormal user contexts, often followed by e",
+      "origin": "FLAT"
+    },
+    {
+      "evidence_id": "112171c3-76e6-523c-a544-986c28b45f0d",
+      "record_kind": "cti_reference",
+      "canonical_text": "A trusted/signed developer utility (parent) is executed in a non-developer context and (a) spawns suspicious children (e.g., powershell.exe, cmd.exe, rundll32.exe, regsvr32.exe, wscript.exe), (b) load",
+      "origin": "FLAT"
+    },
+    {
+      "evidence_id": "91448f00-5dd2-5e13-984e-af8ffed6f781",
+      "record_kind": "cti_reference",
+      "canonical_text": "Unusual processes (e.g., powershell.exe, wscript.exe, mshta.exe) posting data to webhook endpoints (Discord, Slack, webhook.site) using HTTP POST/PUT requests. Defender perspective: suspicious process",
+      "origin": "FLAT"
+    },
+    {
+      "evidence_id": "093af78a-7a9a-5a60-af4f-6552bf09f7a3",
+      "record_kind": "cti_reference",
+      "canonical_text": "Correlate suspicious file transfers over SMB or Admin$ shares with process creation events (e.g., cmd.exe, powershell.exe, certutil.exe) that do not align with normal administrative behavior. Detect r",
+      "origin": "FLAT"
+    },
+    {
+      "evidence_id": "c41d9df4-4d7a-59d8-b326-0032e88a1b7e",
+      "record_kind": "cti_reference",
+      "canonical_text": "Detects execution of image viewers or PowerShell scripts accessing or decoding files with mismatched MIME headers or embedded script-like byte patterns; often correlated with suspicious parent-child p",
+      "origin": "FLAT"
+    },
+    {
+      "evidence_id": "0a5c4772-00a4-5d95-9dbf-27e2c002b67a",
+      "record_kind": "cti_reference",
+      "canonical_text": "Unexpected file creation in web directories followed by web server processes (e.g., w3wp.exe) spawning command shells or script interpreters (e.g., cmd.exe, powershell.exe)",
+      "origin": "FLAT"
+    },
+    {
+      "evidence_id": "b63d6735-d1f0-55de-b1c5-114b4be46366",
+      "record_kind": "cti_reference",
+      "canonical_text": "Adversaries may abuse PowerShell commands and scripts for execution. PowerShell is a powerful interactive command-line interface and scripting environment included in the Windows operating system.(Cit",
+      "origin": "FLAT"
+    },
+    {
+      "evidence_id": "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+      "record_kind": "cti_reference",
+      "canonical_text": "An adversary leverages built-in tools such as certutil.exe, powershell.exe, or copy.exe to decode, reassemble, or extract hidden malicious content from obfuscated containers or encoded formats. The de",
+      "origin": "FLAT"
+    },
+    {
+      "evidence_id": "a5ea9a96-bbe9-5ecb-a2b7-bb127b0a5d1e",
+      "record_kind": "cti_reference",
+      "canonical_text": "",
+      "origin": "FLAT"
+    }
+  ]
+}

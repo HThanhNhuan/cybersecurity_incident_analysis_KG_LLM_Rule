@@ -1,0 +1,641 @@
+{
+  "mock_only_notice": "Executed strictly offline with injected _FakeOpenAIClient; zero real network calls or credentials.",
+  "e2e_provider_calls": [
+    {
+      "model": "openai/gpt-oss-20b",
+      "max_completion_tokens": 8192,
+      "messages_count": 2,
+      "response_format": {
+        "type": "json_object"
+      }
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "max_completion_tokens": 8192,
+      "messages_count": 2,
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  ],
+  "e2e_summary": {
+    "campaign_id": "WP03_B_PAIRED_M2_VS_M3",
+    "campaign_manifest_sha256": "57109bb8ced46ddae88a97c6fcde41c8bca7976c2010142305cdfc5fa53675e2",
+    "manifest_file_bytes_sha256": "3722a98cd9affd75939e402484ed38493ab4cc4cde46a5a091e106b08cc82a9c",
+    "mode": "live",
+    "total_authorized_cap": 2,
+    "previously_reserved_attempts": 0,
+    "dispatched_this_session": 2,
+    "total_reserved_attempts": 2,
+    "remaining_authorized_budget": 0,
+    "uncertain_interrupted_skipped": [],
+    "stop_condition": null,
+    "records_written_this_session": 2,
+    "ledger_path": "C:\\Users\\Legion\\AppData\\Local\\Temp\\tmpskb5_mi0\\e2e_state\\campaign_ledger.jsonl",
+    "output_dir": "C:\\Users\\Legion\\AppData\\Local\\Temp\\tmpskb5_mi0\\e2e_out",
+    "lock_acquired_before_ledger_read": true
+  },
+  "e2e_wal_events": [
+    {
+      "attempt_index": 1,
+      "authorization_fingerprint": "676ea3cd92657f53d9c3765fb46f2f98832522cd81d79efe67369c3aa71f2f35",
+      "campaign_id": "WP03_B_PAIRED_M2_VS_M3",
+      "campaign_manifest_sha256": "57109bb8ced46ddae88a97c6fcde41c8bca7976c2010142305cdfc5fa53675e2",
+      "canonical_request_sha256": "24ebf89c0da30894b5352a0a47acae91715f054bc426eeb11b3a4c2ba45534dc",
+      "event_type": "DISPATCH_RESERVED",
+      "mode": "live",
+      "planned_request_id": "REQ-R1-02-M3",
+      "reservation_status": "RESERVED",
+      "timestamp_utc": "2026-12-05T06:43:44.509709+00:00"
+    },
+    {
+      "authorization_fingerprint": "676ea3cd92657f53d9c3765fb46f2f98832522cd81d79efe67369c3aa71f2f35",
+      "campaign_id": "WP03_B_PAIRED_M2_VS_M3",
+      "campaign_manifest_sha256": "57109bb8ced46ddae88a97c6fcde41c8bca7976c2010142305cdfc5fa53675e2",
+      "canonical_request_sha256": "24ebf89c0da30894b5352a0a47acae91715f054bc426eeb11b3a4c2ba45534dc",
+      "event_type": "RAW_RESPONSE_CAPTURED",
+      "mode": "live",
+      "planned_request_id": "REQ-R1-02-M3",
+      "raw_capture": {
+        "capture_scope": "PROVIDER_MESSAGE_CONTENT_AND_SDK_METADATA",
+        "finish_reason": "stop",
+        "http_status": null,
+        "latency_ms": 0.18560001626610756,
+        "provider_request_id": "chatcmpl-mock-001",
+        "raw_content": "{\"title\": \"Controlled Valid Mocked Draft\", \"detection_objective\": \"Detect credential file access for T1213.006\", \"attack_techniques\": [{\"attack_id\": \"T1213.006\", \"technique_name\": \"Databases\", \"subtechnique\": true, \"parent_technique_id\": \"T1213\", \"evidence_ids\": [\"2f5be6ef-0ef2-5e94-9db9-ea3243e282c6\"], \"revoked\": false, \"deprecated\": false}], \"log_source\": {\"category\": \"process_creation\", \"product\": \"windows\", \"service\": null, \"dataset\": null, \"source_evidence_ids\": [\"2f5be6ef-0ef2-5e94-9db9-ea3243e282c6\"]}, \"required_fields\": [\"CommandLine\"], \"selection_conditions\": [{\"selection_id\": \"sel_0\", \"field\": \"CommandLine\", \"operator\": \"contains\", \"value\": \".env\", \"evidence_ids\": [\"2f5be6ef-0ef2-5e94-9db9-ea3243e282c6\"], \"rationale\": \"Grounded in Analytic 0856 evidence\"}], \"filters\": [], \"condition\": \"sel_0\", \"rationale\": \"Controlled valid mocked proposal.\", \"evidence_ids\": [\"2f5be6ef-0ef2-5e94-9db9-ea3243e282c6\"], \"model_confidence\": 0.75, \"limitations\": []}",
+        "response_id": "chatcmpl-mock-001",
+        "runtime_model": "openai/gpt-oss-20b",
+        "usage": {
+          "completion_tokens": 45,
+          "prompt_tokens": 120,
+          "total_tokens": 165
+        }
+      },
+      "timestamp_utc": "2026-12-05T06:43:45.052925+00:00"
+    },
+    {
+      "arm": "M3",
+      "authorization_fingerprint": "676ea3cd92657f53d9c3765fb46f2f98832522cd81d79efe67369c3aa71f2f35",
+      "campaign_id": "WP03_B_PAIRED_M2_VS_M3",
+      "campaign_manifest_sha256": "57109bb8ced46ddae88a97c6fcde41c8bca7976c2010142305cdfc5fa53675e2",
+      "canonical_request_sha256": "24ebf89c0da30894b5352a0a47acae91715f054bc426eeb11b3a4c2ba45534dc",
+      "case_id": "TKT-8841",
+      "compiler_invoked": false,
+      "dispatched_to_llm": true,
+      "event_type": "FINAL_OUTCOME",
+      "finish_reason": "stop",
+      "latency_ms": 543,
+      "mode": "live",
+      "planned_request_id": "REQ-R1-02-M3",
+      "raw_detection_spec_candidate": {
+        "attack_techniques": [
+          {
+            "attack_id": "T1213.006",
+            "deprecated": false,
+            "evidence_ids": [
+              "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6"
+            ],
+            "parent_technique_id": "T1213",
+            "revoked": false,
+            "subtechnique": true,
+            "technique_name": "Databases"
+          }
+        ],
+        "condition": "sel_0",
+        "confidence": 0.0,
+        "detection_objective": "Detect credential file access for T1213.006",
+        "evidence_bundle_id": "631a96e375ef7b16b913de63231b4704",
+        "evidence_ids": [
+          "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6"
+        ],
+        "filters": [],
+        "generated_at": null,
+        "limitations": [],
+        "log_source": {
+          "category": "process_creation",
+          "dataset": null,
+          "product": "windows",
+          "service": null,
+          "source_evidence_ids": [
+            "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6"
+          ]
+        },
+        "model_confidence": 0.75,
+        "rationale": "Controlled valid mocked proposal.",
+        "required_fields": [
+          "CommandLine"
+        ],
+        "selection_conditions": [
+          {
+            "evidence_ids": [
+              "2f5be6ef-0ef2-5e94-9db9-ea3243e282c6"
+            ],
+            "field": "CommandLine",
+            "operator": "contains",
+            "rationale": "Grounded in Analytic 0856 evidence",
+            "selection_id": "sel_0",
+            "value": ".env"
+          }
+        ],
+        "spec_version": "1.0",
+        "ticket_id": "TKT-8841",
+        "title": "Controlled Valid Mocked Draft",
+        "validated_confidence": 0.0,
+        "validation_messages": [],
+        "validation_status": "DRAFT"
+      },
+      "raw_provider_response": "{\"title\": \"Controlled Valid Mocked Draft\", \"detection_objective\": \"Detect credential file access for T1213.006\", \"attack_techniques\": [{\"attack_id\": \"T1213.006\", \"technique_name\": \"Databases\", \"subtechnique\": true, \"parent_technique_id\": \"T1213\", \"evidence_ids\": [\"2f5be6ef-0ef2-5e94-9db9-ea3243e282c6\"], \"revoked\": false, \"deprecated\": false}], \"log_source\": {\"category\": \"process_creation\", \"product\": \"windows\", \"service\": null, \"dataset\": null, \"source_evidence_ids\": [\"2f5be6ef-0ef2-5e94-9db9-ea3243e282c6\"]}, \"required_fields\": [\"CommandLine\"], \"selection_conditions\": [{\"selection_id\": \"sel_0\", \"field\": \"CommandLine\", \"operator\": \"contains\", \"value\": \".env\", \"evidence_ids\": [\"2f5be6ef-0ef2-5e94-9db9-ea3243e282c6\"], \"rationale\": \"Grounded in Analytic 0856 evidence\"}], \"filters\": [], \"condition\": \"sel_0\", \"rationale\": \"Controlled valid mocked proposal.\", \"evidence_ids\": [\"2f5be6ef-0ef2-5e94-9db9-ea3243e282c6\"], \"model_confidence\": 0.75, \"limitations\": []}",
+      "replay_effectiveness": "NOT_EVALUATED",
+      "status": "VERIFICATION_REJECTED",
+      "timestamp_utc": "2026-12-05T06:43:45.056748+00:00",
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 120,
+        "total_tokens": 165
+      },
+      "verification_result": {
+        "c0_verification": {
+          "accepted": false,
+          "condition_validation": {
+            "error": null,
+            "valid": true
+          },
+          "contract_version": "a55_c0_v1",
+          "filter_results": [],
+          "incident_applicable": false,
+          "selection_results": [
+            {
+              "reason": "UNGROUNDED_PROPOSED_PREDICATE_IN_CITED_EVIDENCE",
+              "selection_id": "sel_0",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "status": "UNSUPPORTED",
+          "verified": false,
+          "verified_selections": [],
+          "violations": [
+            {
+              "code": "NO_ATOMIC_PREDICATE_SUPPORT",
+              "reason": "No atomic 'CommandLine contains .env' predicate in cited evidence.",
+              "selection_id": "sel_0"
+            }
+          ]
+        },
+        "compiler_invoked": false,
+        "gate_passed": false,
+        "identity_binding_ok": true,
+        "sigma_compilation": null,
+        "spec_validator": {
+          "messages": [
+            "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+            "Absence of authoritative log-source context in evidence bundle prevents verification of log source.",
+            "Claim support mismatch: selector 'sel_0' for process field 'CommandLine' cites evidence ['2f5be6ef-0ef2-5e94-9db9-ea3243e282c6'] lacking process or command execution claim support."
+          ],
+          "status": "NEEDS_REVISION",
+          "validated_confidence": 0.4
+        }
+      },
+      "verified_system_output": null
+    },
+    {
+      "attempt_index": 2,
+      "authorization_fingerprint": "676ea3cd92657f53d9c3765fb46f2f98832522cd81d79efe67369c3aa71f2f35",
+      "campaign_id": "WP03_B_PAIRED_M2_VS_M3",
+      "campaign_manifest_sha256": "57109bb8ced46ddae88a97c6fcde41c8bca7976c2010142305cdfc5fa53675e2",
+      "canonical_request_sha256": "f73960b6d4964387ab6161b439bef28f46586a73816d5733c4e43402d29834d9",
+      "event_type": "DISPATCH_RESERVED",
+      "mode": "live",
+      "planned_request_id": "REQ-R1-02-M2",
+      "reservation_status": "RESERVED",
+      "timestamp_utc": "2026-12-05T06:43:45.089726+00:00"
+    },
+    {
+      "authorization_fingerprint": "676ea3cd92657f53d9c3765fb46f2f98832522cd81d79efe67369c3aa71f2f35",
+      "campaign_id": "WP03_B_PAIRED_M2_VS_M3",
+      "campaign_manifest_sha256": "57109bb8ced46ddae88a97c6fcde41c8bca7976c2010142305cdfc5fa53675e2",
+      "canonical_request_sha256": "f73960b6d4964387ab6161b439bef28f46586a73816d5733c4e43402d29834d9",
+      "event_type": "RAW_RESPONSE_CAPTURED",
+      "mode": "live",
+      "planned_request_id": "REQ-R1-02-M2",
+      "raw_capture": {
+        "capture_scope": "PROVIDER_MESSAGE_CONTENT_AND_SDK_METADATA",
+        "finish_reason": "stop",
+        "http_status": null,
+        "latency_ms": 0.16569998115301132,
+        "provider_request_id": "chatcmpl-mock-001",
+        "raw_content": "{\"title\": \"Controlled Rejected Mocked Draft\", \"detection_objective\": \"Ungrounded technique T9999\", \"attack_techniques\": [{\"attack_id\": \"T9999\", \"technique_name\": \"Fabricated\", \"subtechnique\": false, \"parent_technique_id\": null, \"evidence_ids\": [\"ungrounded-ev-id\"], \"revoked\": false, \"deprecated\": false}], \"log_source\": {\"category\": \"process_creation\", \"product\": \"windows\", \"service\": null, \"dataset\": null, \"source_evidence_ids\": [\"ungrounded-ev-id\"]}, \"required_fields\": [\"CommandLine\"], \"selection_conditions\": [{\"selection_id\": \"sel_0\", \"field\": \"CommandLine\", \"operator\": \"contains\", \"value\": \"bad\", \"evidence_ids\": [\"ungrounded-ev-id\"], \"rationale\": \"Ungrounded\"}], \"filters\": [], \"condition\": \"sel_0\", \"rationale\": \"Should be rejected by C0 + validator.\", \"evidence_ids\": [\"ungrounded-ev-id\"], \"model_confidence\": 0.9, \"limitations\": []}",
+        "response_id": "chatcmpl-mock-001",
+        "runtime_model": "openai/gpt-oss-20b",
+        "usage": {
+          "completion_tokens": 45,
+          "prompt_tokens": 120,
+          "total_tokens": 165
+        }
+      },
+      "timestamp_utc": "2026-12-05T06:43:45.095725+00:00"
+    },
+    {
+      "arm": "M2",
+      "authorization_fingerprint": "676ea3cd92657f53d9c3765fb46f2f98832522cd81d79efe67369c3aa71f2f35",
+      "campaign_id": "WP03_B_PAIRED_M2_VS_M3",
+      "campaign_manifest_sha256": "57109bb8ced46ddae88a97c6fcde41c8bca7976c2010142305cdfc5fa53675e2",
+      "canonical_request_sha256": "f73960b6d4964387ab6161b439bef28f46586a73816d5733c4e43402d29834d9",
+      "case_id": "TKT-8841",
+      "compiler_invoked": false,
+      "dispatched_to_llm": true,
+      "event_type": "FINAL_OUTCOME",
+      "finish_reason": "stop",
+      "latency_ms": 6,
+      "mode": "live",
+      "planned_request_id": "REQ-R1-02-M2",
+      "raw_detection_spec_candidate": {
+        "attack_techniques": [
+          {
+            "attack_id": "T9999",
+            "deprecated": false,
+            "evidence_ids": [
+              "ungrounded-ev-id"
+            ],
+            "parent_technique_id": null,
+            "revoked": false,
+            "subtechnique": false,
+            "technique_name": "Fabricated"
+          }
+        ],
+        "condition": "sel_0",
+        "confidence": 0.0,
+        "detection_objective": "Ungrounded technique T9999",
+        "evidence_bundle_id": "a8ad67ec7b6232938f80ea379f886eb6",
+        "evidence_ids": [
+          "ungrounded-ev-id"
+        ],
+        "filters": [],
+        "generated_at": null,
+        "limitations": [],
+        "log_source": {
+          "category": "process_creation",
+          "dataset": null,
+          "product": "windows",
+          "service": null,
+          "source_evidence_ids": [
+            "ungrounded-ev-id"
+          ]
+        },
+        "model_confidence": 0.9,
+        "rationale": "Should be rejected by C0 + validator.",
+        "required_fields": [
+          "CommandLine"
+        ],
+        "selection_conditions": [
+          {
+            "evidence_ids": [
+              "ungrounded-ev-id"
+            ],
+            "field": "CommandLine",
+            "operator": "contains",
+            "rationale": "Ungrounded",
+            "selection_id": "sel_0",
+            "value": "bad"
+          }
+        ],
+        "spec_version": "1.0",
+        "ticket_id": "TKT-8841",
+        "title": "Controlled Rejected Mocked Draft",
+        "validated_confidence": 0.0,
+        "validation_messages": [],
+        "validation_status": "DRAFT"
+      },
+      "raw_provider_response": "{\"title\": \"Controlled Rejected Mocked Draft\", \"detection_objective\": \"Ungrounded technique T9999\", \"attack_techniques\": [{\"attack_id\": \"T9999\", \"technique_name\": \"Fabricated\", \"subtechnique\": false, \"parent_technique_id\": null, \"evidence_ids\": [\"ungrounded-ev-id\"], \"revoked\": false, \"deprecated\": false}], \"log_source\": {\"category\": \"process_creation\", \"product\": \"windows\", \"service\": null, \"dataset\": null, \"source_evidence_ids\": [\"ungrounded-ev-id\"]}, \"required_fields\": [\"CommandLine\"], \"selection_conditions\": [{\"selection_id\": \"sel_0\", \"field\": \"CommandLine\", \"operator\": \"contains\", \"value\": \"bad\", \"evidence_ids\": [\"ungrounded-ev-id\"], \"rationale\": \"Ungrounded\"}], \"filters\": [], \"condition\": \"sel_0\", \"rationale\": \"Should be rejected by C0 + validator.\", \"evidence_ids\": [\"ungrounded-ev-id\"], \"model_confidence\": 0.9, \"limitations\": []}",
+      "replay_effectiveness": "NOT_EVALUATED",
+      "status": "VERIFICATION_REJECTED",
+      "timestamp_utc": "2026-12-05T06:43:45.097887+00:00",
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 120,
+        "total_tokens": 165
+      },
+      "verification_result": {
+        "c0_verification": {
+          "accepted": false,
+          "condition_validation": {
+            "error": null,
+            "valid": true
+          },
+          "contract_version": "a55_c0_v1",
+          "filter_results": [],
+          "incident_applicable": false,
+          "selection_results": [
+            {
+              "reason": "CITED_EVIDENCE_NOT_ADMITTED",
+              "selection_id": "sel_0",
+              "status": "UNSUPPORTED"
+            }
+          ],
+          "status": "UNSUPPORTED",
+          "verified": false,
+          "verified_selections": [],
+          "violations": [
+            {
+              "code": "CITED_EVIDENCE_NOT_ADMITTED",
+              "reason": "Cited evidence missing or not admitted.",
+              "selection_id": "sel_0"
+            }
+          ]
+        },
+        "compiler_invoked": false,
+        "gate_passed": false,
+        "identity_binding_ok": true,
+        "sigma_compilation": null,
+        "spec_validator": {
+          "messages": [
+            "Unknown evidence ID 'ungrounded-ev-id' cited in specification: not present in evidence bundle.",
+            "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+            "Unsupported ATT&CK technique ID 'T9999': not grounded in ticket or evidence bundle.",
+            "Absence of authoritative log-source context in evidence bundle prevents verification of log source.",
+            "Claim support mismatch: selector 'sel_0' for process field 'CommandLine' cites evidence ['ungrounded-ev-id'] lacking process or command execution claim support."
+          ],
+          "status": "REJECTED",
+          "validated_confidence": 0.0
+        }
+      },
+      "verified_system_output": null
+    }
+  ],
+  "controlled_valid_end_to_end": {
+    "provider_calls": [
+      {
+        "model": "openai/gpt-oss-20b",
+        "max_completion_tokens": 8192,
+        "messages_count": 2,
+        "response_format": {
+          "type": "json_object"
+        }
+      }
+    ],
+    "raw_capture": {
+      "capture_scope": "PROVIDER_MESSAGE_CONTENT_AND_SDK_METADATA",
+      "raw_content": "{\"title\": \"Controlled Valid Grounded Rule\", \"detection_objective\": \"Detect alpha.exe process creation\", \"attack_techniques\": [{\"attack_id\": \"T1059.001\", \"technique_name\": \"PowerShell\", \"subtechnique\": true, \"parent_technique_id\": \"T1059\", \"evidence_ids\": [\"ev-ctrl-2\"], \"revoked\": false, \"deprecated\": false}], \"log_source\": {\"category\": \"process_creation\", \"product\": \"windows\", \"service\": null, \"dataset\": null, \"source_evidence_ids\": [\"ev-ctrl-1\"]}, \"required_fields\": [\"Image\"], \"selection_conditions\": [{\"selection_id\": \"sel_0\", \"field\": \"Image\", \"operator\": \"equals\", \"value\": \"alpha.exe\", \"evidence_ids\": [\"ev-ctrl-1\"], \"rationale\": \"Grounded in ev-ctrl-1\"}], \"filters\": [], \"condition\": \"sel_0\", \"rationale\": \"Controlled valid end-to-end verification test.\", \"evidence_ids\": [\"ev-ctrl-1\", \"ev-ctrl-2\"], \"model_confidence\": 0.8, \"limitations\": []}",
+      "response_id": "chatcmpl-mock-001",
+      "provider_request_id": "chatcmpl-mock-001",
+      "runtime_model": "openai/gpt-oss-20b",
+      "http_status": null,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 120,
+        "completion_tokens": 45,
+        "total_tokens": 165
+      },
+      "latency_ms": 0.1167000737041235
+    },
+    "verification_and_compilation": {
+      "status": "VERIFIED_AND_COMPILED",
+      "raw_detection_spec_candidate": {
+        "spec_version": "1.0",
+        "ticket_id": "WP03-CTRL-VALID-01",
+        "evidence_bundle_id": "b61decf959cd0a315265d3a938ddafb5",
+        "title": "Controlled Valid Grounded Rule",
+        "detection_objective": "Detect alpha.exe process creation",
+        "attack_techniques": [
+          {
+            "attack_id": "T1059.001",
+            "technique_name": "PowerShell",
+            "subtechnique": true,
+            "parent_technique_id": "T1059",
+            "evidence_ids": [
+              "ev-ctrl-2"
+            ],
+            "revoked": false,
+            "deprecated": false
+          }
+        ],
+        "log_source": {
+          "category": "process_creation",
+          "product": "windows",
+          "service": null,
+          "dataset": null,
+          "source_evidence_ids": [
+            "ev-ctrl-1"
+          ]
+        },
+        "required_fields": [
+          "Image"
+        ],
+        "selection_conditions": [
+          {
+            "selection_id": "sel_0",
+            "field": "Image",
+            "operator": "equals",
+            "value": "alpha.exe",
+            "evidence_ids": [
+              "ev-ctrl-1"
+            ],
+            "rationale": "Grounded in ev-ctrl-1"
+          }
+        ],
+        "filters": [],
+        "condition": "sel_0",
+        "rationale": "Controlled valid end-to-end verification test.",
+        "evidence_ids": [
+          "ev-ctrl-1",
+          "ev-ctrl-2"
+        ],
+        "confidence": 0.0,
+        "model_confidence": 0.8,
+        "validated_confidence": 0.0,
+        "limitations": [],
+        "validation_status": "DRAFT",
+        "validation_messages": [],
+        "generated_at": null
+      },
+      "verification_result": {
+        "identity_binding_ok": true,
+        "gate_passed": true,
+        "compiler_invoked": true,
+        "c0_verification": {
+          "contract_version": "a55_c0_v1",
+          "accepted": true,
+          "verified": true,
+          "status": "SUPPORTED",
+          "violations": [],
+          "verified_selections": [
+            {
+              "selection_id": "sel_0",
+              "status": "SUPPORTED",
+              "incident_applicable": true,
+              "reason": "Verified against atomic source predicate and Sigma schema."
+            }
+          ],
+          "selection_results": [
+            {
+              "selection_id": "sel_0",
+              "status": "SUPPORTED",
+              "incident_applicable": true,
+              "reason": "Verified against atomic source predicate and Sigma schema."
+            }
+          ],
+          "filter_results": [],
+          "condition_validation": {
+            "valid": true,
+            "error": null
+          },
+          "incident_applicable": true
+        },
+        "spec_validator": {
+          "status": "VERIFIED",
+          "messages": [],
+          "validated_confidence": 1.0
+        },
+        "sigma_compilation": {
+          "compilation_status": "COMPILED",
+          "spec_hash": "8295367a02db76a709bbe3e2577d36ffd47338b619fb11974d5ec935b2719bdd",
+          "rule_hash": "10ad54e446ad48ee48b2c194911bb6bc2d2ac098fda1a86d95f2602f297e25e8",
+          "yaml_content": "title: Controlled Valid Grounded Rule\nid: d3fda632-f3fc-531c-a75b-b77b7c1926e2\nstatus: experimental\ndescription: Detect alpha.exe process creation\nreferences:\n  - https://attack.mitre.org/techniques/T1059/001/\nauthor: CTI-Detection-Engineering-Pipeline\ntags:\n  - attack.t1059\n  - attack.t1059.001\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  sel_0:\n    Image: alpha.exe\n  condition: sel_0\nlevel: informational\n",
+          "issues": [],
+          "schema_validation_status": "PASS",
+          "schema_issues": [],
+          "pysigma_available": true,
+          "pysigma_parse_status": "PASS",
+          "replay_status": "NOT_EVALUATED"
+        }
+      },
+      "verified_system_output": {
+        "identity_binding_ok": true,
+        "gate_passed": true,
+        "c0_verification": {
+          "contract_version": "a55_c0_v1",
+          "accepted": true,
+          "verified": true,
+          "status": "SUPPORTED",
+          "violations": [],
+          "verified_selections": [
+            {
+              "selection_id": "sel_0",
+              "status": "SUPPORTED",
+              "incident_applicable": true,
+              "reason": "Verified against atomic source predicate and Sigma schema."
+            }
+          ],
+          "selection_results": [
+            {
+              "selection_id": "sel_0",
+              "status": "SUPPORTED",
+              "incident_applicable": true,
+              "reason": "Verified against atomic source predicate and Sigma schema."
+            }
+          ],
+          "filter_results": [],
+          "condition_validation": {
+            "valid": true,
+            "error": null
+          },
+          "incident_applicable": true
+        },
+        "spec_validator": {
+          "status": "VERIFIED",
+          "messages": [],
+          "validated_confidence": 1.0
+        },
+        "sigma_compilation": {
+          "compilation_status": "COMPILED",
+          "spec_hash": "8295367a02db76a709bbe3e2577d36ffd47338b619fb11974d5ec935b2719bdd",
+          "rule_hash": "10ad54e446ad48ee48b2c194911bb6bc2d2ac098fda1a86d95f2602f297e25e8",
+          "yaml_content": "title: Controlled Valid Grounded Rule\nid: d3fda632-f3fc-531c-a75b-b77b7c1926e2\nstatus: experimental\ndescription: Detect alpha.exe process creation\nreferences:\n  - https://attack.mitre.org/techniques/T1059/001/\nauthor: CTI-Detection-Engineering-Pipeline\ntags:\n  - attack.t1059\n  - attack.t1059.001\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  sel_0:\n    Image: alpha.exe\n  condition: sel_0\nlevel: informational\n",
+          "issues": [],
+          "schema_validation_status": "PASS",
+          "schema_issues": [],
+          "pysigma_available": true,
+          "pysigma_parse_status": "PASS",
+          "replay_status": "NOT_EVALUATED"
+        },
+        "replay_effectiveness": "NOT_EVALUATED"
+      },
+      "compiler_invoked": true,
+      "replay_effectiveness": "NOT_EVALUATED"
+    }
+  },
+  "offline_reprocess_status": "VERIFICATION_REJECTED",
+  "offline_reprocess_compiler_invoked": false,
+  "malformed_summary": {
+    "campaign_id": "WP03_B_PAIRED_M2_VS_M3",
+    "campaign_manifest_sha256": "57109bb8ced46ddae88a97c6fcde41c8bca7976c2010142305cdfc5fa53675e2",
+    "manifest_file_bytes_sha256": "3722a98cd9affd75939e402484ed38493ab4cc4cde46a5a091e106b08cc82a9c",
+    "mode": "live",
+    "total_authorized_cap": 1,
+    "previously_reserved_attempts": 0,
+    "dispatched_this_session": 1,
+    "total_reserved_attempts": 1,
+    "remaining_authorized_budget": 0,
+    "uncertain_interrupted_skipped": [],
+    "stop_condition": null,
+    "records_written_this_session": 1,
+    "ledger_path": "C:\\Users\\Legion\\AppData\\Local\\Temp\\tmpskb5_mi0\\mal_state\\campaign_ledger.jsonl",
+    "output_dir": "C:\\Users\\Legion\\AppData\\Local\\Temp\\tmpskb5_mi0\\mal_out",
+    "lock_acquired_before_ledger_read": true
+  },
+  "malformed_wal_events": [
+    {
+      "attempt_index": 1,
+      "authorization_fingerprint": "30a46f56783fcf66a5739023ee8df1382b8608143e5fd29f05525301714e08a0",
+      "campaign_id": "WP03_B_PAIRED_M2_VS_M3",
+      "campaign_manifest_sha256": "57109bb8ced46ddae88a97c6fcde41c8bca7976c2010142305cdfc5fa53675e2",
+      "canonical_request_sha256": "24ebf89c0da30894b5352a0a47acae91715f054bc426eeb11b3a4c2ba45534dc",
+      "event_type": "DISPATCH_RESERVED",
+      "mode": "live",
+      "planned_request_id": "REQ-R1-02-M3",
+      "reservation_status": "RESERVED",
+      "timestamp_utc": "2026-12-05T06:43:46.132413+00:00"
+    },
+    {
+      "authorization_fingerprint": "30a46f56783fcf66a5739023ee8df1382b8608143e5fd29f05525301714e08a0",
+      "campaign_id": "WP03_B_PAIRED_M2_VS_M3",
+      "campaign_manifest_sha256": "57109bb8ced46ddae88a97c6fcde41c8bca7976c2010142305cdfc5fa53675e2",
+      "canonical_request_sha256": "24ebf89c0da30894b5352a0a47acae91715f054bc426eeb11b3a4c2ba45534dc",
+      "event_type": "RAW_RESPONSE_CAPTURED",
+      "mode": "live",
+      "planned_request_id": "REQ-R1-02-M3",
+      "raw_capture": {
+        "capture_scope": "PROVIDER_MESSAGE_CONTENT_AND_SDK_METADATA",
+        "finish_reason": "stop",
+        "http_status": null,
+        "latency_ms": 0.11940021067857742,
+        "provider_request_id": "chatcmpl-mock-001",
+        "raw_content": "{NOT_VALID_JSON",
+        "response_id": "chatcmpl-mock-001",
+        "runtime_model": "openai/gpt-oss-20b",
+        "usage": {
+          "completion_tokens": 45,
+          "prompt_tokens": 120,
+          "total_tokens": 165
+        }
+      },
+      "timestamp_utc": "2026-12-05T06:43:46.136920+00:00"
+    },
+    {
+      "arm": "M3",
+      "authorization_fingerprint": "30a46f56783fcf66a5739023ee8df1382b8608143e5fd29f05525301714e08a0",
+      "campaign_id": "WP03_B_PAIRED_M2_VS_M3",
+      "campaign_manifest_sha256": "57109bb8ced46ddae88a97c6fcde41c8bca7976c2010142305cdfc5fa53675e2",
+      "canonical_request_sha256": "24ebf89c0da30894b5352a0a47acae91715f054bc426eeb11b3a4c2ba45534dc",
+      "case_id": "TKT-8841",
+      "compiler_invoked": false,
+      "dispatched_to_llm": true,
+      "event_type": "FINAL_OUTCOME",
+      "finish_reason": "stop",
+      "latency_ms": 0.11940021067857742,
+      "mode": "live",
+      "planned_request_id": "REQ-R1-02-M3",
+      "raw_detection_spec_candidate": null,
+      "raw_provider_response": "{NOT_VALID_JSON",
+      "replay_effectiveness": "NOT_EVALUATED",
+      "status": "MALFORMED_RESPONSE",
+      "timestamp_utc": "2026-12-05T06:43:46.137933+00:00",
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 120,
+        "total_tokens": 165
+      },
+      "verification_result": null,
+      "verified_system_output": null
+    }
+  ]
+}

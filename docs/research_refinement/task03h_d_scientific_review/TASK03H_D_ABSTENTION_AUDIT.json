@@ -1,0 +1,347 @@
+{
+  "task": "TASK03H_D_ABSTENTION_AUDIT",
+  "entries": [
+    {
+      "cell": "syn_07_startup_folder_drop__M3",
+      "classification": "FALSE_ABSTENTION_CONTRADICTED_BY_REGISTRY",
+      "model_abstain_rationale": "Verification feedback indicates that branch 0 (C01) fails due to the unsatisfied requirement of pairing with an Image predicate in the same observation. Candidate C02 also fails because its required companion fields are absent. Without additional grounded predicates, no valid predicate group can be formed, so the correct action is to abstain.",
+      "model_limitations": "The current candidate registry does not provide an Image predicate for the first observation or the required companion fields for the second observation, preventing the construction of a valid detection rule that meets the same_observation_conjunction_required constraint.",
+      "registry_level_feasible": true,
+      "feasible_observation_ids": [
+        "obs-syn07_gen_02"
+      ],
+      "infeasible_observation_ids": [
+        "obs-syn07_gen_01"
+      ],
+      "constraint_poc_summary": {
+        "poc_version": "task03h_constraint_poc_v1",
+        "registry_level_feasible": true,
+        "feasible_observation_ids": [
+          "obs-syn07_gen_02"
+        ],
+        "infeasible_observation_ids": [
+          "obs-syn07_gen_01"
+        ],
+        "observation_groups": [
+          {
+            "observation_id": "obs-syn07_gen_01",
+            "candidate_aliases": [
+              "C01"
+            ],
+            "has_image_companion": false,
+            "has_command_or_target_companion": true,
+            "observation_branch_feasible": false,
+            "candidates": [
+              {
+                "alias": "C01",
+                "field": "TargetFilename",
+                "operator": "contains",
+                "value": "\\Start Menu\\Programs\\Startup\\",
+                "mandatory_companion_roles": [
+                  "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+                ],
+                "available_compatible_companions": [],
+                "unsatisfied_constraints": [
+                  "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+                ],
+                "branch_feasible_in_observation": false
+              }
+            ]
+          },
+          {
+            "observation_id": "obs-syn07_gen_02",
+            "candidate_aliases": [
+              "C02",
+              "C04",
+              "C03"
+            ],
+            "has_image_companion": true,
+            "has_command_or_target_companion": true,
+            "observation_branch_feasible": true,
+            "candidates": [
+              {
+                "alias": "C02",
+                "field": "Image",
+                "operator": "endswith",
+                "value": "\\powershell.exe",
+                "mandatory_companion_roles": [
+                  "MUST_PAIR_WITH_COMMAND_OR_TARGET_PREDICATE"
+                ],
+                "available_compatible_companions": [
+                  "C03",
+                  "C04"
+                ],
+                "unsatisfied_constraints": [],
+                "branch_feasible_in_observation": true
+              },
+              {
+                "alias": "C04",
+                "field": "TargetFilename",
+                "operator": "contains",
+                "value": "\\Start Menu\\Programs\\Startup\\",
+                "mandatory_companion_roles": [
+                  "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+                ],
+                "available_compatible_companions": [
+                  "C02"
+                ],
+                "unsatisfied_constraints": [],
+                "branch_feasible_in_observation": true
+              },
+              {
+                "alias": "C03",
+                "field": "TargetFilename",
+                "operator": "contains",
+                "value": ".bat",
+                "mandatory_companion_roles": [
+                  "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+                ],
+                "available_compatible_companions": [
+                  "C02"
+                ],
+                "unsatisfied_constraints": [],
+                "branch_feasible_in_observation": true
+              }
+            ]
+          }
+        ],
+        "cross_observation_rule": "Predicates from distinct observation_id groups cannot be conjoined in the same AND branch (CROSS_OBSERVATION_CONJUNCTION_UNSUPPORTED); each DNF branch must be observation-local.",
+        "note": "Structural constraint feasibility only; does not establish semantic correctness."
+      }
+    },
+    {
+      "cell": "pub_07_splunk_encoded_powershell__M2_A",
+      "classification": "FALSE_ABSTENTION_UNSUPPORTED_CASE_SENSITIVITY_ASSUMPTION",
+      "model_abstain_rationale": "The verification feedback identifies the unresolved objective claim `-Exec`. The available candidates C01, C02, and C03 use lower\u2011case values (`-enc`, `-exec`, `exec bypass`) and therefore do not satisfy the case\u2011sensitive requirement. Since no grounded candidate matches the exact string `-Exec`, the objective cannot be met, and the system must abstain.",
+      "model_limitations": "The detection objective includes a case\u2011sensitive flag `-Exec` that cannot be matched by any grounded candidate in the registry. Without a suitable predicate, the objective cannot be satisfied, leading to abstention.",
+      "registry_level_feasible": true,
+      "feasible_observation_ids": [
+        "obs-pub07_gen_01"
+      ],
+      "infeasible_observation_ids": [],
+      "constraint_poc_summary": {
+        "poc_version": "task03h_constraint_poc_v1",
+        "registry_level_feasible": true,
+        "feasible_observation_ids": [
+          "obs-pub07_gen_01"
+        ],
+        "infeasible_observation_ids": [],
+        "observation_groups": [
+          {
+            "observation_id": "obs-pub07_gen_01",
+            "candidate_aliases": [
+              "C04",
+              "C01",
+              "C02",
+              "C03"
+            ],
+            "has_image_companion": true,
+            "has_command_or_target_companion": true,
+            "observation_branch_feasible": true,
+            "candidates": [
+              {
+                "alias": "C04",
+                "field": "Image",
+                "operator": "endswith",
+                "value": "\\powershell.exe",
+                "mandatory_companion_roles": [
+                  "MUST_PAIR_WITH_COMMAND_OR_TARGET_PREDICATE"
+                ],
+                "available_compatible_companions": [
+                  "C01",
+                  "C02",
+                  "C03"
+                ],
+                "unsatisfied_constraints": [],
+                "branch_feasible_in_observation": true
+              },
+              {
+                "alias": "C01",
+                "field": "CommandLine",
+                "operator": "contains",
+                "value": "-enc",
+                "mandatory_companion_roles": [
+                  "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+                ],
+                "available_compatible_companions": [
+                  "C04"
+                ],
+                "unsatisfied_constraints": [],
+                "branch_feasible_in_observation": true
+              },
+              {
+                "alias": "C02",
+                "field": "CommandLine",
+                "operator": "contains",
+                "value": "-exec",
+                "mandatory_companion_roles": [
+                  "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+                ],
+                "available_compatible_companions": [
+                  "C04"
+                ],
+                "unsatisfied_constraints": [],
+                "branch_feasible_in_observation": true
+              },
+              {
+                "alias": "C03",
+                "field": "CommandLine",
+                "operator": "contains",
+                "value": "exec bypass",
+                "mandatory_companion_roles": [
+                  "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+                ],
+                "available_compatible_companions": [
+                  "C04"
+                ],
+                "unsatisfied_constraints": [],
+                "branch_feasible_in_observation": true
+              }
+            ]
+          }
+        ],
+        "cross_observation_rule": "Predicates from distinct observation_id groups cannot be conjoined in the same AND branch (CROSS_OBSERVATION_CONJUNCTION_UNSUPPORTED); each DNF branch must be observation-local.",
+        "note": "Structural constraint feasibility only; does not establish semantic correctness."
+      }
+    },
+    {
+      "cell": "syn_04_lsass_procdump__M2_B",
+      "classification": "GENUINE_TARGET_PREDICATE_ABSENCE_IN_REGISTRY",
+      "model_abstain_rationale": "All available grounded candidates (C01, C02, C03, C04, C05, C06) either match the Procdump binary, the dump flag, or the output file, but none match the target process \"lsass.exe\". Without a predicate that satisfies the unresolved claim, any rule would either omit the objective or violate the restriction against inventing new candidates.",
+      "model_limitations": "The absence of a grounded predicate for \"lsass.exe\" prevents the construction of a rule that fully satisfies the objective. Consequently, the system must abstain from providing a revised detection specification.",
+      "registry_level_feasible": true,
+      "feasible_observation_ids": [
+        "obs-syn04_gen_01"
+      ],
+      "infeasible_observation_ids": [
+        "obs-syn04_gen_02"
+      ],
+      "constraint_poc_summary": {
+        "poc_version": "task03h_constraint_poc_v1",
+        "registry_level_feasible": true,
+        "feasible_observation_ids": [
+          "obs-syn04_gen_01"
+        ],
+        "infeasible_observation_ids": [
+          "obs-syn04_gen_02"
+        ],
+        "observation_groups": [
+          {
+            "observation_id": "obs-syn04_gen_01",
+            "candidate_aliases": [
+              "C04",
+              "C01",
+              "C03",
+              "C02"
+            ],
+            "has_image_companion": true,
+            "has_command_or_target_companion": true,
+            "observation_branch_feasible": true,
+            "candidates": [
+              {
+                "alias": "C04",
+                "field": "Image",
+                "operator": "endswith",
+                "value": "\\procdump.exe",
+                "mandatory_companion_roles": [
+                  "MUST_PAIR_WITH_COMMAND_OR_TARGET_PREDICATE"
+                ],
+                "available_compatible_companions": [
+                  "C01",
+                  "C02",
+                  "C03"
+                ],
+                "unsatisfied_constraints": [],
+                "branch_feasible_in_observation": true
+              },
+              {
+                "alias": "C01",
+                "field": "CommandLine",
+                "operator": "contains",
+                "value": "-ma",
+                "mandatory_companion_roles": [
+                  "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+                ],
+                "available_compatible_companions": [
+                  "C04"
+                ],
+                "unsatisfied_constraints": [],
+                "branch_feasible_in_observation": true
+              },
+              {
+                "alias": "C03",
+                "field": "CommandLine",
+                "operator": "contains",
+                "value": "lsass.dmp",
+                "mandatory_companion_roles": [
+                  "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+                ],
+                "available_compatible_companions": [
+                  "C04"
+                ],
+                "unsatisfied_constraints": [],
+                "branch_feasible_in_observation": true
+              },
+              {
+                "alias": "C02",
+                "field": "CommandLine",
+                "operator": "contains",
+                "value": ".dmp",
+                "mandatory_companion_roles": [
+                  "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+                ],
+                "available_compatible_companions": [
+                  "C04"
+                ],
+                "unsatisfied_constraints": [],
+                "branch_feasible_in_observation": true
+              }
+            ]
+          },
+          {
+            "observation_id": "obs-syn04_gen_02",
+            "candidate_aliases": [
+              "C05",
+              "C06"
+            ],
+            "has_image_companion": false,
+            "has_command_or_target_companion": true,
+            "observation_branch_feasible": false,
+            "candidates": [
+              {
+                "alias": "C05",
+                "field": "CommandLine",
+                "operator": "contains",
+                "value": "-ma",
+                "mandatory_companion_roles": [
+                  "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+                ],
+                "available_compatible_companions": [],
+                "unsatisfied_constraints": [
+                  "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+                ],
+                "branch_feasible_in_observation": false
+              },
+              {
+                "alias": "C06",
+                "field": "CommandLine",
+                "operator": "contains",
+                "value": ".dmp",
+                "mandatory_companion_roles": [
+                  "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+                ],
+                "available_compatible_companions": [],
+                "unsatisfied_constraints": [
+                  "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+                ],
+                "branch_feasible_in_observation": false
+              }
+            ]
+          }
+        ],
+        "cross_observation_rule": "Predicates from distinct observation_id groups cannot be conjoined in the same AND branch (CROSS_OBSERVATION_CONJUNCTION_UNSUPPORTED); each DNF branch must be observation-local.",
+        "note": "Structural constraint feasibility only; does not establish semantic correctness."
+      }
+    }
+  ]
+}

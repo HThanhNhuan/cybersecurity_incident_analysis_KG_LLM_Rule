@@ -1,0 +1,463 @@
+{
+  "cell": {
+    "case_id": "syn_01_certutil_decode",
+    "case_role": "POSITIVE_CASE",
+    "config": "M2_B",
+    "response_origin": "REUSED_HISTORICAL_RESPONSE",
+    "request_sha256": "3ecc8a4c0e39abcc76408721f084da109390faebd2cf55a85c56bea0112f33f8",
+    "overall_status": "SUCCEEDED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": false,
+    "objective_screening_status": "CONSISTENT",
+    "narrative_audit_status": "AUDITED",
+    "c0_v2_accepted": true,
+    "canonicalization_status": "CANONICALIZED_AND_REVALIDATED",
+    "validator_status": "VERIFIED",
+    "compilation_status": "COMPILED",
+    "pysigma_status": "VALID",
+    "orig_predicate_count": 8,
+    "orig_branch_count": 4,
+    "canonical_predicate_count": 2,
+    "canonical_branch_count": 1,
+    "selected_predicates": [
+      {
+        "candidate_id": "beh_5046bd4240ed",
+        "observation_id": "obs-syn01_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\certutil.exe",
+        "reference_knowledge_id": "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_2c33360de8ac",
+        "observation_id": "obs-syn01_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-decode",
+        "reference_knowledge_id": "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_c162c123d0e0",
+        "observation_id": "obs-syn01_gen_01",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\certutil.exe",
+        "reference_knowledge_id": "analytic:AN0767",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_6a404581c012",
+        "observation_id": "obs-syn01_gen_01",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-decode",
+        "reference_knowledge_id": "relationship--a6ddb76d-4317-4cfd-9e1d-57d8a0c5fb21",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_30cccf24a391",
+        "observation_id": "obs-syn01_gen_02",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\certutil.exe",
+        "reference_knowledge_id": "analytic:AN0767",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_771426688a02",
+        "observation_id": "obs-syn01_gen_02",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-decode",
+        "reference_knowledge_id": "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_e436a82479f7",
+        "observation_id": "obs-syn01_gen_02",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\certutil.exe",
+        "reference_knowledge_id": "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      },
+      {
+        "candidate_id": "beh_c78f493e8dd6",
+        "observation_id": "obs-syn01_gen_02",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "-decode",
+        "reference_knowledge_id": "relationship--a6ddb76d-4317-4cfd-9e1d-57d8a0c5fb21",
+        "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+        "support_strength": "LITERAL_REFERENCE_SUPPORT",
+        "attribution_class": "FLAT_ONLY"
+      }
+    ],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_selected_details": [],
+      "graph_supported_compiled_count": 0,
+      "graph_supported_compiled_details": []
+    },
+    "llm_cited_graph_evidence_ids": [],
+    "prompt_eval_tokens": 2785,
+    "output_tokens": 1613,
+    "done_reason": "stop",
+    "retrieval_seconds": 0.109,
+    "inference_latency_seconds": 190.734,
+    "errors": [],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": false,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "certutil.exe",
+            "-decode"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "certutil.exe",
+            "-decode"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "certutil.exe",
+            "-decode"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "claim_reconciliation": {
+      "adapter_version": "task03_claim_reconciliation_v2",
+      "status": "CONSISTENT",
+      "fallback_to_detection_objective": false,
+      "original_required_claims": [
+        "Image endswith certutil.exe",
+        "CommandLine contains -decode"
+      ],
+      "original_contextual_notes": [
+        "The Windows utility certutil.exe is frequently leveraged by adversaries to decode Base64\u2011encoded payloads or data.  ATT&CK technique T1140 (Deobfuscate/Decode Files or Information) lists certutil as a common tool for this purpose.  Multiple threat groups (e.g., APT28, FIN13, Emotet, KONNI) have documented the use of the `-decode` flag to transform encoded files into executable binaries or DLLs.",
+        "The observed command lines match the canonical pattern `certutil.exe -decode <source> <destination>`, which is a direct indicator of decoding activity.",
+        "The candidate predicates capture both the presence of the certutil executable and the decoding flag, ensuring that the detection is specific to the intended activity and not triggered by unrelated certutil usage."
+      ],
+      "resolved_alias_claims": [],
+      "rejected_alias_claims": [],
+      "free_text_claims": [
+        "Image endswith certutil.exe",
+        "CommandLine contains -decode"
+      ],
+      "unresolved_required_claims": [],
+      "free_text_and_contextual_audit": {
+        "required_detection_claims": [
+          "Image endswith certutil.exe",
+          "CommandLine contains -decode"
+        ],
+        "contextual_notes": [
+          "The Windows utility certutil.exe is frequently leveraged by adversaries to decode Base64\u2011encoded payloads or data.  ATT&CK technique T1140 (Deobfuscate/Decode Files or Information) lists certutil as a common tool for this purpose.  Multiple threat groups (e.g., APT28, FIN13, Emotet, KONNI) have documented the use of the `-decode` flag to transform encoded files into executable binaries or DLLs.",
+          "The observed command lines match the canonical pattern `certutil.exe -decode <source> <destination>`, which is a direct indicator of decoding activity.",
+          "The candidate predicates capture both the presence of the certutil executable and the decoding flag, ensuring that the detection is specific to the intended activity and not triggered by unrelated certutil usage."
+        ],
+        "unverified_claims": [
+          {
+            "claim": "The Windows utility certutil.exe is frequently leveraged by adversaries to decode Base64\u2011encoded payloads or data.  ATT&CK technique T1140 (Deobfuscate/Decode Files or Information) lists certutil as a common tool for this purpose.  Multiple threat groups (e.g., APT28, FIN13, Emotet, KONNI) have documented the use of the `-decode` flag to transform encoded files into executable binaries or DLLs.",
+            "role": "contextual_note",
+            "status": "UNVERIFIED_CLAIM"
+          },
+          {
+            "claim": "The observed command lines match the canonical pattern `certutil.exe -decode <source> <destination>`, which is a direct indicator of decoding activity.",
+            "role": "contextual_note",
+            "status": "UNVERIFIED_CLAIM"
+          },
+          {
+            "claim": "The candidate predicates capture both the presence of the certutil executable and the decoding flag, ensuring that the detection is specific to the intended activity and not triggered by unrelated certutil usage.",
+            "role": "contextual_note",
+            "status": "UNVERIFIED_CLAIM"
+          }
+        ],
+        "unresolved_required_claims": [],
+        "claim_results": [
+          {
+            "token": "certutil.exe",
+            "claim": "Image endswith certutil.exe",
+            "status": "SUPPORTED_ALL_BRANCHES",
+            "branch_coverage": "4/4"
+          },
+          {
+            "token": "-decode",
+            "claim": "CommandLine contains -decode",
+            "status": "SUPPORTED_ALL_BRANCHES",
+            "branch_coverage": "4/4"
+          }
+        ],
+        "unsupported_required_claims": [],
+        "partial_branch_claims": [],
+        "objective_logic_consistent": true,
+        "status": "CONSISTENT",
+        "blocks_compilation": false
+      },
+      "detection_objective_audit": {
+        "required_detection_claims": [
+          "Detect execution of certutil.exe with the -decode flag to identify potential Base64 decoding of malicious payloads."
+        ],
+        "contextual_notes": [],
+        "unverified_claims": [],
+        "unresolved_required_claims": [],
+        "claim_results": [
+          {
+            "token": "certutil.exe",
+            "claim": "Detect execution of certutil.exe with the -decode flag to identify potential Base64 decoding of malicious payloads.",
+            "status": "SUPPORTED_ALL_BRANCHES",
+            "branch_coverage": "4/4"
+          },
+          {
+            "token": "-decode",
+            "claim": "Detect execution of certutil.exe with the -decode flag to identify potential Base64 decoding of malicious payloads.",
+            "status": "SUPPORTED_ALL_BRANCHES",
+            "branch_coverage": "4/4"
+          }
+        ],
+        "unsupported_required_claims": [],
+        "partial_branch_claims": [],
+        "objective_logic_consistent": true,
+        "status": "CONSISTENT",
+        "blocks_compilation": false
+      }
+    }
+  },
+  "replay": {
+    "sied_v1_metrics": {
+      "total_events": 6,
+      "evaluated_events": 5,
+      "evaluation_coverage": 0.8333333333333334,
+      "status_counts": {
+        "ERROR": 0,
+        "INDETERMINATE": 0,
+        "MATCH": 3,
+        "NO_MATCH": 2,
+        "SKIPPED": 1
+      },
+      "ground_truth_counts": {
+        "ATTACK": 3,
+        "BENIGN": 2,
+        "UNKNOWN": 1
+      },
+      "confusion_matrix": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 2,
+        "fn": 0
+      },
+      "metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "accuracy": 1.0,
+        "support_attack": 3,
+        "support_benign": 2,
+        "evaluated_event_count": 5,
+        "skipped_event_count": 1,
+        "errored_event_count": 0,
+        "unknown_label_count": 1
+      },
+      "accounting": {
+        "skipped_events": 1,
+        "indeterminate_events": 0,
+        "errored_events": 0,
+        "unknown_label_events": 1,
+        "determinate_unknown_events": 0
+      },
+      "evaluation_scope": "SPECIFICATION_LEVEL_CONTROLLED_REPLAY",
+      "exact_repeat_recall": "1/1",
+      "unseen_variant_recall": "2/2"
+    },
+    "sied_v1_traces": [
+      {
+        "event_id": "SYN01_EVAL_01",
+        "status": "MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [
+          "can_7281b7be8b",
+          "can_f330cf3a78"
+        ],
+        "ground_truth_label": "attack"
+      },
+      {
+        "event_id": "SYN01_EVAL_02",
+        "status": "MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [
+          "can_7281b7be8b",
+          "can_f330cf3a78"
+        ],
+        "ground_truth_label": "attack"
+      },
+      {
+        "event_id": "SYN01_EVAL_03",
+        "status": "MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [
+          "can_7281b7be8b",
+          "can_f330cf3a78"
+        ],
+        "ground_truth_label": "attack"
+      },
+      {
+        "event_id": "SYN01_EVAL_04",
+        "status": "NO_MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [
+          "can_7281b7be8b"
+        ],
+        "ground_truth_label": "benign"
+      },
+      {
+        "event_id": "SYN01_EVAL_05",
+        "status": "NO_MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [],
+        "ground_truth_label": "benign"
+      },
+      {
+        "event_id": "SYN01_EVAL_06",
+        "status": "SKIPPED",
+        "reason": "LOGSOURCE_INCOMPATIBLE",
+        "missing_fields": [],
+        "matched_selections": [],
+        "ground_truth_label": "unknown"
+      }
+    ],
+    "benign_robustness_metrics": {
+      "total_events": 4,
+      "evaluated_events": 4,
+      "evaluation_coverage": 1.0,
+      "status_counts": {
+        "ERROR": 0,
+        "INDETERMINATE": 0,
+        "MATCH": 1,
+        "NO_MATCH": 3,
+        "SKIPPED": 0
+      },
+      "ground_truth_counts": {
+        "ATTACK": 0,
+        "BENIGN": 4,
+        "UNKNOWN": 0
+      },
+      "confusion_matrix": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 3,
+        "fn": 0
+      },
+      "metrics": {
+        "precision": 0.0,
+        "recall": null,
+        "f1_score": null,
+        "false_positive_rate": 0.25,
+        "specificity": 0.75,
+        "accuracy": 0.75,
+        "support_attack": 0,
+        "support_benign": 4,
+        "evaluated_event_count": 4,
+        "skipped_event_count": 0,
+        "errored_event_count": 0,
+        "unknown_label_count": 0
+      },
+      "accounting": {
+        "skipped_events": 0,
+        "indeterminate_events": 0,
+        "errored_events": 0,
+        "unknown_label_events": 0,
+        "determinate_unknown_events": 0
+      },
+      "evaluation_scope": "SPECIFICATION_LEVEL_CONTROLLED_REPLAY"
+    },
+    "benign_robustness_traces": [
+      {
+        "event_id": "t03_ben_syn01_01",
+        "status": "NO_MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [
+          "can_7281b7be8b"
+        ],
+        "ground_truth_label": "benign"
+      },
+      {
+        "event_id": "t03_ben_syn01_02",
+        "status": "NO_MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [
+          "can_7281b7be8b"
+        ],
+        "ground_truth_label": "benign"
+      },
+      {
+        "event_id": "t03_ben_syn01_03",
+        "status": "NO_MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [
+          "can_7281b7be8b"
+        ],
+        "ground_truth_label": "benign"
+      },
+      {
+        "event_id": "t03_ben_syn01_04",
+        "status": "MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [
+          "can_7281b7be8b",
+          "can_f330cf3a78"
+        ],
+        "ground_truth_label": "benign"
+      }
+    ]
+  }
+}

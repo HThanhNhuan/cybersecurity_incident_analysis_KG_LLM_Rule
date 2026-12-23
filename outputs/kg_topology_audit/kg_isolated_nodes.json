@@ -1,0 +1,22 @@
+{
+  "total_isolated_nodes": 8245,
+  "percentage_of_total_nodes": 53.48,
+  "isolated_nodes_by_node_type": {
+    "evidence": 8235,
+    "telemetry_source": 10
+  },
+  "isolated_canonical_entities_by_entity_type": {},
+  "isolated_evidence_breakdown_by_source": {
+    "mitre_attack": 4357,
+    "digitalside": 3302,
+    "cti_realm": 576
+  },
+  "structural_explanations": {
+    "evidence": "8,235 out of 11,539 evidence records (71.37%) are isolated in the Tier 1 deterministic runtime graph. In Entity Resolution v1.2.1, only cross-source or deterministic entities (1,412) generate EVIDENCE_REFERS_TO edges. Evidence records mapping exclusively to NONE (2,266 single-source unmatched) or STRONG (35 Tier 2) entities do not produce deterministic edges in this baseline. In addition, benchmark scenario HAS_EVIDENCE links are physically quarantined in EvaluationLabelStore, leaving unlinked evidence nodes with in-degree=0 and out-degree=0.",
+    "telemetry_source": "All 10 TelemetrySourceNode instances are isolated in RuntimeKnowledgeGraph. All 148 telemetry linkages (74 REQUIRES_TELEMETRY from scenarios and 74 GROUNDED_IN_TELEMETRY from evidence) are derived from CTI-REALM benchmark grounding files and are strictly scoped as EVALUATION_ONLY. Under Phase KG-3.2, all 148 edges are physically quarantined in EvaluationLabelStore, leaving zero operational or reference telemetry edges in runtime.",
+    "canonical_entity": "0 isolated. All 1,412 deterministic canonical entities possess at least 1 incident edge.",
+    "analytic": "0 isolated. All 1,758 analytic nodes are connected to detection strategies via HAS_ANALYTIC edges.",
+    "detection_strategy": "0 isolated. All 699 detection strategy nodes are connected via HAS_ANALYTIC and DETECTS edges."
+  },
+  "retention_policy_assessment": "Isolated nodes represent legitimate retained corpus evidence (11,539 evidence records) and domain taxonomy entities. Although unreachable during graph traversal in the Tier 1 deterministic baseline, they must remain in the runtime corpus to support flat hybrid retrieval candidate generation and future expansion phases (e.g., Tier 2 STRONG activation and semantic LLM extraction)."
+}

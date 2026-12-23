@@ -1,0 +1,192 @@
+{
+  "version": "task05_behavior_preserving_v1_2",
+  "case_id": "syn_05_wmic_shadowcopy_delete",
+  "representation": {
+    "version": "task05_behavior_preserving_v1_1",
+    "logsource_category": "process_creation",
+    "claims": [
+      {
+        "claim_id": "CLM_01",
+        "source_id": "syn_05_wmic_shadowcopy_delete",
+        "source_span": "wmic.exe",
+        "normalized_field": "Image",
+        "authorized_evidence_id": "obs-syn05_gen_01",
+        "logsource_category": "process_creation",
+        "logsource_compatible": true,
+        "requirement_type": "ACTOR",
+        "boolean_modality": "GLOBAL_REQUIRED",
+        "alternative_group_id": null,
+        "evidence_support_status": "OBSERVED_ENTAILED"
+      }
+    ],
+    "alternative_groups": {},
+    "reused_v2_requirements": [
+      {
+        "requirement_id": "REQ_01",
+        "role": "ACTOR",
+        "source_text_span": "wmic.exe",
+        "observed_evidence_refs": [
+          "obs-syn05_gen_01",
+          "obs-syn05_gen_02"
+        ],
+        "expected_telemetry_semantics": "process_creation:Image:endswith_or_contains:wmic.exe",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Entailed by authorized observation facts.",
+        "alternative_group_id": null
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "candidate_id": "beh_27816d6c1b44",
+      "canonical_predicate_id": "process_creation:Image:endswith:\\WMIC.exe",
+      "logsource_category": "process_creation",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\WMIC.exe",
+      "observed_source_ref": "obs-syn05_gen_01",
+      "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+      "provenance_class": "JOINTLY_SUPPORTED",
+      "claim_ids": [
+        "CLM_01"
+      ],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "beh_22bd6cdbe954",
+      "canonical_predicate_id": "process_creation:CommandLine:contains:Shadowcopy Delete",
+      "logsource_category": "process_creation",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "Shadowcopy Delete",
+      "observed_source_ref": "obs-syn05_gen_01",
+      "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+      "provenance_class": "JOINTLY_SUPPORTED",
+      "claim_ids": [],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "beh_9c4839fdf243",
+      "canonical_predicate_id": "process_creation:CommandLine:contains:shadowcopy delete",
+      "logsource_category": "process_creation",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "shadowcopy delete",
+      "observed_source_ref": "obs-syn05_gen_01",
+      "reference_knowledge_id": "relationship--cd38ce72-655d-40f5-afbc-5a9ad0624a6a",
+      "provenance_class": "JOINTLY_SUPPORTED",
+      "claim_ids": [],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "obs_e622c5494e",
+      "canonical_predicate_id": "process_creation:Image:endswith:\\wmic.exe",
+      "logsource_category": "process_creation",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\wmic.exe",
+      "observed_source_ref": "obs-syn05_gen_01",
+      "reference_knowledge_id": null,
+      "provenance_class": "OBSERVED_SUPPORTED",
+      "claim_ids": [
+        "CLM_01"
+      ],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "refonly_f03978e9",
+      "canonical_predicate_id": "process_creation:Image:endswith:\\vssadmin.exe",
+      "logsource_category": "process_creation",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\vssadmin.exe",
+      "observed_source_ref": null,
+      "reference_knowledge_id": "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9",
+      "provenance_class": "REFERENCE_GUIDANCE_SUPPORTED",
+      "claim_ids": [],
+      "admitted": false,
+      "rejection_reason": "REFERENCE_GUIDANCE_WITHOUT_OBSERVED_INCIDENT_FACT"
+    }
+  ],
+  "mappings": [
+    {
+      "claim_id": "CLM_01",
+      "requirement_type": "ACTOR",
+      "evidence_id": "obs-syn05_gen_01",
+      "candidate_ids": [
+        "beh_27816d6c1b44",
+        "obs_e622c5494e"
+      ],
+      "canonical_predicate_ids": [
+        "process_creation:Image:endswith:\\WMIC.exe",
+        "process_creation:Image:endswith:\\wmic.exe"
+      ],
+      "required_boolean_relationship": "GLOBAL_REQUIRED",
+      "support_classification": "EXACT_SUPPORT"
+    }
+  ],
+  "feasibility": {
+    "feasibility_status": "FULL_BEHAVIORAL_REPRESENTATION_FEASIBLE",
+    "witnesses": [
+      {
+        "branch_id": "BR_01",
+        "evidence_ids": [
+          "obs-syn05_gen_01"
+        ],
+        "candidate_ids": [
+          "beh_27816d6c1b44"
+        ],
+        "global_claim_ids": [
+          "CLM_01"
+        ],
+        "branch_local_claim_ids": [],
+        "alt_member_claim_ids": [],
+        "satisfiable": true,
+        "satisfiability_errors": []
+      },
+      {
+        "branch_id": "BR_02",
+        "evidence_ids": [
+          "obs-syn05_gen_01"
+        ],
+        "candidate_ids": [
+          "beh_27816d6c1b44"
+        ],
+        "global_claim_ids": [
+          "CLM_01"
+        ],
+        "branch_local_claim_ids": [],
+        "alt_member_claim_ids": [],
+        "satisfiable": true,
+        "satisfiability_errors": []
+      }
+    ],
+    "missing_global_claims": [],
+    "missing_alt_members": [],
+    "missing_branch_local_claims": [],
+    "unresolved_claims": [],
+    "unresolved_alt_groups": []
+  },
+  "legacy_c0_compatible": "NOT_EVALUATED",
+  "c0_v41_accepted": false,
+  "final_behavioral_status": "INSUFFICIENT_EVIDENCE",
+  "yaml_reconciled": false,
+  "overall_status": "C0_V41_REJECTED",
+  "sigma_yaml": null,
+  "final_spec_dict": null,
+  "normalized_dnf": null,
+  "c0_v41": {
+    "verifier_version": "task05_behavior_preserving_v1_2_c0_v41",
+    "c0_v41_accepted": false,
+    "violations": [
+      "EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED:IMAGE_ONLY_BRANCH"
+    ],
+    "dnf_branch_count": 2,
+    "reference_corroboration_checked": false
+  }
+}

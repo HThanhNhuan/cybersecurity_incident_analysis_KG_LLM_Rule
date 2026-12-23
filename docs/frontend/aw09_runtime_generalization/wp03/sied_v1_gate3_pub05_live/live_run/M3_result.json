@@ -1,0 +1,25 @@
+{
+  "elapsed_seconds": 146.297,
+  "prompt_eval_count": 4562,
+  "eval_count": 626,
+  "status": "SELECTION_CONSISTENCY_FAILED",
+  "consistency_errors": [
+    "EMPTY_SELECTED_CANDIDATE_IDS_WITHOUT_ABSTAIN"
+  ],
+  "llm_output": {
+    "incident_analysis_summary": "Selected the minimal subset of predicates that together detect a scheduled\u2011task creation event: the image must be schtasks.exe and the command line must include the \"/Create\" argument. Both predicates are supported by the observed fact and linked to reference evidence. The resulting boolean condition is the conjunction of these two candidate IDs.",
+    "detection_objective": "Detect Windows scheduled\u2011task persistence creation.",
+    "selected_candidate_ids": [],
+    "boolean_condition": "",
+    "supporting_evidence_ids": [],
+    "reference_knowledge_utilization": "Candidate predicates are grounded in reference procedures that describe the use of schtasks.exe with \"/Create\" for persistence.",
+    "graph_evidence_utilization": "The chosen predicates satisfy the requirement of pairing Image and CommandLine fields within the same observation.",
+    "rationale": "Using only two predicates keeps the rule minimal while meeting all constraints (field availability, operator types, observed entailment, and reference support).",
+    "limitations_or_abstention": "None.",
+    "abstain": false
+  },
+  "validator_status": "NOT_RUN",
+  "sigma_status": "NOT_RUN",
+  "pysigma_valid": null,
+  "diagnostic_replay": null
+}

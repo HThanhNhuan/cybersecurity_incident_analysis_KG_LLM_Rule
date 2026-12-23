@@ -1,0 +1,278 @@
+{
+  "metadata": {
+    "version": "v1.0",
+    "description": "Authentic pilot retrieval evaluation set for Context Builder and Hybrid Retrieval v1",
+    "total_queries": 10,
+    "corpus_scope": "CTI-REALM, MITRE ATT&CK, DigitalSide (100 files limit)",
+    "total_corpus_records": 11539,
+    "random_seed": 502
+  },
+  "queries": [
+    {
+      "query_id": "EVAL-Q01",
+      "ticket_id": "TICKET-EVAL-001",
+      "query_type": "ioc_ipv4",
+      "ticket_title": "Outbound connection to suspected C2 host 194.120.116.148",
+      "query_text": "194.120.116.148 outbound network traffic suspected C2 server ip-dst",
+      "observables": [
+        {
+          "type": "ipv4",
+          "value": "194.120.116.148"
+        }
+      ],
+      "tags": [
+        "c2",
+        "ip-dst",
+        "digitalside"
+      ],
+      "expected_target_entities": [
+        "ipv4:194.120.116.148"
+      ],
+      "expected_attack_ids": [],
+      "target_evidence_ids": [
+        "20881ad6-2a78-5435-96cc-a0c63ef6ba66",
+        "f7716f2c-b90d-5f4a-943a-4032e4c303e5",
+        "a996522c-6024-550b-af44-cb2d46dba195",
+        "c4ce1283-6c70-5ba5-a090-3c1d6cdf3410",
+        "5bc4b6a2-8886-5d10-892c-7fff1efc240e",
+        "4af52f6b-99d2-5f9b-a302-e80ab6e17045",
+        "38880fde-3790-5f67-b3d4-c76ee507dcbb",
+        "535330c1-0282-5785-bcb6-9c98bec80aab",
+        "fae33943-1e10-5b64-8950-6eef39d34386"
+      ],
+      "ground_truth_relevance_criteria": "Evidence records from DigitalSide whose normalized_value or raw_value exactly matches the IPv4 194.120.116.148.",
+      "rationale": "Evaluates exact IPv4 indicator matching and ensures network IOCs from DigitalSide threat feeds are prioritized at rank 1 with score 1.0."
+    },
+    {
+      "query_id": "EVAL-Q02",
+      "ticket_id": "TICKET-EVAL-002",
+      "query_type": "ioc_sha256",
+      "ticket_title": "Malicious ELF binary payload hash execution",
+      "query_text": "69eda3598d6c05afec8d70ace706ffa3920d261309cacf52da2679a72971868f sha256 linux arm5 binary",
+      "observables": [
+        {
+          "type": "sha256",
+          "value": "69eda3598d6c05afec8d70ace706ffa3920d261309cacf52da2679a72971868f"
+        }
+      ],
+      "tags": [
+        "sha256",
+        "malware_payload",
+        "arm5"
+      ],
+      "expected_target_entities": [
+        "sha256:69eda3598d6c05afec8d70ace706ffa3920d261309cacf52da2679a72971868f"
+      ],
+      "expected_attack_ids": [],
+      "target_evidence_ids": [
+        "192574e1-9028-5fcc-b8c3-e8039d50a6b9",
+        "25d77a75-5574-5c56-8fb3-23ffccfde28d"
+      ],
+      "ground_truth_relevance_criteria": "Evidence records whose normalized_value or raw_value exactly matches SHA256 69eda3598d6c05afec8d70ace706ffa3920d261309cacf52da2679a72971868f.",
+      "rationale": "Tests 64-character SHA256 exact matching and prevents cross-type hash confusion."
+    },
+    {
+      "query_id": "EVAL-Q03",
+      "ticket_id": "TICKET-EVAL-003",
+      "query_type": "ioc_domain",
+      "ticket_title": "Suspicious DNS query to web.johnmccrea.com",
+      "query_text": "web.johnmccrea.com suspicious domain resolution dns request",
+      "observables": [
+        {
+          "type": "domain",
+          "value": "web.johnmccrea.com"
+        }
+      ],
+      "tags": [
+        "dns",
+        "domain",
+        "osint"
+      ],
+      "expected_target_entities": [
+        "domain:web.johnmccrea.com"
+      ],
+      "expected_attack_ids": [],
+      "target_evidence_ids": [
+        "8f32b609-5720-5fea-abc2-c20ce3e1d5ee",
+        "2552487d-7dbc-5f95-9be8-41926ae27301",
+        "fdef0121-b941-56ae-a830-5b21457e4bf4",
+        "44816a5f-b589-5554-be47-26a8b58d7fd2"
+      ],
+      "ground_truth_relevance_criteria": "Evidence records matching domain web.johnmccrea.com across DigitalSide feed records.",
+      "rationale": "Tests RFC-compliant FQDN exact matching without substring match false positives."
+    },
+    {
+      "query_id": "EVAL-Q04",
+      "ticket_id": "TICKET-EVAL-004",
+      "query_type": "attack_subtechnique",
+      "ticket_title": "Phishing email containing spearphishing link",
+      "query_text": "T1566.002 Spearphishing Link malicious hyperlink email credential harvest",
+      "observables": [],
+      "tags": [
+        "phishing",
+        "initial_access",
+        "mitre_attack"
+      ],
+      "expected_target_entities": [],
+      "expected_attack_ids": [
+        "T1566.002"
+      ],
+      "target_evidence_ids": [
+        "499babac-f303-5618-9c16-fb469f3692cb"
+      ],
+      "ground_truth_relevance_criteria": "MITRE ATT&CK technique record for T1566.002 Spearphishing Link.",
+      "rationale": "Evaluates exact ATT&CK sub-technique ID matching and technique description grounding."
+    },
+    {
+      "query_id": "EVAL-Q05",
+      "ticket_id": "TICKET-EVAL-005",
+      "query_type": "attack_subtechnique",
+      "ticket_title": "Malicious PowerShell command execution detected",
+      "query_text": "T1059.001 PowerShell command and scripting interpreter execution bypass",
+      "observables": [],
+      "tags": [
+        "powershell",
+        "execution",
+        "mitre_attack"
+      ],
+      "expected_target_entities": [],
+      "expected_attack_ids": [
+        "T1059.001"
+      ],
+      "target_evidence_ids": [
+        "0acadc98-adb2-5cfb-a2f1-358a9b2b4b58",
+        "b63d6735-d1f0-55de-b1c5-114b4be46366"
+      ],
+      "ground_truth_relevance_criteria": "MITRE ATT&CK technique evidence for T1059.001 PowerShell execution.",
+      "rationale": "Verifies sub-technique retrieval for one of the most common threat execution vectors."
+    },
+    {
+      "query_id": "EVAL-Q06",
+      "ticket_id": "TICKET-EVAL-006",
+      "query_type": "threat_software",
+      "ticket_title": "Credential dumping activity using Mimikatz",
+      "query_text": "Mimikatz S0002 credential dumping lsass memory access Sekurlsa",
+      "observables": [],
+      "tags": [
+        "credential_access",
+        "mimikatz",
+        "software"
+      ],
+      "expected_target_entities": [
+        "software:mimikatz"
+      ],
+      "expected_attack_ids": [
+        "S0002"
+      ],
+      "target_evidence_ids": [
+        "55efacab-f33d-5aa9-8b41-f569e68f9b37",
+        "a8ce82bf-5ea1-5012-b9dd-7ce05107d7a7"
+      ],
+      "ground_truth_relevance_criteria": "MITRE ATT&CK software entity record S0002 (Mimikatz) and grounded CTI report records describing Mimikatz tool usage.",
+      "rationale": "Tests software/tool entity name lookup and lexical/dense retrieval of credential harvesting tools."
+    },
+    {
+      "query_id": "EVAL-Q07",
+      "ticket_id": "TICKET-EVAL-007",
+      "query_type": "threat_software",
+      "ticket_title": "Adversary post-exploitation beaconing via Cobalt Strike",
+      "query_text": "Cobalt Strike S0154 adversary simulation beacon malleable c2 payload",
+      "observables": [],
+      "tags": [
+        "cobalt_strike",
+        "c2",
+        "software"
+      ],
+      "expected_target_entities": [
+        "software:cobalt strike"
+      ],
+      "expected_attack_ids": [
+        "S0154"
+      ],
+      "target_evidence_ids": [
+        "d2bc6dec-894b-5a8d-a632-94e234ab5a07"
+      ],
+      "ground_truth_relevance_criteria": "MITRE ATT&CK software record S0154 for Cobalt Strike.",
+      "rationale": "Tests multi-token threat tool retrieval and semantic matching for adversary command-and-control frameworks."
+    },
+    {
+      "query_id": "EVAL-Q08",
+      "ticket_id": "TICKET-EVAL-008",
+      "query_type": "cloud_k8s_scenario",
+      "ticket_title": "Kubernetes Secret Store CSI Driver configuration exfiltration",
+      "query_text": "secrets-store-csi-driver helm repo kubernetes vault token secret provider",
+      "observables": [],
+      "tags": [
+        "kubernetes",
+        "secrets",
+        "cloud_security"
+      ],
+      "expected_target_entities": [],
+      "expected_attack_ids": [],
+      "target_evidence_ids": [
+        "9d878f60-ffe6-5997-9d86-17b9fe3a089e",
+        "b3f716c4-a7e9-5508-b074-d9ef84174163"
+      ],
+      "ground_truth_relevance_criteria": "CTI-REALM benchmark records documenting secrets-store-csi-driver and vault token authentication.",
+      "rationale": "Tests dense semantic and BM25 lexical retrieval on authentic CTI-REALM benchmark scenario text."
+    },
+    {
+      "query_id": "EVAL-Q09",
+      "ticket_id": "TICKET-EVAL-009",
+      "query_type": "mixed_alert",
+      "ticket_title": "Multi-indicator download alert: ARM5 binary from remote host",
+      "query_text": "http://194.120.116.148/bins/arm5 ca93506ec6906b5f283b176d252e7be3 arm5 download staging",
+      "observables": [
+        {
+          "type": "url",
+          "value": "http://194.120.116.148/bins/arm5"
+        },
+        {
+          "type": "md5",
+          "value": "ca93506ec6906b5f283b176d252e7be3"
+        }
+      ],
+      "tags": [
+        "url",
+        "md5",
+        "arm5",
+        "payload"
+      ],
+      "expected_target_entities": [
+        "md5:ca93506ec6906b5f283b176d252e7be3"
+      ],
+      "expected_attack_ids": [],
+      "target_evidence_ids": [
+        "c9f2a342-fae6-5ce4-8e34-8f4c0b091228",
+        "37e1e93e-c019-51c2-8482-ac83166fbe46"
+      ],
+      "ground_truth_relevance_criteria": "Evidence records matching either URL http://194.120.116.148/bins/arm5 or MD5 ca93506ec6906b5f283b176d252e7be3.",
+      "rationale": "Evaluates multi-observable queries combining URL and MD5 indicators, verifying that hybrid RRF correctly aggregates both exact hits."
+    },
+    {
+      "query_id": "EVAL-Q10",
+      "ticket_id": "TICKET-EVAL-010",
+      "query_type": "sparse_ticket",
+      "ticket_title": "Suspicious network connection to remote host 194.120.116.148",
+      "query_text": "suspicious network connection to remote host 194.120.116.148",
+      "observables": [
+        {
+          "type": "ipv4",
+          "value": "194.120.116.148"
+        }
+      ],
+      "tags": [],
+      "expected_target_entities": [
+        "ipv4:194.120.116.148"
+      ],
+      "expected_attack_ids": [],
+      "target_evidence_ids": [
+        "20881ad6-2a78-5435-96cc-a0c63ef6ba66",
+        "f7716f2c-b90d-5f4a-943a-4032e4c303e5",
+        "a996522c-6024-550b-af44-cb2d46dba195"
+      ],
+      "ground_truth_relevance_criteria": "Evidence records matching the IPv4 indicator 194.120.116.148 when alert context is sparse.",
+      "rationale": "Evaluates retrieval robustness when tickets have minimal narrative description and rely primarily on observable extraction."
+    }
+  ]
+}

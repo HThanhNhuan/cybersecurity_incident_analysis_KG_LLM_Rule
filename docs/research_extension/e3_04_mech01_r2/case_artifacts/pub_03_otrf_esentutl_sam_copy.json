@@ -1,0 +1,195 @@
+{
+  "case_id": "pub_03_otrf_esentutl_sam_copy",
+  "ticket": {
+    "case_id": "pub_03_otrf_esentutl_sam_copy",
+    "description": "Observed esentutl.exe copying SAM hive from VSS shadow copy.",
+    "logsource_category": "process_creation",
+    "platform": "windows",
+    "title": "Esentutl VSS SAM Hive Copy"
+  },
+  "raw_m3_provenance_present": false,
+  "inventory": {
+    "case_id": "pub_03_otrf_esentutl_sam_copy",
+    "clauses": [
+      {
+        "source_clause_id": "SC-01",
+        "source_doc_id": "pub_03_otrf_esentutl_sam_copy",
+        "char_span": [
+          0,
+          60
+        ],
+        "raw_clause_text": "Observed esentutl.exe copying SAM hive from VSS shadow copy.",
+        "clause_kind": "OBSERVABLE_BEHAVIOR",
+        "observation_ids": [
+          "obs-pub03_gen_01"
+        ],
+        "role_hints": [
+          "ACTOR"
+        ],
+        "obligation_tokens": [
+          "esentutl.exe"
+        ],
+        "linkage_reason": "Linked to structured observation(s): obs-pub03_gen_01",
+        "authorization_status": "AUTHORIZED_STRUCTURED",
+        "uncertainty_or_negation": false,
+        "core_tier_hint": "CORE_MANDATORY",
+        "required_representation_hint": "ATOMIC_PREDICATE"
+      }
+    ],
+    "inventory_completeness_status": "COMPLETE",
+    "ambiguity_notes": []
+  },
+  "requirements": [
+    {
+      "requirement_id": "REQ_01",
+      "source_clause_id": "SC-01",
+      "role": "ACTOR",
+      "modality": "GLOBAL_REQUIRED",
+      "core_vs_optional_tier": "CORE_MANDATORY",
+      "branch_group_id": null,
+      "alternative_group_id": null,
+      "qualifier_parent_id": null,
+      "required_representation_type": "ATOMIC_PREDICATE",
+      "semantic_target_field": "Image",
+      "source_span": "esentutl.exe",
+      "expected_tokens": [],
+      "expected_phrase": null,
+      "observation_bindings": [
+        "obs-pub03_gen_01"
+      ],
+      "evidence_bindings": [],
+      "extraction_status": "EXTRACTED"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "beh_09de5c1cdfb9",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\esentutl.exe",
+      "representation_type": "ATOMIC_PREDICATE",
+      "constituent_tokens": [
+        "\\esentutl.exe"
+      ],
+      "bound_requirement_ids": [],
+      "qualifier_parent_id": null,
+      "authorized_observation_ids": [
+        "obs-pub03_gen_01"
+      ],
+      "observation_field_sources": {
+        "obs-pub03_gen_01": "Image"
+      },
+      "supporting_reference_ids": [
+        "relationship--0e90a4cd-b6b3-49c1-ae6d-b338ef7f9c3b"
+      ],
+      "evidence_supported": true,
+      "source_origin": "FROZEN_GSEL_V2_ATOMIC"
+    }
+  ],
+  "selected_candidate_ids": [
+    "beh_09de5c1cdfb9"
+  ],
+  "verification_result": {
+    "status": "COMPILED",
+    "blocking_reasons": [],
+    "lineage": [
+      {
+        "join_key": "pub_03_otrf_esentutl_sam_copy__REQ_01",
+        "case_id": "pub_03_otrf_esentutl_sam_copy",
+        "requirement_id": "REQ_01",
+        "source_clause_id": "SC-01",
+        "source_inventory_state": "PRESENT",
+        "observation_auth_state": "STRUCTURED_AUTHORIZED",
+        "extraction_state": "EXTRACTED",
+        "candidate_representation_state": "EXACT_SEMANTIC_SUPPORT",
+        "compatibility_level": "EXACT_SEMANTIC_SUPPORT",
+        "evidence_support_state": "EVIDENCE_SUPPORTED",
+        "verification_state": "ACCEPTED",
+        "first_loss_boundary": "NONE"
+      }
+    ],
+    "bindings": [
+      {
+        "requirement_id": "REQ_01",
+        "candidate_id": "beh_09de5c1cdfb9",
+        "branch_index": 0,
+        "satisfied": true,
+        "compatibility_level": "EXACT_SEMANTIC_SUPPORT",
+        "reason": "SEMANTIC_AND_SUBSTANTIVE_EVIDENCE_VERIFIED"
+      }
+    ],
+    "sigma_yaml": "title: Esentutl VSS SAM Hive Copy\nid: 08c7fc93-c408-524a-bb92-4fdc7b07ec13\nstatus: experimental\ndescription: Esentutl VSS SAM Hive Copy\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  beh_09de5c1cdfb9:\n    Image|endswith: \\esentutl.exe\n  condition: beh_09de5c1cdfb9\n",
+    "detection_spec": {
+      "spec_version": "1.0",
+      "ticket_id": "pub_03_otrf_esentutl_sam_copy",
+      "evidence_bundle_id": "mech01_pub_03_otrf_esentutl_sam_copy",
+      "title": "Esentutl VSS SAM Hive Copy",
+      "detection_objective": "Esentutl VSS SAM Hive Copy",
+      "attack_techniques": [],
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows",
+        "service": null,
+        "dataset": null,
+        "source_evidence_ids": [
+          "relationship--0e90a4cd-b6b3-49c1-ae6d-b338ef7f9c3b"
+        ]
+      },
+      "required_fields": [
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "beh_09de5c1cdfb9",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\esentutl.exe",
+          "evidence_ids": [
+            "relationship--0e90a4cd-b6b3-49c1-ae6d-b338ef7f9c3b"
+          ],
+          "rationale": null
+        }
+      ],
+      "filters": [],
+      "condition": "beh_09de5c1cdfb9",
+      "rationale": "MECH-01 R2 offline verification compilation",
+      "evidence_ids": [
+        "relationship--0e90a4cd-b6b3-49c1-ae6d-b338ef7f9c3b"
+      ],
+      "confidence": 0.0,
+      "model_confidence": null,
+      "validated_confidence": 0.0,
+      "limitations": [],
+      "validation_status": "VERIFIED",
+      "validation_messages": [],
+      "generated_at": null
+    },
+    "validation_status": "PASS",
+    "audit_v4_outcome": {
+      "global_tokens": [
+        "Esentutl"
+      ],
+      "alternative_token_groups": [],
+      "unresolved_required_claims": [],
+      "unsupported_required_claims": [],
+      "partial_branch_claims": [],
+      "missing_alternative_claims": [],
+      "objective_logic_consistent": true,
+      "status": "CONSISTENT",
+      "blocks_compilation": false
+    },
+    "executed_contracts": [
+      "MECH01_SEMANTIC_BINDING",
+      "MECH01_SUBSTANTIVE_EVIDENCE_SUPPORT",
+      "MECH01_OBSERVATION_AUTHORIZATION",
+      "MECH01_BRANCH_AND_MODALITY_VERIFICATION",
+      "E2_OBJECTIVE_PREDICATE_CONSISTENCY_V4",
+      "DETERMINISTIC_SIGMA_COMPILER",
+      "EXTERNAL_PYSIGMA_VALIDATOR"
+    ],
+    "not_evaluated_contracts": [
+      "E2_LLM_RESPONSE_SCHEMA_C0",
+      "BENCHMARK_REPLAY_EFFECTIVENESS"
+    ]
+  }
+}

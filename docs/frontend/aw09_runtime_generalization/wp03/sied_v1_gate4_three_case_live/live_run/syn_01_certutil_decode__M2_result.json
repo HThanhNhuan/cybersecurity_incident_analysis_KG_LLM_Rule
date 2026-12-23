@@ -1,0 +1,244 @@
+{
+  "case_id": "syn_01_certutil_decode",
+  "arm": "M2",
+  "elapsed_seconds": 138.234,
+  "prompt_eval_count": 2645,
+  "eval_count": 883,
+  "status": "SUCCEEDED",
+  "llm_decision": {
+    "incident_analysis_summary": "The incident involves the execution of Windows certutil.exe to decode Base64\u2011encoded files on disk. Two process\u2011creation events were captured, both showing certutil.exe being invoked with the -decode flag to transform a .b64 or .txt file into a binary output. This activity matches known adversarial behavior where certutil is leveraged for payload staging and de\u2011obfuscation.",
+    "detection_objective": "Detect the execution of certutil.exe with a command line containing the \"-decode\" argument, indicating potential Base64 payload decoding. Monitor for the combination of the image path ending in \"certutil.exe\" and the presence of the \"-decode\" switch in the command line to flag suspicious decode activity.",
+    "predicate_groups": [
+      [
+        "C01",
+        "C03"
+      ],
+      [
+        "C04",
+        "C06"
+      ]
+    ],
+    "reference_knowledge_utilization": "Detection logic is supported by ATT&CK procedure references: APT28\u2019s use of certutil -decode (G0007), FIN13\u2019s decoding technique (G1016), and multiple analyst documents (AN0767, AN0769) describing built\u2011in tool exploitation for decoding obfuscated content.",
+    "graph_evidence_used": false,
+    "graph_evidence_aliases": [],
+    "graph_evidence_utilization": "None",
+    "rationale": "The chosen predicate groups require both the executable image (certutil.exe) and the -decode flag to be present, ensuring the detection is tied to the specific decoding action observed. This matches multiple reference entries that confirm the technique\u2019s relevance to adversarial staging and payload delivery.",
+    "limitations_or_abstention": "This rule will not trigger on certutil usage for other purposes (e.g., certificate management) or on decoding performed by alternate utilities. It also assumes the command line will be fully visible in process creation logs; hidden or obfuscated command lines may evade detection. No graph evidence was available, limiting contextual correlation.",
+    "abstain": false
+  },
+  "deterministic_resolution": {
+    "resolved_groups": [
+      [
+        "beh_2c33360de8ac",
+        "beh_5046bd4240ed"
+      ],
+      [
+        "beh_771426688a02",
+        "beh_e436a82479f7"
+      ]
+    ],
+    "resolved_candidate_ids": [
+      "beh_2c33360de8ac",
+      "beh_5046bd4240ed",
+      "beh_771426688a02",
+      "beh_e436a82479f7"
+    ],
+    "serialized_condition": "(beh_2c33360de8ac and beh_5046bd4240ed) or (beh_771426688a02 and beh_e436a82479f7)",
+    "reconstructed_evidence_ids": [
+      "obs-syn01_gen_01",
+      "obs-syn01_gen_02",
+      "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+      "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b"
+    ],
+    "llm_cited_graph_evidence_ids": []
+  },
+  "materialization": {
+    "status": "MATERIALIZED",
+    "errors": [],
+    "spec_dict": {
+      "ticket_id": "syn_01_certutil_decode",
+      "evidence_bundle_id": "gate4-syn_01_certutil_decode-M2",
+      "title": "GATE4 LIVE syn_01_certutil_decode M2",
+      "detection_objective": "Detect the execution of certutil.exe with a command line containing the \"-decode\" argument, indicating potential Base64 payload decoding. Monitor for the combination of the image path ending in \"certutil.exe\" and the presence of the \"-decode\" switch in the command line to flag suspicious decode activity.",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "beh_2c33360de8ac",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-decode",
+          "evidence_ids": [
+            "obs-syn01_gen_01",
+            "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17"
+          ]
+        },
+        {
+          "selection_id": "beh_5046bd4240ed",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\certutil.exe",
+          "evidence_ids": [
+            "obs-syn01_gen_01",
+            "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b"
+          ]
+        },
+        {
+          "selection_id": "beh_771426688a02",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-decode",
+          "evidence_ids": [
+            "obs-syn01_gen_02",
+            "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17"
+          ]
+        },
+        {
+          "selection_id": "beh_e436a82479f7",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\certutil.exe",
+          "evidence_ids": [
+            "obs-syn01_gen_02",
+            "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b"
+          ]
+        }
+      ],
+      "condition": "(beh_2c33360de8ac and beh_5046bd4240ed) or (beh_771426688a02 and beh_e436a82479f7)",
+      "evidence_ids": [
+        "obs-syn01_gen_01",
+        "obs-syn01_gen_02",
+        "relationship--921c2a85-eab7-4cfc-9ac5-98a463262c17",
+        "relationship--dddf6fd0-6d38-4f33-90dc-42ff99c5072b"
+      ],
+      "validated_confidence": 0.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ]
+    }
+  },
+  "c0_v2": {
+    "c0_version": "c0_v2_hardened",
+    "atomic_support": true,
+    "branch_support": true,
+    "incident_applicable": true,
+    "c0_accepted": true,
+    "c0_status": "SUPPORTED",
+    "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+    "human_confirmation_required": false,
+    "c0_violations": [],
+    "branch_traces": [
+      {
+        "branch_index": 0,
+        "observed_ref": "obs-syn01_gen_01",
+        "selections": [
+          "beh_2c33360de8ac",
+          "beh_5046bd4240ed"
+        ],
+        "supported": true
+      },
+      {
+        "branch_index": 1,
+        "observed_ref": "obs-syn01_gen_02",
+        "selections": [
+          "beh_771426688a02",
+          "beh_e436a82479f7"
+        ],
+        "supported": true
+      }
+    ]
+  },
+  "validator_status": "VERIFIED",
+  "validator_uncalibrated_score": 1.0,
+  "validator_messages": [],
+  "sigma_status": "COMPILED",
+  "pysigma_valid": true,
+  "pysigma_errors": [],
+  "diagnostic_replay": {
+    "confusion_matrix": {
+      "tp": 3,
+      "fp": 0,
+      "tn": 2,
+      "fn": 0
+    },
+    "exact_repeat_recall": "1/1",
+    "unseen_variant_recall": "2/2",
+    "unknown_events": 1,
+    "traces": [
+      {
+        "event_id": "SYN01_EVAL_01",
+        "status": "MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [
+          "beh_2c33360de8ac",
+          "beh_5046bd4240ed",
+          "beh_771426688a02",
+          "beh_e436a82479f7"
+        ],
+        "ground_truth_label": "ATTACK"
+      },
+      {
+        "event_id": "SYN01_EVAL_02",
+        "status": "MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [
+          "beh_2c33360de8ac",
+          "beh_5046bd4240ed",
+          "beh_771426688a02",
+          "beh_e436a82479f7"
+        ],
+        "ground_truth_label": "ATTACK"
+      },
+      {
+        "event_id": "SYN01_EVAL_03",
+        "status": "MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [
+          "beh_2c33360de8ac",
+          "beh_5046bd4240ed",
+          "beh_771426688a02",
+          "beh_e436a82479f7"
+        ],
+        "ground_truth_label": "ATTACK"
+      },
+      {
+        "event_id": "SYN01_EVAL_04",
+        "status": "NO_MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [
+          "beh_5046bd4240ed",
+          "beh_e436a82479f7"
+        ],
+        "ground_truth_label": "BENIGN"
+      },
+      {
+        "event_id": "SYN01_EVAL_05",
+        "status": "NO_MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [],
+        "ground_truth_label": "BENIGN"
+      },
+      {
+        "event_id": "SYN01_EVAL_06",
+        "status": "SKIPPED",
+        "reason": "LOGSOURCE_INCOMPATIBLE",
+        "missing_fields": [],
+        "matched_selections": [],
+        "ground_truth_label": "UNKNOWN"
+      }
+    ]
+  }
+}

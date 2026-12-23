@@ -1,0 +1,22 @@
+title: Suspicious Encoded PowerShell Execution
+id: 7483f79b-58bf-55aa-9326-b278000d43d9
+status: experimental
+description: Detects execution of Windows PowerShell with base64 encoded command arguments.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+author: CTI-Detection-Engineering-Pipeline
+date: '2026-10-15'
+tags:
+  - attack.t1059
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+  service: sysmon
+detection:
+  sel_cmd:
+    CommandLine|contains: -enc
+  sel_image:
+    Image|endswith: powershell.exe
+  condition: sel_image and sel_cmd
+level: high

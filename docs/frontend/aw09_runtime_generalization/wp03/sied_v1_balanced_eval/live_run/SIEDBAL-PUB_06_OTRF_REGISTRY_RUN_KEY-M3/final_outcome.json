@@ -1,0 +1,242 @@
+{
+  "event_type": "FINAL_OUTCOME",
+  "campaign_id": "WP03_SIED_V1_BALANCED_PAIRED_KG_EVAL_V1",
+  "campaign_manifest_sha256": "55aed7051570aa40f0dedb1c6c42742f417b7feeadebe0bcaa78dd2202a7210f",
+  "local_request_id": "SIEDBAL-PUB_06_OTRF_REGISTRY_RUN_KEY-M3",
+  "source_planned_request_id": "SIEDBAL-PUB_06_OTRF_REGISTRY_RUN_KEY-M3",
+  "case_id": "pub_06_otrf_registry_run_key",
+  "arm": "M3",
+  "status": "VERIFIED_AND_COMPILED",
+  "done": true,
+  "done_reason": "stop",
+  "raw_detection_spec_candidate": {
+    "spec_version": "1.0",
+    "ticket_id": "pub_06_otrf_registry_run_key",
+    "evidence_bundle_id": "sied-bal-pub_06_otrf_registry_run_key-m3",
+    "title": "LLMPredicateSelectionDraft",
+    "detection_objective": "T1547.001 - Registry Run Keys / Startup Folder",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "registry_event",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "tel-sied-pub06_gen_01"
+      ]
+    },
+    "required_fields": [
+      "Image",
+      "TargetObject"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "pred_9f941bb728ba",
+        "field": "Image",
+        "operator": "equals",
+        "value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "evidence_ids": [
+          "tel-sied-pub06_gen_01"
+        ],
+        "rationale": "Materialized from grounded registry pred_9f941bb728ba"
+      },
+      {
+        "selection_id": "pred_af7dd6adc323",
+        "field": "TargetObject",
+        "operator": "equals",
+        "value": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater",
+        "evidence_ids": [
+          "tel-sied-pub06_gen_01"
+        ],
+        "rationale": "Materialized from grounded registry pred_af7dd6adc323"
+      }
+    ],
+    "filters": [],
+    "condition": "(pred_9f941bb728ba and pred_af7dd6adc323)",
+    "rationale": "Observed PowerShell execution setting a Run key",
+    "evidence_ids": [
+      "tel-sied-pub06_gen_01"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.5,
+    "validated_confidence": null,
+    "limitations": [],
+    "validation_status": "VERIFIED",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "verification_result": {
+    "raw_selection_response": {
+      "title": "LLMPredicateSelectionDraft",
+      "detection_objective": "T1547.001 - Registry Run Keys / Startup Folder",
+      "log_source_category": null,
+      "log_source_product": null,
+      "selected_predicate_ids": [
+        "pred_9f941bb728ba",
+        "pred_af7dd6adc323"
+      ],
+      "condition": "(pred_9f941bb728ba and pred_af7dd6adc323)",
+      "attack_techniques": [],
+      "rationale": "Observed PowerShell execution setting a Run key",
+      "model_confidence": 0.5,
+      "limitations": [],
+      "abstain": false
+    },
+    "materialization_errors": [],
+    "logsource_resolutions": [
+      {
+        "field": "log_source.category",
+        "before": null,
+        "after": "registry_event",
+        "evidence_source": [
+          "tel-sied-pub06_gen_01"
+        ],
+        "resolution_policy": "deterministic_v1"
+      },
+      {
+        "field": "log_source.product",
+        "before": null,
+        "after": "windows",
+        "evidence_source": "ticket.platform/detection_context.platforms",
+        "resolution_policy": "deterministic_v1"
+      }
+    ],
+    "c0_accepted": true,
+    "c0_status": "SUPPORTED",
+    "c0_violations": [],
+    "incident_applicable": true,
+    "spec_validator_status": "VERIFIED",
+    "spec_validator_messages": [],
+    "pysigma_validation": {
+      "passed": true,
+      "pysigma_parse_status": "PASS",
+      "condition_validation_status": "PASS",
+      "core_validator_status": "PASS",
+      "errors": [],
+      "warnings": []
+    }
+  },
+  "verified_system_output": {
+    "status": "COMPILED",
+    "rule": {
+      "title": "LLMPredicateSelectionDraft",
+      "id": "502ec728-fd75-539b-a328-ebf7b508557d",
+      "status": "experimental",
+      "description": "T1547.001 - Registry Run Keys / Startup Folder",
+      "references": [],
+      "author": "CTI-Detection-Engineering-Pipeline",
+      "date": null,
+      "tags": [],
+      "logsource": {
+        "category": "registry_event",
+        "product": "windows",
+        "service": null,
+        "definition": null
+      },
+      "detection": {
+        "selections": {
+          "pred_9f941bb728ba": {
+            "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+          },
+          "pred_af7dd6adc323": {
+            "TargetObject": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater"
+          }
+        },
+        "condition": "(pred_9f941bb728ba and pred_af7dd6adc323)"
+      },
+      "falsepositives": null,
+      "level": "informational"
+    },
+    "yaml_rule": "title: LLMPredicateSelectionDraft\nid: 502ec728-fd75-539b-a328-ebf7b508557d\nstatus: experimental\ndescription: T1547.001 - Registry Run Keys / Startup Folder\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: registry_event\n  product: windows\ndetection:\n  pred_9f941bb728ba:\n    Image: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n  pred_af7dd6adc323:\n    TargetObject: HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater\n  condition: (pred_9f941bb728ba and pred_af7dd6adc323)\nlevel: informational\n",
+    "manifest": {
+      "rule_id": "502ec728-fd75-539b-a328-ebf7b508557d",
+      "ticket_id": "pub_06_otrf_registry_run_key",
+      "evidence_bundle_id": "sied-bal-pub_06_otrf_registry_run_key-m3",
+      "spec_hash": "72c709911fc849c333bf0c4eee8927243dcb284084e3915d5bb12a791cd01369",
+      "predicate_mappings": [
+        {
+          "sigma_selection_id": "pred_9f941bb728ba",
+          "field": "Image",
+          "modifier": null,
+          "value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "specification_path": "selection_conditions[0]",
+          "evidence_ids": [
+            "tel-sied-pub06_gen_01"
+          ],
+          "rationale": "Materialized from grounded registry pred_9f941bb728ba",
+          "spec_field": "Image",
+          "sigma_field": "Image",
+          "spec_operator": "equals",
+          "sigma_modifier": null,
+          "spec_value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+          "sigma_value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+        },
+        {
+          "sigma_selection_id": "pred_af7dd6adc323",
+          "field": "TargetObject",
+          "modifier": null,
+          "value": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater",
+          "specification_path": "selection_conditions[1]",
+          "evidence_ids": [
+            "tel-sied-pub06_gen_01"
+          ],
+          "rationale": "Materialized from grounded registry pred_af7dd6adc323",
+          "spec_field": "TargetObject",
+          "sigma_field": "TargetObject",
+          "spec_operator": "equals",
+          "sigma_modifier": null,
+          "spec_value": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater",
+          "sigma_value": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater"
+        }
+      ],
+      "attack_tag_mappings": {},
+      "logsource_mapping": {
+        "category": "registry_event",
+        "product": "windows"
+      },
+      "limitations": [],
+      "diagnostic_preview": false,
+      "compiled_at": null,
+      "yaml_hash": "39a730fbfc1caf901eb50fd31594e839d4e7a0c31c971c55e9bb67ebf80580a4",
+      "spec_sha256": "72c709911fc849c333bf0c4eee8927243dcb284084e3915d5bb12a791cd01369",
+      "yaml_sha256": "39a730fbfc1caf901eb50fd31594e839d4e7a0c31c971c55e9bb67ebf80580a4",
+      "condition_mapping": {
+        "spec_condition": "(pred_9f941bb728ba and pred_af7dd6adc323)",
+        "sigma_condition": "(pred_9f941bb728ba and pred_af7dd6adc323)"
+      },
+      "compiler_version": "v1.0.0-deterministic"
+    },
+    "issues": [],
+    "spec_hash": "72c709911fc849c333bf0c4eee8927243dcb284084e3915d5bb12a791cd01369",
+    "rule_hash": "39a730fbfc1caf901eb50fd31594e839d4e7a0c31c971c55e9bb67ebf80580a4"
+  },
+  "compiler_invoked": true,
+  "replay_effectiveness": "NOT_EVALUATED",
+  "telemetry": {
+    "http_status": 200,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "runner": "llamacpp",
+    "observed_context_allocation": 16384,
+    "observed_vram_allocation": 0,
+    "done": true,
+    "done_reason": "stop",
+    "prompt_tokens": 2544,
+    "generated_tokens": 475,
+    "load_duration_ns": 4074900,
+    "prompt_evaluation_duration_ns": 25868777000,
+    "generation_duration_ns": 43327241000,
+    "total_duration_ns": 69239434200,
+    "generation_tokens_per_second": 10.9631,
+    "wall_clock_seconds": 69.264,
+    "effective_decoding_config": {
+      "num_gpu": 0,
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "temperature": "NOT_AVAILABLE",
+      "reasoning_effort": "NOT_AVAILABLE"
+    }
+  },
+  "timestamp_utc": "2026-12-06T04:59:39.616261+00:00"
+}

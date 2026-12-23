@@ -1,0 +1,183 @@
+{
+  "status": "VERIFICATION_REJECTED",
+  "pre_revision": {
+    "draft_sha256": "8f9c673a0f9b6ed6fb99ade85a4cfbecf78d8eb4a8968d32c9bb49c920bd9b66",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'image' incompatible with 'process_creation'."
+      },
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_2",
+        "reason": "Field 'command_line' incompatible with 'process_creation'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['7f93a1e6-18a6-56a0-b20d-bec76e20c537', 'b430b7ef-04f1-583e-8e51-f2edeac620fc']).",
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source.",
+      "Claim support mismatch: selector 'sel_1' for process field 'image' cites evidence ['7f93a1e6-18a6-56a0-b20d-bec76e20c537'] lacking process or command execution claim support."
+    ]
+  },
+  "attempted_repairs": [
+    {
+      "type": "DROP_UNKNOWN_FIELD_COMPONENT",
+      "target": "sel_1",
+      "before": "image contains certutil.exe",
+      "after": null,
+      "basis": "field not in authoritative required_fields",
+      "condition_before": "sel_1 and sel_2",
+      "condition_after": "sel_2",
+      "weakens_detection": true
+    },
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "image",
+        "command_line"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "7f93a1e6-18a6-56a0-b20d-bec76e20c537",
+        "b430b7ef-04f1-583e-8e51-f2edeac620fc"
+      ],
+      "basis": "set union of component citations"
+    }
+  ],
+  "rejected_repairs": [],
+  "rolled_back_repairs": [
+    {
+      "type": "DROP_UNKNOWN_FIELD_COMPONENT",
+      "target": "sel_1",
+      "before": "image contains certutil.exe",
+      "after": null,
+      "basis": "field not in authoritative required_fields",
+      "condition_before": "sel_1 and sel_2",
+      "condition_after": "sel_2",
+      "weakens_detection": true
+    },
+    {
+      "type": "PRUNE_REQUIRED_FIELDS",
+      "target": "required_fields",
+      "before": [
+        "image",
+        "command_line"
+      ],
+      "after": [],
+      "basis": "authoritative required_fields"
+    },
+    {
+      "type": "RECOMPUTE_TOP_LEVEL_EVIDENCE_UNION",
+      "target": "evidence_ids",
+      "before": [],
+      "after": [
+        "7f93a1e6-18a6-56a0-b20d-bec76e20c537",
+        "b430b7ef-04f1-583e-8e51-f2edeac620fc"
+      ],
+      "basis": "set union of component citations"
+    },
+    {
+      "type": "ROLLBACK_SEMANTIC_PRESERVATION_GUARD",
+      "target": "selection_conditions/filters/citations",
+      "basis": "partial predicate deletion, broadening, or lexical citation reassignment blocked"
+    }
+  ],
+  "repairs": [],
+  "post_revision": {
+    "draft_sha256": "8f9c673a0f9b6ed6fb99ade85a4cfbecf78d8eb4a8968d32c9bb49c920bd9b66",
+    "c0_accepted": false,
+    "c0_status": "INCOMPATIBLE_SCHEMA",
+    "c0_violations": [
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_1",
+        "reason": "Field 'image' incompatible with 'process_creation'."
+      },
+      {
+        "code": "INCOMPATIBLE_SCHEMA",
+        "selection_id": "sel_2",
+        "reason": "Field 'command_line' incompatible with 'process_creation'."
+      }
+    ],
+    "spec_validator_status": "NEEDS_REVISION",
+    "spec_validator_messages": [
+      "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['7f93a1e6-18a6-56a0-b20d-bec76e20c537', 'b430b7ef-04f1-583e-8e51-f2edeac620fc']).",
+      "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+      "Absence of authoritative log-source context in evidence bundle prevents verification of log source.",
+      "Claim support mismatch: selector 'sel_1' for process field 'image' cites evidence ['7f93a1e6-18a6-56a0-b20d-bec76e20c537'] lacking process or command execution claim support."
+    ],
+    "incident_applicable": false
+  },
+  "revised_spec": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-DEMO-FINAL-001",
+    "evidence_bundle_id": "6704e33cf220e9b0ccf7fdbeee600daa",
+    "title": "Detect certutil.exe execution with -urlcache argument",
+    "detection_objective": "Identify adversary use of certutil to download a remote payload via specific command-line arguments",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "b430b7ef-04f1-583e-8e51-f2edeac620fc",
+        "7f93a1e6-18a6-56a0-b20d-bec76e20c537"
+      ]
+    },
+    "required_fields": [
+      "image",
+      "command_line"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "image",
+        "operator": "contains",
+        "value": "certutil.exe",
+        "evidence_ids": [
+          "7f93a1e6-18a6-56a0-b20d-bec76e20c537"
+        ],
+        "rationale": "Matches execution of certutil.exe"
+      },
+      {
+        "selection_id": "sel_2",
+        "field": "command_line",
+        "operator": "contains",
+        "value": "-urlcache",
+        "evidence_ids": [
+          "7f93a1e6-18a6-56a0-b20d-bec76e20c537"
+        ],
+        "rationale": "Identifies the -urlcache argument used to trigger a download"
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1 and sel_2",
+    "rationale": "The rule monitors Windows process creation events for certutil.exe with arguments indicative of payload download. Evidence from the ATT&CK repository maps certutil usage to Valid Accounts (T1078) and the argument patterns to Process Argument Spoofing strategy.",
+    "evidence_ids": [],
+    "confidence": 0.0,
+    "model_confidence": 0.8,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May miss certutil executions if arguments are obfuscated or removed via process argument spoofing"
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "compiler_invoked": false,
+  "sigma_compilation": null,
+  "pysigma_validation": null
+}

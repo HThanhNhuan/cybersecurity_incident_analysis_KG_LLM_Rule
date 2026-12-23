@@ -1,0 +1,163 @@
+{
+  "elapsed_seconds": 200.469,
+  "prompt_eval_count": 4500,
+  "eval_count": 1157,
+  "status": "SUCCEEDED",
+  "llm_decision": {
+    "incident_analysis_summary": "A Windows process creation event shows schtasks.exe was invoked to create a scheduled task named \"Disk Diag\" that runs explorer.exe with a JavaScript file. This indicates persistence via scheduled task creation.",
+    "detection_objective": "Monitor process creation of schtasks.exe with the /Create flag, along with the /TN (task name) and /TR (task action) parameters, to detect persistence via scheduled task creation on Windows systems.",
+    "predicate_groups": [
+      [
+        "C02",
+        "C33"
+      ]
+    ],
+    "reference_knowledge_utilization": "[\"relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597\",\"relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f\"]",
+    "graph_evidence_used": true,
+    "graph_evidence_aliases": [
+      "G01"
+    ],
+    "graph_evidence_utilization": "Strategy DET0441 is mapped to ATT&CK technique T1053.005 for scheduled task creation, providing a graph-based context for the detection.",
+    "rationale": "Alias C02 confirms the presence of the /Create flag in the command line (supported by ATT&CK reference). Alias C33 confirms the executable is schtasks.exe (endswith). Both aliases are referenced in the ATT&CK procedure records, satisfying the schema constraints for observed entailment and reference support.",
+    "limitations_or_abstention": "The detection may generate false positives when legitimate administrators or system services create scheduled tasks. No claim is made that this rule is 100% effective, and additional context (e.g., task owner, schedule, command) would reduce noise.",
+    "abstain": false
+  },
+  "deterministic_resolution": {
+    "resolved_groups": [
+      [
+        "beh_16835b0474dc",
+        "beh_e95b9789e8d8"
+      ]
+    ],
+    "resolved_candidate_ids": [
+      "beh_16835b0474dc",
+      "beh_e95b9789e8d8"
+    ],
+    "serialized_condition": "beh_16835b0474dc and beh_e95b9789e8d8",
+    "reconstructed_evidence_ids": [
+      "obs-pub05_gen_01",
+      "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+      "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+    ],
+    "llm_cited_graph_evidence_ids": [
+      "strategy:DET0441"
+    ]
+  },
+  "materialization": {
+    "status": "MATERIALIZED",
+    "errors": [],
+    "spec_dict": {
+      "ticket_id": "pub_05_splunk_schtasks",
+      "evidence_bundle_id": "gate3-v3-pub_05_splunk_schtasks-M3",
+      "title": "GATE3 V3 LIVE pub_05_splunk_schtasks M3",
+      "detection_objective": "Monitor process creation of schtasks.exe with the /Create flag, along with the /TN (task name) and /TR (task action) parameters, to detect persistence via scheduled task creation on Windows systems.",
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "required_fields": [
+        "CommandLine",
+        "Image"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "beh_16835b0474dc",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/Create",
+          "evidence_ids": [
+            "obs-pub05_gen_01",
+            "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597"
+          ]
+        },
+        {
+          "selection_id": "beh_e95b9789e8d8",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\schtasks.exe",
+          "evidence_ids": [
+            "obs-pub05_gen_01",
+            "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+          ]
+        }
+      ],
+      "condition": "beh_16835b0474dc and beh_e95b9789e8d8",
+      "evidence_ids": [
+        "obs-pub05_gen_01",
+        "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+        "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+      ],
+      "validated_confidence": 0.0,
+      "attack_techniques": [],
+      "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+      "limitations": [
+        "Requires researcher review and held-out validation."
+      ]
+    }
+  },
+  "c0_v2": {
+    "c0_version": "c0_v2_hardened",
+    "atomic_support": true,
+    "branch_support": true,
+    "incident_applicable": true,
+    "c0_accepted": true,
+    "c0_status": "SUPPORTED",
+    "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+    "human_confirmation_required": false,
+    "c0_violations": [],
+    "branch_traces": [
+      {
+        "branch_index": 0,
+        "observed_ref": "obs-pub05_gen_01",
+        "selections": [
+          "beh_16835b0474dc",
+          "beh_e95b9789e8d8"
+        ],
+        "supported": true
+      }
+    ]
+  },
+  "validator_status": "VERIFIED",
+  "validator_uncalibrated_score": 1.0,
+  "validator_messages": [],
+  "sigma_status": "COMPILED",
+  "pysigma_valid": true,
+  "pysigma_errors": [],
+  "diagnostic_replay": {
+    "confusion_matrix": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 2,
+      "fn": 0
+    },
+    "traces": [
+      {
+        "event_id": "PUB05_EVAL_01",
+        "status": "MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [
+          "beh_16835b0474dc",
+          "beh_e95b9789e8d8"
+        ],
+        "ground_truth_label": "ATTACK"
+      },
+      {
+        "event_id": "PUB05_EVAL_02",
+        "status": "NO_MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [],
+        "ground_truth_label": "BENIGN"
+      },
+      {
+        "event_id": "PUB05_EVAL_03",
+        "status": "NO_MATCH",
+        "reason": "CONDITION_EVALUATED",
+        "missing_fields": [],
+        "matched_selections": [],
+        "ground_truth_label": "BENIGN"
+      }
+    ]
+  }
+}

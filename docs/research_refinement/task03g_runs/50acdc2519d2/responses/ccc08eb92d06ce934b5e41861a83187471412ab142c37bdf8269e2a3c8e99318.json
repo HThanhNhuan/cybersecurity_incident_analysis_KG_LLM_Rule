@@ -1,0 +1,48 @@
+{
+  "transport_status": "OK",
+  "inference_latency_seconds": 143.328,
+  "prompt_eval_count": 2724,
+  "eval_count": 1118,
+  "done_reason": "stop",
+  "content": "{\n  \"abstain\": false,\n  \"contextual_notes\": [\n    \"PowerShell is frequently used by adversaries to create persistence by adding entries to the Run registry key under HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run. The observed event shows a PowerShell executable creating a value named \\\"Updater\\\" in this key, which aligns with known ATT&CK techniques for persistence.\",\n    \"The detection logic requires both the image and target object predicates to be satisfied within the same observation, ensuring that the event is specifically a PowerShell process modifying a Run key.\"\n  ],\n  \"detection_objective\": \"Detect when a PowerShell process creates or modifies a registry Run key under HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run.\",\n  \"graph_evidence_aliases\": [],\n  \"graph_evidence_used\": false,\n  \"graph_evidence_utilization\": \"No graph evidence was directly referenced in the detection logic.\",\n  \"incident_analysis_summary\": \"An event was logged where the system process C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe created or modified the registry value HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run\\\\Updater. This activity is indicative of persistence mechanisms employed by malware.\",\n  \"limitations_or_abstention\": \"The detection may generate false positives if legitimate PowerShell scripts or system utilities legitimately add entries to the Run key. Additional context such as command line arguments or the presence of a malicious payload would improve confidence.\",\n  \"predicate_groups\": [\n    [\n      \"C01\",\n      \"C02\"\n    ]\n  ],\n  \"rationale\": \"The candidate registry entries C01 (Image endswith \\\\powershell.exe) and C02 (TargetObject contains \\\\CurrentVersion\\\\Run) together satisfy the observation that a PowerShell process is modifying a Run key. The verification requirement \\\"MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION\\\" is met by combining these two predicates. Reference guidance entries 1, 2, 3, 5, and 6 provide documented evidence that PowerShell is used to add Run key entries for persistence.\",\n  \"reference_knowledge_utilization\": \"1, 2, 3, 5, 6\",\n  \"required_detection_claims\": [\n    \"C01\",\n    \"C02\"\n  ]\n}",
+  "raw_response": {
+    "model": "gpt-oss:20b",
+    "created_at": "2026-12-07T06:33:40.216603Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"abstain\": false,\n  \"contextual_notes\": [\n    \"PowerShell is frequently used by adversaries to create persistence by adding entries to the Run registry key under HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run. The observed event shows a PowerShell executable creating a value named \\\"Updater\\\" in this key, which aligns with known ATT&CK techniques for persistence.\",\n    \"The detection logic requires both the image and target object predicates to be satisfied within the same observation, ensuring that the event is specifically a PowerShell process modifying a Run key.\"\n  ],\n  \"detection_objective\": \"Detect when a PowerShell process creates or modifies a registry Run key under HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run.\",\n  \"graph_evidence_aliases\": [],\n  \"graph_evidence_used\": false,\n  \"graph_evidence_utilization\": \"No graph evidence was directly referenced in the detection logic.\",\n  \"incident_analysis_summary\": \"An event was logged where the system process C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe created or modified the registry value HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run\\\\Updater. This activity is indicative of persistence mechanisms employed by malware.\",\n  \"limitations_or_abstention\": \"The detection may generate false positives if legitimate PowerShell scripts or system utilities legitimately add entries to the Run key. Additional context such as command line arguments or the presence of a malicious payload would improve confidence.\",\n  \"predicate_groups\": [\n    [\n      \"C01\",\n      \"C02\"\n    ]\n  ],\n  \"rationale\": \"The candidate registry entries C01 (Image endswith \\\\powershell.exe) and C02 (TargetObject contains \\\\CurrentVersion\\\\Run) together satisfy the observation that a PowerShell process is modifying a Run key. The verification requirement \\\"MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION\\\" is met by combining these two predicates. Reference guidance entries 1, 2, 3, 5, and 6 provide documented evidence that PowerShell is used to add Run key entries for persistence.\",\n  \"reference_knowledge_utilization\": \"1, 2, 3, 5, 6\",\n  \"required_detection_claims\": [\n    \"C01\",\n    \"C02\"\n  ]\n}",
+      "thinking": "We need to produce JSON with required fields. We have candidate_registry with two candidates: C01 (Image endswith \\powershell.exe) and C02 (TargetObject contains \\CurrentVersion\\Run). Both have verification requirements: must pair with command or target predicate. We have same observation conjunction required. So we need to combine them: both must be present in same observation. So predicate_groups: one group with both C01 AND C02. So predicate_groups = [[\"C01\",\"C02\"]]. required_detection_claims: list of executable conditions required by selected predicate_groups. That would be the conditions: Image endswith \\powershell.exe AND TargetObject contains \\CurrentVersion\\Run. We need to use the exact Cxx aliases. So required_detection_claims = [\"C01\",\"C02\"]? Wait requirement: \"list ONLY the executable conditions required by your selected predicate_groups.\" So we list the aliases of the conditions. So yes [\"C01\",\"C02\"].\n\ncontextual_notes: background info, maybe mention that PowerShell used to set Run key for persistence. Provide some context.\n\ngraph_evidence_used: we have graph evidence G01 etc. But are they used? The candidate C01 has has_graph_support true. But we didn't use graph evidence? The graph evidence is about analytic 0589 etc. But we didn't use them. The instruction: set graph_evidence_used=true and cite Gxx aliases ONLY if graph_evidence is present and used; otherwise false. We didn't use graph evidence. So graph_evidence_used=false, graph_evidence_aliases=[].\n\nreference_knowledge_utilization: we should list references used. We have reference_guidance entries. We can include the ranks or IDs. Probably list the record_kind and supporting_span. But we need to produce a list of references used. We can include the IDs of reference_guidance entries that support the detection. We can include the first few. But we need to be concise. Let's include the IDs of the reference_guidance entries that mention PowerShell adding Run key. Those are ranks 1,2,3,5,6, etc. We can list them as strings. Maybe include the record_kind and supporting_span. But the field likely expects a list of strings. We'll include the record IDs: maybe \"ref-1\", \"ref-2\", etc. But we don't have IDs. We can use the rank numbers as identifiers. Let's include the supporting_span text? Might be too long. We'll just list the ranks.\n\ndetection_objective: \"Detect persistence via PowerShell modifying HKLM\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Run registry key.\"\n\nincident_analysis_summary: Summarize the incident: observed PowerShell setting HKLM Run key.\n\ngraph_evidence_aliases: empty.\n\nrationale: explain reasoning.\n\nlimitations_or_abstention: mention that detection may produce false positives if legitimate PowerShell scripts modify Run key.\n\nabstain: false.\n\nEnsure predicate_groups has at least one non-empty group. Yes.\n\nNow produce JSON."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 143313043300,
+    "load_duration": 4599300,
+    "prompt_eval_count": 2724,
+    "prompt_eval_cached_count": 1159,
+    "prompt_eval_duration": 28638380000,
+    "eval_count": 1118,
+    "eval_duration": 114585663000
+  },
+  "manifest_sha256": "50acdc2519d2e20f057d692b70d6aade1555ba0e2d2d77390fc1217b20f7ac50",
+  "methodology_version": "task03g_recovery_v1",
+  "runtime_config": {
+    "provider": "ollama_local",
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "tags_endpoint": "http://127.0.0.1:11434/api/tags",
+    "model": "gpt-oss:20b",
+    "pinned_model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "temperature": 0.0,
+    "num_gpu": 0,
+    "num_ctx": 16384,
+    "num_predict": 6144,
+    "http_timeout_seconds": 1800.0,
+    "retries": 0,
+    "fallback": false,
+    "automatic_repair": false
+  },
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "request_sha256": "03426230a7988e3d7ddc40a29a99d08f1eb62612b93f86199d5bfad7342cbf60",
+  "alias_map_sha256": "af12b06cdf14fc5d5b8388799288fad322eba13fb642f9f819fe92a90308a04d",
+  "response_content_sha256": "0d3215c3cc073dbe7d991bfe05c688aa717e4c926fe035f7ce9fc7531fbef041"
+}

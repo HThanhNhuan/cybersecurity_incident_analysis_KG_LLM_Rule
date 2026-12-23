@@ -1,0 +1,19 @@
+title: MSHTA Remote HTA Execution
+id: 8fdef3ec-38b4-5f62-8410-4d026bb1fb3b
+status: experimental
+description: Detect process_creation activity matching mshta.exe and .hta.
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  can_0a7444ab0f:
+    Image|endswith: \mshta.exe
+  can_30e00f12b9:
+    CommandLine|contains: .hta
+  can_a108add753:
+    CommandLine|contains: .hta
+  can_e776ea69a6:
+    Image|endswith: \mshta.exe
+  condition: (can_0a7444ab0f and can_a108add753) or (can_30e00f12b9 and can_e776ea69a6)
+level: informational

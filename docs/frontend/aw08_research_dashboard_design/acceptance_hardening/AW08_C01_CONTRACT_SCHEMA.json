@@ -1,0 +1,535 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sigmagen.local/schemas/aw08_c01_acceptance_hardening_registry.schema.json",
+  "title": "SigmaGen AW-08 C01 Acceptance Hardened Scientific Registry Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "repository_root_policy",
+    "database_invariant",
+    "canonical_case_ownership",
+    "cohort_reconciliation_app44b",
+    "ground_truth_gate_parity",
+    "artifact_manifest_summary",
+    "extraction_summary",
+    "experiments"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "minLength": 1 },
+    "repository_root_policy": { "type": "string", "minLength": 1 },
+    "database_invariant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "expected_sha256", "observed_sha256", "observed_size_bytes", "verification_status"],
+      "properties": {
+        "path": { "const": "data/app.db" },
+        "expected_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "observed_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "observed_size_bytes": { "type": ["integer", "null"], "minimum": 0 },
+        "verification_status": { "type": "string" }
+      }
+    },
+    "canonical_case_ownership": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "authoritative_case_id", "selection_policy", "matching_version_rows_count",
+          "total_case_rule_rows_in_db", "ticket_id", "manifest_ticket_id",
+          "manifest_ticket_discrepancy_preserved", "attack_technique_id",
+          "db_rule_id", "logical_rule_id", "rule_version", "sigma_yaml_uuid",
+          "yaml_file_uuid", "generation_run_id", "detection_specification_id",
+          "artifact_path", "artifact_sha256_db", "artifact_sha256_observed",
+          "evaluation_runs", "replay_runs", "benchmark_event_ids", "replay_case02_event_ids_count"
+        ],
+        "properties": {
+          "authoritative_case_id": { "type": "string" },
+          "selection_policy": { "type": "string" },
+          "matching_version_rows_count": { "type": "integer", "const": 1 },
+          "total_case_rule_rows_in_db": { "type": "integer", "minimum": 1 },
+          "ticket_id": { "type": "string" },
+          "manifest_ticket_id": { "type": ["string", "null"] },
+          "manifest_ticket_discrepancy_preserved": { "type": "boolean" },
+          "attack_technique_id": { "type": "string" },
+          "db_rule_id": { "type": "string" },
+          "logical_rule_id": { "type": "string" },
+          "rule_version": { "type": "integer", "minimum": 1 },
+          "sigma_yaml_uuid": { "type": "string" },
+          "yaml_file_uuid": { "type": ["string", "null"] },
+          "generation_run_id": { "type": "string" },
+          "detection_specification_id": { "type": "string" },
+          "artifact_path": { "type": "string" },
+          "artifact_sha256_db": { "type": "string" },
+          "artifact_sha256_observed": { "type": ["string", "null"] },
+          "evaluation_runs": { "type": "array" },
+          "replay_runs": { "type": "array" },
+          "benchmark_event_ids": { "type": "array", "items": { "type": "string" } },
+          "replay_case02_event_ids_count": { "type": ["integer", "null"] }
+        }
+      }
+    },
+    "cohort_reconciliation_app44b": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "paired_cases_reported", "paired_runs_reported", "matched_pair_run_ids_in_snapshot",
+        "completed_pair_runs_in_snapshot", "failed_pair_runs_in_snapshot",
+        "preexisting_baseline_runs_in_snapshot", "total_snapshot_runs",
+        "architecture_filtered_snapshot_runs", "cohort_resolution_status", "pair_records"
+      ],
+      "properties": {
+        "paired_cases_reported": { "type": "integer" },
+        "paired_runs_reported": { "type": "integer" },
+        "matched_pair_run_ids_in_snapshot": { "type": "integer" },
+        "completed_pair_runs_in_snapshot": { "type": "integer" },
+        "failed_pair_runs_in_snapshot": { "type": "integer" },
+        "preexisting_baseline_runs_in_snapshot": { "type": "integer" },
+        "total_snapshot_runs": { "type": "integer" },
+        "architecture_filtered_snapshot_runs": { "type": "integer" },
+        "cohort_resolution_status": { "type": "string" },
+        "pair_records": { "type": "array" }
+      }
+    },
+    "ground_truth_gate_parity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parity_status", "fixtures_tested", "fixtures_passed", "checked_at"],
+      "properties": {
+        "parity_status": { "enum": ["PARITY_VERIFIED_WITH_CANONICAL_TS", "UNVERIFIED_PORT"] },
+        "fixtures_tested": { "type": "integer", "minimum": 0 },
+        "fixtures_passed": { "type": "integer", "minimum": 0 },
+        "checked_at": { "type": "string" }
+      }
+    },
+    "artifact_manifest_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total_artifacts", "status_counts", "expected_manifest_path", "observed_manifest_path"],
+      "properties": {
+        "total_artifacts": { "type": "integer", "minimum": 0 },
+        "status_counts": { "type": "object" },
+        "expected_manifest_path": { "type": "string" },
+        "observed_manifest_path": { "type": "string" }
+      }
+    },
+    "extraction_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_experiments", "total_observations",
+        "claim_verification_counts", "claim_extraction_counts",
+        "unresolved_observation_ids"
+      ],
+      "properties": {
+        "total_experiments": { "type": "integer", "minimum": 1 },
+        "total_observations": { "type": "integer", "minimum": 1 },
+        "claim_verification_counts": { "type": "object" },
+        "claim_extraction_counts": { "type": "object" },
+        "unresolved_observation_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "experiments": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/ExperimentEntry" }
+    }
+  },
+  "$defs": {
+    "ExperimentEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "qualified_id", "historical_id", "title", "experiment_type",
+        "execution_lifecycle", "ground_truth_availability", "metric_eligibility",
+        "reproducibility_status", "evidence_reconstruction_status", "experimental_reproduction_status",
+        "artifact_integrity_status", "claim_verification_summary",
+        "dataset_scope", "provider_attribution", "hypothesis_provenance",
+        "interpretation_boundaries", "artifact_paths", "observations"
+      ],
+      "properties": {
+        "qualified_id": { "type": "string", "minLength": 1 },
+        "historical_id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "experiment_type": {
+          "enum": [
+            "CONTROLLED_BENCHMARK", "LIVE_PROVIDER_PILOT", "SYNTHETIC_CONTROL",
+            "AUTOMATED_REGRESSION_SUITE", "IMPLEMENTATION_CAPABILITY", "PROSPECTIVE_PROTOCOL"
+          ]
+        },
+        "execution_lifecycle": {
+          "enum": ["HISTORICAL_RECORDED", "PARTIALLY_EVALUATED", "NOT_RUN", "DEFERRED", "INCOMPLETE_EXECUTION"]
+        },
+        "ground_truth_availability": {
+          "enum": ["AVAILABLE", "PARTIAL", "UNAVAILABLE", "NOT_APPLICABLE"]
+        },
+        "metric_eligibility": {
+          "enum": [
+            "OFFICIAL_ELIGIBLE", "DIAGNOSTIC_ONLY", "WITHHELD_UNLABELED",
+            "WITHHELD_CONTRADICTION", "WITHHELD_STATUS", "NOT_APPLICABLE"
+          ]
+        },
+        "reproducibility_status": {
+          "enum": [
+            "EVIDENCE_RECONSTRUCTION_VERIFIED_OFFLINE", "EXPERIMENTAL_REPRODUCTION_NOT_RUN",
+            "NOT_REPRODUCIBLE_EXTERNAL_PROVIDER", "PROTOCOL_ONLY_NOT_RUN", "NOT_ASSESSED"
+          ]
+        },
+        "evidence_reconstruction_status": {
+          "enum": ["VERIFIED_FROM_HISTORICAL_ARTIFACTS", "PARTIAL_RECONSTRUCTION", "PROTOCOL_ONLY"]
+        },
+        "experimental_reproduction_status": {
+          "enum": ["NOT_EXECUTED_IN_AW08", "EXTERNAL_PROVIDER_NON_DETERMINISTIC", "NOT_RUN_DEFERRED"]
+        },
+        "artifact_integrity_status": {
+          "enum": [
+            "ALL_VERIFIED_MATCH", "MIXED_VERIFIED_AND_FINGERPRINT", "FINGERPRINT_ONLY",
+            "HAS_MISMATCH_OR_MISSING", "NOT_ASSESSED"
+          ]
+        },
+        "claim_verification_summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["total", "confirmed", "recorded_only", "derived", "discrepant", "not_recorded_or_unavailable"],
+          "properties": {
+            "total": { "type": "integer", "minimum": 0 },
+            "confirmed": { "type": "integer", "minimum": 0 },
+            "recorded_only": { "type": "integer", "minimum": 0 },
+            "derived": { "type": "integer", "minimum": 0 },
+            "discrepant": { "type": "integer", "minimum": 0 },
+            "not_recorded_or_unavailable": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "dataset_scope": { "type": "object" },
+        "provider_attribution": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "requested_model",
+            "artifact_recorded_model_identifier",
+            "independently_established_runtime_model",
+            "controlled_provider_identity",
+            "provider_metadata_status"
+          ],
+          "properties": {
+            "requested_model": { "type": ["string", "null"] },
+            "artifact_recorded_model_identifier": { "type": ["string", "null"] },
+            "independently_established_runtime_model": { "type": ["string", "null"] },
+            "controlled_provider_identity": { "type": ["string", "null"] },
+            "provider_metadata_status": {
+              "enum": [
+                "CONTROLLED_PROVIDER_RECORDED",
+                "SUMMARY_ONLY_RUNTIME_UNVERIFIED",
+                "LOCAL_DETERMINISTIC_ENGINE",
+                "UNKNOWN"
+              ]
+            }
+          }
+        },
+        "hypothesis_provenance": { "type": "string", "minLength": 1 },
+        "interpretation_boundaries": { "type": "array", "items": { "type": "string" } },
+        "artifact_paths": { "type": "array", "items": { "type": "string" } },
+        "observations": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/ObservationUnion" }
+        }
+      }
+    },
+    "ObservationUnion": {
+      "oneOf": [
+        { "$ref": "#/$defs/ObsProportion" },
+        { "$ref": "#/$defs/ObsRateNoCounts" },
+        { "$ref": "#/$defs/ObsMeanAggregate" },
+        { "$ref": "#/$defs/ObsCount" },
+        { "$ref": "#/$defs/ObsCategorical" },
+        { "$ref": "#/$defs/ObsAbsent" }
+      ]
+    },
+    "ObsProportion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observation_id", "qualified_id", "historical_id", "description", "metric_kind",
+        "source_artifact_path", "source_locator", "source_artifact_sha256_observed",
+        "recorded_value", "recalculated_value", "numerator", "denominator",
+        "sample_unit", "evaluation_scope", "aggregation_method",
+        "claim_extraction_status", "claim_verification_status",
+        "validation_notes", "interpretation_boundary", "value_origin",
+        "metric_eligibility", "ground_truth_availability", "artifact_integrity_status",
+        "formatted_display"
+      ],
+      "properties": {
+        "observation_id": { "type": "string", "minLength": 1 },
+        "qualified_id": { "type": "string", "minLength": 1 },
+        "historical_id": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "metric_kind": { "const": "PROPORTION" },
+        "source_artifact_path": { "type": "string" },
+        "source_locator": { "type": "string" },
+        "source_artifact_sha256_observed": { "type": ["string", "null"] },
+        "recorded_value": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "recalculated_value": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "recalculation": { "type": ["string", "null"] },
+        "source_decimals": { "type": ["integer", "null"], "minimum": 0 },
+        "numerator": { "type": ["integer", "null"], "minimum": 0 },
+        "denominator": { "type": ["integer", "null"], "minimum": 0 },
+        "range_min": { "type": "number", "minimum": 0, "maximum": 1 },
+        "range_max": { "type": "number", "minimum": 0, "maximum": 1 },
+        "sample_unit": { "type": "string" },
+        "evaluation_scope": { "type": "string" },
+        "aggregation_method": { "enum": ["SIMPLE_PROPORTION", "MICRO_POOLED"] },
+        "claim_extraction_status": { "const": "EXTRACTED" },
+        "claim_verification_status": {
+          "enum": [
+            "RECALCULATION_CONFIRMED", "RECALCULATION_DISCREPANT", "RECORDED_ONLY",
+            "ZERO_DENOMINATOR", "INCOMPLETE", "INVALID_VALUE", "SOURCE_UNAVAILABLE", "LOCATOR_INVALID",
+            "DERIVED_FROM_SOURCE_COUNTS"
+          ]
+        },
+        "validation_notes": { "type": "array", "items": { "type": "string" } },
+        "interpretation_boundary": { "type": "string" },
+        "value_origin": { "enum": ["HISTORICAL_REPORTED", "RECALCULATED", "DIAGNOSTIC"] },
+        "metric_eligibility": {
+          "enum": ["OFFICIAL_ELIGIBLE", "DIAGNOSTIC_ONLY", "WITHHELD_UNLABELED", "WITHHELD_CONTRADICTION", "WITHHELD_STATUS", "NOT_APPLICABLE"]
+        },
+        "ground_truth_availability": { "enum": ["AVAILABLE", "PARTIAL", "UNAVAILABLE", "NOT_APPLICABLE"] },
+        "artifact_integrity_status": { "type": "string" },
+        "formatted_display": { "type": "string" },
+        "expected_value": {},
+        "expected_source": { "type": ["string", "null"] }
+      }
+    },
+    "ObsRateNoCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observation_id", "qualified_id", "historical_id", "description", "metric_kind",
+        "source_artifact_path", "source_locator", "source_artifact_sha256_observed",
+        "recorded_value", "recalculated_value", "sample_unit", "evaluation_scope",
+        "aggregation_method", "claim_extraction_status", "claim_verification_status",
+        "validation_notes", "interpretation_boundary", "value_origin",
+        "metric_eligibility", "ground_truth_availability", "artifact_integrity_status",
+        "formatted_display"
+      ],
+      "properties": {
+        "observation_id": { "type": "string", "minLength": 1 },
+        "qualified_id": { "type": "string", "minLength": 1 },
+        "historical_id": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "metric_kind": { "const": "RATE_NO_COUNTS" },
+        "source_artifact_path": { "type": "string" },
+        "source_locator": { "type": "string" },
+        "source_artifact_sha256_observed": { "type": ["string", "null"] },
+        "recorded_value": { "type": "number", "minimum": 0, "maximum": 1 },
+        "recalculated_value": { "type": ["number", "null"] },
+        "recalculation": { "type": ["string", "null"] },
+        "source_decimals": { "type": ["integer", "null"], "minimum": 0 },
+        "range_min": { "type": "number", "minimum": 0, "maximum": 1 },
+        "range_max": { "type": "number", "minimum": 0, "maximum": 1 },
+        "sample_unit": { "type": "string" },
+        "evaluation_scope": { "type": "string" },
+        "aggregation_method": { "enum": ["SIMPLE_PROPORTION", "MICRO_POOLED"] },
+        "claim_extraction_status": { "const": "EXTRACTED" },
+        "claim_verification_status": { "enum": ["RECORDED_ONLY", "RECALCULATION_CONFIRMED", "RECALCULATION_DISCREPANT"] },
+        "validation_notes": { "type": "array", "items": { "type": "string" } },
+        "interpretation_boundary": { "type": "string" },
+        "value_origin": { "enum": ["HISTORICAL_REPORTED", "RECALCULATED", "DIAGNOSTIC"] },
+        "metric_eligibility": {
+          "enum": ["OFFICIAL_ELIGIBLE", "DIAGNOSTIC_ONLY", "WITHHELD_UNLABELED", "WITHHELD_CONTRADICTION", "WITHHELD_STATUS", "NOT_APPLICABLE"]
+        },
+        "ground_truth_availability": { "enum": ["AVAILABLE", "PARTIAL", "UNAVAILABLE", "NOT_APPLICABLE"] },
+        "artifact_integrity_status": { "type": "string" },
+        "formatted_display": { "type": "string" }
+      }
+    },
+    "ObsMeanAggregate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observation_id", "qualified_id", "historical_id", "description", "metric_kind",
+        "source_artifact_path", "source_locator", "source_artifact_sha256_observed",
+        "recorded_value", "recalculated_value",
+        "contributing_unit_count", "contributing_unit_name", "range_min", "range_max",
+        "sample_unit", "evaluation_scope", "aggregation_method",
+        "claim_extraction_status", "claim_verification_status",
+        "validation_notes", "interpretation_boundary", "value_origin",
+        "metric_eligibility", "ground_truth_availability", "artifact_integrity_status",
+        "formatted_display"
+      ],
+      "properties": {
+        "observation_id": { "type": "string", "minLength": 1 },
+        "qualified_id": { "type": "string", "minLength": 1 },
+        "historical_id": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "metric_kind": { "const": "MEAN_AGGREGATE" },
+        "source_artifact_path": { "type": "string" },
+        "source_locator": { "type": "string" },
+        "source_artifact_sha256_observed": { "type": ["string", "null"] },
+        "recorded_value": { "type": ["number", "null"] },
+        "recalculated_value": { "type": ["number", "null"] },
+        "recalculation": { "type": ["string", "null"] },
+        "source_decimals": { "type": ["integer", "null"], "minimum": 0 },
+        "contributing_unit_count": { "type": ["integer", "null"], "minimum": 1 },
+        "contributing_unit_name": { "type": "string", "minLength": 1 },
+        "range_min": { "type": "number", "minimum": -1, "maximum": 1 },
+        "range_max": { "type": "number", "minimum": -1, "maximum": 1 },
+        "is_signed_delta": { "type": "boolean" },
+        "sample_unit": { "type": "string" },
+        "evaluation_scope": { "type": "string" },
+        "aggregation_method": { "enum": ["MACRO_AVERAGE_OF_UNITS", "MEAN_OF_PER_QUERY", "MEAN_OF_PER_TICKET"] },
+        "claim_extraction_status": { "const": "EXTRACTED" },
+        "claim_verification_status": {
+          "enum": ["RECALCULATION_CONFIRMED", "RECALCULATION_DISCREPANT", "RECORDED_ONLY", "INCOMPLETE", "INVALID_VALUE", "ZERO_DENOMINATOR"]
+        },
+        "validation_notes": { "type": "array", "items": { "type": "string" } },
+        "interpretation_boundary": { "type": "string" },
+        "value_origin": { "enum": ["HISTORICAL_REPORTED", "RECALCULATED", "DIAGNOSTIC"] },
+        "metric_eligibility": {
+          "enum": ["OFFICIAL_ELIGIBLE", "DIAGNOSTIC_ONLY", "WITHHELD_UNLABELED", "WITHHELD_CONTRADICTION", "WITHHELD_STATUS", "NOT_APPLICABLE"]
+        },
+        "ground_truth_availability": { "enum": ["AVAILABLE", "PARTIAL", "UNAVAILABLE", "NOT_APPLICABLE"] },
+        "artifact_integrity_status": { "type": "string" },
+        "formatted_display": { "type": "string" }
+      }
+    },
+    "ObsCount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observation_id", "qualified_id", "historical_id", "description", "metric_kind",
+        "source_artifact_path", "source_locator", "source_artifact_sha256_observed",
+        "recorded_value", "recalculated_value", "sample_unit", "evaluation_scope",
+        "aggregation_method", "claim_extraction_status", "claim_verification_status",
+        "validation_notes", "interpretation_boundary", "value_origin",
+        "metric_eligibility", "ground_truth_availability", "artifact_integrity_status",
+        "formatted_display"
+      ],
+      "properties": {
+        "observation_id": { "type": "string", "minLength": 1 },
+        "qualified_id": { "type": "string", "minLength": 1 },
+        "historical_id": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "metric_kind": { "const": "COUNT" },
+        "source_artifact_path": { "type": "string" },
+        "source_locator": { "type": "string" },
+        "source_artifact_sha256_observed": { "type": ["string", "null"] },
+        "recorded_value": { "type": ["integer", "null"], "minimum": 0 },
+        "recalculated_value": { "type": ["integer", "null"], "minimum": 0 },
+        "recalculation": { "type": ["string", "null"] },
+        "source_decimals": { "type": ["integer", "null"] },
+        "sample_unit": { "type": "string" },
+        "evaluation_scope": { "type": "string" },
+        "aggregation_method": { "const": "SCALAR_COUNT" },
+        "claim_extraction_status": { "const": "EXTRACTED" },
+        "claim_verification_status": {
+          "enum": ["RECALCULATION_CONFIRMED", "RECALCULATION_DISCREPANT", "RECORDED_ONLY", "DERIVED_FROM_SOURCE_COUNTS", "INVALID_VALUE"]
+        },
+        "validation_notes": { "type": "array", "items": { "type": "string" } },
+        "interpretation_boundary": { "type": "string" },
+        "value_origin": { "enum": ["HISTORICAL_REPORTED", "RECALCULATED", "DIAGNOSTIC"] },
+        "metric_eligibility": {
+          "enum": ["OFFICIAL_ELIGIBLE", "DIAGNOSTIC_ONLY", "WITHHELD_UNLABELED", "WITHHELD_CONTRADICTION", "WITHHELD_STATUS", "NOT_APPLICABLE"]
+        },
+        "ground_truth_availability": { "enum": ["AVAILABLE", "PARTIAL", "UNAVAILABLE", "NOT_APPLICABLE"] },
+        "artifact_integrity_status": { "type": "string" },
+        "formatted_display": { "type": "string" },
+        "expected_value": { "type": ["integer", "null"] },
+        "expected_source": { "type": ["string", "null"] }
+      }
+    },
+    "ObsCategorical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observation_id", "qualified_id", "historical_id", "description", "metric_kind",
+        "source_artifact_path", "source_locator", "source_artifact_sha256_observed",
+        "recorded_value", "recalculated_value", "sample_unit", "evaluation_scope",
+        "aggregation_method", "claim_extraction_status", "claim_verification_status",
+        "validation_notes", "interpretation_boundary", "value_origin",
+        "metric_eligibility", "ground_truth_availability", "artifact_integrity_status",
+        "formatted_display"
+      ],
+      "properties": {
+        "observation_id": { "type": "string", "minLength": 1 },
+        "qualified_id": { "type": "string", "minLength": 1 },
+        "historical_id": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "metric_kind": { "const": "CATEGORICAL" },
+        "source_artifact_path": { "type": "string" },
+        "source_locator": { "type": "string" },
+        "source_artifact_sha256_observed": { "type": ["string", "null"] },
+        "recorded_value": { "type": ["string", "object", "array", "boolean", "null"] },
+        "recalculated_value": { "type": ["string", "object", "array", "boolean", "null"] },
+        "recalculation": { "type": ["string", "null"] },
+        "source_decimals": { "type": ["integer", "null"] },
+        "sample_unit": { "type": "string" },
+        "evaluation_scope": { "type": "string" },
+        "aggregation_method": { "const": "CATEGORICAL" },
+        "claim_extraction_status": { "const": "EXTRACTED" },
+        "claim_verification_status": {
+          "enum": ["RECALCULATION_CONFIRMED", "RECALCULATION_DISCREPANT", "RECORDED_ONLY", "DERIVED_FROM_SOURCE_COUNTS"]
+        },
+        "validation_notes": { "type": "array", "items": { "type": "string" } },
+        "interpretation_boundary": { "type": "string" },
+        "value_origin": { "enum": ["HISTORICAL_REPORTED", "RECALCULATED", "DIAGNOSTIC"] },
+        "metric_eligibility": {
+          "enum": ["OFFICIAL_ELIGIBLE", "DIAGNOSTIC_ONLY", "WITHHELD_UNLABELED", "WITHHELD_CONTRADICTION", "WITHHELD_STATUS", "NOT_APPLICABLE"]
+        },
+        "ground_truth_availability": { "enum": ["AVAILABLE", "PARTIAL", "UNAVAILABLE", "NOT_APPLICABLE"] },
+        "artifact_integrity_status": { "type": "string" },
+        "formatted_display": { "type": "string" }
+      }
+    },
+    "ObsAbsent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observation_id", "qualified_id", "historical_id", "description", "metric_kind",
+        "source_artifact_path", "source_locator", "source_artifact_sha256_observed",
+        "recorded_value", "recalculated_value", "sample_unit", "evaluation_scope",
+        "aggregation_method", "claim_extraction_status", "claim_verification_status",
+        "validation_notes", "interpretation_boundary", "value_origin",
+        "metric_eligibility", "ground_truth_availability", "artifact_integrity_status",
+        "formatted_display"
+      ],
+      "properties": {
+        "observation_id": { "type": "string", "minLength": 1 },
+        "qualified_id": { "type": "string", "minLength": 1 },
+        "historical_id": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "metric_kind": { "const": "ABSENT" },
+        "source_artifact_path": { "type": "string" },
+        "source_locator": { "type": "string" },
+        "source_artifact_sha256_observed": { "type": ["string", "null"] },
+        "recorded_value": { "type": "null" },
+        "recalculated_value": { "type": "null" },
+        "recalculation": { "type": ["string", "null"] },
+        "source_decimals": { "type": ["integer", "null"] },
+        "sample_unit": { "type": "string" },
+        "evaluation_scope": { "type": "string" },
+        "aggregation_method": {
+          "enum": [
+            "SCALAR_COUNT", "CATEGORICAL", "SIMPLE_PROPORTION", "MICRO_POOLED",
+            "MACRO_AVERAGE_OF_UNITS", "MEAN_OF_PER_QUERY", "MEAN_OF_PER_TICKET"
+          ]
+        },
+        "claim_extraction_status": { "enum": ["NOT_RECORDED", "SOURCE_UNAVAILABLE", "LOCATOR_INVALID"] },
+        "claim_verification_status": { "enum": ["NOT_RECORDED", "SOURCE_UNAVAILABLE", "LOCATOR_INVALID", "INCOMPLETE"] },
+        "validation_notes": { "type": "array", "items": { "type": "string" } },
+        "interpretation_boundary": { "type": "string" },
+        "value_origin": { "enum": ["HISTORICAL_REPORTED", "RECALCULATED", "DIAGNOSTIC"] },
+        "metric_eligibility": {
+          "enum": ["OFFICIAL_ELIGIBLE", "DIAGNOSTIC_ONLY", "WITHHELD_UNLABELED", "WITHHELD_CONTRADICTION", "WITHHELD_STATUS", "NOT_APPLICABLE"]
+        },
+        "ground_truth_availability": { "enum": ["AVAILABLE", "PARTIAL", "UNAVAILABLE", "NOT_APPLICABLE"] },
+        "artifact_integrity_status": { "type": "string" },
+        "formatted_display": { "type": "string" }
+      }
+    }
+  }
+}

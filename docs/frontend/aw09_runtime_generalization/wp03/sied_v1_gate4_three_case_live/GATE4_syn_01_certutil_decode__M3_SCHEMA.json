@@ -1,0 +1,88 @@
+{
+  "additionalProperties": false,
+  "description": "Strict 10-field V3 structured decision schema with zero defaults.",
+  "properties": {
+    "incident_analysis_summary": {
+      "minLength": 1,
+      "title": "Incident Analysis Summary",
+      "type": "string"
+    },
+    "detection_objective": {
+      "minLength": 1,
+      "title": "Detection Objective",
+      "type": "string"
+    },
+    "predicate_groups": {
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string",
+          "enum": [
+            "C01",
+            "C02",
+            "C03",
+            "C04"
+          ]
+        }
+      },
+      "title": "Predicate Groups",
+      "type": "array"
+    },
+    "reference_knowledge_utilization": {
+      "minLength": 1,
+      "title": "Reference Knowledge Utilization",
+      "type": "string"
+    },
+    "graph_evidence_used": {
+      "title": "Graph Evidence Used",
+      "type": "boolean"
+    },
+    "graph_evidence_aliases": {
+      "items": {
+        "type": "string",
+        "enum": [
+          "G01",
+          "G02",
+          "G03",
+          "G04"
+        ]
+      },
+      "title": "Graph Evidence Aliases",
+      "type": "array"
+    },
+    "graph_evidence_utilization": {
+      "minLength": 1,
+      "title": "Graph Evidence Utilization",
+      "type": "string"
+    },
+    "rationale": {
+      "minLength": 1,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "limitations_or_abstention": {
+      "minLength": 1,
+      "title": "Limitations Or Abstention",
+      "type": "string"
+    },
+    "abstain": {
+      "title": "Abstain",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "incident_analysis_summary",
+    "detection_objective",
+    "predicate_groups",
+    "reference_knowledge_utilization",
+    "graph_evidence_used",
+    "graph_evidence_aliases",
+    "graph_evidence_utilization",
+    "rationale",
+    "limitations_or_abstention",
+    "abstain"
+  ],
+  "title": "Gate4LLMDecision",
+  "type": "object"
+}

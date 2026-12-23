@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 458.073,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-15-M2\\raw_ollama_http_response.json",
+  "raw_content": "{\n  \"title\": \"Detect Certutil Argument Spoofing for Remote Payload Download\",\n  \"detection_objective\": \"Identify adversary use of certutil with spoofed command-line arguments to download remote payloads via Windows Remote Management.\",\n  \"log_source\": {\n    \"category\": \"process_creation\",\n    \"product\": \"windows\",\n    \"service\": null,\n    \"dataset\": null,\n    \"source_evidence_ids\": [\"b430b7ef-04f1-583e-8e51-f2edeac620fc\"]\n  },\n  \"rationale\": \"An adversary executed certutil.exe with arguments that may be spoofed to hide download activity. The rule combines evidence of valid account usage over WinRM, process argument spoofing techniques, and a concrete certutil invocation with suspicious parameters.\",\n  \"required_fields\": [\"command_line\"],\n  \"selection_conditions\": [\n    {\n      \"selection_id\": \"sel_1\",\n      \"field\": \"command_line\",\n      \"value\": \"certutil.exe\",\n      \"evidence_ids\": [\"7f93a1e6-18a6-56a0-b20d-bec76e20c537\"],\n      \"operator\": \"contains\",\n      \"rationale\": \"Matches execution of certutil.exe.\"\n    },\n    {\n      \"selection_id\": \"sel_2\",\n      \"field\": \"command_line\",\n      \"value\": \"-urlcache\",\n      \"evidence_ids\": [\"7f93a1e6-18a6-56a0-b20d-bec76e20c537\"],\n      \"operator\": \"contains\",\n      \"rationale\": \"Detects usage of the -urlcache flag which can be used to download payloads.\"\n    }\n  ],\n  \"filters\": [],\n  \"condition\": \"sel_1 and sel_2\",\n  \"model_confidence\": 0.85,\n  \"limitations\": [\n    \"Adversaries may modify PPID or further obfuscate arguments to evade detection.\",\n    \"If the arguments are removed entirely from the command line, the rule will not trigger.\"\n  ]\n}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 3203,
+  "eval_count": 3912,
+  "load_duration_ns": 4403200,
+  "prompt_eval_duration_ns": 42451132000,
+  "eval_duration_ns": 415506379000,
+  "total_duration_ns": 458049754500,
+  "generation_tokens_per_second": 9.415
+}

@@ -1,0 +1,54 @@
+{
+  "manifest_sha256": "e1a179a32999cd3172d61a25a944bdd3342846b79191609a2edba3b7d530f803",
+  "case_id": "syn_03_regsvr32_squiblydoo",
+  "config": "M2_B",
+  "request_sha256": "0352ccf4862377509bb13906207ec199d5f1d220cc7d251255e1d47e003e79a0",
+  "canonical_registry_sha256": "9b9423f3f4d4f6d93341d9c27d0267a0d89cbd27c5b6d3fbac940523018620d4",
+  "alias_map_sha256": "f2b7517ab6f05ca87f5d107a3db5aac9867d5d3e2ab60d8bb7384e4c62e94b3a",
+  "requirement_bundle_sha256": "dc6d3a2169b04d7af6ea402830901197203f440b2b5e00cbd2fbcd015dfff9b4",
+  "response_sha256": "1d1991e6c8b4d677b9917f9dc94b0db14b90536f33ac9eef99f0f4d81ff4cbba",
+  "inference_source": "REUSED_IDENTICAL_BATCH_RESPONSE",
+  "result": {
+    "methodology_version": "task03j_a_brgdg_v2",
+    "overall_status": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "failure_category": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_a_brgdg_v2",
+      "c0_accepted": true,
+      "verified_structural_coverage": false,
+      "verified_evidence_support": true,
+      "original_incident_coverage": "INCOMPLETE",
+      "generated_objective_consistency": "CONSISTENT",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_PENDING_REVIEW",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [],
+      "unresolved_model_requirement_ids": [],
+      "missing_mandatory_requirement_ids": [
+        "REQ_01",
+        "REQ_02"
+      ],
+      "violations": [
+        "SELECTED_MATERIALIZED_PREDICATE_MISMATCH",
+        "BRANCH_LOCAL_CLAIM_WRONG_BRANCH:C06@branch_0",
+        "GLOBAL_REQUIREMENT_OMITTED_IN_BRANCH:REQ_01:regsvr32.exe",
+        "GLOBAL_REQUIREMENT_OMITTED_IN_BRANCH:REQ_02:.dll"
+      ],
+      "scope_diagnostics": []
+    },
+    "sigma_yaml": null,
+    "final_spec_dict": null,
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [
+      "SELECTED_MATERIALIZED_PREDICATE_MISMATCH",
+      "BRANCH_LOCAL_CLAIM_WRONG_BRANCH:C06@branch_0",
+      "GLOBAL_REQUIREMENT_OMITTED_IN_BRANCH:REQ_01:regsvr32.exe",
+      "GLOBAL_REQUIREMENT_OMITTED_IN_BRANCH:REQ_02:.dll"
+    ],
+    "generated_objective": "Detect regsvr32.exe executions that load a DLL via command line."
+  }
+}

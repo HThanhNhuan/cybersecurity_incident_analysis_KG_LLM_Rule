@@ -1,0 +1,1116 @@
+{
+  "$defs": {
+    "BrowserTelemetry": {
+      "properties": {
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "page_title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page Title"
+        },
+        "page_context": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page Context"
+        },
+        "referrer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Referrer"
+        },
+        "user_agent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Agent"
+        }
+      },
+      "title": "BrowserTelemetry",
+      "type": "object"
+    },
+    "CTIMatch": {
+      "properties": {
+        "report_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Report Id"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "feed_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Feed Name"
+        },
+        "similarity_score": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Similarity Score"
+        },
+        "matched_indicators": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Matched Indicators",
+          "type": "array"
+        }
+      },
+      "title": "CTIMatch",
+      "type": "object"
+    },
+    "DetectionRule": {
+      "properties": {
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "format": {
+          "$ref": "#/$defs/RuleFormat"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "content": {
+          "title": "Content",
+          "type": "string"
+        },
+        "logsource": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Logsource"
+        },
+        "is_valid": {
+          "default": false,
+          "title": "Is Valid",
+          "type": "boolean"
+        },
+        "validation_errors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Validation Errors",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rule_id",
+        "format",
+        "title",
+        "content"
+      ],
+      "title": "DetectionRule",
+      "type": "object"
+    },
+    "GraphReasoningPath": {
+      "properties": {
+        "start_node": {
+          "title": "Start Node",
+          "type": "string"
+        },
+        "end_node": {
+          "title": "End Node",
+          "type": "string"
+        },
+        "path": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Path",
+          "type": "array"
+        },
+        "path_weight": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path Weight"
+        }
+      },
+      "required": [
+        "start_node",
+        "end_node"
+      ],
+      "title": "GraphReasoningPath",
+      "type": "object"
+    },
+    "IOCItem": {
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/IOCType"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "extraction_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Extraction Source"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "IOCItem",
+      "type": "object"
+    },
+    "IOCType": {
+      "enum": [
+        "ipv4",
+        "ipv6",
+        "domain",
+        "url",
+        "md5",
+        "sha1",
+        "sha256",
+        "cve",
+        "attack_technique_id",
+        "email",
+        "other"
+      ],
+      "title": "IOCType",
+      "type": "string"
+    },
+    "IngestionProvenance": {
+      "description": "Provenance tracking record capturing the raw ingestion context.",
+      "properties": {
+        "ingestion_source": {
+          "description": "Origin source identifier.",
+          "title": "Ingestion Source",
+          "type": "string"
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Canonical source URL if present.",
+          "title": "Source Url"
+        },
+        "captured_at": {
+          "description": "Timestamp of capture.",
+          "format": "date-time",
+          "title": "Captured At",
+          "type": "string"
+        },
+        "parser_version": {
+          "default": "1.0",
+          "description": "Parser version.",
+          "title": "Parser Version",
+          "type": "string"
+        },
+        "normalization_version": {
+          "default": "1.0",
+          "description": "Normalization service version.",
+          "title": "Normalization Version",
+          "type": "string"
+        },
+        "raw_content_hash": {
+          "description": "SHA-256 hash of raw input content.",
+          "title": "Raw Content Hash",
+          "type": "string"
+        },
+        "submitted_observable_count": {
+          "default": 0,
+          "description": "Count of submitted observables.",
+          "title": "Submitted Observable Count",
+          "type": "integer"
+        },
+        "extracted_observable_count": {
+          "default": 0,
+          "description": "Count of raw extracted observables.",
+          "title": "Extracted Observable Count",
+          "type": "integer"
+        },
+        "observable_candidates_total": {
+          "default": 0,
+          "description": "Total observable candidates extracted before budget.",
+          "title": "Observable Candidates Total",
+          "type": "integer"
+        },
+        "observable_candidates_processed": {
+          "default": 0,
+          "description": "Observable candidates processed within budget.",
+          "title": "Observable Candidates Processed",
+          "type": "integer"
+        },
+        "observable_candidates_truncated": {
+          "default": 0,
+          "description": "Observable candidates truncated due to budget limit.",
+          "title": "Observable Candidates Truncated",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ingestion_source",
+        "captured_at",
+        "raw_content_hash"
+      ],
+      "title": "IngestionProvenance",
+      "type": "object"
+    },
+    "LLMClaim": {
+      "properties": {
+        "claim_id": {
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "claim_type": {
+          "title": "Claim Type",
+          "type": "string"
+        },
+        "subject": {
+          "title": "Subject",
+          "type": "string"
+        },
+        "relation": {
+          "title": "Relation",
+          "type": "string"
+        },
+        "object": {
+          "title": "Object",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "evidence_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Source"
+        }
+      },
+      "required": [
+        "claim_id",
+        "claim_type",
+        "subject",
+        "relation",
+        "object"
+      ],
+      "title": "LLMClaim",
+      "type": "object"
+    },
+    "MITREMapping": {
+      "properties": {
+        "technique_id": {
+          "title": "Technique Id",
+          "type": "string"
+        },
+        "technique_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Technique Name"
+        },
+        "tactic_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tactic Id"
+        },
+        "tactic_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tactic Name"
+        },
+        "stix_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stix Id"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        }
+      },
+      "required": [
+        "technique_id"
+      ],
+      "title": "MITREMapping",
+      "type": "object"
+    },
+    "NetworkScope": {
+      "description": "Network address scope categorization for IP observables.",
+      "enum": [
+        "public",
+        "private",
+        "loopback",
+        "link_local",
+        "reserved",
+        "documentation",
+        "other"
+      ],
+      "title": "NetworkScope",
+      "type": "string"
+    },
+    "NormalizedObservable": {
+      "description": "Deterministic, validated, and provenance-preserving security observable.",
+      "properties": {
+        "type": {
+          "description": "Observable type: ipv4, ipv6, domain, url, md5, sha1, sha256, cve, attack_technique_id, email.",
+          "title": "Type",
+          "type": "string"
+        },
+        "raw_value": {
+          "description": "Original raw representation before normalization.",
+          "title": "Raw Value",
+          "type": "string"
+        },
+        "normalized_value": {
+          "description": "Canonical refanged representation.",
+          "title": "Normalized Value",
+          "type": "string"
+        },
+        "extraction_source": {
+          "description": "Origin channel or aggregated extraction sources.",
+          "title": "Extraction Source",
+          "type": "string"
+        },
+        "char_span": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Primary character span if extracted from text.",
+          "title": "Char Span"
+        },
+        "confidence": {
+          "default": 1.0,
+          "description": "Extraction and validation confidence.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "validation_status": {
+          "$ref": "#/$defs/ValidationStatus",
+          "default": "valid",
+          "description": "Validation status: valid or invalid."
+        },
+        "normalization_actions": {
+          "description": "Defensive refanging and normalization operations applied.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Normalization Actions",
+          "type": "array"
+        },
+        "network_scope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NetworkScope"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Network scope if observable is an IP address."
+        },
+        "occurrences": {
+          "description": "All recorded source occurrences for provenance.",
+          "items": {
+            "$ref": "#/$defs/ObservableOccurrence"
+          },
+          "title": "Occurrences",
+          "type": "array"
+        },
+        "tags": {
+          "description": "Aggregated security tags.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "raw_value",
+        "normalized_value",
+        "extraction_source"
+      ],
+      "title": "NormalizedObservable",
+      "type": "object"
+    },
+    "ObservableOccurrence": {
+      "description": "Single provenance occurrence of an observable within raw ticket inputs.",
+      "properties": {
+        "source": {
+          "description": "Extraction origin: raw_text, source_url, analyst_note, or submitted.",
+          "title": "Source",
+          "type": "string"
+        },
+        "raw_value": {
+          "description": "Original verbatim text prior to normalization.",
+          "title": "Raw Value",
+          "type": "string"
+        },
+        "char_span": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Character offset (start, end) if text-extracted.",
+          "title": "Char Span"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        }
+      },
+      "required": [
+        "source",
+        "raw_value"
+      ],
+      "title": "ObservableOccurrence",
+      "type": "object"
+    },
+    "QualityStatus": {
+      "description": "Overall outcome of the ticket quality evaluation.",
+      "enum": [
+        "PASS",
+        "PASS_WITH_WARNINGS",
+        "REJECT"
+      ],
+      "title": "QualityStatus",
+      "type": "string"
+    },
+    "RuleFormat": {
+      "enum": [
+        "sigma",
+        "kql"
+      ],
+      "title": "RuleFormat",
+      "type": "string"
+    },
+    "ThreatVerdict": {
+      "enum": [
+        "benign",
+        "suspicious",
+        "malicious",
+        "unknown"
+      ],
+      "title": "ThreatVerdict",
+      "type": "string"
+    },
+    "TicketQualityReport": {
+      "description": "Quality diagnostic report produced by TicketQualityGate.",
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/QualityStatus",
+          "description": "Quality gate decision: PASS, PASS_WITH_WARNINGS, or REJECT."
+        },
+        "quality_score": {
+          "description": "Overall composite diagnostic quality score.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Quality Score",
+          "type": "number"
+        },
+        "completeness_score": {
+          "description": "Input completeness score.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Completeness Score",
+          "type": "number"
+        },
+        "observable_validity_score": {
+          "description": "Ratio of valid observables to candidate observables.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Observable Validity Score",
+          "type": "number"
+        },
+        "content_signal_score": {
+          "description": "Diagnostic narrative signal score.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Content Signal Score",
+          "type": "number"
+        },
+        "provenance_completeness": {
+          "description": "Provenance completeness score.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Provenance Completeness",
+          "type": "number"
+        },
+        "valid_observable_count": {
+          "default": 0,
+          "description": "Number of valid unique observables.",
+          "title": "Valid Observable Count",
+          "type": "integer"
+        },
+        "invalid_observable_count": {
+          "default": 0,
+          "description": "Number of malformed/rejected observables.",
+          "title": "Invalid Observable Count",
+          "type": "integer"
+        },
+        "duplicate_observable_count": {
+          "default": 0,
+          "description": "Number of duplicate occurrences collapsed.",
+          "title": "Duplicate Observable Count",
+          "type": "integer"
+        },
+        "observable_candidates_truncated": {
+          "default": 0,
+          "description": "Observable candidates truncated due to budget limit.",
+          "title": "Observable Candidates Truncated",
+          "type": "integer"
+        },
+        "warnings": {
+          "description": "Non-fatal quality warnings.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "errors": {
+          "description": "Fatal quality errors causing rejection.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Errors",
+          "type": "array"
+        },
+        "rejected_observables": {
+          "description": "Diagnostic records of rejected candidate observables.",
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Rejected Observables",
+          "type": "array"
+        },
+        "quality_gate_passed": {
+          "description": "True if status in (PASS, PASS_WITH_WARNINGS); False if REJECT.",
+          "title": "Quality Gate Passed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status",
+        "quality_score",
+        "completeness_score",
+        "observable_validity_score",
+        "content_signal_score",
+        "provenance_completeness",
+        "quality_gate_passed"
+      ],
+      "title": "TicketQualityReport",
+      "type": "object"
+    },
+    "TicketSeverity": {
+      "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "title": "TicketSeverity",
+      "type": "string"
+    },
+    "ValidationStatus": {
+      "description": "Validation outcome for an individual extracted observable.",
+      "enum": [
+        "valid",
+        "invalid"
+      ],
+      "title": "ValidationStatus",
+      "type": "string"
+    },
+    "VerificationResult": {
+      "properties": {
+        "claim_id": {
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "support_score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Support Score",
+          "type": "number"
+        },
+        "status": {
+          "$ref": "#/$defs/VerificationStatus"
+        },
+        "verifier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verifier"
+        },
+        "explanation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Explanation"
+        }
+      },
+      "required": [
+        "claim_id",
+        "support_score",
+        "status"
+      ],
+      "title": "VerificationResult",
+      "type": "object"
+    },
+    "VerificationStatus": {
+      "enum": [
+        "supported",
+        "refuted",
+        "conflicting",
+        "unverifiable"
+      ],
+      "title": "VerificationStatus",
+      "type": "string"
+    }
+  },
+  "description": "Normalized, validated, and quality-gated SecurityTicket suitable for downstream retrieval and evidence fusion.\n\nInherits from SecurityTicket to preserve backward compatibility with tested downstream\ncomponents while strictly defining ST-1 runtime contracts.",
+  "properties": {
+    "ticket_id": {
+      "title": "Ticket Id",
+      "type": "string"
+    },
+    "ingestion_source": {
+      "default": "browser_extension",
+      "title": "Ingestion Source",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "telemetry": {
+      "$ref": "#/$defs/BrowserTelemetry"
+    },
+    "iocs": {
+      "items": {
+        "$ref": "#/$defs/IOCItem"
+      },
+      "title": "Iocs",
+      "type": "array"
+    },
+    "cti_matches": {
+      "items": {
+        "$ref": "#/$defs/CTIMatch"
+      },
+      "title": "Cti Matches",
+      "type": "array"
+    },
+    "mitre_mapping": {
+      "items": {
+        "$ref": "#/$defs/MITREMapping"
+      },
+      "title": "Mitre Mapping",
+      "type": "array"
+    },
+    "evidence_scores": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Evidence Scores",
+      "type": "object"
+    },
+    "llm_claims": {
+      "items": {
+        "$ref": "#/$defs/LLMClaim"
+      },
+      "title": "Llm Claims",
+      "type": "array"
+    },
+    "verification_results": {
+      "items": {
+        "$ref": "#/$defs/VerificationResult"
+      },
+      "title": "Verification Results",
+      "type": "array"
+    },
+    "graph_reasoning_score": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Graph Reasoning Score"
+    },
+    "reasoning_paths": {
+      "items": {
+        "$ref": "#/$defs/GraphReasoningPath"
+      },
+      "title": "Reasoning Paths",
+      "type": "array"
+    },
+    "final_confidence": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Final Confidence"
+    },
+    "verdict": {
+      "$ref": "#/$defs/ThreatVerdict",
+      "default": "unknown"
+    },
+    "severity": {
+      "$ref": "#/$defs/TicketSeverity",
+      "default": "info"
+    },
+    "generated_rules": {
+      "items": {
+        "$ref": "#/$defs/DetectionRule"
+      },
+      "title": "Generated Rules",
+      "type": "array"
+    },
+    "recommendation": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Recommendation"
+    },
+    "title": {
+      "default": "",
+      "description": "Sanitized ticket headline or page title.",
+      "title": "Title",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "description": "Sanitized security narrative context.",
+      "title": "Description",
+      "type": "string"
+    },
+    "source_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Normalized source URL.",
+      "title": "Source Url"
+    },
+    "source_domain": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Derived source FQDN domain.",
+      "title": "Source Domain"
+    },
+    "analyst_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Sanitized analyst notes.",
+      "title": "Analyst Note"
+    },
+    "observables": {
+      "description": "Validated, deduplicated observables.",
+      "items": {
+        "$ref": "#/$defs/NormalizedObservable"
+      },
+      "title": "Observables",
+      "type": "array"
+    },
+    "quality": {
+      "$ref": "#/$defs/TicketQualityReport",
+      "description": "Diagnostic quality report from TicketQualityGate."
+    },
+    "ingestion_provenance": {
+      "$ref": "#/$defs/IngestionProvenance",
+      "description": "Ingestion provenance record."
+    },
+    "normalization_metadata": {
+      "additionalProperties": true,
+      "description": "Metadata including content trust tags and counters.",
+      "title": "Normalization Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "ticket_id",
+    "quality",
+    "ingestion_provenance"
+  ],
+  "title": "NormalizedSecurityTicket",
+  "type": "object"
+}

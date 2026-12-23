@@ -1,0 +1,24 @@
+# FINAL07A — Baseline & Integrity Report (Checkpoint A0)
+
+- **Audit Mode:** Strictly READ-ONLY (zero LLM calls, zero DB mutations, zero code modifications).
+- **Target Application Database:** `data/app_ollama_smoke.db`
+- **Persisted Record Counts (Expected vs Actual):**
+  - `security_tickets`: `10` (Expected `10` — MATCH)
+  - `generation_runs`: `12` (Expected `12`: `3 FROZEN_DEMO`, `4 FROZEN_E2_RESEARCH_REPLAY`, `5 LIVE_GENERATION` — MATCH)
+  - `sigma_rules`: `8` (Expected `8` — MATCH)
+  - `validation_runs`: `8` (Expected `8` — MATCH)
+  - `evaluation_runs`: `8` (Expected `8` — MATCH)
+  - `replay_runs`: `8` (Expected `8` — MATCH)
+- **Authoritative Cryptographic Fingerprints:**
+  - **Frozen E2 Execution Manifest** (`docs/research_refinement/task03j_e2_execution_closure/TASK03J_E2_CLOSURE_EXECUTION_MANIFEST.json`):
+    - Expected: `e944ef14ed95d5ad160bedc54444bbaa3ec0d194d227cfe9314616328dc71127`
+    - Actual: `e944ef14ed95d5ad160bedc54444bbaa3ec0d194d227cfe9314616328dc71127` (`VERIFIED_SHA256`)
+  - **Run 003 Sigma YAML** (`dba23720-bc8b-4679-bfb4-e5905f314087`):
+    - Expected: `9da71c40e5b997af8e5751e0969826b9e51c0efbc57c94e5b9041c9d9ca0d944`
+    - Actual: `9da71c40e5b997af8e5751e0969826b9e51c0efbc57c94e5b9041c9d9ca0d944` (`VERIFIED_SHA256`)
+  - **Run 003 `evaluation_result.json`** (`outputs/application_evaluations/b16c392e-b54a-4709-ba1e-cdbce02d89d9/evaluation_result.json`):
+    - Expected: `41b2b8fd384a1455537e41a29d82d85c7fc91273484eba2070d2507e8e07c4bb`
+    - Actual: `41b2b8fd384a1455537e41a29d82d85c7fc91273484eba2070d2507e8e07c4bb` (`VERIFIED_SHA256`)
+- **Artifact Provenance Distinction:**
+  - `FROZEN_DEMO` (3 runs) and `FROZEN_E2_RESEARCH_REPLAY` (4 runs) are database projections of historical artifacts (no `data/run_artifacts/{run_id}/` directories).
+  - All 5 `LIVE_GENERATION` runs have persisted run-scoped artifacts under `data/run_artifacts/{run_id}/`.

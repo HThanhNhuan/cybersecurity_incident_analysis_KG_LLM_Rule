@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 245.625,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\recovery_v2_1\\pilot_v2_1_m2_replacement\\live_run\\PILOTV21-POS-01-M2-REP01\\raw_ollama_http_response.json",
+  "raw_content": "{\n  \"title\": \"Detect Encoded PowerShell Execution\",\n  \"detection_objective\": \"Detect execution of PowerShell with encoded command line to identify potential obfuscated activity\",\n  \"log_source\": {\n    \"category\": \"process_creation\",\n    \"product\": \"windows\",\n    \"service\": null,\n    \"dataset\": null,\n    \"source_evidence_ids\": [\n      \"tel-v21-sgd212_001\"\n    ]\n  },\n  \"rationale\": \"The Sysmon process_creation event shows a PowerShell process started with the -enc parameter, which is commonly used to obfuscate payloads. The rule looks for PowerShell executions that include the -enc flag to flag potentially malicious activity.\",\n  \"required_fields\": [\n    \"Image\",\n    \"CommandLine\"\n  ],\n  \"selection_conditions\": [\n    {\n      \"selection_id\": \"sel_1\",\n      \"field\": \"Image\",\n      \"value\": \"powershell.exe\",\n      \"evidence_ids\": [\n        \"tel-v21-sgd212_001\"\n      ],\n      \"operator\": \"contains\",\n      \"rationale\": \"Identifies PowerShell process execution.\"\n    },\n    {\n      \"selection_id\": \"sel_2\",\n      \"field\": \"CommandLine\",\n      \"value\": \"-enc\",\n      \"evidence_ids\": [\n        \"tel-v21-sgd212_001\"\n      ],\n      \"operator\": \"contains\",\n      \"rationale\": \"Detects usage of the encoded command line flag.\"\n    }\n  ],\n  \"filters\": [],\n  \"condition\": \"sel_1 and sel_2\",\n  \"evidence_ids\": [\n    \"tel-v21-sgd212_001\"\n  ],\n  \"model_confidence\": 0.9,\n  \"limitations\": [\n    \"May miss PowerShell invocations that use alternative obfuscation methods or different execution flags.\"\n  ]\n}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 2595,
+  "eval_count": 1997,
+  "load_duration_ns": 17309848500,
+  "prompt_eval_duration_ns": 37461768000,
+  "eval_duration_ns": 190798016000,
+  "total_duration_ns": 245619333500,
+  "generation_tokens_per_second": 10.4666
+}

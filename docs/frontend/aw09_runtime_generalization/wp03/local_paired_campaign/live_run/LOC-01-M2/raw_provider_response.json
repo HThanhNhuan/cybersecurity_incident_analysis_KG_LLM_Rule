@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 600.627,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-01-M2\\raw_ollama_http_response.json",
+  "raw_content": "{\n  \"title\": \"Detect Suspicious PowerShell Execution with Encoded Commands\",\n  \"detection_objective\": \"Detect potential credential dumping or exfiltration via PowerShell executing encoded commands that may be used to dump database contents.\",\n  \"log_source\": {\n    \"category\": \"process\",\n    \"product\": \"windows\",\n    \"service\": null,\n    \"dataset\": null,\n    \"source_evidence_ids\": [\n      \"c2c35ea3-1109-582d-90e7-19bf88bc7cd9\"\n    ]\n  },\n  \"rationale\": \"The rule is based on evidence of suspicious PowerShell execution with encoded command lines (2f5be6ef-0ef2-5e94-9db9-ea3243e282c6) and the presence of techniques for database dumping and credential access (c2c35ea3-1109-582d-90e7-19bf88bc7cd9).\",\n  \"attack_techniques\": [\n    {\n      \"attack_id\": \"T1213.006\",\n      \"technique_name\": \"Exfiltration Over Database: Database Dump\",\n      \"subtechnique\": true,\n      \"parent_technique_id\": \"T1213\",\n      \"evidence_ids\": [\n        \"c2c35ea3-1109-582d-90e7-19bf88bc7cd9\"\n      ],\n      \"revoked\": false,\n      \"deprecated\": false\n    }\n  ],\n  \"required_fields\": [\n    \"Image\",\n    \"CommandLine\"\n  ],\n  \"selection_conditions\": [\n    {\n      \"selection_id\": \"sel_1\",\n      \"field\": \"Image\",\n      \"value\": \"powershell.exe\",\n      \"evidence_ids\": [\n        \"2f5be6ef-0ef2-5e94-9db9-ea3243e282c6\"\n      ],\n      \"operator\": \"equals\",\n      \"rationale\": \"Identify executions of PowerShell, a common vector for credential dumping.\"\n    },\n    {\n      \"selection_id\": \"sel_2\",\n      \"field\": \"CommandLine\",\n      \"value\": \"-enc\",\n      \"evidence_ids\": [\n        \"2f5be6ef-0ef2-5e94-9db9-ea3243e282c6\"\n      ],\n      \"operator\": \"contains\",\n      \"rationale\": \"Detect encoded command lines, which are frequently used to conceal malicious payloads.\"\n    }\n  ],\n  \"filters\": [],\n  \"condition\": \"sel_1 and sel_2\",\n  \"evidence_ids\": [\n    \"c2c35ea3-1109-582d-90e7-19bf88bc7cd9\",\n    \"2f5be6ef-0ef2-5e94-9db9-ea3243e282c6\"\n  ],\n  \"model_confidence\": 0.82,\n  \"limitations\": [\n    \"May generate false positives for legitimate administrative PowerShell scripts that use encoded commands.\",\n    \"Does not detect credential dumping that occurs without PowerShell or encoded commands.\"\n  ]\n}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 4007,
+  "eval_count": 4392,
+  "load_duration_ns": 12299100,
+  "prompt_eval_duration_ns": 80536361000,
+  "eval_duration_ns": 519911792000,
+  "total_duration_ns": 600611726800,
+  "generation_tokens_per_second": 8.4476
+}

@@ -1,0 +1,53 @@
+{
+  "ticket_id": "syn_05_wmic_shadowcopy_delete",
+  "evidence_bundle_id": "task03c_syn_05_wmic_shadowcopy_delete",
+  "title": "WMIC Shadow Copy Deletion",
+  "detection_objective": "Detect the execution of WMIC.exe with arguments that delete Volume Shadow Copies (shadowcopy delete).",
+  "log_source": {
+    "category": "process_creation",
+    "product": "windows"
+  },
+  "required_fields": [
+    "CommandLine",
+    "Image"
+  ],
+  "selection_conditions": [
+    {
+      "selection_id": "can_48607d0ee0",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "Shadowcopy Delete",
+      "evidence_ids": [
+        "obs-syn05_gen_01",
+        "obs-syn05_gen_02",
+        "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9"
+      ]
+    },
+    {
+      "selection_id": "can_b154864db5",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\WMIC.exe",
+      "evidence_ids": [
+        "obs-syn05_gen_01",
+        "obs-syn05_gen_02",
+        "relationship--a0419eb3-f257-4b1a-8577-600b7105e318",
+        "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9"
+      ]
+    }
+  ],
+  "condition": "can_48607d0ee0 and can_b154864db5",
+  "evidence_ids": [
+    "obs-syn05_gen_01",
+    "obs-syn05_gen_02",
+    "relationship--a0419eb3-f257-4b1a-8577-600b7105e318",
+    "relationship--fc3e0e8c-d6d3-4f2d-8374-86b7902079a9"
+  ],
+  "validated_confidence": 1.0,
+  "attack_techniques": [],
+  "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+  "limitations": [
+    "Requires researcher review and held-out validation."
+  ],
+  "validation_status": "VERIFIED"
+}

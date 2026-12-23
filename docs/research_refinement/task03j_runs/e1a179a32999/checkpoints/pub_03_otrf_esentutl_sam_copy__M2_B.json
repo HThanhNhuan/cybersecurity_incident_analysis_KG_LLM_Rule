@@ -1,0 +1,53 @@
+{
+  "manifest_sha256": "e1a179a32999cd3172d61a25a944bdd3342846b79191609a2edba3b7d530f803",
+  "case_id": "pub_03_otrf_esentutl_sam_copy",
+  "config": "M2_B",
+  "request_sha256": "52ee080e2ffbc341a7ec4e23e30e09d9ca452caa4edbd332f4c1200afd1695df",
+  "canonical_registry_sha256": "b555f11ec575709d7492cbb38824cd402dc6cafa7e858d985e36ab8aecfea98c",
+  "alias_map_sha256": "b6a9c6e8247447ff1f126305d489f8602e6b4c1a5ba50d7686f526fa6cec1b3a",
+  "requirement_bundle_sha256": "1ec24f5580fe819e8f8f86a638b20c679e173413c1724df7a71cc55c4016d58b",
+  "response_sha256": "82790e9c1ad757020100b3ceb3ae1316104edd5f5895805a6065201f2f994e1d",
+  "inference_source": "NEW_LIVE_REQUEST",
+  "result": {
+    "methodology_version": "task03j_a_brgdg_v2",
+    "overall_status": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "failure_category": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "decision_valid": true,
+    "abstained": false,
+    "materialization_status": "MATERIALIZED",
+    "c0_accepted": true,
+    "behavioral_verification": {
+      "verifier_version": "task03j_a_brgdg_v2",
+      "c0_accepted": true,
+      "verified_structural_coverage": false,
+      "verified_evidence_support": true,
+      "original_incident_coverage": "EXPLICIT_PARTIAL_SCOPE_DETECTOR",
+      "generated_objective_consistency": "CONSISTENT",
+      "behavioral_status": "BEHAVIORAL_COVERAGE_PENDING_REVIEW",
+      "semantic_acceptance_status": "SEMANTIC_ACCEPTANCE_PENDING_RESEARCHER",
+      "satisfied_alternative_group_ids": [],
+      "covered_requirement_ids": [
+        "REQ_01"
+      ],
+      "unresolved_model_requirement_ids": [
+        "REQ_02"
+      ],
+      "missing_mandatory_requirement_ids": [],
+      "violations": [
+        "INVALID_REQUIREMENT_COVERAGE_ALIASES:REQ_02:[]"
+      ],
+      "scope_diagnostics": [
+        "MODEL_REQUIREMENT_UNRESOLVED:REQ_02",
+        "UNRESOLVED_REQUIREMENT_PRESENT:REQ_02:Observed esentutl.exe copying SAM hive from VSS shadow copy.",
+        "DECLARED_UNSUPPORTED_SCOPE:['REQ_02']"
+      ]
+    },
+    "sigma_yaml": null,
+    "final_spec_dict": null,
+    "llm_cited_graph_evidence_ids": [],
+    "errors": [
+      "INVALID_REQUIREMENT_COVERAGE_ALIASES:REQ_02:[]"
+    ],
+    "generated_objective": "Detect execution of esentutl.exe with command line containing \"/y\" or \"/d\"."
+  }
+}

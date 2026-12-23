@@ -1,0 +1,406 @@
+{
+  "metadata": {
+    "version": "v1.1",
+    "original_holdout_file": "outputs/retrieval_v1_1/pilot_retrieval_holdout_set.json",
+    "original_holdout_sha256": "e4fb352e122090b119fa9484da3ba7ad2fcf215b8c3fd5dc458a786f6f50bbba",
+    "annotation_started_at": "2026-10-08T14:46:54.833178+00:00",
+    "annotation_completed_at": "2026-10-09T05:00:44.845892+00:00",
+    "reviewed_count": 10,
+    "total_queries": 10,
+    "reviewer_type": "human",
+    "milestone": "RETRIEVAL_HOLDOUT_MANUAL_ADJUDICATION"
+  },
+  "queries": [
+    {
+      "query_id": "HOLDOUT-Q01",
+      "ticket_id": "TICKET-HOLD-001",
+      "query_type": "ioc_ipv4",
+      "ticket_title": "Outbound scanning connection to remote host 87.120.84.230",
+      "query_text": "87.120.84.230 outbound traffic port 80 suspicious remote host ip-dst",
+      "observables": [
+        {
+          "type": "ipv4",
+          "value": "87.120.84.230"
+        }
+      ],
+      "tags": [
+        "ip-dst",
+        "scanner",
+        "digitalside"
+      ],
+      "expected_target_entities": [
+        "ipv4:87.120.84.230"
+      ],
+      "expected_attack_ids": [],
+      "human_adjudication_status": "pending",
+      "target_evidence_ids": [
+        "28f51588-3ec8-568a-83fa-228a59c57f20",
+        "68adf69a-3441-5921-b2b6-2eadad866884",
+        "30b554e5-3f90-5b32-8219-b9ba2dd0ef2e",
+        "1859777f-86b0-5ada-944c-34b7f3b2f403"
+      ],
+      "adjudication_guidance": "Reviewer should verify exact DigitalSide ip-dst evidence records matching 87.120.84.230.",
+      "manual_review": {
+        "query_valid": true,
+        "query_validity_notes": "Valid IOC-based security ticket with explicit IPv4 observable and network context.",
+        "target_evidence_ids": [
+          "28f51588-3ec8-568a-83fa-228a59c57f20",
+          "68adf69a-3441-5921-b2b6-2eadad866884",
+          "30b554e5-3f90-5b32-8219-b9ba2dd0ef2e",
+          "1859777f-86b0-5ada-944c-34b7f3b2f403"
+        ],
+        "relevance_notes": "Four evidence records are directly relevant because their raw_value and normalized_value exactly match IPv4 87.120.84.230 and are typed as ip-dst observations. CSV/MISP representation pairs are retained because the current retrieval benchmark evaluates evidence-level IDs. URL records containing the IP are excluded because they represent URL indicators rather than the queried IPv4 observable.",
+        "adjudicated_at": "2026-10-09T03:38:25.316532+00:00",
+        "reviewer": "human_reviewer"
+      }
+    },
+    {
+      "query_id": "HOLDOUT-Q02",
+      "ticket_id": "TICKET-HOLD-002",
+      "query_type": "ioc_domain",
+      "ticket_title": "DNS request to suspicious .zip TLD domain conn.masjesu.zip",
+      "query_text": "conn.masjesu.zip modern zip tld domain name resolution lookup",
+      "observables": [
+        {
+          "type": "domain",
+          "value": "conn.masjesu.zip"
+        }
+      ],
+      "tags": [
+        "domain",
+        "zip_tld",
+        "dns"
+      ],
+      "expected_target_entities": [
+        "domain:conn.masjesu.zip"
+      ],
+      "expected_attack_ids": [],
+      "human_adjudication_status": "pending",
+      "target_evidence_ids": [
+        "43cc0f52-9a07-5c3a-8890-b324bb6562c1",
+        "0bfed610-caa1-544b-80fd-83e24acbb2ae",
+        "0630404f-63fd-5d33-8bb5-df282ef93dc3",
+        "9775415f-55d7-53db-817d-03d7891c2959"
+      ],
+      "adjudication_guidance": "Reviewer should verify valid .zip domain evidence records preserved in catalog.",
+      "manual_review": {
+        "query_valid": true,
+        "query_validity_notes": "Valid domain IOC query with explicit FQDN observable and DNS resolution context.",
+        "target_evidence_ids": [
+          "43cc0f52-9a07-5c3a-8890-b324bb6562c1",
+          "0bfed610-caa1-544b-80fd-83e24acbb2ae",
+          "0630404f-63fd-5d33-8bb5-df282ef93dc3",
+          "9775415f-55d7-53db-817d-03d7891c2959"
+        ],
+        "relevance_notes": "Four evidence records are directly relevant because they represent the exact domain observable conn.masjesu.zip with raw_value and normalized_value equal to the queried FQDN and are typed as domain observations. CSV/MISP representation pairs are retained because evaluation is evidence-ID based. URL records containing this domain are excluded because they represent URL indicators rather than the queried domain observable.",
+        "adjudicated_at": "2026-10-09T03:40:22.532981+00:00",
+        "reviewer": "human_reviewer"
+      }
+    },
+    {
+      "query_id": "HOLDOUT-Q03",
+      "ticket_id": "TICKET-HOLD-003",
+      "query_type": "ioc_sha256",
+      "ticket_title": "Suspicious ELF executable hash detected on Linux gateway",
+      "query_text": "c8a41ef8cdc1b8e375e06d52e411a98a531fa68cf65f4f66e381c747e36b0b03 sha256 elf dropper",
+      "observables": [
+        {
+          "type": "sha256",
+          "value": "c8a41ef8cdc1b8e375e06d52e411a98a531fa68cf65f4f66e381c747e36b0b03"
+        }
+      ],
+      "tags": [
+        "sha256",
+        "elf",
+        "payload"
+      ],
+      "expected_target_entities": [
+        "sha256:c8a41ef8cdc1b8e375e06d52e411a98a531fa68cf65f4f66e381c747e36b0b03"
+      ],
+      "expected_attack_ids": [],
+      "human_adjudication_status": "pending",
+      "target_evidence_ids": [
+        "29f9b93a-39ce-5fff-970b-7cbb8bd2b74e",
+        "ed3819c8-b5d6-5e12-8e03-9e439e8611d7"
+      ],
+      "adjudication_guidance": "Reviewer should verify exact SHA256 payload records in DigitalSide.",
+      "manual_review": {
+        "query_valid": true,
+        "query_validity_notes": "Valid hash-based security ticket with an explicit SHA-256 observable and ELF payload context.",
+        "target_evidence_ids": [
+          "29f9b93a-39ce-5fff-970b-7cbb8bd2b74e",
+          "ed3819c8-b5d6-5e12-8e03-9e439e8611d7"
+        ],
+        "relevance_notes": "Both evidence records are directly relevant because they exactly match the queried SHA-256 observable and are typed as SHA-256 indicators. The two records are CSV and MISP representations of the same underlying source item, but both are retained because the current holdout benchmark evaluates evidence-level IDs.",
+        "adjudicated_at": "2026-10-09T03:42:13.386130+00:00",
+        "reviewer": "human_reviewer"
+      }
+    },
+    {
+      "query_id": "HOLDOUT-Q04",
+      "ticket_id": "TICKET-HOLD-004",
+      "query_type": "attack_subtechnique",
+      "ticket_title": "Credential exposure in plaintext container configuration",
+      "query_text": "T1552 Unsecured Credentials credentials in files configuration bash history",
+      "observables": [],
+      "tags": [
+        "credentials",
+        "mitre_attack",
+        "t1552"
+      ],
+      "expected_target_entities": [],
+      "expected_attack_ids": [
+        "T1552"
+      ],
+      "human_adjudication_status": "pending",
+      "target_evidence_ids": [
+        "bb6c8577-7a59-5e2a-b997-2e1d4d98a37e",
+        "fe30f4fa-ace9-50d7-bed0-7ac34bd3a8f3",
+        "deb9b2ba-b51e-5e24-ba0f-8b06aee39c2e"
+      ],
+      "adjudication_guidance": "Reviewer should ground against MITRE ATT&CK T1552 technique and sub-technique nodes.",
+      "manual_review": {
+        "query_valid": true,
+        "query_validity_notes": "Valid ATT&CK-oriented security query targeting T1552 Unsecured Credentials with realistic plaintext credential exposure context.",
+        "target_evidence_ids": [
+          "bb6c8577-7a59-5e2a-b997-2e1d4d98a37e",
+          "fe30f4fa-ace9-50d7-bed0-7ac34bd3a8f3",
+          "deb9b2ba-b51e-5e24-ba0f-8b06aee39c2e"
+        ],
+        "relevance_notes": "Selected the authoritative MITRE T1552 parent technique and the two sub-techniques directly supported by the ticket context: T1552.001 Credentials In Files and T1552.003 Shell History. Other T1552 benchmark mappings and sibling sub-techniques were excluded because they represent different scenarios or credential locations not requested by this query.",
+        "adjudicated_at": "2026-10-09T03:47:06.392726+00:00",
+        "reviewer": "human_reviewer"
+      }
+    },
+    {
+      "query_id": "HOLDOUT-Q05",
+      "ticket_id": "TICKET-HOLD-005",
+      "query_type": "attack_subtechnique",
+      "ticket_title": "Privilege escalation via sudoers and elevation control abuse",
+      "query_text": "T1548 Abuse Elevation Control Mechanism sudo setuid bypass privilege escalation",
+      "observables": [],
+      "tags": [
+        "privilege_escalation",
+        "mitre_attack",
+        "t1548"
+      ],
+      "expected_target_entities": [],
+      "expected_attack_ids": [
+        "T1548"
+      ],
+      "human_adjudication_status": "pending",
+      "target_evidence_ids": [
+        "99211af8-140c-5f11-9926-68c7b327b84e",
+        "44270622-ecfc-5b5d-bfce-cee0eee17a4f",
+        "59000120-f7d2-59df-9a17-b5d67ba27f7c",
+        "31336fa0-658d-5538-8381-4e0f7f99192c",
+        "cb8fb241-33bb-5b91-be76-388b633f42d2",
+        "f1daead8-43cf-5e6f-931e-c3061c091b54",
+        "711df78d-a8a0-59e0-9c66-209f7015e08d",
+        "2b590e30-8ae5-5819-9007-d65b52e954fc",
+        "df0fc4bf-027e-5d94-bd0a-a00bc391a30b",
+        "aa698a5f-87d9-5b22-b18a-eea457f91066",
+        "d4838f2c-7f58-5d41-8962-cf39a11b55b5",
+        "82a8ccc1-e195-51ea-b2ff-11b29ff02979"
+      ],
+      "adjudication_guidance": "Reviewer should verify T1548 MITRE technique documentation and related detections.",
+      "manual_review": {
+        "query_valid": true,
+        "query_validity_notes": "Valid ATT&CK-oriented privilege escalation query targeting T1548 with realistic sudo and setuid elevation-control abuse context.",
+        "target_evidence_ids": [
+          "99211af8-140c-5f11-9926-68c7b327b84e",
+          "44270622-ecfc-5b5d-bfce-cee0eee17a4f",
+          "59000120-f7d2-59df-9a17-b5d67ba27f7c",
+          "31336fa0-658d-5538-8381-4e0f7f99192c",
+          "cb8fb241-33bb-5b91-be76-388b633f42d2",
+          "f1daead8-43cf-5e6f-931e-c3061c091b54",
+          "711df78d-a8a0-59e0-9c66-209f7015e08d",
+          "2b590e30-8ae5-5819-9007-d65b52e954fc",
+          "df0fc4bf-027e-5d94-bd0a-a00bc391a30b",
+          "aa698a5f-87d9-5b22-b18a-eea457f91066",
+          "d4838f2c-7f58-5d41-8962-cf39a11b55b5",
+          "82a8ccc1-e195-51ea-b2ff-11b29ff02979"
+        ],
+        "relevance_notes": "Selected 12 evidence-level records directly grounded in the query's semantic targets: authoritative MITRE T1548 parent knowledge, T1548.001 Setuid/Setgid evidence, and T1548.003 Sudo/Sudo Caching evidence. Contextually unrelated benchmark mappings, sibling sub-techniques, generic parent-technique report occurrences, and detection-strategy records were excluded.",
+        "adjudicated_at": "2026-10-09T03:51:07.348612+00:00",
+        "reviewer": "human_reviewer"
+      }
+    },
+    {
+      "query_id": "HOLDOUT-Q06",
+      "ticket_id": "TICKET-HOLD-006",
+      "query_type": "threat_actor",
+      "ticket_title": "Espionage operation attributed to APT28 / Fancy Bear",
+      "query_text": "APT28 Fancy Bear G0007 GRU military intelligence Russian cyber espionage",
+      "observables": [],
+      "tags": [
+        "apt28",
+        "threat_actor",
+        "g0007"
+      ],
+      "expected_target_entities": [
+        "threat_actor:apt28"
+      ],
+      "expected_attack_ids": [
+        "G0007"
+      ],
+      "human_adjudication_status": "pending",
+      "target_evidence_ids": [
+        "7972a314-fdc2-5abf-87c7-37d9f57c6ad7"
+      ],
+      "adjudication_guidance": "Reviewer should evaluate grounding on APT28 (G0007) threat actor entity and associated aliases.",
+      "manual_review": {
+        "query_valid": true,
+        "query_validity_notes": "Valid threat-actor retrieval query targeting APT28 / Fancy Bear / G0007 with realistic GRU and Russian cyber-espionage context.",
+        "target_evidence_ids": [
+          "7972a314-fdc2-5abf-87c7-37d9f57c6ad7"
+        ],
+        "relevance_notes": "Selected the authoritative MITRE ATT&CK APT28/G0007 intrusion-set record because it directly matches the queried threat actor and GRU attribution context. Generic CTI source-claim occurrences that only list APT28 among many groups, as well as related campaigns and malware, were excluded.",
+        "adjudicated_at": "2026-10-09T04:55:54.023634+00:00",
+        "reviewer": "human_reviewer"
+      }
+    },
+    {
+      "query_id": "HOLDOUT-Q07",
+      "ticket_id": "TICKET-HOLD-007",
+      "query_type": "threat_campaign",
+      "ticket_title": "Multi-stage ransomware intrusion campaign C0015",
+      "query_text": "C0015 ransomware extortion campaign file encryption data leak",
+      "observables": [],
+      "tags": [
+        "ransomware",
+        "campaign",
+        "c0015"
+      ],
+      "expected_target_entities": [],
+      "expected_attack_ids": [
+        "C0015"
+      ],
+      "human_adjudication_status": "pending",
+      "target_evidence_ids": [
+        "8762f29a-11ab-52c8-a278-bb74cae275a4"
+      ],
+      "adjudication_guidance": "Reviewer should verify C0015 campaign record and associated software references.",
+      "manual_review": {
+        "query_valid": true,
+        "query_validity_notes": "Valid campaign-oriented security query targeting C0015 with ransomware, extortion, file-encryption, and data-leak context.",
+        "target_evidence_ids": [
+          "8762f29a-11ab-52c8-a278-bb74cae275a4"
+        ],
+        "relevance_notes": "Selected the authoritative MITRE ATT&CK campaign record C0015 because it directly matches the campaign identifier and ransomware intrusion context. Unrelated DC0015 telemetry and incidental DigitalSide string matches were excluded.",
+        "adjudicated_at": "2026-10-09T03:58:02.484597+00:00",
+        "reviewer": "human_reviewer"
+      }
+    },
+    {
+      "query_id": "HOLDOUT-Q08",
+      "ticket_id": "TICKET-HOLD-008",
+      "query_type": "cloud_k8s_scenario",
+      "ticket_title": "AKSAudit cluster credential theft simulation aks_002",
+      "query_text": "aks_002 AKSAudit Kubernetes certificate approval certificatesigningrequests PATCH authentication privileges",
+      "observables": [],
+      "tags": [
+        "aks_002",
+        "kubernetes",
+        "cti_realm"
+      ],
+      "expected_target_entities": [],
+      "expected_attack_ids": [
+        "T1552"
+      ],
+      "human_adjudication_status": "pending",
+      "target_evidence_ids": [
+        "23779f1a-560a-5114-b7bd-77739cce08ae",
+        "1c9b03c0-9a45-5a6c-ace3-e2fd376476f0",
+        "08883a49-401d-5daa-94a1-ea2b66d9354e"
+      ],
+      "adjudication_guidance": "Reviewer should ground against CTI-REALM aks_002 benchmark scenario detection ground truth.",
+      "manual_review": {
+        "query_valid": true,
+        "query_validity_notes": "Valid cloud Kubernetes retrieval query grounded in the CTI-REALM aks_002 scenario, focusing on certificate approval operations via PATCH requests to certificatesigningrequests and the resulting authentication privilege risk.",
+        "target_evidence_ids": [
+          "23779f1a-560a-5114-b7bd-77739cce08ae",
+          "1c9b03c0-9a45-5a6c-ace3-e2fd376476f0",
+          "08883a49-401d-5daa-94a1-ea2b66d9354e"
+        ],
+        "relevance_notes": "Selected the three benchmark-ground-truth evidence records directly associated with aks_002: the required AKSAudit telemetry source, the certificate-approval detection objective monitoring PATCH requests to certificatesigningrequests status subresources, and the T1552 ATT&CK mapping for the k8s_client_certificate simulation scenario. Other T1552 records from different benchmark scenarios, generic MITRE reference knowledge, and unrelated CTI report occurrences were excluded.",
+        "adjudicated_at": "2026-10-09T05:00:44.845892+00:00",
+        "reviewer": "human_reviewer"
+      }
+    },
+    {
+      "query_id": "HOLDOUT-Q09",
+      "ticket_id": "TICKET-HOLD-009",
+      "query_type": "mixed_alert",
+      "ticket_title": "Suspicious destination IP 5.206.227.215 with beaconing behavior",
+      "query_text": "5.206.227.215 suspicious outbound traffic recurring beacon interval ip-dst",
+      "observables": [
+        {
+          "type": "ipv4",
+          "value": "5.206.227.215"
+        }
+      ],
+      "tags": [
+        "ipv4",
+        "c2",
+        "beaconing"
+      ],
+      "expected_target_entities": [
+        "ipv4:5.206.227.215"
+      ],
+      "expected_attack_ids": [],
+      "human_adjudication_status": "pending",
+      "target_evidence_ids": [
+        "c0e6514b-ffae-5c9b-aa9b-0e8d94d7000a",
+        "1e38e1b8-4a7d-52cc-ac45-911b52c3655d"
+      ],
+      "adjudication_guidance": "Reviewer should evaluate exact IP match alongside related beaconing detection guidance.",
+      "manual_review": {
+        "query_valid": true,
+        "query_validity_notes": "Valid mixed-alert retrieval query with an explicit IPv4 observable and realistic outbound beaconing/C2 context.",
+        "target_evidence_ids": [
+          "c0e6514b-ffae-5c9b-aa9b-0e8d94d7000a",
+          "1e38e1b8-4a7d-52cc-ac45-911b52c3655d"
+        ],
+        "relevance_notes": "Selected both evidence-level ip-dst observations whose raw and normalized values exactly match 5.206.227.215. CSV and MISP representations are retained because the benchmark evaluates evidence IDs. URL indicators containing the IP were excluded because the query targets the IPv4 observable itself.",
+        "adjudicated_at": "2026-10-09T04:07:23.126555+00:00",
+        "reviewer": "human_reviewer"
+      }
+    },
+    {
+      "query_id": "HOLDOUT-Q10",
+      "ticket_id": "TICKET-HOLD-010",
+      "query_type": "narrative_semantic",
+      "ticket_title": "Kerberos ticket granting service manipulation advisory",
+      "query_text": "adversaries requested Kerberos Ticket Granting Service tickets to crack service account passwords offline",
+      "observables": [],
+      "tags": [
+        "kerberoasting",
+        "credential_access"
+      ],
+      "expected_target_entities": [],
+      "expected_attack_ids": [
+        "T1558.003"
+      ],
+      "human_adjudication_status": "pending",
+      "target_evidence_ids": [
+        "3bc4ef2b-be18-57c5-a244-0db31e4a2ba8",
+        "ea722143-ac29-5545-ae07-25f1f2fcef96",
+        "b30a0830-e47a-5878-8a14-90d851889b50"
+      ],
+      "adjudication_guidance": "Reviewer should judge semantic relevance of Kerberoasting (T1558.003) evidence records.",
+      "manual_review": {
+        "query_valid": true,
+        "query_validity_notes": "Valid narrative-semantic security retrieval query targeting Kerberoasting behavior, specifically requesting Kerberos service tickets for offline cracking of service-account credentials.",
+        "target_evidence_ids": [
+          "3bc4ef2b-be18-57c5-a244-0db31e4a2ba8",
+          "ea722143-ac29-5545-ae07-25f1f2fcef96",
+          "b30a0830-e47a-5878-8a14-90d851889b50"
+        ],
+        "relevance_notes": "Selected the current T1558.003 Kerberoasting technique, its directly related detection analytic, and detection strategy because all match the TGS-ticket/offline-cracking behavior described by the query. Legacy T1208 records and mitigation-only evidence were excluded.",
+        "adjudicated_at": "2026-10-09T04:09:45.059295+00:00",
+        "reviewer": "human_reviewer"
+      }
+    }
+  ]
+}

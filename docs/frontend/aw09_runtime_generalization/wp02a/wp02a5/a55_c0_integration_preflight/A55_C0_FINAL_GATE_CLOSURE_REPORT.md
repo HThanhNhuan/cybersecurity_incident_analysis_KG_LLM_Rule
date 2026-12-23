@@ -1,0 +1,16 @@
+# A5.5-C0 Final Gate Closure Report
+
+**Work Package:** `AW09-WP02A.5-A5.5-C0`  
+**Stop Gate:** `AW09_WP02A5_A55_C0_INTEGRATION_PREFLIGHT_READY_FOR_REVIEW`  
+**Authorization State:** `LIVE_AUTHORIZATION: NOT_GRANTED`, `DEFAULT_RUNTIME_PROJECTION: KG_V1`, `CONTINUATION_BUDGET: 1/5 USED, 4/5 REMAINING`, `P03-P06: DEFERRED_NOT_AUTHORIZED`, `NEXT_WORK_PACKAGE: A5.5-C1_NOT_AUTHORIZED`, `WP03: NOT_AUTHORIZED`
+
+## 1. Executive Summary
+
+All six C0 findings (`C0-F01` through `C0-F06`) are closed offline with zero external LLM dispatches and zero credential accesses:
+
+- **C0-F01 (Post-gen Verification Blockers):** `verify_proposed_detection_spec()` now enforces atomic predicate entailment (no substring concatenation across clauses/records), rejects operator substitution, rejects empty/malformed values, validates Boolean condition expressions and selection/filter identifiers, rejects duplicate selection/filter IDs, rejects negated-evidence contradictions, separates `REFERENCE_GUIDANCE_ONLY` from `SUPPORTED` incident applicability, and enforces ticket ID & fingerprint binding. All 5 reviewer counterexamples are rejected (`accepted=False, verified=False`) in `A55_C0_POSTGEN_COUNTEREXAMPLE_TRACE.json`.
+- **C0-F02 (Integration Contract Reconciliation):** Defined single versioned contract `a55_c0_v1` in `backend/detection_spec/integration_preflight_c0.py` (`IntegrationPreflightServiceC0`) and `typed_predicate_grounding_r1.py`, exposing `accepted`, `verified`, `status`, `violations`, `verified_selections`, `selection_results`, and `verified_predicates` / `kg_contributions` / `ticket_id` / `ticket_fingerprints` inside `pre_generation_grounding_bundle`, plus fail-closed `require_verified_integration_status()`.
+- **C0-F03 (Bounded Parser & Condition Safety):** Preserves `or not` / `and not` / `or` / `and`, never defaults unknown connectors (e.g. `xor`) to `and`, checks balanced parentheses, and marks unclosed/malformed quoted values `INCOMPLETE_SUPPORT` while keeping valid narrative context eligible.
+- **C0-F04 (Consumer Lineage & Canonical Evidence Guard):** Verifies `hop_count > 0` and `len(edge_ids) == hop_count` (zero-hop lookups receive zero exclusive relational credit), retains only independent flat support on invalid dual-origin lineage, and normalizes canonical `evidence_catalog` metadata identically across M2 and M3 via `normalize_flat_results_canonical()`.
+- **C0-F05 (`DEV-NEG-01` Reconciliation & M2/M3 Isolation):** Root cause identified and verified in `A55_C0_DEV_NEG_01_RECONCILIATION.json`: A5.4-R1 diagnostics did not pass `evidence_catalog` to `fuse()` and left `"EvidenceType.DETECTION"` unnormalized in M2, whereas M3 read `"detection"` from `svc_v2.graph`. With canonical `evidence_catalog` and `normalize_flat_results_canonical()`, M2 (`runtime_graph=None`, `a52_r2_result=None`) and M3 produce identical `10`-record selections across all 7 zero-discovery cases (`DEV-NEG-01`, `DEV-AMBIG-01`, `DEV-GENERIC-01`, `DEV-HYP-01`, `DEV-BENIGN-01`, `DEV-INVALID-01`, `P02`), while preserving the 4 positive/dev cases' KG relational contributions (`4, 4, 2, 1`).
+- **C0-F06 (Minimal Context Integration Readiness):** Added `build_context_integration_payload()` projecting `pre_generation_grounding_bundle` into `DetectionContextAssembler` / `DetectionGenerationContext` slots with `serialized_to_llm=False`.

@@ -1,0 +1,48 @@
+{
+  "transport_status": "OK",
+  "inference_latency_seconds": 145.484,
+  "prompt_eval_count": 3022,
+  "eval_count": 1138,
+  "done_reason": "stop",
+  "content": "{\n  \"abstain\": false,\n  \"contextual_notes\": [\n    \"The observed process is a standard Windows PowerShell executable launched from cmd.exe with the command line containing the `-Exec bypass` and `-enc` options.  The `-enc` flag indicates that the script body is Base64‑encoded, a common technique for obfuscating malicious PowerShell payloads.  The presence of `-Exec bypass` further suggests an attempt to circumvent execution policy restrictions.\",\n    \"The detection focuses on the combination of the PowerShell image and the encoded command line, which is a strong indicator of potentially malicious activity.  Other benign uses of encoded PowerShell scripts exist (e.g., system administration scripts), so additional context such as outbound network activity or file writes may be required for a definitive alert.\",\n    \"Reference guidance entries 1, 3, 4, 6, and 10 provide documented examples of adversaries using encoded PowerShell with execution policy bypasses.\"\n  ],\n  \"detection_objective\": \"Detect the execution of PowerShell with an encoded command line and execution policy bypass within the same process creation event.\",\n  \"graph_evidence_aliases\": [],\n  \"graph_evidence_used\": false,\n  \"graph_evidence_utilization\": \"[]\",\n  \"incident_analysis_summary\": \"A Windows PowerShell process was spawned from cmd.exe with a command line that includes the `-Exec bypass` and `-enc` options.  The combination of the PowerShell image and the encoded command line is a strong indicator of adversarial activity, consistent with documented attack procedures.\",\n  \"limitations_or_abstention\": \"This detection may generate false positives when legitimate administrators use encoded PowerShell scripts for benign automation.  It does not consider additional context such as network connections or file system changes, which could improve confidence.\",\n  \"predicate_groups\": [\n    [\n      \"C04\",\n      \"C01\"\n    ]\n  ],\n  \"rationale\": \"Candidate C04 confirms the process is PowerShell (`Image` ends with `\\\\powershell.exe`).  Candidate C01 confirms the command line contains `-enc`, indicating an encoded script.  The verification requirement for C01 mandates pairing with an image predicate in the same observation, which is satisfied by C04.  The verification requirement for C04 mandates pairing with a command or target predicate, which is satisfied by C01.  This DNF group therefore satisfies all constraints and provides a focused detection of encoded PowerShell execution with bypass.\",\n  \"reference_knowledge_utilization\": \"1,3,4,6,10\",\n  \"required_detection_claims\": [\n    \"C04\",\n    \"C01\"\n  ]\n}",
+  "raw_response": {
+    "model": "gpt-oss:20b",
+    "created_at": "2026-12-07T06:41:34.6465658Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"abstain\": false,\n  \"contextual_notes\": [\n    \"The observed process is a standard Windows PowerShell executable launched from cmd.exe with the command line containing the `-Exec bypass` and `-enc` options.  The `-enc` flag indicates that the script body is Base64‑encoded, a common technique for obfuscating malicious PowerShell payloads.  The presence of `-Exec bypass` further suggests an attempt to circumvent execution policy restrictions.\",\n    \"The detection focuses on the combination of the PowerShell image and the encoded command line, which is a strong indicator of potentially malicious activity.  Other benign uses of encoded PowerShell scripts exist (e.g., system administration scripts), so additional context such as outbound network activity or file writes may be required for a definitive alert.\",\n    \"Reference guidance entries 1, 3, 4, 6, and 10 provide documented examples of adversaries using encoded PowerShell with execution policy bypasses.\"\n  ],\n  \"detection_objective\": \"Detect the execution of PowerShell with an encoded command line and execution policy bypass within the same process creation event.\",\n  \"graph_evidence_aliases\": [],\n  \"graph_evidence_used\": false,\n  \"graph_evidence_utilization\": \"[]\",\n  \"incident_analysis_summary\": \"A Windows PowerShell process was spawned from cmd.exe with a command line that includes the `-Exec bypass` and `-enc` options.  The combination of the PowerShell image and the encoded command line is a strong indicator of adversarial activity, consistent with documented attack procedures.\",\n  \"limitations_or_abstention\": \"This detection may generate false positives when legitimate administrators use encoded PowerShell scripts for benign automation.  It does not consider additional context such as network connections or file system changes, which could improve confidence.\",\n  \"predicate_groups\": [\n    [\n      \"C04\",\n      \"C01\"\n    ]\n  ],\n  \"rationale\": \"Candidate C04 confirms the process is PowerShell (`Image` ends with `\\\\powershell.exe`).  Candidate C01 confirms the command line contains `-enc`, indicating an encoded script.  The verification requirement for C01 mandates pairing with an image predicate in the same observation, which is satisfied by C04.  The verification requirement for C04 mandates pairing with a command or target predicate, which is satisfied by C01.  This DNF group therefore satisfies all constraints and provides a focused detection of encoded PowerShell execution with bypass.\",\n  \"reference_knowledge_utilization\": \"1,3,4,6,10\",\n  \"required_detection_claims\": [\n    \"C04\",\n    \"C01\"\n  ]\n}",
+      "thinking": "We need to produce JSON with required fields. Candidate_registry has 4 candidates. We need to produce predicate_groups as DNF over candidate aliases. We need to satisfy same_observation_conjunction_required: true. So we need to pair with image predicate in same observation. Candidate C04 is image endswith powershell.exe. Others are commandline contains. We need to pair them. So we need a group that includes C04 AND one of C01/C02/C03? The observation has both image and commandline. So we can create a group: C04 AND C01. That satisfies verification requirement: C01 requires pairing with image predicate in same observation. C04 requires pairing with command or target predicate. We have commandline present. So group C04 AND C01 works. Also could use C04 AND C02 or C03. But we need at least one group. Let's choose C04 AND C01. That covers exec bypass? C01 contains -enc. That matches. So detection objective: detect encoded PowerShell execution with bypass flag. Required detection claims: must detect presence of powershell.exe image AND commandline containing -enc. So required_detection_claims: [\"C04\", \"C01\"]? Actually required_detection_claims list only executable conditions required by selected predicate_groups. So we list the aliases of the predicates that must be true: C04 and C01. Good.\n\nContextual notes: mention that -exec or -exec bypass also present but we choose -enc. Provide background.\n\nGraph evidence: graph_evidence list includes G01- G04 but none used. We are not using graph evidence. So graph_evidence_used=false, graph_evidence_aliases=[].\n\nRationale: explain selection.\n\nLimitations: mention that detection may produce false positives if benign encoded scripts used.\n\nAbstain: false.\n\nNow produce JSON with all fields. Ensure fields: incident_analysis_summary, detection_objective, required_detection_claims, contextual_notes, predicate_groups, reference_knowledge_utilization, graph_evidence_used, graph_evidence_aliases, graph_evidence_utilization, rationale, limitations_or_abstention, abstain.\n\nreference_knowledge_utilization: we can list references used: maybe include the reference_guidance entries that support detection. We can include IDs or citations. But we need to use exact Cxx aliases? No, that's for predicate_groups. For reference_knowledge_utilization, we can list the reference ids or maybe the rank numbers. Let's include the reference ids that support the detection: e.g., reference_guidance rank 1, 3, 4, 6, 10. Provide list of those ranks or maybe the record_kind. We'll just list the ranks as strings.\n\ngraph_evidence_utilization: maybe empty or false. Since not used. Provide empty array.\n\nNow produce JSON."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 145444210400,
+    "load_duration": 10073000,
+    "prompt_eval_count": 3022,
+    "prompt_eval_cached_count": 1479,
+    "prompt_eval_duration": 29501399000,
+    "eval_count": 1138,
+    "eval_duration": 115647838000
+  },
+  "manifest_sha256": "50acdc2519d2e20f057d692b70d6aade1555ba0e2d2d77390fc1217b20f7ac50",
+  "methodology_version": "task03g_recovery_v1",
+  "runtime_config": {
+    "provider": "ollama_local",
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "tags_endpoint": "http://127.0.0.1:11434/api/tags",
+    "model": "gpt-oss:20b",
+    "pinned_model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "temperature": 0.0,
+    "num_gpu": 0,
+    "num_ctx": 16384,
+    "num_predict": 6144,
+    "http_timeout_seconds": 1800.0,
+    "retries": 0,
+    "fallback": false,
+    "automatic_repair": false
+  },
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "request_sha256": "3f6120b6b6ce09641b0382b0e6aa6fd9eb303c7ae7d1da906bd1eacddc79fbc9",
+  "alias_map_sha256": "50af241fb5ff07c419c722da52d1655506690f5389cd69b532c23bb66f7089d4",
+  "response_content_sha256": "3b1c2a06281b4edc587d947950d9950d84c6f1070df77f1f66ca462fd219bde5"
+}

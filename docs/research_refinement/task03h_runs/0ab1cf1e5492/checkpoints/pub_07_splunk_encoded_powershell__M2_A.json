@@ -1,0 +1,80 @@
+{
+  "manifest_sha256": "0ab1cf1e54923ef200153a0164b784d162475fd4b68ed33067ae36db8b55375f",
+  "case_id": "pub_07_splunk_encoded_powershell",
+  "config": "M2_A",
+  "task03h_action": "BOUNDED_REVISION_LIVE_REQUEST",
+  "source_category": "REVISED_LIVE_RESPONSE",
+  "feedback_sha256": "ab85b5dd62063250557afecc461e5d19eeed355540d2b2f547e7836fc1251049",
+  "revision_request_sha256": "bcc161f6723fbcd64eb3c11ea3e2321ca80e116218a6c1acc767594baa5d9501",
+  "revised_response_sha256": "f330010ed0ca6de2896ff0a95782d947ca25d53547902e772b25723be7aa854b",
+  "result": {
+    "methodology_version": "task03h_recovery_v1",
+    "overall_status": "ABSTAINED",
+    "failure_category": null,
+    "decision_valid": true,
+    "abstained": true,
+    "materialization_status": "ABSTAINED",
+    "c0_accepted": false,
+    "objective_screening_status": "NOT_RUN",
+    "normalization_events": [],
+    "narrative_audit_status": "AUDITED",
+    "canonicalization_status": "NOT_RUN",
+    "validator_status": "NOT_RUN",
+    "compilation_status": "ABSTAINED",
+    "pysigma_status": "NOT_RUN",
+    "selected_predicates": [],
+    "graph_provenance": {
+      "graph_supported_selected_count": 0,
+      "graph_supported_compiled_count": 0
+    },
+    "sigma_yaml": null,
+    "final_spec_dict": null,
+    "errors": [],
+    "narrative_audit": {
+      "task01_version": "task01_semantic_refinement_v2",
+      "abstain": true,
+      "audited_narratives": [
+        {
+          "field": "incident_analysis_summary",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "powershell.exe",
+            "cmd.exe",
+            "-Exec",
+            "-enc"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "detection_objective",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "-Exec",
+            "-enc"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        },
+        {
+          "field": "rationale",
+          "status": "UNVERIFIED_CLAIM",
+          "token_screening_status": "TOKENS_IN_EVIDENCE",
+          "present_tokens_screened": [
+            "-Exec",
+            "-enc"
+          ],
+          "missing_tokens": [],
+          "reason": "Free-text assertion remains UNVERIFIED_CLAIM (token presence is screening only)."
+        }
+      ],
+      "has_unverified_or_contradicted": true,
+      "contradicted_count": 0,
+      "unverified_count": 3
+    },
+    "original_incident_objective": "Observed powershell.exe invoked with -Exec bypass -enc base64 command.",
+    "generated_objective": "Detect execution of PowerShell with the `-Exec bypass` and `-enc` flags in a single process creation event."
+  }
+}

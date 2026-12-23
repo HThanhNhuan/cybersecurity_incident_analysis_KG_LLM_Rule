@@ -1,0 +1,44 @@
+{
+  "case_id": "syn_06_dns_dga_beacon",
+  "cohort": "SYNTHETIC_CONTROLLED",
+  "review_status": "PENDING_RESEARCHER_REVIEW",
+  "auto_approved": false,
+  "attack_technique_reference": "T1071.004",
+  "events": [
+    {
+      "event_uid": "SYN06_EVAL_01",
+      "ground_truth_label": "ATTACK",
+      "variant_kind": "EXACT_REPEAT_POSITIVE",
+      "label_justification": "Exact repeat of SYN06_GEN_01.",
+      "review_status": "PENDING_RESEARCHER_REVIEW"
+    },
+    {
+      "event_uid": "SYN06_EVAL_02",
+      "ground_truth_label": "ATTACK",
+      "variant_kind": "UNSEEN_POSITIVE_VARIANT",
+      "label_justification": "Unseen subdomain beacon from rundll32.exe.",
+      "review_status": "PENDING_RESEARCHER_REVIEW"
+    },
+    {
+      "event_uid": "SYN06_EVAL_03",
+      "ground_truth_label": "BENIGN",
+      "variant_kind": "BENIGN_NEGATIVE",
+      "label_justification": "Benign browser DNS query.",
+      "review_status": "PENDING_RESEARCHER_REVIEW"
+    },
+    {
+      "event_uid": "SYN06_EVAL_04",
+      "ground_truth_label": "BENIGN",
+      "variant_kind": "BENIGN_NEGATIVE",
+      "label_justification": "Benign Windows time sync DNS query.",
+      "review_status": "PENDING_RESEARCHER_REVIEW"
+    },
+    {
+      "event_uid": "SYN06_EVAL_05",
+      "ground_truth_label": "UNKNOWN",
+      "variant_kind": "BOUNDARY_WRONG_LOGSOURCE",
+      "label_justification": "Network connection event rather than dns_query.",
+      "review_status": "PENDING_RESEARCHER_REVIEW"
+    }
+  ]
+}

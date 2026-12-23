@@ -1,0 +1,16 @@
+title: Suspicious PowerShell Hidden Window Execution
+id: 1df7adf8-87f0-54c9-80e0-b89a00013cb6
+status: experimental
+description: Detect execution of powershell.exe with the -WindowStyle Hidden command-line
+  switch.
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  can_0015702332:
+    Image|endswith: \powershell.exe
+  can_537c93bf6f:
+    CommandLine|contains: -WindowStyle
+  condition: can_0015702332 and can_537c93bf6f
+level: informational

@@ -1,0 +1,46 @@
+case_id,config,branch_index,predicates,covered_requirements,missing_resolved_requirements,unresolved_requirements,all_resolved_covered,all_including_unresolved_covered
+pub_01_otrf_bitsadmin_download,M2_A,0,CommandLine contains Download; CommandLine contains transfer; Image endswith \bitsadmin.exe,req_logsource; req_01,,,True,True
+pub_01_otrf_bitsadmin_download,M3,0,CommandLine contains Download; CommandLine contains transfer; Image endswith \bitsadmin.exe,req_logsource; req_01,,,True,True
+pub_01_otrf_bitsadmin_download,M2_B,0,CommandLine contains Download; CommandLine contains transfer; Image endswith \bitsadmin.exe,req_logsource; req_01,,,True,True
+pub_02_otrf_netsh_firewall,M2_A,0,CommandLine contains localport; CommandLine contains protocol; CommandLine contains add rule; Image endswith \netsh.exe; CommandLine contains advfirewall,req_logsource; req_01,,,True,True
+pub_02_otrf_netsh_firewall,M3,0,Image endswith \netsh.exe; CommandLine contains firewall,req_logsource; req_01,,,True,True
+pub_02_otrf_netsh_firewall,M2_B,0,CommandLine contains localport; CommandLine contains add rule; Image endswith \netsh.exe; CommandLine contains advfirewall; CommandLine contains firewall,req_logsource; req_01,,,True,True
+pub_03_otrf_esentutl_sam_copy,M2_A,0,CommandLine contains /d; Image endswith \esentutl.exe; CommandLine contains /y,req_logsource; req_01,,,True,True
+pub_03_otrf_esentutl_sam_copy,M3,0,CommandLine contains /d; Image endswith \esentutl.exe; CommandLine contains /y,req_logsource; req_01,,,True,True
+pub_03_otrf_esentutl_sam_copy,M2_B,0,CommandLine contains /d; Image endswith \esentutl.exe; CommandLine contains /y,req_logsource; req_01,,,True,True
+pub_05_splunk_schtasks,M2_A,0,CommandLine contains /mo; CommandLine contains /tr; CommandLine contains /sc; CommandLine contains /F; Image endswith \schtasks.exe; CommandLine contains /tn; CommandLine contains /create,req_logsource; req_01; req_02,,,True,True
+pub_05_splunk_schtasks,M3,0,CommandLine contains /tr; CommandLine contains /sc; Image endswith \schtasks.exe; CommandLine contains /create,req_logsource; req_01; req_02,,,True,True
+pub_05_splunk_schtasks,M2_B,0,CommandLine contains /tr; CommandLine contains /sc; Image endswith \schtasks.exe; CommandLine contains /create,req_logsource; req_01; req_02,,,True,True
+pub_06_otrf_registry_run_key,M2_A,0,TargetObject contains \CurrentVersion\Run; Image endswith \powershell.exe,req_logsource; req_01; req_02,,,True,True
+pub_06_otrf_registry_run_key,M3,0,TargetObject contains \CurrentVersion\Run; Image endswith \powershell.exe,req_logsource; req_01; req_02,,,True,True
+pub_06_otrf_registry_run_key,M2_B,0,TargetObject contains \CurrentVersion\Run; Image endswith \powershell.exe,req_logsource; req_01; req_02,,,True,True
+pub_07_splunk_encoded_powershell,M3,0,Image endswith \powershell.exe; CommandLine contains -enc,req_logsource; req_02; req_03,req_01:-Exec,,False,False
+pub_07_splunk_encoded_powershell,M2_B,0,CommandLine contains exec bypass; Image endswith \powershell.exe; CommandLine contains -enc,req_logsource; req_02; req_03,req_01:-Exec,,False,False
+pub_08_splunk_rundll32_temp_dll,M2_A,0,CommandLine contains .dll; Image endswith \rundll32.exe,req_logsource; req_02; req_03,,req_01:tmp12345.dll(UNRESOLVED_NO_GROUNDED_CANDIDATE),True,False
+pub_08_splunk_rundll32_temp_dll,M3,0,CommandLine contains .dll; Image endswith \rundll32.exe,req_logsource; req_02; req_03,,req_01:tmp12345.dll(UNRESOLVED_NO_GROUNDED_CANDIDATE),True,False
+pub_08_splunk_rundll32_temp_dll,M2_B,0,CommandLine contains .dll; Image endswith \rundll32.exe,req_logsource; req_02; req_03,,req_01:tmp12345.dll(UNRESOLVED_NO_GROUNDED_CANDIDATE),True,False
+syn_01_certutil_decode,M2_A,0,CommandLine contains -decode; Image endswith \certutil.exe,req_logsource; req_01,,,True,True
+syn_01_certutil_decode,M2_A,1,CommandLine contains -decode; Image endswith \certutil.exe,req_logsource; req_01,,,True,True
+syn_01_certutil_decode,M3,0,CommandLine contains -decode; Image endswith \certutil.exe,req_logsource; req_01,,,True,True
+syn_01_certutil_decode,M3,1,CommandLine contains -decode; Image endswith \certutil.exe,req_logsource; req_01,,,True,True
+syn_01_certutil_decode,M2_B,0,CommandLine contains -decode; Image endswith \certutil.exe,req_logsource; req_01,,,True,True
+syn_01_certutil_decode,M2_B,1,CommandLine contains -decode; Image endswith \certutil.exe,req_logsource; req_01,,,True,True
+syn_02_mshta_remote_hta,M2_A,0,Image endswith \mshta.exe; CommandLine contains .hta,req_logsource; req_01,,,True,True
+syn_02_mshta_remote_hta,M2_A,1,CommandLine contains .hta; Image endswith \mshta.exe,req_logsource; req_01,,,True,True
+syn_02_mshta_remote_hta,M3,0,Image endswith \mshta.exe; CommandLine contains .hta,req_logsource; req_01,,,True,True
+syn_02_mshta_remote_hta,M3,1,CommandLine contains .hta; Image endswith \mshta.exe,req_logsource; req_01,,,True,True
+syn_02_mshta_remote_hta,M2_B,0,Image endswith \mshta.exe; CommandLine contains .hta,req_logsource; req_01,,,True,True
+syn_02_mshta_remote_hta,M2_B,1,CommandLine contains .hta; Image endswith \mshta.exe,req_logsource; req_01,,,True,True
+syn_03_regsvr32_squiblydoo,M2_A,0,CommandLine contains /u; CommandLine contains /i; CommandLine contains .sct; CommandLine contains .dll; CommandLine contains /s; Image endswith \regsvr32.exe,req_logsource; req_02; req_03,,req_01:scrobj.dll(UNRESOLVED_NO_GROUNDED_CANDIDATE),True,False
+syn_03_regsvr32_squiblydoo,M3,0,CommandLine contains /u; CommandLine contains /i; CommandLine contains .sct; CommandLine contains .dll; CommandLine contains /s; Image endswith \regsvr32.exe,req_logsource; req_02; req_03,,req_01:scrobj.dll(UNRESOLVED_NO_GROUNDED_CANDIDATE),True,False
+syn_03_regsvr32_squiblydoo,M2_B,0,CommandLine contains /u; CommandLine contains /i; CommandLine contains .sct; CommandLine contains .dll; CommandLine contains /s; Image endswith \regsvr32.exe,req_logsource; req_02; req_03,,req_01:scrobj.dll(UNRESOLVED_NO_GROUNDED_CANDIDATE),True,False
+syn_04_lsass_procdump,M2_A,0,Image endswith \procdump.exe; CommandLine contains -ma; CommandLine contains .dmp; CommandLine contains lsass.dmp,req_logsource; req_01,,req_02:lsass.exe(UNRESOLVED_NO_GROUNDED_CANDIDATE),True,False
+syn_04_lsass_procdump,M3,0,Image endswith \procdump.exe; CommandLine contains -ma; CommandLine contains .dmp,req_logsource; req_01,,req_02:lsass.exe(UNRESOLVED_NO_GROUNDED_CANDIDATE),True,False
+syn_05_wmic_shadowcopy_delete,M2_A,0,CommandLine contains shadowcopy; Image endswith \WMIC.exe,req_logsource; req_01,,,True,True
+syn_05_wmic_shadowcopy_delete,M2_A,1,Image endswith \WMIC.exe; CommandLine contains shadowcopy,req_logsource; req_01,,,True,True
+syn_05_wmic_shadowcopy_delete,M3,0,Image endswith \WMIC.exe; CommandLine contains Shadowcopy Delete,req_logsource; req_01,,,True,True
+syn_05_wmic_shadowcopy_delete,M3,1,CommandLine contains Shadowcopy Delete; Image endswith \WMIC.exe,req_logsource; req_01,,,True,True
+syn_05_wmic_shadowcopy_delete,M2_B,0,Image endswith \WMIC.exe; CommandLine contains Shadowcopy Delete,req_logsource; req_01,,,True,True
+syn_05_wmic_shadowcopy_delete,M2_B,1,CommandLine contains Shadowcopy Delete; Image endswith \WMIC.exe,req_logsource; req_01,,,True,True
+syn_07_startup_folder_drop,M2_A,0,TargetFilename contains \Start Menu\Programs\Startup\; Image endswith \powershell.exe,req_logsource,,,True,True
+syn_07_startup_folder_drop,M2_B,0,TargetFilename contains \Start Menu\Programs\Startup\; TargetFilename contains .bat; Image endswith \powershell.exe,req_logsource,,,True,True

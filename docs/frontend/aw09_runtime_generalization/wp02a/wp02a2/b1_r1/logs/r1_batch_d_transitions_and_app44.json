@@ -1,0 +1,34 @@
+{
+  "command": "pytest tests/integration/test_research_trace_builder.py tests/integration/test_generation_workflow_no_kg_regression.py tests/integration/test_stage8_provenance_and_field_grounding.py tests/integration/test_ablation_flat_vs_kg.py tests/integration/test_ablation_case_02.py tests/test_app44b_scientific_validity.py tests/test_app44c_sup_citation_reassignment.py tests/test_app44c_sup_grounding_regressions.py tests/test_app44c_sup_negation_grounding.py tests/test_app44c_sup_revision_orchestrator.py tests/test_app44c_sup_revision_safety.py tests/test_app44d_boolean_semantics.py tests/test_app44d_mde_mapping.py tests/test_app44d_metrics_adapter.py tests/test_app44d_pipeline.py tests/test_app44d_raw_spec_guard.py tests/test_app44d_real_predicates.py tests/test_app44d_replay_adapter.py tests/test_app44d_rule_preflight.py tests/test_app44d_spec_sigma_consistency.py tests/test_app44d_tristate_semantics.py -q",
+  "cwd": "C:\\CT502H\\thesis-cti",
+  "exit_code": 1,
+  "self_test_passed": true,
+  "self_test_details": {
+    "nc_raw_db_open": "BLOCKED:B1_R1_PROTECTED_WRITE_BLOCKED: open(mode=ab) -> c:/ct502h/thesis-cti/data/app.db",
+    "nc_sqlite_writable": "BLOCKED:B1_R1_PROTECTED_SQLITE_WRITE_BLOCKED: data/app.db",
+    "nc_outputs_write": "BLOCKED:B1_R1_PROTECTED_WRITE_BLOCKED: io.open(mode=w) -> c:/ct502h/thesis-cti/outputs/kg_v1_runtime/runtime_manifest.json",
+    "nc_external_network": "BLOCKED:B1_R1_EXTERNAL_NETWORK_BLOCKED: ('generativelanguage.googleapis.com', 443)",
+    "disposable_db_accessible": true,
+    "dotenv_suppressed": true
+  },
+  "pre_manifest_ok": true,
+  "post_manifest_ok": true,
+  "protected_matched_count": 1290,
+  "protected_total_count": 1290,
+  "suite_blocked_write_attempts": [],
+  "suite_blocked_network_attempts": [],
+  "suite_dotenv_suppressed_count": 3,
+  "log_path": "docs/frontend/aw09_runtime_generalization/wp02a/wp02a2/b1_r1/logs/r1_batch_d_transitions_and_app44.log",
+  "tail": [
+    "E         ",
+    "E         - 10555ae76997e10866a22c0413d2fb7f4fa142bf5986a81e17c090a0ad9965ec",
+    "E         + a2d15ee03f3a1ead7a6b876c90f1ebf6085893cd2ad5c7f250ea871ba994d3f5",
+    "tests\\test_app44b_scientific_validity.py:318: AssertionError",
+    "=========================== short test summary info ===========================",
+    "FAILED tests/integration/test_stage8_provenance_and_field_grounding.py::test_stage8_persistence_and_stage9_field_decisions",
+    "FAILED tests/integration/test_ablation_flat_vs_kg.py::test_controlled_ablation_case_01",
+    "FAILED tests/integration/test_ablation_case_02.py::test_controlled_ablation_case_02",
+    "FAILED tests/test_app44b_scientific_validity.py::test_negative_control_8_archived_experiment_records_and_provider_sensitivity",
+    "4 failed, 136 passed, 1 xfailed in 21.23s"
+  ]
+}

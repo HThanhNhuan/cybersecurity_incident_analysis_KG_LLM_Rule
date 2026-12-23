@@ -1,0 +1,349 @@
+{
+  "run_id": "712996e4-ad2b-4ae9-8d0e-1e63c468aeaa",
+  "methodology": "task03j_e2_brgdg_v1",
+  "terminal_status": "ABSTAINED",
+  "failure_code": null,
+  "failure_message": null,
+  "abstention_reason": "NO_SUPPORTED_CANDIDATE_MAPPING",
+  "abstention_origin": "PREFLIGHT_FEASIBILITY",
+  "provider_executed": false,
+  "provider_mode": null,
+  "model_identifier": null,
+  "response_model_identifier": null,
+  "model_digest": null,
+  "execution_origin": null,
+  "transport_kind": null,
+  "quantization_identity": null,
+  "dispatch_count": 0,
+  "response_count": 0,
+  "stage_durations_ms": {
+    "CONTEXT_BUILT": 9
+  },
+  "stage7_diagnostics": {
+    "adapter_diagnostics": {
+      "observable_source": "DIRECT_ENRICHED_TICKET",
+      "collection_present": true,
+      "collection_empty": false,
+      "collection_conflict": false,
+      "direct_collection_count": 5,
+      "nested_collection_count": null,
+      "st1_extracted_count": 5,
+      "observables_received_count": 5,
+      "structured_telemetry_fields": {
+        "Image": "C:\\Windows\\System32\\certutil.exe",
+        "CommandLine": "certutil.exe -decode C:\\Temp\\enc.txt C:\\Temp\\out.exe"
+      },
+      "authorized_observed_count": 1,
+      "rejected_or_ambiguous_count": 4,
+      "platform_grounding": "EXPLICIT",
+      "logsource_grounding": "EXPLICIT",
+      "observable_decisions": [
+        {
+          "source_ref": "OBS-ST1-1",
+          "observable_type": "file_path",
+          "value": "C:\\Windows\\System32\\certutil.exe",
+          "role": "INDICATOR",
+          "tags": [],
+          "char_span": [
+            53,
+            85
+          ],
+          "span_verified": false,
+          "authorization_decision": "NON_AUTHORIZED",
+          "authorization_reason": "PROCESS_IMAGE_OR_UNGROUNDED_FILE_PATH",
+          "source_kind": "NARRATIVE_OBSERVABLE",
+          "normalization_decision": "REJECTED_NOT_PROMOTED"
+        },
+        {
+          "source_ref": "OBS-ST1-2",
+          "observable_type": "file_path",
+          "value": "C:\\Temp\\enc.txt",
+          "role": "INDICATOR",
+          "tags": [],
+          "char_span": [
+            120,
+            135
+          ],
+          "span_verified": false,
+          "authorization_decision": "NON_AUTHORIZED",
+          "authorization_reason": "PROCESS_IMAGE_OR_UNGROUNDED_FILE_PATH",
+          "source_kind": "NARRATIVE_OBSERVABLE",
+          "normalization_decision": "REJECTED_NOT_PROMOTED"
+        },
+        {
+          "source_ref": "OBS-ST1-3",
+          "observable_type": "file_path",
+          "value": "C:\\Temp\\out.exe",
+          "role": "INDICATOR",
+          "tags": [],
+          "char_span": [
+            136,
+            151
+          ],
+          "span_verified": false,
+          "authorization_decision": "NON_AUTHORIZED",
+          "authorization_reason": "PROCESS_IMAGE_OR_UNGROUNDED_FILE_PATH",
+          "source_kind": "NARRATIVE_OBSERVABLE",
+          "normalization_decision": "REJECTED_NOT_PROMOTED"
+        },
+        {
+          "source_ref": "OBS-ST1-4",
+          "observable_type": "command_line",
+          "value": "certutil.exe -decode C:\\Temp\\enc.txt C:\\Temp\\out.exe",
+          "role": "INDICATOR",
+          "tags": [],
+          "char_span": [
+            99,
+            151
+          ],
+          "span_verified": false,
+          "authorization_decision": "NON_AUTHORIZED",
+          "authorization_reason": "FIELD_CommandLine_ALREADY_POPULATED",
+          "source_kind": "NARRATIVE_OBSERVABLE",
+          "normalization_decision": "REJECTED_NOT_PROMOTED"
+        },
+        {
+          "source_ref": "OBS-ST1-5",
+          "observable_type": "executable_name",
+          "value": "certutil.exe",
+          "role": "INDICATOR",
+          "tags": [
+            "strict_file_extension"
+          ],
+          "char_span": [
+            99,
+            111
+          ],
+          "span_verified": true,
+          "authorization_decision": "NON_AUTHORIZED",
+          "authorization_reason": "AMBIGUOUS_INDICATOR_WITHOUT_EXECUTION_CONTEXT",
+          "source_kind": "NARRATIVE_OBSERVABLE",
+          "normalization_decision": "REJECTED_NOT_PROMOTED"
+        }
+      ],
+      "retained_observables": [],
+      "non_authorized_observables": [
+        {
+          "source_ref": "OBS-ST1-1",
+          "observable_type": "file_path",
+          "value": "C:\\Windows\\System32\\certutil.exe",
+          "role": "INDICATOR",
+          "tags": [],
+          "char_span": [
+            53,
+            85
+          ],
+          "span_verified": false,
+          "category": "NON_AUTHORIZED_OBSERVABLE",
+          "reason": "PROCESS_IMAGE_OR_UNGROUNDED_FILE_PATH",
+          "authorization_decision": "NON_AUTHORIZED",
+          "source_kind": "NARRATIVE_OBSERVABLE",
+          "normalization_decision": "REJECTED_NOT_PROMOTED"
+        },
+        {
+          "source_ref": "OBS-ST1-2",
+          "observable_type": "file_path",
+          "value": "C:\\Temp\\enc.txt",
+          "role": "INDICATOR",
+          "tags": [],
+          "char_span": [
+            120,
+            135
+          ],
+          "span_verified": false,
+          "category": "NON_AUTHORIZED_OBSERVABLE",
+          "reason": "PROCESS_IMAGE_OR_UNGROUNDED_FILE_PATH",
+          "authorization_decision": "NON_AUTHORIZED",
+          "source_kind": "NARRATIVE_OBSERVABLE",
+          "normalization_decision": "REJECTED_NOT_PROMOTED"
+        },
+        {
+          "source_ref": "OBS-ST1-3",
+          "observable_type": "file_path",
+          "value": "C:\\Temp\\out.exe",
+          "role": "INDICATOR",
+          "tags": [],
+          "char_span": [
+            136,
+            151
+          ],
+          "span_verified": false,
+          "category": "NON_AUTHORIZED_OBSERVABLE",
+          "reason": "PROCESS_IMAGE_OR_UNGROUNDED_FILE_PATH",
+          "authorization_decision": "NON_AUTHORIZED",
+          "source_kind": "NARRATIVE_OBSERVABLE",
+          "normalization_decision": "REJECTED_NOT_PROMOTED"
+        },
+        {
+          "source_ref": "OBS-ST1-5",
+          "observable_type": "executable_name",
+          "value": "certutil.exe",
+          "role": "INDICATOR",
+          "tags": [
+            "strict_file_extension"
+          ],
+          "char_span": [
+            99,
+            111
+          ],
+          "span_verified": true,
+          "category": "AMBIGUOUS_INDICATOR",
+          "reason": "AMBIGUOUS_INDICATOR_WITHOUT_EXECUTION_CONTEXT",
+          "authorization_decision": "NON_AUTHORIZED",
+          "source_kind": "NARRATIVE_OBSERVABLE",
+          "normalization_decision": "REJECTED_NOT_PROMOTED"
+        }
+      ],
+      "dropped_observables": [
+        {
+          "source_ref": "OBS-ST1-1",
+          "observable_type": "file_path",
+          "value": "C:\\Windows\\System32\\certutil.exe",
+          "role": "INDICATOR",
+          "tags": [],
+          "char_span": [
+            53,
+            85
+          ],
+          "span_verified": false,
+          "category": "NON_AUTHORIZED_OBSERVABLE",
+          "reason": "PROCESS_IMAGE_OR_UNGROUNDED_FILE_PATH",
+          "authorization_decision": "NON_AUTHORIZED",
+          "source_kind": "NARRATIVE_OBSERVABLE",
+          "normalization_decision": "REJECTED_NOT_PROMOTED"
+        },
+        {
+          "source_ref": "OBS-ST1-2",
+          "observable_type": "file_path",
+          "value": "C:\\Temp\\enc.txt",
+          "role": "INDICATOR",
+          "tags": [],
+          "char_span": [
+            120,
+            135
+          ],
+          "span_verified": false,
+          "category": "NON_AUTHORIZED_OBSERVABLE",
+          "reason": "PROCESS_IMAGE_OR_UNGROUNDED_FILE_PATH",
+          "authorization_decision": "NON_AUTHORIZED",
+          "source_kind": "NARRATIVE_OBSERVABLE",
+          "normalization_decision": "REJECTED_NOT_PROMOTED"
+        },
+        {
+          "source_ref": "OBS-ST1-3",
+          "observable_type": "file_path",
+          "value": "C:\\Temp\\out.exe",
+          "role": "INDICATOR",
+          "tags": [],
+          "char_span": [
+            136,
+            151
+          ],
+          "span_verified": false,
+          "category": "NON_AUTHORIZED_OBSERVABLE",
+          "reason": "PROCESS_IMAGE_OR_UNGROUNDED_FILE_PATH",
+          "authorization_decision": "NON_AUTHORIZED",
+          "source_kind": "NARRATIVE_OBSERVABLE",
+          "normalization_decision": "REJECTED_NOT_PROMOTED"
+        },
+        {
+          "source_ref": "OBS-ST1-4",
+          "observable_type": "command_line",
+          "value": "certutil.exe -decode C:\\Temp\\enc.txt C:\\Temp\\out.exe",
+          "role": "INDICATOR",
+          "tags": [],
+          "char_span": [
+            99,
+            151
+          ],
+          "span_verified": false,
+          "category": "ALREADY_COVERED",
+          "reason": "FIELD_CommandLine_ALREADY_POPULATED",
+          "authorization_decision": "NON_AUTHORIZED",
+          "source_kind": "NARRATIVE_OBSERVABLE",
+          "normalization_decision": "REJECTED_NOT_PROMOTED"
+        },
+        {
+          "source_ref": "OBS-ST1-5",
+          "observable_type": "executable_name",
+          "value": "certutil.exe",
+          "role": "INDICATOR",
+          "tags": [
+            "strict_file_extension"
+          ],
+          "char_span": [
+            99,
+            111
+          ],
+          "span_verified": true,
+          "category": "AMBIGUOUS_INDICATOR",
+          "reason": "AMBIGUOUS_INDICATOR_WITHOUT_EXECUTION_CONTEXT",
+          "authorization_decision": "NON_AUTHORIZED",
+          "source_kind": "NARRATIVE_OBSERVABLE",
+          "normalization_decision": "REJECTED_NOT_PROMOTED"
+        }
+      ],
+      "field_conflicts": []
+    },
+    "observed_records_count": 1,
+    "reference_records_count": 10,
+    "reference_origin_counts": {
+      "FLAT": 10
+    },
+    "canonical_candidates_count": 1,
+    "requirements_count": 5,
+    "requirement_support_summary": [
+      {
+        "requirement_id": "REQ_01",
+        "role": "ACTOR",
+        "support_classification": "PARTIALLY_SUPPORTED",
+        "candidate_aliases": []
+      },
+      {
+        "requirement_id": "REQ_02",
+        "role": "TARGET",
+        "support_classification": "MISSING_CANDIDATE",
+        "candidate_aliases": []
+      },
+      {
+        "requirement_id": "REQ_03",
+        "role": "ACTION",
+        "support_classification": "MISSING_CANDIDATE",
+        "candidate_aliases": []
+      },
+      {
+        "requirement_id": "REQ_04",
+        "role": "TARGET",
+        "support_classification": "MISSING_CANDIDATE",
+        "candidate_aliases": []
+      },
+      {
+        "requirement_id": "REQ_05",
+        "role": "ACTION",
+        "support_classification": "MISSING_CANDIDATE",
+        "candidate_aliases": []
+      }
+    ],
+    "feasibility_status": "NO_SUPPORTED_CANDIDATE_MAPPING",
+    "deterministic_feasible": false,
+    "abstention_causes": []
+  },
+  "artifacts": {
+    "ticket_input": {
+      "path": "data/run_artifacts/712996e4-ad2b-4ae9-8d0e-1e63c468aeaa/ticket_input.json",
+      "sha256": "473abf0d23978aec3445905acc4779e60b2b083977b9c3a918be1ff4233a6e98"
+    },
+    "retrieved_evidence": {
+      "path": "data/run_artifacts/712996e4-ad2b-4ae9-8d0e-1e63c468aeaa/retrieved_evidence.json",
+      "sha256": "35d9548e537ccc0486c0afa4da3cc24e2a1d1ef9917b8d49710f9581fa1b15b5"
+    },
+    "candidate_registry": {
+      "path": "data/run_artifacts/712996e4-ad2b-4ae9-8d0e-1e63c468aeaa/candidate_registry.json",
+      "sha256": "2a73027c3ce44927dd8780a59c2a7309966b8ec1d5c360b1191388d5bc8fbbe5"
+    },
+    "requirements": {
+      "path": "data/run_artifacts/712996e4-ad2b-4ae9-8d0e-1e63c468aeaa/requirements.json",
+      "sha256": "6446d160145ef473654483398501632a3e7f570349ffe6fbcee02d4755db7f25"
+    }
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "version": "task05_behavior_preserving_v1_2",
+  "case_id": "pub_07_splunk_encoded_powershell",
+  "representation": {
+    "version": "task05_behavior_preserving_v1_1",
+    "logsource_category": "process_creation",
+    "claims": [
+      {
+        "claim_id": "CLM_01",
+        "source_id": "pub_07_splunk_encoded_powershell",
+        "source_span": "powershell.exe",
+        "normalized_field": "Image",
+        "authorized_evidence_id": "obs-pub07_gen_01",
+        "logsource_category": "process_creation",
+        "logsource_compatible": true,
+        "requirement_type": "ACTOR",
+        "boolean_modality": "GLOBAL_REQUIRED",
+        "alternative_group_id": null,
+        "evidence_support_status": "OBSERVED_ENTAILED"
+      },
+      {
+        "claim_id": "CLM_02",
+        "source_id": "pub_07_splunk_encoded_powershell",
+        "source_span": "-Exec",
+        "normalized_field": "CommandLine",
+        "authorized_evidence_id": "obs-pub07_gen_01",
+        "logsource_category": "process_creation",
+        "logsource_compatible": true,
+        "requirement_type": "OBSERVABLE_ACTION",
+        "boolean_modality": "GLOBAL_REQUIRED",
+        "alternative_group_id": null,
+        "evidence_support_status": "OBSERVED_ENTAILED"
+      },
+      {
+        "claim_id": "CLM_03",
+        "source_id": "pub_07_splunk_encoded_powershell",
+        "source_span": "-enc",
+        "normalized_field": "CommandLine",
+        "authorized_evidence_id": "obs-pub07_gen_01",
+        "logsource_category": "process_creation",
+        "logsource_compatible": true,
+        "requirement_type": "OBSERVABLE_ACTION",
+        "boolean_modality": "GLOBAL_REQUIRED",
+        "alternative_group_id": null,
+        "evidence_support_status": "OBSERVED_ENTAILED"
+      }
+    ],
+    "alternative_groups": {},
+    "reused_v2_requirements": [
+      {
+        "requirement_id": "REQ_01",
+        "role": "ACTOR",
+        "source_text_span": "powershell.exe",
+        "observed_evidence_refs": [
+          "obs-pub07_gen_01"
+        ],
+        "expected_telemetry_semantics": "process_creation:Image:endswith_or_contains:powershell.exe",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Entailed by authorized observation facts.",
+        "alternative_group_id": null
+      },
+      {
+        "requirement_id": "REQ_02",
+        "role": "ACTION",
+        "source_text_span": "-Exec",
+        "observed_evidence_refs": [
+          "obs-pub07_gen_01"
+        ],
+        "expected_telemetry_semantics": "process_creation:CommandLine:contains:-Exec",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Explicit CLI switch/flag in ticket entailed in CommandLine.",
+        "alternative_group_id": null
+      },
+      {
+        "requirement_id": "REQ_03",
+        "role": "ACTION",
+        "source_text_span": "-enc",
+        "observed_evidence_refs": [
+          "obs-pub07_gen_01"
+        ],
+        "expected_telemetry_semantics": "process_creation:CommandLine:contains:-enc",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Explicit CLI switch/flag in ticket entailed in CommandLine.",
+        "alternative_group_id": null
+      },
+      {
+        "requirement_id": "REQ_04",
+        "role": "ACTION",
+        "source_text_span": "bypass",
+        "observed_evidence_refs": [
+          "obs-pub07_gen_01"
+        ],
+        "expected_telemetry_semantics": "process_creation:commandline:contains:bypass",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Action/behavior keyword present in ticket and entailed in authorized observation.",
+        "alternative_group_id": null
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "candidate_id": "beh_b2c9b433bf27",
+      "canonical_predicate_id": "process_creation:Image:endswith:\\powershell.exe",
+      "logsource_category": "process_creation",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\powershell.exe",
+      "observed_source_ref": "obs-pub07_gen_01",
+      "reference_knowledge_id": "relationship--e58abef6-2089-4f55-b5ee-9fc24378b52f",
+      "provenance_class": "JOINTLY_SUPPORTED",
+      "claim_ids": [
+        "CLM_01"
+      ],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "beh_0f7039fcd565",
+      "canonical_predicate_id": "process_creation:CommandLine:contains:-enc",
+      "logsource_category": "process_creation",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "-enc",
+      "observed_source_ref": "obs-pub07_gen_01",
+      "reference_knowledge_id": "relationship--2798da1f-3e11-43d3-b581-2b5e0926feb5",
+      "provenance_class": "JOINTLY_SUPPORTED",
+      "claim_ids": [
+        "CLM_03"
+      ],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "beh_e600a1f6a303",
+      "canonical_predicate_id": "process_creation:CommandLine:contains:-exec",
+      "logsource_category": "process_creation",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "-exec",
+      "observed_source_ref": "obs-pub07_gen_01",
+      "reference_knowledge_id": "relationship--e58abef6-2089-4f55-b5ee-9fc24378b52f",
+      "provenance_class": "JOINTLY_SUPPORTED",
+      "claim_ids": [
+        "CLM_02"
+      ],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "obs_14a970e9a9",
+      "canonical_predicate_id": "process_creation:CommandLine:contains:-Exec",
+      "logsource_category": "process_creation",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "-Exec",
+      "observed_source_ref": "obs-pub07_gen_01",
+      "reference_knowledge_id": null,
+      "provenance_class": "OBSERVED_SUPPORTED",
+      "claim_ids": [
+        "CLM_02"
+      ],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "refonly_7fc9f14a",
+      "canonical_predicate_id": "process_creation:Image:endswith:\\OneDrive.bat",
+      "logsource_category": "process_creation",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\OneDrive.bat",
+      "observed_source_ref": null,
+      "reference_knowledge_id": "relationship--e58abef6-2089-4f55-b5ee-9fc24378b52f",
+      "provenance_class": "REFERENCE_GUIDANCE_SUPPORTED",
+      "claim_ids": [],
+      "admitted": false,
+      "rejection_reason": "REFERENCE_GUIDANCE_WITHOUT_OBSERVED_INCIDENT_FACT"
+    },
+    {
+      "candidate_id": "refonly_1077b701",
+      "canonical_predicate_id": "process_creation:Image:endswith:\\OneDrive.ps1",
+      "logsource_category": "process_creation",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\OneDrive.ps1",
+      "observed_source_ref": null,
+      "reference_knowledge_id": "relationship--e58abef6-2089-4f55-b5ee-9fc24378b52f",
+      "provenance_class": "REFERENCE_GUIDANCE_SUPPORTED",
+      "claim_ids": [],
+      "admitted": false,
+      "rejection_reason": "REFERENCE_GUIDANCE_WITHOUT_OBSERVED_INCIDENT_FACT"
+    },
+    {
+      "candidate_id": "refonly_3ff5ad3c",
+      "canonical_predicate_id": "process_creation:Image:endswith:\\amsi.dll",
+      "logsource_category": "process_creation",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\amsi.dll",
+      "observed_source_ref": null,
+      "reference_knowledge_id": "relationship--6e067a3e-21a7-4a68-ac82-60b7ea325a5d",
+      "provenance_class": "REFERENCE_GUIDANCE_SUPPORTED",
+      "claim_ids": [],
+      "admitted": false,
+      "rejection_reason": "REFERENCE_GUIDANCE_WITHOUT_OBSERVED_INCIDENT_FACT"
+    }
+  ],
+  "mappings": [
+    {
+      "claim_id": "CLM_01",
+      "requirement_type": "ACTOR",
+      "evidence_id": "obs-pub07_gen_01",
+      "candidate_ids": [
+        "beh_b2c9b433bf27"
+      ],
+      "canonical_predicate_ids": [
+        "process_creation:Image:endswith:\\powershell.exe"
+      ],
+      "required_boolean_relationship": "GLOBAL_REQUIRED",
+      "support_classification": "EXACT_SUPPORT"
+    },
+    {
+      "claim_id": "CLM_02",
+      "requirement_type": "OBSERVABLE_ACTION",
+      "evidence_id": "obs-pub07_gen_01",
+      "candidate_ids": [
+        "beh_e600a1f6a303",
+        "obs_14a970e9a9"
+      ],
+      "canonical_predicate_ids": [
+        "process_creation:CommandLine:contains:-exec",
+        "process_creation:CommandLine:contains:-Exec"
+      ],
+      "required_boolean_relationship": "GLOBAL_REQUIRED",
+      "support_classification": "EXACT_SUPPORT"
+    },
+    {
+      "claim_id": "CLM_03",
+      "requirement_type": "OBSERVABLE_ACTION",
+      "evidence_id": "obs-pub07_gen_01",
+      "candidate_ids": [
+        "beh_0f7039fcd565"
+      ],
+      "canonical_predicate_ids": [
+        "process_creation:CommandLine:contains:-enc"
+      ],
+      "required_boolean_relationship": "GLOBAL_REQUIRED",
+      "support_classification": "EXACT_SUPPORT"
+    }
+  ],
+  "feasibility": {
+    "feasibility_status": "FULL_BEHAVIORAL_REPRESENTATION_FEASIBLE",
+    "witnesses": [
+      {
+        "branch_id": "BR_01",
+        "evidence_ids": [
+          "obs-pub07_gen_01"
+        ],
+        "candidate_ids": [
+          "beh_b2c9b433bf27",
+          "beh_e600a1f6a303",
+          "beh_0f7039fcd565"
+        ],
+        "global_claim_ids": [
+          "CLM_01",
+          "CLM_02",
+          "CLM_03"
+        ],
+        "branch_local_claim_ids": [],
+        "alt_member_claim_ids": [],
+        "satisfiable": true,
+        "satisfiability_errors": []
+      }
+    ],
+    "missing_global_claims": [],
+    "missing_alt_members": [],
+    "missing_branch_local_claims": [],
+    "unresolved_claims": [],
+    "unresolved_alt_groups": []
+  },
+  "legacy_c0_compatible": "NOT_EVALUATED",
+  "c0_v41_accepted": true,
+  "final_behavioral_status": "BEHAVIORAL_VERIFICATION_REJECTED",
+  "yaml_reconciled": false,
+  "overall_status": "BEHAVIORAL_VERIFICATION_REJECTED",
+  "sigma_yaml": null,
+  "final_spec_dict": null,
+  "normalized_dnf": null,
+  "c0_v41": {
+    "verifier_version": "task05_behavior_preserving_v1_2_c0_v41",
+    "c0_v41_accepted": true,
+    "violations": [],
+    "dnf_branch_count": 1,
+    "reference_corroboration_checked": false
+  },
+  "final_behavioral_verification": {
+    "final_behavioral_status": "BEHAVIORAL_VERIFICATION_REJECTED",
+    "covered_claim_ids": [
+      "CLM_01",
+      "CLM_02",
+      "CLM_03"
+    ],
+    "missing_essential_claims": [],
+    "unresolved_essential_claims": [],
+    "omitted_v2_requirements": [
+      "REQ_04:bypass"
+    ],
+    "extraction_completeness_established": false
+  }
+}

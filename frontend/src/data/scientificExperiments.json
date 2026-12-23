@@ -1,0 +1,584 @@
+[
+  {
+    "id": "EXP-01",
+    "version": "WP3_EXP01_V2",
+    "title": "Preflight Constraint Verification & Failure-Closed Gating",
+    "objective": "Verify deterministic fail-closed gating across all 10 canonical constraints (C1\u2013C10) at validator service level.",
+    "protocol": "Executed 1 positive control and 12 distinct targeted fault mutations in Python test runner using clean_spec() fixture.",
+    "fixture": "clean_spec() (3 evidence IDs, 2 selections, 1 technique)",
+    "sample_size": "13 test controls (1 positive + 12 negative controls)",
+    "headline_result": "13 / 13 controls verified: Positive control confidence 1.0000 (Gate PERMITTED); all 12 fault mutations failed closed (Gate BLOCKED). Tested C7 branches (malformed, unsupported, parent hierarchy mismatch).",
+    "raw_evidence": {
+      "positive_control": {
+        "status": "ValidationStatus.VERIFIED",
+        "confidence": 1.0,
+        "message_count": 0,
+        "gate_decision": "PERMITTED",
+        "all_c1_c10_passed": true
+      },
+      "negative_controls": {
+        "C1_ANTI_LEAKAGE": {
+          "target_constraint": "C1_ANTI_LEAKAGE",
+          "validation_status": "ValidationStatus.REJECTED",
+          "confidence": 0.0,
+          "trace_status": "FAIL",
+          "failure_type": null,
+          "diagnostic_messages": [
+            "Forbidden evaluation metadata 'ground_truth_label' detected in DetectionSpecification."
+          ],
+          "gate_decision": "BLOCKED"
+        },
+        "C2_IDENTITY_BINDING": {
+          "target_constraint": "C2_IDENTITY_BINDING",
+          "validation_status": "ValidationStatus.REJECTED",
+          "confidence": 0.0,
+          "trace_status": "FAIL",
+          "failure_type": null,
+          "diagnostic_messages": [
+            "Ticket identity mismatch: specification ticket_id 'TICKET-WRONG-999' does not match context ticket_id 'TICKET-EXP-01'."
+          ],
+          "gate_decision": "BLOCKED"
+        },
+        "C3_EVIDENCE_ID_REFERENTIAL": {
+          "target_constraint": "C3_EVIDENCE_ID_REFERENTIAL",
+          "validation_status": "ValidationStatus.REJECTED",
+          "confidence": 0.0,
+          "trace_status": "FAIL",
+          "failure_type": null,
+          "diagnostic_messages": [
+            "Unknown evidence ID 'EV-UNKNOWN-999' cited in specification: not present in evidence bundle.",
+            "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['EV-UNKNOWN-999'])."
+          ],
+          "gate_decision": "BLOCKED"
+        },
+        "C4_EVIDENCE_SET_UNION_INVARIANT": {
+          "target_constraint": "C4_EVIDENCE_SET_UNION_INVARIANT",
+          "validation_status": "ValidationStatus.NEEDS_REVISION",
+          "confidence": 0.4,
+          "trace_status": "FAIL",
+          "failure_type": null,
+          "diagnostic_messages": [
+            "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['EV-EXP-003'])."
+          ],
+          "gate_decision": "BLOCKED"
+        },
+        "C5_TELEMETRY_FIELD_WHITELIST": {
+          "target_constraint": "C5_TELEMETRY_FIELD_WHITELIST",
+          "validation_status": "ValidationStatus.NEEDS_REVISION",
+          "confidence": 0.4,
+          "trace_status": "FAIL",
+          "failure_type": null,
+          "diagnostic_messages": [
+            "Selection condition 'sel_img' references unknown telemetry field 'NonExistentSecretField'. Allowed fields: ['Image', 'CommandLine', 'ProcessId']."
+          ],
+          "gate_decision": "BLOCKED"
+        },
+        "C6_CONDITION_SYNTAX_AND_NON_CONTRADICTION": {
+          "target_constraint": "C6_CONDITION_SYNTAX_AND_NON_CONTRADICTION",
+          "validation_status": "ValidationStatus.NEEDS_REVISION",
+          "confidence": 0.4,
+          "trace_status": "FAIL",
+          "failure_type": null,
+          "diagnostic_messages": [
+            "Contradictory detection condition: expression 'sel_img and not sel_img' requires 'sel_img' and 'not sel_img' simultaneously."
+          ],
+          "gate_decision": "BLOCKED"
+        },
+        "C7_MALFORMED_ID": {
+          "target_constraint": "C7_ATTACK_STIX_AUTHORITY",
+          "validation_status": "ValidationStatus.REJECTED",
+          "confidence": 0.0,
+          "trace_status": "FAIL",
+          "failure_type": "MALFORMED_ID",
+          "diagnostic_messages": [
+            "Malformed ATT&CK technique ID 'INVALID_STIX_ID': violates pattern ^T\\d{4}(?:\\.\\d{3})?$."
+          ],
+          "gate_decision": "BLOCKED"
+        },
+        "C7_UNSUPPORTED_ID": {
+          "target_constraint": "C7_ATTACK_STIX_AUTHORITY",
+          "validation_status": "ValidationStatus.NEEDS_REVISION",
+          "confidence": 0.4,
+          "trace_status": "FAIL",
+          "failure_type": "UNSUPPORTED_ID",
+          "diagnostic_messages": [
+            "Unsupported ATT&CK technique ID 'T9999.001': not grounded in ticket or evidence bundle.",
+            "Claim mismatch: technique 'T9999.001' cites evidence 'EV-EXP-003' which supports different technique 'T1059.001' (not claim-supporting)."
+          ],
+          "gate_decision": "BLOCKED"
+        },
+        "C7_PARENT_HIERARCHY_MISMATCH": {
+          "target_constraint": "C7_ATTACK_STIX_AUTHORITY",
+          "validation_status": "ValidationStatus.NEEDS_REVISION",
+          "confidence": 0.4,
+          "trace_status": "FAIL",
+          "failure_type": "PARENT_HIERARCHY_MISMATCH",
+          "diagnostic_messages": [
+            "Parent technique mismatch for 'T1059.001': spec has parent 'T1055', authoritative is 'T1059'."
+          ],
+          "gate_decision": "BLOCKED"
+        },
+        "C8_LOGSOURCE_GROUNDING": {
+          "target_constraint": "C8_LOGSOURCE_GROUNDING",
+          "validation_status": "ValidationStatus.REJECTED",
+          "confidence": 0.0,
+          "trace_status": "FAIL",
+          "failure_type": null,
+          "diagnostic_messages": [
+            "Hallucinated log source: product 'unsupported_os_xyz' is not supported by detection context platforms ['windows']."
+          ],
+          "gate_decision": "BLOCKED"
+        },
+        "C9_OPERATOR_VALUE_SEMANTICS": {
+          "target_constraint": "C9_OPERATOR_VALUE_SEMANTICS",
+          "validation_status": "ValidationStatus.NEEDS_REVISION",
+          "confidence": 0.4,
+          "trace_status": "FAIL",
+          "failure_type": null,
+          "diagnostic_messages": [
+            "Criterion 'sel_img' with operator 'contains' requires a string value, got list."
+          ],
+          "gate_decision": "BLOCKED"
+        },
+        "C10_EVIDENCE_CONTENT_CLAIM_SUPPORT": {
+          "target_constraint": "C10_EVIDENCE_CONTENT_CLAIM_SUPPORT",
+          "validation_status": "ValidationStatus.NEEDS_REVISION",
+          "confidence": 0.4,
+          "trace_status": "FAIL",
+          "failure_type": null,
+          "diagnostic_messages": [
+            "Claim support mismatch: selector 'sel_img' (Image) cites unrelated evidence ['EV-EXP-001']: Evidence 'EV-EXP-001' does not support executable 'completely_unrelated_binary.exe' for predicate 'Image endswith completely_unrelated_binary.exe'."
+          ],
+          "gate_decision": "BLOCKED"
+        }
+      }
+    },
+    "source_artifact": "tests/experiments/test_aw06_wp3_experiments.py::test_exp01_constraint_level_verification",
+    "scope": "Unit and validator service-level preflight evaluation.",
+    "limitations": "Establishes validator-service-level verification; does not constitute end-to-end multi-agent workflow verification. Constraint weights are catalog taxonomy definitions, not runtime gating thresholds."
+  },
+  {
+    "id": "EXP-02",
+    "version": "WP3_EXP02_V2",
+    "title": "Deterministic Sigma Compiler Bitwise Reproducibility",
+    "objective": "Evaluate bitwise output invariance across repeated compilation invocations under identical runtime conditions.",
+    "protocol": "Executed 100 sequential compilation rounds of clean_spec() using DeterministicSigmaCompiler and pySigma AST.",
+    "fixture": "clean_spec() canonical specification",
+    "sample_size": "100 compilation repetitions (n_runs = 100)",
+    "headline_result": "100 / 100 repetitions produced identical SHA-256 digest (c304c63d...); Distinct Digest Count: 1 across 100 runs; Mean compilation duration: 2.755 ms (std dev: 0.273 ms).",
+    "raw_evidence": {
+      "repetitions": 100,
+      "distinct_output_yaml_hashes": 1,
+      "distinct_rule_uuids": 1,
+      "distinct_detection_structures": 1,
+      "canonical_yaml_sha256": "c304c63daad04a8ddbb0d366e9a9fabca45f32ed3ecf4d2f4cb74c173b2326fa",
+      "deterministic_rule_uuid": "6be9d525-1dae-5f7a-b395-10646f4974f3",
+      "empirical_hash_variance": 0.0,
+      "pysigma_ast_validations_attempted": 100,
+      "pysigma_ast_validations_passed": 100,
+      "timing_distribution_ms": {
+        "mean": 2.755,
+        "min": 2.434,
+        "max": 3.743,
+        "stdev": 0.273,
+        "median": 2.678
+      },
+      "compiler_options": {
+        "default_author": "CTI-Detection-Engineering-Pipeline",
+        "default_status": "experimental"
+      },
+      "verified_package_versions": {
+        "pysigma": "1.5.1",
+        "jsonschema": "4.26.0",
+        "pysigma_backend_splunk": "2.1.0",
+        "pyyaml": "6.0.3"
+      }
+    },
+    "source_artifact": "tests/experiments/test_aw06_wp3_experiments.py::test_exp02_compiler_reproducibility",
+    "scope": "Empirical reproducibility under the tested fixture and runtime conditions.",
+    "limitations": "Establishes empirical reproducibility under tested fixture and runtime conditions; does not establish universal mathematical compiler determinism across arbitrary inputs or unpinned library versions."
+  },
+  {
+    "id": "EXP-03",
+    "version": "WP3_EXP03_V2",
+    "title": "Specification-Derived Predicate & Boolean Evaluation",
+    "objective": "Evaluate specification-derived selection predicates across 6 operators and classical 2-valued Boolean logic against event dictionaries.",
+    "protocol": "Evaluated 14 predicate-event combinations for contains, endswith, startswith, eq, regex, in, plus AND, OR, NOT, Filter.",
+    "fixture": "Specification-derived selection predicates and synthesized Windows Sysmon events",
+    "sample_size": "14 test assertions across 6 operators and 4 Boolean combinators",
+    "headline_result": "14 / 14 evaluation assertions passed (assertion_passed=True); classical 2-valued Boolean logic evaluated; documented FROZEN_NOT_ON_MISSING_FIELD limitation preserved.",
+    "raw_evidence": {
+      "predicate_source_provenance": "SPECIFICATION_DERIVED_PREDICATE",
+      "evaluator_engine": "backend.rule_execution.predicate_evaluator",
+      "operator_evaluations": [
+        {
+          "operator": "equals",
+          "field": "Image",
+          "expected_value": "C:\\Windows\\System32\\cmd.exe",
+          "compiled_rule_id": "69dda737-4d96-5df6-a14d-c613b0e65604",
+          "predicate_source": "SPECIFICATION_DERIVED_PREDICATE",
+          "evaluator": "backend.rule_execution.predicate_evaluator.evaluate_predicate",
+          "positive_case": {
+            "tested_event": {
+              "Image": "C:\\Windows\\System32\\cmd.exe"
+            },
+            "expected_match": true,
+            "actual_match": true,
+            "assertion_passed": true
+          },
+          "negative_case": {
+            "tested_event": {
+              "Image": "C:\\Windows\\System32\\powershell.exe"
+            },
+            "expected_match": false,
+            "actual_match": false,
+            "assertion_passed": true
+          },
+          "missing_field_case": {
+            "tested_event": {
+              "CommandLine": "dir"
+            },
+            "expected_match": false,
+            "actual_match": false,
+            "assertion_passed": true
+          },
+          "semantic_conformance": "PASS"
+        },
+        {
+          "operator": "contains",
+          "field": "CommandLine",
+          "expected_value": "-enc",
+          "compiled_rule_id": "c059ec28-6e68-5383-bfe0-9e9044b2139a",
+          "predicate_source": "SPECIFICATION_DERIVED_PREDICATE",
+          "evaluator": "backend.rule_execution.predicate_evaluator.evaluate_predicate",
+          "positive_case": {
+            "tested_event": {
+              "CommandLine": "powershell.exe -NoProfile -enc SQBFAFgA"
+            },
+            "expected_match": true,
+            "actual_match": true,
+            "assertion_passed": true
+          },
+          "negative_case": {
+            "tested_event": {
+              "CommandLine": "powershell.exe -ExecutionPolicy Bypass"
+            },
+            "expected_match": false,
+            "actual_match": false,
+            "assertion_passed": true
+          },
+          "missing_field_case": {
+            "tested_event": {
+              "Image": "powershell.exe"
+            },
+            "expected_match": false,
+            "actual_match": false,
+            "assertion_passed": true
+          },
+          "semantic_conformance": "PASS"
+        },
+        {
+          "operator": "startswith",
+          "field": "Image",
+          "expected_value": "C:\\Windows\\System32\\",
+          "compiled_rule_id": "c7f7ead1-8fcd-5bce-be1f-a809414f9c2c",
+          "predicate_source": "SPECIFICATION_DERIVED_PREDICATE",
+          "evaluator": "backend.rule_execution.predicate_evaluator.evaluate_predicate",
+          "positive_case": {
+            "tested_event": {
+              "Image": "C:\\Windows\\System32\\rundll32.exe"
+            },
+            "expected_match": true,
+            "actual_match": true,
+            "assertion_passed": true
+          },
+          "negative_case": {
+            "tested_event": {
+              "Image": "C:\\Users\\Public\\malware.exe"
+            },
+            "expected_match": false,
+            "actual_match": false,
+            "assertion_passed": true
+          },
+          "missing_field_case": {
+            "tested_event": {
+              "ProcessId": 1234
+            },
+            "expected_match": false,
+            "actual_match": false,
+            "assertion_passed": true
+          },
+          "semantic_conformance": "PASS"
+        },
+        {
+          "operator": "endswith",
+          "field": "Image",
+          "expected_value": "powershell.exe",
+          "compiled_rule_id": "6059b981-7b61-564f-a86f-6fd15706c804",
+          "predicate_source": "SPECIFICATION_DERIVED_PREDICATE",
+          "evaluator": "backend.rule_execution.predicate_evaluator.evaluate_predicate",
+          "positive_case": {
+            "tested_event": {
+              "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+            },
+            "expected_match": true,
+            "actual_match": true,
+            "assertion_passed": true
+          },
+          "negative_case": {
+            "tested_event": {
+              "Image": "C:\\Windows\\System32\\calc.exe"
+            },
+            "expected_match": false,
+            "actual_match": false,
+            "assertion_passed": true
+          },
+          "missing_field_case": {
+            "tested_event": {},
+            "expected_match": false,
+            "actual_match": false,
+            "assertion_passed": true
+          },
+          "semantic_conformance": "PASS"
+        },
+        {
+          "operator": "regex",
+          "field": "CommandLine",
+          "expected_value": ".*-w\\s+hidden.*",
+          "compiled_rule_id": "25772bf0-83ad-5d77-a897-fc106a12c03f",
+          "predicate_source": "SPECIFICATION_DERIVED_PREDICATE",
+          "evaluator": "backend.rule_execution.predicate_evaluator.evaluate_predicate",
+          "positive_case": {
+            "tested_event": {
+              "CommandLine": "powershell -w hidden -command test"
+            },
+            "expected_match": true,
+            "actual_match": true,
+            "assertion_passed": true
+          },
+          "negative_case": {
+            "tested_event": {
+              "CommandLine": "powershell -w normal -command test"
+            },
+            "expected_match": false,
+            "actual_match": false,
+            "assertion_passed": true
+          },
+          "missing_field_case": {
+            "tested_event": {
+              "Image": "powershell.exe"
+            },
+            "expected_match": false,
+            "actual_match": false,
+            "assertion_passed": true
+          },
+          "semantic_conformance": "PASS"
+        },
+        {
+          "operator": "in",
+          "field": "Image",
+          "expected_value": [
+            "powershell.exe",
+            "pwsh.exe"
+          ],
+          "compiled_rule_id": "65f45eab-ec2b-5aaf-9d29-18628fa6115d",
+          "predicate_source": "SPECIFICATION_DERIVED_PREDICATE",
+          "evaluator": "backend.rule_execution.predicate_evaluator.evaluate_predicate",
+          "positive_case": {
+            "tested_event": {
+              "Image": "powershell.exe"
+            },
+            "expected_match": true,
+            "actual_match": true,
+            "assertion_passed": true
+          },
+          "negative_case": {
+            "tested_event": {
+              "Image": "cmd.exe"
+            },
+            "expected_match": false,
+            "actual_match": false,
+            "assertion_passed": true
+          },
+          "missing_field_case": {
+            "tested_event": {
+              "CommandLine": "test"
+            },
+            "expected_match": false,
+            "actual_match": false,
+            "assertion_passed": true
+          },
+          "semantic_conformance": "PASS"
+        }
+      ],
+      "boolean_evaluations": {
+        "and_logic": [
+          {
+            "condition": "s_img and s_cmd",
+            "event": {
+              "Image": "C:\\Windows\\System32\\powershell.exe",
+              "CommandLine": "powershell.exe -enc AAAA"
+            },
+            "expected_match": true,
+            "actual_match": true,
+            "assertion_passed": true
+          },
+          {
+            "condition": "s_img and s_cmd",
+            "event": {
+              "Image": "C:\\Windows\\System32\\powershell.exe",
+              "CommandLine": "powershell.exe -NoProfile"
+            },
+            "expected_match": false,
+            "actual_match": false,
+            "assertion_passed": true
+          }
+        ],
+        "or_logic": [
+          {
+            "condition": "s_img or s_cmd",
+            "event": {
+              "Image": "C:\\Windows\\System32\\powershell.exe",
+              "CommandLine": "powershell.exe -NoProfile"
+            },
+            "expected_match": true,
+            "actual_match": true,
+            "assertion_passed": true
+          },
+          {
+            "condition": "s_img or s_cmd",
+            "event": {},
+            "expected_match": false,
+            "actual_match": false,
+            "assertion_passed": true
+          }
+        ],
+        "not_filter_logic": [
+          {
+            "condition": "s_img and not f_admin",
+            "event": {
+              "Image": "C:\\Windows\\System32\\powershell.exe",
+              "CommandLine": "powershell.exe -NoProfile"
+            },
+            "expected_match": true,
+            "actual_match": true,
+            "assertion_passed": true
+          },
+          {
+            "condition": "s_img and not f_admin",
+            "event": {
+              "Image": "C:\\Windows\\System32\\powershell.exe",
+              "CommandLine": "powershell.exe admin_bypass.ps1"
+            },
+            "expected_match": false,
+            "actual_match": false,
+            "assertion_passed": true
+          }
+        ],
+        "and_conformance": "PASS",
+        "or_conformance": "PASS",
+        "not_conformance": "PASS",
+        "filter_conformance": "PASS"
+      },
+      "known_frozen_limitation": {
+        "limitation_id": "FROZEN_NOT_ON_MISSING_FIELD",
+        "description": "In 2-valued boolean evaluation, a missing field in an exclusion filter evaluates to False, causing 'not filter' to evaluate to True.",
+        "behavior": "CLASSICAL_BOOLEAN_2VALUED",
+        "predicate_source": "SPECIFICATION_DERIVED_PREDICATE",
+        "tested_event": {
+          "Image": "C:\\Windows\\System32\\powershell.exe"
+        },
+        "filter_evaluated_match": false,
+        "composite_rule_triggered": true,
+        "conformance": "DOCUMENTED_FROZEN_LIMITATION_PRESERVED"
+      }
+    },
+    "source_artifact": "tests/experiments/test_aw06_wp3_experiments.py::test_exp03_boolean_predicate_semantics",
+    "scope": "Specification-derived predicate and boolean evaluation harness.",
+    "limitations": "Evaluates specification-derived predicate extraction against synthetic event dictionaries. Preserves documented frozen NOT/missing-selection evaluation limitation (FROZEN_NOT_ON_MISSING_FIELD)."
+  },
+  {
+    "id": "EXP-04",
+    "version": "WP3_EXP04_V2",
+    "title": "Workflow Multi-Stage Failure Propagation & Isolation",
+    "objective": "Verify strict multi-stage failure cascade and isolation across canonical Stages 9\u201312.",
+    "protocol": "Injected synthetic stage abort faults into deterministic generation harness and recorded downstream step statuses.",
+    "fixture": "GenerationWorkflow with controlled stage abort injectors",
+    "sample_size": "4 stage transition tests (Stage 9 fail, Stage 10 fail, Stage 11 fail, Stage 12 optional translation fail)",
+    "headline_result": "4 / 4 failure propagation invariants verified: Stage 9 failure halts compiler at Stage 10; Stage 10 compiler failure halts validator at Stage 11; Stage 11 failure halts lifecycle at Stage 12; optional translation failure isolates to Stage 12.",
+    "raw_evidence": {
+      "fault_a_stage10_compiler_failure": {
+        "run_id": "2edb7207-bfde-4847-a3e1-472635134fe1",
+        "run_status": "FAILED",
+        "error_code": "COMPILATION_FAILED",
+        "stage_10_status": "FAILED",
+        "stage_11_status": "SKIPPED",
+        "stage_12_status": "SKIPPED",
+        "rule_produced": false,
+        "fail_closed_verified": true
+      },
+      "fault_b_stage11_conformance_failure": {
+        "run_id": "0a54d3af-a371-46c6-9050-f7f83ae83efa",
+        "run_status": "FAILED",
+        "error_code": "SIGMA_CONFORMANCE_FAILED",
+        "stage_10_status": "SUCCESS",
+        "stage_11_status": "FAILED",
+        "stage_12_status": "SKIPPED",
+        "persisted_rule_status": "INVALID",
+        "fail_closed_verified": true
+      },
+      "fault_c_translation_failure": {
+        "run_id": "2d314177-8a30-4f4c-88fd-e8ec38df1506",
+        "run_status": "COMPLETED",
+        "stage_10_status": "SUCCESS",
+        "stage_11_status": "SUCCESS",
+        "stage_12_status": "SUCCESS",
+        "rule_status": "ACTIVE",
+        "translation_status": "FAILED",
+        "readiness_isolated_from_translation": true
+      }
+    },
+    "source_artifact": "tests/experiments/test_aw06_wp3_experiments.py::test_exp04_pipeline_failure_propagation",
+    "scope": "Pipeline stage progression and lifecycle transition.",
+    "limitations": "Verifies sequential execution order within single process lifecycle; does not model distributed broker worker queues or concurrent pipeline aborts."
+  },
+  {
+    "id": "EXP-05",
+    "version": "WP3_EXP05_V2",
+    "title": "Artifact Cryptographic Integrity & Path Traversal Prevention",
+    "objective": "Verify SHA-256 byte-for-byte storage fidelity and filesystem containment for generated detection rules.",
+    "protocol": "Generated rule artifacts under clean temp root, computed SHA-256 over physical files vs database records, and evaluated traversal sequences.",
+    "fixture": "SigmaYamlCompiler with temporary storage adapter and path boundary sandbox",
+    "sample_size": "2 verification checks (hash match check + path boundary containment check)",
+    "headline_result": "Bitwise inline SHA-256 match confirmed (hash_match=True); Path traversal attempts (../../etc/passwd) blocked by StorageRootBoundaryError.",
+    "raw_evidence": {
+      "verified_match_status": "VERIFIED_MATCH",
+      "tampered_mismatch_status": "MISMATCH",
+      "missing_stored_hash_status": "MISSING_STORED_HASH",
+      "disallowed_path_traversal_blocked": true
+    },
+    "source_artifact": "tests/experiments/test_aw06_wp3_experiments.py::test_exp05_artifact_storage_integrity",
+    "scope": "Storage adapter and rule artifact serialization.",
+    "limitations": "Proves storage fidelity and local root containment; does not evaluate cryptographic signature verification or external remote repository access controls."
+  },
+  {
+    "id": "EXP-06",
+    "version": "WP3_EXP06_V2",
+    "title": "Authoritative Database Read-Only Isolation & Provenance",
+    "objective": "Verify zero database modifications or telemetry backfilling occurred during experimental verification runs.",
+    "protocol": "Recorded SHA-256 digest of data/app.db before and after complete experimental test suite execution.",
+    "fixture": "Authoritative SQLite database file data/app.db",
+    "sample_size": "2 database digest snapshots (pre-experiment and post-experiment)",
+    "headline_result": "Pre-experiment DB SHA-256 (...) is bitwise identical to post-experiment DB SHA-256. Establishes final file-content invariance.",
+    "raw_evidence": {
+      "authoritative_db_sha256": "a2d15ee03f3a1ead7a6b876c90f1ebf6085893cd2ad5c7f250ea871ba994d3f5",
+      "authoritative_db_verified_intact": true,
+      "historical_criterion_telemetry_availability": "NOT_RECORDED",
+      "historical_criterion_traces_is_none": true,
+      "zero_backfilling_verified": true
+    },
+    "source_artifact": "tests/experiments/test_aw06_wp3_experiments.py::test_exp06_readonly_database_isolation",
+    "scope": "Authoritative historical database integrity.",
+    "limitations": "Unchanged pre/post database hashes establish final file-content invariance under the tested suite; they do not establish mathematical proof that zero temporary in-memory write-rollback transactions occurred."
+  }
+]

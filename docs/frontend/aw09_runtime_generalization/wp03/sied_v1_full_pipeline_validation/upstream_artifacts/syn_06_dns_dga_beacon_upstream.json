@@ -1,0 +1,289 @@
+{
+  "case_id": "syn_06_dns_dga_beacon",
+  "st1": {
+    "ticket_id": "9e0d8e4d-fa35-5e23-acba-2271d2f8276b",
+    "ingestion_source": "alert_replay",
+    "created_at": "2026-12-06T07:03:42.821914Z",
+    "telemetry": {
+      "url": null,
+      "domain": null,
+      "page_title": "Suspicious External C2 DNS Query",
+      "page_context": "Inert synthetic scenario: powershell.exe issuing DNS lookup for synthetic C2 domain.\nSysmon dns_query observed Image = \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" and QueryName = \"c2-beacon-test.example.invalid\"\nSysmon dns_query observed Image = \"C:\\Windows\\System32\\cmd.exe\" and QueryName = \"c2-beacon-test.example.invalid\"",
+      "referrer": null,
+      "user_agent": null
+    },
+    "iocs": [
+      {
+        "type": "other",
+        "value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "C:\\Windows\\System32\\cmd.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "powershell.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": [
+          "strict_file_extension"
+        ]
+      },
+      {
+        "type": "domain",
+        "value": "c2-beacon-test.example.invalid",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": [
+          "dns_query_context"
+        ]
+      }
+    ],
+    "cti_matches": [],
+    "mitre_mapping": [],
+    "evidence_scores": {},
+    "llm_claims": [],
+    "verification_results": [],
+    "graph_reasoning_score": null,
+    "reasoning_paths": [],
+    "final_confidence": null,
+    "verdict": "unknown",
+    "severity": "info",
+    "generated_rules": [],
+    "recommendation": null,
+    "title": "Suspicious External C2 DNS Query",
+    "description": "Inert synthetic scenario: powershell.exe issuing DNS lookup for synthetic C2 domain.\nSysmon dns_query observed Image = \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" and QueryName = \"c2-beacon-test.example.invalid\"\nSysmon dns_query observed Image = \"C:\\Windows\\System32\\cmd.exe\" and QueryName = \"c2-beacon-test.example.invalid\"",
+    "source_url": null,
+    "source_domain": null,
+    "analyst_note": "",
+    "captured_at": null,
+    "ingested_at": "2026-12-06T07:03:42.821914Z",
+    "observables": [
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "normalized_value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          120,
+          177
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "char_span": [
+              120,
+              177
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Windows\\System32\\cmd.exe",
+        "normalized_value": "C:\\Windows\\System32\\cmd.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          263,
+          290
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Windows\\System32\\cmd.exe",
+            "char_span": [
+              263,
+              290
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "executable_name",
+        "raw_value": "powershell.exe",
+        "normalized_value": "powershell.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          26,
+          40
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "powershell.exe",
+            "char_span": [
+              26,
+              40
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": [
+          "strict_file_extension"
+        ]
+      },
+      {
+        "type": "domain",
+        "raw_value": "c2-beacon-test.example.invalid",
+        "normalized_value": "c2-beacon-test.example.invalid",
+        "extraction_source": "raw_text",
+        "char_span": [
+          196,
+          226
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "c2-beacon-test.example.invalid",
+            "char_span": [
+              196,
+              226
+            ],
+            "confidence": 1.0
+          },
+          {
+            "source": "raw_text",
+            "raw_value": "c2-beacon-test.example.invalid",
+            "char_span": [
+              309,
+              339
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": [
+          "dns_query_context"
+        ]
+      }
+    ],
+    "quality": {
+      "status": "PASS",
+      "quality_score": 0.9175,
+      "completeness_score": 0.85,
+      "observable_validity_score": 1.0,
+      "content_signal_score": 1.0,
+      "provenance_completeness": 0.7,
+      "valid_observable_count": 4,
+      "invalid_observable_count": 0,
+      "duplicate_observable_count": 1,
+      "observable_candidates_truncated": 0,
+      "pre_extraction_truncation_count": 0,
+      "warnings": [],
+      "errors": [],
+      "rejected_observables": [],
+      "quality_gate_passed": true
+    },
+    "ingestion_provenance": {
+      "ingestion_source": "alert_replay",
+      "source_url": null,
+      "captured_at": null,
+      "ingested_at": "2026-12-06T07:03:42.821914Z",
+      "parser_version": "1.0",
+      "normalization_version": "1.0",
+      "raw_content_hash": "1f7018cd09ea7481dff4053b6cea37077955ad86174e086cf669f823d2b094ff",
+      "submitted_observable_count": 0,
+      "extracted_observable_count": 5,
+      "observable_candidates_total": 5,
+      "observable_candidates_processed": 5,
+      "observable_candidates_truncated": 0,
+      "raw_text_extraction_truncated": false,
+      "analyst_note_extraction_truncated": false,
+      "submitted_observables_truncated": 0,
+      "pre_extraction_truncation_count": 0
+    },
+    "normalization_metadata": {
+      "content_trust": "untrusted_external_text",
+      "config_hash": "4114635f40fd637f57afb9d22fef34f3604b905298c2c8c835bad944aca11463",
+      "duplicate_observables_collapsed": 1,
+      "rejected_observables_count": 0,
+      "refanged_observables_count": 0,
+      "normalized_observables_with_actions_count": 3,
+      "observable_candidates_total": 5,
+      "observable_candidates_processed": 5,
+      "observable_candidates_truncated": 0,
+      "raw_text_extraction_truncated": false,
+      "analyst_note_extraction_truncated": false,
+      "submitted_observables_truncated": 0,
+      "pre_extraction_truncation_count": 0
+    }
+  },
+  "st2_summary": {
+    "grounded_evidence": 0,
+    "grounded_entities": 0,
+    "grounded_attacks": 0
+  },
+  "retrieval_rrf_ids": [
+    "ae73a24a-bf9b-5ace-81e3-81ba83102101",
+    "94115daf-8717-56cc-b231-a8326cb7a6a9",
+    "ff2ba982-79c6-57a1-9e85-19e606cddf6d",
+    "4897b2da-691a-5fc4-b566-0f32b6829bd3",
+    "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+    "1c8d9fbc-ce18-53e7-99f3-b5a220ef2681",
+    "6d881f9b-d2b9-5760-a518-6b8ed9650dab",
+    "97dce8d5-33fa-50ea-b855-5c077b3a3758",
+    "b1a32ce3-4c76-52aa-bacd-11ebd852c2ba",
+    "112171c3-76e6-523c-a544-986c28b45f0d"
+  ],
+  "fusion_m2_ids": [
+    "ae73a24a-bf9b-5ace-81e3-81ba83102101",
+    "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+    "94115daf-8717-56cc-b231-a8326cb7a6a9",
+    "ff2ba982-79c6-57a1-9e85-19e606cddf6d",
+    "112171c3-76e6-523c-a544-986c28b45f0d",
+    "4897b2da-691a-5fc4-b566-0f32b6829bd3",
+    "1c8d9fbc-ce18-53e7-99f3-b5a220ef2681",
+    "6d881f9b-d2b9-5760-a518-6b8ed9650dab",
+    "97dce8d5-33fa-50ea-b855-5c077b3a3758",
+    "b1a32ce3-4c76-52aa-bacd-11ebd852c2ba"
+  ],
+  "fusion_m3_ids": [
+    "ae73a24a-bf9b-5ace-81e3-81ba83102101",
+    "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+    "94115daf-8717-56cc-b231-a8326cb7a6a9",
+    "ff2ba982-79c6-57a1-9e85-19e606cddf6d",
+    "112171c3-76e6-523c-a544-986c28b45f0d",
+    "4897b2da-691a-5fc4-b566-0f32b6829bd3",
+    "1c8d9fbc-ce18-53e7-99f3-b5a220ef2681",
+    "6d881f9b-d2b9-5760-a518-6b8ed9650dab",
+    "97dce8d5-33fa-50ea-b855-5c077b3a3758",
+    "b1a32ce3-4c76-52aa-bacd-11ebd852c2ba"
+  ]
+}

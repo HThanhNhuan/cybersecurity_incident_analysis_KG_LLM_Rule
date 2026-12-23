@@ -1,0 +1,142 @@
+{
+  "recovered_request_id": "PILOTV21-POS-01-M3",
+  "recovery_mode": "OFFLINE_APPEND_ONLY_ZERO_INFERENCE",
+  "ledger_raw_capture_verified": true,
+  "context_graph_relations_preserved": 1,
+  "forensic_investigation": {
+    "image_double_escaping_observed": true,
+    "sel_1_decoded_image_value": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+    "expected_evidence_image_present": true,
+    "sel_2_operator_and_value": "contains '-enc'",
+    "sel_2_matches_atomic_predicate_exact": false,
+    "component_citation_union": [
+      "ref-v21-t1059-001",
+      "tel-v21-sgd212_001"
+    ],
+    "top_level_evidence_ids_exact_match": true,
+    "kg_exclusive_attack_cited": "T1059.001",
+    "kg_exclusive_evidence_cited": "ref-v21-t1059-001",
+    "kg_citation_semantic_support_status": "AUTHORITY_TECHNIQUE_IDENTITY_ONLY_NO_PREDICATE_SUPPORT",
+    "incident_applicable": false
+  },
+  "recovery_outcome": {
+    "status": "VERIFICATION_REJECTED",
+    "pre_revision": {
+      "draft_sha256": "ad21285f39358351b7d2a5cf07b311907db18edaad48a72edc22bdb6b299404b",
+      "c0_accepted": false,
+      "c0_status": "UNSUPPORTED",
+      "c0_violations": [
+        {
+          "code": "NO_ATOMIC_PREDICATE_SUPPORT",
+          "selection_id": "sel_1",
+          "reason": "No atomic 'Image equals C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe' predicate in cited evidence."
+        },
+        {
+          "code": "NO_ATOMIC_PREDICATE_SUPPORT",
+          "selection_id": "sel_2",
+          "reason": "No atomic 'CommandLine contains -enc' predicate in cited evidence."
+        }
+      ],
+      "spec_validator_status": "VERIFIED",
+      "spec_validator_messages": []
+    },
+    "attempted_repairs": [],
+    "rejected_repairs": [],
+    "rolled_back_repairs": [],
+    "repairs": [],
+    "post_revision": {
+      "draft_sha256": "ad21285f39358351b7d2a5cf07b311907db18edaad48a72edc22bdb6b299404b",
+      "c0_accepted": false,
+      "c0_status": "UNSUPPORTED",
+      "c0_violations": [
+        {
+          "code": "NO_ATOMIC_PREDICATE_SUPPORT",
+          "selection_id": "sel_1",
+          "reason": "No atomic 'Image equals C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe' predicate in cited evidence."
+        },
+        {
+          "code": "NO_ATOMIC_PREDICATE_SUPPORT",
+          "selection_id": "sel_2",
+          "reason": "No atomic 'CommandLine contains -enc' predicate in cited evidence."
+        }
+      ],
+      "spec_validator_status": "VERIFIED",
+      "spec_validator_messages": [],
+      "incident_applicable": false
+    },
+    "revised_spec": {
+      "spec_version": "1.0",
+      "ticket_id": "CONTROLLED_SYNTHETIC_CASE_01_POWERSHELL",
+      "evidence_bundle_id": "bundle-synth-case01-m3",
+      "title": "Detect Encoded PowerShell Process Creation",
+      "detection_objective": "Detect execution of PowerShell with encoded command line to identify potential obfuscated command execution",
+      "attack_techniques": [
+        {
+          "attack_id": "T1059.001",
+          "technique_name": "PowerShell",
+          "subtechnique": true,
+          "parent_technique_id": "T1059",
+          "evidence_ids": [
+            "ref-v21-t1059-001"
+          ],
+          "revoked": false,
+          "deprecated": false
+        }
+      ],
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows",
+        "service": null,
+        "dataset": null,
+        "source_evidence_ids": [
+          "tel-v21-sgd212_001"
+        ]
+      },
+      "required_fields": [
+        "Image",
+        "CommandLine"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "sel_1",
+          "field": "Image",
+          "operator": "equals",
+          "value": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+          "evidence_ids": [
+            "tel-v21-sgd212_001"
+          ],
+          "rationale": "Match PowerShell executable"
+        },
+        {
+          "selection_id": "sel_2",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-enc",
+          "evidence_ids": [
+            "tel-v21-sgd212_001"
+          ],
+          "rationale": "Detect encoded command usage"
+        }
+      ],
+      "filters": [],
+      "condition": "sel_1 and sel_2",
+      "rationale": "This rule detects when a process creation event indicates PowerShell is invoked with an encoded command line, as seen in the evidence tel-v21-sgd212_001, which aligns with the PowerShell sub-technique T1059.001.",
+      "evidence_ids": [
+        "ref-v21-t1059-001",
+        "tel-v21-sgd212_001"
+      ],
+      "confidence": 0.0,
+      "model_confidence": 0.9,
+      "validated_confidence": 0.0,
+      "limitations": [
+        "May miss PowerShell executions that use alternative image paths or different encoding flags, such as -EncodedCommand, or when command line is obfuscated using other techniques."
+      ],
+      "validation_status": "DRAFT",
+      "validation_messages": [],
+      "generated_at": null
+    },
+    "compiler_invoked": false,
+    "sigma_compilation": null,
+    "pysigma_validation": null
+  }
+}

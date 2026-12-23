@@ -1,0 +1,77 @@
+{
+  "additionalProperties": false,
+  "description": "Strict 10-field V3 structured decision schema with zero defaults.",
+  "properties": {
+    "incident_analysis_summary": {
+      "minLength": 1,
+      "title": "Incident Analysis Summary",
+      "type": "string"
+    },
+    "detection_objective": {
+      "minLength": 1,
+      "title": "Detection Objective",
+      "type": "string"
+    },
+    "predicate_groups": {
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Predicate Groups",
+      "type": "array",
+      "maxItems": 0
+    },
+    "reference_knowledge_utilization": {
+      "minLength": 1,
+      "title": "Reference Knowledge Utilization",
+      "type": "string"
+    },
+    "graph_evidence_used": {
+      "title": "Graph Evidence Used",
+      "type": "boolean"
+    },
+    "graph_evidence_aliases": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Graph Evidence Aliases",
+      "type": "array",
+      "maxItems": 0
+    },
+    "graph_evidence_utilization": {
+      "minLength": 1,
+      "title": "Graph Evidence Utilization",
+      "type": "string"
+    },
+    "rationale": {
+      "minLength": 1,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "limitations_or_abstention": {
+      "minLength": 1,
+      "title": "Limitations Or Abstention",
+      "type": "string"
+    },
+    "abstain": {
+      "type": "boolean",
+      "const": true
+    }
+  },
+  "required": [
+    "incident_analysis_summary",
+    "detection_objective",
+    "predicate_groups",
+    "reference_knowledge_utilization",
+    "graph_evidence_used",
+    "graph_evidence_aliases",
+    "graph_evidence_utilization",
+    "rationale",
+    "limitations_or_abstention",
+    "abstain"
+  ],
+  "title": "Gate4LLMDecision",
+  "type": "object"
+}

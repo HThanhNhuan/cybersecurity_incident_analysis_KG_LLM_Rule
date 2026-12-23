@@ -1,0 +1,74 @@
+{
+  "work_package": "AW09-WP02A.5-A0",
+  "kg_runtime_dir": "outputs/kg_v1_runtime",
+  "counts_verified": {
+    "on_disk_unique_nodes": 15418,
+    "on_disk_unique_edges": 6640,
+    "runtime_unique_nodes_after_benchmark_isolation": 15200,
+    "benchmark_gt_nodes_excluded": 218,
+    "runtime_unique_edges": 6640,
+    "evidence_nodes_total": 11321,
+    "evidence_nodes_connected": 3304,
+    "evidence_nodes_isolated": 8017,
+    "mitre_evidence_total": 4820,
+    "mitre_evidence_connected": 463,
+    "mitre_evidence_isolated": 4357,
+    "mitre_detection_evidence_isolated": 2457,
+    "mitre_detection_evidence_connected": 0,
+    "p02_selected_evidence_isolated": 10,
+    "p02_selected_evidence_total": 10
+  },
+  "concrete_traces": {
+    "DET0053": {
+      "catalog_evidence_id": "850021ee-995f-553b-ba1f-f9743381e122",
+      "evidence_node_edges": 0,
+      "runtime_strategy_node": "strategy:DET0053",
+      "runtime_strategy_out_edges": ["HAS_ANALYTIC->analytic:AN0144", "HAS_ANALYTIC->analytic:AN0145", "HAS_ANALYTIC->analytic:AN0146"],
+      "stix_detects_target": "T1001 (Data Obfuscation)",
+      "why_detects_missing_in_runtime": "T1001 absent from Tier-1 known_canonical_keys in MITREAttackSTIXLoader (mitre_stix_loader.py:490)"
+    },
+    "AN0922": {
+      "catalog_evidence_id": "2a88917f-41b7-529b-a16c-862fb7181388",
+      "evidence_node_edges": 0,
+      "runtime_analytic_node": "analytic:AN0922",
+      "runtime_analytic_in_edges": ["strategy:DET0325->HAS_ANALYTIC"]
+    },
+    "DET0325": {
+      "catalog_evidence_id": "239880bd-4e53-55d7-b668-aac12875668a",
+      "evidence_node_edges": 0,
+      "stix_detects_target": "T1090.002 (External Proxy)",
+      "why_detects_missing_in_runtime": "T1090.002 absent from Tier-1 known_canonical_keys"
+    },
+    "T1070.005": {
+      "catalog_evidence_id": "9ca6c853-4d34-5b50-9d86-7213d8e4b077",
+      "tactic": "TA0005 (Defense Evasion)",
+      "present_in_runtime_graph": true,
+      "runtime_edges": 5,
+      "p02_relevance": "Unrelated Defense Evasion technique surfaced via low-ranked flat seeds #41/#43"
+    },
+    "T1041": {
+      "catalog_evidence_ids": ["c4b86ab3-81cb-5a5a-9314-aa53a698a4f7", "ae640bf8-b7c7-5bea-a070-1e327f35fcbc"],
+      "stix_present": true,
+      "stix_tactic_semantics": "Exfiltration (TA0010)",
+      "present_in_runtime_graph": false
+    },
+    "T1665": {
+      "catalog_evidence_id": "54523049-f59c-53bc-829d-ff655fa7dd4c",
+      "stix_present": true,
+      "stix_tactic_semantics": "Defense Evasion (TA0005)",
+      "present_in_runtime_graph": false
+    },
+    "T1071": {
+      "catalog_evidence_id": "97a6c8ad-a129-58e7-a078-b4543733feab",
+      "stix_present": true,
+      "stix_tactic_semantics": "Command and Control (TA0011)",
+      "present_in_runtime_graph": false
+    },
+    "TA0011": {
+      "catalog_evidence_id": "1d11ca96-b2c4-53b4-bc63-a470494cd202",
+      "stix_present": true,
+      "stix_name": "Command and Control",
+      "present_in_runtime_graph": false
+    }
+  }
+}

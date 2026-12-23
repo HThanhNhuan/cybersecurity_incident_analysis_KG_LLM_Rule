@@ -1,0 +1,134 @@
+{
+  "closeout_id": "WP03_FINAL_SCIENTIFIC_CLOSEOUT",
+  "model_pinned": "gpt-oss:20b (MXFP4, digest f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe)",
+  "groq_remaining_budget": 29,
+  "stages": {
+    "1_groq_original_campaign": {
+      "scope": "openai/gpt-oss-20b on Groq Free Tier (budget 32)",
+      "dispatched": 3,
+      "outcomes": {
+        "TRANSPORT_ERROR": 1,
+        "HTTP_400_JSON_VALIDATE_FAILED": 1,
+        "HTTP_200_FINISH_REASON_LENGTH": 1
+      },
+      "verified_and_compiled": 0,
+      "remaining_budget": 29
+    },
+    "2_frozen_local_baseline": {
+      "campaign_id": "WP03_LOCAL_GPTOSS20B_PAIRED_M2_VS_M3_V1",
+      "requests": 32,
+      "pairs": 16,
+      "ledger_events": 96,
+      "outcomes": {
+        "VERIFICATION_REJECTED": 31,
+        "MODEL_ABSTENTION": 1,
+        "VERIFIED_AND_COMPILED": 0
+      },
+      "compiler_invoked": 0,
+      "runtime_totals": {
+        "total_prompt_tokens": 119467,
+        "total_generated_tokens": 96712,
+        "total_wall_clock_seconds": 12637.76
+      },
+      "human_adjudication_status": "PENDING_HUMAN_REVIEW"
+    },
+    "3_recovery_v21_live_and_replacement": {
+      "campaign_ids": [
+        "WP03_LOCAL_RECOVERY_PILOT_V2_1",
+        "WP03_LOCAL_RECOVERY_PILOT_V2_1_M2_REPLACEMENT"
+      ],
+      "original_pair_outcomes": {
+        "PILOTV21-POS-01-M2": "PROVIDER_HTTP_ERROR_500 (CPU_REPACK 10152345600 bytes)",
+        "PILOTV21-POS-01-M3": "POSTPROCESSING_ERROR (graph_context extra_forbidden) -> recovered offline as VERIFICATION_REJECTED (2x NO_ATOMIC_PREDICATE_SUPPORT)"
+      },
+      "m2_replacement_outcome": {
+        "PILOTV21-POS-01-M2-REP01": "VERIFICATION_REJECTED (DetectionSpecValidator VERIFIED; C0 2x NO_ATOMIC_PREDICATE_SUPPORT)"
+      },
+      "compiler_invoked": 0
+    },
+    "4_recovery_v21_offline_reprocess": {
+      "requests_reprocessed": 32,
+      "outcomes": {
+        "VERIFICATION_REJECTED": 31,
+        "MODEL_ABSTENTION": 1
+      },
+      "rolled_back_unsafe_repairs": 62,
+      "compiler_invoked": 0
+    },
+    "5_grounded_predicate_selection_v1_live": {
+      "campaign_id": "WP03_GROUNDED_SELECTION_FEASIBILITY_V1",
+      "requests": 2,
+      "outcomes": {
+        "MATERIALIZATION_REJECTED": 2
+      },
+      "reason": "MISSING_LOG_SOURCE_CATEGORY (both selected valid predicate IDs + equivalent AND conditions)",
+      "compiler_invoked": 0
+    },
+    "6_deterministic_logsource_offline_recovery": {
+      "policy": "deterministic_v1",
+      "requests": 2,
+      "outcomes": {
+        "VERIFIED_AND_COMPILED": 2
+      },
+      "c0_status": "SUPPORTED (incident_applicable=true)",
+      "spec_validator": "VERIFIED",
+      "sigma_compiler": "COMPILED",
+      "pysigma": "PASSED (core_validator_status=PASS)"
+    },
+    "7_source_excluded_controlled_replay": {
+      "dataset": "datasets/app44d_splunk_parity/controlled_events.jsonl",
+      "case_id": "case_01_powershell_encoded",
+      "excluded_source_observation": "SGD212_001",
+      "total_replay_events": 14,
+      "evaluated_determinate_events": 5,
+      "evaluation_coverage": 0.35714285714285715,
+      "m2_confusion_matrix": {
+        "tp": 2,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0
+      },
+      "m3_confusion_matrix": {
+        "tp": 2,
+        "fp": 0,
+        "tn": 3,
+        "fn": 0
+      },
+      "m2_metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "accuracy": 1.0,
+        "support_attack": 2,
+        "support_benign": 3,
+        "evaluated_event_count": 5,
+        "skipped_event_count": 7,
+        "errored_event_count": 0,
+        "unknown_label_count": 9
+      },
+      "m3_metrics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "accuracy": 1.0,
+        "support_attack": 2,
+        "support_benign": 3,
+        "evaluated_event_count": 5,
+        "skipped_event_count": 7,
+        "errored_event_count": 0,
+        "unknown_label_count": 9
+      },
+      "non_evaluated_or_indeterminate": {
+        "ERROR": 0,
+        "INDETERMINATE": 5,
+        "MATCH": 2,
+        "NO_MATCH": 5,
+        "SKIPPED": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+title: Esentutl VSS SAM Hive Copy Detection
+id: 60e10959-8cc8-516f-bf98-8ae20e088006
+status: experimental
+description: T1003.002 - Security Account Manager
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  pred_196d96af21f9:
+    ParentImage: C:\Windows\System32\cmd.exe
+  pred_1ba4eed83bc6:
+    CommandLine: esentutl.exe  /y /vss C:\windows/system32/config/SAM /d C:\ProgramData\SAM
+  pred_d6b1dfe405c1:
+    Image: C:\Windows\System32\esentutl.exe
+  condition: (pred_d6b1dfe405c1 and pred_1ba4eed83bc6 and pred_196d96af21f9)
+level: informational

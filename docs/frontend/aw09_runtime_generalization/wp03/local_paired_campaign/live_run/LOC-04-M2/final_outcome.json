@@ -1,0 +1,139 @@
+{
+  "event_type": "FINAL_OUTCOME",
+  "campaign_id": "WP03_LOCAL_GPTOSS20B_PAIRED_M2_VS_M3_V1",
+  "campaign_manifest_sha256": "77492e6c2ac0be0f9e9413bbf62e41e231bbfce2cf4dd7b051d9b430da3bb6c8",
+  "local_request_id": "LOC-04-M2",
+  "source_planned_request_id": "REQ-R1-05-M2",
+  "case_id": "TKT-8838",
+  "arm": "M2",
+  "status": "VERIFICATION_REJECTED",
+  "done": true,
+  "done_reason": "stop",
+  "raw_detection_spec_candidate": {
+    "spec_version": "1.0",
+    "ticket_id": "TKT-8838",
+    "evidence_bundle_id": "bbb9628e1fe6a14eddba065e70770c6b",
+    "title": "Detect Brute Force Login Attempts",
+    "detection_objective": "Identify patterns of multiple failed authentication attempts potentially leading to a successful login from an external source",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "authentication",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "5c68f3d0-2166-5b10-9f6e-b8c5293e57e9",
+        "004f238f-ea26-5e1d-a0b6-b356d38c8216",
+        "90b2b8d9-66ae-55b6-acb1-b9b7e0e91ba0",
+        "778a0caa-12cf-533a-b86c-6aa0aef50474"
+      ]
+    },
+    "required_fields": [
+      "src_ip"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "sel_1",
+        "field": "event_type",
+        "operator": "equals",
+        "value": "failure",
+        "evidence_ids": [
+          "5c68f3d0-2166-5b10-9f6e-b8c5293e57e9",
+          "004f238f-ea26-5e1d-a0b6-b356d38c8216",
+          "90b2b8d9-66ae-55b6-acb1-b9b7e0e91ba0",
+          "778a0caa-12cf-533a-b86c-6aa0aef50474"
+        ],
+        "rationale": "Match authentication failure events which are the core of brute force detection"
+      }
+    ],
+    "filters": [],
+    "condition": "sel_1",
+    "rationale": "The evidence items collectively describe repeated failed login attempts followed by a successful authentication from the same IP, a classic brute force or credential stuffing pattern. By monitoring authentication failure events, this rule helps surface potential credential compromise attempts.",
+    "evidence_ids": [
+      "5c68f3d0-2166-5b10-9f6e-b8c5293e57e9",
+      "004f238f-ea26-5e1d-a0b6-b356d38c8216",
+      "90b2b8d9-66ae-55b6-acb1-b9b7e0e91ba0",
+      "778a0caa-12cf-533a-b86c-6aa0aef50474"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.8,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "May generate alerts for legitimate high-volume login attempts; does not verify subsequent successful logon events within a single rule execution; requires correlation engine to link failure streaks to success events for full detection coverage."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "verification_result": {
+    "identity_binding_ok": true,
+    "gate_passed": false,
+    "compiler_invoked": false,
+    "c0_verification": {
+      "contract_version": "a55_c0_v1",
+      "accepted": false,
+      "verified": false,
+      "status": "INCOMPATIBLE_SCHEMA",
+      "violations": [
+        {
+          "code": "INCOMPATIBLE_SCHEMA",
+          "selection_id": "sel_1",
+          "reason": "Field 'event_type' incompatible with 'authentication'."
+        }
+      ],
+      "verified_selections": [],
+      "selection_results": [
+        {
+          "selection_id": "sel_1",
+          "status": "INCOMPATIBLE_SCHEMA",
+          "reason": "Field 'event_type' incompatible with 'authentication'."
+        }
+      ],
+      "filter_results": [],
+      "condition_validation": {
+        "valid": true,
+        "error": null
+      },
+      "incident_applicable": false
+    },
+    "spec_validator": {
+      "status": "NEEDS_REVISION",
+      "messages": [
+        "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+        "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+      ],
+      "validated_confidence": 0.4
+    },
+    "sigma_compilation": null
+  },
+  "verified_system_output": null,
+  "compiler_invoked": false,
+  "replay_effectiveness": "NOT_EVALUATED",
+  "telemetry": {
+    "http_status": 200,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "runner": "llamacpp",
+    "observed_context_allocation": 16384,
+    "observed_vram_allocation": 0,
+    "done": true,
+    "done_reason": "stop",
+    "prompt_tokens": 3932,
+    "generated_tokens": 2840,
+    "load_duration_ns": 5801300,
+    "prompt_evaluation_duration_ns": 77774461000,
+    "generation_duration_ns": 321561017000,
+    "total_duration_ns": 399442153700,
+    "generation_tokens_per_second": 8.8319,
+    "wall_clock_seconds": 399.468,
+    "effective_decoding_config": {
+      "num_gpu": 0,
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "temperature": "NOT_AVAILABLE",
+      "reasoning_effort": "NOT_AVAILABLE"
+    }
+  },
+  "timestamp_utc": "2026-12-05T11:18:04.571484+00:00"
+}

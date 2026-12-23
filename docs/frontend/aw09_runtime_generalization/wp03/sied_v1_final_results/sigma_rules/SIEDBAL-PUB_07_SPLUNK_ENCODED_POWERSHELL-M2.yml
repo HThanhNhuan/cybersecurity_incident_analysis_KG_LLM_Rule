@@ -1,0 +1,17 @@
+title: Encoded PowerShell Execution with Bypass Flag
+id: a9d2607e-6a25-5ee3-9ff6-7b7ed3a8b4ec
+status: experimental
+description: Detect T1059.001 PowerShell execution via encoded command
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  pred_5c32fd9d8fc6:
+    Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+  pred_6f41d11f3a7f:
+    ParentImage: C:\Windows\System32\cmd.exe
+  pred_9dfdb9b48e00:
+    CommandLine: powershell.exe  -Exec bypass -enc VwByAGkAdABlAC0ASABvAHMAdAAgACIASABlAGwAbABvACAAVwBvAHIAbABkACIA
+  condition: pred_5c32fd9d8fc6 and pred_9dfdb9b48e00 and pred_6f41d11f3a7f
+level: informational

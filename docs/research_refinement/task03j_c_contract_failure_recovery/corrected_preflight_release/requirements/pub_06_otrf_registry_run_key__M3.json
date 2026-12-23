@@ -1,0 +1,37 @@
+{
+  "schema_version": "task03j_a_brgdg_v2",
+  "logsource_category": "registry_event",
+  "original_incident_objective": "Observed powershell.exe setting HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater.",
+  "extraction_completeness_status": "DETERMINISTIC_HINTS_COMPLETE",
+  "requirements": [
+    {
+      "requirement_id": "REQ_01",
+      "role": "ACTOR",
+      "source_text_span": "powershell.exe",
+      "observed_evidence_refs": [
+        "obs-pub06_gen_01"
+      ],
+      "expected_telemetry_semantics": "registry_event:Image:endswith:\\powershell.exe",
+      "modality": "GLOBAL_REQUIRED",
+      "uncertainty_status": "EXPLICIT",
+      "explanation_and_limitations": "Executable explicitly named in ticket and entailed in observed Image.",
+      "alternative_group_id": null
+    },
+    {
+      "requirement_id": "REQ_02",
+      "role": "TARGET",
+      "source_text_span": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater",
+      "observed_evidence_refs": [
+        "obs-pub06_gen_01"
+      ],
+      "expected_telemetry_semantics": "registry_event:targetobject:contains:hklm\\software\\microsoft\\windows\\currentversion\\run\\updater",
+      "modality": "GLOBAL_REQUIRED",
+      "uncertainty_status": "EXPLICIT",
+      "explanation_and_limitations": "Explicit target path/extension/registry artifact entailed in observations.",
+      "alternative_group_id": null
+    }
+  ],
+  "alternative_groups": [],
+  "unmatched_clauses": [],
+  "extraction_limitations": []
+}

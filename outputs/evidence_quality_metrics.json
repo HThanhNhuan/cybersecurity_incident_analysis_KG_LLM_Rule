@@ -1,0 +1,261 @@
+{
+  "metadata": {
+    "generated_at": "2026-10-04T16:02:05.610256+00:00",
+    "milestone": "EVIDENCE_EXTRACTION_QUALITY_EVALUATION",
+    "evaluator": "EvidenceQualityEvaluator",
+    "input_source": "outputs/manual_review_annotated.json",
+    "annotation_source_hash": "41d86c90387ca3a93ad730f09e3e056125e4edbcfd1d9727cc1505d3767e8601"
+  },
+  "review_coverage": {
+    "total_samples": 45,
+    "reviewed_samples_by_source": {
+      "cti_realm": 15,
+      "mitre_attack": 15,
+      "digitalside": 15
+    },
+    "unreviewed_or_null_label_counts": {
+      "provenance_correct": 15,
+      "false_positive_category": 25,
+      "correct_entity_reference": 5
+    },
+    "coverage_status": "complete_45_sample_manual_annotation"
+  },
+  "overall_metrics": {
+    "reviewed_samples": 45,
+    "extraction_accuracy": {
+      "numerator": 45,
+      "denominator": 45,
+      "value": 1.0,
+      "reviewed_count": 45
+    },
+    "type_accuracy": {
+      "numerator": 25,
+      "denominator": 45,
+      "value": 0.5556,
+      "reviewed_count": 45
+    },
+    "normalization_accuracy": {
+      "numerator": 45,
+      "denominator": 45,
+      "value": 1.0,
+      "reviewed_count": 45
+    },
+    "entity_reference_accuracy": {
+      "numerator": 24,
+      "denominator": 40,
+      "value": 0.6,
+      "reviewed_count": 40
+    },
+    "provenance_accuracy": {
+      "numerator": 30,
+      "denominator": 30,
+      "value": 1.0,
+      "reviewed_count": 30
+    },
+    "sample_based_semantic_evidence_precision": {
+      "numerator": 25,
+      "denominator": 45,
+      "value": 0.5556
+    },
+    "recall": "not_available",
+    "f1": "not_available"
+  },
+  "source_metrics": {
+    "cti_realm": {
+      "reviewed_samples": 15,
+      "extraction_accuracy": {
+        "numerator": 15,
+        "denominator": 15,
+        "value": 1.0,
+        "reviewed_count": 15
+      },
+      "type_accuracy": {
+        "numerator": 0,
+        "denominator": 15,
+        "value": 0.0,
+        "reviewed_count": 15
+      },
+      "normalization_accuracy": {
+        "numerator": 15,
+        "denominator": 15,
+        "value": 1.0,
+        "reviewed_count": 15
+      },
+      "entity_reference_accuracy": {
+        "numerator": 0,
+        "denominator": 15,
+        "value": 0.0,
+        "reviewed_count": 15
+      },
+      "provenance_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": "not_applicable",
+        "reviewed_count": 0
+      },
+      "sample_based_semantic_evidence_precision": {
+        "numerator": 0,
+        "denominator": 15,
+        "value": 0.0
+      },
+      "recall": "not_available",
+      "f1": "not_available"
+    },
+    "digitalside": {
+      "reviewed_samples": 15,
+      "extraction_accuracy": {
+        "numerator": 15,
+        "denominator": 15,
+        "value": 1.0,
+        "reviewed_count": 15
+      },
+      "type_accuracy": {
+        "numerator": 10,
+        "denominator": 15,
+        "value": 0.6667,
+        "reviewed_count": 15
+      },
+      "normalization_accuracy": {
+        "numerator": 15,
+        "denominator": 15,
+        "value": 1.0,
+        "reviewed_count": 15
+      },
+      "entity_reference_accuracy": {
+        "numerator": 9,
+        "denominator": 10,
+        "value": 0.9,
+        "reviewed_count": 10
+      },
+      "provenance_accuracy": {
+        "numerator": 15,
+        "denominator": 15,
+        "value": 1.0,
+        "reviewed_count": 15
+      },
+      "sample_based_semantic_evidence_precision": {
+        "numerator": 10,
+        "denominator": 15,
+        "value": 0.6667
+      },
+      "recall": "not_available",
+      "f1": "not_available"
+    },
+    "mitre_attack": {
+      "reviewed_samples": 15,
+      "extraction_accuracy": {
+        "numerator": 15,
+        "denominator": 15,
+        "value": 1.0,
+        "reviewed_count": 15
+      },
+      "type_accuracy": {
+        "numerator": 15,
+        "denominator": 15,
+        "value": 1.0,
+        "reviewed_count": 15
+      },
+      "normalization_accuracy": {
+        "numerator": 15,
+        "denominator": 15,
+        "value": 1.0,
+        "reviewed_count": 15
+      },
+      "entity_reference_accuracy": {
+        "numerator": 15,
+        "denominator": 15,
+        "value": 1.0,
+        "reviewed_count": 15
+      },
+      "provenance_accuracy": {
+        "numerator": 15,
+        "denominator": 15,
+        "value": 1.0,
+        "reviewed_count": 15
+      },
+      "sample_based_semantic_evidence_precision": {
+        "numerator": 15,
+        "denominator": 15,
+        "value": 1.0
+      },
+      "recall": "not_available",
+      "f1": "not_available"
+    }
+  },
+  "error_breakdown": {
+    "false_positive_categories": {
+      "package_repository_reference": 2,
+      "documentation_reference": 1,
+      "software_artifact_reference": 1,
+      "software_namespace": 3,
+      "software_annotation_namespace": 1,
+      "cloud_identity_namespace": 3,
+      "kubernetes_api_namespace": 1,
+      "cloud_annotation_namespace": 1,
+      "container_registry_reference": 1,
+      "vendor_domain_context": 1,
+      "filename_misclassified_as_indicator": 2,
+      "mime_type_misclassified_as_indicator": 1,
+      "stix_malware_object_misclassified_as_indicator": 1,
+      "stix_file_object_misclassified_as_indicator": 1
+    },
+    "errors_by_source": {
+      "cti_realm": 15,
+      "digitalside": 5
+    },
+    "errors_by_evidence_type": {
+      "indicator": 20
+    },
+    "main_semantic_error_categories": {
+      "documentation_or_reference_hostname_misclassified_as_indicator": 3,
+      "software_or_cloud_namespace_misclassified_as_indicator": 10,
+      "vendor_infrastructure_or_registry_misclassified_as_indicator": 2,
+      "filename_misclassified_as_indicator": 2,
+      "mime_type_misclassified_as_indicator": 1,
+      "stix_malware_object_misclassified_as_indicator": 1,
+      "stix_file_object_misclassified_as_indicator": 1,
+      "total_semantic_classification_errors": 20
+    }
+  },
+  "semantic_relevance_breakdown": {
+    "documentation_reference": 3,
+    "contextual_entity": 10,
+    "benign_infrastructure": 2,
+    "authoritative_reference_entity": 15,
+    "observable_attribute": 3,
+    "threat_indicator": 9,
+    "source_context": 1,
+    "malware_entity": 1,
+    "file_entity": 1
+  },
+  "main_semantic_error_categories": {
+    "documentation_or_reference_hostname_misclassified_as_indicator": 3,
+    "software_or_cloud_namespace_misclassified_as_indicator": 10,
+    "vendor_infrastructure_or_registry_misclassified_as_indicator": 2,
+    "filename_misclassified_as_indicator": 2,
+    "mime_type_misclassified_as_indicator": 1,
+    "stix_malware_object_misclassified_as_indicator": 1,
+    "stix_file_object_misclassified_as_indicator": 1,
+    "total_semantic_classification_errors": 20
+  },
+  "limitations": {
+    "recall_status": "not_available",
+    "f1_status": "not_available",
+    "rationale": "Calculating corpus-level recall and F1 requires exhaustive ground-truth annotation across entire unstructured CTI documents, identifying all false negatives (missed indicators, missed entities, missed ATT&CK mappings). The current 45-sample evaluation evaluates extraction precision, typing accuracy, normalization accuracy, and entity reference correctness over extracted candidates.",
+    "sample_precision_scope": "sample_based_semantic_evidence_precision represents precision evaluated on the stratified sample set (N=45) rather than a full corpus-wide prevalence estimate."
+  },
+  "interpretation": {
+    "cti_realm": {
+      "lexical_extraction_quality": "High lexical fidelity (100% extraction accuracy, 15/15). The regex and string tokenizer precisely captured URLs, domain tokens, and spans from the unstructured text.",
+      "semantic_indicator_classification_quality": "Low semantic precision (0% type accuracy, 0/15). 100% of the sampled indicators extracted from CTI reports were benign contextual infrastructure, package repositories, documentation links, or cloud/Kubernetes namespaces rather than genuine threat indicators."
+    },
+    "mitre_attack": {
+      "structured_authoritative_extraction_quality": "Flawless structured extraction (100% across all metrics: 15/15 extraction, typing, normalization, entity reference, and provenance). Authoritative STIX 2.1 campaign SDOs map deterministically to ATT&CK reference entities and IDs."
+    },
+    "digitalside": {
+      "structured_extraction_quality": "High extraction and normalization accuracy (100%, 15/15), and 100% hash canonical entity reference accuracy (9/9). Hash indicators and MISP source_context preserve fidelity across CSV, MISP, and STIX2 representations.",
+      "ontology_and_type_classification_weaknesses": "Ontological misclassification in feed adapter/extractor (type accuracy 66.7%, 10/15). 2 filenames (arm5), 1 MIME type (application/x-executable), 1 STIX malware SDO, and 1 STIX file SDO were improperly assigned evidence_type='indicator', conflating observable attributes and threat entities with discrete IOCs."
+    },
+    "overall_summary": "System achieves perfect lexical extraction (100%) and normalization (100%), but demonstrates significant semantic divergence: lexical correctness does not equal threat intelligence correctness. Unstructured CTI extraction requires contextual semantic gating to avoid treating benign URLs as IOCs, and feed ingestion requires strict ontology separation between indicators, entities, and observable attributes."
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "environment": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "pySigma_version": "1.5.1",
+    "sigma_cli_version": "3.1.0",
+    "validator_engine": {
+      "engine_name": "pySigma.validation.SigmaValidator",
+      "loaded_validator_classes_count": 31,
+      "loaded_validator_classes": [
+        "all_of_them_condition",
+        "attacktag",
+        "cartag",
+        "control_character",
+        "custom_attributes",
+        "cvetag",
+        "d3_fendtag",
+        "dangling_condition",
+        "dangling_detection",
+        "detection_tag",
+        "double_wildcard",
+        "duplicate_filename",
+        "duplicate_references",
+        "duplicate_tag",
+        "duplicate_title",
+        "escaped_wildcard",
+        "fieldname_logsource",
+        "filename_length",
+        "identifier_existence",
+        "identifier_uniqueness",
+        "invalid_modifier_combinations",
+        "namespace_tag",
+        "number_as_string",
+        "specific_instead_of_generic_logsource",
+        "stptag",
+        "tag_format",
+        "them_condition_with_single_detection",
+        "tlptag",
+        "tlpv1_tag",
+        "tlpv2_tag",
+        "wildcards_instead_of_modifiers"
+      ],
+      "validator_source_package": "pySigma"
+    },
+    "schema_provenance": {
+      "schema_title": "Sigma rule specification V2.0.0 (2024-08-08)",
+      "schema_specification_version": "2.0.0",
+      "bundled_schema_sha256": "bd1cc1b41fa3fe4ba06500aa3234ffc88bfef6b17ff46eba05de66a1ff111c79",
+      "source_repository": "https://github.com/SigmaHQ/sigma-specification",
+      "source_file_path": "json-schema/sigma-detection-rule-schema.json",
+      "source_commit": "unpinned_bundled_snapshot_as_of_2026-10-17"
+    },
+    "jsonschema_version": "4.26.0",
+    "pyyaml_version": "6.0.3",
+    "pyparsing_version": "3.3.3",
+    "click_version": "8.5.0"
+  },
+  "metrics": {
+    "total_positive_cases": 3,
+    "external_parse_pass_rate": 1.0,
+    "schema_validation_pass_rate": 1.0,
+    "condition_parse_pass_rate": 1.0,
+    "semantic_preservation_pass_rate": 1.0,
+    "overall_positive_pass_rate": 1.0,
+    "total_negative_controls": 8,
+    "negative_control_hard_failures": 7,
+    "negative_control_warnings": 1,
+    "negative_control_hard_failure_rate": 0.875,
+    "negative_control_nonpass_detection_rate": 1.0,
+    "in_process_total_eval_runs": 11,
+    "in_process_tool_error_runs": 0,
+    "in_process_tool_error_rate": 0.0,
+    "tool_error_runs": 0,
+    "total_eval_runs": 11,
+    "tool_error_rate": 0.0,
+    "sigma_cli_cases_checked": 3,
+    "sigma_cli_failures": 0,
+    "sigma_cli_execution_status": "PASS",
+    "rule1_compatibility_fix_required": false
+  },
+  "cases": {
+    "case_01_powershell_encoded": {
+      "rule_id": "7483f79b-58bf-55aa-9326-b278000d43d9",
+      "rule_hash": "7f94fc652d91a65d9a70997c87d6898950c057b8e46c30526f4e96f6838ee394",
+      "overall_status": "PASS",
+      "yaml_parse_status": "PASS",
+      "pysigma_parse_status": "PASS",
+      "schema_validation_status": "PASS",
+      "condition_validation_status": "PASS",
+      "semantic_preservation_status": "PASS",
+      "errors_count": 0,
+      "warnings_count": 0,
+      "parser": "pySigma 1.5.1",
+      "validator": "pySigma.validation.SigmaValidator (31 core rules) + SigmaHQ-SchemaValidator pySigma 1.5.1 (core validators) / Schema 2.0.0 (SHA256: bd1cc1b4)"
+    },
+    "case_02_scheduled_task": {
+      "rule_id": "e6eabe28-81a5-5597-b51c-cc81142b3172",
+      "rule_hash": "94f840bce890eca8b0632a6aaed1545132d1451169dba6f2de76201f82de8885",
+      "overall_status": "PASS",
+      "yaml_parse_status": "PASS",
+      "pysigma_parse_status": "PASS",
+      "schema_validation_status": "PASS",
+      "condition_validation_status": "PASS",
+      "semantic_preservation_status": "PASS",
+      "errors_count": 0,
+      "warnings_count": 0,
+      "parser": "pySigma 1.5.1",
+      "validator": "pySigma.validation.SigmaValidator (31 core rules) + SigmaHQ-SchemaValidator pySigma 1.5.1 (core validators) / Schema 2.0.0 (SHA256: bd1cc1b4)"
+    },
+    "case_03_c2_network_connection": {
+      "rule_id": "f8e70299-37c4-51c7-b2bd-706858d449f4",
+      "rule_hash": "e262e69e08b4f93d65043058362bfa265e37229b52e232cc0fd43ca54cab29bb",
+      "overall_status": "PASS",
+      "yaml_parse_status": "PASS",
+      "pysigma_parse_status": "PASS",
+      "schema_validation_status": "PASS",
+      "condition_validation_status": "PASS",
+      "semantic_preservation_status": "PASS",
+      "errors_count": 0,
+      "warnings_count": 0,
+      "parser": "pySigma 1.5.1",
+      "validator": "pySigma.validation.SigmaValidator (31 core rules) + SigmaHQ-SchemaValidator pySigma 1.5.1 (core validators) / Schema 2.0.0 (SHA256: bd1cc1b4)"
+    }
+  },
+  "negative_controls": {
+    "nc_01_missing_detection": {
+      "description": "Rule lacks mandatory detection block entirely.",
+      "expected_failure_dimension": "pysigma_parse / schema_validation",
+      "overall_status": "FAIL",
+      "is_hard_failure": true,
+      "is_flagged_as_warning": false,
+      "is_flagged_nonpass": true,
+      "errors_count": 2,
+      "warnings_count": 0,
+      "error_messages": [
+        "Sigma rule must have a detection definitions",
+        "'detection' is a required property"
+      ],
+      "warning_messages": []
+    },
+    "nc_02_malformed_yaml": {
+      "description": "Rule has invalid YAML syntax with unclosed quote.",
+      "expected_failure_dimension": "yaml_parse",
+      "overall_status": "FAIL",
+      "is_hard_failure": true,
+      "is_flagged_as_warning": false,
+      "is_flagged_nonpass": true,
+      "errors_count": 1,
+      "warnings_count": 0,
+      "error_messages": [
+        "YAML syntax parsing error: while scanning a quoted scalar\n  in \"<unicode string>\", line 1, column 8:\n    title: \"Malformed YAML Unclosed\n           ^\nfound unexpected end of stream\n  in \"<unicode string>\", line 3, column 21:\n    status: experimental\n                        ^"
+      ],
+      "warning_messages": []
+    },
+    "nc_03_unknown_condition_reference": {
+      "description": "Condition references an undeclared selection ID.",
+      "expected_failure_dimension": "condition_ast",
+      "overall_status": "FAIL",
+      "is_hard_failure": true,
+      "is_flagged_as_warning": false,
+      "is_flagged_nonpass": true,
+      "errors_count": 2,
+      "warnings_count": 0,
+      "error_messages": [
+        "Condition AST parse error: Detection 'sel_undeclared' not defined in detections",
+        "Condition was not successfully parsed into external AST."
+      ],
+      "warning_messages": []
+    },
+    "nc_04_malformed_condition_syntax": {
+      "description": "Condition contains consecutive binary operators (and and).",
+      "expected_failure_dimension": "condition_ast",
+      "overall_status": "FAIL",
+      "is_hard_failure": true,
+      "is_flagged_as_warning": false,
+      "is_flagged_nonpass": true,
+      "errors_count": 2,
+      "warnings_count": 0,
+      "error_messages": [
+        "Condition AST parse error: Detection 'and' not defined in detections",
+        "Condition was not successfully parsed into external AST."
+      ],
+      "warning_messages": []
+    },
+    "nc_05_invalid_modifier": {
+      "description": "Selection uses unknown modifier.",
+      "expected_failure_dimension": "pysigma_parse",
+      "overall_status": "FAIL",
+      "is_hard_failure": true,
+      "is_flagged_as_warning": false,
+      "is_flagged_nonpass": true,
+      "errors_count": 1,
+      "warnings_count": 0,
+      "error_messages": [
+        "Unknown modifier 'bogusmodifier'"
+      ],
+      "warning_messages": []
+    },
+    "nc_06_invalid_status_enum": {
+      "description": "Top-level status is not a valid Sigma lifecycle enum.",
+      "expected_failure_dimension": "schema_validation",
+      "overall_status": "FAIL",
+      "is_hard_failure": true,
+      "is_flagged_as_warning": false,
+      "is_flagged_nonpass": true,
+      "errors_count": 2,
+      "warnings_count": 0,
+      "error_messages": [
+        "'not_a_real_status' is not a valid Sigma rule status",
+        "'not_a_real_status' is not valid under any of the given schemas"
+      ],
+      "warning_messages": []
+    },
+    "nc_07_invalid_uuid_format": {
+      "description": "ID does not follow standard UUID format.",
+      "expected_failure_dimension": "schema_validation",
+      "overall_status": "FAIL",
+      "is_hard_failure": true,
+      "is_flagged_as_warning": false,
+      "is_flagged_nonpass": true,
+      "errors_count": 2,
+      "warnings_count": 0,
+      "error_messages": [
+        "Sigma rule identifier must be an UUID",
+        "'not-a-valid-uuid-string' is not a 'uuid'"
+      ],
+      "warning_messages": []
+    },
+    "nc_08_dangling_detection_selection": {
+      "description": "Declared detection selection is never referenced in condition.",
+      "expected_failure_dimension": "schema_validation / core_validators",
+      "overall_status": "WARNING",
+      "is_hard_failure": false,
+      "is_flagged_as_warning": true,
+      "is_flagged_nonpass": true,
+      "errors_count": 0,
+      "warnings_count": 1,
+      "error_messages": [],
+      "warning_messages": [
+        "Rule defines detection that is not referenced from condition"
+      ]
+    }
+  },
+  "standalone_sigma_cli": {
+    "cases_checked": 3,
+    "failures": 0,
+    "execution_status": "PASS",
+    "details": {
+      "case_01_powershell_encoded": {
+        "returncode": 0,
+        "success": true,
+        "stdout": "=== Summary ===\nFound 0 errors, 0 condition errors and 0 issues.\nNo rule errors found.\nNo condition errors found.\nNo validation issues found.",
+        "stderr": "Parsing Sigma rules\nChecking Sigma rules"
+      },
+      "case_02_scheduled_task": {
+        "returncode": 0,
+        "success": true,
+        "stdout": "=== Summary ===\nFound 0 errors, 0 condition errors and 0 issues.\nNo rule errors found.\nNo condition errors found.\nNo validation issues found.",
+        "stderr": "Parsing Sigma rules\nChecking Sigma rules"
+      },
+      "case_03_c2_network_connection": {
+        "returncode": 0,
+        "success": true,
+        "stdout": "=== Summary ===\nFound 0 errors, 0 condition errors and 0 issues.\nNo rule errors found.\nNo condition errors found.\nNo validation issues found.",
+        "stderr": "Parsing Sigma rules\nChecking Sigma rules"
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "case_id": "syn_07_startup_folder_drop",
+  "cohort": "SYNTHETIC_CONTROLLED",
+  "review_status": "PENDING_RESEARCHER_REVIEW",
+  "auto_approved": false,
+  "attack_technique_reference": "T1547.001",
+  "events": [
+    {
+      "event_uid": "SYN07_EVAL_01",
+      "ground_truth_label": "ATTACK",
+      "variant_kind": "EXACT_REPEAT_POSITIVE",
+      "label_justification": "Exact repeat of SYN07_GEN_01.",
+      "review_status": "PENDING_RESEARCHER_REVIEW"
+    },
+    {
+      "event_uid": "SYN07_EVAL_02",
+      "ground_truth_label": "ATTACK",
+      "variant_kind": "UNSEEN_POSITIVE_VARIANT",
+      "label_justification": "Unseen user & .lnk file dropped in Startup folder.",
+      "review_status": "PENDING_RESEARCHER_REVIEW"
+    },
+    {
+      "event_uid": "SYN07_EVAL_03",
+      "ground_truth_label": "BENIGN",
+      "variant_kind": "BENIGN_NEGATIVE",
+      "label_justification": "Benign Temp log write.",
+      "review_status": "PENDING_RESEARCHER_REVIEW"
+    },
+    {
+      "event_uid": "SYN07_EVAL_04",
+      "ground_truth_label": "BENIGN",
+      "variant_kind": "BENIGN_NEGATIVE",
+      "label_justification": "Benign application install file write.",
+      "review_status": "PENDING_RESEARCHER_REVIEW"
+    },
+    {
+      "event_uid": "SYN07_EVAL_05",
+      "ground_truth_label": "UNKNOWN",
+      "variant_kind": "BOUNDARY_WRONG_LOGSOURCE",
+      "label_justification": "Process creation event rather than file_event.",
+      "review_status": "PENDING_RESEARCHER_REVIEW"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "work_package": "AW09-WP02A.2-B1-R1",
+  "generated_at": "2026-12-03T04:42:27.703708+00:00",
+  "isolation_self_test": {
+    "ok": true,
+    "self_test": {
+      "passed": true,
+      "details": {
+        "nc_raw_db_open": "BLOCKED:B1_R1_PROTECTED_WRITE_BLOCKED: open(mode=ab) -> c:/ct502h/thesis-cti/data/app.db",
+        "nc_sqlite_writable": "BLOCKED:B1_R1_PROTECTED_SQLITE_WRITE_BLOCKED: data/app.db",
+        "nc_outputs_write": "BLOCKED:B1_R1_PROTECTED_WRITE_BLOCKED: io.open(mode=w) -> c:/ct502h/thesis-cti/outputs/kg_v1_runtime/runtime_manifest.json",
+        "nc_external_network": "BLOCKED:B1_R1_EXTERNAL_NETWORK_BLOCKED: ('generativelanguage.googleapis.com', 443)",
+        "disposable_db_accessible": true,
+        "dotenv_suppressed": true
+      }
+    },
+    "blocked_events_recorded": [
+      {
+        "ts": "2026-12-03T04:30:59.927134+00:00",
+        "kind": "PROTECTED_WRITE_BLOCKED",
+        "target": "c:/ct502h/thesis-cti/data/app.db",
+        "detail": "op=open(mode=ab)"
+      },
+      {
+        "ts": "2026-12-03T04:30:59.927134+00:00",
+        "kind": "PROTECTED_SQLITE_WRITE_BLOCKED",
+        "target": "c:/ct502h/thesis-cti/data/app.db",
+        "detail": "sqlite3.connect without mode=ro"
+      },
+      {
+        "ts": "2026-12-03T04:30:59.928134+00:00",
+        "kind": "PROTECTED_WRITE_BLOCKED",
+        "target": "c:/ct502h/thesis-cti/outputs/kg_v1_runtime/runtime_manifest.json",
+        "detail": "op=io.open(mode=w)"
+      },
+      {
+        "ts": "2026-12-03T04:30:59.928134+00:00",
+        "kind": "EXTERNAL_NETWORK_BLOCKED",
+        "target": "('generativelanguage.googleapis.com', 443)",
+        "detail": "socket.create_connection"
+      },
+      {
+        "ts": "2026-12-03T04:30:59.931134+00:00",
+        "kind": "DOTENV_SUPPRESSED",
+        "target": "()",
+        "detail": "load_dotenv neutralized"
+      }
+    ],
+    "protected_matched": "1290/1290"
+  },
+  "isolated_backend_suites": [
+    {
+      "file": "r1_batch_a_b1_tests.json",
+      "command": "pytest tests/unit/test_wp02a2_kg_fusion_and_context.py tests/unit/test_wp02a2_prompt_exposure_verifier.py tests/integration/test_wp02a2_lineage_and_attribution.py -vv",
+      "exit_code": 0,
+      "self_test_passed": true,
+      "protected_matched": "1290/1290",
+      "blocked_writes": 0,
+      "blocked_net": 0,
+      "dotenv_suppressed": 3,
+      "tail": [
+        "    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "======================= 18 passed, 1 warning in 30.37s ========================"
+      ]
+    },
+    {
+      "file": "r1_batch_b_wp02a1_and_core.json",
+      "command": "pytest tests/unit/test_wp02a1_provider_selection_and_capabilities.py tests/unit/test_wp02a1_provider_telemetry.py tests/unit/test_wp02a1_r1_corrections.py tests/unit/test_wp02a1_r2_provenance.py tests/integration/test_wp02a1_r2_integration.py tests/test_kg_expansion_service.py tests/test_evidence_fusion.py tests/test_kg_physical_isolation.py tests/test_detection_specification.py tests/test_kg_adaptive_reranking.py -q",
+      "exit_code": 0,
+      "self_test_passed": true,
+      "protected_matched": "1290/1290",
+      "blocked_writes": 0,
+      "blocked_net": 0,
+      "dotenv_suppressed": 3,
+      "tail": [
+        "    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "185 passed, 1 warning in 31.78s"
+      ]
+    },
+    {
+      "file": "r1_batch_c1_api_and_aw07.json",
+      "command": "pytest tests/integration/test_fresh_ticket_workflow.py tests/unit/test_aw07_production_contract.py tests/unit/test_aw07_v02_c01_focused_provenance.py tests/api/test_api_research_ablation.py tests/api/test_api_phase4_evidence.py tests/api/test_api_generation.py tests/api/test_api_research_trace.py tests/api/test_api_inprocess_regression.py -q",
+      "exit_code": 1,
+      "self_test_passed": true,
+      "protected_matched": "1290/1290",
+      "blocked_writes": 0,
+      "blocked_net": 0,
+      "dotenv_suppressed": 3,
+      "tail": [
+        "FAILED tests/api/test_api_phase4_evidence.py::test_stage9_diagnostics_run_d4_claim_mismatch",
+        "FAILED tests/api/test_api_phase4_evidence.py::test_stage9_diagnostics_upstream_failure",
+        "4 failed, 52 passed, 1 warning in 15.61s"
+      ]
+    },
+    {
+      "file": "r1_batch_c2_workflows.json",
+      "command": "pytest tests/test_application_workflows.py tests/integration/test_research_trace_builder.py tests/integration/test_generation_workflow_no_kg_regression.py tests/integration/test_grounding_contract_adapter.py tests/integration/test_runtime_graph_loader.py tests/test_kg_strong_expansion.py tests/test_kg_graph_validator.py -q",
+      "exit_code": 0,
+      "self_test_passed": true,
+      "protected_matched": "1290/1290",
+      "blocked_writes": 0,
+      "blocked_net": 0,
+      "dotenv_suppressed": 3,
+      "tail": [
+        "...................................................................      [100%]",
+        "67 passed in 36.74s"
+      ]
+    },
+    {
+      "file": "r1_batch_c_unsafe_db_and_api.json",
+      "command": "pytest tests/integration/test_fresh_ticket_workflow.py tests/unit/test_aw07_production_contract.py tests/unit/test_aw07_v02_c01_focused_provenance.py tests/api/test_api_research_ablation.py tests/api/test_api_phase4_evidence.py tests/api/test_api_generation.py tests/api/test_api_research_trace.py tests/api/test_api_inprocess_regression.py tests/test_application_workflows.py tests/integration/test_research_trace_builder.py tests/integration/test_generation_workflow_no_kg_regression.py -q",
+      "exit_code": 1,
+      "self_test_passed": true,
+      "protected_matched": "1290/1290",
+      "blocked_writes": 0,
+      "blocked_net": 0,
+      "dotenv_suppressed": 3,
+      "tail": [
+        "ERROR tests/integration/test_research_trace_builder.py::test_research_trace_builder_success_run",
+        "ERROR tests/integration/test_generation_workflow_no_kg_regression.py::test_generation_workflow_service_no_kg_regression",
+        "4 failed, 74 passed, 1 warning, 2 errors in 29.18s"
+      ]
+    },
+    {
+      "file": "r1_batch_d_transitions_and_app44.json",
+      "command": "pytest tests/integration/test_research_trace_builder.py tests/integration/test_generation_workflow_no_kg_regression.py tests/integration/test_stage8_provenance_and_field_grounding.py tests/integration/test_ablation_flat_vs_kg.py tests/integration/test_ablation_case_02.py tests/test_app44b_scientific_validity.py tests/test_app44c_sup_citation_reassignment.py tests/test_app44c_sup_grounding_regressions.py tests/test_app44c_sup_negation_grounding.py tests/test_app44c_sup_revision_orchestrator.py tests/test_app44c_sup_revision_safety.py tests/test_app44d_boolean_semantics.py tests/test_app44d_mde_mapping.py tests/test_app44d_metrics_adapter.py tests/test_app44d_pipeline.py tests/test_app44d_raw_spec_guard.py tests/test_app44d_real_predicates.py tests/test_app44d_replay_adapter.py tests/test_app44d_rule_preflight.py tests/test_app44d_spec_sigma_consistency.py tests/test_app44d_tristate_semantics.py -q",
+      "exit_code": 1,
+      "self_test_passed": true,
+      "protected_matched": "1290/1290",
+      "blocked_writes": 0,
+      "blocked_net": 0,
+      "dotenv_suppressed": 3,
+      "tail": [
+        "FAILED tests/integration/test_ablation_case_02.py::test_controlled_ablation_case_02",
+        "FAILED tests/test_app44b_scientific_validity.py::test_negative_control_8_archived_experiment_records_and_provider_sensitivity",
+        "4 failed, 136 passed, 1 xfailed in 21.23s"
+      ]
+    },
+    {
+      "file": "r1_batch_e_api_and_unit.json",
+      "command": "pytest tests/api/ tests/unit/ -q",
+      "exit_code": 1,
+      "self_test_passed": true,
+      "protected_matched": "1290/1290",
+      "blocked_writes": 0,
+      "blocked_net": 0,
+      "dotenv_suppressed": 3,
+      "tail": [
+        "FAILED tests/api/test_api_phase4_evidence.py::test_stage9_diagnostics_upstream_failure",
+        "FAILED tests/unit/test_aw07_v02_c01_focused_provenance.py::test_source_manifest_and_event_ledger_hash_consistency",
+        "4 failed, 187 passed, 1 warning in 28.26s"
+      ]
+    }
+  ],
+  "frontend_vitest": {
+    "command": "npm --prefix frontend test -- --run src/__tests__/generationRuns.spec.ts src/__tests__/research.spec.ts src/__tests__/cases.spec.ts src/__tests__/systemStatus.spec.ts",
+    "exit_code": 0,
+    "summary": "4 passed (4), 212 passed (212), Duration 4.99s",
+    "log": "logs/r1_frontend_vitest.log"
+  },
+  "frontend_build": {
+    "command": "npm --prefix frontend run build",
+    "exit_code": 0,
+    "summary": "prebuild 71/72 historical + 1/1 delta + AW-08 C03 verified; vue-tsc --noEmit && vite build built in 7.36s",
+    "log": "logs/r1_frontend_build.log"
+  }
+}

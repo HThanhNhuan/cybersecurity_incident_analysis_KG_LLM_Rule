@@ -1,0 +1,371 @@
+{
+  "version": "task05_behavior_preserving_v1_2",
+  "case_id": "syn_04_lsass_procdump",
+  "representation": {
+    "version": "task05_behavior_preserving_v1_1",
+    "logsource_category": "process_creation",
+    "claims": [
+      {
+        "claim_id": "CLM_01",
+        "source_id": "syn_04_lsass_procdump",
+        "source_span": "procdump.exe",
+        "normalized_field": "Image",
+        "authorized_evidence_id": "obs-syn04_gen_01",
+        "logsource_category": "process_creation",
+        "logsource_compatible": true,
+        "requirement_type": "ALTERNATIVE_BRANCH",
+        "boolean_modality": "ALTERNATIVE_MEMBER",
+        "alternative_group_id": "ALT_01",
+        "evidence_support_status": "OBSERVED_ENTAILED"
+      },
+      {
+        "claim_id": "CLM_02",
+        "source_id": "syn_04_lsass_procdump",
+        "source_span": "procdump64.exe",
+        "normalized_field": "Image",
+        "authorized_evidence_id": "obs-syn04_gen_02",
+        "logsource_category": "process_creation",
+        "logsource_compatible": true,
+        "requirement_type": "ALTERNATIVE_BRANCH",
+        "boolean_modality": "ALTERNATIVE_MEMBER",
+        "alternative_group_id": "ALT_01",
+        "evidence_support_status": "OBSERVED_ENTAILED"
+      },
+      {
+        "claim_id": "CLM_03",
+        "source_id": "syn_04_lsass_procdump",
+        "source_span": "lsass.exe",
+        "normalized_field": "CommandLine",
+        "authorized_evidence_id": "obs-syn04_gen_01",
+        "logsource_category": "process_creation",
+        "logsource_compatible": true,
+        "requirement_type": "ESSENTIAL_TARGET",
+        "boolean_modality": "GLOBAL_REQUIRED",
+        "alternative_group_id": null,
+        "evidence_support_status": "OBSERVED_ENTAILED"
+      }
+    ],
+    "alternative_groups": {
+      "ALT_01": {
+        "group_id": "ALT_01",
+        "member_claim_ids": [
+          "CLM_01",
+          "CLM_02"
+        ],
+        "coverage_policy": "ALL_MEMBERS_REQUIRED"
+      }
+    },
+    "reused_v2_requirements": [
+      {
+        "requirement_id": "REQ_01",
+        "role": "ACTOR",
+        "source_text_span": "procdump.exe",
+        "observed_evidence_refs": [
+          "obs-syn04_gen_01"
+        ],
+        "expected_telemetry_semantics": "process_creation:Image:endswith_or_contains:procdump.exe",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Entailed by authorized observation facts.",
+        "alternative_group_id": null
+      },
+      {
+        "requirement_id": "REQ_02",
+        "role": "TARGET",
+        "source_text_span": "lsass.exe",
+        "observed_evidence_refs": [
+          "obs-syn04_gen_01",
+          "obs-syn04_gen_02"
+        ],
+        "expected_telemetry_semantics": "process_creation:CommandLine:endswith_or_contains:lsass.exe",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Entailed by authorized observation facts.",
+        "alternative_group_id": null
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "candidate_id": "beh_818b28d98899",
+      "canonical_predicate_id": "process_creation:CommandLine:contains:-ma",
+      "logsource_category": "process_creation",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "-ma",
+      "observed_source_ref": "obs-syn04_gen_01",
+      "reference_knowledge_id": "entity:attack_technique:T1003.001",
+      "provenance_class": "JOINTLY_SUPPORTED",
+      "claim_ids": [],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "beh_90960b57caf2",
+      "canonical_predicate_id": "process_creation:CommandLine:contains:lsass.exe",
+      "logsource_category": "process_creation",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "lsass.exe",
+      "observed_source_ref": "obs-syn04_gen_01",
+      "reference_knowledge_id": "entity:attack_technique:T1003.001",
+      "provenance_class": "JOINTLY_SUPPORTED",
+      "claim_ids": [
+        "CLM_03"
+      ],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "beh_d9e8507276ee",
+      "canonical_predicate_id": "process_creation:CommandLine:contains:LSASS.exe",
+      "logsource_category": "process_creation",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "LSASS.exe",
+      "observed_source_ref": "obs-syn04_gen_01",
+      "reference_knowledge_id": "relationship--e40421c6-cf5e-4e99-8259-07dcc1234365",
+      "provenance_class": "JOINTLY_SUPPORTED",
+      "claim_ids": [
+        "CLM_03"
+      ],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "obs_8cb1c5968a",
+      "canonical_predicate_id": "process_creation:Image:endswith:\\procdump.exe",
+      "logsource_category": "process_creation",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\procdump.exe",
+      "observed_source_ref": "obs-syn04_gen_01",
+      "reference_knowledge_id": null,
+      "provenance_class": "OBSERVED_SUPPORTED",
+      "claim_ids": [
+        "CLM_01"
+      ],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "obs_cc08caed55",
+      "canonical_predicate_id": "process_creation:Image:endswith:\\procdump64.exe",
+      "logsource_category": "process_creation",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\procdump64.exe",
+      "observed_source_ref": "obs-syn04_gen_02",
+      "reference_knowledge_id": null,
+      "provenance_class": "OBSERVED_SUPPORTED",
+      "claim_ids": [
+        "CLM_02"
+      ],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "refonly_15725968",
+      "canonical_predicate_id": "process_creation:Image:endswith:\\comsvcs.dll",
+      "logsource_category": "process_creation",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\comsvcs.dll",
+      "observed_source_ref": null,
+      "reference_knowledge_id": "entity:attack_technique:T1003.001",
+      "provenance_class": "REFERENCE_GUIDANCE_SUPPORTED",
+      "claim_ids": [],
+      "admitted": false,
+      "rejection_reason": "REFERENCE_GUIDANCE_WITHOUT_OBSERVED_INCIDENT_FACT"
+    },
+    {
+      "candidate_id": "refonly_62bc2c7a",
+      "canonical_predicate_id": "process_creation:Image:endswith:\\rundll32.exe",
+      "logsource_category": "process_creation",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\rundll32.exe",
+      "observed_source_ref": null,
+      "reference_knowledge_id": "entity:attack_technique:T1003.001",
+      "provenance_class": "REFERENCE_GUIDANCE_SUPPORTED",
+      "claim_ids": [],
+      "admitted": false,
+      "rejection_reason": "REFERENCE_GUIDANCE_WITHOUT_OBSERVED_INCIDENT_FACT"
+    },
+    {
+      "candidate_id": "refonly_a471aba3",
+      "canonical_predicate_id": "process_creation:Image:endswith:\\WerFault.exe",
+      "logsource_category": "process_creation",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\WerFault.exe",
+      "observed_source_ref": null,
+      "reference_knowledge_id": "entity:attack_technique:T1003.001",
+      "provenance_class": "REFERENCE_GUIDANCE_SUPPORTED",
+      "claim_ids": [],
+      "admitted": false,
+      "rejection_reason": "REFERENCE_GUIDANCE_WITHOUT_OBSERVED_INCIDENT_FACT"
+    }
+  ],
+  "mappings": [
+    {
+      "claim_id": "CLM_01",
+      "requirement_type": "ALTERNATIVE_BRANCH",
+      "evidence_id": "obs-syn04_gen_01",
+      "candidate_ids": [
+        "obs_8cb1c5968a"
+      ],
+      "canonical_predicate_ids": [
+        "process_creation:Image:endswith:\\procdump.exe"
+      ],
+      "required_boolean_relationship": "ALTERNATIVE_MEMBER",
+      "support_classification": "EXACT_SUPPORT"
+    },
+    {
+      "claim_id": "CLM_02",
+      "requirement_type": "ALTERNATIVE_BRANCH",
+      "evidence_id": "obs-syn04_gen_02",
+      "candidate_ids": [
+        "obs_cc08caed55"
+      ],
+      "canonical_predicate_ids": [
+        "process_creation:Image:endswith:\\procdump64.exe"
+      ],
+      "required_boolean_relationship": "ALTERNATIVE_MEMBER",
+      "support_classification": "EXACT_SUPPORT"
+    },
+    {
+      "claim_id": "CLM_03",
+      "requirement_type": "ESSENTIAL_TARGET",
+      "evidence_id": "obs-syn04_gen_01",
+      "candidate_ids": [
+        "beh_90960b57caf2",
+        "beh_d9e8507276ee"
+      ],
+      "canonical_predicate_ids": [
+        "process_creation:CommandLine:contains:lsass.exe",
+        "process_creation:CommandLine:contains:LSASS.exe"
+      ],
+      "required_boolean_relationship": "GLOBAL_REQUIRED",
+      "support_classification": "EXACT_SUPPORT"
+    }
+  ],
+  "feasibility": {
+    "feasibility_status": "FULL_BEHAVIORAL_REPRESENTATION_FEASIBLE",
+    "witnesses": [
+      {
+        "branch_id": "BR_01",
+        "evidence_ids": [
+          "obs-syn04_gen_01"
+        ],
+        "candidate_ids": [
+          "beh_90960b57caf2",
+          "obs_8cb1c5968a"
+        ],
+        "global_claim_ids": [
+          "CLM_03"
+        ],
+        "branch_local_claim_ids": [],
+        "alt_member_claim_ids": [
+          "CLM_01"
+        ],
+        "satisfiable": true,
+        "satisfiability_errors": []
+      },
+      {
+        "branch_id": "BR_02",
+        "evidence_ids": [
+          "obs-syn04_gen_01",
+          "obs-syn04_gen_02"
+        ],
+        "candidate_ids": [
+          "beh_90960b57caf2",
+          "obs_cc08caed55"
+        ],
+        "global_claim_ids": [
+          "CLM_03"
+        ],
+        "branch_local_claim_ids": [],
+        "alt_member_claim_ids": [
+          "CLM_02"
+        ],
+        "satisfiable": true,
+        "satisfiability_errors": []
+      }
+    ],
+    "missing_global_claims": [],
+    "missing_alt_members": [],
+    "missing_branch_local_claims": [],
+    "unresolved_claims": [],
+    "unresolved_alt_groups": []
+  },
+  "legacy_c0_compatible": "NOT_EVALUATED",
+  "c0_v41_accepted": true,
+  "final_behavioral_status": "FULL_REPRESENTED_CLAIM_COVERAGE",
+  "yaml_reconciled": true,
+  "overall_status": "SUCCEEDED_FULL_REPRESENTED",
+  "sigma_yaml": "title: LSASS Memory Dump via ProcDump\nid: 3dbb6e27-af95-548e-8f17-948afa9fa957\nstatus: experimental\ndescription: Detect process_creation claims (3 predicates, 2 branch(es)).\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  beh_90960b57caf2:\n    CommandLine|contains: lsass.exe\n  obs_8cb1c5968a:\n    Image|endswith: \\procdump.exe\n  obs_cc08caed55:\n    Image|endswith: \\procdump64.exe\n  condition: (beh_90960b57caf2 and obs_8cb1c5968a) or (beh_90960b57caf2 and obs_cc08caed55)\nlevel: informational\n",
+  "final_spec_dict": {
+    "ticket_id": "syn_04_lsass_procdump",
+    "evidence_bundle_id": "task05a1f_syn_04_lsass_procdump",
+    "title": "LSASS Memory Dump via ProcDump",
+    "detection_objective": "Detect process_creation claims (3 predicates, 2 branch(es)).",
+    "rationale": "Verified observation-consistent branches (2).",
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows"
+    },
+    "selection_conditions": [
+      {
+        "selection_id": "beh_90960b57caf2",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "lsass.exe",
+        "evidence_ids": [
+          "obs-syn04_gen_01",
+          "entity:attack_technique:T1003.001"
+        ]
+      },
+      {
+        "selection_id": "obs_8cb1c5968a",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\procdump.exe",
+        "evidence_ids": [
+          "obs-syn04_gen_01"
+        ]
+      },
+      {
+        "selection_id": "obs_cc08caed55",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\procdump64.exe",
+        "evidence_ids": [
+          "obs-syn04_gen_02"
+        ]
+      }
+    ],
+    "condition": "(beh_90960b57caf2 and obs_8cb1c5968a) or (beh_90960b57caf2 and obs_cc08caed55)",
+    "validation_status": "VERIFIED"
+  },
+  "normalized_dnf": "process_creation|commandline|contains|lsass.exe & process_creation|image|endswith|\\procdump.exe OR process_creation|commandline|contains|lsass.exe & process_creation|image|endswith|\\procdump64.exe",
+  "c0_v41": {
+    "verifier_version": "task05_behavior_preserving_v1_2_c0_v41",
+    "c0_v41_accepted": true,
+    "violations": [],
+    "dnf_branch_count": 2,
+    "reference_corroboration_checked": false
+  },
+  "final_behavioral_verification": {
+    "final_behavioral_status": "FULL_REPRESENTED_CLAIM_COVERAGE",
+    "covered_claim_ids": [
+      "CLM_01",
+      "CLM_02",
+      "CLM_03"
+    ],
+    "missing_essential_claims": [],
+    "unresolved_essential_claims": [],
+    "omitted_v2_requirements": [],
+    "extraction_completeness_established": false
+  }
+}

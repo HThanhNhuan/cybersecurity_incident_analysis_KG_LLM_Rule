@@ -1,0 +1,213 @@
+{
+  "version": "task05_behavior_preserving_v1_2",
+  "case_id": "pub_01_otrf_bitsadmin_download",
+  "representation": {
+    "version": "task05_behavior_preserving_v1_1",
+    "logsource_category": "process_creation",
+    "claims": [
+      {
+        "claim_id": "CLM_01",
+        "source_id": "pub_01_otrf_bitsadmin_download",
+        "source_span": "bitsadmin.exe",
+        "normalized_field": "Image",
+        "authorized_evidence_id": "obs-pub01_gen_01",
+        "logsource_category": "process_creation",
+        "logsource_compatible": true,
+        "requirement_type": "ACTOR",
+        "boolean_modality": "GLOBAL_REQUIRED",
+        "alternative_group_id": null,
+        "evidence_support_status": "OBSERVED_ENTAILED"
+      },
+      {
+        "claim_id": "CLM_02",
+        "source_id": "pub_01_otrf_bitsadmin_download",
+        "source_span": "transfer",
+        "normalized_field": "CommandLine",
+        "authorized_evidence_id": "obs-pub01_gen_01",
+        "logsource_category": "process_creation",
+        "logsource_compatible": true,
+        "requirement_type": "OBSERVABLE_ACTION",
+        "boolean_modality": "GLOBAL_REQUIRED",
+        "alternative_group_id": null,
+        "evidence_support_status": "OBSERVED_ENTAILED"
+      }
+    ],
+    "alternative_groups": {},
+    "reused_v2_requirements": [
+      {
+        "requirement_id": "REQ_01",
+        "role": "ACTOR",
+        "source_text_span": "bitsadmin.exe",
+        "observed_evidence_refs": [
+          "obs-pub01_gen_01"
+        ],
+        "expected_telemetry_semantics": "process_creation:Image:endswith_or_contains:bitsadmin.exe",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Entailed by authorized observation facts.",
+        "alternative_group_id": null
+      },
+      {
+        "requirement_id": "REQ_02",
+        "role": "ACTION",
+        "source_text_span": "transfer",
+        "observed_evidence_refs": [
+          "obs-pub01_gen_01"
+        ],
+        "expected_telemetry_semantics": "process_creation:commandline:contains:transfer",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Action/behavior keyword present in ticket and entailed in authorized observation.",
+        "alternative_group_id": null
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "candidate_id": "obs_5e3db12caf",
+      "canonical_predicate_id": "process_creation:Image:endswith:\\bitsadmin.exe",
+      "logsource_category": "process_creation",
+      "field": "Image",
+      "operator": "endswith",
+      "value": "\\bitsadmin.exe",
+      "observed_source_ref": "obs-pub01_gen_01",
+      "reference_knowledge_id": null,
+      "provenance_class": "OBSERVED_SUPPORTED",
+      "claim_ids": [
+        "CLM_01"
+      ],
+      "admitted": true,
+      "rejection_reason": null
+    },
+    {
+      "candidate_id": "obs_aaa5d0d25c",
+      "canonical_predicate_id": "process_creation:CommandLine:contains:transfer",
+      "logsource_category": "process_creation",
+      "field": "CommandLine",
+      "operator": "contains",
+      "value": "transfer",
+      "observed_source_ref": "obs-pub01_gen_01",
+      "reference_knowledge_id": null,
+      "provenance_class": "OBSERVED_SUPPORTED",
+      "claim_ids": [
+        "CLM_02"
+      ],
+      "admitted": true,
+      "rejection_reason": null
+    }
+  ],
+  "mappings": [
+    {
+      "claim_id": "CLM_01",
+      "requirement_type": "ACTOR",
+      "evidence_id": "obs-pub01_gen_01",
+      "candidate_ids": [
+        "obs_5e3db12caf"
+      ],
+      "canonical_predicate_ids": [
+        "process_creation:Image:endswith:\\bitsadmin.exe"
+      ],
+      "required_boolean_relationship": "GLOBAL_REQUIRED",
+      "support_classification": "EXACT_SUPPORT"
+    },
+    {
+      "claim_id": "CLM_02",
+      "requirement_type": "OBSERVABLE_ACTION",
+      "evidence_id": "obs-pub01_gen_01",
+      "candidate_ids": [
+        "obs_aaa5d0d25c"
+      ],
+      "canonical_predicate_ids": [
+        "process_creation:CommandLine:contains:transfer"
+      ],
+      "required_boolean_relationship": "GLOBAL_REQUIRED",
+      "support_classification": "EXACT_SUPPORT"
+    }
+  ],
+  "feasibility": {
+    "feasibility_status": "FULL_BEHAVIORAL_REPRESENTATION_FEASIBLE",
+    "witnesses": [
+      {
+        "branch_id": "BR_01",
+        "evidence_ids": [
+          "obs-pub01_gen_01"
+        ],
+        "candidate_ids": [
+          "obs_5e3db12caf",
+          "obs_aaa5d0d25c"
+        ],
+        "global_claim_ids": [
+          "CLM_01",
+          "CLM_02"
+        ],
+        "branch_local_claim_ids": [],
+        "alt_member_claim_ids": [],
+        "satisfiable": true,
+        "satisfiability_errors": []
+      }
+    ],
+    "missing_global_claims": [],
+    "missing_alt_members": [],
+    "missing_branch_local_claims": [],
+    "unresolved_claims": [],
+    "unresolved_alt_groups": []
+  },
+  "legacy_c0_compatible": "NOT_EVALUATED",
+  "c0_v41_accepted": true,
+  "final_behavioral_status": "FULL_REPRESENTED_CLAIM_COVERAGE",
+  "yaml_reconciled": true,
+  "overall_status": "SUCCEEDED_FULL_REPRESENTED",
+  "sigma_yaml": "title: BITSAdmin Remote File Transfer Execution\nid: 6ae785c0-dc45-5418-8e7c-267f246857ef\nstatus: experimental\ndescription: Detect process_creation claims (2 predicates, 1 branch(es)).\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  obs_5e3db12caf:\n    Image|endswith: \\bitsadmin.exe\n  obs_aaa5d0d25c:\n    CommandLine|contains: transfer\n  condition: obs_5e3db12caf and obs_aaa5d0d25c\nlevel: informational\n",
+  "final_spec_dict": {
+    "ticket_id": "pub_01_otrf_bitsadmin_download",
+    "evidence_bundle_id": "task05a1f_pub_01_otrf_bitsadmin_download",
+    "title": "BITSAdmin Remote File Transfer Execution",
+    "detection_objective": "Detect process_creation claims (2 predicates, 1 branch(es)).",
+    "rationale": "Verified observation-consistent branches (1).",
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows"
+    },
+    "selection_conditions": [
+      {
+        "selection_id": "obs_5e3db12caf",
+        "field": "Image",
+        "operator": "endswith",
+        "value": "\\bitsadmin.exe",
+        "evidence_ids": [
+          "obs-pub01_gen_01"
+        ]
+      },
+      {
+        "selection_id": "obs_aaa5d0d25c",
+        "field": "CommandLine",
+        "operator": "contains",
+        "value": "transfer",
+        "evidence_ids": [
+          "obs-pub01_gen_01"
+        ]
+      }
+    ],
+    "condition": "obs_5e3db12caf and obs_aaa5d0d25c",
+    "validation_status": "VERIFIED"
+  },
+  "normalized_dnf": "process_creation|commandline|contains|transfer & process_creation|image|endswith|\\bitsadmin.exe",
+  "c0_v41": {
+    "verifier_version": "task05_behavior_preserving_v1_2_c0_v41",
+    "c0_v41_accepted": true,
+    "violations": [],
+    "dnf_branch_count": 1,
+    "reference_corroboration_checked": false
+  },
+  "final_behavioral_verification": {
+    "final_behavioral_status": "FULL_REPRESENTED_CLAIM_COVERAGE",
+    "covered_claim_ids": [
+      "CLM_01",
+      "CLM_02"
+    ],
+    "missing_essential_claims": [],
+    "unresolved_essential_claims": [],
+    "omitted_v2_requirements": [],
+    "extraction_completeness_established": false
+  }
+}

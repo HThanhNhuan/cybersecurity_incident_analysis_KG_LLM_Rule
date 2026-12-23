@@ -1,0 +1,2844 @@
+{
+  "case_id": "pub_05_splunk_schtasks",
+  "catalog_stats": {
+    "total_records": 26007,
+    "dedup_dropped": 7034,
+    "counts_by_kind": {
+      "analytic": 1758,
+      "attack_technique": 697,
+      "detection_strategy": 682,
+      "telemetry_source": 116,
+      "attack_procedure": 17912,
+      "cti_reference": 4842
+    }
+  },
+  "st1_v2": {
+    "st1_version": "st1_v2",
+    "ticket_id": "pub_05_splunk_schtasks",
+    "title": "Schtasks Persistence Creation Variants",
+    "description": "Observed schtasks.exe /Create configuring scheduled task persistence.",
+    "quality_status": "PASS",
+    "extraction_mode": "STRUCTURED_TELEMETRY_PRIMARY",
+    "structured_observations": [
+      {
+        "event_uid": "PUB05_GEN_01",
+        "logsource_category": "process_creation",
+        "platform": "windows",
+        "original_fields": {
+          "Image": "C:\\Windows\\System32\\schtasks.exe",
+          "CommandLine": "\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6",
+          "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+          "ParentCommandLine": "\"C:\\Windows\\system32\\cmd.exe\" "
+        },
+        "normalized_fields": {
+          "Image": "C:\\Windows\\System32\\schtasks.exe",
+          "CommandLine": "\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6",
+          "ParentImage": "C:\\Windows\\System32\\cmd.exe",
+          "ParentCommandLine": "\"C:\\Windows\\system32\\cmd.exe\""
+        },
+        "provenance": {
+          "source": "structured_telemetry",
+          "event_uid": "PUB05_GEN_01",
+          "boundary_preserved": true
+        }
+      }
+    ],
+    "text_observables": [
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Windows\\System32\\schtasks.exe",
+        "normalized_value": "C:\\Windows\\System32\\schtasks.exe"
+      },
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Users\\Public\\Weber0.js",
+        "normalized_value": "C:\\Users\\Public\\Weber0.js"
+      },
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Windows\\System32\\cmd.exe",
+        "normalized_value": "C:\\Windows\\System32\\cmd.exe"
+      },
+      {
+        "type": "command_line",
+        "raw_value": "C:\\Windows\\System32\\schtasks.exe  /Create /F /TN Disk Diag /TR explorer.exe C:\\Users\\Public\\Weber0.js /SC Minute /MO 6",
+        "normalized_value": "C:\\Windows\\System32\\schtasks.exe  /Create /F /TN Disk Diag /TR explorer.exe C:\\Users\\Public\\Weber0.js /SC Minute /MO 6"
+      },
+      {
+        "type": "executable_name",
+        "raw_value": "schtasks.exe",
+        "normalized_value": "schtasks.exe"
+      },
+      {
+        "type": "executable_name",
+        "raw_value": "explorer.exe",
+        "normalized_value": "explorer.exe"
+      }
+    ],
+    "repaired_command_lines": [
+      "C:\\Windows\\System32\\schtasks.exe  /Create /F /TN Disk Diag /TR explorer.exe C:\\Users\\Public\\Weber0.js /SC Minute /MO 6"
+    ]
+  },
+  "st2_v2_m3_only": {
+    "st2_version": "st2_v2",
+    "ticket_id": "pub_05_splunk_schtasks",
+    "exact_entity_resolutions": [
+      {
+        "association_kind": "EXACT_ENTITY_RESOLUTION",
+        "epistemic_status": "CONFIRMED_EXACT_MATCH",
+        "matched_term": "schtasks.exe",
+        "target_id": "tool:S0111",
+        "target_name": "schtasks",
+        "source_provenance": "outputs/canonical_entities.json",
+        "match_basis": "CONFIRMED_EXACT_MATCH",
+        "ambiguity_note": null
+      }
+    ],
+    "behavioral_associations": [],
+    "candidate_technique_hypotheses": [],
+    "unmatched_inputs": [
+      "explorer.exe"
+    ]
+  },
+  "query_text": "Schtasks Persistence Creation Variants Observed schtasks.exe /Create configuring scheduled task persistence. C:\\Windows\\System32\\schtasks.exe \"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6",
+  "arms": {
+    "M2": {
+      "selection_source": "DETERMINISTIC_FIXTURE_NOT_LLM",
+      "retrieval_flat_count": 10,
+      "retrieval_kg_count": 0,
+      "graph_paths": [],
+      "retrieval_results": [
+        {
+          "evidence_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "record_kind": "attack_procedure",
+          "source": "enterprise-attack.json",
+          "canonical_text": "[Lucifer](https://attack.mitre.org/software/S0532) has established persistence by creating the following scheduled task <code>schtasks /create /sc minute /mo 1 /tn QQMusic ^ /tr C:Users\\%USERPROFILE%\\Downloads\\spread.exe /F</code>.(Citation: Unit 42 Lucifer June 2020)",
+          "provenance": {
+            "source_record_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+            "source_file": "enterprise-attack.json",
+            "relationship_type": "uses",
+            "source_ref": "malware--54a73038-1937-4d71-a253-316e76d5413c",
+            "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9"
+          },
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "rank": 1,
+          "score": 0.016091,
+          "bm25_rank": 1,
+          "bm25_score": 76.0929,
+          "dense_rank": 5,
+          "dense_score": 0.6481,
+          "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        {
+          "evidence_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+          "record_kind": "attack_procedure",
+          "source": "enterprise-attack.json",
+          "canonical_text": "[POWERSTATS](https://attack.mitre.org/software/S0223) has established persistence through a scheduled task using the command <code>\u201dC:\\Windows\\system32\\schtasks.exe\u201d /Create /F /SC DAILY /ST 12:00 /TN MicrosoftEdge /TR \u201cc:\\Windows\\system32\\wscript.exe C:\\Windows\\temp\\Windows.vbe\u201d</code>.(Citation: ClearSky MuddyWater Nov 2018)",
+          "provenance": {
+            "source_record_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+            "source_file": "enterprise-attack.json",
+            "relationship_type": "uses",
+            "source_ref": "malware--e8545794-b98c-492b-a5b3-4b5a02682e37",
+            "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9"
+          },
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "rank": 2,
+          "score": 0.015799,
+          "bm25_rank": 3,
+          "bm25_score": 73.5878,
+          "dense_rank": 4,
+          "dense_score": 0.6571,
+          "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        {
+          "evidence_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+          "record_kind": "attack_procedure",
+          "source": "enterprise-attack.json",
+          "canonical_text": "[PUBLOAD](https://attack.mitre.org/software/S1228) has created scheduled tasks to maintain persistence with the command `schtasks.exe /F /Create /TN Microsoft_Licensing /sc minute /MO 1 /TR C:\\\\Users\\\\Public\\\\Libraries\\...`(Citation: Cisco Talos MUSTANG PANDA PLUGX PUBLOAD MAY 2022)(Citation: Lab52 MUSTANG PANDA PUBLOAD MAY 2023)(Citation: 2022 November_TrendMicro_Earth Preta_Toneshell_Pubload)",
+          "provenance": {
+            "source_record_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+            "source_file": "enterprise-attack.json",
+            "relationship_type": "uses",
+            "source_ref": "malware--3824852d-1957-4712-9da0-38143723c060",
+            "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9"
+          },
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "rank": 3,
+          "score": 0.015531,
+          "bm25_rank": 5,
+          "bm25_score": 63.7145,
+          "dense_rank": 3,
+          "dense_score": 0.663,
+          "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        {
+          "evidence_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+          "record_kind": "attack_procedure",
+          "source": "enterprise-attack.json",
+          "canonical_text": "[yty](https://attack.mitre.org/software/S0248) establishes persistence by creating a scheduled task with the command <code>SchTasks /Create /SC DAILY /TN BigData /TR \u201c + path_file + \u201c/ST 09:30\u201c</code>.(Citation: ASERT Donot March 2018)",
+          "provenance": {
+            "source_record_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+            "source_file": "enterprise-attack.json",
+            "relationship_type": "uses",
+            "source_ref": "malware--0817aaf2-afea-4c32-9285-4dcd1df5bf14",
+            "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9"
+          },
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "rank": 4,
+          "score": 0.015524,
+          "bm25_rank": 6,
+          "bm25_score": 56.1705,
+          "dense_rank": 1,
+          "dense_score": 0.7188,
+          "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        {
+          "evidence_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+          "record_kind": "attack_procedure",
+          "source": "enterprise-attack.json",
+          "canonical_text": "[Tomiris](https://attack.mitre.org/software/S0671) has used `SCHTASKS /CREATE /SC DAILY /TN StartDVL /TR \"[path to self]\" /ST 10:00` to establish persistence.(Citation: Kaspersky Tomiris Sep 2021)",
+          "provenance": {
+            "source_record_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+            "source_file": "enterprise-attack.json",
+            "relationship_type": "uses",
+            "source_ref": "malware--327b3a25-9e60-4431-b3b6-93b9c64eacbc",
+            "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9"
+          },
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "rank": 5,
+          "score": 0.014772,
+          "bm25_rank": 8,
+          "bm25_score": 52.1636,
+          "dense_rank": 7,
+          "dense_score": 0.6314,
+          "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        {
+          "evidence_id": "relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01",
+          "record_kind": "attack_procedure",
+          "source": "enterprise-attack.json",
+          "canonical_text": "[Rancor](https://attack.mitre.org/groups/G0075) launched a scheduled task to gain persistence using the <code>schtasks /create /sc</code> command.(Citation: Rancor Unit42 June 2018)",
+          "provenance": {
+            "source_record_id": "relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01",
+            "source_file": "enterprise-attack.json",
+            "relationship_type": "uses",
+            "source_ref": "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142",
+            "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9"
+          },
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "rank": 6,
+          "score": 0.014561,
+          "bm25_rank": 12,
+          "bm25_score": 47.2579,
+          "dense_rank": 2,
+          "dense_score": 0.6764,
+          "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        {
+          "evidence_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+          "record_kind": "attack_procedure",
+          "source": "enterprise-attack.json",
+          "canonical_text": "[Earth Lusca](https://attack.mitre.org/groups/G1006) used the command <code>schtasks /Create /SC ONLOgon /TN WindowsUpdateCheck /TR \u201c[file path]\u201d /ru system</code> for persistence.(Citation: TrendMicro EarthLusca 2022)",
+          "provenance": {
+            "source_record_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+            "source_file": "enterprise-attack.json",
+            "relationship_type": "uses",
+            "source_ref": "intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034",
+            "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9"
+          },
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "rank": 7,
+          "score": 0.014348,
+          "bm25_rank": 10,
+          "bm25_score": 51.2863,
+          "dense_rank": 9,
+          "dense_score": 0.6161,
+          "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        {
+          "evidence_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+          "record_kind": "attack_procedure",
+          "source": "enterprise-attack.json",
+          "canonical_text": "During [Frankenstein](https://attack.mitre.org/campaigns/C0001), the threat actors established persistence through a scheduled task using the command: `/Create /F /SC DAILY /ST 09:00 /TN WinUpdate /TR`, named \"WinUpdate\" (Citation: Talos Frankenstein June 2019)",
+          "provenance": {
+            "source_record_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+            "source_file": "enterprise-attack.json",
+            "relationship_type": "uses",
+            "source_ref": "campaign--26d9ebae-de59-427f-ae9a-349456bae4b1",
+            "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9"
+          },
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "rank": 8,
+          "score": 0.014245,
+          "bm25_rank": 7,
+          "bm25_score": 56.0276,
+          "dense_rank": 19,
+          "dense_score": 0.5626,
+          "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        {
+          "evidence_id": "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+          "record_kind": "attack_procedure",
+          "source": "enterprise-attack.json",
+          "canonical_text": "[CLAIMLOADER](https://attack.mitre.org/software/S1236) has created scheduled tasks that execute the loader every five(5) minutes using `schtasks /F /Create /TN \\\"<fake_software_name>\\\" /SC minute /MO 5 /TR\n\\\"C:\\\\ProgramData\\\\<path_to_exe> <hardcoded_argument>\\`.(Citation: 2025_IBM_PUBLOAD_TONESHELL_HIUPAN_CLAIMLOADER_MUSTANG PANDA)",
+          "provenance": {
+            "source_record_id": "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+            "source_file": "enterprise-attack.json",
+            "relationship_type": "uses",
+            "source_ref": "malware--47e4b55a-7803-4bf5-822c-906a1ecbdd6e",
+            "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9"
+          },
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "rank": 9,
+          "score": 0.013999,
+          "bm25_rank": 4,
+          "bm25_score": 65.0597,
+          "dense_rank": 38,
+          "dense_score": 0.5225,
+          "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        {
+          "evidence_id": "relationship--3f03658e-6396-4777-adc1-4612abc54739",
+          "record_kind": "attack_procedure",
+          "source": "enterprise-attack.json",
+          "canonical_text": "[Tarrask](https://attack.mitre.org/software/S1011) may abuse the Windows schtasks command-line tool to create \"hidden\" scheduled tasks.(Citation: Tarrask scheduled task)",
+          "provenance": {
+            "source_record_id": "relationship--3f03658e-6396-4777-adc1-4612abc54739",
+            "source_file": "enterprise-attack.json",
+            "relationship_type": "uses",
+            "source_ref": "malware--988976ff-beeb-4fb5-b07d-ca7437ea66e8",
+            "target_ref": "attack-pattern--d1fcf083-a721-4223-aedf-bf8960798d62"
+          },
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "rank": 10,
+          "score": 0.013745,
+          "bm25_rank": 15,
+          "bm25_score": 21.4391,
+          "dense_rank": 8,
+          "dense_score": 0.6264,
+          "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+        }
+      ],
+      "fusion_summary": {
+        "observed_facts": 1,
+        "retained_reference_guidance": 10,
+        "excluded_duplicates": 0
+      },
+      "gsel_v2_candidates": [
+        {
+          "candidate_id": "beh_e95b9789e8d8",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\schtasks.exe",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "Image = \"C:\\Windows\\System32\\schtasks.exe\"",
+          "reference_knowledge_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Executable suffix '\\schtasks.exe' is entailed by observed 'obs-pub05_gen_01' and corroborated by reference 'relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_COMMAND_OR_TARGET_PREDICATE"
+          ],
+          "scope_and_limitations": "Matches executable basename regardless of directory path; insufficient alone without behavioral/target predicate."
+        },
+        {
+          "candidate_id": "beh_80247adceb52",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/create",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/create' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--5d972f64-4c81-43ce-ba08-2c791bd78287' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_c76b3de9da49",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/sc",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/sc' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--5d972f64-4c81-43ce-ba08-2c791bd78287' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_33b9d00c35b6",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/mo",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/mo' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--5d972f64-4c81-43ce-ba08-2c791bd78287' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_611de9e9d3bb",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/tn",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/tn' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--5d972f64-4c81-43ce-ba08-2c791bd78287' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_7fd2a3dc61b9",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/tr",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/tr' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--5d972f64-4c81-43ce-ba08-2c791bd78287' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_720871f0240d",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/Create",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/Create' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_289db4310c3a",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/SC",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/SC' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_80b8a117d1dd",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TN",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TN' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_0f411ae0c1eb",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TR",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TR' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_a320752d2c56",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/Create",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/Create' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_844133c31d6d",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TN",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TN' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_ab8175d7a87a",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/sc",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/sc' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_f0b10db3eb4c",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/MO",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/MO' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_ba50152aaee9",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TR",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TR' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_897aa22311f9",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/Create",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/Create' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_2f72fdd279c6",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/SC",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/SC' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_a1a1e8ea3088",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TN",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TN' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_a9e39b3990a9",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TR",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TR' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_da47f42e2254",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/CREATE",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/CREATE' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_e1e84203f4c1",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/SC",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/SC' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_2a9c9f9e8c2d",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TN",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TN' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_2dc1b149e980",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TR",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TR' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_d8495a3bc78d",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/create",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/create' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_0a1f19bf148d",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/sc",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/sc' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_82cd4bd3b398",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/Create",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/Create' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--71d82a00-e876-4455-8798-a57ea3ae3d00' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_5527c83329c2",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/SC",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/SC' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--71d82a00-e876-4455-8798-a57ea3ae3d00' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_d4faa89e3e22",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TN",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TN' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--71d82a00-e876-4455-8798-a57ea3ae3d00' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_d00a2deeeeb1",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TR",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TR' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--71d82a00-e876-4455-8798-a57ea3ae3d00' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_16835b0474dc",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/Create",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/Create' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_108c6ca13aaf",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/SC",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/SC' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_97334358e851",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TN",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TN' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_406953deb10f",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TR",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TR' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_95ec11558b83",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/Create",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/Create' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_7a8652d3f11d",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TN",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TN' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_e4412e76a6f9",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/SC",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/SC' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_aee9f3beffcb",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/MO",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/MO' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_ab89227da422",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TR",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TR' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        }
+      ],
+      "gsel_v2_rejected": [
+        {
+          "field": "CommandLine",
+          "value": "spread.exe",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "/code",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "/ST",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "wscript.exe",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "/code",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "/ST",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "/code",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "/ST",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "/code",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "/ru",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "/code",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "/ST",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "-line",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--3f03658e-6396-4777-adc1-4612abc54739",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "ParentImage",
+          "value": "/create",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "ParentImage",
+          "value": "/sc",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        }
+      ],
+      "selected_candidate_ids": [
+        "beh_e95b9789e8d8",
+        "beh_80247adceb52"
+      ],
+      "materialization": {
+        "status": "MATERIALIZED",
+        "errors": [],
+        "spec_dict": {
+          "ticket_id": "pub_05_splunk_schtasks",
+          "evidence_bundle_id": "pub05-gate-pub_05_splunk_schtasks",
+          "title": "PUB05 M2 Behavioral Schtasks Detection",
+          "detection_objective": "Observed schtasks.exe /Create configuring scheduled task persistence.",
+          "log_source": {
+            "category": "process_creation",
+            "product": "windows"
+          },
+          "required_fields": [
+            "CommandLine",
+            "Image"
+          ],
+          "selection_conditions": [
+            {
+              "selection_id": "beh_e95b9789e8d8",
+              "field": "Image",
+              "operator": "endswith",
+              "value": "\\schtasks.exe",
+              "evidence_ids": [
+                "obs-pub05_gen_01",
+                "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+              ]
+            },
+            {
+              "selection_id": "beh_80247adceb52",
+              "field": "CommandLine",
+              "operator": "contains",
+              "value": "/create",
+              "evidence_ids": [
+                "obs-pub05_gen_01",
+                "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287"
+              ]
+            }
+          ],
+          "condition": "beh_e95b9789e8d8 and beh_80247adceb52",
+          "evidence_ids": [
+            "obs-pub05_gen_01",
+            "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+            "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+          ],
+          "validated_confidence": 0.0,
+          "attack_techniques": [],
+          "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+          "limitations": [
+            "Requires researcher review and held-out validation."
+          ]
+        }
+      },
+      "c0_v2": {
+        "c0_version": "c0_v2_hardened",
+        "atomic_support": true,
+        "branch_support": true,
+        "incident_applicable": true,
+        "c0_accepted": true,
+        "c0_status": "SUPPORTED",
+        "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+        "human_confirmation_required": false,
+        "c0_violations": [],
+        "branch_traces": [
+          {
+            "branch_index": 0,
+            "observed_ref": "obs-pub05_gen_01",
+            "selections": [
+              "beh_e95b9789e8d8",
+              "beh_80247adceb52"
+            ],
+            "supported": true
+          }
+        ]
+      },
+      "detection_spec_validator": {
+        "validation_status": "VERIFIED",
+        "validated_confidence": 1.0,
+        "validation_messages": [],
+        "field_decisions": [
+          {
+            "field": "CommandLine",
+            "component_type": "required_field",
+            "condition_id": null,
+            "operator": null,
+            "value": null,
+            "log_source": "process_creation",
+            "decision": "ACCEPTED",
+            "reason": "Grounded in authoritative detection context required_fields",
+            "evidence_ids": [
+              "obs-pub05_gen_01",
+              "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+              "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+            ]
+          },
+          {
+            "field": "Image",
+            "component_type": "required_field",
+            "condition_id": null,
+            "operator": null,
+            "value": null,
+            "log_source": "process_creation",
+            "decision": "ACCEPTED",
+            "reason": "Grounded in authoritative detection context required_fields",
+            "evidence_ids": [
+              "obs-pub05_gen_01",
+              "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+              "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+            ]
+          },
+          {
+            "field": "Image",
+            "component_type": "selection_condition",
+            "condition_id": "beh_e95b9789e8d8",
+            "operator": "endswith",
+            "value": "\\schtasks.exe",
+            "log_source": "process_creation",
+            "decision": "ACCEPTED",
+            "reason": "Field 'Image' validated against schema and supported by evidence ['obs-pub05_gen_01', 'relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f']",
+            "evidence_ids": [
+              "obs-pub05_gen_01",
+              "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+            ],
+            "grounding_status": "SUPPORTED",
+            "grounding_reason": "Supported by cited evidence ['obs-pub05_gen_01', 'relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f'] and mapped to schema field 'Image'.",
+            "source_records": [
+              {
+                "evidence_id": "obs-pub05_gen_01",
+                "source": "structured_telemetry",
+                "evidence_type": "observation",
+                "candidate_origin": "OBSERVED",
+                "normalized_value": "\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6",
+                "supporting_excerpt": "logsource=process_creation fields=['Image', 'CommandLine', 'ParentImage', 'ParentCommandLine']"
+              },
+              {
+                "evidence_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+                "source": "shared_catalog_v2",
+                "evidence_type": "attack_procedure",
+                "candidate_origin": "FLAT",
+                "normalized_value": "[POWERSTATS](https://attack.mitre.org/software/S0223) has established persistence through a scheduled task using the command <code>\u201dC:\\Windows\\system32\\schtasks.exe\u201d /Create /F /SC DAILY /ST 12:00 /TN MicrosoftEdge /TR \u201cc:\\Windows\\system32\\wscript.exe C:\\Windows\\temp\\Windows.vbe\u201d</code>.(Citation: ClearSky MuddyWater Nov 2018)",
+                "supporting_excerpt": "origin=FLAT_SHARED_BM25_DENSE_RRF"
+              }
+            ],
+            "telemetry_field_mapping": {
+              "field": "Image",
+              "log_source": "process_creation",
+              "in_authoritative_schema": true
+            },
+            "per_evidence_support": {
+              "obs-pub05_gen_01": {
+                "evidence_support_status": "SUPPORTS_CLAIM",
+                "reason": "Evidence 'obs-pub05_gen_01' content supports predicate 'Image endswith \\schtasks.exe'."
+              },
+              "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f": {
+                "evidence_support_status": "SUPPORTS_CLAIM",
+                "reason": "Evidence 'relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f' content supports predicate 'Image endswith \\schtasks.exe'."
+              }
+            }
+          },
+          {
+            "field": "CommandLine",
+            "component_type": "selection_condition",
+            "condition_id": "beh_80247adceb52",
+            "operator": "contains",
+            "value": "/create",
+            "log_source": "process_creation",
+            "decision": "ACCEPTED",
+            "reason": "Field 'CommandLine' validated against schema and supported by evidence ['obs-pub05_gen_01', 'relationship--5d972f64-4c81-43ce-ba08-2c791bd78287']",
+            "evidence_ids": [
+              "obs-pub05_gen_01",
+              "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287"
+            ],
+            "grounding_status": "SUPPORTED",
+            "grounding_reason": "Supported by cited evidence ['obs-pub05_gen_01', 'relationship--5d972f64-4c81-43ce-ba08-2c791bd78287'] and mapped to schema field 'CommandLine'.",
+            "source_records": [
+              {
+                "evidence_id": "obs-pub05_gen_01",
+                "source": "structured_telemetry",
+                "evidence_type": "observation",
+                "candidate_origin": "OBSERVED",
+                "normalized_value": "\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6",
+                "supporting_excerpt": "logsource=process_creation fields=['Image', 'CommandLine', 'ParentImage', 'ParentCommandLine']"
+              },
+              {
+                "evidence_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+                "source": "shared_catalog_v2",
+                "evidence_type": "attack_procedure",
+                "candidate_origin": "FLAT",
+                "normalized_value": "[Lucifer](https://attack.mitre.org/software/S0532) has established persistence by creating the following scheduled task <code>schtasks /create /sc minute /mo 1 /tn QQMusic ^ /tr C:Users\\%USERPROFILE%\\Downloads\\spread.exe /F</code>.(Citation: Unit 42 Lucifer June 2020)",
+                "supporting_excerpt": "origin=FLAT_SHARED_BM25_DENSE_RRF"
+              }
+            ],
+            "telemetry_field_mapping": {
+              "field": "CommandLine",
+              "log_source": "process_creation",
+              "in_authoritative_schema": true
+            },
+            "per_evidence_support": {
+              "obs-pub05_gen_01": {
+                "evidence_support_status": "SUPPORTS_CLAIM",
+                "reason": "Evidence 'obs-pub05_gen_01' content supports predicate 'CommandLine contains /create'."
+              },
+              "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287": {
+                "evidence_support_status": "SUPPORTS_CLAIM",
+                "reason": "Evidence 'relationship--5d972f64-4c81-43ce-ba08-2c791bd78287' content supports predicate 'CommandLine contains /create'."
+              }
+            }
+          }
+        ]
+      },
+      "sigma_compiler": {
+        "status": "COMPILED",
+        "rule": {
+          "title": "PUB05 M2 Behavioral Schtasks Detection",
+          "id": "79a3aa2b-5b8a-5e95-8d48-ba9a356e1711",
+          "status": "experimental",
+          "description": "Observed schtasks.exe /Create configuring scheduled task persistence.",
+          "references": [],
+          "author": "CTI-Detection-Engineering-Pipeline",
+          "date": null,
+          "tags": [],
+          "logsource": {
+            "category": "process_creation",
+            "product": "windows",
+            "service": null,
+            "definition": null
+          },
+          "detection": {
+            "selections": {
+              "beh_e95b9789e8d8": {
+                "Image|endswith": "\\schtasks.exe"
+              },
+              "beh_80247adceb52": {
+                "CommandLine|contains": "/create"
+              }
+            },
+            "condition": "beh_e95b9789e8d8 and beh_80247adceb52"
+          },
+          "falsepositives": null,
+          "level": "informational"
+        },
+        "yaml_rule": "title: PUB05 M2 Behavioral Schtasks Detection\nid: 79a3aa2b-5b8a-5e95-8d48-ba9a356e1711\nstatus: experimental\ndescription: Observed schtasks.exe /Create configuring scheduled task persistence.\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  beh_80247adceb52:\n    CommandLine|contains: /create\n  beh_e95b9789e8d8:\n    Image|endswith: \\schtasks.exe\n  condition: beh_e95b9789e8d8 and beh_80247adceb52\nlevel: informational\n",
+        "manifest": {
+          "rule_id": "79a3aa2b-5b8a-5e95-8d48-ba9a356e1711",
+          "ticket_id": "pub_05_splunk_schtasks",
+          "evidence_bundle_id": "pub05-gate-pub_05_splunk_schtasks",
+          "spec_hash": "061cbabe4b0f7c92a99303ca6eedc6e93aa93cb0b0729c003eb833730dcd21ed",
+          "predicate_mappings": [
+            {
+              "sigma_selection_id": "beh_e95b9789e8d8",
+              "field": "Image",
+              "modifier": "endswith",
+              "value": "\\schtasks.exe",
+              "specification_path": "selection_conditions[0]",
+              "evidence_ids": [
+                "obs-pub05_gen_01",
+                "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+              ],
+              "rationale": null,
+              "spec_field": "Image",
+              "sigma_field": "Image",
+              "spec_operator": "endswith",
+              "sigma_modifier": "endswith",
+              "spec_value": "\\schtasks.exe",
+              "sigma_value": "\\schtasks.exe"
+            },
+            {
+              "sigma_selection_id": "beh_80247adceb52",
+              "field": "CommandLine",
+              "modifier": "contains",
+              "value": "/create",
+              "specification_path": "selection_conditions[1]",
+              "evidence_ids": [
+                "obs-pub05_gen_01",
+                "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287"
+              ],
+              "rationale": null,
+              "spec_field": "CommandLine",
+              "sigma_field": "CommandLine",
+              "spec_operator": "contains",
+              "sigma_modifier": "contains",
+              "spec_value": "/create",
+              "sigma_value": "/create"
+            }
+          ],
+          "attack_tag_mappings": {},
+          "logsource_mapping": {
+            "category": "process_creation",
+            "product": "windows"
+          },
+          "limitations": [
+            "Requires researcher review and held-out validation."
+          ],
+          "diagnostic_preview": false,
+          "compiled_at": null,
+          "yaml_hash": "56f0ff885d6520d70f502f58f1f0fc4dab0501697977ebe90c0bed388c8ee4f9",
+          "spec_sha256": "061cbabe4b0f7c92a99303ca6eedc6e93aa93cb0b0729c003eb833730dcd21ed",
+          "yaml_sha256": "56f0ff885d6520d70f502f58f1f0fc4dab0501697977ebe90c0bed388c8ee4f9",
+          "condition_mapping": {
+            "spec_condition": "beh_e95b9789e8d8 and beh_80247adceb52",
+            "sigma_condition": "beh_e95b9789e8d8 and beh_80247adceb52"
+          },
+          "compiler_version": "v1.0.0-deterministic"
+        },
+        "issues": [],
+        "spec_hash": "061cbabe4b0f7c92a99303ca6eedc6e93aa93cb0b0729c003eb833730dcd21ed",
+        "rule_hash": "56f0ff885d6520d70f502f58f1f0fc4dab0501697977ebe90c0bed388c8ee4f9"
+      },
+      "pysigma": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      "diagnostic_replay": {
+        "confusion_matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 2,
+          "fn": 0
+        },
+        "per_event": [
+          {
+            "event_id": "PUB05_EVAL_01",
+            "status": "MATCH",
+            "reason": "CONDITION_EVALUATED",
+            "missing_fields": [],
+            "matched_selections": [
+              "beh_e95b9789e8d8",
+              "beh_80247adceb52"
+            ],
+            "ground_truth_label": "ATTACK"
+          },
+          {
+            "event_id": "PUB05_EVAL_02",
+            "status": "NO_MATCH",
+            "reason": "CONDITION_EVALUATED",
+            "missing_fields": [],
+            "matched_selections": [],
+            "ground_truth_label": "BENIGN"
+          },
+          {
+            "event_id": "PUB05_EVAL_03",
+            "status": "NO_MATCH",
+            "reason": "CONDITION_EVALUATED",
+            "missing_fields": [],
+            "matched_selections": [],
+            "ground_truth_label": "BENIGN"
+          }
+        ]
+      }
+    },
+    "M3": {
+      "selection_source": "DETERMINISTIC_FIXTURE_NOT_LLM",
+      "retrieval_flat_count": 10,
+      "retrieval_kg_count": 0,
+      "graph_paths": [],
+      "retrieval_results": [
+        {
+          "evidence_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "record_kind": "attack_procedure",
+          "source": "enterprise-attack.json",
+          "canonical_text": "[Lucifer](https://attack.mitre.org/software/S0532) has established persistence by creating the following scheduled task <code>schtasks /create /sc minute /mo 1 /tn QQMusic ^ /tr C:Users\\%USERPROFILE%\\Downloads\\spread.exe /F</code>.(Citation: Unit 42 Lucifer June 2020)",
+          "provenance": {
+            "source_record_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+            "source_file": "enterprise-attack.json",
+            "relationship_type": "uses",
+            "source_ref": "malware--54a73038-1937-4d71-a253-316e76d5413c",
+            "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9"
+          },
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "rank": 1,
+          "score": 0.016091,
+          "bm25_rank": 1,
+          "bm25_score": 76.0929,
+          "dense_rank": 5,
+          "dense_score": 0.6481,
+          "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        {
+          "evidence_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+          "record_kind": "attack_procedure",
+          "source": "enterprise-attack.json",
+          "canonical_text": "[POWERSTATS](https://attack.mitre.org/software/S0223) has established persistence through a scheduled task using the command <code>\u201dC:\\Windows\\system32\\schtasks.exe\u201d /Create /F /SC DAILY /ST 12:00 /TN MicrosoftEdge /TR \u201cc:\\Windows\\system32\\wscript.exe C:\\Windows\\temp\\Windows.vbe\u201d</code>.(Citation: ClearSky MuddyWater Nov 2018)",
+          "provenance": {
+            "source_record_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+            "source_file": "enterprise-attack.json",
+            "relationship_type": "uses",
+            "source_ref": "malware--e8545794-b98c-492b-a5b3-4b5a02682e37",
+            "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9"
+          },
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "rank": 2,
+          "score": 0.015799,
+          "bm25_rank": 3,
+          "bm25_score": 73.5878,
+          "dense_rank": 4,
+          "dense_score": 0.6571,
+          "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        {
+          "evidence_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+          "record_kind": "attack_procedure",
+          "source": "enterprise-attack.json",
+          "canonical_text": "[PUBLOAD](https://attack.mitre.org/software/S1228) has created scheduled tasks to maintain persistence with the command `schtasks.exe /F /Create /TN Microsoft_Licensing /sc minute /MO 1 /TR C:\\\\Users\\\\Public\\\\Libraries\\...`(Citation: Cisco Talos MUSTANG PANDA PLUGX PUBLOAD MAY 2022)(Citation: Lab52 MUSTANG PANDA PUBLOAD MAY 2023)(Citation: 2022 November_TrendMicro_Earth Preta_Toneshell_Pubload)",
+          "provenance": {
+            "source_record_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+            "source_file": "enterprise-attack.json",
+            "relationship_type": "uses",
+            "source_ref": "malware--3824852d-1957-4712-9da0-38143723c060",
+            "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9"
+          },
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "rank": 3,
+          "score": 0.015531,
+          "bm25_rank": 5,
+          "bm25_score": 63.7145,
+          "dense_rank": 3,
+          "dense_score": 0.663,
+          "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        {
+          "evidence_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+          "record_kind": "attack_procedure",
+          "source": "enterprise-attack.json",
+          "canonical_text": "[yty](https://attack.mitre.org/software/S0248) establishes persistence by creating a scheduled task with the command <code>SchTasks /Create /SC DAILY /TN BigData /TR \u201c + path_file + \u201c/ST 09:30\u201c</code>.(Citation: ASERT Donot March 2018)",
+          "provenance": {
+            "source_record_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+            "source_file": "enterprise-attack.json",
+            "relationship_type": "uses",
+            "source_ref": "malware--0817aaf2-afea-4c32-9285-4dcd1df5bf14",
+            "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9"
+          },
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "rank": 4,
+          "score": 0.015524,
+          "bm25_rank": 6,
+          "bm25_score": 56.1705,
+          "dense_rank": 1,
+          "dense_score": 0.7188,
+          "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        {
+          "evidence_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+          "record_kind": "attack_procedure",
+          "source": "enterprise-attack.json",
+          "canonical_text": "[Tomiris](https://attack.mitre.org/software/S0671) has used `SCHTASKS /CREATE /SC DAILY /TN StartDVL /TR \"[path to self]\" /ST 10:00` to establish persistence.(Citation: Kaspersky Tomiris Sep 2021)",
+          "provenance": {
+            "source_record_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+            "source_file": "enterprise-attack.json",
+            "relationship_type": "uses",
+            "source_ref": "malware--327b3a25-9e60-4431-b3b6-93b9c64eacbc",
+            "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9"
+          },
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "rank": 5,
+          "score": 0.014772,
+          "bm25_rank": 8,
+          "bm25_score": 52.1636,
+          "dense_rank": 7,
+          "dense_score": 0.6314,
+          "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        {
+          "evidence_id": "relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01",
+          "record_kind": "attack_procedure",
+          "source": "enterprise-attack.json",
+          "canonical_text": "[Rancor](https://attack.mitre.org/groups/G0075) launched a scheduled task to gain persistence using the <code>schtasks /create /sc</code> command.(Citation: Rancor Unit42 June 2018)",
+          "provenance": {
+            "source_record_id": "relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01",
+            "source_file": "enterprise-attack.json",
+            "relationship_type": "uses",
+            "source_ref": "intrusion-set--f40eb8ce-2a74-4e56-89a1-227021410142",
+            "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9"
+          },
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "rank": 6,
+          "score": 0.014561,
+          "bm25_rank": 12,
+          "bm25_score": 47.2579,
+          "dense_rank": 2,
+          "dense_score": 0.6764,
+          "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        {
+          "evidence_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+          "record_kind": "attack_procedure",
+          "source": "enterprise-attack.json",
+          "canonical_text": "[Earth Lusca](https://attack.mitre.org/groups/G1006) used the command <code>schtasks /Create /SC ONLOgon /TN WindowsUpdateCheck /TR \u201c[file path]\u201d /ru system</code> for persistence.(Citation: TrendMicro EarthLusca 2022)",
+          "provenance": {
+            "source_record_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+            "source_file": "enterprise-attack.json",
+            "relationship_type": "uses",
+            "source_ref": "intrusion-set--cc613a49-9bfa-4e22-98d1-15ffbb03f034",
+            "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9"
+          },
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "rank": 7,
+          "score": 0.014348,
+          "bm25_rank": 10,
+          "bm25_score": 51.2863,
+          "dense_rank": 9,
+          "dense_score": 0.6161,
+          "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        {
+          "evidence_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+          "record_kind": "attack_procedure",
+          "source": "enterprise-attack.json",
+          "canonical_text": "During [Frankenstein](https://attack.mitre.org/campaigns/C0001), the threat actors established persistence through a scheduled task using the command: `/Create /F /SC DAILY /ST 09:00 /TN WinUpdate /TR`, named \"WinUpdate\" (Citation: Talos Frankenstein June 2019)",
+          "provenance": {
+            "source_record_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+            "source_file": "enterprise-attack.json",
+            "relationship_type": "uses",
+            "source_ref": "campaign--26d9ebae-de59-427f-ae9a-349456bae4b1",
+            "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9"
+          },
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "rank": 8,
+          "score": 0.014245,
+          "bm25_rank": 7,
+          "bm25_score": 56.0276,
+          "dense_rank": 19,
+          "dense_score": 0.5626,
+          "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        {
+          "evidence_id": "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+          "record_kind": "attack_procedure",
+          "source": "enterprise-attack.json",
+          "canonical_text": "[CLAIMLOADER](https://attack.mitre.org/software/S1236) has created scheduled tasks that execute the loader every five(5) minutes using `schtasks /F /Create /TN \\\"<fake_software_name>\\\" /SC minute /MO 5 /TR\n\\\"C:\\\\ProgramData\\\\<path_to_exe> <hardcoded_argument>\\`.(Citation: 2025_IBM_PUBLOAD_TONESHELL_HIUPAN_CLAIMLOADER_MUSTANG PANDA)",
+          "provenance": {
+            "source_record_id": "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+            "source_file": "enterprise-attack.json",
+            "relationship_type": "uses",
+            "source_ref": "malware--47e4b55a-7803-4bf5-822c-906a1ecbdd6e",
+            "target_ref": "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9"
+          },
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "rank": 9,
+          "score": 0.013999,
+          "bm25_rank": 4,
+          "bm25_score": 65.0597,
+          "dense_rank": 38,
+          "dense_score": 0.5225,
+          "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        {
+          "evidence_id": "relationship--3f03658e-6396-4777-adc1-4612abc54739",
+          "record_kind": "attack_procedure",
+          "source": "enterprise-attack.json",
+          "canonical_text": "[Tarrask](https://attack.mitre.org/software/S1011) may abuse the Windows schtasks command-line tool to create \"hidden\" scheduled tasks.(Citation: Tarrask scheduled task)",
+          "provenance": {
+            "source_record_id": "relationship--3f03658e-6396-4777-adc1-4612abc54739",
+            "source_file": "enterprise-attack.json",
+            "relationship_type": "uses",
+            "source_ref": "malware--988976ff-beeb-4fb5-b07d-ca7437ea66e8",
+            "target_ref": "attack-pattern--d1fcf083-a721-4223-aedf-bf8960798d62"
+          },
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "rank": 10,
+          "score": 0.013745,
+          "bm25_rank": 15,
+          "bm25_score": 21.4391,
+          "dense_rank": 8,
+          "dense_score": 0.6264,
+          "dense_encoder": "sentence-transformers/all-MiniLM-L6-v2"
+        }
+      ],
+      "fusion_summary": {
+        "observed_facts": 1,
+        "retained_reference_guidance": 10,
+        "excluded_duplicates": 0
+      },
+      "gsel_v2_candidates": [
+        {
+          "candidate_id": "beh_e95b9789e8d8",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\schtasks.exe",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "Image = \"C:\\Windows\\System32\\schtasks.exe\"",
+          "reference_knowledge_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Executable suffix '\\schtasks.exe' is entailed by observed 'obs-pub05_gen_01' and corroborated by reference 'relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_COMMAND_OR_TARGET_PREDICATE"
+          ],
+          "scope_and_limitations": "Matches executable basename regardless of directory path; insufficient alone without behavioral/target predicate."
+        },
+        {
+          "candidate_id": "beh_80247adceb52",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/create",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/create' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--5d972f64-4c81-43ce-ba08-2c791bd78287' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_c76b3de9da49",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/sc",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/sc' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--5d972f64-4c81-43ce-ba08-2c791bd78287' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_33b9d00c35b6",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/mo",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/mo' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--5d972f64-4c81-43ce-ba08-2c791bd78287' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_611de9e9d3bb",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/tn",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/tn' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--5d972f64-4c81-43ce-ba08-2c791bd78287' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_7fd2a3dc61b9",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/tr",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/tr' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--5d972f64-4c81-43ce-ba08-2c791bd78287' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_720871f0240d",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/Create",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/Create' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_289db4310c3a",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/SC",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/SC' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_80b8a117d1dd",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TN",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TN' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_0f411ae0c1eb",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TR",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TR' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_a320752d2c56",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/Create",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/Create' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_844133c31d6d",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TN",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TN' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_ab8175d7a87a",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/sc",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/sc' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_f0b10db3eb4c",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/MO",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/MO' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_ba50152aaee9",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TR",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TR' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--4cb2ba08-aebd-47f2-b1ea-9e28a2f64f77' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_897aa22311f9",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/Create",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/Create' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_2f72fdd279c6",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/SC",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/SC' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_a1a1e8ea3088",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TN",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TN' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_a9e39b3990a9",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TR",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TR' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_da47f42e2254",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/CREATE",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/CREATE' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_e1e84203f4c1",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/SC",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/SC' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_2a9c9f9e8c2d",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TN",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TN' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_2dc1b149e980",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TR",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TR' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_d8495a3bc78d",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/create",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/create' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_0a1f19bf148d",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/sc",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/sc' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_82cd4bd3b398",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/Create",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/Create' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--71d82a00-e876-4455-8798-a57ea3ae3d00' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_5527c83329c2",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/SC",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/SC' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--71d82a00-e876-4455-8798-a57ea3ae3d00' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_d4faa89e3e22",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TN",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TN' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--71d82a00-e876-4455-8798-a57ea3ae3d00' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_d00a2deeeeb1",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TR",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TR' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--71d82a00-e876-4455-8798-a57ea3ae3d00' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_16835b0474dc",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/Create",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/Create' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_108c6ca13aaf",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/SC",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/SC' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_97334358e851",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TN",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TN' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_406953deb10f",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TR",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TR' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_95ec11558b83",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/Create",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/Create' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_7a8652d3f11d",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TN",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TN' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_e4412e76a6f9",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/SC",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/SC' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_aee9f3beffcb",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/MO",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/MO' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        },
+        {
+          "candidate_id": "beh_ab89227da422",
+          "epistemic_tier": "SOURCE_BACKED_BEHAVIORAL_HYPOTHESIS",
+          "logsource_category": "process_creation",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "/TR",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "observed_source_span": "CommandLine = \"\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6\"",
+          "reference_knowledge_id": "relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "verification_status": "ELIGIBLE",
+          "semantic_justification": "Behavioral token '/TR' in CommandLine is entailed by 'obs-pub05_gen_01' and literally corroborated by substantive reference 'relationship--af6d4d8e-32ac-4066-a22f-0596cb7d0476' (LITERAL_REFERENCE_SUPPORT).",
+          "verification_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ],
+          "scope_and_limitations": "Token substring match; requires conjunction with Image or secondary target constraint to limit false positives."
+        }
+      ],
+      "gsel_v2_rejected": [
+        {
+          "field": "CommandLine",
+          "value": "spread.exe",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "/code",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "/ST",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "wscript.exe",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "/code",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "/ST",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "/code",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--1ebc312e-68a4-4119-94c5-79897a5bf5b4",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "/ST",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--43ae357d-d0f8-4cdc-a9d6-0f10f603707c",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "/code",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--7121357f-cc91-4e6b-a2a6-d8bb51bf4a01",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "/ru",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "/code",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--71d82a00-e876-4455-8798-a57ea3ae3d00",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "/ST",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--3cfb23f1-ae6c-4ba9-acf0-b5e592ea5597",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "CommandLine",
+          "value": "-line",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--3f03658e-6396-4777-adc1-4612abc54739",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "ParentImage",
+          "value": "/create",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        },
+        {
+          "field": "ParentImage",
+          "value": "/sc",
+          "observed_source_ref": "obs-pub05_gen_01",
+          "reference_knowledge_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+          "reason": "NOT_ENTAILED_BY_OBSERVED_EVENT"
+        }
+      ],
+      "selected_candidate_ids": [
+        "beh_e95b9789e8d8",
+        "beh_80247adceb52"
+      ],
+      "materialization": {
+        "status": "MATERIALIZED",
+        "errors": [],
+        "spec_dict": {
+          "ticket_id": "pub_05_splunk_schtasks",
+          "evidence_bundle_id": "pub05-gate-pub_05_splunk_schtasks",
+          "title": "PUB05 M3 Behavioral Schtasks Detection",
+          "detection_objective": "Observed schtasks.exe /Create configuring scheduled task persistence.",
+          "log_source": {
+            "category": "process_creation",
+            "product": "windows"
+          },
+          "required_fields": [
+            "CommandLine",
+            "Image"
+          ],
+          "selection_conditions": [
+            {
+              "selection_id": "beh_e95b9789e8d8",
+              "field": "Image",
+              "operator": "endswith",
+              "value": "\\schtasks.exe",
+              "evidence_ids": [
+                "obs-pub05_gen_01",
+                "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+              ]
+            },
+            {
+              "selection_id": "beh_80247adceb52",
+              "field": "CommandLine",
+              "operator": "contains",
+              "value": "/create",
+              "evidence_ids": [
+                "obs-pub05_gen_01",
+                "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287"
+              ]
+            }
+          ],
+          "condition": "beh_e95b9789e8d8 and beh_80247adceb52",
+          "evidence_ids": [
+            "obs-pub05_gen_01",
+            "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+            "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+          ],
+          "validated_confidence": 0.0,
+          "attack_techniques": [],
+          "rationale": "GSEL V2 source-backed behavioral hypothesis selection.",
+          "limitations": [
+            "Requires researcher review and held-out validation."
+          ]
+        }
+      },
+      "c0_v2": {
+        "c0_version": "c0_v2_hardened",
+        "atomic_support": true,
+        "branch_support": true,
+        "incident_applicable": true,
+        "c0_accepted": true,
+        "c0_status": "SUPPORTED",
+        "objective_compatibility_status": "GROUNDED_LEXICAL_OVERLAP",
+        "human_confirmation_required": false,
+        "c0_violations": [],
+        "branch_traces": [
+          {
+            "branch_index": 0,
+            "observed_ref": "obs-pub05_gen_01",
+            "selections": [
+              "beh_e95b9789e8d8",
+              "beh_80247adceb52"
+            ],
+            "supported": true
+          }
+        ]
+      },
+      "detection_spec_validator": {
+        "validation_status": "VERIFIED",
+        "validated_confidence": 1.0,
+        "validation_messages": [],
+        "field_decisions": [
+          {
+            "field": "CommandLine",
+            "component_type": "required_field",
+            "condition_id": null,
+            "operator": null,
+            "value": null,
+            "log_source": "process_creation",
+            "decision": "ACCEPTED",
+            "reason": "Grounded in authoritative detection context required_fields",
+            "evidence_ids": [
+              "obs-pub05_gen_01",
+              "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+              "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+            ]
+          },
+          {
+            "field": "Image",
+            "component_type": "required_field",
+            "condition_id": null,
+            "operator": null,
+            "value": null,
+            "log_source": "process_creation",
+            "decision": "ACCEPTED",
+            "reason": "Grounded in authoritative detection context required_fields",
+            "evidence_ids": [
+              "obs-pub05_gen_01",
+              "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+              "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+            ]
+          },
+          {
+            "field": "Image",
+            "component_type": "selection_condition",
+            "condition_id": "beh_e95b9789e8d8",
+            "operator": "endswith",
+            "value": "\\schtasks.exe",
+            "log_source": "process_creation",
+            "decision": "ACCEPTED",
+            "reason": "Field 'Image' validated against schema and supported by evidence ['obs-pub05_gen_01', 'relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f']",
+            "evidence_ids": [
+              "obs-pub05_gen_01",
+              "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+            ],
+            "grounding_status": "SUPPORTED",
+            "grounding_reason": "Supported by cited evidence ['obs-pub05_gen_01', 'relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f'] and mapped to schema field 'Image'.",
+            "source_records": [
+              {
+                "evidence_id": "obs-pub05_gen_01",
+                "source": "structured_telemetry",
+                "evidence_type": "observation",
+                "candidate_origin": "OBSERVED",
+                "normalized_value": "\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6",
+                "supporting_excerpt": "logsource=process_creation fields=['Image', 'CommandLine', 'ParentImage', 'ParentCommandLine']"
+              },
+              {
+                "evidence_id": "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f",
+                "source": "shared_catalog_v2",
+                "evidence_type": "attack_procedure",
+                "candidate_origin": "FLAT",
+                "normalized_value": "[POWERSTATS](https://attack.mitre.org/software/S0223) has established persistence through a scheduled task using the command <code>\u201dC:\\Windows\\system32\\schtasks.exe\u201d /Create /F /SC DAILY /ST 12:00 /TN MicrosoftEdge /TR \u201cc:\\Windows\\system32\\wscript.exe C:\\Windows\\temp\\Windows.vbe\u201d</code>.(Citation: ClearSky MuddyWater Nov 2018)",
+                "supporting_excerpt": "origin=FLAT_SHARED_BM25_DENSE_RRF"
+              }
+            ],
+            "telemetry_field_mapping": {
+              "field": "Image",
+              "log_source": "process_creation",
+              "in_authoritative_schema": true
+            },
+            "per_evidence_support": {
+              "obs-pub05_gen_01": {
+                "evidence_support_status": "SUPPORTS_CLAIM",
+                "reason": "Evidence 'obs-pub05_gen_01' content supports predicate 'Image endswith \\schtasks.exe'."
+              },
+              "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f": {
+                "evidence_support_status": "SUPPORTS_CLAIM",
+                "reason": "Evidence 'relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f' content supports predicate 'Image endswith \\schtasks.exe'."
+              }
+            }
+          },
+          {
+            "field": "CommandLine",
+            "component_type": "selection_condition",
+            "condition_id": "beh_80247adceb52",
+            "operator": "contains",
+            "value": "/create",
+            "log_source": "process_creation",
+            "decision": "ACCEPTED",
+            "reason": "Field 'CommandLine' validated against schema and supported by evidence ['obs-pub05_gen_01', 'relationship--5d972f64-4c81-43ce-ba08-2c791bd78287']",
+            "evidence_ids": [
+              "obs-pub05_gen_01",
+              "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287"
+            ],
+            "grounding_status": "SUPPORTED",
+            "grounding_reason": "Supported by cited evidence ['obs-pub05_gen_01', 'relationship--5d972f64-4c81-43ce-ba08-2c791bd78287'] and mapped to schema field 'CommandLine'.",
+            "source_records": [
+              {
+                "evidence_id": "obs-pub05_gen_01",
+                "source": "structured_telemetry",
+                "evidence_type": "observation",
+                "candidate_origin": "OBSERVED",
+                "normalized_value": "\"C:\\Windows\\System32\\schtasks.exe\"  /Create /F /TN \"Disk Diag\" /TR \"explorer.exe C:\\Users\\Public\\Weber0.js\" /SC Minute /MO 6",
+                "supporting_excerpt": "logsource=process_creation fields=['Image', 'CommandLine', 'ParentImage', 'ParentCommandLine']"
+              },
+              {
+                "evidence_id": "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287",
+                "source": "shared_catalog_v2",
+                "evidence_type": "attack_procedure",
+                "candidate_origin": "FLAT",
+                "normalized_value": "[Lucifer](https://attack.mitre.org/software/S0532) has established persistence by creating the following scheduled task <code>schtasks /create /sc minute /mo 1 /tn QQMusic ^ /tr C:Users\\%USERPROFILE%\\Downloads\\spread.exe /F</code>.(Citation: Unit 42 Lucifer June 2020)",
+                "supporting_excerpt": "origin=FLAT_SHARED_BM25_DENSE_RRF"
+              }
+            ],
+            "telemetry_field_mapping": {
+              "field": "CommandLine",
+              "log_source": "process_creation",
+              "in_authoritative_schema": true
+            },
+            "per_evidence_support": {
+              "obs-pub05_gen_01": {
+                "evidence_support_status": "SUPPORTS_CLAIM",
+                "reason": "Evidence 'obs-pub05_gen_01' content supports predicate 'CommandLine contains /create'."
+              },
+              "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287": {
+                "evidence_support_status": "SUPPORTS_CLAIM",
+                "reason": "Evidence 'relationship--5d972f64-4c81-43ce-ba08-2c791bd78287' content supports predicate 'CommandLine contains /create'."
+              }
+            }
+          }
+        ]
+      },
+      "sigma_compiler": {
+        "status": "COMPILED",
+        "rule": {
+          "title": "PUB05 M3 Behavioral Schtasks Detection",
+          "id": "d5102f6b-c66b-5809-9293-9c9dea30b816",
+          "status": "experimental",
+          "description": "Observed schtasks.exe /Create configuring scheduled task persistence.",
+          "references": [],
+          "author": "CTI-Detection-Engineering-Pipeline",
+          "date": null,
+          "tags": [],
+          "logsource": {
+            "category": "process_creation",
+            "product": "windows",
+            "service": null,
+            "definition": null
+          },
+          "detection": {
+            "selections": {
+              "beh_e95b9789e8d8": {
+                "Image|endswith": "\\schtasks.exe"
+              },
+              "beh_80247adceb52": {
+                "CommandLine|contains": "/create"
+              }
+            },
+            "condition": "beh_e95b9789e8d8 and beh_80247adceb52"
+          },
+          "falsepositives": null,
+          "level": "informational"
+        },
+        "yaml_rule": "title: PUB05 M3 Behavioral Schtasks Detection\nid: d5102f6b-c66b-5809-9293-9c9dea30b816\nstatus: experimental\ndescription: Observed schtasks.exe /Create configuring scheduled task persistence.\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  beh_80247adceb52:\n    CommandLine|contains: /create\n  beh_e95b9789e8d8:\n    Image|endswith: \\schtasks.exe\n  condition: beh_e95b9789e8d8 and beh_80247adceb52\nlevel: informational\n",
+        "manifest": {
+          "rule_id": "d5102f6b-c66b-5809-9293-9c9dea30b816",
+          "ticket_id": "pub_05_splunk_schtasks",
+          "evidence_bundle_id": "pub05-gate-pub_05_splunk_schtasks",
+          "spec_hash": "9a07db84616bac84d0200529b5d6c647d89724d3a51cf1b1ca79b9e63365a64b",
+          "predicate_mappings": [
+            {
+              "sigma_selection_id": "beh_e95b9789e8d8",
+              "field": "Image",
+              "modifier": "endswith",
+              "value": "\\schtasks.exe",
+              "specification_path": "selection_conditions[0]",
+              "evidence_ids": [
+                "obs-pub05_gen_01",
+                "relationship--b853cee3-a145-407f-83fe-dd52c4efbe2f"
+              ],
+              "rationale": null,
+              "spec_field": "Image",
+              "sigma_field": "Image",
+              "spec_operator": "endswith",
+              "sigma_modifier": "endswith",
+              "spec_value": "\\schtasks.exe",
+              "sigma_value": "\\schtasks.exe"
+            },
+            {
+              "sigma_selection_id": "beh_80247adceb52",
+              "field": "CommandLine",
+              "modifier": "contains",
+              "value": "/create",
+              "specification_path": "selection_conditions[1]",
+              "evidence_ids": [
+                "obs-pub05_gen_01",
+                "relationship--5d972f64-4c81-43ce-ba08-2c791bd78287"
+              ],
+              "rationale": null,
+              "spec_field": "CommandLine",
+              "sigma_field": "CommandLine",
+              "spec_operator": "contains",
+              "sigma_modifier": "contains",
+              "spec_value": "/create",
+              "sigma_value": "/create"
+            }
+          ],
+          "attack_tag_mappings": {},
+          "logsource_mapping": {
+            "category": "process_creation",
+            "product": "windows"
+          },
+          "limitations": [
+            "Requires researcher review and held-out validation."
+          ],
+          "diagnostic_preview": false,
+          "compiled_at": null,
+          "yaml_hash": "39f6d8dc6d8e6f3a1d7fdf9bfbe2d6649bf2bb2d5889fca67d89d7fd480046d1",
+          "spec_sha256": "9a07db84616bac84d0200529b5d6c647d89724d3a51cf1b1ca79b9e63365a64b",
+          "yaml_sha256": "39f6d8dc6d8e6f3a1d7fdf9bfbe2d6649bf2bb2d5889fca67d89d7fd480046d1",
+          "condition_mapping": {
+            "spec_condition": "beh_e95b9789e8d8 and beh_80247adceb52",
+            "sigma_condition": "beh_e95b9789e8d8 and beh_80247adceb52"
+          },
+          "compiler_version": "v1.0.0-deterministic"
+        },
+        "issues": [],
+        "spec_hash": "9a07db84616bac84d0200529b5d6c647d89724d3a51cf1b1ca79b9e63365a64b",
+        "rule_hash": "39f6d8dc6d8e6f3a1d7fdf9bfbe2d6649bf2bb2d5889fca67d89d7fd480046d1"
+      },
+      "pysigma": {
+        "is_valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      "diagnostic_replay": {
+        "confusion_matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 2,
+          "fn": 0
+        },
+        "per_event": [
+          {
+            "event_id": "PUB05_EVAL_01",
+            "status": "MATCH",
+            "reason": "CONDITION_EVALUATED",
+            "missing_fields": [],
+            "matched_selections": [
+              "beh_e95b9789e8d8",
+              "beh_80247adceb52"
+            ],
+            "ground_truth_label": "ATTACK"
+          },
+          {
+            "event_id": "PUB05_EVAL_02",
+            "status": "NO_MATCH",
+            "reason": "CONDITION_EVALUATED",
+            "missing_fields": [],
+            "matched_selections": [],
+            "ground_truth_label": "BENIGN"
+          },
+          {
+            "event_id": "PUB05_EVAL_03",
+            "status": "NO_MATCH",
+            "reason": "CONDITION_EVALUATED",
+            "missing_fields": [],
+            "matched_selections": [],
+            "ground_truth_label": "BENIGN"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "$defs": {
+    "ContextAttackReference": {
+      "additionalProperties": false,
+      "description": "Taxonomic ATT&CK reference extracted verbatim from ticket.",
+      "properties": {
+        "attack_id": {
+          "description": "MITRE ATT&CK technique ID.",
+          "title": "Attack Id",
+          "type": "string"
+        },
+        "raw_value": {
+          "description": "Verbatim raw string from ticket.",
+          "title": "Raw Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "attack_id",
+        "raw_value"
+      ],
+      "title": "ContextAttackReference",
+      "type": "object"
+    },
+    "ContextEvidenceItem": {
+      "additionalProperties": false,
+      "description": "Safe, bounded evidence representation for LLM context.",
+      "properties": {
+        "evidence_id": {
+          "description": "Unique deterministic evidence identifier.",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "evidence_role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Epistemological role of evidence.",
+          "title": "Evidence Role"
+        },
+        "evidence_type": {
+          "description": "Ontological type (e.g. indicator, tactic, analytic).",
+          "title": "Evidence Type",
+          "type": "string"
+        },
+        "source": {
+          "description": "Catalog origin (e.g. mitre_attack, cti_realm, digitalside).",
+          "title": "Source",
+          "type": "string"
+        },
+        "normalized_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Canonical normalized representation.",
+          "title": "Normalized Value"
+        },
+        "raw_value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Concise raw value snippet.",
+          "title": "Raw Value"
+        },
+        "context": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Concise context description.",
+          "title": "Context"
+        },
+        "source_family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source catalog family.",
+          "title": "Source Family"
+        },
+        "correlation_group_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Correlation identifier for multi-representation records.",
+          "title": "Correlation Group Id"
+        },
+        "representation_count": {
+          "default": 1,
+          "description": "Number of catalog representations of same observation.",
+          "title": "Representation Count",
+          "type": "integer"
+        },
+        "multi_representation_possible": {
+          "default": false,
+          "description": "Whether this observation appears across multiple formats.",
+          "title": "Multi Representation Possible",
+          "type": "boolean"
+        },
+        "candidate_origin": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Retrieval origin channel: FLAT, GRAPH_DISCOVERED, or DUAL.",
+          "title": "Candidate Origin"
+        },
+        "final_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fused evidence score if available.",
+          "title": "Final Score"
+        },
+        "provenance_summary": {
+          "additionalProperties": true,
+          "description": "Safe provenance metadata.",
+          "title": "Provenance Summary",
+          "type": "object"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "evidence_type",
+        "source"
+      ],
+      "title": "ContextEvidenceItem",
+      "type": "object"
+    },
+    "ContextSecurityIndicator": {
+      "additionalProperties": false,
+      "description": "Actionable threat indicator observable for detection engineering.",
+      "properties": {
+        "type": {
+          "description": "Observable type (e.g. ipv4, domain, hash, url).",
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "description": "Normalized observable value.",
+          "title": "Value",
+          "type": "string"
+        },
+        "raw_value": {
+          "description": "Raw observable value extracted from ticket.",
+          "title": "Raw Value",
+          "type": "string"
+        },
+        "role": {
+          "default": "INDICATOR",
+          "description": "Semantic role: INDICATOR or DERIVED_INDICATOR.",
+          "title": "Role",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 1.0,
+          "description": "Extraction confidence.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "network_scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Network scope (public, private, loopback) if IP.",
+          "title": "Network Scope"
+        }
+      },
+      "required": [
+        "type",
+        "value",
+        "raw_value"
+      ],
+      "title": "ContextSecurityIndicator",
+      "type": "object"
+    },
+    "ContextSourceContext": {
+      "additionalProperties": false,
+      "description": "Reporting context observable (never treated as a malicious indicator).",
+      "properties": {
+        "type": {
+          "description": "Context type (e.g. url, domain).",
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "description": "Normalized value.",
+          "title": "Value",
+          "type": "string"
+        },
+        "raw_value": {
+          "description": "Raw value.",
+          "title": "Raw Value",
+          "type": "string"
+        },
+        "role": {
+          "default": "SOURCE_CONTEXT",
+          "description": "Semantic role (strictly SOURCE_CONTEXT).",
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "value",
+        "raw_value"
+      ],
+      "title": "ContextSourceContext",
+      "type": "object"
+    },
+    "ContextTicketSummary": {
+      "additionalProperties": false,
+      "description": "Strictly partitioned ticket summary for bounded LLM context.",
+      "properties": {
+        "ticket_id": {
+          "description": "Ticket identifier.",
+          "title": "Ticket Id",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "description": "Sanitized headline.",
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "description": "Sanitized security narrative.",
+          "title": "Description",
+          "type": "string"
+        },
+        "severity": {
+          "default": "info",
+          "description": "Severity level.",
+          "title": "Severity",
+          "type": "string"
+        },
+        "source": {
+          "description": "Ingestion channel origin.",
+          "title": "Source",
+          "type": "string"
+        },
+        "security_indicators": {
+          "description": "Actionable IOCs.",
+          "items": {
+            "$ref": "#/$defs/ContextSecurityIndicator"
+          },
+          "title": "Security Indicators",
+          "type": "array"
+        },
+        "source_context": {
+          "description": "Reporting context (safe).",
+          "items": {
+            "$ref": "#/$defs/ContextSourceContext"
+          },
+          "title": "Source Context",
+          "type": "array"
+        },
+        "attack_references": {
+          "description": "Taxonomy references.",
+          "items": {
+            "$ref": "#/$defs/ContextAttackReference"
+          },
+          "title": "Attack References",
+          "type": "array"
+        }
+      },
+      "required": [
+        "ticket_id",
+        "source"
+      ],
+      "title": "ContextTicketSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Bounded, whitelisted generation context supplied to LLM provider.",
+  "properties": {
+    "ticket": {
+      "$ref": "#/$defs/ContextTicketSummary",
+      "description": "Partitioned ticket summary."
+    },
+    "grounded_attacks": {
+      "description": "Authoritative ATT&CK groundings.",
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Grounded Attacks",
+      "type": "array"
+    },
+    "grounded_entities": {
+      "description": "Grounded canonical entities.",
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Grounded Entities",
+      "type": "array"
+    },
+    "evidence_bundle_summary": {
+      "additionalProperties": true,
+      "description": "Bundle metadata and provenance summary.",
+      "title": "Evidence Bundle Summary",
+      "type": "object"
+    },
+    "evidence_items": {
+      "description": "Ranked, deduplicated safe evidence items.",
+      "items": {
+        "$ref": "#/$defs/ContextEvidenceItem"
+      },
+      "title": "Evidence Items",
+      "type": "array"
+    },
+    "detection_context": {
+      "additionalProperties": true,
+      "description": "Structured detection grounding from bundle.",
+      "title": "Detection Context",
+      "type": "object"
+    },
+    "generation_constraints": {
+      "description": "Explicit rules for LLM generation.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Generation Constraints",
+      "type": "array"
+    },
+    "context_provenance": {
+      "additionalProperties": true,
+      "description": "Provenance tracking of context assembly.",
+      "title": "Context Provenance",
+      "type": "object"
+    },
+    "context_truncation_diagnostics": {
+      "additionalProperties": true,
+      "description": "Diagnostic records of explicit context budget enforcement.",
+      "title": "Context Truncation Diagnostics",
+      "type": "object"
+    }
+  },
+  "required": [
+    "ticket"
+  ],
+  "title": "DetectionGenerationContext",
+  "type": "object"
+}

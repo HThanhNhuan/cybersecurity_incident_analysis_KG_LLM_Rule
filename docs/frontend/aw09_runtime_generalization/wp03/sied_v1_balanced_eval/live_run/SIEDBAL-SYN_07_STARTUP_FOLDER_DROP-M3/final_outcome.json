@@ -1,0 +1,172 @@
+{
+  "event_type": "FINAL_OUTCOME",
+  "campaign_id": "WP03_SIED_V1_BALANCED_PAIRED_KG_EVAL_V1",
+  "campaign_manifest_sha256": "55aed7051570aa40f0dedb1c6c42742f417b7feeadebe0bcaa78dd2202a7210f",
+  "local_request_id": "SIEDBAL-SYN_07_STARTUP_FOLDER_DROP-M3",
+  "source_planned_request_id": "SIEDBAL-SYN_07_STARTUP_FOLDER_DROP-M3",
+  "case_id": "syn_07_startup_folder_drop",
+  "arm": "M3",
+  "status": "VERIFICATION_REJECTED",
+  "done": true,
+  "done_reason": "stop",
+  "raw_detection_spec_candidate": {
+    "spec_version": "1.0",
+    "ticket_id": "syn_07_startup_folder_drop",
+    "evidence_bundle_id": "sied-bal-syn_07_startup_folder_drop-m3",
+    "title": "LLMPredicateSelectionDraft",
+    "detection_objective": "Detect startup folder persistence via file drops",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "file_event",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "tel-sied-syn07_gen_01",
+        "tel-sied-syn07_gen_02"
+      ]
+    },
+    "required_fields": [
+      "Image",
+      "TargetFilename"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "pred_0b1793f762de",
+        "field": "Image",
+        "operator": "equals",
+        "value": "C:\\Windows\\System32\\wscript.exe",
+        "evidence_ids": [
+          "tel-sied-syn07_gen_01"
+        ],
+        "rationale": "Materialized from grounded registry pred_0b1793f762de"
+      },
+      {
+        "selection_id": "pred_fec462b3258a",
+        "field": "TargetFilename",
+        "operator": "equals",
+        "value": "C:\\Users\\alice\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\updater.vbs",
+        "evidence_ids": [
+          "tel-sied-syn07_gen_01"
+        ],
+        "rationale": "Materialized from grounded registry pred_fec462b3258a"
+      },
+      {
+        "selection_id": "pred_374232a4bf1c",
+        "field": "Image",
+        "operator": "equals",
+        "value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "evidence_ids": [
+          "tel-sied-syn07_gen_02"
+        ],
+        "rationale": "Materialized from grounded registry pred_374232a4bf1c"
+      },
+      {
+        "selection_id": "pred_5a525e03fb62",
+        "field": "TargetFilename",
+        "operator": "equals",
+        "value": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\sync.bat",
+        "evidence_ids": [
+          "tel-sied-syn07_gen_02"
+        ],
+        "rationale": "Materialized from grounded registry pred_5a525e03fb62"
+      }
+    ],
+    "filters": [],
+    "condition": "(pred_0b1793f762de and pred_fec462b3258a) or (pred_374232a4bf1c and pred_5a525e03fb62)",
+    "rationale": "Select predicates that match required fields Image and TargetFilename for the two observed file_event patterns.",
+    "evidence_ids": [
+      "tel-sied-syn07_gen_01",
+      "tel-sied-syn07_gen_02"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.5,
+    "validated_confidence": 0.0,
+    "limitations": [],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "verification_result": {
+    "raw_selection_response": {
+      "title": "LLMPredicateSelectionDraft",
+      "detection_objective": "Detect startup folder persistence via file drops",
+      "log_source_category": null,
+      "log_source_product": null,
+      "selected_predicate_ids": [
+        "pred_0b1793f762de",
+        "pred_fec462b3258a",
+        "pred_374232a4bf1c",
+        "pred_5a525e03fb62"
+      ],
+      "condition": "(pred_0b1793f762de and pred_fec462b3258a) or (pred_374232a4bf1c and pred_5a525e03fb62)",
+      "attack_techniques": [],
+      "rationale": "Select predicates that match required fields Image and TargetFilename for the two observed file_event patterns.",
+      "model_confidence": 0.5,
+      "limitations": [],
+      "abstain": false
+    },
+    "materialization_errors": [],
+    "logsource_resolutions": [
+      {
+        "field": "log_source.category",
+        "before": null,
+        "after": "file_event",
+        "evidence_source": [
+          "tel-sied-syn07_gen_01",
+          "tel-sied-syn07_gen_02"
+        ],
+        "resolution_policy": "deterministic_v1"
+      },
+      {
+        "field": "log_source.product",
+        "before": null,
+        "after": "windows",
+        "evidence_source": "ticket.platform/detection_context.platforms",
+        "resolution_policy": "deterministic_v1"
+      }
+    ],
+    "c0_accepted": false,
+    "c0_status": "INCOMPLETE_SUPPORT",
+    "c0_violations": [
+      {
+        "code": "UNVERIFIED_MULTI_SOURCE_OR_FILTERED_CONDITION",
+        "reason": "UNVERIFIED_MULTI_SOURCE_OR_FILTERED_CONDITION"
+      }
+    ],
+    "incident_applicable": false,
+    "spec_validator_status": "VERIFIED",
+    "spec_validator_messages": [],
+    "pysigma_validation": null
+  },
+  "verified_system_output": null,
+  "compiler_invoked": false,
+  "replay_effectiveness": "NOT_EVALUATED",
+  "telemetry": {
+    "http_status": 200,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "runner": "llamacpp",
+    "observed_context_allocation": 16384,
+    "observed_vram_allocation": 0,
+    "done": true,
+    "done_reason": "stop",
+    "prompt_tokens": 3202,
+    "generated_tokens": 595,
+    "load_duration_ns": 2737100,
+    "prompt_evaluation_duration_ns": 29340305000,
+    "generation_duration_ns": 59342652000,
+    "total_duration_ns": 88716282900,
+    "generation_tokens_per_second": 10.0265,
+    "wall_clock_seconds": 88.738,
+    "effective_decoding_config": {
+      "num_gpu": 0,
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "temperature": "NOT_AVAILABLE",
+      "reasoning_effort": "NOT_AVAILABLE"
+    }
+  },
+  "timestamp_utc": "2026-12-06T05:35:25.210133+00:00"
+}

@@ -1,0 +1,73 @@
+{
+  "event_type": "FINAL_OUTCOME",
+  "campaign_id": "WP03_LOCAL_GPTOSS20B_PAIRED_M2_VS_M3_V1",
+  "campaign_manifest_sha256": "77492e6c2ac0be0f9e9413bbf62e41e231bbfce2cf4dd7b051d9b430da3bb6c8",
+  "local_request_id": "LOC-13-M3",
+  "source_planned_request_id": "REQ-R1-13-M3",
+  "case_id": "TICKET-LIVE-E2E-003",
+  "arm": "M3",
+  "status": "MODEL_ABSTENTION",
+  "done": true,
+  "done_reason": "stop",
+  "raw_detection_spec_candidate": {
+    "spec_version": "1.0",
+    "ticket_id": "TICKET-LIVE-E2E-003",
+    "evidence_bundle_id": "1bc89bbd5868784c562cfd2bbddca78c",
+    "title": "Ingress Tool Transfer via Certutil URLCache",
+    "detection_objective": "Detect malicious use of certutil.exe to download payloads from external C2 infrastructure (Ingress Tool Transfer)",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "",
+      "product": null,
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": []
+    },
+    "required_fields": [],
+    "selection_conditions": [],
+    "filters": [],
+    "condition": "true",
+    "rationale": "Evidence demonstrates that certutil is employed by adversaries to download files from external servers, consistent with T1105 Ingress Tool Transfer. Due to lack of a defined telemetry schema, the rule specifies the intent rather than concrete detection logic.",
+    "evidence_ids": [],
+    "confidence": 0.0,
+    "model_confidence": 0.6,
+    "validated_confidence": 0.0,
+    "limitations": [
+      "No telemetry schema defined; rule cannot be implemented until a log source is available."
+    ],
+    "validation_status": "DRAFT",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "verification_result": null,
+  "verified_system_output": null,
+  "compiler_invoked": false,
+  "replay_effectiveness": "NOT_EVALUATED",
+  "telemetry": {
+    "http_status": 200,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "runner": "llamacpp",
+    "observed_context_allocation": 16384,
+    "observed_vram_allocation": 0,
+    "done": true,
+    "done_reason": "stop",
+    "prompt_tokens": 4614,
+    "generated_tokens": 2511,
+    "load_duration_ns": 3076500,
+    "prompt_evaluation_duration_ns": 71849247000,
+    "generation_duration_ns": 277637392000,
+    "total_duration_ns": 349589862900,
+    "generation_tokens_per_second": 9.0442,
+    "wall_clock_seconds": 349.602,
+    "effective_decoding_config": {
+      "num_gpu": 0,
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "temperature": "NOT_AVAILABLE",
+      "reasoning_effort": "NOT_AVAILABLE"
+    }
+  },
+  "timestamp_utc": "2026-12-05T13:08:30.232223+00:00"
+}

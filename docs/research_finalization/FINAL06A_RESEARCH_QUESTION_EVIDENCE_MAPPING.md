@@ -1,0 +1,9 @@
+# FINAL06A — Research Question to Evidence Mapping
+
+| Research Scope | Question / Objective | Authoritative Evidence Source | Current Presentation Status | Target Tab |
+|---|---|---|---|---|
+| **Primary E2 (Retained)** | Does grounded behavioral hypothesis selection (`M3`) improve compilation and detection over deterministic baselines (`D-A`, `D-G`) and ablations (`M2_A`, `M2_B`)? | `FINAL01_285_EVENT_LEDGER.csv`, `FINAL02_57_RULE_SEMANTIC_ASSESSMENTS.csv`, `TASK03J_E2_CLOSURE_EXECUTION_MANIFEST.json` | Secondary top box in `ResearchExperiment.vue`; BP-EGDG E2E recall misplaced under Cond. FPR | **T01**, **T04**, **T05** |
+| **Primary E2 (KG Provenance)** | Does Knowledge Graph evidence yield exclusive `GRAPH_ONLY` compiled predicates or only corroborating `BOTH` provenance? | `FINAL02_57_RULE_SEMANTIC_ASSESSMENTS.csv` (`23 FLAT_ONLY`, `12 BOTH`, `0 GRAPH_ONLY`) | Shown in T02 top summary; historical C01 KG charts dominate T02 below | **T02** |
+| **Primary E2 (LLM Accounting)** | How many LLM calls, preflight abstentions, and unique responses occurred in E2 closure? | `TASK03J_E2_CLOSURE_EXECUTION_MANIFEST.json` (`48 LLM cells = 39 response-backed + 9 abstained`, `37 unique responses`) | Shown in T03 top summary; Gemini `0/5` heatmap bug below | **T03** |
+| **Supplementary (`BP-EGDG v1.2`)** | Does rule-level graph-constrained decoding improve end-to-end recall vs `M3`? | `backend/api/routes/research.py` (`8/15` compiled, `9/17 = 52.94%` E2E recall, `TASK05B_MIXED_RESULTS`) | Mixed into E2 T04 table under wrong column (`Cond. FPR`) | **T04 (Supplementary)** |
+| **Historical Supporting (`C01 / AW-08`)** | Component retrieval (`EXP-01`), Gemini pilot (`EXP-06`), `APP-4.4C-SUP V1–V3`, `RULE-5`, `APP-4.4D` | `aw08ResearchEvidence.generated.ts`, `ThesisTemplate (2).docx (Rev 292)` | Currently dominates all 6 tabs | **T01–T06 (Secondary / Scoped)** |

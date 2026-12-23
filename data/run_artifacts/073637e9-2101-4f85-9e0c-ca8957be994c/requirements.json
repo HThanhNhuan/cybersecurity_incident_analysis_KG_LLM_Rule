@@ -1,0 +1,143 @@
+{
+  "bundle": {
+    "schema_version": "task03j_e_brgdg_v1",
+    "logsource_category": "process_creation",
+    "original_incident_objective": "Suspicious PowerShell EncodedCommand Execution: Image: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nCommandLine: powershell.exe -EncodedCommand SQBFAFgA",
+    "extraction_completeness_status": "DETERMINISTIC_HINTS_COMPLETE",
+    "requirements": [
+      {
+        "requirement_id": "REQ_01",
+        "role": "ACTOR",
+        "source_text_span": "powershell.exe",
+        "observed_evidence_refs": [
+          "OBS-TKT-TKT-FINAL04C-SMOKE-001"
+        ],
+        "expected_telemetry_semantics": "process_creation:Image:endswith_or_contains:powershell.exe",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Entailed by authorized observation facts.",
+        "alternative_group_id": null
+      },
+      {
+        "requirement_id": "REQ_02",
+        "role": "ACTION",
+        "source_text_span": "-EncodedCommand",
+        "observed_evidence_refs": [
+          "OBS-TKT-TKT-FINAL04C-SMOKE-001"
+        ],
+        "expected_telemetry_semantics": "process_creation:CommandLine:contains:-EncodedCommand",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Explicit CLI switch/flag in ticket entailed in CommandLine.",
+        "alternative_group_id": null
+      }
+    ],
+    "alternative_groups": [],
+    "unmatched_clauses": [],
+    "extraction_limitations": []
+  },
+  "mapping": {
+    "module_version": "task03j_e_brgdg_v1",
+    "mappings": [
+      {
+        "requirement_id": "REQ_01",
+        "role": "ACTOR",
+        "modality": "GLOBAL_REQUIRED",
+        "source_text_span": "powershell.exe",
+        "support_classification": "PARTIALLY_SUPPORTED",
+        "semantic_coverage_verified": false,
+        "lexical_overlap_diagnostic": [
+          "C01"
+        ],
+        "matched_candidates": [
+          {
+            "alias": "C01",
+            "representative_candidate_id": "beh_68b2f98174b1",
+            "field": "Image",
+            "operator": "endswith",
+            "value": "\\powershell.exe",
+            "observed_source_ref": "OBS-TKT-TKT-FINAL04C-SMOKE-001",
+            "supporting_observation_ids": [
+              "OBS-TKT-TKT-FINAL04C-SMOKE-001"
+            ],
+            "observation_local_feasible": false,
+            "reference_knowledge_id": null,
+            "attribution_class": "FLAT_ONLY"
+          }
+        ],
+        "parent_path_only_candidates": [],
+        "graph_attribution_classes": [
+          "FLAT_ONLY"
+        ]
+      },
+      {
+        "requirement_id": "REQ_02",
+        "role": "ACTION",
+        "modality": "GLOBAL_REQUIRED",
+        "source_text_span": "-EncodedCommand",
+        "support_classification": "MISSING_CANDIDATE",
+        "semantic_coverage_verified": false,
+        "lexical_overlap_diagnostic": [],
+        "matched_candidates": [],
+        "parent_path_only_candidates": [],
+        "graph_attribution_classes": []
+      }
+    ],
+    "supported_count": 0,
+    "ambiguous_count": 0,
+    "total_requirements": 2,
+    "constraint_closure": {
+      "module_version": "task03i_c_methodology_v1",
+      "case_id": "brgdg_map",
+      "logsource_category": "process_creation",
+      "local_role_availability": true,
+      "candidate_compatibility": false,
+      "requirement_closure": false,
+      "structural_feasibility": false,
+      "complete_c0_feasibility": false,
+      "semantic_sufficiency": "NOT_ESTABLISHED_BY_STRUCTURE",
+      "rejected_unknown_requirement_candidates": [],
+      "rejected_logsource_candidates": [],
+      "observation_reports": [
+        {
+          "observation_id": "OBS-TKT-TKT-FINAL04C-SMOKE-001",
+          "local_role_availability": {
+            "has_image": true,
+            "has_command_or_target": false
+          },
+          "pair_compatibility": false,
+          "multi_candidate_closure": false,
+          "requirement_closure_feasible": false,
+          "structural_feasible": false,
+          "complete_c0_feasible": false,
+          "max_closure_size": 3,
+          "subsets_evaluated": 1,
+          "total_bounded_subsets": 1,
+          "bounded_search_complete": true,
+          "search_limitation": null,
+          "candidates": [
+            {
+              "alias": "C01",
+              "field": "Image",
+              "operator": "endswith",
+              "operator_case_semantics": "CASE_INSENSITIVE_WINDOWS_STRING",
+              "mandatory_companion_roles": [
+                "MUST_PAIR_WITH_COMMAND_OR_TARGET_PREDICATE"
+              ],
+              "unknown_requirements": [],
+              "mutually_compatible_partner_aliases": [],
+              "has_mutually_compatible_partner": false
+            }
+          ]
+        }
+      ],
+      "operator_case_semantics": {
+        "contains": "CASE_INSENSITIVE_WINDOWS_STRING",
+        "equals": "CASE_INSENSITIVE_WINDOWS_STRING",
+        "startswith": "CASE_INSENSITIVE_WINDOWS_STRING",
+        "endswith": "CASE_INSENSITIVE_WINDOWS_STRING",
+        "re": "CASE_SENSITIVE_REGEX_UNLESS_INLINE_FLAG"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+title: BITSAdmin Remote File Transfer Execution
+id: 2c528fc5-a9d4-50d9-867b-807ebdc412d5
+status: experimental
+description: Detect process_creation activity matching bitsadmin.exe and transfer.
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  can_b78fde6c5f:
+    CommandLine|contains: transfer
+  can_be75247d75:
+    Image|endswith: \bitsadmin.exe
+  condition: can_b78fde6c5f and can_be75247d75
+level: informational

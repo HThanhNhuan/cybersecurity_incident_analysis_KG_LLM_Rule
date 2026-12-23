@@ -1,0 +1,253 @@
+{
+  "dataset_name": "DigitalSide Threat-Intel OSINT",
+  "git_revision": "dddead29ee40ec97cea4776f0c73ea13f4f5edc9",
+  "csv": {
+    "format": "csv",
+    "total_files": 1062,
+    "header": [
+      "uuid",
+      "event_id",
+      "category",
+      "type",
+      "value",
+      "comment",
+      "to_ids",
+      "date",
+      "object_relation",
+      "attribute_tag",
+      "object_uuid",
+      "object_name",
+      "object_meta_category"
+    ],
+    "fields": {
+      "uuid": {
+        "datatype": "str",
+        "nullable": true,
+        "sample_value": "c40bc773-e79c-4519-8f84-1e72aabf8bb1",
+        "unique_in_sample": 1022,
+        "semantic_meaning": "CSV attribute column uuid"
+      },
+      "event_id": {
+        "datatype": "str",
+        "nullable": true,
+        "sample_value": "13280",
+        "unique_in_sample": 50,
+        "semantic_meaning": "Internal MISP export event integer identifier"
+      },
+      "category": {
+        "datatype": "str",
+        "nullable": true,
+        "sample_value": "Payload delivery",
+        "unique_in_sample": 4,
+        "semantic_meaning": "CSV attribute column category"
+      },
+      "type": {
+        "datatype": "str",
+        "nullable": true,
+        "sample_value": "filename",
+        "unique_in_sample": 14,
+        "semantic_meaning": "CSV attribute column type"
+      },
+      "value": {
+        "datatype": "str",
+        "nullable": true,
+        "sample_value": "arm5",
+        "unique_in_sample": 832,
+        "semantic_meaning": "CSV attribute column value"
+      },
+      "comment": {
+        "datatype": "str",
+        "nullable": true,
+        "sample_value": "Domain listed as False Positive in OSINT.DigitalSide.IT whitelist",
+        "unique_in_sample": 1,
+        "semantic_meaning": "CSV attribute column comment"
+      },
+      "to_ids": {
+        "datatype": "str",
+        "nullable": true,
+        "sample_value": "0",
+        "unique_in_sample": 2,
+        "semantic_meaning": "CSV attribute column to_ids"
+      },
+      "date": {
+        "datatype": "str",
+        "nullable": true,
+        "sample_value": "1728745084",
+        "unique_in_sample": 97,
+        "semantic_meaning": "CSV attribute column date"
+      },
+      "object_relation": {
+        "datatype": "str",
+        "nullable": true,
+        "sample_value": "permalink",
+        "unique_in_sample": 9,
+        "semantic_meaning": "CSV attribute column object_relation"
+      },
+      "attribute_tag": {
+        "datatype": "str",
+        "nullable": true,
+        "sample_value": "",
+        "unique_in_sample": 0,
+        "semantic_meaning": "CSV attribute column attribute_tag"
+      },
+      "object_uuid": {
+        "datatype": "str",
+        "nullable": true,
+        "sample_value": "835071e5-d601-46a9-a529-d1ef9e4766fa",
+        "unique_in_sample": 124,
+        "semantic_meaning": "UUID linking attribute to a MISP Object (e.g. virustotal-report)"
+      },
+      "object_name": {
+        "datatype": "str",
+        "nullable": true,
+        "sample_value": "virustotal-report",
+        "unique_in_sample": 2,
+        "semantic_meaning": "Name of the MISP Object (e.g. virustotal-report)"
+      },
+      "object_meta_category": {
+        "datatype": "str",
+        "nullable": true,
+        "sample_value": "misc",
+        "unique_in_sample": 2,
+        "semantic_meaning": "CSV attribute column object_meta_category"
+      }
+    }
+  },
+  "misp_feed": {
+    "format": "misp_json",
+    "total_files": 1063,
+    "event_keys_present": [
+      "Attribute",
+      "Object",
+      "Orgc",
+      "Tag",
+      "analysis",
+      "date",
+      "info",
+      "publish_timestamp",
+      "published",
+      "threat_level_id",
+      "timestamp",
+      "uuid"
+    ],
+    "attribute_keys_present": [
+      "category",
+      "comment",
+      "object_relation",
+      "timestamp",
+      "to_ids",
+      "type",
+      "uuid",
+      "value"
+    ],
+    "absent_fields": {
+      "Galaxy": "not available in source",
+      "Event.id": "not available in source (or null)",
+      "Event.distribution": "not available in source (present only inside Object)"
+    },
+    "embedded_object_present_ratio": 0.74,
+    "sample_event_uuid": "00441ff1-ea21-4e5c-b95d-0a4473ecbba9",
+    "sample_event_info": "DigitalSide Malware report: MD5: ca93506ec6906b5f283b176d252e7be3",
+    "sample_tags": [
+      "tlp:white",
+      "type:OSINT",
+      "source:DigitalSide.IT",
+      "source:urlhaus.abuse.ch"
+    ]
+  },
+  "stix2": {
+    "format": "stix2_json",
+    "total_files": 1053,
+    "bundle_types_present": [
+      "file",
+      "identity",
+      "indicator",
+      "malware",
+      "marking-definition",
+      "observed-data",
+      "relationship",
+      "report"
+    ],
+    "indicator_schema": {
+      "keys_present": [
+        "created",
+        "created_by_ref",
+        "description",
+        "id",
+        "indicator_types",
+        "kill_chain_phases",
+        "modified",
+        "name",
+        "pattern",
+        "pattern_type",
+        "pattern_version",
+        "spec_version",
+        "type",
+        "valid_from",
+        "valid_until"
+      ],
+      "pattern_sample": "[file:hashes.'MD5' = '007cc72f39b8261fda0d3ca9054f46bc']",
+      "pattern_type": "stix",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "absent_fields": {
+        "labels": "not available in source (STIX 2.1 replaces labels with indicator_types)",
+        "external_references": "not available in source on indicator (present on malware object)"
+      }
+    },
+    "relationship_sample": {
+      "type": "relationship",
+      "relationship_type": "indicates",
+      "source": "indicator",
+      "target": "malware"
+    }
+  },
+  "cross_representation_dedup_model": {
+    "overview": "DigitalSide publishes threat data concurrently in CSV, MISP JSON, and STIX 2.1. These representations require rigorous pairwise verification rather than assuming a universal 3-way match.",
+    "pairwise_verification": {
+      "csv_to_misp": {
+        "strength": "DETERMINISTIC",
+        "condition": "Exact attribute UUID match (e.g. 'c40bc773-e79c-4519-8f84-1e72aabf8bb1') and event UUID match ('00441ff1-ea21-4e5c-b95d-0a4473ecbba9')",
+        "verified": true,
+        "action": "Deduplicate into single evidence record with dedup_group_id = digitalside_attr_{uuid}."
+      },
+      "misp_to_stix2": {
+        "strength": "STRONG",
+        "condition": "Shared MD5 hash ('ca93506ec6906b5f283b176d252e7be3') in MISP Event.info and STIX2 indicator pattern [file:hashes.'MD5' = '...']",
+        "verified": true,
+        "shared_uuid_present": false,
+        "action": "Correlate with dedup_group_id = digitalside_md5_{hash}. Do not assume deterministic join."
+      },
+      "csv_to_stix2": {
+        "strength": "STRONG",
+        "condition": "Shared MD5 value ('ca93506ec6906b5f283b176d252e7be3') between CSV row and STIX2 indicator pattern",
+        "verified": true,
+        "shared_uuid_present": false,
+        "action": "Correlate with dedup_group_id = digitalside_md5_{hash}."
+      },
+      "three_way_match_status": {
+        "status": "no verified 3-way match found",
+        "rationale": "No single unique identifier (such as a UUID) spans all 3 representations concurrently. CSV and MISP share exact UUIDs, whereas STIX2 generates independent STIX IDs and correlates only transitively via the primary MD5 hash."
+      }
+    },
+    "dedup_strength_levels": {
+      "DETERMINISTIC": {
+        "condition": "Exact event UUID, attribute UUID, or object UUID match between MISP Attribute.uuid and CSV uuid",
+        "action": "Deduplicate into single evidence record with dedup_group_id = uuid. Do not inflate source count."
+      },
+      "STRONG": {
+        "condition": "Matching file hash in STIX2 pattern (file:hashes.MD5) and MISP Event.info / Attribute.value",
+        "action": "Correlate cross-format representations with dedup_group_id = hash_key. Preserve representation_types."
+      },
+      "CANDIDATE": {
+        "condition": "Matching indicator value + source date but missing structural UUID/hash linkage",
+        "action": "Flag as candidate duplicate only. DO NOT merge, DO NOT decrease evidence count."
+      },
+      "NONE": {
+        "condition": "Distinct indicator and no event linkage",
+        "action": "Treat as separate evidence record."
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "observed_records": [
+    {
+      "evidence_id": "OBS-01",
+      "normalized_fields": {
+        "Image": "C:\\Windows\\System32\\certutil.exe",
+        "CommandLine": "certutil.exe -decode C:\\Temp\\enc.txt C:\\Temp\\out.exe"
+      },
+      "raw_text": "Platform: windows\nLogsource: process_creation\nImage: C:\\Windows\\System32\\certutil.exe\nCommandLine: certutil.exe -decode C:\\Temp\\enc.txt C:\\Temp\\out.exe",
+      "origin": "ST1_RAW_TELEMETRY",
+      "source_kind": "STRUCTURED_TELEMETRY",
+      "authorization_decision": "AUTHORIZED",
+      "authorization_reason": "EXPLICIT_STRUCTURED_TELEMETRY_KEY_VALUE",
+      "normalization_decision": "VERBATIM_STRUCTURED_TELEMETRY",
+      "source_observation_ref": "OBS-TKT-DEMO-LIVE-02",
+      "logsource_category": "process_creation"
+    }
+  ],
+  "reference_records": [
+    {
+      "evidence_id": "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+      "record_kind": "cti_reference",
+      "canonical_text": "An adversary leverages built-in tools such as certutil.exe, powershell.exe, or copy.exe to decode, reassemble, or extract hidden malicious content from obfuscated containers or encoded formats. The de",
+      "origin": "FLAT",
+      "retrieval_origin": "FLAT"
+    },
+    {
+      "evidence_id": "7f93a1e6-18a6-56a0-b20d-bec76e20c537",
+      "record_kind": "cti_reference",
+      "canonical_text": "binary by utilizing the --gpu-launcher argument. Similarly, certutil can download executable files , bypassing typical download",
+      "origin": "FLAT",
+      "retrieval_origin": "FLAT"
+    },
+    {
+      "evidence_id": "cf32d096-6e25-54b9-8b21-f26d1453197e",
+      "record_kind": "cti_reference",
+      "canonical_text": "ansfer include: - Using built-in utilities like curl, wget, certutil, or PowerShell to download files from external servers - Le",
+      "origin": "FLAT",
+      "retrieval_origin": "FLAT"
+    },
+    {
+      "evidence_id": "eec8eef1-5cea-5124-b5dd-6ab57aa5bdf2",
+      "record_kind": "cti_reference",
+      "canonical_text": "Detects usage of base64 utility to decode arbitrary base64-encoded text",
+      "origin": "FLAT",
+      "retrieval_origin": "FLAT"
+    },
+    {
+      "evidence_id": "bef043fd-01c2-54e5-9430-d39df68e0f5e",
+      "record_kind": "cti_reference",
+      "canonical_text": "[certutil](https://attack.mitre.org/software/S0160) is a command-line utility that can be used to obtain certificate authority information and configure Certificate Services. (Citation: TechNet Certut",
+      "origin": "FLAT",
+      "retrieval_origin": "FLAT"
+    },
+    {
+      "evidence_id": "b1e23f07-327a-5443-95ea-19a097b970f0",
+      "record_kind": "cti_reference",
+      "canonical_text": "etwork shares, then use copy to move files, and finally use certutil to encode and exfiltrate data. Our ShrinkLocker research is",
+      "origin": "FLAT",
+      "retrieval_origin": "FLAT"
+    },
+    {
+      "evidence_id": "34415823-d510-5c39-9fa5-c37451ac5fe9",
+      "record_kind": "cti_reference",
+      "canonical_text": "Process invokes a standard encoder (e.g., PowerShell -enc, certutil -encode, base64 via .NET/Invoke-Expression) or emits long Base64/hex literals → shortly followed by outbound network egress with hig",
+      "origin": "FLAT",
+      "retrieval_origin": "FLAT"
+    },
+    {
+      "evidence_id": "af2dab4d-448f-5f37-a0e5-9e9d540cde04",
+      "record_kind": "cti_reference",
+      "canonical_text": "The adversary invokes built-in scripting or decoding tools like base64, plutil, or AppleScript-based utilities to decode files embedded in staging artifacts. Decoding often occurs post-download or as ",
+      "origin": "FLAT",
+      "retrieval_origin": "FLAT"
+    },
+    {
+      "evidence_id": "a9db1d92-426b-50dc-b96f-cd4e6ac2164c",
+      "record_kind": "cti_reference",
+      "canonical_text": "Detects the presence of a base64 version of the shebang in the commandline, which could indicate a malicious payload about to be decoded",
+      "origin": "FLAT",
+      "retrieval_origin": "FLAT"
+    },
+    {
+      "evidence_id": "093af78a-7a9a-5a60-af4f-6552bf09f7a3",
+      "record_kind": "cti_reference",
+      "canonical_text": "Correlate suspicious file transfers over SMB or Admin$ shares with process creation events (e.g., cmd.exe, powershell.exe, certutil.exe) that do not align with normal administrative behavior. Detect r",
+      "origin": "FLAT",
+      "retrieval_origin": "FLAT"
+    }
+  ]
+}

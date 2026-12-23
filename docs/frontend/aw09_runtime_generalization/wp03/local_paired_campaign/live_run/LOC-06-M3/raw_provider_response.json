@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 354.903,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-06-M3\\raw_ollama_http_response.json",
+  "raw_content": "{\n  \"title\": \"Outbound C2 Connection Detection\",\n  \"detection_objective\": \"Detect anomalous outbound C2 traffic\",\n  \"log_source\": {\n    \"category\": \"\",\n    \"product\": null,\n    \"service\": null,\n    \"dataset\": null,\n    \"source_evidence_ids\": [\n      \"4cf697f1-1787-5da9-930e-006dd8c7c546\",\n      \"56325194-0dc2-5768-9339-040b60bd4a24\",\n      \"850021ee-995f-553b-ba1f-f9743381e122\"\n    ]\n  },\n  \"rationale\": \"Rule triggers when any of the evidence-based conditions for outbound C2 traffic are met.\",\n  \"required_fields\": [],\n  \"selection_conditions\": [\n    {\n      \"selection_id\": \"sel_1\",\n      \"field\": \"dest_ip\",\n      \"value\": \"198.51.100.42\",\n      \"evidence_ids\": [\n        \"4cf697f1-1787-5da9-930e-006dd8c7c546\"\n      ],\n      \"operator\": \"equals\",\n      \"rationale\": \"Outbound connection to known C2 IP\"\n    },\n    {\n      \"selection_id\": \"sel_2\",\n      \"field\": \"payload\",\n      \"value\": \".*\",\n      \"evidence_ids\": [\n        \"56325194-0dc2-5768-9339-040b60bd4a24\"\n      ],\n      \"operator\": \"regex\",\n      \"rationale\": \"Anomalous payload sizes and patterns from non-networking processes\"\n    },\n    {\n      \"selection_id\": \"sel_3\",\n      \"field\": \"connection_signature\",\n      \"value\": \"obfuscated\",\n      \"evidence_ids\": [\n        \"850021ee-995f-553b-ba1f-f9743381e122\"\n      ],\n      \"operator\": \"contains\",\n      \"rationale\": \"Obfuscated C2 traffic detected\"\n    }\n  ],\n  \"filters\": [],\n  \"condition\": \"sel_1 or sel_2 or sel_3\",\n  \"model_confidence\": 0.8,\n  \"limitations\": [\n    \"May miss C2 traffic that uses standard ports or non-obfuscated traffic\"\n  ]\n}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 3216,
+  "eval_count": 3267,
+  "load_duration_ns": 3158400,
+  "prompt_eval_duration_ns": 255384000,
+  "eval_duration_ns": 354556484000,
+  "total_duration_ns": 354882851100,
+  "generation_tokens_per_second": 9.2143
+}

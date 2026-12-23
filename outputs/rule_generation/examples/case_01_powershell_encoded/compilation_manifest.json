@@ -1,0 +1,43 @@
+{
+  "rule_id": "7483f79b-58bf-55aa-9326-b278000d43d9",
+  "ticket_id": "TICKET-LLM-001",
+  "evidence_bundle_id": "BUNDLE-LLM-001",
+  "spec_hash": "34c79d50bfd176a3e300ed1895169256f2a1832daaad7da6a9680d01cf31b300",
+  "predicate_mappings": [
+    {
+      "sigma_selection_id": "sel_image",
+      "field": "Image",
+      "modifier": "endswith",
+      "value": "powershell.exe",
+      "specification_path": "selection_conditions[0]",
+      "evidence_ids": [
+        "ev_ps_001"
+      ],
+      "rationale": "Matches PowerShell interpreter process."
+    },
+    {
+      "sigma_selection_id": "sel_cmd",
+      "field": "CommandLine",
+      "modifier": "contains",
+      "value": "-enc",
+      "specification_path": "selection_conditions[1]",
+      "evidence_ids": [
+        "ev_ps_001"
+      ],
+      "rationale": "Matches base64 encoded execution flag."
+    }
+  ],
+  "attack_tag_mappings": {
+    "T1059.001": "attack.t1059.001"
+  },
+  "logsource_mapping": {
+    "category": "process_creation",
+    "product": "windows",
+    "service": "sysmon"
+  },
+  "limitations": [
+    "Attackers may invoke unencoded commands or alternate hosts."
+  ],
+  "diagnostic_preview": false,
+  "compiled_at": "2026-10-15T08:00:00Z"
+}

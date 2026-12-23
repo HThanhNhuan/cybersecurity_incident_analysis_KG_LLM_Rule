@@ -1,0 +1,25 @@
+# FINAL06E-R3 — Test Results
+
+- **Backend Pytest (`.venv\Scripts\pytest.exe tests/api/test_api_final06e_reconciliation.py tests/api/test_api_e2_research_summary.py -v`):**
+  - `11 passed` in `0.39s` (0 failed, 1 Starlette deprecation warning).
+- **TypeScript & Vite Production Build:**
+  - `npx vue-tsc --noEmit`: `TSC_EXIT=0` (0 errors).
+  - `npx vite build`: `BUILD_EXIT=0`.
+  - `ISS-009` (`APP-4.4D`) and official `npm run build` integrity gate remain untouched.
+- **Frontend Vitest (13 Passing Suites — 270 / 270 Passed, 0 Failed):**
+  - `src/tests/final06eR1OperationalUi.spec.ts`: `9 passed` (includes new R3 synthetic edge-case tests for `E2MechanismWalkthroughCard` and `eventOutcomeAdapter`).
+  - `src/__tests__/final06eOperationalUi.spec.ts`: `3 passed`.
+  - `src/__tests__/dashboard.spec.ts`: `34 passed` (all 4 R2 failures resolved).
+  - `src/__tests__/tickets.spec.ts`: `42 passed` (all 9 R2 failures resolved).
+  - `src/__tests__/rules.spec.ts`: `53 passed` (all 4 R2 failures resolved).
+  - `src/__tests__/evaluationWorkbench.spec.ts`: `78 passed` (all 3 R2 failures resolved).
+  - `src/__tests__/workspace.spec.ts`: `19 passed`.
+  - `src/__tests__/final06cResearchExperiment.spec.ts`: `2 passed`.
+  - `src/__tests__/final06bResearchData.spec.ts`: `3 passed`.
+  - `src/__tests__/aw08C03Research.spec.ts`: `14 passed`.
+  - `src/__tests__/final05dR2BenchmarkLibrary.spec.ts`: `5 passed`.
+  - `src/__tests__/final05dR3BenchmarkModal.spec.ts`: `2 passed`.
+  - `src/__tests__/final05dR5Corrections.spec.ts`: `6 passed`.
+- **Remaining Unresolved Legacy Suite (`generationRuns.spec.ts`):**
+  - `23 passed | 30 failed` (down from `43 failed` after adding `getE2Investigation` mock and updating ErrorPanel/retry assertions; remaining 30 assertions target the pre-`FINAL05D-R1` single-page `PipelineStepper`/`PageHero` DOM and old `Completed Runs` wording). Recorded in `FINAL06E_R3_REGRESSION_CLOSURE.csv`.
+- **Live Browser Visual Verification:** `PENDING` (no live browser subagent run executed in `FINAL06E-R3`).

@@ -1,0 +1,51 @@
+{
+  "manifest_sha256": "35e357a10498987c76c7b72d06663d09777abaf5628bae6ee43b541c30bdc571",
+  "methodology_version": "task03j_e1_brgdg_v1",
+  "request_sha256": "f336b5784b20e739c7df6ab67eba51f58f8c01569475c359aaf947256bc0c1e3",
+  "alias_map_sha256": "c61ab6ea783bcc9024c3012657eb8bbf61ecf8b3fdc9a59496ae87696579a4d9",
+  "origin_key": "pub_05_splunk_schtasks__M3",
+  "batch_id": "batch_01",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "runtime_config": {
+    "provider": "ollama_local",
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "tags_endpoint": "http://127.0.0.1:11434/api/tags",
+    "model": "gpt-oss:20b",
+    "pinned_model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "temperature": 0.0,
+    "num_gpu": 0,
+    "num_ctx": 16384,
+    "num_predict": 6144,
+    "http_timeout_seconds": 1800.0,
+    "retries": 0,
+    "fallback": false,
+    "automatic_repair": false
+  },
+  "transport_status": "OK",
+  "inference_latency_seconds": 220.781,
+  "prompt_eval_count": 4926,
+  "eval_count": 1184,
+  "done_reason": "stop",
+  "error": null,
+  "content": "{\"abstain\":false,\"abstention_or_partial_scope_reason\":\"\",\"alternative_claim_groups\":[],\"branch_local_required_claims\":[],\"detection_objective\":\"Detect creation of scheduled tasks via schtasks.exe with the /Create flag in the command line\",\"evidence_utilization_and_graph_citations\":{\"graph_evidence_aliases\":[],\"graph_evidence_used\":false,\"reference_utilization_summary\":\"The rule is grounded on ATT&CK procedure references R01 through R12, all of which document the use of schtasks.exe with the /Create switch for persistence.\"},\"global_required_claims\":[\"C07\",\"C02\"],\"identified_requirements\":[{\"modality\":\"GLOBAL_REQUIRED\",\"requirement_id\":\"REQ_01\",\"role\":\"ACTOR\",\"source_span\":\"schtasks.exe\",\"observed_refs\":[\"obs-pub05_gen_01\"],\"reference_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R05\",\"R06\",\"R07\",\"R08\",\"R09\",\"R10\",\"R11\",\"R12\"]},{\"modality\":\"GLOBAL_REQUIRED\",\"requirement_id\":\"REQ_02\",\"role\":\"ACTION\",\"source_span\":\"/Create\",\"observed_refs\":[\"obs-pub05_gen_01\"],\"reference_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R05\",\"R06\",\"R07\",\"R08\",\"R09\",\"R10\",\"R11\",\"R12\"]}],\"predicate_groups\":[[\"C07\",\"C02\"]],\"reduced_scope_explicit\":false,\"requirement_coverage_claims\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C07\"]},{\"requirement_id\":\"REQ_02\",\"candidate_aliases\":[\"C02\"]}],\"requirement_to_candidate_mappings\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C07\"],\"mapping_rationale\":\"Image endswith schtasks.exe satisfies ACTOR requirement\"},{\"requirement_id\":\"REQ_02\",\"candidate_aliases\":[\"C02\"],\"mapping_rationale\":\"CommandLine contains /Create satisfies ACTION requirement\"}],\"selected_aliases\":[\"C07\",\"C02\"],\"unsupported_or_unresolved_requirements\":[]}",
+  "response_content_sha256": "d592bbf39aca0749fd0c11d243ba257917e6f7b0d238c6eb73fbd46d49c038a3",
+  "raw_response": {
+    "model": "gpt-oss:20b",
+    "created_at": "2026-12-08T00:27:57.9898147Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"abstain\":false,\"abstention_or_partial_scope_reason\":\"\",\"alternative_claim_groups\":[],\"branch_local_required_claims\":[],\"detection_objective\":\"Detect creation of scheduled tasks via schtasks.exe with the /Create flag in the command line\",\"evidence_utilization_and_graph_citations\":{\"graph_evidence_aliases\":[],\"graph_evidence_used\":false,\"reference_utilization_summary\":\"The rule is grounded on ATT&CK procedure references R01 through R12, all of which document the use of schtasks.exe with the /Create switch for persistence.\"},\"global_required_claims\":[\"C07\",\"C02\"],\"identified_requirements\":[{\"modality\":\"GLOBAL_REQUIRED\",\"requirement_id\":\"REQ_01\",\"role\":\"ACTOR\",\"source_span\":\"schtasks.exe\",\"observed_refs\":[\"obs-pub05_gen_01\"],\"reference_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R05\",\"R06\",\"R07\",\"R08\",\"R09\",\"R10\",\"R11\",\"R12\"]},{\"modality\":\"GLOBAL_REQUIRED\",\"requirement_id\":\"REQ_02\",\"role\":\"ACTION\",\"source_span\":\"/Create\",\"observed_refs\":[\"obs-pub05_gen_01\"],\"reference_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R05\",\"R06\",\"R07\",\"R08\",\"R09\",\"R10\",\"R11\",\"R12\"]}],\"predicate_groups\":[[\"C07\",\"C02\"]],\"reduced_scope_explicit\":false,\"requirement_coverage_claims\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C07\"]},{\"requirement_id\":\"REQ_02\",\"candidate_aliases\":[\"C02\"]}],\"requirement_to_candidate_mappings\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C07\"],\"mapping_rationale\":\"Image endswith schtasks.exe satisfies ACTOR requirement\"},{\"requirement_id\":\"REQ_02\",\"candidate_aliases\":[\"C02\"],\"mapping_rationale\":\"CommandLine contains /Create satisfies ACTION requirement\"}],\"selected_aliases\":[\"C07\",\"C02\"],\"unsupported_or_unresolved_requirements\":[]}",
+      "thinking": "We need to produce JSON with all required fields. We have two requirements: REQ_01 (ACTOR: schtasks.exe image endswith) and REQ_02 (ACTION: CommandLine contains /Create). Both are GLOBAL_REQUIRED. Candidate mapping: REQ_01 -> C07, REQ_02 -> C02. Both supported. No unsupported requirements.\n\nWe need predicate_groups: must pair image and commandline within same observation. Observation obs-pub05_gen_01. We have C07 (Image endswith schtasks.exe) and C02 (CommandLine contains /Create). They are compatible. So one branch: [\"C07\",\"C02\"]. global_required_claims: both C07 and C02. branch_local_required_claims: none. alternative_claim_groups: none. requirement_coverage_claims: map each requirement to its candidate alias. unsupported_or_unresolved_requirements: empty list. reduced_scope_explicit: false because we cover both requirements exactly. detection_objective: \"Detect creation of scheduled tasks via schtasks.exe with /Create flag\". evidence_utilization_and_graph_citations: graph_evidence_aliases: maybe G01 and G02? They are analytic references but not used? We didn't use them. So graph_evidence_used false. reference_utilization_summary: we used R01 and R02? Actually we used R01 and R02 as evidence for requirements. So mention that. Provide summary. abstention_or_partial_scope_reason: empty string.\n\nNeed identified_requirements list: each requirement with fields. Provide requirement_id, role, source_span, observed_refs, reference_ids, modality. For REQ_01: source_span \"schtasks.exe\" from ticket description? Actually source_text_span from deterministic hints: \"schtasks.exe\". observed_refs: [\"obs-pub05_gen_01\"]. reference_ids: [\"R01\",\"R02\"]? Actually requirement derived from hints, but reference_ids should be the evidence that supports it. For REQ_01, we have R01, R02, R03, etc. But we can list all relevant references? The schema expects list of reference_ids. We can include R01 and R02 as they mention schtasks.exe. For REQ_02, references R01-R12 all mention /Create. But we can include R01 and R02 as well. Provide minimal.\n\nAlso include modality: GLOBAL_REQUIRED.\n\nNow produce JSON. Ensure all 14 fields present. Let's craft.\n\nCheck fields:\n\n- abstain: false\n- identified_requirements: list of two objects\n- requirement_to_candidate_mappings: list of two objects\n- selected_aliases: [\"C07\",\"C02\"]\n- predicate_groups: [[\"C07\",\"C02\"]]\n- global_required_claims: [\"C07\",\"C02\"]\n- branch_local_required_claims: []\n- alternative_claim_groups: []\n- requirement_coverage_claims: list of two objects mapping requirement to candidate alias\n- unsupported_or_unresolved_requirements: []\n- reduced_scope_explicit: false\n- detection_objective: string\n- evidence_utilization_and_graph_citations: object with graph_evidence_aliases [], reference_utilization_summary, graph_evidence_used false\n- abstention_or_partial_scope_reason: \"\"\n\nLet's craft reference_ids: For REQ_01: [\"R01\",\"R02\",\"R03\",\"R04\",\"R05\",\"R06\",\"R07\",\"R08\",\"R09\",\"R10\",\"R11\",\"R12\"] maybe all. But we can list all. For REQ_02: same. But maybe too many. But okay.\n\nLet's produce."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 220769606400,
+    "load_duration": 4260200,
+    "prompt_eval_count": 4926,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 92633830000,
+    "eval_count": 1184,
+    "eval_duration": 127980907000
+  }
+}

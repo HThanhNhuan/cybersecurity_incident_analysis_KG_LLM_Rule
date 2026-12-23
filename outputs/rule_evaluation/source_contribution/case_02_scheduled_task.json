@@ -1,0 +1,44 @@
+[
+  {
+    "selection_id": "sel_schtasks",
+    "field": "Image",
+    "operator": "endswith",
+    "value": "schtasks.exe",
+    "source_evidence_ids": [
+      "ev_st_001"
+    ],
+    "source_dataset": "CTI_REPORT",
+    "contribution_category": "BEHAVIORAL_PREDICATE",
+    "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+    "survives_ablation": null,
+    "performance_impact": "[Hypothesized / Architectural] Scopes detection specifically to Windows Task Scheduler utility."
+  },
+  {
+    "selection_id": "sel_create_flag",
+    "field": "CommandLine",
+    "operator": "contains",
+    "value": "/create",
+    "source_evidence_ids": [
+      "ev_st_001"
+    ],
+    "source_dataset": "CTI_REPORT",
+    "contribution_category": "BEHAVIORAL_PREDICATE",
+    "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+    "survives_ablation": null,
+    "performance_impact": "[Hypothesized / Architectural] Isolates task persistence creation from benign administrative queries and deletions."
+  },
+  {
+    "selection_id": "meta_technique",
+    "field": "attack_id",
+    "operator": "equals",
+    "value": "T1053.005",
+    "source_evidence_ids": [
+      "ev_st_001"
+    ],
+    "source_dataset": "MITRE_ATTACK",
+    "contribution_category": "TECHNIQUE_METADATA",
+    "ablation_evidence_status": "INFERRED_ARCHITECTURAL",
+    "survives_ablation": null,
+    "performance_impact": "[Hypothesized / Architectural] Maps detection to ATT&CK Scheduled Task persistence technique."
+  }
+]

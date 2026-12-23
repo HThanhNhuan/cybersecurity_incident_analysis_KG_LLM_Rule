@@ -1,0 +1,15 @@
+title: LLMPredicateSelectionDraft
+id: 403b5432-4428-5ccf-bc7f-eb13efbf994e
+status: experimental
+description: Detect PowerShell execution issuing a DNS query to WORKSTATION5
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  pred_b14cdc36cc13:
+    Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+  pred_c9a25be56b58:
+    QueryName: WORKSTATION5
+  condition: pred_b14cdc36cc13 and pred_c9a25be56b58
+level: informational

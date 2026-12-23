@@ -1,0 +1,19 @@
+Projected field,Actual source artifact,Source JSON/CSV field,Identity binding,Transformation,Missing-data policy,Verification status
+ticket.title,scripts/run_task03c_full_benchmark.py (CASES_DIR),ticket.title,case_id,Direct copy,Fallback to case_id,EXACT_ARTIFACT_VALUE
+ticket.raw_content,CASES_DIR/{case_id}.json,ticket.description,case_id,Direct copy,Fallback to title,EXACT_ARTIFACT_VALUE
+ticket.observables,requests/{case_id}__M3.json,messages[user].observed_facts,request_payload_sha256,JSON extract,Empty list on syn_08,EXACT_ARTIFACT_VALUE
+generation_run.mode,Frozen E2 Replay Contract,EXECUTION_MODE constant,case_id,Set to FROZEN_E2_RESEARCH_REPLAY,N/A,APPLICATION_PROJECTION_METADATA
+generation_run.generation_architecture,TASK03J_E2_CLOSURE_EXECUTION_MANIFEST.json,methodology_version,manifest_sha256,Direct copy (task03j_e2_brgdg_v1),Fail closed if missing,EXACT_ARTIFACT_VALUE
+generation_run.research_checkpoint,TASK03J_E2_CLOSURE_EXECUTION_MANIFEST.json,manifest SHA-256 prefix,manifest_sha256,First 12 hex chars (e944ef14ed95),Fail closed on mismatch,APPLICATION_PROJECTION_METADATA
+kg.traversed_edges,task03j_e2_execution_closure/,Standalone graph_paths NOT persisted,case_id,Do NOT fabricate seed->KG_ANALYTIC; set empty [],Expose graph_reference_ids + NOT_AVAILABLE_STANDALONE_PATHS,NOT_AVAILABLE
+kg.discovered_evidence_ids,alias_maps/{case_id}__M3.json,graph_alias_to_item[*].evidence_id,alias_map_sha256,Extract actual graph reference IDs,Empty list if 0 graph refs,EXACT_ARTIFACT_VALUE
+llm_draft.selected_aliases,responses/{resp}.json,content.selected_aliases,response_content_sha256,Direct copy; NOT_AVAILABLE on abstention,NOT_AVAILABLE on abstention,EXACT_ARTIFACT_VALUE
+llm_draft.historical_created_at,responses/{resp}.json,raw_response.created_at,response_content_sha256,Direct copy of historical timestamp,None on abstention,EXACT_ARTIFACT_VALUE
+detection_spec.validated_confidence,checkpoints/{case_id}__M3.json,Not persisted in E2 checkpoints,case_id,Set to None (null) instead of inventing 1.0,Null (unavailable),NOT_AVAILABLE
+detection_spec.validation_status,checkpoints/{case_id}__M3.json,result.c0_accepted + behavioral_verification,case_id,VERIFIED only when C0 & behavioral pass,FAILED or ABSTAINED,DETERMINISTIC_DERIVED_VALUE
+validation_run.pysigma_valid,checkpoints/{case_id}__M3.json,result.sigma_yaml,case_id,Run PySigmaAdapter().validate(sigma_yaml),Skip on abstention,DETERMINISTIC_DERIVED_VALUE
+sigma_rule.sigma_yaml,checkpoints/{case_id}__M3.json,result.sigma_yaml,case_id,Direct copy + E2 DNF equivalence check,None on abstention,EXACT_ARTIFACT_VALUE
+replay_run.telemetry_source,FINAL01_285_EVENT_LEDGER.csv,Historical reconciled ledger,config=M3 & case_id,Label HISTORICAL_LEDGER_PROJECTION,None if ledger missing or abstained,APPLICATION_PROJECTION_METADATA
+evaluation_run.tp/fp/tn/fn,FINAL01_285_EVENT_LEDGER.csv,reconciled_outcome (TP/FP/TN/FN),config=M3 & case_id,Count determinate outcomes only; None if det_eval==0,None (never 0/0/0/0 when 0 determinate),EXACT_ARTIFACT_VALUE
+evaluation_run.leakage_status,requests/{case_id}__M3.json,Forbidden-key scan only,request_payload_sha256,Set REQUEST_PAYLOAD_SCANNED_ONLY (not VERIFIED_NO_LEAKAGE),N/A,APPLICATION_PROJECTION_METADATA
+evaluation_run.provisional_alignment,FINAL02_57_RULE_SEMANTIC_ASSESSMENTS.csv,behavioral_alignment_provisional,config=M3 & case_id,Direct copy with PENDING_RESEARCHER_REVIEW,NOT_APPLICABLE on abstention,PROVISIONAL_RESEARCH_ASSESSMENT

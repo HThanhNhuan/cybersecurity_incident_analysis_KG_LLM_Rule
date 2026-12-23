@@ -1,0 +1,51 @@
+{
+  "manifest_sha256": "e944ef14ed95d5ad160bedc54444bbaa3ec0d194d227cfe9314616328dc71127",
+  "methodology_version": "task03j_e2_brgdg_v1",
+  "request_sha256": "8a157912cb3e69db6a9c6dfe13fed7effe0c0cb066524b4a33fdb6c98282f680",
+  "alias_map_sha256": "2ffe38b32a5318d75318875dfdbb2c431e5d8d6cb8e625e76cf124e2dd6fca75",
+  "origin_key": "syn_04_lsass_procdump__M2_A",
+  "batch_id": "batch_03",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "runtime_config": {
+    "provider": "ollama_local",
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "tags_endpoint": "http://127.0.0.1:11434/api/tags",
+    "model": "gpt-oss:20b",
+    "pinned_model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "temperature": 0.0,
+    "num_gpu": 0,
+    "num_ctx": 16384,
+    "num_predict": 6144,
+    "http_timeout_seconds": 1800.0,
+    "retries": 0,
+    "fallback": false,
+    "automatic_repair": false
+  },
+  "transport_status": "OK",
+  "inference_latency_seconds": 246.0,
+  "prompt_eval_count": 4514,
+  "eval_count": 1356,
+  "done_reason": "stop",
+  "error": null,
+  "content": "{\"abstain\":false,\"abstention_or_partial_scope_reason\":\"\",\"alternative_claim_groups\":[],\"branch_local_required_claims\":[],\"detection_objective\":\"Detect execution of procdump.exe targeting lsass.exe to dump credentials.\",\"evidence_utilization_and_graph_citations\":{\"graph_evidence_aliases\":[],\"graph_evidence_used\":false,\"reference_utilization_summary\":\"References R01\u2013R12 support the detection of procdump usage against lsass.exe for credential dumping.\"},\"global_required_claims\":[\"C05\",\"C04\"],\"identified_requirements\":[{\"modality\":\"GLOBAL_REQUIRED\",\"requirement_id\":\"REQ_01\",\"role\":\"ACTOR\",\"source_span\":\"procdump.exe\",\"observed_refs\":[\"obs-syn04_gen_01\"],\"reference_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R05\",\"R06\",\"R07\",\"R08\",\"R09\",\"R10\",\"R11\",\"R12\"]},{\"modality\":\"GLOBAL_REQUIRED\",\"requirement_id\":\"REQ_02\",\"role\":\"TARGET\",\"source_span\":\"lsass.exe\",\"observed_refs\":[\"obs-syn04_gen_01\"],\"reference_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R05\",\"R06\",\"R07\",\"R08\",\"R09\",\"R10\",\"R11\",\"R12\"]}],\"predicate_groups\":[[\"C05\",\"C04\"]],\"reduced_scope_explicit\":false,\"requirement_coverage_claims\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C05\"]},{\"requirement_id\":\"REQ_02\",\"candidate_aliases\":[\"C04\"]}],\"requirement_to_candidate_mappings\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C05\"],\"mapping_rationale\":\"Image endswith procdump.exe\"},{\"requirement_id\":\"REQ_02\",\"candidate_aliases\":[\"C04\"],\"mapping_rationale\":\"CommandLine contains lsass.exe\"}],\"selected_aliases\":[\"C05\",\"C04\"],\"unsupported_or_unresolved_requirements\":[]}",
+  "response_content_sha256": "4ca6f34b241a566370a4a45e6a0feccf7b654da676b99188713a274711e308c1",
+  "raw_response": {
+    "model": "gpt-oss:20b",
+    "created_at": "2026-12-08T04:32:31.6994536Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"abstain\":false,\"abstention_or_partial_scope_reason\":\"\",\"alternative_claim_groups\":[],\"branch_local_required_claims\":[],\"detection_objective\":\"Detect execution of procdump.exe targeting lsass.exe to dump credentials.\",\"evidence_utilization_and_graph_citations\":{\"graph_evidence_aliases\":[],\"graph_evidence_used\":false,\"reference_utilization_summary\":\"References R01\u2013R12 support the detection of procdump usage against lsass.exe for credential dumping.\"},\"global_required_claims\":[\"C05\",\"C04\"],\"identified_requirements\":[{\"modality\":\"GLOBAL_REQUIRED\",\"requirement_id\":\"REQ_01\",\"role\":\"ACTOR\",\"source_span\":\"procdump.exe\",\"observed_refs\":[\"obs-syn04_gen_01\"],\"reference_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R05\",\"R06\",\"R07\",\"R08\",\"R09\",\"R10\",\"R11\",\"R12\"]},{\"modality\":\"GLOBAL_REQUIRED\",\"requirement_id\":\"REQ_02\",\"role\":\"TARGET\",\"source_span\":\"lsass.exe\",\"observed_refs\":[\"obs-syn04_gen_01\"],\"reference_ids\":[\"R01\",\"R02\",\"R03\",\"R04\",\"R05\",\"R06\",\"R07\",\"R08\",\"R09\",\"R10\",\"R11\",\"R12\"]}],\"predicate_groups\":[[\"C05\",\"C04\"]],\"reduced_scope_explicit\":false,\"requirement_coverage_claims\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C05\"]},{\"requirement_id\":\"REQ_02\",\"candidate_aliases\":[\"C04\"]}],\"requirement_to_candidate_mappings\":[{\"requirement_id\":\"REQ_01\",\"candidate_aliases\":[\"C05\"],\"mapping_rationale\":\"Image endswith procdump.exe\"},{\"requirement_id\":\"REQ_02\",\"candidate_aliases\":[\"C04\"],\"mapping_rationale\":\"CommandLine contains lsass.exe\"}],\"selected_aliases\":[\"C05\",\"C04\"],\"unsupported_or_unresolved_requirements\":[]}",
+      "thinking": "We need to produce JSON with all required fields. We have candidate aliases C01-C08. The constraints: same observation conjunction required. Observation groups: obs-syn04_gen_01 has both image and command/target. obs-syn04_gen_02 has command/target but no image, so not feasible. So we must use obs-syn04_gen_01.\n\nRequirements: from deterministic_requirement_hints: REQ_01 (ACTOR) global required: procdump.exe image endswith. REQ_02 (TARGET) global required: lsass.exe commandline contains. Also requirement_to_candidate_support lists REQ_01 supported by C05 (Image endswith procdump.exe). REQ_02 supported by C04 and C08 (CommandLine contains lsass.exe). So we need to satisfy both requirements. We need to pair image and command/target within same observation. So we need a predicate group that includes C05 and either C04 or C08. Both C04 and C08 are commandline contains lsass.exe. Which one to choose? Both are in same observation obs-syn04_gen_01. So we can choose C04 or C08. Which is better? Both satisfy requirement. We can pick one. Let's pick C04 (lsass.exe). So predicate group: [\"C05\", \"C04\"].\n\nGlobal required claims: C05 and C04. Branch local required claims: none because all global. Alternative claim groups: none.\n\nUnsupported or unresolved requirements: none.\n\nReduced scope explicit: The rule covers only the specific commandline contains lsass.exe and image endswith procdump.exe. The original requirement might have been any lsass memory dump via procdump. This is specific but still covers. It's not a parent path only. So reduced_scope_explicit = false.\n\nDetection objective: \"Detect execution of procdump.exe targeting lsass.exe to dump credentials.\" Provide concise.\n\nEvidence utilization: graph_evidence empty. reference_utilization_summary: we used references R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12. But we need to cite only if used. We used them as evidence. So graph_evidence_aliases empty. reference_utilization_summary: \"References R01-R12 support the detection of procdump usage against lsass.exe for credential dumping.\" graph_evidence_used false.\n\nAbstention or partial scope reason: empty.\n\nNow produce JSON with all fields.\n\nWe need identified_requirements list: each requirement with fields: requirement_id, role, source_span, observed_refs, reference_ids, modality. For REQ_01: role ACTOR, source_span \"procdump.exe\", observed_refs [\"obs-syn04_gen_01\"], reference_ids [\"R01\",\"R02\",\"R03\",\"R04\",\"R05\",\"R06\",\"R07\",\"R08\",\"R09\",\"R10\",\"R11\",\"R12\"]? Actually reference_ids should be list of reference aliases used for that requirement. We can list all relevant references. For REQ_02: role TARGET, source_span \"lsass.exe\", observed_refs [\"obs-syn04_gen_01\"], reference_ids same.\n\nBut maybe we should list only those that directly support. But we can include all. It's okay.\n\nRequirement_to_candidate_mappings: list of mapping objects: requirement_id, candidate_aliases, mapping_rationale. For REQ_01: candidate_aliases [\"C05\"], rationale \"Image endswith procdump.exe\". For REQ_02: candidate_aliases [\"C04\"], rationale \"CommandLine contains lsass.exe\".\n\nselected_aliases: [\"C05\",\"C04\"].\n\npredicate_groups: [[\"C05\",\"C04\"]].\n\nglobal_required_claims: [\"C05\",\"C04\"].\n\nbranch_local_required_claims: empty.\n\nalternative_claim_groups: empty.\n\nrequirement_coverage_claims: list of requirement_id and candidate_aliases. For REQ_01: [\"C05\"]; REQ_02: [\"C04\"].\n\nunsupported_or_unresolved_requirements: empty.\n\nreduced_scope_explicit: false.\n\ndetection_objective: \"Detect execution of procdump.exe targeting lsass.exe to dump credentials.\"\n\nevidence_utilization_and_graph_citations: graph_evidence_aliases [], reference_utilization_summary as above, graph_evidence_used false.\n\nabstention_or_partial_scope_reason: \"\".\n\nAlso abstain: false.\n\nLet's craft JSON."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 245963834700,
+    "load_duration": 23716900,
+    "prompt_eval_count": 4514,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 87850553000,
+    "eval_count": 1356,
+    "eval_duration": 157531116000
+  }
+}

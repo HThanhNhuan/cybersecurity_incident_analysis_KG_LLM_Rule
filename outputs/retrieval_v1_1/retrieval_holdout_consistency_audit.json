@@ -1,0 +1,100 @@
+{
+  "metadata": {
+    "audited_at": "2026-10-09T05:26:35.350895+00:00",
+    "holdout_file": "outputs/retrieval_v1_1/pilot_retrieval_holdout_set.json",
+    "annotated_file": "outputs/retrieval_v1_1/pilot_retrieval_holdout_annotated.json",
+    "milestone": "RETRIEVAL_HOLDOUT_CONSISTENCY_AUDIT"
+  },
+  "overall_status": "PASS",
+  "checks": {
+    "holdout_q06_apt28_mapping": {
+      "passed": true,
+      "contains_apt28": true,
+      "contains_g0007": true,
+      "excludes_g0020": true,
+      "expected_attack_ids_ok": true,
+      "query_text": "APT28 Fancy Bear G0007 GRU military intelligence Russian cyber espionage",
+      "expected_attack_ids": [
+        "G0007"
+      ]
+    },
+    "holdout_q08_scenario_semantics": {
+      "passed": true,
+      "scenario_is_aks_002": true,
+      "contains_aksaudit": true,
+      "has_certificate_approval_semantics": true,
+      "excludes_serviceaccount_token_access": true,
+      "expected_attack_ids_ok": true,
+      "query_text": "aks_002 AKSAudit Kubernetes certificate approval certificatesigningrequests PATCH authentication privileges",
+      "expected_attack_ids": [
+        "T1552"
+      ]
+    },
+    "identifier_uniqueness": {
+      "passed": true,
+      "all_query_ids_unique": true,
+      "all_ticket_ids_unique": true,
+      "total_queries": 10
+    },
+    "adjudication_target_validity": {
+      "passed": true,
+      "queries": {
+        "HOLDOUT-Q01": {
+          "query_valid": true,
+          "target_count": 4,
+          "check_passed": true
+        },
+        "HOLDOUT-Q02": {
+          "query_valid": true,
+          "target_count": 4,
+          "check_passed": true
+        },
+        "HOLDOUT-Q03": {
+          "query_valid": true,
+          "target_count": 2,
+          "check_passed": true
+        },
+        "HOLDOUT-Q04": {
+          "query_valid": true,
+          "target_count": 3,
+          "check_passed": true
+        },
+        "HOLDOUT-Q05": {
+          "query_valid": true,
+          "target_count": 12,
+          "check_passed": true
+        },
+        "HOLDOUT-Q06": {
+          "query_valid": true,
+          "target_count": 1,
+          "check_passed": true
+        },
+        "HOLDOUT-Q07": {
+          "query_valid": true,
+          "target_count": 1,
+          "check_passed": true
+        },
+        "HOLDOUT-Q08": {
+          "query_valid": true,
+          "target_count": 3,
+          "check_passed": true
+        },
+        "HOLDOUT-Q09": {
+          "query_valid": true,
+          "target_count": 2,
+          "check_passed": true
+        },
+        "HOLDOUT-Q10": {
+          "query_valid": true,
+          "target_count": 3,
+          "check_passed": true
+        }
+      }
+    },
+    "catalog_evidence_references": {
+      "passed": true,
+      "total_adjudicated_targets_checked": 35,
+      "missing_evidence_ids": []
+    }
+  }
+}

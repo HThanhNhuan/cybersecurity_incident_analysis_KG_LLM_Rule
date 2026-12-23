@@ -1,0 +1,178 @@
+{
+  "bundle": {
+    "schema_version": "task03j_e_brgdg_v1",
+    "logsource_category": "process_creation",
+    "original_incident_objective": "Suspicious PowerShell Hidden Window Execution: Image: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\nCommandLine: powershell.exe -WindowStyle Hidden",
+    "extraction_completeness_status": "DETERMINISTIC_HINTS_COMPLETE",
+    "requirements": [
+      {
+        "requirement_id": "REQ_01",
+        "role": "ACTOR",
+        "source_text_span": "powershell.exe",
+        "observed_evidence_refs": [
+          "OBS-TKT-TKT-FINAL04C-SMOKE-002"
+        ],
+        "expected_telemetry_semantics": "process_creation:Image:endswith_or_contains:powershell.exe",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Entailed by authorized observation facts.",
+        "alternative_group_id": null
+      },
+      {
+        "requirement_id": "REQ_02",
+        "role": "ACTION",
+        "source_text_span": "-WindowStyle",
+        "observed_evidence_refs": [
+          "OBS-TKT-TKT-FINAL04C-SMOKE-002"
+        ],
+        "expected_telemetry_semantics": "process_creation:CommandLine:contains:-WindowStyle",
+        "modality": "GLOBAL_REQUIRED",
+        "uncertainty_status": "EXPLICIT",
+        "explanation_and_limitations": "Explicit CLI switch/flag in ticket entailed in CommandLine.",
+        "alternative_group_id": null
+      }
+    ],
+    "alternative_groups": [],
+    "unmatched_clauses": [],
+    "extraction_limitations": []
+  },
+  "mapping": {
+    "module_version": "task03j_e_brgdg_v1",
+    "mappings": [
+      {
+        "requirement_id": "REQ_01",
+        "role": "ACTOR",
+        "modality": "GLOBAL_REQUIRED",
+        "source_text_span": "powershell.exe",
+        "support_classification": "SUPPORTED",
+        "semantic_coverage_verified": true,
+        "lexical_overlap_diagnostic": [
+          "C02"
+        ],
+        "matched_candidates": [
+          {
+            "alias": "C02",
+            "representative_candidate_id": "beh_1402a1879b1b",
+            "field": "Image",
+            "operator": "endswith",
+            "value": "\\powershell.exe",
+            "observed_source_ref": "OBS-TKT-TKT-FINAL04C-SMOKE-002",
+            "supporting_observation_ids": [
+              "OBS-TKT-TKT-FINAL04C-SMOKE-002"
+            ],
+            "observation_local_feasible": true,
+            "reference_knowledge_id": null,
+            "attribution_class": "FLAT_ONLY"
+          }
+        ],
+        "parent_path_only_candidates": [],
+        "graph_attribution_classes": [
+          "FLAT_ONLY"
+        ]
+      },
+      {
+        "requirement_id": "REQ_02",
+        "role": "ACTION",
+        "modality": "GLOBAL_REQUIRED",
+        "source_text_span": "-WindowStyle",
+        "support_classification": "SUPPORTED",
+        "semantic_coverage_verified": true,
+        "lexical_overlap_diagnostic": [
+          "C01"
+        ],
+        "matched_candidates": [
+          {
+            "alias": "C01",
+            "representative_candidate_id": "beh_a2b102b2c578",
+            "field": "CommandLine",
+            "operator": "contains",
+            "value": "-WindowStyle",
+            "observed_source_ref": "OBS-TKT-TKT-FINAL04C-SMOKE-002",
+            "supporting_observation_ids": [
+              "OBS-TKT-TKT-FINAL04C-SMOKE-002"
+            ],
+            "observation_local_feasible": true,
+            "reference_knowledge_id": null,
+            "attribution_class": "FLAT_ONLY"
+          }
+        ],
+        "parent_path_only_candidates": [],
+        "graph_attribution_classes": [
+          "FLAT_ONLY"
+        ]
+      }
+    ],
+    "supported_count": 2,
+    "ambiguous_count": 0,
+    "total_requirements": 2,
+    "constraint_closure": {
+      "module_version": "task03i_c_methodology_v1",
+      "case_id": "brgdg_map",
+      "logsource_category": "process_creation",
+      "local_role_availability": true,
+      "candidate_compatibility": true,
+      "requirement_closure": true,
+      "structural_feasibility": true,
+      "complete_c0_feasibility": true,
+      "semantic_sufficiency": "NOT_ESTABLISHED_BY_STRUCTURE",
+      "rejected_unknown_requirement_candidates": [],
+      "rejected_logsource_candidates": [],
+      "observation_reports": [
+        {
+          "observation_id": "OBS-TKT-TKT-FINAL04C-SMOKE-002",
+          "local_role_availability": {
+            "has_image": true,
+            "has_command_or_target": true
+          },
+          "pair_compatibility": true,
+          "multi_candidate_closure": true,
+          "requirement_closure_feasible": true,
+          "structural_feasible": true,
+          "complete_c0_feasible": true,
+          "max_closure_size": 3,
+          "subsets_evaluated": 3,
+          "total_bounded_subsets": 3,
+          "bounded_search_complete": true,
+          "search_limitation": null,
+          "candidates": [
+            {
+              "alias": "C02",
+              "field": "Image",
+              "operator": "endswith",
+              "operator_case_semantics": "CASE_INSENSITIVE_WINDOWS_STRING",
+              "mandatory_companion_roles": [
+                "MUST_PAIR_WITH_COMMAND_OR_TARGET_PREDICATE"
+              ],
+              "unknown_requirements": [],
+              "mutually_compatible_partner_aliases": [
+                "C01"
+              ],
+              "has_mutually_compatible_partner": true
+            },
+            {
+              "alias": "C01",
+              "field": "CommandLine",
+              "operator": "contains",
+              "operator_case_semantics": "CASE_INSENSITIVE_WINDOWS_STRING",
+              "mandatory_companion_roles": [
+                "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+              ],
+              "unknown_requirements": [],
+              "mutually_compatible_partner_aliases": [
+                "C02"
+              ],
+              "has_mutually_compatible_partner": true
+            }
+          ]
+        }
+      ],
+      "operator_case_semantics": {
+        "contains": "CASE_INSENSITIVE_WINDOWS_STRING",
+        "equals": "CASE_INSENSITIVE_WINDOWS_STRING",
+        "startswith": "CASE_INSENSITIVE_WINDOWS_STRING",
+        "endswith": "CASE_INSENSITIVE_WINDOWS_STRING",
+        "re": "CASE_SENSITIVE_REGEX_UNLESS_INLINE_FLAG"
+      }
+    }
+  }
+}

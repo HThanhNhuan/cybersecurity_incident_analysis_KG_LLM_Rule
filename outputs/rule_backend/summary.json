@@ -1,0 +1,75 @@
+{
+  "environment": {
+    "platform": "Windows-10-10.0.26200",
+    "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "pySigma_version": "1.5.1",
+    "sigma_cli_version": "3.1.0",
+    "pysigma_backend_splunk_version": "2.1.0",
+    "pysigma_pipeline_sysmon_version": "2.0.0",
+    "pysigma_pipeline_windows_version": "2.0.1",
+    "primary_backend": "Splunk SPL (pysigma-backend-splunk)",
+    "default_processing_pipeline": "sysmon",
+    "discovered_pipelines": [
+      "splunk_cim",
+      "splunk_sysmon_acceleration",
+      "splunk_windows",
+      "sysmon",
+      "windows-audit",
+      "windows-logsources"
+    ]
+  },
+  "cases_evaluated": 3,
+  "conversion_success_rate": 1.0,
+  "conversion_failure_rate": 0.0,
+  "unsupported_feature_rate": 0.0,
+  "schema_compatible_rule_rate": 0.0,
+  "missing_field_count": 6,
+  "missing_field_frequency": {
+    "CommandLine": 2,
+    "Image": 2,
+    "DestinationIp": 1,
+    "DestinationPort": 1
+  },
+  "cli_independent_checks": {
+    "cases_checked": 3,
+    "cases_converted": 3,
+    "failures": 0,
+    "runs": [
+      {
+        "case_id": "case_01_powershell_encoded",
+        "command": "C:\\CT502H\\thesis-cti\\.venv\\Scripts\\sigma.exe convert -t splunk -p sysmon C:\\CT502H\\thesis-cti\\outputs\\rule_generation\\examples\\case_01_powershell_encoded\\sigma_rule.yml",
+        "exit_code": 0,
+        "success": true,
+        "query": "EventID=1 Image=\"*powershell.exe\" CommandLine=\"*-enc*\"",
+        "stdout": "EventID=1 Image=\"*powershell.exe\" CommandLine=\"*-enc*\"\n",
+        "stderr": "Parsing Sigma rules\n",
+        "sigma_cli_version": "3.1.0",
+        "backend_package_version": "2.1.0"
+      },
+      {
+        "case_id": "case_02_scheduled_task",
+        "command": "C:\\CT502H\\thesis-cti\\.venv\\Scripts\\sigma.exe convert -t splunk -p sysmon C:\\CT502H\\thesis-cti\\outputs\\rule_generation\\examples\\case_02_scheduled_task\\sigma_rule.yml",
+        "exit_code": 0,
+        "success": true,
+        "query": "EventID=1 Image=\"*schtasks.exe\" CommandLine=\"*/create*\"",
+        "stdout": "EventID=1 Image=\"*schtasks.exe\" CommandLine=\"*/create*\"\n",
+        "stderr": "Parsing Sigma rules\n",
+        "sigma_cli_version": "3.1.0",
+        "backend_package_version": "2.1.0"
+      },
+      {
+        "case_id": "case_03_c2_network_connection",
+        "command": "C:\\CT502H\\thesis-cti\\.venv\\Scripts\\sigma.exe convert -t splunk -p sysmon C:\\CT502H\\thesis-cti\\outputs\\rule_generation\\examples\\case_03_c2_network_connection\\sigma_rule.yml",
+        "exit_code": 0,
+        "success": true,
+        "query": "EventID=3 DestinationIp=\"198.51.100.25\" DestinationPort=443",
+        "stdout": "EventID=3 DestinationIp=\"198.51.100.25\" DestinationPort=443\n",
+        "stderr": "Parsing Sigma rules\n",
+        "sigma_cli_version": "3.1.0",
+        "backend_package_version": "2.1.0"
+      }
+    ]
+  },
+  "verdict": "PASS WITH TELEMETRY LIMITATION \u2014 backend translation is complete, but actual telemetry schema evidence is incomplete or unavailable: repository telemetry consists of Microsoft Defender for Endpoint (MDE / Kusto) schemas without an official MDE processing pipeline for process creation, and network connection telemetry (devicenetworkevents.jsonl / Sysmon Event 3) is absent from kusto_data.",
+  "evaluated_at": "2026-10-18T03:25:05.733084+00:00"
+}

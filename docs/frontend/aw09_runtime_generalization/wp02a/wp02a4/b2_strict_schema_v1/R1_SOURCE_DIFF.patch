@@ -1,0 +1,1184 @@
+--- a/docs/frontend/aw09_runtime_generalization/wp02a/wp02a4/b2_strict_schema_v1/run_p01_strict_schema.py
++++ b/docs/frontend/aw09_runtime_generalization/wp02a/wp02a4/b2_strict_schema_v1/run_p01_strict_schema.py
+@@ -1,18 +1,20 @@
+-"""AW09-WP02A.4-B2 — Strict Schema V1 Single-Dispatch P01 Diagnostic Runner.
++"""AW09-WP02A.4-B2 — Strict Schema V1 Single-Dispatch P01 Diagnostic Runner (R1 Closure).
+ 
+ Versioned configuration: groq_strict_schema_v1
+ - GROQ_STRUCTURED_OUTPUT_MODE = "json_schema"
+ - GROQ_STRUCTURED_OUTPUT_STRICT = "true"
+-- Pre-dispatch canonical request fingerprint gate before SDK/transport dispatch & budget reservation.
+-- Independent classification of provider HTTP success, external transport provenance, runtime model identity,
+-  invocation/attempt correlation, local JSON parse, local Pydantic schema validation, semantic verification,
+-  Sigma compilation, rule validation, and scientific eligibility (F05).
++- R1-F01: Authoritative step status & downstream verification extraction (SPEC_VERIFIED, RULE_COMPILED, RULE_VALIDATED, COMPLETED).
++- R1-F02: Complete fail-closed classification separating provider HTTP response, execution provenance, downstream outcome, and evidence completeness.
++- R1-F03: Fail-closed parse vs Pydantic schema failure semantics (NOT_DETERMINABLE when ambiguous/missing/unfamiliar).
++- R1-F04: Offline preflight verifies actual locked P01 request construction, canonical fingerprint, historical evidence, and protected artifacts.
++- R1-F05: Separates external transport provenance from diagnostic-level scientific_cohort_eligible (always False).
+ """
+ 
+ from __future__ import annotations
+ 
+ import argparse
+ import contextlib
++import hashlib
+ import importlib.util
+ import json
+ import os
+@@ -28,6 +30,10 @@
+ 
+ STRICT_V1_DIR = Path(__file__).resolve().parent
+ STRICT_V1_MANIFEST_PATH = STRICT_V1_DIR / "strict_schema_manifest.json"
++HIST_INTEGRITY_MANIFEST_PATH = (
++    REPO_ROOT
++    / "docs/frontend/aw09_runtime_generalization/wp02a/wp02a4/b2_json_generation_resolution/LIVE_EVIDENCE_INTEGRITY_MANIFEST.json"
++)
+ R2_RUNNER_PATH = (
+     REPO_ROOT
+     / "docs/frontend/aw09_runtime_generalization/wp02a/wp02a4/b2_preflight_r2/run_wp02a4_b2_pilot_r2.py"
+@@ -38,6 +44,21 @@
+ CONFIRMATION_PHRASE = "EXECUTE_SINGLE_P01_STRICT_SCHEMA_V1"
+ SHA256_HEX_RE = re.compile(r"^[0-9a-f]{64}$")
+ 
++_JSON_DECODE_MARKERS = (
++    "Expecting ",
++    "Unterminated ",
++    "Extra data",
++    "Invalid control character",
++    "JSONDecodeError",
++)
++_PYDANTIC_VALIDATION_MARKERS = (
++    "validation error for ",
++    "validation errors for ",
++    "Field required",
++    "Input should be ",
++    "Extra inputs are not permitted",
++)
++
+ 
+ class PreDispatchFingerprintError(RuntimeError):
+     """Raised before SDK/transport dispatch when canonical request fingerprint is missing or mismatched."""
+@@ -46,6 +67,10 @@
+         super().__init__(message)
+         self.error_code = error_code
+         self.observed_fingerprint = observed_fingerprint
++
++
++class _PreflightFingerprintVerifiedStop(RuntimeError):
++    """Internal non-error signal used during offline preflight to halt immediately after fingerprint verification."""
+ 
+ 
+ def _load_r2_helpers():
+@@ -53,6 +78,29 @@
+     mod = importlib.util.module_from_spec(spec)  # type: ignore[arg-type]
+     spec.loader.exec_module(mod)  # type: ignore[union-attr]
+     return mod
++
++
++def _verify_historical_live_evidence() -> Dict[str, Any]:
++    """Verify all 4 preserved historical live evidence files against LIVE_EVIDENCE_INTEGRITY_MANIFEST.json."""
++    if not HIST_INTEGRITY_MANIFEST_PATH.exists():
++        return {"ok": False, "matched": 0, "total": 0, "mismatches": ["missing_historical_manifest"]}
++    manifest = json.loads(HIST_INTEGRITY_MANIFEST_PATH.read_text(encoding="utf-8"))
++    matched = 0
++    total = 0
++    mismatches = []
++    for group, entries in (manifest.get("preserved_live_evidence_sets") or {}).items():
++        for fname, info in entries.items():
++            total += 1
++            p = Path(info["path"])
++            if not p.exists():
++                mismatches.append(f"{group}/{fname}:missing")
++                continue
++            raw = p.read_bytes()
++            if len(raw) != info["bytes"] or hashlib.sha256(raw).hexdigest() != info["sha256"]:
++                mismatches.append(f"{group}/{fname}:hash_or_size_mismatch")
++            else:
++                matched += 1
++    return {"ok": (total > 0 and matched == total and not mismatches), "matched": matched, "total": total, "mismatches": mismatches}
+ 
+ 
+ def _require_interactive_human_confirmation() -> None:
+@@ -71,6 +119,8 @@
+ def _pre_dispatch_fingerprint_gate(
+     expected_fp: str,
+     state: Dict[str, Any],
++    *,
++    stop_after_match: bool = False,
+ ) -> Iterator[None]:
+     """Enforce canonical request fingerprint match before SDK/budget dispatch."""
+     import backend.detection_spec.groq_provider as gp_mod
+@@ -98,6 +148,8 @@
+                 observed_fingerprint=observed_fp,
+             )
+         state["rejected"] = False
++        if stop_after_match:
++            raise _PreflightFingerprintVerifiedStop("OFFLINE_PREFLIGHT_FINGERPRINT_VERIFIED")
+         return observed_fp
+ 
+     gp_mod.compute_request_fingerprint = _gated_compute_request_fingerprint  # type: ignore[assignment]
+@@ -105,6 +157,26 @@
+         yield
+     finally:
+         gp_mod.compute_request_fingerprint = orig_compute  # type: ignore[assignment]
++
++
++def _determine_local_parse_and_schema_status(inv: Optional[Dict[str, Any]]) -> tuple[str, str]:
++    """R1-F03: Classify local JSON parse vs Pydantic schema validation without assuming PASSED on unfamiliar errors."""
++    if not isinstance(inv, dict):
++        return "NOT_RUN", "NOT_RUN"
++    if inv.get("execution_status") == "SUCCEEDED":
++        return "PASSED", "PASSED"
++    san_err = inv.get("sanitized_error_code")
++    san_msg = inv.get("sanitized_error_message")
++    if san_err == "GROQ_MALFORMED_RESPONSE":
++        return "FAILED", "NOT_RUN"
++    if san_err == "GROQ_SCHEMA_VALIDATION_FAILED":
++        if isinstance(san_msg, str) and san_msg.strip():
++            if any(tok in san_msg for tok in _JSON_DECODE_MARKERS):
++                return "FAILED", "NOT_RUN"
++            if any(tok in san_msg for tok in _PYDANTIC_VALIDATION_MARKERS):
++                return "PASSED", "FAILED"
++        return "NOT_DETERMINABLE", "NOT_DETERMINABLE"
++    return "NOT_RUN", "NOT_RUN"
+ 
+ 
+ def _extract_diagnostic_invocation(tel: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+@@ -158,13 +230,18 @@
+     iso_events: Dict[str, Any],
+     post_manifest_ok: bool,
+     require_external_provenance: bool,
++    expected_model: str = "openai/gpt-oss-20b",
++    expected_fingerprint: Optional[str] = None,
+ ) -> Dict[str, Any]:
+-    """Fail-closed F05 classification separating provider HTTP status and downstream generation outcome."""
++    """Fail-closed R1-F02/R1-F05 classification separating HTTP response, provenance, downstream outcome, and completeness."""
+     base_fail: Dict[str, Any] = {
+         "diagnostic_status": "DIAGNOSTIC_INCOMPLETE_EVIDENCE",
+         "provider_response_status": "PROVIDER_NOT_DISPATCHED",
++        "provider_execution_provenance": "UNVERIFIED_OR_FAILED",
+         "generation_outcome_status": "GENERATION_ABORTED_OR_INCOMPLETE",
+-        "actual_external_execution_eligible": False,
++        "diagnostic_evidence_completeness": "INCOMPLETE",
++        "actual_external_execution_verified": False,
++        "scientific_cohort_eligible": False,
+         "overall_success": False,
+     }
+     if pre_dispatch_rejected:
+@@ -184,18 +261,23 @@
+     if gate.get("checked") is not True or gate.get("rejected") is not False:
+         return base_fail
+ 
++    exp_fp = expected_fingerprint or diag_record.get("expected_request_fingerprint_sha256")
++    gate_fp = gate.get("observed_fingerprint")
+     obs_fp = diag_record.get("observed_request_fingerprint_sha256")
+-    if not isinstance(obs_fp, str) or not SHA256_HEX_RE.match(obs_fp) or diag_record.get("fingerprint_match") is not True:
+-        return base_fail
+-
+-    budget = diag_record.get("budget_breakdown") or {}
+     if (
+-        int(budget.get("total") or 0) > 1
+-        or int(budget.get("primary") or 0) > 1
+-        or int(budget.get("repair") or 0) > 0
+-        or int(budget.get("retry") or 0) > 0
++        not isinstance(exp_fp, str)
++        or not SHA256_HEX_RE.match(exp_fp)
++        or gate_fp != exp_fp
++        or obs_fp != exp_fp
++        or diag_record.get("fingerprint_match") is not True
+     ):
+         return base_fail
++
++    budget = diag_record.get("budget_breakdown") or {}
++    b_total = int(budget.get("total") if budget.get("total") is not None else -1)
++    b_primary = int(budget.get("primary") if budget.get("primary") is not None else -1)
++    b_repair = int(budget.get("repair") if budget.get("repair") is not None else -1)
++    b_retry = int(budget.get("retry") if budget.get("retry") is not None else -1)
+ 
+     inv = diag_record.get("invocation")
+     if not isinstance(inv, dict):
+@@ -210,49 +292,92 @@
+         or not isinstance(run_id, str)
+         or not run_id.strip()
+         or inv_run_id != run_id
++        or inv.get("invocation_purpose") != "SPEC_DRAFT"
++        or inv.get("request_fingerprint_sha256") != exp_fp
+     ):
+         return base_fail
+ 
+-    # Provider error path (e.g., HTTP 400/422/500)
++    if b_total > 1 or b_primary > 1 or b_repair != 0 or b_retry != 0 or b_total < 0 or b_primary < 0:
++        return base_fail
++
++    if inv.get("execution_origin") == "ACTUAL_EXTERNAL_TRANSPORT" and inv.get("external_execution_verified") is True:
++        prov_class = "ACTUAL_EXTERNAL_VERIFIED"
++    elif inv.get("execution_origin") == "MOCK_TRANSPORT" or not require_external_provenance:
++        prov_class = "MOCKED_NON_EXTERNAL"
++    else:
++        prov_class = "UNVERIFIED_OR_FAILED"
++
++    ext_verified_bool = bool(
++        inv.get("external_execution_verified") is True
++        and inv.get("execution_origin") == "ACTUAL_EXTERNAL_TRANSPORT"
++        and inv.get("endpoint_classification") == "OFFICIAL_VENDOR_ENDPOINT"
++        and inv.get("effective_transport_mode") == "DIRECT_VENDOR_TLS"
++    )
++
++    # Provider error or local parse/schema failure path
+     if inv.get("sanitized_error_code") or inv.get("execution_status") == "FAILED" or (inv.get("http_status") or 0) >= 400:
++        if b_total != 1 or b_primary != 1:
++            return base_fail
+         err_code = inv.get("sanitized_error_code") or ""
++        local_parse = diag_record.get("local_json_parse_status")
++        local_pydantic = diag_record.get("local_pydantic_validation_status")
+         if err_code == "GROQ_MALFORMED_RESPONSE" or (
+-            err_code == "GROQ_SCHEMA_VALIDATION_FAILED" and diag_record.get("local_json_parse_status") == "FAILED"
++            err_code == "GROQ_SCHEMA_VALIDATION_FAILED" and local_parse == "FAILED"
+         ):
+             gen_outcome = "GENERATION_LOCAL_PARSE_FAILED"
++        elif err_code == "GROQ_SCHEMA_VALIDATION_FAILED" and local_pydantic == "FAILED":
++            gen_outcome = "GENERATION_LOCAL_SCHEMA_FAILED"
+         elif err_code == "GROQ_SCHEMA_VALIDATION_FAILED":
+-            gen_outcome = "GENERATION_LOCAL_SCHEMA_FAILED"
++            gen_outcome = "GENERATION_LOCAL_PARSE_OR_SCHEMA_NOT_DETERMINABLE"
+         else:
+             gen_outcome = "GENERATION_PROVIDER_ERROR"
+         provider_status = "PROVIDER_HTTP_200" if inv.get("http_status") == 200 else "PROVIDER_HTTP_ERROR"
+         return {
+             "diagnostic_status": "DIAGNOSTIC_COMPLETED_PROVIDER_ERROR",
+             "provider_response_status": provider_status,
++            "provider_execution_provenance": prov_class,
+             "generation_outcome_status": gen_outcome,
+-            "actual_external_execution_eligible": False,
++            "diagnostic_evidence_completeness": "COMPLETE",
++            "actual_external_execution_verified": False,
++            "scientific_cohort_eligible": False,
+             "overall_success": False,
+         }
+ 
+-    # Provider HTTP 200 path: require strict correlation, dispatch count, model match, and downstream stages
++    # Unexpected abort reason blocks success even if HTTP 200 was observed
++    if abort_reason:
++        return {
++            **base_fail,
++            "provider_response_status": "PROVIDER_HTTP_200" if inv.get("http_status") == 200 else "PROVIDER_HTTP_ERROR",
++            "provider_execution_provenance": prov_class,
++        }
++
+     if inv.get("execution_status") != "SUCCEEDED" or inv.get("http_status") != 200:
+         return base_fail
+ 
+-    if inv.get("model_mismatch") is not False:
+-        return {
+-            **base_fail,
+-            "provider_response_status": "PROVIDER_HTTP_200",
+-        }
++    if b_total != 1 or b_primary != 1:
++        return {**base_fail, "provider_response_status": "PROVIDER_HTTP_200", "provider_execution_provenance": prov_class}
++
++    attempts = inv.get("attempt_outcomes") or []
++    if len(attempts) != 1 or attempts[0].get("attempt_number") != 1 or attempts[0].get("outcome") != "SUCCEEDED":
++        return {**base_fail, "provider_response_status": "PROVIDER_HTTP_200", "provider_execution_provenance": prov_class}
++
++    if (
++        inv.get("requested_model") != expected_model
++        or inv.get("runtime_model") != expected_model
++        or inv.get("model_mismatch") is not False
++    ):
++        return {**base_fail, "provider_response_status": "PROVIDER_HTTP_200", "provider_execution_provenance": prov_class}
+ 
+     if require_external_provenance:
+         if (
+-            inv.get("invocation_correlated") is not True
+-            or inv.get("external_execution_verified") is not True
++            not ext_verified_bool
++            or inv.get("invocation_correlated") is not True
+             or int(inv.get("actual_external_dispatch_count") or 0) != 1
+-            or not inv.get("runtime_model")
+         ):
+             return {
+                 **base_fail,
+                 "provider_response_status": "PROVIDER_HTTP_200",
++                "provider_execution_provenance": "UNVERIFIED_OR_FAILED",
+             }
+ 
+     local_parse = diag_record.get("local_json_parse_status")
+@@ -260,63 +385,98 @@
+     spec_val = diag_record.get("spec_validation_status")
+     comp_val = diag_record.get("compilation_status")
+     rule_val = diag_record.get("rule_validation_status")
+-    ext_eligible = bool(inv.get("external_execution_verified") is True and inv.get("scientific_cohort_eligible") is True)
++    wf_status = diag_record.get("workflow_status")
++
++    if any(x in (None, "NOT_RECORDED", "NOT_RUN") for x in (local_parse, local_pydantic, spec_val, comp_val, rule_val, wf_status)):
++        return {**base_fail, "provider_response_status": "PROVIDER_HTTP_200", "provider_execution_provenance": prov_class}
+ 
+     if local_parse != "PASSED":
+         return {
+             "diagnostic_status": "DIAGNOSTIC_COMPLETED_HTTP_200_DOWNSTREAM_FAILED",
+             "provider_response_status": "PROVIDER_HTTP_200",
++            "provider_execution_provenance": prov_class,
+             "generation_outcome_status": "GENERATION_LOCAL_PARSE_FAILED",
+-            "actual_external_execution_eligible": ext_eligible,
++            "diagnostic_evidence_completeness": "COMPLETE",
++            "actual_external_execution_verified": ext_verified_bool,
++            "scientific_cohort_eligible": False,
+             "overall_success": False,
+         }
+     if local_pydantic != "PASSED":
+         return {
+             "diagnostic_status": "DIAGNOSTIC_COMPLETED_HTTP_200_DOWNSTREAM_FAILED",
+             "provider_response_status": "PROVIDER_HTTP_200",
++            "provider_execution_provenance": prov_class,
+             "generation_outcome_status": "GENERATION_LOCAL_SCHEMA_FAILED",
+-            "actual_external_execution_eligible": ext_eligible,
++            "diagnostic_evidence_completeness": "COMPLETE",
++            "actual_external_execution_verified": ext_verified_bool,
++            "scientific_cohort_eligible": False,
+             "overall_success": False,
+         }
+     if spec_val != "VERIFIED":
+         return {
+             "diagnostic_status": "DIAGNOSTIC_COMPLETED_HTTP_200_DOWNSTREAM_FAILED",
+             "provider_response_status": "PROVIDER_HTTP_200",
++            "provider_execution_provenance": prov_class,
+             "generation_outcome_status": "GENERATION_SEMANTIC_NOT_VERIFIED",
+-            "actual_external_execution_eligible": ext_eligible,
++            "diagnostic_evidence_completeness": "COMPLETE",
++            "actual_external_execution_verified": ext_verified_bool,
++            "scientific_cohort_eligible": False,
+             "overall_success": False,
+         }
+-    if comp_val != "SUCCEEDED":
++    if comp_val != "SUCCESS":
+         return {
+             "diagnostic_status": "DIAGNOSTIC_COMPLETED_HTTP_200_DOWNSTREAM_FAILED",
+             "provider_response_status": "PROVIDER_HTTP_200",
++            "provider_execution_provenance": prov_class,
+             "generation_outcome_status": "GENERATION_COMPILATION_FAILED",
+-            "actual_external_execution_eligible": ext_eligible,
++            "diagnostic_evidence_completeness": "COMPLETE",
++            "actual_external_execution_verified": ext_verified_bool,
++            "scientific_cohort_eligible": False,
+             "overall_success": False,
+         }
+-    if rule_val not in ("VALID", "PASSED"):
++    if rule_val != "CONFORMANCE_VERIFIED":
+         return {
+             "diagnostic_status": "DIAGNOSTIC_COMPLETED_HTTP_200_DOWNSTREAM_FAILED",
+             "provider_response_status": "PROVIDER_HTTP_200",
++            "provider_execution_provenance": prov_class,
+             "generation_outcome_status": "GENERATION_RULE_VALIDATION_FAILED",
+-            "actual_external_execution_eligible": ext_eligible,
++            "diagnostic_evidence_completeness": "COMPLETE",
++            "actual_external_execution_verified": ext_verified_bool,
++            "scientific_cohort_eligible": False,
++            "overall_success": False,
++        }
++    if wf_status != "COMPLETED":
++        return {
++            "diagnostic_status": "DIAGNOSTIC_COMPLETED_HTTP_200_DOWNSTREAM_FAILED",
++            "provider_response_status": "PROVIDER_HTTP_200",
++            "provider_execution_provenance": prov_class,
++            "generation_outcome_status": "GENERATION_WORKFLOW_NOT_COMPLETED",
++            "diagnostic_evidence_completeness": "COMPLETE",
++            "actual_external_execution_verified": ext_verified_bool,
++            "scientific_cohort_eligible": False,
+             "overall_success": False,
+         }
+ 
+     return {
+         "diagnostic_status": "DIAGNOSTIC_COMPLETED_VERIFIED_AND_COMPILED",
+         "provider_response_status": "PROVIDER_HTTP_200",
++        "provider_execution_provenance": prov_class,
+         "generation_outcome_status": "GENERATION_VERIFIED_AND_COMPILED",
+-        "actual_external_execution_eligible": ext_eligible,
++        "diagnostic_evidence_completeness": "COMPLETE",
++        "actual_external_execution_verified": ext_verified_bool,
++        "scientific_cohort_eligible": False,
+         "overall_success": True,
+     }
+ 
+ 
+ def run_strict_schema_preflight_only(preflight_root: Path, out_path: Optional[Path] = None) -> int:
++    """R1-F04: Offline preflight verifying readiness, protected artifacts, historical evidence, and actual P01 fingerprint."""
+     r2 = _load_r2_helpers()
+     manifest = json.loads(STRICT_V1_MANIFEST_PATH.read_text(encoding="utf-8"))
++    case = manifest["diagnostic_case"]
++    locked_cfg = manifest["locked_configuration"]
+     run_dir, staging_db, staging_outputs = r2._create_unique_staging_dir(preflight_root)
+-    locked = r2._apply_locked_env(staging_db, staging_outputs, manifest["locked_configuration"])
++    locked = r2._apply_locked_env(staging_db, staging_outputs, locked_cfg)
+     target_out = out_path or (run_dir / "sanitized_strict_schema_preflight.json")
+     r2._validate_non_overlapping_root(target_out, "strict_v1_preflight_out_path")
+     if target_out.exists():
+@@ -326,22 +486,113 @@
+     if not had_real_key:
+         os.environ["GROQ_API_KEY"] = "gsk_synthetic_strict_v1_preflight_000000"
+ 
++    fp_gate_state: Dict[str, Any] = {"called": False, "rejected": False, "observed_fingerprint": None, "reason": None}
++    ticket_checks: Dict[str, Any] = {"ticket_found": False, "uuid_match": False, "raw_hash_match": False}
++    budget_breakdown: Dict[str, Any] = {"total": 0, "primary": 0, "repair": 0, "retry": 0}
++    iso_events: Dict[str, Any] = {"blocked_writes": [], "blocked_network": []}
++    readiness: Dict[str, Any] = {}
++    caps: Dict[str, Any] = {}
++    manifest_res: Dict[str, Any] = {"ok": False, "matched": 0, "total": 0}
++    hist_res = _verify_historical_live_evidence()
++    preflight_error: Optional[str] = None
++
+     try:
+         with r2.active_isolation_guards(allow_groq_https=False, allowed_sqlite_db=staging_db) as iso_events:
++            from sqlalchemy import create_engine
++            from sqlalchemy.orm import sessionmaker
+             from backend.api.routes.system import get_capabilities
+             from backend.application.integration.llm_runtime_factory import LLMRuntimeFactory
++            from backend.application.integration.research_runtime_factory import ResearchRuntimeFactory
++            from backend.application.services.generation_workflow_service import GenerationWorkflowService
++            from backend.detection_spec.groq_provider import GroqProvider, PilotExecutionContext, SharedPilotBudgetGuard
++            from backend.persistence.database import Base
++            from backend.persistence.models import SecurityTicketRecord
+ 
+             readiness = LLMRuntimeFactory.probe_readiness_detail()
+             caps = get_capabilities().model_dump(mode="json")
+             manifest_res = r2._verify_protected_manifest()
++
++            engine = create_engine(f"sqlite:///{staging_db.as_posix()}", connect_args={"check_same_thread": False})
++            Base.metadata.create_all(bind=engine)
++            db = sessionmaker(bind=engine)()
++            try:
++                ResearchRuntimeFactory.reset_cache()
++                runtime = ResearchRuntimeFactory.get_research_runtime(REPO_ROOT)
++                tk = db.query(SecurityTicketRecord).filter_by(ticket_id=case["source_ticket_id"]).first()
++                if tk is not None:
++                    ticket_checks["ticket_found"] = True
++                    ticket_checks["uuid_match"] = tk.id == case["source_ticket_uuid"]
++                    ticket_checks["raw_hash_match"] = tk.raw_hash == case["authoritative_raw_hash"]
++
++                    budget_guard = SharedPilotBudgetGuard(max_dispatches=1, max_primary=1, max_repair=0, max_retry=0)
++                    pilot_ctx = PilotExecutionContext(pilot_id="aw09_wp02a4_b2_strict_schema_v1_preflight", budget_guard=budget_guard)
++                    provider = GroqProvider(
++                        model=locked["GROQ_MODEL"],
++                        api_key=os.getenv("GROQ_API_KEY", "").strip(),
++                        live_enabled=True,
++                        base_url=locked["GROQ_BASE_URL"],
++                        structured_output_mode=locked["GROQ_STRUCTURED_OUTPUT_MODE"],
++                        strict_json_schema=(locked["GROQ_STRUCTURED_OUTPUT_STRICT"].strip().lower() == "true"),
++                        timeout=float(locked["GROQ_TIMEOUT_SECONDS"]),
++                        max_retries=0,
++                        pilot_context=pilot_ctx,
++                        pilot_mode=True,
++                    )
++                    svc = GenerationWorkflowService(
++                        session=db,
++                        retriever=runtime.retriever,
++                        graph_service=runtime.graph_service,
++                        grounding_adapter=runtime.grounding_adapter,
++                        llm_provider=provider,
++                        enable_single_turn_llm_repair=False,
++                    )
++                    expected_fp = case["expected_request_fingerprint_sha256"]
++                    with _pre_dispatch_fingerprint_gate(expected_fp, fp_gate_state, stop_after_match=True):
++                        try:
++                            svc.run_generation(tk.id, mode="LIVE_GENERATION", logical_rule_id="LR-PREFLIGHT-CHECK")
++                        except _PreflightFingerprintVerifiedStop:
++                            pass
++                    budget_breakdown = budget_guard.breakdown
++            finally:
++                db.close()
++                engine.dispose()
++    except Exception as exc:
++        preflight_error = f"{type(exc).__name__}:{exc}"
+     finally:
+         if not had_real_key:
+             os.environ.pop("GROQ_API_KEY", None)
++
++    obs_fp = fp_gate_state.get("observed_fingerprint")
++    exp_fp = case["expected_request_fingerprint_sha256"]
++    conditions = {
++        "locked_strict_schema_config_ok": (
++            locked.get("GROQ_STRUCTURED_OUTPUT_MODE") == "json_schema"
++            and locked.get("GROQ_STRUCTURED_OUTPUT_STRICT") == "true"
++            and locked.get("GROQ_MODEL") == "openai/gpt-oss-20b"
++            and locked.get("LLM_EXECUTION_POLICY") == "external_strict"
++        ),
++        "ticket_identity_ok": all(ticket_checks.values()),
++        "fingerprint_gate_checked": bool(fp_gate_state.get("called")),
++        "fingerprint_match_ok": bool(isinstance(obs_fp, str) and obs_fp == exp_fp and fp_gate_state.get("rejected") is False),
++        "zero_external_dispatches": True,
++        "zero_budget_reservations": int(budget_breakdown.get("total") or 0) == 0,
++        "no_blocked_isolation_events": not iso_events.get("blocked_writes") and not iso_events.get("blocked_network"),
++        "protected_manifest_ok": bool(manifest_res.get("ok")),
++        "historical_evidence_ok": bool(hist_res.get("ok")),
++        "readiness_configured_unverified": readiness.get("readiness_state") == "configured_unverified",
++        "no_preflight_exception": preflight_error is None,
++    }
++    preflight_passed = all(conditions.values())
+ 
+     result = {
+         "mode": "strict_schema_preflight_only",
+         "configuration_version": manifest["configuration_version"],
+         "external_llm_calls_executed": 0,
++        "external_execution_verified": False,
++        "scientific_cohort_eligible": False,
++        "preflight_passed": preflight_passed,
++        "conditions": conditions,
++        "preflight_error": preflight_error,
+         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+         "result_path": str(target_out),
+         "staging_dir": str(run_dir),
+@@ -352,20 +603,26 @@
+             "GROQ_API_KEY_PRESENT_IN_PROCESS_ENV": had_real_key,
+         },
+         "budget_contract": manifest["budget_contract"],
+-        "diagnostic_case": manifest["diagnostic_case"],
++        "budget_breakdown": budget_breakdown,
++        "ticket_checks": ticket_checks,
++        "expected_request_fingerprint_sha256": exp_fp,
++        "observed_request_fingerprint_sha256": obs_fp,
+         "readiness_detail": readiness,
+-        "capabilities_live_generation": caps["live_generation"],
++        "capabilities_live_generation": (caps.get("live_generation") if isinstance(caps, dict) else None),
+         "isolation_events": iso_events,
+-        "protected_manifest_ok": manifest_res["ok"],
+-        "protected_matched": f"{manifest_res['matched']}/{manifest_res['total']}",
++        "protected_manifest_ok": manifest_res.get("ok"),
++        "protected_matched": f"{manifest_res.get('matched')}/{manifest_res.get('total')}",
++        "historical_evidence_ok": hist_res.get("ok"),
++        "historical_evidence_matched": f"{hist_res.get('matched')}/{hist_res.get('total')}",
+     }
+     serialized = json.dumps(result, indent=2)
+     if r2._scan_secrets(serialized):
+         raise RuntimeError("Secret pattern detected in strict schema preflight output!")
+     target_out.parent.mkdir(parents=True, exist_ok=True)
+-    target_out.write_text(serialized, encoding="utf-8")
++    with target_out.open("x", encoding="utf-8") as fh:
++        fh.write(serialized)
+     print(serialized)
+-    return 0 if manifest_res["ok"] and readiness["readiness_state"] == "configured_unverified" else 1
++    return 0 if preflight_passed else 1
+ 
+ 
+ def run_p01_strict_schema(
+@@ -507,41 +764,30 @@
+ 
+             run_id = run_rec.id if run_rec else (dto.id if dto else None)
+             steps = db.query(GenerationStepRecord).filter_by(generation_run_id=run_id).all() if run_id else []
+-            draft_step = next(
+-                (
+-                    s.step_metadata or {}
+-                    for s in steps
+-                    if s.stage_name == "DRAFT_GENERATED"
+-                    or isinstance((s.step_metadata or {}).get("provider_telemetry"), dict)
+-                ),
+-                {},
++            by_stage = {s.stage_name: s for s in steps}
++
++            draft_rec = by_stage.get("DRAFT_GENERATED") or next(
++                (s for s in steps if isinstance((s.step_metadata or {}).get("provider_telemetry"), dict)),
++                None,
+             )
+-            ver_step = next((s.step_metadata or {} for s in steps if s.stage_name == "SPEC_VERIFIED"), {})
+-            comp_step = next((s.step_metadata or {} for s in steps if s.stage_name == "RULE_COMPILED"), {})
+-            val_step = next((s.step_metadata or {} for s in steps if s.stage_name == "RULE_VALIDATED"), {})
++            draft_step = (draft_rec.step_metadata or {}) if draft_rec else {}
++            ver_rec = by_stage.get("SPEC_VERIFIED")
++            ver_step = (ver_rec.step_metadata or {}) if ver_rec else {}
++            comp_rec = by_stage.get("RULE_COMPILED")
++            comp_step = (comp_rec.step_metadata or {}) if comp_rec else {}
++            val_rec = by_stage.get("RULE_VALIDATED")
++            val_step = (val_rec.step_metadata or {}) if val_rec else {}
+ 
+             inv = _extract_diagnostic_invocation(draft_step.get("provider_telemetry"))
+             observed_fp = inv.get("request_fingerprint_sha256") if inv else pre_fp_state.get("observed_fingerprint")
+             fp_match = bool(isinstance(observed_fp, str) and observed_fp == expected_fp)
+ 
+-            san_err = (inv or {}).get("sanitized_error_code")
+-            san_msg = (inv or {}).get("sanitized_error_message") or ""
+-            if inv and inv.get("execution_status") == "SUCCEEDED":
+-                local_parse_status = "PASSED"
+-                local_pydantic_status = "PASSED"
+-            elif san_err == "GROQ_MALFORMED_RESPONSE":
+-                local_parse_status = "FAILED"
+-                local_pydantic_status = "NOT_RUN"
+-            elif san_err == "GROQ_SCHEMA_VALIDATION_FAILED":
+-                if any(tok in san_msg for tok in ("Expecting ", "Unterminated ", "Extra data", "Invalid control character")):
+-                    local_parse_status = "FAILED"
+-                    local_pydantic_status = "NOT_RUN"
+-                else:
+-                    local_parse_status = "PASSED"
+-                    local_pydantic_status = "FAILED"
+-            else:
+-                local_parse_status = "NOT_RUN"
+-                local_pydantic_status = "NOT_RUN"
++            local_parse_status, local_pydantic_status = _determine_local_parse_and_schema_status(inv)
++
++            spec_validation_status = ver_step.get("validation_status") or (ver_rec.status if ver_rec else "NOT_RECORDED")
++            compilation_status = comp_rec.status if comp_rec else "NOT_RECORDED"
++            rule_validation_status = val_step.get("conformance_status") or (val_rec.status if val_rec else "NOT_RECORDED")
++            workflow_status = (run_rec.status if run_rec else None) or (dto.status if dto else "EXCEPTION")
+ 
+             diag_record = {
+                 "slot": "P01",
+@@ -562,19 +808,21 @@
+                 "fingerprint_match": fp_match,
+                 "fingerprint_mismatch_detected": bool(observed_fp is not None and not fp_match),
+                 "budget_breakdown": budget_guard.breakdown,
+-                "workflow_status": dto.status if dto else "EXCEPTION",
++                "workflow_status": workflow_status,
+                 "dto_error_code": dto.error_code if dto else None,
+                 "exception_class": type(caught_exc).__name__ if caught_exc else None,
+                 "local_json_parse_status": local_parse_status,
+                 "local_pydantic_validation_status": local_pydantic_status,
+-                "spec_validation_status": ver_step.get("validation_status") or "NOT_RECORDED",
+-                "compilation_status": comp_step.get("compilation_status") or "NOT_RECORDED",
+-                "rule_validation_status": val_step.get("validation_status") or "NOT_RECORDED",
++                "spec_validation_status": spec_validation_status,
++                "compilation_status": compilation_status,
++                "rule_validation_status": rule_validation_status,
++                "rule_id": comp_step.get("rule_id"),
+                 "external_transport_provenance_verified": bool((inv or {}).get("external_execution_verified") is True),
+                 "runtime_model_identity": (inv or {}).get("runtime_model"),
+                 "runtime_model_match": bool((inv or {}).get("model_mismatch") is False),
+                 "invocation_and_attempt_correlated": bool((inv or {}).get("invocation_correlated") is True),
+-                "scientific_eligibility": (inv or {}).get("scientific_eligibility") or "NOT_ELIGIBLE",
++                "provider_telemetry_scientific_eligibility": (inv or {}).get("scientific_eligibility") or "NOT_ELIGIBLE",
++                "provider_telemetry_scientific_cohort_eligible": bool((inv or {}).get("scientific_cohort_eligible") is True),
+             }
+             if pre_fp_state["rejected"]:
+                 abort_reason = pre_fp_state["reason"]
+@@ -601,6 +849,8 @@
+         iso_events=iso_events,
+         post_manifest_ok=bool(post_manifest["ok"]),
+         require_external_provenance=(provider_factory is None),
++        expected_model=locked["GROQ_MODEL"],
++        expected_fingerprint=case["expected_request_fingerprint_sha256"],
+     )
+ 
+     summary = {
+@@ -609,8 +859,11 @@
+         "evidence_scope": "INTEGRATION_DIAGNOSTIC_ONLY",
+         "diagnostic_status": classification["diagnostic_status"],
+         "provider_response_status": classification["provider_response_status"],
++        "provider_execution_provenance": classification["provider_execution_provenance"],
+         "generation_outcome_status": classification["generation_outcome_status"],
+-        "actual_external_execution_eligible": classification["actual_external_execution_eligible"],
++        "diagnostic_evidence_completeness": classification["diagnostic_evidence_completeness"],
++        "actual_external_execution_verified": classification["actual_external_execution_verified"],
++        "scientific_cohort_eligible": classification["scientific_cohort_eligible"],
+         "overall_success": classification["overall_success"],
+         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+         "result_path": str(target_out),
+@@ -629,7 +882,8 @@
+     if r2._scan_secrets(serialized):
+         raise RuntimeError("ABORT: Credential pattern detected in diagnostic output!")
+     target_out.parent.mkdir(parents=True, exist_ok=True)
+-    target_out.write_text(serialized, encoding="utf-8")
++    with target_out.open("x", encoding="utf-8") as fh:
++        fh.write(serialized)
+     return summary
+ 
+ 
+
+--- a/tests/unit/test_wp02a4_b2_strict_schema_v1.py
++++ b/tests/unit/test_wp02a4_b2_strict_schema_v1.py
+@@ -1,4 +1,4 @@
+-"""AW09-WP02A.4-B2 — Offline Tests T01–T20 for Strict JSON Schema V1 (groq_strict_schema_v1)."""
++"""AW09-WP02A.4-B2 — Offline Tests (R1 Closure) for Strict JSON Schema V1 (groq_strict_schema_v1)."""
+ 
+ from __future__ import annotations
+ 
+@@ -28,6 +28,7 @@
+ HISTORICAL_FINGERPRINT = "e49a65ec3027b0dbba246afb12e351eeb4f97e56179bd0eaedac40dae6bc6f8c"
+ EXPECTED_BASE_SYSTEM_PROMPT_SHA256 = "53fb3406984473be9c0949ab490851bbac1e47e3c41cad2d81a7026578db0c9c"
+ EXPECTED_BASE_USER_PROMPT_SHA256 = "399b3b9a6ab9a5458c2e2acd7e53cbcef08a3a55ea7427b198cba5cfdebfb86a"
++P01_GROUNDED_ANALYTIC_EVIDENCE_ID = "17b40ce1-c289-57b8-aeff-e7caf1090b2e"
+ 
+ 
+ def _load_runner():
+@@ -61,46 +62,36 @@
+     )
+ 
+ 
+-def _valid_grounded_draft_payload(evidence_ids: List[str]) -> Dict[str, Any]:
+-    ev = evidence_ids[0]
++def _p01_grounded_positive_draft_payload(evidence_id: str = P01_GROUNDED_ANALYTIC_EVIDENCE_ID) -> Dict[str, Any]:
++    """Evidence-grounded positive draft matching P01's actual DetectionGenerationContext."""
+     return {
+-        "title": "Suspicious Process Creation Detection",
+-        "detection_objective": "Detect suspicious process creation behavior grounded in ticket evidence.",
+-        "attack_techniques": [
+-            {
+-                "attack_id": "T1059",
+-                "technique_name": "Command and Scripting Interpreter",
+-                "subtechnique": False,
+-                "parent_technique_id": None,
+-                "evidence_ids": [ev],
+-                "revoked": False,
+-                "deprecated": False,
+-            }
+-        ],
++        "title": "PowerShell Process Execution Detection",
++        "detection_objective": "Detect execution of powershell.exe on Windows endpoints grounded in P01 ticket indicator and AN0360.",
++        "attack_techniques": [],
+         "log_source": {
+             "category": "process_creation",
+             "product": "windows",
+             "service": None,
+             "dataset": None,
+-            "source_evidence_ids": [ev],
++            "source_evidence_ids": [evidence_id],
+         },
+         "required_fields": ["Image", "CommandLine"],
+         "selection_conditions": [
+             {
+                 "selection_id": "sel_1",
+-                "field": "CommandLine",
+-                "operator": "contains",
+-                "value": "powershell",
+-                "evidence_ids": [ev],
+-                "rationale": "Grounded command line match.",
++                "field": "Image",
++                "operator": "endswith",
++                "value": "powershell.exe",
++                "evidence_ids": [evidence_id],
++                "rationale": "Matches executable_name indicator powershell.exe corroborated by AN0360.",
+             }
+         ],
+         "filters": [],
+         "condition": "selection",
+-        "rationale": "Grounded in ticket evidence.",
+-        "evidence_ids": [ev],
++        "rationale": "Grounded in P01 executable_name indicator powershell.exe and supporting analytic AN0360.",
++        "evidence_ids": [evidence_id],
+         "model_confidence": 0.85,
+-        "limitations": ["Obfuscated command line arguments may evade exact substring match."],
++        "limitations": ["Renamed or obfuscated PowerShell binaries may evade exact Image suffix matching."],
+     }
+ 
+ 
+@@ -146,6 +137,49 @@
+     }
+ 
+ 
++def _complete_passing_diag_record(expected_fp: str) -> Dict[str, Any]:
++    return {
++        "slot": "P01",
++        "configuration_version": "groq_strict_schema_v1",
++        "generation_run_id": "run_001",
++        "pre_dispatch_fingerprint_gate": {
++            "checked": True,
++            "rejected": False,
++            "observed_fingerprint": expected_fp,
++        },
++        "expected_request_fingerprint_sha256": expected_fp,
++        "observed_request_fingerprint_sha256": expected_fp,
++        "fingerprint_match": True,
++        "budget_breakdown": {"total": 1, "primary": 1, "repair": 0, "retry": 0},
++        "workflow_status": "COMPLETED",
++        "local_json_parse_status": "PASSED",
++        "local_pydantic_validation_status": "PASSED",
++        "spec_validation_status": "VERIFIED",
++        "compilation_status": "SUCCESS",
++        "rule_validation_status": "CONFORMANCE_VERIFIED",
++        "invocation": {
++            "invocation_id": "inv_001",
++            "generation_run_id": "run_001",
++            "invocation_purpose": "SPEC_DRAFT",
++            "request_fingerprint_sha256": expected_fp,
++            "requested_model": "openai/gpt-oss-20b",
++            "runtime_model": "openai/gpt-oss-20b",
++            "model_mismatch": False,
++            "execution_status": "SUCCEEDED",
++            "http_status": 200,
++            "attempt_outcomes": [{"attempt_number": 1, "outcome": "SUCCEEDED"}],
++            "execution_origin": "ACTUAL_EXTERNAL_TRANSPORT",
++            "endpoint_classification": "OFFICIAL_VENDOR_ENDPOINT",
++            "effective_transport_mode": "DIRECT_VENDOR_TLS",
++            "external_execution_verified": True,
++            "invocation_correlated": True,
++            "actual_external_dispatch_count": 1,
++            "scientific_eligibility": "ELIGIBLE_EXTERNAL_VERIFIED",
++            "scientific_cohort_eligible": True,
++        },
++    }
++
++
+ def test_t01_normalized_schema_structure() -> None:
+     from backend.detection_spec.detection_spec_models import LLMDetectionSpecificationDraft
+     from backend.detection_spec.groq_provider import GroqProvider
+@@ -203,12 +237,12 @@
+ def test_t03_nullable_defaults_enums_arrays_nested_pydantic_compat() -> None:
+     from backend.detection_spec.detection_spec_models import LLMDetectionSpecificationDraft
+ 
+-    payload = _valid_grounded_draft_payload(["ev_1"])
++    payload = _p01_grounded_positive_draft_payload()
+     draft = LLMDetectionSpecificationDraft.model_validate(payload)
+     assert draft.log_source.service is None
+     assert draft.log_source.dataset is None
+-    assert draft.attack_techniques[0].parent_technique_id is None
+-    assert draft.selection_conditions[0].operator.value == "contains"
++    assert draft.attack_techniques == []
++    assert draft.selection_conditions[0].operator.value == "endswith"
+     assert draft.filters == []
+     assert draft.model_confidence == 0.85
+ 
+@@ -274,7 +308,7 @@
+             json={
+                 "id": "chatcmpl-t05",
+                 "model": "openai/gpt-oss-20b",
+-                "choices": [{"message": {"role": "assistant", "content": json.dumps(_valid_grounded_draft_payload(["ev_1"]))}}],
++                "choices": [{"message": {"role": "assistant", "content": json.dumps(_p01_grounded_positive_draft_payload())}}],
+                 "usage": {"prompt_tokens": 100, "completion_tokens": 50, "total_tokens": 150},
+             },
+             headers={"x-request-id": "req_t05"},
+@@ -334,34 +368,43 @@
+     assert observed_fps[0] == observed_fps[1]
+ 
+ 
+-def test_t09_missing_or_mismatched_fingerprint_blocks_before_dispatch(tmp_path: Path) -> None:
++def test_t09_mismatch_missing_and_invalid_fingerprint_block_before_dispatch(tmp_path: Path) -> None:
+     runner = _load_runner()
+     dispatches = {"count": 0}
+ 
+-    def _factory(pilot_ctx: Any, case: Dict[str, Any]) -> Any:
++    # 1. Actual fingerprint mismatch (strict_json_schema=False)
++    def _factory_mismatch(pilot_ctx: Any, case: Dict[str, Any]) -> Any:
+         def _handler(request: httpx.Request) -> httpx.Response:
+             dispatches["count"] += 1
+             raise AssertionError("Transport must not be called on fingerprint mismatch!")
+-        return _make_mock_groq_provider(
+-            pilot_ctx=pilot_ctx,
+-            handler=_handler,
+-            strict_json_schema=False,  # forces mismatch against strict=True manifest
+-        )
+-
+-    res = runner.run_p01_strict_schema(
+-        staging_root=tmp_path / "stage",
++        return _make_mock_groq_provider(pilot_ctx=pilot_ctx, handler=_handler, strict_json_schema=False)
++
++    res_mismatch = runner.run_p01_strict_schema(
++        staging_root=tmp_path / "stage_mismatch",
+         out_path=tmp_path / "mismatch.json",
+-        provider_factory=_factory,
++        provider_factory=_factory_mismatch,
+         allow_live_groq_network=False,
+     )
+     assert dispatches["count"] == 0
+-    assert res["diagnostic_status"] == "DIAGNOSTIC_ABORTED_PRE_DISPATCH"
+-    assert res["provider_response_status"] == "PROVIDER_PRE_DISPATCH_ABORTED"
+-    assert res["diagnostic"]["pre_dispatch_fingerprint_gate"]["rejected"] is True
+-    assert res["diagnostic"]["budget_breakdown"]["total"] == 0
+-
+-
+-def test_t10_preflight_only_requires_no_real_key_and_zero_dispatches(tmp_path: Path) -> None:
++    assert res_mismatch["diagnostic_status"] == "DIAGNOSTIC_ABORTED_PRE_DISPATCH"
++    assert res_mismatch["provider_response_status"] == "PROVIDER_PRE_DISPATCH_ABORTED"
++    assert res_mismatch["diagnostic"]["pre_dispatch_fingerprint_gate"]["rejected"] is True
++    assert res_mismatch["diagnostic"]["budget_breakdown"]["total"] == 0
++
++    # 2. Missing (None) and invalid (non-SHA256) fingerprint inside gate
++    for bad_val in (None, "not_a_valid_sha256"):
++        state: Dict[str, Any] = {"called": False, "rejected": False, "observed_fingerprint": None, "reason": None}
++        import backend.detection_spec.groq_provider as gp_mod
++
++        with patch.object(gp_mod, "compute_request_fingerprint", return_value=bad_val):
++            with runner._pre_dispatch_fingerprint_gate("a" * 64, state):
++                with pytest.raises(runner.PreDispatchFingerprintError) as exc_info:
++                    gp_mod.compute_request_fingerprint()
++        assert exc_info.value.error_code == "PRE_DISPATCH_FINGERPRINT_INVALID"
++        assert state["rejected"] is True
++
++
++def test_t10_preflight_only_verifies_p01_fingerprint_without_real_key_or_dispatches(tmp_path: Path) -> None:
+     out_file = tmp_path / "preflight.json"
+     env = dict(os.environ)
+     env.pop("GROQ_API_KEY", None)
+@@ -383,11 +426,23 @@
+     assert proc.returncode == 0
+     data = json.loads(out_file.read_text(encoding="utf-8"))
+     assert data["external_llm_calls_executed"] == 0
++    assert data["external_execution_verified"] is False
++    assert data["scientific_cohort_eligible"] is False
++    assert data["preflight_passed"] is True
+     assert data["configuration_version"] == "groq_strict_schema_v1"
+-    assert data["protected_manifest_ok"] is True
+-
+-
+-def test_t11_missing_flags_or_confirmation_blocks_dispatch() -> None:
++    assert data["expected_request_fingerprint_sha256"] == data["observed_request_fingerprint_sha256"]
++    assert data["conditions"]["locked_strict_schema_config_ok"] is True
++    assert data["conditions"]["ticket_identity_ok"] is True
++    assert data["conditions"]["fingerprint_gate_checked"] is True
++    assert data["conditions"]["fingerprint_match_ok"] is True
++    assert data["conditions"]["zero_external_dispatches"] is True
++    assert data["conditions"]["zero_budget_reservations"] is True
++    assert data["conditions"]["no_blocked_isolation_events"] is True
++    assert data["conditions"]["protected_manifest_ok"] is True
++    assert data["conditions"]["historical_evidence_ok"] is True
++
++
++def test_t11_missing_flags_non_tty_wrong_phrase_eof_and_interrupt_block_dispatch() -> None:
+     proc_no_flags = subprocess.run(
+         [sys.executable, str(STRICT_V1_RUNNER_PATH)],
+         capture_output=True,
+@@ -405,8 +460,26 @@
+     assert proc_no_confirm.returncode == 2
+ 
+     runner = _load_runner()
+-    with patch("sys.stdin", io.StringIO("WRONG_PHRASE\n")):
+-        with pytest.raises(RuntimeError):
++
++    # Non-interactive terminal
++    fake_non_tty = io.StringIO("EXECUTE_SINGLE_P01_STRICT_SCHEMA_V1\n")
++    with patch.object(sys, "stdin", fake_non_tty):
++        with pytest.raises(RuntimeError, match="Interactive terminal"):
++            runner._require_interactive_human_confirmation()
++
++    # Interactive TTY with wrong phrase
++    with patch("sys.stdin.isatty", return_value=True), patch("builtins.input", return_value="WRONG_PHRASE"):
++        with pytest.raises(RuntimeError, match="Incorrect interactive confirmation phrase"):
++            runner._require_interactive_human_confirmation()
++
++    # Interactive TTY with EOF
++    with patch("sys.stdin.isatty", return_value=True), patch("builtins.input", side_effect=EOFError):
++        with pytest.raises(RuntimeError, match="cancelled or EOF"):
++            runner._require_interactive_human_confirmation()
++
++    # Interactive TTY with KeyboardInterrupt
++    with patch("sys.stdin.isatty", return_value=True), patch("builtins.input", side_effect=KeyboardInterrupt):
++        with pytest.raises(RuntimeError, match="cancelled or EOF"):
+             runner._require_interactive_human_confirmation()
+ 
+ 
+@@ -441,6 +514,7 @@
+     assert res["diagnostic_status"] == "DIAGNOSTIC_COMPLETED_PROVIDER_ERROR"
+     assert res["provider_response_status"] == "PROVIDER_HTTP_ERROR"
+     assert res["generation_outcome_status"] == "GENERATION_PROVIDER_ERROR"
++    assert res["diagnostic_evidence_completeness"] == "COMPLETE"
+     assert res["overall_success"] is False
+     inv = res["diagnostic"]["invocation"]
+     assert inv["provider_error_code"] == "json_validate_failed"
+@@ -448,7 +522,7 @@
+     assert res["diagnostic"]["budget_breakdown"] == {"total": 1, "primary": 1, "repair": 0, "retry": 0}
+ 
+ 
+-def test_t13_mocked_http_200_malformed_json_fails_local_validation(tmp_path: Path) -> None:
++def test_t13_mocked_http_200_malformed_json_and_r1_f03_ambiguity_semantics(tmp_path: Path) -> None:
+     runner = _load_runner()
+ 
+     def _factory(pilot_ctx: Any, case: Dict[str, Any]) -> Any:
+@@ -472,8 +546,18 @@
+         allow_live_groq_network=False,
+     )
+     assert res["provider_response_status"] == "PROVIDER_HTTP_200"
++    assert res["diagnostic"]["local_json_parse_status"] == "FAILED"
++    assert res["diagnostic"]["local_pydantic_validation_status"] == "NOT_RUN"
+     assert res["generation_outcome_status"] == "GENERATION_LOCAL_PARSE_FAILED"
+     assert res["overall_success"] is False
++
++    # R1-F03: ambiguous, missing, and unfamiliar error messages must return NOT_DETERMINABLE (never infer PASSED)
++    for msg in (None, "", "Unfamiliar custom wrapper exception", "GroqCloud output failed local schema validation: opaque"):
++        lp, lpy = runner._determine_local_parse_and_schema_status(
++            {"execution_status": "FAILED", "sanitized_error_code": "GROQ_SCHEMA_VALIDATION_FAILED", "sanitized_error_message": msg}
++        )
++        assert lp == "NOT_DETERMINABLE"
++        assert lpy == "NOT_DETERMINABLE"
+ 
+ 
+ def test_t14_mocked_http_200_schema_invalid_json_fails_local_validation(tmp_path: Path) -> None:
+@@ -500,6 +584,8 @@
+         allow_live_groq_network=False,
+     )
+     assert res["provider_response_status"] == "PROVIDER_HTTP_200"
++    assert res["diagnostic"]["local_json_parse_status"] == "PASSED"
++    assert res["diagnostic"]["local_pydantic_validation_status"] == "FAILED"
+     assert res["generation_outcome_status"] == "GENERATION_LOCAL_SCHEMA_FAILED"
+     assert res["overall_success"] is False
+ 
+@@ -530,44 +616,61 @@
+     )
+     assert res["provider_response_status"] == "PROVIDER_HTTP_200"
+     assert res["diagnostic"]["spec_validation_status"] != "VERIFIED"
++    assert res["diagnostic"]["compilation_status"] in ("SKIPPED", "NOT_RECORDED")
++    assert res["diagnostic"]["rule_validation_status"] in ("SKIPPED", "NOT_RECORDED")
+     assert res["generation_outcome_status"] == "GENERATION_SEMANTIC_NOT_VERIFIED"
+     assert res["overall_success"] is False
+ 
+ 
+-def test_t16_valid_mocked_response_downstream_path_remains_ineligible_for_external(tmp_path: Path) -> None:
+-    runner = _load_runner()
++def test_t16_r1_f01_grounded_positive_downstream_path_succeeds_without_external_eligibility(tmp_path: Path) -> None:
++    runner = _load_runner()
++    dispatches = {"count": 0}
+ 
+     def _factory(pilot_ctx: Any, case: Dict[str, Any]) -> Any:
+         def _handler(request: httpx.Request) -> httpx.Response:
+-            body = json.loads(request.content.decode("utf-8"))
+-            user_txt = body["messages"][1]["content"]
+-            # Extract a real evidence_id from the assembled context JSON
+-            import re as _re
+-            m = _re.findall(r'"evidence_id":\s*"([^"]+)"', user_txt)
+-            payload = _valid_grounded_draft_payload([m[0]] if m else ["ev_1"])
++            dispatches["count"] += 1
+             return httpx.Response(
+                 status_code=200,
+                 json={
+-                    "id": "chatcmpl-t16",
++                    "id": "chatcmpl-t16-pos",
+                     "model": "openai/gpt-oss-20b",
+-                    "choices": [{"message": {"role": "assistant", "content": json.dumps(payload)}}],
+-                    "usage": {"prompt_tokens": 100, "completion_tokens": 50, "total_tokens": 150},
++                    "choices": [
++                        {
++                            "message": {
++                                "role": "assistant",
++                                "content": json.dumps(_p01_grounded_positive_draft_payload()),
++                            }
++                        }
++                    ],
++                    "usage": {"prompt_tokens": 200, "completion_tokens": 120, "total_tokens": 320},
+                 },
+-                headers={"x-request-id": "req_t16"},
++                headers={"x-request-id": "req_t16_pos"},
+                 request=request,
+             )
+         return _make_mock_groq_provider(pilot_ctx=pilot_ctx, handler=_handler)
+ 
+     res = runner.run_p01_strict_schema(
+         staging_root=tmp_path / "stage",
+-        out_path=tmp_path / "t16.json",
++        out_path=tmp_path / "t16_positive.json",
+         provider_factory=_factory,
+         allow_live_groq_network=False,
+     )
++    assert dispatches["count"] == 1
++    assert res["evidence_scope"] == "INTEGRATION_DIAGNOSTIC_ONLY"
+     assert res["provider_response_status"] == "PROVIDER_HTTP_200"
+-    assert res["actual_external_execution_eligible"] is False
+-    assert res["diagnostic"]["external_transport_provenance_verified"] is False
+-    assert res["diagnostic"]["scientific_eligibility"] != "ELIGIBLE_EXTERNAL_VERIFIED"
++    assert res["provider_execution_provenance"] == "MOCKED_NON_EXTERNAL"
++    assert res["diagnostic"]["local_json_parse_status"] == "PASSED"
++    assert res["diagnostic"]["local_pydantic_validation_status"] == "PASSED"
++    assert res["diagnostic"]["spec_validation_status"] == "VERIFIED"
++    assert res["diagnostic"]["compilation_status"] == "SUCCESS"
++    assert res["diagnostic"]["rule_validation_status"] == "CONFORMANCE_VERIFIED"
++    assert res["diagnostic"]["workflow_status"] == "COMPLETED"
++    assert res["generation_outcome_status"] == "GENERATION_VERIFIED_AND_COMPILED"
++    assert res["diagnostic_status"] == "DIAGNOSTIC_COMPLETED_VERIFIED_AND_COMPILED"
++    assert res["diagnostic_evidence_completeness"] == "COMPLETE"
++    assert res["overall_success"] is True
++    assert res["actual_external_execution_verified"] is False
++    assert res["scientific_cohort_eligible"] is False
+ 
+ 
+ def test_t17_budget_enforcement_blocks_second_dispatch() -> None:
+@@ -593,24 +696,32 @@
+         )
+ 
+ 
+-def test_t19_protected_artifact_mismatch_prevents_readiness(tmp_path: Path) -> None:
+-    runner = _load_runner()
+-    r2 = runner._load_r2_helpers()
++def test_t19_protected_artifact_mismatch_rejects_runner_and_preflight(tmp_path: Path) -> None:
++    runner = _load_runner()
++    real_r2 = runner._load_r2_helpers()
++
+     with patch.object(
+-        r2,
++        real_r2,
+         "_verify_protected_manifest",
+-        return_value={"ok": False, "matched": 910, "total": 911, "mismatches": ["fake"]},
++        return_value={"ok": False, "matched": 910, "total": 911, "mismatches": ["fake_mismatch"]},
+     ):
+-        cls = runner._classify_diagnostic_result(
+-            pre_dispatch_rejected=False,
+-            abort_reason=None,
+-            diag_record={"pre_dispatch_fingerprint_gate": {"checked": True, "rejected": False}},
+-            iso_events={"blocked_writes": [], "blocked_network": []},
+-            post_manifest_ok=False,
+-            require_external_provenance=False,
+-        )
+-    assert cls["diagnostic_status"] == "DIAGNOSTIC_INCOMPLETE_EVIDENCE"
+-    assert cls["overall_success"] is False
++        with patch.object(runner, "_load_r2_helpers", return_value=real_r2):
++            with pytest.raises(RuntimeError, match="Protected manifest failed"):
++                runner.run_p01_strict_schema(
++                    staging_root=tmp_path / "stage_runner",
++                    out_path=tmp_path / "runner_fail.json",
++                    provider_factory=lambda *_: None,
++                    allow_live_groq_network=False,
++                )
++
++            rc = runner.run_strict_schema_preflight_only(
++                preflight_root=tmp_path / "stage_preflight",
++                out_path=tmp_path / "pf_fail.json",
++            )
++            assert rc == 1
++            pf_data = json.loads((tmp_path / "pf_fail.json").read_text(encoding="utf-8"))
++            assert pf_data["preflight_passed"] is False
++            assert pf_data["conditions"]["protected_manifest_ok"] is False
+ 
+ 
+ def test_t20_historical_live_evidence_files_unchanged() -> None:
+@@ -622,3 +733,59 @@
+             raw = p.read_bytes()
+             assert len(raw) == info["bytes"]
+             assert hashlib.sha256(raw).hexdigest() == info["sha256"]
++
++
++def test_r1_f02_f05_classifier_negative_predicates_and_synthetic_live_separation() -> None:
++    runner = _load_runner()
++    fp = json.loads(STRICT_V1_MANIFEST_PATH.read_text(encoding="utf-8"))["diagnostic_case"]["expected_request_fingerprint_sha256"]
++
++    # Synthetic live-success record: external provenance verified, yet scientific_cohort_eligible MUST stay False
++    base = _complete_passing_diag_record(fp)
++    cls_live = runner._classify_diagnostic_result(
++        pre_dispatch_rejected=False,
++        abort_reason=None,
++        diag_record=base,
++        iso_events={"blocked_writes": [], "blocked_network": []},
++        post_manifest_ok=True,
++        require_external_provenance=True,
++        expected_fingerprint=fp,
++    )
++    assert cls_live["overall_success"] is True
++    assert cls_live["provider_execution_provenance"] == "ACTUAL_EXTERNAL_VERIFIED"
++    assert cls_live["actual_external_execution_verified"] is True
++    assert cls_live["scientific_cohort_eligible"] is False
++
++    # Negative predicates: each must fail closed
++    mutations = [
++        ("missing_provenance", lambda d: d["invocation"].update({"external_execution_verified": False})),
++        ("wrong_runtime_model", lambda d: d["invocation"].update({"runtime_model": "llama-3.3-70b-versatile", "model_mismatch": True})),
++        ("wrong_invocation_binding", lambda d: d["invocation"].update({"generation_run_id": "other_run"})),
++        ("zero_budget", lambda d: d.update({"budget_breakdown": {"total": 0, "primary": 0, "repair": 0, "retry": 0}})),
++        ("workflow_not_completed", lambda d: d.update({"workflow_status": "FAILED"})),
++        ("incomplete_downstream", lambda d: d.update({"rule_validation_status": "NOT_RECORDED"})),
++    ]
++    for label, mut in mutations:
++        rec = json.loads(json.dumps(base))
++        mut(rec)
++        cls_bad = runner._classify_diagnostic_result(
++            pre_dispatch_rejected=False,
++            abort_reason=None,
++            diag_record=rec,
++            iso_events={"blocked_writes": [], "blocked_network": []},
++            post_manifest_ok=True,
++            require_external_provenance=True,
++            expected_fingerprint=fp,
++        )
++        assert cls_bad["overall_success"] is False, f"{label} should fail closed"
++
++    # Unexpected abort reason even with HTTP 200 record
++    cls_abort = runner._classify_diagnostic_result(
++        pre_dispatch_rejected=False,
++        abort_reason="UNEXPECTED_ABORT",
++        diag_record=json.loads(json.dumps(base)),
++        iso_events={"blocked_writes": [], "blocked_network": []},
++        post_manifest_ok=True,
++        require_external_provenance=True,
++        expected_fingerprint=fp,
++    )
++    assert cls_abort["overall_success"] is False

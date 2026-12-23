@@ -1,0 +1,274 @@
+{
+  "event_type": "FINAL_OUTCOME",
+  "campaign_id": "WP03_SIED_V1_BALANCED_PAIRED_KG_EVAL_V1",
+  "campaign_manifest_sha256": "55aed7051570aa40f0dedb1c6c42742f417b7feeadebe0bcaa78dd2202a7210f",
+  "local_request_id": "SIEDBAL-PUB_05_SPLUNK_SCHTASKS-M3",
+  "source_planned_request_id": "SIEDBAL-PUB_05_SPLUNK_SCHTASKS-M3",
+  "case_id": "pub_05_splunk_schtasks",
+  "arm": "M3",
+  "status": "VERIFIED_AND_COMPILED",
+  "done": true,
+  "done_reason": "stop",
+  "raw_detection_spec_candidate": {
+    "spec_version": "1.0",
+    "ticket_id": "pub_05_splunk_schtasks",
+    "evidence_bundle_id": "sied-bal-pub_05_splunk_schtasks-m3",
+    "title": "Scheduled Task Persistence via schtasks.exe",
+    "detection_objective": "Detect the creation of a scheduled task using schtasks.exe",
+    "attack_techniques": [],
+    "log_source": {
+      "category": "process_creation",
+      "product": "windows",
+      "service": null,
+      "dataset": null,
+      "source_evidence_ids": [
+        "tel-sied-pub05_gen_01"
+      ]
+    },
+    "required_fields": [
+      "Image",
+      "CommandLine",
+      "ParentImage"
+    ],
+    "selection_conditions": [
+      {
+        "selection_id": "pred_f12bddf6625c",
+        "field": "Image",
+        "operator": "equals",
+        "value": "C:\\Windows\\System32\\schtasks.exe",
+        "evidence_ids": [
+          "tel-sied-pub05_gen_01"
+        ],
+        "rationale": "Materialized from grounded registry pred_f12bddf6625c"
+      },
+      {
+        "selection_id": "pred_01f151a1c737",
+        "field": "CommandLine",
+        "operator": "equals",
+        "value": "C:\\Windows\\System32\\schtasks.exe  /Create /F /TN Disk Diag /TR explorer.exe C:\\Users\\Public\\Weber0.js /SC Minute /MO 6",
+        "evidence_ids": [
+          "tel-sied-pub05_gen_01"
+        ],
+        "rationale": "Materialized from grounded registry pred_01f151a1c737"
+      },
+      {
+        "selection_id": "pred_dd32e5579baa",
+        "field": "ParentImage",
+        "operator": "equals",
+        "value": "C:\\Windows\\System32\\cmd.exe",
+        "evidence_ids": [
+          "tel-sied-pub05_gen_01"
+        ],
+        "rationale": "Materialized from grounded registry pred_dd32e5579baa"
+      }
+    ],
+    "filters": [],
+    "condition": "pred_f12bddf6625c and pred_01f151a1c737 and pred_dd32e5579baa",
+    "rationale": "All three observed predicates together confirm the execution of schtasks.exe with a specific command line and a cmd.exe parent, indicating a scheduled task persistence technique.",
+    "evidence_ids": [
+      "tel-sied-pub05_gen_01"
+    ],
+    "confidence": 0.0,
+    "model_confidence": 0.5,
+    "validated_confidence": null,
+    "limitations": [],
+    "validation_status": "VERIFIED",
+    "validation_messages": [],
+    "generated_at": null
+  },
+  "verification_result": {
+    "raw_selection_response": {
+      "title": "Scheduled Task Persistence via schtasks.exe",
+      "detection_objective": "Detect the creation of a scheduled task using schtasks.exe",
+      "log_source_category": null,
+      "log_source_product": null,
+      "selected_predicate_ids": [
+        "pred_f12bddf6625c",
+        "pred_01f151a1c737",
+        "pred_dd32e5579baa"
+      ],
+      "condition": "pred_f12bddf6625c and pred_01f151a1c737 and pred_dd32e5579baa",
+      "attack_techniques": [],
+      "rationale": "All three observed predicates together confirm the execution of schtasks.exe with a specific command line and a cmd.exe parent, indicating a scheduled task persistence technique.",
+      "model_confidence": 0.5,
+      "limitations": [],
+      "abstain": false
+    },
+    "materialization_errors": [],
+    "logsource_resolutions": [
+      {
+        "field": "log_source.category",
+        "before": null,
+        "after": "process_creation",
+        "evidence_source": [
+          "tel-sied-pub05_gen_01"
+        ],
+        "resolution_policy": "deterministic_v1"
+      },
+      {
+        "field": "log_source.product",
+        "before": null,
+        "after": "windows",
+        "evidence_source": "ticket.platform/detection_context.platforms",
+        "resolution_policy": "deterministic_v1"
+      }
+    ],
+    "c0_accepted": true,
+    "c0_status": "SUPPORTED",
+    "c0_violations": [],
+    "incident_applicable": true,
+    "spec_validator_status": "VERIFIED",
+    "spec_validator_messages": [],
+    "pysigma_validation": {
+      "passed": true,
+      "pysigma_parse_status": "PASS",
+      "condition_validation_status": "PASS",
+      "core_validator_status": "PASS",
+      "errors": [],
+      "warnings": []
+    }
+  },
+  "verified_system_output": {
+    "status": "COMPILED",
+    "rule": {
+      "title": "Scheduled Task Persistence via schtasks.exe",
+      "id": "dc94a251-e0ea-549f-bca6-818a51aeeafd",
+      "status": "experimental",
+      "description": "Detect the creation of a scheduled task using schtasks.exe",
+      "references": [],
+      "author": "CTI-Detection-Engineering-Pipeline",
+      "date": null,
+      "tags": [],
+      "logsource": {
+        "category": "process_creation",
+        "product": "windows",
+        "service": null,
+        "definition": null
+      },
+      "detection": {
+        "selections": {
+          "pred_f12bddf6625c": {
+            "Image": "C:\\Windows\\System32\\schtasks.exe"
+          },
+          "pred_01f151a1c737": {
+            "CommandLine": "C:\\Windows\\System32\\schtasks.exe  /Create /F /TN Disk Diag /TR explorer.exe C:\\Users\\Public\\Weber0.js /SC Minute /MO 6"
+          },
+          "pred_dd32e5579baa": {
+            "ParentImage": "C:\\Windows\\System32\\cmd.exe"
+          }
+        },
+        "condition": "pred_f12bddf6625c and pred_01f151a1c737 and pred_dd32e5579baa"
+      },
+      "falsepositives": null,
+      "level": "informational"
+    },
+    "yaml_rule": "title: Scheduled Task Persistence via schtasks.exe\nid: dc94a251-e0ea-549f-bca6-818a51aeeafd\nstatus: experimental\ndescription: Detect the creation of a scheduled task using schtasks.exe\nauthor: CTI-Detection-Engineering-Pipeline\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  pred_01f151a1c737:\n    CommandLine: C:\\Windows\\System32\\schtasks.exe  /Create /F /TN Disk Diag /TR explorer.exe\n      C:\\Users\\Public\\Weber0.js /SC Minute /MO 6\n  pred_dd32e5579baa:\n    ParentImage: C:\\Windows\\System32\\cmd.exe\n  pred_f12bddf6625c:\n    Image: C:\\Windows\\System32\\schtasks.exe\n  condition: pred_f12bddf6625c and pred_01f151a1c737 and pred_dd32e5579baa\nlevel: informational\n",
+    "manifest": {
+      "rule_id": "dc94a251-e0ea-549f-bca6-818a51aeeafd",
+      "ticket_id": "pub_05_splunk_schtasks",
+      "evidence_bundle_id": "sied-bal-pub_05_splunk_schtasks-m3",
+      "spec_hash": "7aff34e2df05b5dd1603931cb1560520098813e15c1c872ba4127e6f6fea774e",
+      "predicate_mappings": [
+        {
+          "sigma_selection_id": "pred_f12bddf6625c",
+          "field": "Image",
+          "modifier": null,
+          "value": "C:\\Windows\\System32\\schtasks.exe",
+          "specification_path": "selection_conditions[0]",
+          "evidence_ids": [
+            "tel-sied-pub05_gen_01"
+          ],
+          "rationale": "Materialized from grounded registry pred_f12bddf6625c",
+          "spec_field": "Image",
+          "sigma_field": "Image",
+          "spec_operator": "equals",
+          "sigma_modifier": null,
+          "spec_value": "C:\\Windows\\System32\\schtasks.exe",
+          "sigma_value": "C:\\Windows\\System32\\schtasks.exe"
+        },
+        {
+          "sigma_selection_id": "pred_01f151a1c737",
+          "field": "CommandLine",
+          "modifier": null,
+          "value": "C:\\Windows\\System32\\schtasks.exe  /Create /F /TN Disk Diag /TR explorer.exe C:\\Users\\Public\\Weber0.js /SC Minute /MO 6",
+          "specification_path": "selection_conditions[1]",
+          "evidence_ids": [
+            "tel-sied-pub05_gen_01"
+          ],
+          "rationale": "Materialized from grounded registry pred_01f151a1c737",
+          "spec_field": "CommandLine",
+          "sigma_field": "CommandLine",
+          "spec_operator": "equals",
+          "sigma_modifier": null,
+          "spec_value": "C:\\Windows\\System32\\schtasks.exe  /Create /F /TN Disk Diag /TR explorer.exe C:\\Users\\Public\\Weber0.js /SC Minute /MO 6",
+          "sigma_value": "C:\\Windows\\System32\\schtasks.exe  /Create /F /TN Disk Diag /TR explorer.exe C:\\Users\\Public\\Weber0.js /SC Minute /MO 6"
+        },
+        {
+          "sigma_selection_id": "pred_dd32e5579baa",
+          "field": "ParentImage",
+          "modifier": null,
+          "value": "C:\\Windows\\System32\\cmd.exe",
+          "specification_path": "selection_conditions[2]",
+          "evidence_ids": [
+            "tel-sied-pub05_gen_01"
+          ],
+          "rationale": "Materialized from grounded registry pred_dd32e5579baa",
+          "spec_field": "ParentImage",
+          "sigma_field": "ParentImage",
+          "spec_operator": "equals",
+          "sigma_modifier": null,
+          "spec_value": "C:\\Windows\\System32\\cmd.exe",
+          "sigma_value": "C:\\Windows\\System32\\cmd.exe"
+        }
+      ],
+      "attack_tag_mappings": {},
+      "logsource_mapping": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "limitations": [],
+      "diagnostic_preview": false,
+      "compiled_at": null,
+      "yaml_hash": "e31bc763fb65475215b1996b3819074a53c5cd828094159be32b5ace31feffb3",
+      "spec_sha256": "7aff34e2df05b5dd1603931cb1560520098813e15c1c872ba4127e6f6fea774e",
+      "yaml_sha256": "e31bc763fb65475215b1996b3819074a53c5cd828094159be32b5ace31feffb3",
+      "condition_mapping": {
+        "spec_condition": "pred_f12bddf6625c and pred_01f151a1c737 and pred_dd32e5579baa",
+        "sigma_condition": "pred_f12bddf6625c and pred_01f151a1c737 and pred_dd32e5579baa"
+      },
+      "compiler_version": "v1.0.0-deterministic"
+    },
+    "issues": [],
+    "spec_hash": "7aff34e2df05b5dd1603931cb1560520098813e15c1c872ba4127e6f6fea774e",
+    "rule_hash": "e31bc763fb65475215b1996b3819074a53c5cd828094159be32b5ace31feffb3"
+  },
+  "compiler_invoked": true,
+  "replay_effectiveness": "NOT_EVALUATED",
+  "telemetry": {
+    "http_status": 200,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "runner": "llamacpp",
+    "observed_context_allocation": 16384,
+    "observed_vram_allocation": 0,
+    "done": true,
+    "done_reason": "stop",
+    "prompt_tokens": 2791,
+    "generated_tokens": 542,
+    "load_duration_ns": 1679200,
+    "prompt_evaluation_duration_ns": 27640641000,
+    "generation_duration_ns": 50520401000,
+    "total_duration_ns": 78185132100,
+    "generation_tokens_per_second": 10.7283,
+    "wall_clock_seconds": 78.204,
+    "effective_decoding_config": {
+      "num_gpu": 0,
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "temperature": "NOT_AVAILABLE",
+      "reasoning_effort": "NOT_AVAILABLE"
+    }
+  },
+  "timestamp_utc": "2026-12-06T04:56:46.074924+00:00"
+}

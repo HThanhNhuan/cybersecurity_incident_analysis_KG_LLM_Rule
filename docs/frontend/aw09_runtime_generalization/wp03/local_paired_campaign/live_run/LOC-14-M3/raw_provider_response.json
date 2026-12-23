@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 389.334,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-14-M3\\raw_ollama_http_response.json",
+  "raw_content": "{\n  \"title\": \"Windows Command Shell Invocation via Cmd.exe\",\n  \"detection_objective\": \"Detect execution of cmd.exe for privilege discovery\",\n  \"log_source\": {\n    \"category\": \"process_creation\",\n    \"product\": \"windows\",\n    \"service\": null,\n    \"dataset\": null,\n    \"source_evidence_ids\": [\n      \"18aa4158-3f20-53a3-b9bc-32f0b4b51b86\"\n    ]\n  },\n  \"rationale\": \"Combines known cmd.exe usage with process creation telemetry to detect potential privilege discovery activity via whoami command. Evidence supports identification of cmd.exe and mapping to Windows Command Shell technique.\",\n  \"attack_techniques\": [\n    {\n      \"attack_id\": \"T1059.003\",\n      \"technique_name\": \"Windows Command Shell\",\n      \"subtechnique\": true,\n      \"parent_technique_id\": \"T1059\",\n      \"evidence_ids\": [\n        \"01ad9c42-0beb-5163-a1d6-49dae28c0b06\"\n      ],\n      \"revoked\": false,\n      \"deprecated\": false\n    }\n  ],\n  \"required_fields\": [\n    \"process_name\"\n  ],\n  \"selection_conditions\": [\n    {\n      \"selection_id\": \"sel_1\",\n      \"field\": \"process_name\",\n      \"value\": \"cmd.exe\",\n      \"evidence_ids\": [\n        \"18aa4158-3f20-53a3-b9bc-32f0b4b51b86\"\n      ],\n      \"operator\": \"equals\",\n      \"rationale\": \"Matches known cmd.exe process name used for Windows command shell execution.\"\n    }\n  ],\n  \"filters\": [],\n  \"condition\": \"sel_1\",\n  \"evidence_ids\": [\n    \"01ad9c42-0beb-5163-a1d6-49dae28c0b06\",\n    \"18aa4158-3f20-53a3-b9bc-32f0b4b51b86\"\n  ],\n  \"model_confidence\": 0.85,\n  \"limitations\": [\n    \"May produce false positives on legitimate cmd.exe usage.\"\n  ]\n}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 4421,
+  "eval_count": 2875,
+  "load_duration_ns": 3892900,
+  "prompt_eval_duration_ns": 68407660000,
+  "eval_duration_ns": 320487267000,
+  "total_duration_ns": 389313755200,
+  "generation_tokens_per_second": 8.9707
+}

@@ -1,0 +1,310 @@
+{
+  "task": "TASK03H_CONSTRAINT_BRANCH_AUDIT",
+  "c0_rejected_cells": 5,
+  "entries": [
+    {
+      "case_id": "pub_04_otrf_psh_httplistener",
+      "config": "M2_A",
+      "predicate_groups": [
+        [
+          "C01"
+        ]
+      ],
+      "selected_predicates": [
+        {
+          "candidate_id": "beh_66b9a235ee2c",
+          "observation_id": "obs-pub04_gen_01",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\powershell.exe",
+          "reference_knowledge_id": "relationship--3b02e08d-f6fe-4d7b-907d-e8c6534f9a98",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        }
+      ],
+      "c0_violations": [
+        {
+          "code": "EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED",
+          "branch_index": 0,
+          "unsatisfied_requirements": [
+            "MUST_PAIR_WITH_COMMAND_OR_TARGET_PREDICATE"
+          ]
+        }
+      ],
+      "feedback": {
+        "case_id": "pub_04_otrf_psh_httplistener",
+        "config": "M2_A",
+        "original_status": "C0_REJECTED",
+        "revision_eligible": false,
+        "eligibility_reason": "INELIGIBLE_NO_DIRECT_DOWNSTREAM_WITNESS_IN_REGISTRY",
+        "invalid_branches": [],
+        "compatible_grounded_options": []
+      }
+    },
+    {
+      "case_id": "pub_04_otrf_psh_httplistener",
+      "config": "M3",
+      "predicate_groups": [
+        [
+          "C01"
+        ]
+      ],
+      "selected_predicates": [
+        {
+          "candidate_id": "beh_66b9a235ee2c",
+          "observation_id": "obs-pub04_gen_01",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\powershell.exe",
+          "reference_knowledge_id": "relationship--3b02e08d-f6fe-4d7b-907d-e8c6534f9a98",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        }
+      ],
+      "c0_violations": [
+        {
+          "code": "EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED",
+          "branch_index": 0,
+          "unsatisfied_requirements": [
+            "MUST_PAIR_WITH_COMMAND_OR_TARGET_PREDICATE"
+          ]
+        }
+      ],
+      "feedback": {
+        "case_id": "pub_04_otrf_psh_httplistener",
+        "config": "M3",
+        "original_status": "C0_REJECTED",
+        "revision_eligible": false,
+        "eligibility_reason": "INELIGIBLE_NO_DIRECT_DOWNSTREAM_WITNESS_IN_REGISTRY",
+        "invalid_branches": [],
+        "compatible_grounded_options": []
+      }
+    },
+    {
+      "case_id": "pub_04_otrf_psh_httplistener",
+      "config": "M2_B",
+      "predicate_groups": [
+        [
+          "C01"
+        ]
+      ],
+      "selected_predicates": [
+        {
+          "candidate_id": "beh_66b9a235ee2c",
+          "observation_id": "obs-pub04_gen_01",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\powershell.exe",
+          "reference_knowledge_id": "relationship--3b02e08d-f6fe-4d7b-907d-e8c6534f9a98",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        }
+      ],
+      "c0_violations": [
+        {
+          "code": "EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED",
+          "branch_index": 0,
+          "unsatisfied_requirements": [
+            "MUST_PAIR_WITH_COMMAND_OR_TARGET_PREDICATE"
+          ]
+        }
+      ],
+      "feedback": {
+        "case_id": "pub_04_otrf_psh_httplistener",
+        "config": "M2_B",
+        "original_status": "C0_REJECTED",
+        "revision_eligible": false,
+        "eligibility_reason": "INELIGIBLE_NO_DIRECT_DOWNSTREAM_WITNESS_IN_REGISTRY",
+        "invalid_branches": [],
+        "compatible_grounded_options": []
+      }
+    },
+    {
+      "case_id": "pub_06_otrf_registry_run_key",
+      "config": "M2_B",
+      "predicate_groups": [
+        [
+          "C02"
+        ]
+      ],
+      "selected_predicates": [
+        {
+          "candidate_id": "beh_a5d4d3e2824a",
+          "observation_id": "obs-pub06_gen_01",
+          "field": "TargetObject",
+          "operator": "contains",
+          "value": "\\CurrentVersion\\Run",
+          "reference_knowledge_id": "relationship--384c75e4-04e7-4ff8-9da6-0c8a03cb7a61",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        }
+      ],
+      "c0_violations": [
+        {
+          "code": "EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED",
+          "branch_index": 0,
+          "unsatisfied_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        }
+      ],
+      "feedback": {
+        "case_id": "pub_06_otrf_registry_run_key",
+        "config": "M2_B",
+        "original_status": "C0_REJECTED",
+        "revision_eligible": true,
+        "eligibility_reason": "MISSING_COMPANION_OR_INVALID_BRANCH_WITH_FEASIBLE_REGISTRY",
+        "invalid_branches": [
+          {
+            "branch_index": 0,
+            "code": "EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED",
+            "unsatisfied_requirements": [
+              "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+            ]
+          }
+        ],
+        "compatible_grounded_options": [
+          {
+            "alias": "C01",
+            "candidate_id": "beh_7c764b508c32",
+            "observation_id": "obs-pub06_gen_01",
+            "field": "Image",
+            "operator": "endswith",
+            "value": "\\powershell.exe"
+          },
+          {
+            "alias": "C02",
+            "candidate_id": "beh_a5d4d3e2824a",
+            "observation_id": "obs-pub06_gen_01",
+            "field": "TargetObject",
+            "operator": "contains",
+            "value": "\\CurrentVersion\\Run"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "syn_07_startup_folder_drop",
+      "config": "M3",
+      "predicate_groups": [
+        [
+          "C01"
+        ],
+        [
+          "C02",
+          "C03",
+          "C04"
+        ]
+      ],
+      "selected_predicates": [
+        {
+          "candidate_id": "beh_6550089e7b0f",
+          "observation_id": "obs-syn07_gen_01",
+          "field": "TargetFilename",
+          "operator": "contains",
+          "value": "\\Start Menu\\Programs\\Startup\\",
+          "reference_knowledge_id": "relationship--25d44b9e-3645-4fe7-96b0-3c2c31b90ac0",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        },
+        {
+          "candidate_id": "beh_9bb4d6b30048",
+          "observation_id": "obs-syn07_gen_02",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "\\powershell.exe",
+          "reference_knowledge_id": "relationship--fe86edf0-d69f-48bc-bdb7-7fd8a8dbcb82",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "BOTH"
+        },
+        {
+          "candidate_id": "beh_cddca88942c4",
+          "observation_id": "obs-syn07_gen_02",
+          "field": "TargetFilename",
+          "operator": "contains",
+          "value": ".bat",
+          "reference_knowledge_id": "relationship--e84ffff2-59d1-4655-8fbe-b97bbf8e2f9f",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        },
+        {
+          "candidate_id": "beh_9112e25d1e04",
+          "observation_id": "obs-syn07_gen_02",
+          "field": "TargetFilename",
+          "operator": "contains",
+          "value": "\\Start Menu\\Programs\\Startup\\",
+          "reference_knowledge_id": "relationship--25d44b9e-3645-4fe7-96b0-3c2c31b90ac0",
+          "retrieval_origin": "FLAT_SHARED_BM25_DENSE_RRF",
+          "support_strength": "LITERAL_REFERENCE_SUPPORT",
+          "attribution_class": "FLAT_ONLY"
+        }
+      ],
+      "c0_violations": [
+        {
+          "code": "EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED",
+          "branch_index": 0,
+          "unsatisfied_requirements": [
+            "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+          ]
+        }
+      ],
+      "feedback": {
+        "case_id": "syn_07_startup_folder_drop",
+        "config": "M3",
+        "original_status": "C0_REJECTED",
+        "revision_eligible": true,
+        "eligibility_reason": "MISSING_COMPANION_OR_INVALID_BRANCH_WITH_FEASIBLE_REGISTRY",
+        "invalid_branches": [
+          {
+            "branch_index": 0,
+            "code": "EXECUTABLE_VERIFICATION_REQUIREMENT_UNSATISFIED",
+            "unsatisfied_requirements": [
+              "MUST_PAIR_WITH_IMAGE_PREDICATE_IN_SAME_OBSERVATION"
+            ]
+          }
+        ],
+        "compatible_grounded_options": [
+          {
+            "alias": "C01",
+            "candidate_id": "beh_6550089e7b0f",
+            "observation_id": "obs-syn07_gen_01",
+            "field": "TargetFilename",
+            "operator": "contains",
+            "value": "\\Start Menu\\Programs\\Startup\\"
+          },
+          {
+            "alias": "C02",
+            "candidate_id": "beh_9bb4d6b30048",
+            "observation_id": "obs-syn07_gen_02",
+            "field": "Image",
+            "operator": "endswith",
+            "value": "\\powershell.exe"
+          },
+          {
+            "alias": "C03",
+            "candidate_id": "beh_cddca88942c4",
+            "observation_id": "obs-syn07_gen_02",
+            "field": "TargetFilename",
+            "operator": "contains",
+            "value": ".bat"
+          },
+          {
+            "alias": "C04",
+            "candidate_id": "beh_9112e25d1e04",
+            "observation_id": "obs-syn07_gen_02",
+            "field": "TargetFilename",
+            "operator": "contains",
+            "value": "\\Start Menu\\Programs\\Startup\\"
+          }
+        ]
+      }
+    }
+  ]
+}

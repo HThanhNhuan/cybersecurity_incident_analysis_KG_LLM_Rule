@@ -1,0 +1,119 @@
+{
+  "nc_01_missing_detection": {
+    "description": "Rule lacks mandatory detection block entirely.",
+    "expected_failure_dimension": "pysigma_parse / schema_validation",
+    "overall_status": "FAIL",
+    "is_hard_failure": true,
+    "is_flagged_as_warning": false,
+    "is_flagged_nonpass": true,
+    "errors_count": 2,
+    "warnings_count": 0,
+    "error_messages": [
+      "Sigma rule must have a detection definitions",
+      "'detection' is a required property"
+    ],
+    "warning_messages": []
+  },
+  "nc_02_malformed_yaml": {
+    "description": "Rule has invalid YAML syntax with unclosed quote.",
+    "expected_failure_dimension": "yaml_parse",
+    "overall_status": "FAIL",
+    "is_hard_failure": true,
+    "is_flagged_as_warning": false,
+    "is_flagged_nonpass": true,
+    "errors_count": 1,
+    "warnings_count": 0,
+    "error_messages": [
+      "YAML syntax parsing error: while scanning a quoted scalar\n  in \"<unicode string>\", line 1, column 8:\n    title: \"Malformed YAML Unclosed\n           ^\nfound unexpected end of stream\n  in \"<unicode string>\", line 3, column 21:\n    status: experimental\n                        ^"
+    ],
+    "warning_messages": []
+  },
+  "nc_03_unknown_condition_reference": {
+    "description": "Condition references an undeclared selection ID.",
+    "expected_failure_dimension": "condition_ast",
+    "overall_status": "FAIL",
+    "is_hard_failure": true,
+    "is_flagged_as_warning": false,
+    "is_flagged_nonpass": true,
+    "errors_count": 2,
+    "warnings_count": 0,
+    "error_messages": [
+      "Condition AST parse error: Detection 'sel_undeclared' not defined in detections",
+      "Condition was not successfully parsed into external AST."
+    ],
+    "warning_messages": []
+  },
+  "nc_04_malformed_condition_syntax": {
+    "description": "Condition contains consecutive binary operators (and and).",
+    "expected_failure_dimension": "condition_ast",
+    "overall_status": "FAIL",
+    "is_hard_failure": true,
+    "is_flagged_as_warning": false,
+    "is_flagged_nonpass": true,
+    "errors_count": 2,
+    "warnings_count": 0,
+    "error_messages": [
+      "Condition AST parse error: Detection 'and' not defined in detections",
+      "Condition was not successfully parsed into external AST."
+    ],
+    "warning_messages": []
+  },
+  "nc_05_invalid_modifier": {
+    "description": "Selection uses unknown modifier.",
+    "expected_failure_dimension": "pysigma_parse",
+    "overall_status": "FAIL",
+    "is_hard_failure": true,
+    "is_flagged_as_warning": false,
+    "is_flagged_nonpass": true,
+    "errors_count": 1,
+    "warnings_count": 0,
+    "error_messages": [
+      "Unknown modifier 'bogusmodifier'"
+    ],
+    "warning_messages": []
+  },
+  "nc_06_invalid_status_enum": {
+    "description": "Top-level status is not a valid Sigma lifecycle enum.",
+    "expected_failure_dimension": "schema_validation",
+    "overall_status": "FAIL",
+    "is_hard_failure": true,
+    "is_flagged_as_warning": false,
+    "is_flagged_nonpass": true,
+    "errors_count": 2,
+    "warnings_count": 0,
+    "error_messages": [
+      "'not_a_real_status' is not a valid Sigma rule status",
+      "'not_a_real_status' is not valid under any of the given schemas"
+    ],
+    "warning_messages": []
+  },
+  "nc_07_invalid_uuid_format": {
+    "description": "ID does not follow standard UUID format.",
+    "expected_failure_dimension": "schema_validation",
+    "overall_status": "FAIL",
+    "is_hard_failure": true,
+    "is_flagged_as_warning": false,
+    "is_flagged_nonpass": true,
+    "errors_count": 2,
+    "warnings_count": 0,
+    "error_messages": [
+      "Sigma rule identifier must be an UUID",
+      "'not-a-valid-uuid-string' is not a 'uuid'"
+    ],
+    "warning_messages": []
+  },
+  "nc_08_dangling_detection_selection": {
+    "description": "Declared detection selection is never referenced in condition.",
+    "expected_failure_dimension": "schema_validation / core_validators",
+    "overall_status": "WARNING",
+    "is_hard_failure": false,
+    "is_flagged_as_warning": true,
+    "is_flagged_nonpass": true,
+    "errors_count": 0,
+    "warnings_count": 1,
+    "error_messages": [],
+    "warning_messages": [
+      "Rule defines detection that is not referenced from condition"
+    ]
+  }
+}

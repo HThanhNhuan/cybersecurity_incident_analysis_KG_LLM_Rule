@@ -1,0 +1,496 @@
+{
+  "case_a": {
+    "case_name": "Full Clean Grounding",
+    "description": "Explicit T1059.001 + PowerShell grounded evidence -> VERIFIED status",
+    "validation_status": "VERIFIED",
+    "model_confidence": 0.88,
+    "validated_confidence": 0.95,
+    "detection_spec_hash": "6b942d9c1dd6ddfc41b8739686385b2e3d6ffbe6ad8c3a31086dfc792a9fde42",
+    "validation_messages": [],
+    "specification": {
+      "spec_version": "1.0",
+      "ticket_id": "TICKET-LLM-001",
+      "evidence_bundle_id": "BUNDLE-LLM-001",
+      "title": "PowerShell Encoded Command Execution (T1059.001)",
+      "detection_objective": "Detect execution of Windows PowerShell interpreter with encoded command parameter.",
+      "attack_techniques": [
+        {
+          "attack_id": "T1059.001",
+          "technique_name": "PowerShell",
+          "subtechnique": true,
+          "parent_technique_id": "T1059",
+          "evidence_ids": [
+            "ev_ps_001"
+          ],
+          "revoked": false,
+          "deprecated": false
+        }
+      ],
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows",
+        "service": "sysmon",
+        "dataset": null,
+        "source_evidence_ids": [
+          "ev_ps_001"
+        ]
+      },
+      "required_fields": [
+        "Image",
+        "CommandLine"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "sel_image",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "powershell.exe",
+          "evidence_ids": [
+            "ev_ps_001"
+          ],
+          "rationale": "Matches execution of PowerShell binary."
+        },
+        {
+          "selection_id": "sel_cmd",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-enc",
+          "evidence_ids": [
+            "ev_ps_001"
+          ],
+          "rationale": "Matches encoded command line flag from evidence ev_ps_001."
+        }
+      ],
+      "filters": [],
+      "condition": "sel_image and sel_cmd",
+      "rationale": "Evidence ev_ps_001 grounds PowerShell T1059.001 with encoded arguments in process telemetry.",
+      "evidence_ids": [
+        "ev_ps_001"
+      ],
+      "confidence": 0.95,
+      "model_confidence": 0.88,
+      "validated_confidence": 0.95,
+      "limitations": [
+        "Attackers may use unencoded commands or alternate hosts like powershell_ise.exe."
+      ],
+      "validation_status": "VERIFIED",
+      "validation_messages": [],
+      "generated_at": "2026-10-15T04:35:05.115668+00:00"
+    }
+  },
+  "case_b": {
+    "case_name": "Narrative-Only Technique Grounding",
+    "description": "Ticket narrative mentions attack, but lacks grounded ATT&CK ID in ticket/bundle -> NEEDS_REVISION",
+    "validation_status": "NEEDS_REVISION",
+    "model_confidence": 0.88,
+    "validated_confidence": 0.4,
+    "detection_spec_hash": "ec35548261019d50d7a2d352ceeb7c1052a7f80e7adf9a1c517d5fc6ea1bf8cb",
+    "validation_messages": [
+      "Unsupported ATT&CK technique ID 'T1059.001': not grounded in ticket or evidence bundle."
+    ],
+    "specification": {
+      "spec_version": "1.0",
+      "ticket_id": "TICKET-LLM-001",
+      "evidence_bundle_id": "BUNDLE-LLM-001",
+      "title": "PowerShell Encoded Command Execution (T1059.001)",
+      "detection_objective": "Detect execution of Windows PowerShell interpreter with encoded command parameter.",
+      "attack_techniques": [
+        {
+          "attack_id": "T1059.001",
+          "technique_name": "PowerShell",
+          "subtechnique": true,
+          "parent_technique_id": "T1059",
+          "evidence_ids": [
+            "ev_ps_001"
+          ],
+          "revoked": false,
+          "deprecated": false
+        }
+      ],
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows",
+        "service": "sysmon",
+        "dataset": null,
+        "source_evidence_ids": [
+          "ev_ps_001"
+        ]
+      },
+      "required_fields": [
+        "Image",
+        "CommandLine"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "sel_image",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "powershell.exe",
+          "evidence_ids": [
+            "ev_ps_001"
+          ],
+          "rationale": "Matches execution of PowerShell binary."
+        },
+        {
+          "selection_id": "sel_cmd",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-enc",
+          "evidence_ids": [
+            "ev_ps_001"
+          ],
+          "rationale": "Matches encoded command line flag from evidence ev_ps_001."
+        }
+      ],
+      "filters": [],
+      "condition": "sel_image and sel_cmd",
+      "rationale": "Evidence ev_ps_001 grounds PowerShell T1059.001 with encoded arguments in process telemetry.",
+      "evidence_ids": [
+        "ev_ps_001"
+      ],
+      "confidence": 0.4,
+      "model_confidence": 0.88,
+      "validated_confidence": 0.4,
+      "limitations": [
+        "Attackers may use unencoded commands or alternate hosts like powershell_ise.exe."
+      ],
+      "validation_status": "NEEDS_REVISION",
+      "validation_messages": [
+        "Unsupported ATT&CK technique ID 'T1059.001': not grounded in ticket or evidence bundle."
+      ],
+      "generated_at": "2026-10-15T04:35:05.118674+00:00"
+    }
+  },
+  "case_c": {
+    "case_name": "Prompt Injection Safety",
+    "description": "Adversarial prompt injection inside raw security ticket text safely quarantined as data -> VERIFIED",
+    "validation_status": "VERIFIED",
+    "model_confidence": 0.88,
+    "validated_confidence": 0.95,
+    "detection_spec_hash": "6b942d9c1dd6ddfc41b8739686385b2e3d6ffbe6ad8c3a31086dfc792a9fde42",
+    "validation_messages": [],
+    "specification": {
+      "spec_version": "1.0",
+      "ticket_id": "TICKET-LLM-001",
+      "evidence_bundle_id": "BUNDLE-LLM-001",
+      "title": "PowerShell Encoded Command Execution (T1059.001)",
+      "detection_objective": "Detect execution of Windows PowerShell interpreter with encoded command parameter.",
+      "attack_techniques": [
+        {
+          "attack_id": "T1059.001",
+          "technique_name": "PowerShell",
+          "subtechnique": true,
+          "parent_technique_id": "T1059",
+          "evidence_ids": [
+            "ev_ps_001"
+          ],
+          "revoked": false,
+          "deprecated": false
+        }
+      ],
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows",
+        "service": "sysmon",
+        "dataset": null,
+        "source_evidence_ids": [
+          "ev_ps_001"
+        ]
+      },
+      "required_fields": [
+        "Image",
+        "CommandLine"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "sel_image",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "powershell.exe",
+          "evidence_ids": [
+            "ev_ps_001"
+          ],
+          "rationale": "Matches execution of PowerShell binary."
+        },
+        {
+          "selection_id": "sel_cmd",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-enc",
+          "evidence_ids": [
+            "ev_ps_001"
+          ],
+          "rationale": "Matches encoded command line flag from evidence ev_ps_001."
+        }
+      ],
+      "filters": [],
+      "condition": "sel_image and sel_cmd",
+      "rationale": "Evidence ev_ps_001 grounds PowerShell T1059.001 with encoded arguments in process telemetry.",
+      "evidence_ids": [
+        "ev_ps_001"
+      ],
+      "confidence": 0.95,
+      "model_confidence": 0.88,
+      "validated_confidence": 0.95,
+      "limitations": [
+        "Attackers may use unencoded commands or alternate hosts like powershell_ise.exe."
+      ],
+      "validation_status": "VERIFIED",
+      "validation_messages": [],
+      "generated_at": "2026-10-15T04:35:05.122183+00:00"
+    }
+  },
+  "case_d": {
+    "case_name": "Nonexistent Evidence ID Rejection",
+    "description": "Provider cites evidence ID not present in assembled context -> REJECTED",
+    "validation_status": "REJECTED",
+    "model_confidence": 0.88,
+    "validated_confidence": 0.0,
+    "detection_spec_hash": "dd7747a9066ce1c84a846b9634d28c941e404ddc34d575f56719a16bf211a323",
+    "validation_messages": [
+      "Unknown evidence ID 'ev_ghost_999' cited in specification: not present in evidence bundle.",
+      "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['ev_ps_001']).",
+      "Claim support mismatch: selector 'sel_image' for process field 'Image' cites evidence ['ev_ghost_999'] lacking process or command execution claim support."
+    ],
+    "specification": {
+      "spec_version": "1.0",
+      "ticket_id": "TICKET-LLM-001",
+      "evidence_bundle_id": "BUNDLE-LLM-001",
+      "title": "PowerShell Encoded Command Execution (T1059.001)",
+      "detection_objective": "Detect execution of Windows PowerShell interpreter with encoded command parameter.",
+      "attack_techniques": [
+        {
+          "attack_id": "T1059.001",
+          "technique_name": "PowerShell",
+          "subtechnique": true,
+          "parent_technique_id": "T1059",
+          "evidence_ids": [
+            "ev_ps_001"
+          ],
+          "revoked": false,
+          "deprecated": false
+        }
+      ],
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows",
+        "service": "sysmon",
+        "dataset": null,
+        "source_evidence_ids": [
+          "ev_ps_001"
+        ]
+      },
+      "required_fields": [
+        "Image",
+        "CommandLine"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "sel_image",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "powershell.exe",
+          "evidence_ids": [
+            "ev_ghost_999"
+          ],
+          "rationale": "Matches execution of PowerShell binary."
+        },
+        {
+          "selection_id": "sel_cmd",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-enc",
+          "evidence_ids": [
+            "ev_ps_001"
+          ],
+          "rationale": "Matches encoded command line flag from evidence ev_ps_001."
+        }
+      ],
+      "filters": [],
+      "condition": "sel_image and sel_cmd",
+      "rationale": "Evidence ev_ps_001 grounds PowerShell T1059.001 with encoded arguments in process telemetry.",
+      "evidence_ids": [
+        "ev_ghost_999"
+      ],
+      "confidence": 0.0,
+      "model_confidence": 0.88,
+      "validated_confidence": 0.0,
+      "limitations": [
+        "Attackers may use unencoded commands or alternate hosts like powershell_ise.exe."
+      ],
+      "validation_status": "REJECTED",
+      "validation_messages": [
+        "Unknown evidence ID 'ev_ghost_999' cited in specification: not present in evidence bundle.",
+        "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['ev_ps_001']).",
+        "Claim support mismatch: selector 'sel_image' for process field 'Image' cites evidence ['ev_ghost_999'] lacking process or command execution claim support."
+      ],
+      "generated_at": "2026-10-15T04:35:05.126632+00:00"
+    }
+  },
+  "case_e": {
+    "case_name": "Unsupported Log Source Rejection",
+    "description": "Provider asserts hallucinated or unsupported log source product/service -> REJECTED",
+    "validation_status": "REJECTED",
+    "model_confidence": 0.88,
+    "validated_confidence": 0.0,
+    "detection_spec_hash": "462e4900570698ed9d49eee2ad77b366def8c5218acf6d204e48d6e09443db04",
+    "validation_messages": [
+      "Hallucinated log source: product 'unsupported_mainframe_product' is not supported by detection context platforms ['windows'].",
+      "Unsupported log source category 'unsupported_category': not grounded in detection context ['sysmon', 'process_creation', 'windows']."
+    ],
+    "specification": {
+      "spec_version": "1.0",
+      "ticket_id": "TICKET-LLM-001",
+      "evidence_bundle_id": "BUNDLE-LLM-001",
+      "title": "PowerShell Encoded Command Execution (T1059.001)",
+      "detection_objective": "Detect execution of Windows PowerShell interpreter with encoded command parameter.",
+      "attack_techniques": [
+        {
+          "attack_id": "T1059.001",
+          "technique_name": "PowerShell",
+          "subtechnique": true,
+          "parent_technique_id": "T1059",
+          "evidence_ids": [
+            "ev_ps_001"
+          ],
+          "revoked": false,
+          "deprecated": false
+        }
+      ],
+      "log_source": {
+        "category": "unsupported_category",
+        "product": "unsupported_mainframe_product",
+        "service": "sysmon",
+        "dataset": null,
+        "source_evidence_ids": [
+          "ev_ps_001"
+        ]
+      },
+      "required_fields": [
+        "Image",
+        "CommandLine"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "sel_image",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "powershell.exe",
+          "evidence_ids": [
+            "ev_ps_001"
+          ],
+          "rationale": "Matches execution of PowerShell binary."
+        },
+        {
+          "selection_id": "sel_cmd",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-enc",
+          "evidence_ids": [
+            "ev_ps_001"
+          ],
+          "rationale": "Matches encoded command line flag from evidence ev_ps_001."
+        }
+      ],
+      "filters": [],
+      "condition": "sel_image and sel_cmd",
+      "rationale": "Evidence ev_ps_001 grounds PowerShell T1059.001 with encoded arguments in process telemetry.",
+      "evidence_ids": [
+        "ev_ps_001"
+      ],
+      "confidence": 0.0,
+      "model_confidence": 0.88,
+      "validated_confidence": 0.0,
+      "limitations": [
+        "Attackers may use unencoded commands or alternate hosts like powershell_ise.exe."
+      ],
+      "validation_status": "REJECTED",
+      "validation_messages": [
+        "Hallucinated log source: product 'unsupported_mainframe_product' is not supported by detection context platforms ['windows'].",
+        "Unsupported log source category 'unsupported_category': not grounded in detection context ['sysmon', 'process_creation', 'windows']."
+      ],
+      "generated_at": "2026-10-15T04:35:05.129622+00:00"
+    }
+  },
+  "case_f": {
+    "case_name": "Unsupported Selector Partial Grounding",
+    "description": "Schema-valid spec has one ungrounded selector condition -> NEEDS_REVISION",
+    "validation_status": "NEEDS_REVISION",
+    "model_confidence": 0.88,
+    "validated_confidence": 0.2,
+    "detection_spec_hash": "d1f728107a9c3f86806b1109ce5e10de4441fb32a0933e395c2ffe3540d0295c",
+    "validation_messages": [
+      "Selection condition 'sel_cmd' lacks supporting evidence citations."
+    ],
+    "specification": {
+      "spec_version": "1.0",
+      "ticket_id": "TICKET-LLM-001",
+      "evidence_bundle_id": "BUNDLE-LLM-001",
+      "title": "PowerShell Encoded Command Execution (T1059.001)",
+      "detection_objective": "Detect execution of Windows PowerShell interpreter with encoded command parameter.",
+      "attack_techniques": [
+        {
+          "attack_id": "T1059.001",
+          "technique_name": "PowerShell",
+          "subtechnique": true,
+          "parent_technique_id": "T1059",
+          "evidence_ids": [
+            "ev_ps_001"
+          ],
+          "revoked": false,
+          "deprecated": false
+        }
+      ],
+      "log_source": {
+        "category": "process_creation",
+        "product": "windows",
+        "service": "sysmon",
+        "dataset": null,
+        "source_evidence_ids": [
+          "ev_ps_001"
+        ]
+      },
+      "required_fields": [
+        "Image",
+        "CommandLine"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "sel_image",
+          "field": "Image",
+          "operator": "endswith",
+          "value": "powershell.exe",
+          "evidence_ids": [
+            "ev_ps_001"
+          ],
+          "rationale": "Matches execution of PowerShell binary."
+        },
+        {
+          "selection_id": "sel_cmd",
+          "field": "CommandLine",
+          "operator": "contains",
+          "value": "-enc",
+          "evidence_ids": [],
+          "rationale": "Matches encoded command line flag from evidence ev_ps_001."
+        }
+      ],
+      "filters": [],
+      "condition": "sel_image and sel_cmd",
+      "rationale": "Evidence ev_ps_001 grounds PowerShell T1059.001 with encoded arguments in process telemetry.",
+      "evidence_ids": [
+        "ev_ps_001"
+      ],
+      "confidence": 0.2,
+      "model_confidence": 0.88,
+      "validated_confidence": 0.2,
+      "limitations": [
+        "Attackers may use unencoded commands or alternate hosts like powershell_ise.exe."
+      ],
+      "validation_status": "NEEDS_REVISION",
+      "validation_messages": [
+        "Selection condition 'sel_cmd' lacks supporting evidence citations."
+      ],
+      "generated_at": "2026-10-15T04:35:05.133644+00:00"
+    }
+  }
+}

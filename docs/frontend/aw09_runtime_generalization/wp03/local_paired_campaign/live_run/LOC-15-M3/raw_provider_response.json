@@ -1,0 +1,18 @@
+{
+  "capture_scope": "LOCAL_OLLAMA_API_CHAT_HTTP_RESPONSE",
+  "http_status": 200,
+  "model": "gpt-oss:20b",
+  "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "wall_clock_seconds": 372.094,
+  "raw_http_response_path": "docs\\frontend\\aw09_runtime_generalization\\wp03\\local_paired_campaign\\live_run\\LOC-15-M3\\raw_ollama_http_response.json",
+  "raw_content": "{\n  \"title\": \"Detect certutil.exe execution with -urlcache argument\",\n  \"detection_objective\": \"Identify adversary use of certutil to download a remote payload via specific command-line arguments\",\n  \"log_source\": {\n    \"category\": \"process_creation\",\n    \"product\": \"windows\",\n    \"service\": null,\n    \"dataset\": null,\n    \"source_evidence_ids\": [\n      \"b430b7ef-04f1-583e-8e51-f2edeac620fc\",\n      \"7f93a1e6-18a6-56a0-b20d-bec76e20c537\"\n    ]\n  },\n  \"rationale\": \"The rule monitors Windows process creation events for certutil.exe with arguments indicative of payload download. Evidence from the ATT&CK repository maps certutil usage to Valid Accounts (T1078) and the argument patterns to Process Argument Spoofing strategy.\",\n  \"required_fields\": [\n    \"image\",\n    \"command_line\"\n  ],\n  \"selection_conditions\": [\n    {\n      \"selection_id\": \"sel_1\",\n      \"field\": \"image\",\n      \"value\": \"certutil.exe\",\n      \"evidence_ids\": [\n        \"7f93a1e6-18a6-56a0-b20d-bec76e20c537\"\n      ],\n      \"operator\": \"contains\",\n      \"rationale\": \"Matches execution of certutil.exe\"\n    },\n    {\n      \"selection_id\": \"sel_2\",\n      \"field\": \"command_line\",\n      \"value\": \"-urlcache\",\n      \"evidence_ids\": [\n        \"7f93a1e6-18a6-56a0-b20d-bec76e20c537\"\n      ],\n      \"operator\": \"contains\",\n      \"rationale\": \"Identifies the -urlcache argument used to trigger a download\"\n    }\n  ],\n  \"filters\": [],\n  \"condition\": \"sel_1 and sel_2\",\n  \"model_confidence\": 0.8,\n  \"limitations\": [\n    \"May miss certutil executions if arguments are obfuscated or removed via process argument spoofing\"\n  ]\n}",
+  "done": true,
+  "done_reason": "stop",
+  "prompt_eval_count": 3291,
+  "eval_count": 3130,
+  "load_duration_ns": 2127900,
+  "prompt_eval_duration_ns": 44191027000,
+  "eval_duration_ns": 327807965000,
+  "total_duration_ns": 372072976100,
+  "generation_tokens_per_second": 9.5483
+}

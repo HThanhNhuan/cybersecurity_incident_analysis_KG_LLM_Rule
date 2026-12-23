@@ -1,0 +1,161 @@
+{
+  "suite_version": "2.1.0",
+  "evaluation_name": "EXP-B Prospective Case 04 Generalization Benchmark",
+  "technique_id": "T1003.001",
+  "formal_classification": "PROSPECTIVE_CONTROLLED_EVALUATION",
+  "threat_attribution": null,
+  "provider_mode": "CONTROLLED_TEST_PROVIDER",
+  "model_identifier": "controlled-deterministic-v1",
+  "executed_at": "2026-11-15T04:23:13.920482+00:00",
+  "benchmark_sha256": "17a6080db6c8b4e2ed94cebd7fc683ec9ff748d9be831cfaa36f25c5d35b4ff7",
+  "leakage_audit_status": "CLEAN",
+  "tier_1_homogeneous_results": {
+    "total_events": 8,
+    "evaluated_events": 8,
+    "skipped_events": 0,
+    "evaluation_coverage": "8/8",
+    "coverage_percentage": "100.0%",
+    "confusion_matrix": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 4,
+      "fn": 3
+    },
+    "metrics": {
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1_score": 0.4,
+      "false_positive_rate": 0.0,
+      "specificity": 1.0,
+      "accuracy": 0.625,
+      "support_attack": 4,
+      "support_benign": 4,
+      "evaluated_event_count": 8,
+      "skipped_event_count": 0,
+      "errored_event_count": 0,
+      "unknown_label_count": 0
+    },
+    "predictions": [
+      {
+        "event_id": "bm_lsass_att_01",
+        "predicted_positive": true,
+        "ground_truth_label": "ATTACK",
+        "classification": "TP",
+        "matched_predicates": [
+          "sel_image",
+          "sel_cmd"
+        ]
+      },
+      {
+        "event_id": "bm_lsass_att_02",
+        "predicted_positive": false,
+        "ground_truth_label": "ATTACK",
+        "classification": "FN",
+        "matched_predicates": [
+          "sel_cmd"
+        ]
+      },
+      {
+        "event_id": "bm_lsass_att_03",
+        "predicted_positive": false,
+        "ground_truth_label": "ATTACK",
+        "classification": "FN",
+        "matched_predicates": []
+      },
+      {
+        "event_id": "bm_lsass_att_04",
+        "predicted_positive": false,
+        "ground_truth_label": "ATTACK",
+        "classification": "FN",
+        "matched_predicates": []
+      },
+      {
+        "event_id": "bm_lsass_ben_01",
+        "predicted_positive": false,
+        "ground_truth_label": "BENIGN",
+        "classification": "TN",
+        "matched_predicates": []
+      },
+      {
+        "event_id": "bm_lsass_ben_02",
+        "predicted_positive": false,
+        "ground_truth_label": "BENIGN",
+        "classification": "TN",
+        "matched_predicates": []
+      },
+      {
+        "event_id": "bm_lsass_ben_03",
+        "predicted_positive": false,
+        "ground_truth_label": "BENIGN",
+        "classification": "TN",
+        "matched_predicates": []
+      },
+      {
+        "event_id": "bm_lsass_ben_04",
+        "predicted_positive": false,
+        "ground_truth_label": "BENIGN",
+        "classification": "TN",
+        "matched_predicates": []
+      }
+    ]
+  },
+  "tier_2_diagnostic_results": {
+    "total_events": 4,
+    "evaluated_events": 0,
+    "skipped_events": 4,
+    "skip_reason": "Missing required field 'CommandLine' on process_access telemetry for process_creation rule",
+    "skip_percentage": "100.0%",
+    "confusion_matrix": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0
+    },
+    "metrics": {
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "false_positive_rate": null,
+      "specificity": null,
+      "accuracy": null,
+      "support_attack": 0,
+      "support_benign": 0,
+      "evaluated_event_count": 0,
+      "skipped_event_count": 4,
+      "errored_event_count": 0,
+      "unknown_label_count": 0
+    },
+    "skipped_events_detail": [
+      {
+        "event_id": "bm_lsass_diag_att_01",
+        "ground_truth_label": "ATTACK",
+        "status": "SKIPPED",
+        "skip_reason": "Missing required field 'CommandLine' on process_access telemetry for process_creation rule"
+      },
+      {
+        "event_id": "bm_lsass_diag_att_02",
+        "ground_truth_label": "ATTACK",
+        "status": "SKIPPED",
+        "skip_reason": "Missing required field 'CommandLine' on process_access telemetry for process_creation rule"
+      },
+      {
+        "event_id": "bm_lsass_diag_ben_01",
+        "ground_truth_label": "BENIGN",
+        "status": "SKIPPED",
+        "skip_reason": "Missing required field 'CommandLine' on process_access telemetry for process_creation rule"
+      },
+      {
+        "event_id": "bm_lsass_diag_ben_02",
+        "ground_truth_label": "BENIGN",
+        "status": "SKIPPED",
+        "skip_reason": "Missing required field 'CommandLine' on process_access telemetry for process_creation rule"
+      }
+    ]
+  },
+  "compiled_rule": {
+    "rule_id": "f954bd4a-b718-54fd-9f08-4035faf8b379",
+    "yaml_path": "outputs/experiments/case_04_prospective_eval/run_02/rules/sigma_t1003_001.yml",
+    "yaml_sha256": "c87c6030e21ad8953def7a54626c306df1a43d08abe532172a15f31e9b7088e7",
+    "pysigma_status": "PASS"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "planned_request_id": "REQ-R1-09-M3",
+  "case_id": "TICKET-LLM-001",
+  "arm": "M3",
+  "canonical_request_sha256": "a050497deb7717c62a2664912c0b8df4f20bac631601eb15f391bd20b4ad91f0",
+  "context_sha256": "efc09af9412d459ebe04592c54fa679731d90f65e8ff070d6ac0749a31a98ad2",
+  "prompt_sha256": "e02830d1bc6243321e51cc6d3a31d3a128a3ed79e38d2b075b53ec58b4bea4a1",
+  "requested_configuration": {
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "model": "gpt-oss:20b",
+    "stream": false,
+    "format": "LLMDetectionSpecificationDraft.model_json_schema()",
+    "options": {
+      "num_gpu": 0,
+      "num_ctx": 16384,
+      "num_predict": 8192
+    },
+    "timeout_seconds": 1800.0,
+    "retries": 0,
+    "fallback": false,
+    "repair": false
+  },
+  "observed_runtime_telemetry": {
+    "http_status": 200,
+    "model": "gpt-oss:20b",
+    "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "observed_ps": {
+      "models": [
+        {
+          "name": "gpt-oss:20b",
+          "model": "gpt-oss:20b",
+          "size": 14048663960,
+          "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "gpt-oss",
+            "families": [
+              "gpt-oss"
+            ],
+            "parameter_size": "20.9B",
+            "quantization_level": "MXFP4"
+          },
+          "expires_at": "2026-12-05T16:32:20.8450204+07:00",
+          "size_vram": 0,
+          "context_length": 16384,
+          "runner": "llamacpp"
+        }
+      ]
+    },
+    "done": true,
+    "done_reason": "stop",
+    "prompt_eval_count": 4314,
+    "eval_count": 3323,
+    "load_duration_ns": 22334287100,
+    "prompt_eval_duration_ns": 81047076000,
+    "eval_duration_ns": 387491914000,
+    "total_duration_ns": 491131922900,
+    "generation_tokens_per_second": 8.5757,
+    "wall_clock_seconds": 491.346,
+    "started_utc": "2026-12-05T09:19:09.533355+00:00"
+  },
+  "a55_pipeline_outcome": {
+    "status": "VERIFICATION_REJECTED",
+    "raw_detection_spec_candidate": {
+      "spec_version": "1.0",
+      "ticket_id": "TICKET-LLM-001",
+      "evidence_bundle_id": "67bb31075a211fcbd4bf4919eb93b602",
+      "title": "Suspicious Encoded PowerShell Execution",
+      "detection_objective": "Detect execution of obfuscated base64 encoded PowerShell commands",
+      "attack_techniques": [],
+      "log_source": {
+        "category": "process",
+        "product": "windows",
+        "service": null,
+        "dataset": null,
+        "source_evidence_ids": [
+          "90e61e9a-f240-53ad-82e7-21f7e5e12ebe",
+          "c396e495-5e0a-5d68-b1bb-80c318f758e0"
+        ]
+      },
+      "required_fields": [
+        "command"
+      ],
+      "selection_conditions": [
+        {
+          "selection_id": "sel_1",
+          "field": "command",
+          "operator": "contains",
+          "value": "powershell.exe",
+          "evidence_ids": [
+            "90e61e9a-f240-53ad-82e7-21f7e5e12ebe"
+          ],
+          "rationale": "Detects invocation of PowerShell"
+        },
+        {
+          "selection_id": "sel_2",
+          "field": "command",
+          "operator": "contains",
+          "value": "-encodedCommand",
+          "evidence_ids": [
+            "c396e495-5e0a-5d68-b1bb-80c318f758e0"
+          ],
+          "rationale": "Indicates use of an encoded command string for obfuscation"
+        }
+      ],
+      "filters": [],
+      "condition": "sel_1 and sel_2",
+      "rationale": "The rule looks for the invocation of PowerShell with an encoded command line, a common obfuscation technique that aligns with ATT&CK T1059.001. Evidence from multiple sources confirms that encoded PowerShell usage is a hallmark of adversary activity.",
+      "evidence_ids": [],
+      "confidence": 0.0,
+      "model_confidence": 0.85,
+      "validated_confidence": 0.0,
+      "limitations": [
+        "May not detect non-PowerShell obfuscated commands or alternate encoding techniques."
+      ],
+      "validation_status": "DRAFT",
+      "validation_messages": [],
+      "generated_at": null
+    },
+    "verification_result": {
+      "identity_binding_ok": true,
+      "gate_passed": false,
+      "compiler_invoked": false,
+      "c0_verification": {
+        "contract_version": "a55_c0_v1",
+        "accepted": false,
+        "verified": false,
+        "status": "INCOMPATIBLE_SCHEMA",
+        "violations": [
+          {
+            "code": "INCOMPATIBLE_SCHEMA",
+            "selection_id": "sel_1",
+            "reason": "Field 'command' incompatible with 'process'."
+          },
+          {
+            "code": "INCOMPATIBLE_SCHEMA",
+            "selection_id": "sel_2",
+            "reason": "Field 'command' incompatible with 'process'."
+          }
+        ],
+        "verified_selections": [],
+        "selection_results": [
+          {
+            "selection_id": "sel_1",
+            "status": "INCOMPATIBLE_SCHEMA",
+            "reason": "Field 'command' incompatible with 'process'."
+          },
+          {
+            "selection_id": "sel_2",
+            "status": "INCOMPATIBLE_SCHEMA",
+            "reason": "Field 'command' incompatible with 'process'."
+          }
+        ],
+        "filter_results": [],
+        "condition_validation": {
+          "valid": true,
+          "error": null
+        },
+        "incident_applicable": false
+      },
+      "spec_validator": {
+        "status": "NEEDS_REVISION",
+        "messages": [
+          "Top-level evidence_ids inconsistency: does not match union of constituent citations (missing from top-level: ['90e61e9a-f240-53ad-82e7-21f7e5e12ebe', 'c396e495-5e0a-5d68-b1bb-80c318f758e0']).",
+          "No authoritative required_fields defined in detection_context; ungrounded telemetry fields cannot be verified.",
+          "Absence of authoritative log-source context in evidence bundle prevents verification of log source."
+        ],
+        "validated_confidence": 0.4
+      },
+      "sigma_compilation": null
+    },
+    "verified_system_output": null,
+    "compiler_invoked": false,
+    "replay_effectiveness": "NOT_EVALUATED"
+  }
+}

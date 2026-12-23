@@ -1,0 +1,8 @@
+stage,executed_in_sied_v1,dataset,sample_count,key_metric,artifact_path,downstream_consumer
+Security_Ticket_Construction,BYPASSED_PRECONSTRUCTED,SIED V1 / ST-1 smoke fixtures,5,ST-1 pass=2/5,outputs/security_ticket_st1/st1_quality_audit.json,ST-2 / PromptBuilder
+ST1_Information_Extraction,BYPASSED_PRECONSTRUCTED,outputs/cti_annotation_subset.json,9,micro_f1=0.7864,outputs/cti_extraction_recall_metrics.json,KG V2 / ST-2
+ST2_Entity_Resolution_Enrichment,BYPASSED_PRECONSTRUCTED,outputs/security_ticket_st2/st2_sample_tickets.json,4,indexed_ev=11321,outputs/security_ticket_st2/st2_grounding_audit.json,Retrieval / Evidence Fusion
+BM25_Dense_Hybrid_Retrieval,BYPASSED_PRECONSTRUCTED,outputs/retrieval_v1/pilot_retrieval_eval_set.json,10,modes=3,outputs/retrieval_v1_1/retrieval_v1_1_evaluation_metrics.json,Evidence Fusion
+No_KG_vs_With_KG_Retrieval,EXECUTED_FOR_M3_HYDRATION,pilot_retrieval_holdout_annotated.json / kg_v2_runtime,10,kg4b_mrr=0.8533,outputs/kg_eval_1_1/kg_eval_metrics.json,Evidence Fusion / M3 Context
+Evidence_Fusion,BYPASSED_PRECONSTRUCTED,outputs/evidence_fusion/ef1_sample_bundles.json,26,mean_score=0.4904,outputs/evidence_fusion/ef1_score_audit.json,TypedPredicateGroundingR1
+Detection_Knowledge_Contribution,PARTIAL_ENTITY_ONLY,outputs/kg_v2_runtime/,15,"analytic=1758, strategy=697 (0 retrieved in SIED V1)",outputs/kg_v2_runtime/runtime_manifest.json,M3 Context (unused by registry)

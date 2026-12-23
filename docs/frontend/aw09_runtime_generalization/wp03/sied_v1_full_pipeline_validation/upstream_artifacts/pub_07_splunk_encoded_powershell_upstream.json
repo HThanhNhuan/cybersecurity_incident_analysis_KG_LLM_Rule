@@ -1,0 +1,287 @@
+{
+  "case_id": "pub_07_splunk_encoded_powershell",
+  "st1": {
+    "ticket_id": "adf546f6-bf4f-5970-83d1-6218c62d8367",
+    "ingestion_source": "alert_replay",
+    "created_at": "2026-12-06T07:03:42.391441Z",
+    "telemetry": {
+      "url": null,
+      "domain": null,
+      "page_title": "Encoded PowerShell Execution with Bypass Flag",
+      "page_context": "Observed powershell.exe invoked with -Exec bypass -enc base64 command.\nSysmon process_creation observed Image = \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" and CommandLine = \"powershell.exe -Exec bypass -enc VwByAGkAdABlAC0ASABvAHMAdAAgACIASABlAGwAbABvACAAVwBvAHIAbABkACIA\" and ParentImage = \"C:\\Windows\\System32\\cmd.exe\"",
+      "referrer": null,
+      "user_agent": null
+    },
+    "iocs": [
+      {
+        "type": "other",
+        "value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "C:\\Windows\\System32\\cmd.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "powershell.exe  -Exec bypass -enc VwByAGkAdABlAC0ASABvAHMAdAAgACIASABlAGwAbABvACAAVwBvAHIAbABkACIA",
+        "extraction_source": "raw_text",
+        "confidence": 0.95,
+        "tags": []
+      },
+      {
+        "type": "other",
+        "value": "powershell.exe",
+        "extraction_source": "raw_text",
+        "confidence": 1.0,
+        "tags": [
+          "strict_file_extension"
+        ]
+      }
+    ],
+    "cti_matches": [],
+    "mitre_mapping": [],
+    "evidence_scores": {},
+    "llm_claims": [],
+    "verification_results": [],
+    "graph_reasoning_score": null,
+    "reasoning_paths": [],
+    "final_confidence": null,
+    "verdict": "unknown",
+    "severity": "info",
+    "generated_rules": [],
+    "recommendation": null,
+    "title": "Encoded PowerShell Execution with Bypass Flag",
+    "description": "Observed powershell.exe invoked with -Exec bypass -enc base64 command.\nSysmon process_creation observed Image = \"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" and CommandLine = \"powershell.exe -Exec bypass -enc VwByAGkAdABlAC0ASABvAHMAdAAgACIASABlAGwAbABvACAAVwBvAHIAbABkACIA\" and ParentImage = \"C:\\Windows\\System32\\cmd.exe\"",
+    "source_url": null,
+    "source_domain": null,
+    "analyst_note": "",
+    "captured_at": null,
+    "ingested_at": "2026-12-06T07:03:42.391441Z",
+    "observables": [
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "normalized_value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          113,
+          170
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "char_span": [
+              113,
+              170
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "file_path",
+        "raw_value": "C:\\Windows\\System32\\cmd.exe",
+        "normalized_value": "C:\\Windows\\System32\\cmd.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          310,
+          337
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "C:\\Windows\\System32\\cmd.exe",
+            "char_span": [
+              310,
+              337
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "command_line",
+        "raw_value": "powershell.exe  -Exec bypass -enc VwByAGkAdABlAC0ASABvAHMAdAAgACIASABlAGwAbABvACAAVwBvAHIAbABkACIA",
+        "normalized_value": "powershell.exe  -Exec bypass -enc VwByAGkAdABlAC0ASABvAHMAdAAgACIASABlAGwAbABvACAAVwBvAHIAbABkACIA",
+        "extraction_source": "raw_text",
+        "char_span": [
+          191,
+          289
+        ],
+        "confidence": 0.95,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "powershell.exe  -Exec bypass -enc VwByAGkAdABlAC0ASABvAHMAdAAgACIASABlAGwAbABvACAAVwBvAHIAbABkACIA",
+            "char_span": [
+              191,
+              289
+            ],
+            "confidence": 0.95
+          }
+        ],
+        "tags": []
+      },
+      {
+        "type": "executable_name",
+        "raw_value": "powershell.exe",
+        "normalized_value": "powershell.exe",
+        "extraction_source": "raw_text",
+        "char_span": [
+          9,
+          23
+        ],
+        "confidence": 1.0,
+        "validation_status": "valid",
+        "normalization_actions": [
+          "typed_context_extraction"
+        ],
+        "network_scope": null,
+        "role": "INDICATOR",
+        "occurrences": [
+          {
+            "source": "raw_text",
+            "raw_value": "powershell.exe",
+            "char_span": [
+              9,
+              23
+            ],
+            "confidence": 1.0
+          },
+          {
+            "source": "raw_text",
+            "raw_value": "powershell.exe",
+            "char_span": [
+              191,
+              205
+            ],
+            "confidence": 1.0
+          }
+        ],
+        "tags": [
+          "strict_file_extension"
+        ]
+      }
+    ],
+    "quality": {
+      "status": "PASS",
+      "quality_score": 0.9175,
+      "completeness_score": 0.85,
+      "observable_validity_score": 1.0,
+      "content_signal_score": 1.0,
+      "provenance_completeness": 0.7,
+      "valid_observable_count": 4,
+      "invalid_observable_count": 0,
+      "duplicate_observable_count": 1,
+      "observable_candidates_truncated": 0,
+      "pre_extraction_truncation_count": 0,
+      "warnings": [],
+      "errors": [],
+      "rejected_observables": [],
+      "quality_gate_passed": true
+    },
+    "ingestion_provenance": {
+      "ingestion_source": "alert_replay",
+      "source_url": null,
+      "captured_at": null,
+      "ingested_at": "2026-12-06T07:03:42.391441Z",
+      "parser_version": "1.0",
+      "normalization_version": "1.0",
+      "raw_content_hash": "da49e1fe04b76cf2a28b7e58f9b4a0eee3882295856a80e067f4b5a1d55f5752",
+      "submitted_observable_count": 0,
+      "extracted_observable_count": 5,
+      "observable_candidates_total": 5,
+      "observable_candidates_processed": 5,
+      "observable_candidates_truncated": 0,
+      "raw_text_extraction_truncated": false,
+      "analyst_note_extraction_truncated": false,
+      "submitted_observables_truncated": 0,
+      "pre_extraction_truncation_count": 0
+    },
+    "normalization_metadata": {
+      "content_trust": "untrusted_external_text",
+      "config_hash": "4114635f40fd637f57afb9d22fef34f3604b905298c2c8c835bad944aca11463",
+      "duplicate_observables_collapsed": 1,
+      "rejected_observables_count": 0,
+      "refanged_observables_count": 0,
+      "normalized_observables_with_actions_count": 4,
+      "observable_candidates_total": 5,
+      "observable_candidates_processed": 5,
+      "observable_candidates_truncated": 0,
+      "raw_text_extraction_truncated": false,
+      "analyst_note_extraction_truncated": false,
+      "submitted_observables_truncated": 0,
+      "pre_extraction_truncation_count": 0
+    }
+  },
+  "st2_summary": {
+    "grounded_evidence": 0,
+    "grounded_entities": 0,
+    "grounded_attacks": 0
+  },
+  "retrieval_rrf_ids": [
+    "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+    "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+    "011d403c-14ad-5aee-b2ed-ff7952402b51",
+    "a0e4dc26-e6e3-5c14-9f6a-369f39c84aa6",
+    "c41d9df4-4d7a-59d8-b326-0032e88a1b7e",
+    "dd2aa0e6-1e55-5ab4-a21e-278a17700047",
+    "e799d6a0-51f4-5035-b308-32afa80cb86c",
+    "b1231b1f-b281-5a47-91b2-32875c24fb12",
+    "a407c343-27f0-52c8-a3e8-46ebb6b057ce",
+    "0a5c4772-00a4-5d95-9dbf-27e2c002b67a"
+  ],
+  "fusion_m2_ids": [
+    "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+    "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+    "0a5c4772-00a4-5d95-9dbf-27e2c002b67a",
+    "011d403c-14ad-5aee-b2ed-ff7952402b51",
+    "a0e4dc26-e6e3-5c14-9f6a-369f39c84aa6",
+    "c41d9df4-4d7a-59d8-b326-0032e88a1b7e",
+    "dd2aa0e6-1e55-5ab4-a21e-278a17700047",
+    "e799d6a0-51f4-5035-b308-32afa80cb86c",
+    "b1231b1f-b281-5a47-91b2-32875c24fb12",
+    "a407c343-27f0-52c8-a3e8-46ebb6b057ce"
+  ],
+  "fusion_m3_ids": [
+    "0ca6fbbe-a79f-5bea-9d92-5c7cc5d1a91a",
+    "6ab82a41-2d3a-5423-8e16-4b50f18f622d",
+    "0a5c4772-00a4-5d95-9dbf-27e2c002b67a",
+    "011d403c-14ad-5aee-b2ed-ff7952402b51",
+    "a0e4dc26-e6e3-5c14-9f6a-369f39c84aa6",
+    "c41d9df4-4d7a-59d8-b326-0032e88a1b7e",
+    "dd2aa0e6-1e55-5ab4-a21e-278a17700047",
+    "e799d6a0-51f4-5035-b308-32afa80cb86c",
+    "b1231b1f-b281-5a47-91b2-32875c24fb12",
+    "a407c343-27f0-52c8-a3e8-46ebb6b057ce"
+  ]
+}

@@ -1,0 +1,7 @@
+# FINAL06E-R1 — Analysis Workspace Five-Phase Upgrades Report (R4)
+
+- **Phase 1 (`Phase1Intake.vue`):** Added `E2 Authorized Observation Boundary` card distinguishing ticket observables, authorized E2 `observed_facts`, and `normalized_fields`.
+- **Phase 2 (`Phase2Intelligence.vue`):** Preserved KG Explorer; updated the Architecture Guard banner to separate counting units (`50` flat retrieved, `20` KG candidate nodes, `68` edges, `36` paths, `70` pooled, `10` selected) and explicitly report `0/10 context slots` (`MODEL_REQUEST_NOT_CONSTRUCTED — preflight abstained before LLM context construction`) when no model request was built.
+- **Phase 3 (`E2MechanismWalkthroughCard.vue`):** Separated `isPreflightAbstention` from `isPostDispatchFailure` without inferring 0 dispatch solely from `status === 'ABSTAINED'` and without coercing missing provider telemetry to `0` (`Not recorded` / `Not executed`).
+- **Phase 4 (`Phase4Verification.vue`):** Added `E2 Verification Summary (C0 · Behavioral · Sigma Compilation)` above Zone 1 distinguishing C0, behavioral verification, compilation eligibility, and persisted Sigma rule status from legacy C1–C10 rows.
+- **Phase 5 (`Phase5Evaluation.vue`):** Added a standard labeled 2×2 Confusion Matrix (`Actual Positive`/`Actual Negative` rows; `Predicted Positive`/`Predicted Negative` columns; `TP|FN`, `FP|TN`) and separated `PREFLIGHT_ABSTAINED` (`Evaluation Skipped — Pipeline Abstained`) from `GENERATION_FAILED` (`Evaluation Unavailable — Generation Failed`).

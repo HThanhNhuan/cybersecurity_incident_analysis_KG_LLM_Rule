@@ -1,0 +1,5 @@
+# AW09-WP02A.5-A5.2 — Limitations and Failure Analysis
+
+1. **Lexical/TF-IDF Behavioral Matching Ceiling:** `BehavioralEntityLinker` uses deterministic TF-IDF token overlap over active STIX descriptions and V2 strategy names (`>= 2` non-generic behavioral tokens, `accept_threshold = 0.24`, `ambiguity_margin = 0.04`). Short or abstract behavioral narratives (e.g., `P02` / `TICKET-DS-003` `"Suspicious Outbound Network Connection to C2 IP"` where `"outbound"` + `"command-and-control"` + `"infrastructure"` match multiple C2/proxy/exfiltration techniques or score below threshold) may abstain (`INSUFFICIENT_BEHAVIORAL_SUPPORT` or `AMBIGUOUS_CANDIDATE`) rather than over-committing.
+2. **Causal Isolation:** A5.2 combines KG V2 projection with behavioral linking in an offline diagnostic path; this does **not** isolate the causal effect of KG alone or prove downstream LLM/detection improvement (which belongs to `A5.3`–`A5.5` / `WP03`).
+3. **Downstream Stages Not Executed:** `evidence_selected_by_fusion`, `evidence_serialized_to_llm`, and `evidence_cited_and_verified` remain `False` in A5.2.

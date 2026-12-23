@@ -1,0 +1,78 @@
+{
+  "campaign_id": "WP03_GROUNDED_SELECTION_FEASIBILITY_V1",
+  "pipeline_version": "grounded_predicate_selection_v1",
+  "prompt_version": "grounded_predicate_selection_v1",
+  "max_authorized_dispatches": 2,
+  "runtime_config": {
+    "provider": "ollama_local",
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "model": "gpt-oss:20b",
+    "pinned_model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "quantization": "MXFP4",
+    "num_gpu": 0,
+    "num_ctx": 16384,
+    "num_predict": 8192,
+    "http_timeout_seconds": 1800.0,
+    "response_format": "LLMPredicateSelectionDraft.model_json_schema()",
+    "retries": 0,
+    "fallback": false,
+    "repair": false
+  },
+  "state_dir": "docs/frontend/aw09_runtime_generalization/wp03/grounded_selection_v1/campaign_state/WP03_GROUNDED_SELECTION_FEASIBILITY_V1",
+  "output_dir": "docs/frontend/aw09_runtime_generalization/wp03/grounded_selection_v1/live_run",
+  "requests": [
+    {
+      "local_request_id": "GSEL-POS-01-M2",
+      "source_planned_request_id": "GSEL-CASE01-M2",
+      "case_id": "CONTROLLED_SYNTHETIC_CASE_01_POWERSHELL",
+      "arm": "M2",
+      "partition": "SYNTHETIC_CONTROLLED_ENGINEERING_DEMO",
+      "source_request_artifact_path": "docs/frontend/aw09_runtime_generalization/wp03/grounded_selection_v1/planned_requests/GSEL-POS-01-M2.json",
+      "canonical_request_sha256": "35c2d6b0f7f70c3edecd26edc1196f7a02834ccb2c8c9a753e5093aa8e6f4d9c",
+      "prompt_sha256": "47746f1e3416e283ba8214f2f553ed17771cb7c0d55d6211b3439749af491300",
+      "context_sha256": "b74d343defb38facfa33ff50cfebfc3f9593e4ff0019e66d7ba8e3f8c0223669",
+      "input_fingerprint": "1ddd460b550ce667a50644e32dfaa57d98d69c25c325a0f986e9c18305ec01ce",
+      "registry_sha256": "71869cf70b283289879a4666f6fbb74ef7c41638c4aad4014ad7a33351bb31d3",
+      "token_budget": {
+        "tokenizer": "tiktoken:cl100k_base",
+        "system_prompt_tokens": 202,
+        "user_prompt_tokens": 1544,
+        "response_schema_tokens": 800,
+        "provider_overhead_tokens": 128,
+        "total_input_tokens": 2674,
+        "num_ctx": 16384,
+        "num_predict": 8192,
+        "remaining_for_generation": 13710,
+        "budget_safe": true
+      },
+      "generation_eligibility": "GENERATION_ELIGIBLE"
+    },
+    {
+      "local_request_id": "GSEL-POS-01-M3",
+      "source_planned_request_id": "GSEL-CASE01-M3",
+      "case_id": "CONTROLLED_SYNTHETIC_CASE_01_POWERSHELL",
+      "arm": "M3",
+      "partition": "SYNTHETIC_CONTROLLED_ENGINEERING_DEMO",
+      "source_request_artifact_path": "docs/frontend/aw09_runtime_generalization/wp03/grounded_selection_v1/planned_requests/GSEL-POS-01-M3.json",
+      "canonical_request_sha256": "91f4ebf3e5442c922426a1697fd6503a3b05d0ceb3400474f61d7634d2905ad2",
+      "prompt_sha256": "462d4c0a3ea81e4620437d87d251c99e5677c718fa345fa7b907aa9cf459a2d5",
+      "context_sha256": "70c4e156dd44aeb30f9185709513ea774ce7ab8f3b6e62d6ea2267309a6924f3",
+      "input_fingerprint": "6cd57039b8958a33d89319028ba3a96868335508145571d2cbcc1243852b496d",
+      "registry_sha256": "71869cf70b283289879a4666f6fbb74ef7c41638c4aad4014ad7a33351bb31d3",
+      "token_budget": {
+        "tokenizer": "tiktoken:cl100k_base",
+        "system_prompt_tokens": 202,
+        "user_prompt_tokens": 1835,
+        "response_schema_tokens": 800,
+        "provider_overhead_tokens": 128,
+        "total_input_tokens": 2965,
+        "num_ctx": 16384,
+        "num_predict": 8192,
+        "remaining_for_generation": 13419,
+        "budget_safe": true
+      },
+      "generation_eligibility": "GENERATION_ELIGIBLE"
+    }
+  ],
+  "campaign_manifest_sha256": "ee6d6b716c35edf7b2932601ace5cf8f68602d61400f67886604e18a9b11c84a"
+}

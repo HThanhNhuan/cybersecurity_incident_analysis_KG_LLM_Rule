@@ -1,0 +1,239 @@
+{
+  "audit_version": "1.0.0",
+  "leakage_protocol_enforced": true,
+  "all_cases_clean": false,
+  "any_unresolved_leakage": true,
+  "any_confirmed_leakage": false,
+  "asset_splits": [
+    {
+      "asset": "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_answers_stratified_50.jsonl",
+      "role": "CTI-REALM benchmark reference answers",
+      "split": "EXCLUDED_REFERENCE_ANSWER",
+      "used_for_generation": false,
+      "used_for_evaluation": false,
+      "leakage_risk": "HIGH_IF_INGESTED",
+      "decision": "STRICTLY_EXCLUDED: Confirmed zero injection into retrieval, KG, or prompts for evaluation cases."
+    },
+    {
+      "asset": "datasets/inspect_evals/src/inspect_evals/cti_realm/cti_reports/reports.jsonl",
+      "role": "CTI unstructured intelligence reports",
+      "split": "KNOWLEDGE",
+      "used_for_generation": true,
+      "used_for_evaluation": false,
+      "leakage_risk": "MINIMAL_UPSTREAM_CORPUS",
+      "decision": "PERMITTED_AS_KNOWLEDGE: Used as raw CTI corpus for initial retrieval and ticket ingestion."
+    },
+    {
+      "asset": "outputs/detection_spec/sample_contexts.json",
+      "role": "Development and validation staging fixtures",
+      "split": "DEVELOPMENT",
+      "used_for_generation": true,
+      "used_for_evaluation": false,
+      "leakage_risk": "DEVELOPMENT_CONTAMINATION_IF_TESTED",
+      "decision": "STRICTLY_DEVELOPMENT: Designates representative case contexts; evaluation must use independent ground truth."
+    },
+    {
+      "asset": "datasets/inspect_evals/src/inspect_evals/cti_realm/docker/kusto_init/data/deviceprocessevents.jsonl",
+      "role": "Empirical host process execution telemetry stream",
+      "split": "DEVELOPMENT",
+      "used_for_generation": false,
+      "used_for_evaluation": true,
+      "leakage_risk": "UNLABELED_EMPIRICAL",
+      "decision": "REPLAY_ONLY: Verified 100% unlabeled (UNKNOWN); cannot provide row-level ground truth."
+    },
+    {
+      "asset": "outputs/rule_evaluation/benchmark/labeled_events.jsonl",
+      "role": "Controlled labeled evaluation benchmark",
+      "split": "EVALUATION",
+      "used_for_generation": false,
+      "used_for_evaluation": true,
+      "leakage_risk": "ZERO",
+      "decision": "APPROVED_EVALUATION_SPLIT: Constructed independently of generated rule predicates."
+    }
+  ],
+  "case_audits": {
+    "case_01_powershell_encoded": {
+      "case_id": "case_01_powershell_encoded",
+      "evaluation_ground_truth_source": "Controlled MITRE ATT&CK T1059.001 Procedure Executions + Benign Baselines",
+      "evidence_checked": [
+        "ev_ps_001"
+      ],
+      "evidence_paths": [
+        "outputs/rule_generation/examples/case_01_powershell_encoded/compilation_manifest.json",
+        "outputs/rule_generation/examples/case_01_powershell_encoded/detection_specification.json",
+        "outputs/rule_generation/examples/case_01_powershell_encoded/result.json",
+        "outputs/rule_generation/examples/case_01_powershell_encoded/sigma_rule.yml",
+        "outputs/security_ticket_st2/st2_sample_tickets.json",
+        "outputs/detection_spec/sample_contexts.json",
+        "outputs/rule_generation/manifest.json",
+        "outputs/rule_evaluation/benchmark/labeled_events.jsonl",
+        "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_answers_stratified_50.jsonl"
+      ],
+      "inspected_artifact_paths": [
+        "outputs/rule_generation/examples/case_01_powershell_encoded/compilation_manifest.json",
+        "outputs/rule_generation/examples/case_01_powershell_encoded/detection_specification.json",
+        "outputs/rule_generation/examples/case_01_powershell_encoded/result.json",
+        "outputs/rule_generation/examples/case_01_powershell_encoded/sigma_rule.yml",
+        "outputs/security_ticket_st2/st2_sample_tickets.json",
+        "outputs/detection_spec/sample_contexts.json",
+        "outputs/rule_generation/manifest.json",
+        "outputs/rule_evaluation/benchmark/labeled_events.jsonl",
+        "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_answers_stratified_50.jsonl"
+      ],
+      "artifact_sha256": {
+        "outputs/rule_generation/examples/case_01_powershell_encoded/compilation_manifest.json": "3a501dbfcf19ed5ee2db90e2e9d611ca37606cfc9b35917337877c4390fc367b",
+        "outputs/rule_generation/examples/case_01_powershell_encoded/detection_specification.json": "3253524c0d7e5b494300b4328ad739a4029b294a406a3187ceb2c5ffdf269021",
+        "outputs/rule_generation/examples/case_01_powershell_encoded/result.json": "a6943e304a3891e0b66d2d913cde47173b8ee7e1b03864c58583e9da81e5a404",
+        "outputs/rule_generation/examples/case_01_powershell_encoded/sigma_rule.yml": "18b4ea2f68553dfd388950b75e43647954e3d3e753135e58fac3b9304892ffab",
+        "outputs/security_ticket_st2/st2_sample_tickets.json": "01102d0ce28c16ec905c8ea699a38e331415cf2e816cbad178e8e54b4fe23081",
+        "outputs/detection_spec/sample_contexts.json": "89b260f4089c1187e3d7fd53442623da46699fe735230e1647da5c9925572107",
+        "outputs/rule_generation/manifest.json": "0b8e54e02e9adee5ea5ce0edbc9c667d1d3b07aa08f7a971d9c86a17b8bc37cc",
+        "outputs/rule_evaluation/benchmark/labeled_events.jsonl": "b377afeac858cd9f1721ff5127be0015760bc7878eade1c022dfa241a7fdd3e7",
+        "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_answers_stratified_50.jsonl": "439424ecf4a81040f30dda34dd3d941256270bd80c80823329f42de72009ead4"
+      },
+      "identifier_contamination_hits": 0,
+      "semantic_overlap_checks": [
+        {
+          "check_name": "benchmark_scenario_id_isolation",
+          "description": "Verifies no synthetic benchmark scenario IDs are present in generation artifacts",
+          "passed": true
+        },
+        {
+          "check_name": "benchmark_synthetic_payload_isolation",
+          "description": "Verifies benchmark-specific payload strings do not originate from generation artifacts",
+          "passed": true
+        },
+        {
+          "check_name": "ground_truth_label_absence",
+          "description": "Verifies explicit evaluation labels (ATTACK, BENIGN) are absent from generation inputs",
+          "passed": true
+        }
+      ],
+      "generation_context_coverage": "INCOMPLETE",
+      "leakage_status": "UNRESOLVED",
+      "rationale": "NO_DIRECT_IDENTIFIER_CONTAMINATION_DETECTED_BUT_SEMANTIC_EXPOSURE_NOT_FULLY_PROVABLE: Inspected 9 upstream artifacts (SHA-256 verified) with zero direct identifier contamination hits. However, full historical retrieval queries and LLM prompt transcripts are incomplete on disk."
+    },
+    "case_02_scheduled_task": {
+      "case_id": "case_02_scheduled_task",
+      "evaluation_ground_truth_source": "Controlled MITRE ATT&CK T1053.005 Procedure Executions + Administrative Schtasks",
+      "evidence_checked": [
+        "ev_sch_001"
+      ],
+      "evidence_paths": [
+        "outputs/rule_generation/examples/case_02_scheduled_task/compilation_manifest.json",
+        "outputs/rule_generation/examples/case_02_scheduled_task/detection_specification.json",
+        "outputs/rule_generation/examples/case_02_scheduled_task/result.json",
+        "outputs/rule_generation/examples/case_02_scheduled_task/sigma_rule.yml",
+        "outputs/security_ticket_st2/st2_sample_tickets.json",
+        "outputs/detection_spec/sample_contexts.json",
+        "outputs/rule_generation/manifest.json",
+        "outputs/rule_evaluation/benchmark/labeled_events.jsonl",
+        "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_answers_stratified_50.jsonl"
+      ],
+      "inspected_artifact_paths": [
+        "outputs/rule_generation/examples/case_02_scheduled_task/compilation_manifest.json",
+        "outputs/rule_generation/examples/case_02_scheduled_task/detection_specification.json",
+        "outputs/rule_generation/examples/case_02_scheduled_task/result.json",
+        "outputs/rule_generation/examples/case_02_scheduled_task/sigma_rule.yml",
+        "outputs/security_ticket_st2/st2_sample_tickets.json",
+        "outputs/detection_spec/sample_contexts.json",
+        "outputs/rule_generation/manifest.json",
+        "outputs/rule_evaluation/benchmark/labeled_events.jsonl",
+        "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_answers_stratified_50.jsonl"
+      ],
+      "artifact_sha256": {
+        "outputs/rule_generation/examples/case_02_scheduled_task/compilation_manifest.json": "524c4e4321796c981147366cd302249c98390d2e57a4630e95b6a6abf73d5713",
+        "outputs/rule_generation/examples/case_02_scheduled_task/detection_specification.json": "08988abaa3aecdce16440e3033ea5ec1ffc47a941fd5141d5a1bea2e1079ee75",
+        "outputs/rule_generation/examples/case_02_scheduled_task/result.json": "0ffce311a1df497b1a6abc53af6d4326eda23ab461b7ae3d3d635bd8971f8209",
+        "outputs/rule_generation/examples/case_02_scheduled_task/sigma_rule.yml": "2008c810ed6b93f84b35145cfac42320cf9227ead82618b951a62cb8675ba72e",
+        "outputs/security_ticket_st2/st2_sample_tickets.json": "01102d0ce28c16ec905c8ea699a38e331415cf2e816cbad178e8e54b4fe23081",
+        "outputs/detection_spec/sample_contexts.json": "89b260f4089c1187e3d7fd53442623da46699fe735230e1647da5c9925572107",
+        "outputs/rule_generation/manifest.json": "0b8e54e02e9adee5ea5ce0edbc9c667d1d3b07aa08f7a971d9c86a17b8bc37cc",
+        "outputs/rule_evaluation/benchmark/labeled_events.jsonl": "b377afeac858cd9f1721ff5127be0015760bc7878eade1c022dfa241a7fdd3e7",
+        "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_answers_stratified_50.jsonl": "439424ecf4a81040f30dda34dd3d941256270bd80c80823329f42de72009ead4"
+      },
+      "identifier_contamination_hits": 0,
+      "semantic_overlap_checks": [
+        {
+          "check_name": "benchmark_scenario_id_isolation",
+          "description": "Verifies no synthetic benchmark scenario IDs are present in generation artifacts",
+          "passed": true
+        },
+        {
+          "check_name": "benchmark_synthetic_payload_isolation",
+          "description": "Verifies benchmark-specific payload strings do not originate from generation artifacts",
+          "passed": true
+        },
+        {
+          "check_name": "ground_truth_label_absence",
+          "description": "Verifies explicit evaluation labels (ATTACK, BENIGN) are absent from generation inputs",
+          "passed": true
+        }
+      ],
+      "generation_context_coverage": "INCOMPLETE",
+      "leakage_status": "UNRESOLVED",
+      "rationale": "NO_DIRECT_IDENTIFIER_CONTAMINATION_DETECTED_BUT_SEMANTIC_EXPOSURE_NOT_FULLY_PROVABLE: Inspected 9 upstream artifacts (SHA-256 verified) with zero direct identifier contamination hits. However, full historical retrieval queries and LLM prompt transcripts are incomplete on disk."
+    },
+    "case_03_c2_network_connection": {
+      "case_id": "case_03_c2_network_connection",
+      "evaluation_ground_truth_source": "DigitalSide Threat Intelligence IOC Records + Known Legitimate Egress",
+      "evidence_checked": [
+        "ev_ip_002"
+      ],
+      "evidence_paths": [
+        "outputs/rule_generation/examples/case_03_c2_network_connection/compilation_manifest.json",
+        "outputs/rule_generation/examples/case_03_c2_network_connection/detection_specification.json",
+        "outputs/rule_generation/examples/case_03_c2_network_connection/result.json",
+        "outputs/rule_generation/examples/case_03_c2_network_connection/sigma_rule.yml",
+        "outputs/security_ticket_st2/st2_sample_tickets.json",
+        "outputs/detection_spec/sample_contexts.json",
+        "outputs/rule_generation/manifest.json",
+        "outputs/rule_evaluation/benchmark/labeled_events.jsonl",
+        "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_answers_stratified_50.jsonl"
+      ],
+      "inspected_artifact_paths": [
+        "outputs/rule_generation/examples/case_03_c2_network_connection/compilation_manifest.json",
+        "outputs/rule_generation/examples/case_03_c2_network_connection/detection_specification.json",
+        "outputs/rule_generation/examples/case_03_c2_network_connection/result.json",
+        "outputs/rule_generation/examples/case_03_c2_network_connection/sigma_rule.yml",
+        "outputs/security_ticket_st2/st2_sample_tickets.json",
+        "outputs/detection_spec/sample_contexts.json",
+        "outputs/rule_generation/manifest.json",
+        "outputs/rule_evaluation/benchmark/labeled_events.jsonl",
+        "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_answers_stratified_50.jsonl"
+      ],
+      "artifact_sha256": {
+        "outputs/rule_generation/examples/case_03_c2_network_connection/compilation_manifest.json": "90af121136ccd03a267c3b2aff58a7c94669d5aa148f613ffc74d9c4279e23d3",
+        "outputs/rule_generation/examples/case_03_c2_network_connection/detection_specification.json": "0ead0134fbacc43849892f6e2283bf1d4b4a46722c0927639b3cf6817007121c",
+        "outputs/rule_generation/examples/case_03_c2_network_connection/result.json": "794944846d11753760bdda2931559ce43203bddc11bf158be691f719978f8926",
+        "outputs/rule_generation/examples/case_03_c2_network_connection/sigma_rule.yml": "c6f74c738edf77a3849f2cebc2704914f0fc60fde1cd087dd273a54fa80e4acb",
+        "outputs/security_ticket_st2/st2_sample_tickets.json": "01102d0ce28c16ec905c8ea699a38e331415cf2e816cbad178e8e54b4fe23081",
+        "outputs/detection_spec/sample_contexts.json": "89b260f4089c1187e3d7fd53442623da46699fe735230e1647da5c9925572107",
+        "outputs/rule_generation/manifest.json": "0b8e54e02e9adee5ea5ce0edbc9c667d1d3b07aa08f7a971d9c86a17b8bc37cc",
+        "outputs/rule_evaluation/benchmark/labeled_events.jsonl": "b377afeac858cd9f1721ff5127be0015760bc7878eade1c022dfa241a7fdd3e7",
+        "datasets/inspect_evals/src/inspect_evals/cti_realm/data/dataset_answers_stratified_50.jsonl": "439424ecf4a81040f30dda34dd3d941256270bd80c80823329f42de72009ead4"
+      },
+      "identifier_contamination_hits": 0,
+      "semantic_overlap_checks": [
+        {
+          "check_name": "benchmark_scenario_id_isolation",
+          "description": "Verifies no synthetic benchmark scenario IDs are present in generation artifacts",
+          "passed": true
+        },
+        {
+          "check_name": "benchmark_synthetic_payload_isolation",
+          "description": "Verifies benchmark-specific payload strings do not originate from generation artifacts",
+          "passed": true
+        },
+        {
+          "check_name": "ground_truth_label_absence",
+          "description": "Verifies explicit evaluation labels (ATTACK, BENIGN) are absent from generation inputs",
+          "passed": true
+        }
+      ],
+      "generation_context_coverage": "INCOMPLETE",
+      "leakage_status": "UNRESOLVED",
+      "rationale": "NO_DIRECT_IDENTIFIER_CONTAMINATION_DETECTED_BUT_SEMANTIC_EXPOSURE_NOT_FULLY_PROVABLE: Inspected 9 upstream artifacts (SHA-256 verified) with zero direct identifier contamination hits. However, full historical retrieval queries and LLM prompt transcripts are incomplete on disk."
+    }
+  }
+}

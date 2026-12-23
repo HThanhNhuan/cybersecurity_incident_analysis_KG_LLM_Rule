@@ -1,0 +1,41 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.1, pluggy-1.6.0 -- C:\CT502H\thesis-cti\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\CT502H\thesis-cti
+configfile: pytest.ini
+plugins: anyio-4.15.1
+collecting ... collected 14 items
+
+tests/integration/test_final04a_frozen_e2_replay.py::test_01_generic_m3_loader_projects_representative_and_additional_cases PASSED [  7%]
+tests/integration/test_final04a_frozen_e2_replay.py::test_02_failure_first_hash_identity_and_leakage_guards PASSED [ 14%]
+tests/integration/test_final04a_frozen_e2_replay.py::test_03_api_five_phase_trace_abstention_and_legacy_preservation PASSED [ 21%]
+tests/test_authoritative_seed_loader.py::test_seed_loader_imports_all_3_authoritative_cases PASSED [ 28%]
+tests/test_authoritative_seed_loader.py::test_seed_loader_idempotency_double_run PASSED [ 35%]
+tests/test_authoritative_seed_loader.py::test_seed_provenance_actual_sha256_verification PASSED [ 42%]
+tests/test_authoritative_seed_loader.py::test_seed_evidence_snapshot_real_artifact_types PASSED [ 50%]
+tests/test_authoritative_seed_loader.py::test_seed_generation_runs_record_frozen_demo_mode_and_checkpoint PASSED [ 57%]
+tests/test_authoritative_seed_loader.py::test_seed_steps_have_12_ordered_stages_with_authentic_provenance PASSED [ 64%]
+tests/test_authoritative_seed_loader.py::test_seed_case_01_metrics_and_replay_fidelity PASSED [ 71%]
+tests/test_authoritative_seed_loader.py::test_seed_case_02_replay_pass_and_alert_capture PASSED [ 78%]
+tests/test_authoritative_seed_loader.py::test_seed_case_03_controlled_evaluation_available_despite_missing_replay_telemetry PASSED [ 85%]
+tests/test_authoritative_seed_loader.py::test_seed_manifest_and_yaml_integrity PASSED [ 92%]
+tests/integration/test_research_trace_builder.py::test_research_trace_builder_success_run ERROR [100%]
+
+=================================== ERRORS ====================================
+__________ ERROR at setup of test_research_trace_builder_success_run __________
+file C:\CT502H\thesis-cti\tests\integration\test_research_trace_builder.py, line 24
+  def test_research_trace_builder_success_run(
+E       fixture 'test_db_session' not found
+>       available fixtures: anyio_backend, anyio_backend_name, anyio_backend_options, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+C:\CT502H\thesis-cti\tests\integration\test_research_trace_builder.py:24
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:53
+  C:\CT502H\thesis-cti\.venv\Lib\site-packages\starlette\testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+ERROR tests/integration/test_research_trace_builder.py::test_research_trace_builder_success_run
+=================== 13 passed, 1 warning, 1 error in 3.98s ====================

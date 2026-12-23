@@ -1,0 +1,15 @@
+title: LLMPredicateSelectionDraft
+id: 502ec728-fd75-539b-a328-ebf7b508557d
+status: experimental
+description: T1547.001 - Registry Run Keys / Startup Folder
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: registry_event
+  product: windows
+detection:
+  pred_9f941bb728ba:
+    Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+  pred_af7dd6adc323:
+    TargetObject: HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\Updater
+  condition: (pred_9f941bb728ba and pred_af7dd6adc323)
+level: informational

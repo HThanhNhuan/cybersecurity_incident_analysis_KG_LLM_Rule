@@ -1,0 +1,17 @@
+title: GATE3 V3 LIVE pub_05_splunk_schtasks M3
+id: 9d4f4687-c8be-5f77-9465-88ec0f8de61a
+status: experimental
+description: Monitor process creation of schtasks.exe with the /Create flag, along
+  with the /TN (task name) and /TR (task action) parameters, to detect persistence
+  via scheduled task creation on Windows systems.
+author: CTI-Detection-Engineering-Pipeline
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  beh_16835b0474dc:
+    CommandLine|contains: /Create
+  beh_e95b9789e8d8:
+    Image|endswith: \schtasks.exe
+  condition: beh_16835b0474dc and beh_e95b9789e8d8
+level: informational
